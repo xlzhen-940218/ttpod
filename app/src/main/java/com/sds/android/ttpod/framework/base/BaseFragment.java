@@ -100,6 +100,15 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
                         }
                     });
                     this.mLoadState = LoadStateEnum.DOING_ANIM;
+                    long fallbackDelay = Math.max(350L, loadAnimation.getDuration() + 150L);
+                    new Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (BaseFragment.this.mLoadState == LoadStateEnum.DOING_ANIM) {
+                                BaseFragment.this.checkLoadFinished();
+                            }
+                        }
+                    }, fallbackDelay);
                     return loadAnimation;
                 } catch (Exception e) {
                     e.printStackTrace();

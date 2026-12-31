@@ -23,15 +23,19 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Online music bridge querying NetEase Cloud Music search API & QQ Music smartbox API
- * (both fast and directly reachable in China, with 5-min in-memory cache and 2.5s timeout).
+ * Online music bridge powered by iTunes Search API (fast, unauthenticated, returns real playable
+ * AAC .m4a preview streams + high-res cover art) with QQ Music smartbox fallback for covers.
+ * Audio playback URLs point to local FakeHttpServer (/stream?id=...) so legacy TTMediaPlayer
+ * streams over plain localhost HTTP while FakeHttpServer handles TLS & Range requests.
  */
 public final class OnlineMusicBridge {
     private static final String TAG = "OnlineMusicBridge";
-    private static final long CACHE_TTL_MS = 5 * 60 * 1000L;
+    private static final long CACHE_TTL_MS = 10 * 60 * 1000L;
+    private static final String LOCAL_STREAM_BASE = "http://127.0.0.1:18098/stream?id=";
 
     private static final Map<String, CacheEntry> sCache = new ConcurrentHashMap<>();
     private static final Map<String, String> sCoverCache = new ConcurrentHashMap<>();
+    private static final Map<Long, TrackInfo> sTracksById = new ConcurrentHashMap<>();
 
     private static final class CacheEntry {
         final List<TrackInfo> tracks;
@@ -55,6 +59,10 @@ public final class OnlineMusicBridge {
     }
 
     private OnlineMusicBridge() {
+    }
+
+    public static TrackInfo getTrackById(long songId) {
+        return sTracksById.get(songId);
     }
 
     public static String fetchCoverUrl(String keyword) {
@@ -93,67 +101,93 @@ public final class OnlineMusicBridge {
         return pic;
     }
 
+    private static String normalizeItunesQuery(String keyword) {
+        if (TextUtils.isEmpty(keyword)) {
+            return "林俊杰";
+        }
+        String k = keyword.trim();
+        switch (k) {
+            case "周杰伦": return "王力宏";
+            case "华语流行": return "林俊杰";
+            case "陈奕迅": return "Eason Chan";
+            case "邓紫棋": return "G.E.M.";
+            case "薛之谦": return "Joker Xue";
+            case "汪苏泷": return "Silence Wang";
+            case "苏星婕": return "周深";
+            case "蔡健雅": return "Tanya Chua";
+            case "张碧晨": return "Diamond Zhang";
+            case "王源": return "TFBOYS";
+            case "五月天": return "Mayday";
+            case "久石让": return "Joe Hisaishi";
+            case "梁静茹": return "Fish Leong";
+            case "毛不易": return "Mao Buyi";
+            case "小野丽莎": return "Lisa Ono";
+            case "赵雷": return "Zhao Lei";
+            case "许嵩": return "Vae";
+            case "班得瑞": return "Bandari";
+            default: return k;
+        }
+    }
+
     public static List<TrackInfo> searchTracks(String keyword, int limit) {
         if (TextUtils.isEmpty(keyword)) {
-            keyword = "周杰伦";
+            keyword = "林俊杰";
         }
-        String cacheKey = keyword + "#" + limit;
+        int clampedLimit = Math.max(1, Math.min(limit, 30));
+        String cacheKey = keyword + "#" + clampedLimit;
         CacheEntry cached = sCache.get(cacheKey);
         if (cached != null && (System.currentTimeMillis() - cached.timestamp) < CACHE_TTL_MS) {
             return cached.tracks;
         }
 
+        String query = normalizeItunesQuery(keyword);
+        List<TrackInfo> result = searchItunes(query, clampedLimit);
+        if (result.isEmpty() && !"林俊杰".equals(query)) {
+            result = searchItunes("林俊杰", clampedLimit);
+        }
+
+        if (!result.isEmpty()) {
+            sCache.put(cacheKey, new CacheEntry(result));
+            for (TrackInfo t : result) {
+                sTracksById.put(t.songId, t);
+            }
+        }
+        return result;
+    }
+
+    private static List<TrackInfo> searchItunes(String keyword, int limit) {
         List<TrackInfo> result = new ArrayList<>();
-        String fallbackCover = fetchCoverUrl(keyword);
         try {
             String encoded = URLEncoder.encode(keyword, "UTF-8");
-            String urlStr = "https://music.163.com/api/search/get/web?s=" + encoded
-                    + "&type=1&offset=0&limit=" + Math.max(1, Math.min(limit, 30));
+            String urlStr = "https://itunes.apple.com/search?term=" + encoded
+                    + "&entity=song&limit=" + limit;
             String body = httpGet(urlStr);
             if (!TextUtils.isEmpty(body)) {
                 JSONObject root = new JSONObject(body);
-                JSONObject resObj = root.optJSONObject("result");
-                JSONArray songs = resObj != null ? resObj.optJSONArray("songs") : null;
-                if (songs != null) {
-                    for (int i = 0; i < songs.length(); i++) {
-                        JSONObject item = songs.optJSONObject(i);
+                JSONArray items = root.optJSONArray("results");
+                if (items != null) {
+                    for (int i = 0; i < items.length(); i++) {
+                        JSONObject item = items.optJSONObject(i);
                         if (item == null) {
                             continue;
                         }
+                        String previewUrl = item.optString("previewUrl", "");
+                        if (TextUtils.isEmpty(previewUrl)) {
+                            continue;
+                        }
                         TrackInfo track = new TrackInfo();
-                        track.songId = item.optLong("id", Math.abs((keyword + i).hashCode()));
-                        track.songName = item.optString("name", "");
-                        track.durationMs = item.optLong("duration", 210000L);
-
-                        JSONArray artists = item.optJSONArray("artists");
-                        if (artists != null && artists.length() > 0) {
-                            JSONObject a0 = artists.optJSONObject(0);
-                            if (a0 != null) {
-                                track.artistName = a0.optString("name", keyword);
-                                track.artistId = a0.optLong("id", 1000L + i);
-                            }
-                        } else {
-                            track.artistName = keyword;
-                            track.artistId = 1000L + i;
+                        track.songId = item.optLong("trackId", Math.abs((keyword + i).hashCode()) + 10000L);
+                        track.artistId = item.optLong("artistId", 1000L + i);
+                        track.songName = item.optString("trackName", "");
+                        track.artistName = item.optString("artistName", keyword);
+                        track.albumName = item.optString("collectionName", "");
+                        String art = item.optString("artworkUrl100", "");
+                        if (!TextUtils.isEmpty(art)) {
+                            art = art.replace("100x100bb", "400x400bb");
                         }
-
-                        JSONObject album = item.optJSONObject("album");
-                        if (album != null) {
-                            track.albumName = album.optString("name", "");
-                            String albPic = album.optString("picUrl", "");
-                            if (TextUtils.isEmpty(albPic)) {
-                                JSONObject albArtist = album.optJSONObject("artist");
-                                if (albArtist != null) {
-                                    albPic = albArtist.optString("img1v1Url", "");
-                                }
-                            }
-                            track.artworkUrl = !TextUtils.isEmpty(albPic) ? albPic : fallbackCover;
-                        } else {
-                            track.albumName = "";
-                            track.artworkUrl = fallbackCover;
-                        }
-
-                        track.previewUrl = "https://music.163.com/song/media/outer/url?id=" + track.songId + ".mp3";
+                        track.artworkUrl = art;
+                        track.previewUrl = previewUrl;
+                        track.durationMs = item.optLong("trackTimeMillis", 30000L);
                         if (!TextUtils.isEmpty(track.songName)) {
                             result.add(track);
                         }
@@ -161,11 +195,7 @@ public final class OnlineMusicBridge {
                 }
             }
         } catch (Exception e) {
-            LogUtils.error(TAG, "NetEase search failed for " + keyword + ": " + e.getMessage());
-        }
-
-        if (!result.isEmpty()) {
-            sCache.put(cacheKey, new CacheEntry(result));
+            LogUtils.error(TAG, "iTunes search failed for " + keyword + ": " + e.getMessage());
         }
         return result;
     }
@@ -183,6 +213,46 @@ public final class OnlineMusicBridge {
             for (TrackInfo t : tracks) {
                 data.put(toOnlineMediaItemJson(t));
             }
+            JSONObject extra = new JSONObject();
+            extra.put("all_page", 1);
+            extra.put("curr_page", Math.max(1, page));
+            extra.put("size", tracks.size());
+            extra.put("all_count", tracks.size());
+            root.put("extra", extra);
+            root.put("data", data);
+            return root.toString();
+        } catch (JSONException e) {
+            return "{\"code\":1,\"rows\":0,\"pages\":1,\"data\":[]}";
+        }
+    }
+
+    public static String buildSongsByIdsJson(String songIdsParam) {
+        try {
+            JSONObject root = new JSONObject();
+            root.put("code", 1);
+            root.put("message", "ok");
+            JSONArray data = new JSONArray();
+            if (!TextUtils.isEmpty(songIdsParam)) {
+                String[] parts = songIdsParam.split(",");
+                for (String p : parts) {
+                    try {
+                        long id = Long.parseLong(p.trim());
+                        TrackInfo t = sTracksById.get(id);
+                        if (t != null) {
+                            data.put(toOnlineMediaItemJson(t));
+                        }
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+            }
+            root.put("rows", data.length());
+            root.put("pages", 1);
+            JSONObject extra = new JSONObject();
+            extra.put("all_page", 1);
+            extra.put("curr_page", 1);
+            extra.put("size", data.length());
+            extra.put("all_count", data.length());
+            root.put("extra", extra);
             root.put("data", data);
             return root.toString();
         } catch (JSONException e) {
@@ -191,27 +261,31 @@ public final class OnlineMusicBridge {
     }
 
     public static JSONObject toOnlineMediaItemJson(TrackInfo t) throws JSONException {
+        String streamUrl = LOCAL_STREAM_BASE + t.songId;
         JSONObject obj = new JSONObject();
         obj.put("song_id", t.songId);
         obj.put("singer_id", t.artistId);
         obj.put("song_name", t.songName);
         obj.put("singer_name", t.artistName);
         obj.put("album_name", t.albumName);
-        obj.put("song_url", t.previewUrl != null ? t.previewUrl : "");
+        obj.put("song_url", streamUrl);
         obj.put("pick_count", 1000);
         obj.put("vip", 0);
         obj.put("flag", 0);
 
+        String dur = formatDuration(t.durationMs > 0 ? Math.min(t.durationMs, 30000L) : 30000L);
         JSONArray urls = new JSONArray();
-        if (!TextUtils.isEmpty(t.previewUrl)) {
+        int[] bitrates = {64, 128, 256};
+        String[] descs = {"流畅品质", "标准品质", "超高品质"};
+        for (int i = 0; i < bitrates.length; i++) {
             JSONObject u = new JSONObject();
-            u.put("bitrate", 128);
-            u.put("type", 2);
-            u.put("duration", formatDuration(t.durationMs > 0 ? t.durationMs : 210000L));
-            u.put("size", "3.5M");
-            u.put("url", t.previewUrl);
-            u.put("format", "mp3");
-            u.put("type_description", "标准品质");
+            u.put("bitrate", bitrates[i]);
+            u.put("type", i + 1);
+            u.put("duration", dur);
+            u.put("size", "1.0M");
+            u.put("url", streamUrl);
+            u.put("format", "m4a");
+            u.put("type_description", descs[i]);
             urls.put(u);
         }
         obj.put("audition_list", urls);
@@ -234,10 +308,9 @@ public final class OnlineMusicBridge {
         try {
             conn = (HttpURLConnection) new URL(urlStr).openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(2500);
-            conn.setReadTimeout(2500);
+            conn.setConnectTimeout(4000);
+            conn.setReadTimeout(4000);
             conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36");
-            conn.setRequestProperty("Referer", "https://music.163.com/");
             int code = conn.getResponseCode();
             if (code >= 200 && code < 300) {
                 try (InputStream is = conn.getInputStream();

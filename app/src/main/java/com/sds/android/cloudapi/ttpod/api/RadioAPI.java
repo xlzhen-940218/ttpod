@@ -12,7 +12,7 @@ import com.sds.android.sdk.lib.request.Request;
 public final class RadioAPI {
     /* renamed from: a */
     public static Request<RadioChannelListResult> getChannelList() {
-        return new GetMethodRequest(RadioChannelListResult.class, "http://fm.api.ttpod.com").addPathSegment("channellist").putParams("image_type", "240_200");
+        return new GetMethodRequest(RadioChannelListResult.class, UrlList.getHost()).addPathSegment("channellist").putParams("image_type", "240_200");
     }
 
     /* renamed from: a */
@@ -22,7 +22,7 @@ public final class RadioAPI {
 
     /* renamed from: b */
     public static Request<RadioCategoryListResult> getRadioList() {
-        return new GetMethodRequest(RadioCategoryListResult.class, "http://fm.api.ttpod.com").addPathSegment("radiolist").putParams("image_type", "240_200");
+        return new GetMethodRequest(RadioCategoryListResult.class, UrlList.getHost()).addPathSegment("radiolist").putParams("image_type", "240_200");
     }
 
     /* renamed from: a */

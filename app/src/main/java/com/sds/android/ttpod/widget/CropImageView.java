@@ -254,7 +254,7 @@ public class CropImageView extends View {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (this.bitmap != null) {
+        if (this.bitmap != null && !this.bitmap.isRecycled()) {
             try {
                 canvas.drawBitmap(this.bitmap, this.matrix, null);
             }catch (Exception ex){
@@ -537,163 +537,68 @@ public class CropImageView extends View {
         return (float) Math.sqrt((x * x) + (y * y));
     }
 
-    /* JADX WARN: Not initialized variable reg: 1, insn: 0x022f: MOVE  (r7 I:??[OBJECT, ARRAY]) = (r1 I:??[OBJECT, ARRAY]), block:B:83:0x022f */
-    /* JADX WARN: Not initialized variable reg: 2, insn: 0x0230: MOVE  (r8 I:??[OBJECT, ARRAY]) = (r2 I:??[OBJECT, ARRAY]), block:B:83:0x022f */
     /* renamed from: a */
     public boolean checkCondition2(String str) {
-        Bitmap bitmap = null;
-        FileOutputStream fileOutputStream = null;
-        Bitmap bitmap2;
-        FileOutputStream fileOutputStream2 = null;
-        if (this.bitmap == null || this.bitmap.isRecycled()) {
+        Bitmap source = this.bitmap;
+        if (source == null || source.isRecycled()) {
             return false;
         }
-        FileOutputStream fileOutputStream3 = null;
-        Bitmap bitmap3 = null;
-        Throwable e;
-        Throwable th;
-        long m8398n = FileUtils.getLastModified(str);
+        Bitmap cropped = null;
+        FileOutputStream fos = null;
+        long lastModified = FileUtils.getLastModified(str);
         try {
-            try {
-                try {
-                    float f = (this.rectF4.left - this.rectF2.left) / this.floatArray[0];
-                    float f2 = (this.rectF4.top - this.rectF2.top) / this.floatArray[4];
-                    float width = (this.bitmap.getWidth() * this.rectF4.width()) / this.rectF2.width();
-                    float height = (this.bitmap.getHeight() * this.rectF4.height()) / this.rectF2.height();
-                    LogUtils.debug("CropImageView", "saveImage (%.2f %.2f, %.2f %.2f) %.2f recycyle=%b path=%s", Float.valueOf(f), Float.valueOf(f2), Float.valueOf(width), Float.valueOf(height), Float.valueOf(this.floatArray[0]), Boolean.valueOf(this.bitmap.isRecycled()), str);
-                    Matrix matrix = null;
-                    if (width > this.stateValue) {
-                        float f3 = this.stateValue / width;
-                        matrix = new Matrix();
-                        matrix.setScale(f3, f3);
-                    }
-                    bitmap2 = Bitmap.createBitmap(this.bitmap, Math.round(f), Math.round(f2), Math.round(width), Math.round(height), matrix, matrix != null);
-                    try {
-                        fileOutputStream2 = new FileOutputStream(str);
-                    } catch (IOException e1) {
-                        e = e1;
-                        bitmap3 = bitmap2;
-                    } catch (Exception e2) {
-                        e = e2;
-                        bitmap3 = bitmap2;
-                    } catch (OutOfMemoryError e3) {
-                        e = e3;
-                        fileOutputStream2 = null;
-                    } catch (Throwable th1) {
-                        th = th1;
-                        bitmap3 = bitmap2;
-                        if (fileOutputStream3 != null) {
-                            try {
-                                fileOutputStream3.close();
-                            } catch (IOException e4) {
-                                e4.printStackTrace();
-                            }
-                            if (m8398n > 0) {
-                                new File(str).setLastModified(1000 + m8398n);
-                            }
-                        }
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        this.bitmap.recycle();
-                        throw th;
-                    }
-                    try {
-                        LogUtils.info("CropImageView", "compressSuccess %b %d %d", Boolean.valueOf(bitmap2.compress(Bitmap.CompressFormat.JPEG, 70, fileOutputStream2)), Integer.valueOf(bitmap2.getWidth()), Integer.valueOf(bitmap2.getHeight()));
-                        fileOutputStream2.flush();
-                        if (fileOutputStream2 != null) {
-                            try {
-                                fileOutputStream2.close();
-                            } catch (IOException e5) {
-                                e5.printStackTrace();
-                            }
-                            if (m8398n > 0) {
-                                new File(str).setLastModified(1000 + m8398n);
-                            }
-                        }
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                        }
-                        this.bitmap.recycle();
-                        return true;
-                    } catch (IOException e6) {
-                        e = e6;
-                        bitmap3 = bitmap2;
-                        fileOutputStream3 = fileOutputStream2;
-                        LogUtils.error("CropImageView", "saveImage IOException " + e.toString());
-                        e.printStackTrace();
-                        if (fileOutputStream3 != null) {
-                            try {
-                                fileOutputStream3.close();
-                            } catch (IOException e7) {
-                                e7.printStackTrace();
-                            }
-                            if (m8398n > 0) {
-                                new File(str).setLastModified(1000 + m8398n);
-                            }
-                        }
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        this.bitmap.recycle();
-                        return false;
-                    } catch (Exception e8) {
-                        e = e8;
-                        bitmap3 = bitmap2;
-                        fileOutputStream3 = fileOutputStream2;
-                        LogUtils.error("CropImageView", "saveImage Exception " + e.toString());
-                        e.printStackTrace();
-                        if (fileOutputStream3 != null) {
-                            try {
-                                fileOutputStream3.close();
-                            } catch (IOException e9) {
-                                e9.printStackTrace();
-                            }
-                            if (m8398n > 0) {
-                                new File(str).setLastModified(1000 + m8398n);
-                            }
-                        }
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        this.bitmap.recycle();
-                        return false;
-                    } catch (OutOfMemoryError e10) {
-                        e = e10;
-                        LogUtils.error("CropImageView", "saveImage OutOfMemoryError:" + e.toString());
-                        if (fileOutputStream2 != null) {
-                            try {
-                                fileOutputStream2.close();
-                            } catch (IOException e11) {
-                                e11.printStackTrace();
-                            }
-                            if (m8398n > 0) {
-                                new File(str).setLastModified(1000 + m8398n);
-                            }
-                        }
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                        }
-                        this.bitmap.recycle();
-                        return false;
-                    }
-                } catch (IOException e12) {
-                    e = e12;
-                } catch (Exception e13) {
-                    e = e13;
-                } catch (OutOfMemoryError e14) {
-                    e = e14;
-                    bitmap2 = null;
-                    fileOutputStream2 = null;
-                }
-            } catch (Throwable th2) {
-                th = th2;
+            float rawX = (this.rectF4.left - this.rectF2.left) / this.floatArray[0];
+            float rawY = (this.rectF4.top - this.rectF2.top) / this.floatArray[4];
+            float rawW = (source.getWidth() * this.rectF4.width()) / this.rectF2.width();
+            float rawH = (source.getHeight() * this.rectF4.height()) / this.rectF2.height();
+
+            int cropX = Math.max(0, Math.min(Math.round(rawX), source.getWidth() - 1));
+            int cropY = Math.max(0, Math.min(Math.round(rawY), source.getHeight() - 1));
+            int cropW = Math.max(1, Math.min(Math.round(rawW), source.getWidth() - cropX));
+            int cropH = Math.max(1, Math.min(Math.round(rawH), source.getHeight() - cropY));
+
+            LogUtils.debug("CropImageView", "saveImage (%d %d, %d %d) %.2f recycle=%b path=%s", cropX, cropY, cropW, cropH, this.floatArray[0], source.isRecycled(), str);
+            Matrix scaleMatrix = null;
+            if (cropW > this.stateValue && this.stateValue > 0) {
+                float scale = (float) this.stateValue / (float) cropW;
+                scaleMatrix = new Matrix();
+                scaleMatrix.setScale(scale, scale);
             }
-        } catch (Throwable th3) {
-            th = th3;
-            bitmap3 = bitmap;
-            fileOutputStream3 = fileOutputStream;
+            cropped = Bitmap.createBitmap(source, cropX, cropY, cropW, cropH, scaleMatrix, scaleMatrix != null);
+
+            File outFile = new File(str);
+            File parentDir = outFile.getParentFile();
+            if (parentDir != null && !parentDir.exists()) {
+                parentDir.mkdirs();
+            }
+            fos = new FileOutputStream(outFile);
+            boolean ok = cropped.compress(Bitmap.CompressFormat.JPEG, 85, fos);
+            LogUtils.info("CropImageView", "compressSuccess %b %d %d", ok, cropped.getWidth(), cropped.getHeight());
+            fos.flush();
+            return ok;
+        } catch (Throwable e) {
+            LogUtils.error("CropImageView", "saveImage failed: " + e);
+            e.printStackTrace();
+            return false;
+        } finally {
+            if (fos != null) {
+                try {
+                    fos.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                if (lastModified > 0) {
+                    new File(str).setLastModified(1000 + lastModified);
+                }
+            }
+            if (cropped != null && cropped != source && !cropped.isRecycled()) {
+                cropped.recycle();
+            }
+            // Clear field BEFORE recycling so any pending onDraw() frame never touches a recycled Bitmap (native SIGABRT in libhwui)
+            this.bitmap = null;
+            if (!source.isRecycled()) {
+                source.recycle();
+            }
         }
-        return false;
     }
 }

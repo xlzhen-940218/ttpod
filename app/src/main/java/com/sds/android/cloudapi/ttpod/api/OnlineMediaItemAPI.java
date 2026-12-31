@@ -12,26 +12,26 @@ import java.util.Collection;
 public class OnlineMediaItemAPI {
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> getDownloadSongs(Long... lArr) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/v2/songs", "download").putParams("song_id", StringUtils.spliceStringAndArray(",", (Object) lArr));
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/v2/songs", "download").putParams("song_id", StringUtils.spliceStringAndArray(",", (Object) lArr));
     }
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> getDownloadSongs(Collection<?> collection) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/v2/songs", "download").putParams("song_id", StringUtils.arrayToString(",", collection));
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/v2/songs", "download").putParams("song_id", StringUtils.arrayToString(",", collection));
     }
 
     /* renamed from: b */
     public static Request<OnlineMediaItemsResult> getDownWhiteSongs(Collection<?> collection) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/songs", "downwhite").putParams("song_id", StringUtils.arrayToString(",", collection));
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/songs", "downwhite").putParams("song_id", StringUtils.arrayToString(",", collection));
     }
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> getSong(Long l) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/songs", "downone").putParams("song_id", l);
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/songs", "downone").putParams("song_id", l);
     }
 
     /* renamed from: b */
     public static Request<OnlineMediaItemsResult> getSongByIp(Long l) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/songs", "downone_by_ip").putParams("song_id", l);
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/songs", "downone_by_ip").putParams("song_id", l);
     }
 }

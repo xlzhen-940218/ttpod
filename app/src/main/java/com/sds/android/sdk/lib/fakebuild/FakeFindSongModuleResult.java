@@ -68,7 +68,7 @@ public class FakeFindSongModuleResult extends BaseFakeResult<FindSongModuleResul
             item.setmTag(1);
 
             ForwardAction action = new ForwardAction();
-            action.setmType(1);
+            action.setmType(4); // FORWARD_CATEGORY_DETAIL -> SubSongCategoryDetailFragment
             action.setmValue(String.valueOf(id));
             item.setmForwardAction(action);
             bannerItems.add(item);
@@ -107,7 +107,7 @@ public class FakeFindSongModuleResult extends BaseFakeResult<FindSongModuleResul
             item.setmRecommentAlgorithm(1);
 
             ForwardAction action = new ForwardAction();
-            action.setmType(1);
+            action.setmType(4); // FORWARD_CATEGORY_DETAIL -> SubSongCategoryDetailFragment
             action.setmValue(String.valueOf(id));
             item.setmForwardAction(action);
             gridItems.add(item);
@@ -140,5 +140,46 @@ public class FakeFindSongModuleResult extends BaseFakeResult<FindSongModuleResul
             }
         }
         return null;
+    }
+
+    public static String buildChannelListJson() {
+        try {
+            org.json.JSONObject root = new org.json.JSONObject();
+            root.put("code", 1);
+            root.put("message", "ok");
+            org.json.JSONArray data = new org.json.JSONArray();
+            for (String[] row : BANNERS) {
+                long id = Long.parseLong(row[0]);
+                String pic = OnlineMusicBridge.fetchCoverUrl(row[1]);
+                org.json.JSONObject ch = new org.json.JSONObject();
+                ch.put("songlist_id", (int) id);
+                ch.put("songlist_name", row[1] + " · " + row[2]);
+                ch.put("parentname", "焦点推荐");
+                ch.put("details", row[2]);
+                ch.put("quantity", 20);
+                ch.put("large_pic_url", pic);
+                ch.put("small_pic_url", pic);
+                ch.put("pic_url_240_200", pic);
+                data.put(ch);
+            }
+            for (String[] row : HOT_PLAYLISTS) {
+                long id = Long.parseLong(row[0]);
+                String pic = OnlineMusicBridge.fetchCoverUrl(row[3]);
+                org.json.JSONObject ch = new org.json.JSONObject();
+                ch.put("songlist_id", (int) id);
+                ch.put("songlist_name", row[1]);
+                ch.put("parentname", row[2]);
+                ch.put("details", row[1] + " · " + row[2]);
+                ch.put("quantity", 20);
+                ch.put("large_pic_url", pic);
+                ch.put("small_pic_url", pic);
+                ch.put("pic_url_240_200", pic);
+                data.put(ch);
+            }
+            root.put("data", data);
+            return root.toString();
+        } catch (org.json.JSONException e) {
+            return "{\"code\":1,\"data\":[]}";
+        }
     }
 }

@@ -272,7 +272,7 @@ public final class LocalAuthService {
                     return handleSearchUsers(args);
                 case "cover":
                 case "avatar":
-                    return handleImageUpload(accessToken, method);
+                    return handleImageUpload(accessToken, method, bodyMap);
                 default:
                     return buildSuccess("ok", null);
             }
@@ -446,12 +446,60 @@ public final class LocalAuthService {
         return res.toString();
     }
 
-    private String handleImageUpload(String accessToken, String type) throws JSONException {
+    private String handleImageUpload(String accessToken, String type, Map<String, String> bodyMap) throws JSONException {
+        LocalAccount acc = mUsersByToken.get(accessToken);
+        String mediaUrl = "";
+        String tempPath = bodyMap != null ? bodyMap.get("image") : null;
+        if (!TextUtils.isEmpty(tempPath)) {
+            File srcFile = new File(tempPath);
+            Context app = BaseApplication.getApplication();
+            if (srcFile.exists() && srcFile.length() > 0 && app != null) {
+                File mediaDir = new File(app.getFilesDir(), "avatars");
+                if (!mediaDir.exists()) {
+                    mediaDir.mkdirs();
+                }
+                long uid = acc != null ? acc.userId : 0L;
+                String fileName = uid + "_" + type + "_" + System.currentTimeMillis() + ".jpg";
+                File destFile = new File(mediaDir, fileName);
+                try (FileInputStream fis = new FileInputStream(srcFile);
+                     FileOutputStream fos = new FileOutputStream(destFile)) {
+                    byte[] buf = new byte[8192];
+                    int len;
+                    while ((len = fis.read(buf)) > 0) {
+                        fos.write(buf, 0, len);
+                    }
+                    fos.flush();
+                    mediaUrl = "http://127.0.0.1:18098/ttus/media/" + fileName;
+                    if (acc != null) {
+                        if ("cover".equals(type)) {
+                            acc.coverUrl = mediaUrl;
+                        } else {
+                            acc.avatarUrl = mediaUrl;
+                        }
+                        saveToDisk();
+                    }
+                } catch (Exception e) {
+                    LogUtils.error(TAG, "Failed to persist uploaded image: " + e.getMessage());
+                }
+            }
+        }
         JSONObject res = new JSONObject();
         res.put("code", CODE_SUCCESS);
         res.put("message", "上传成功");
-        res.put("url", "");
+        res.put("url", mediaUrl);
         return res.toString();
+    }
+
+    public File getLocalMediaFile(String fileName) {
+        if (TextUtils.isEmpty(fileName) || fileName.contains("..") || fileName.contains("/") || fileName.contains("\\")) {
+            return null;
+        }
+        Context app = BaseApplication.getApplication();
+        if (app == null) {
+            return null;
+        }
+        File file = new File(new File(app.getFilesDir(), "avatars"), fileName);
+        return file.exists() ? file : null;
     }
 
     private static String buildSuccess(String message, JSONObject data) {

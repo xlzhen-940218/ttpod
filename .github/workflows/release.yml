@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '发布标签，例如 v7.6.1（不存在会自动创建）'
+        description: '发布标签，例如 v7.6.2（不存在会自动创建）'
         required: true
-        default: 'v7.6.1'
+        default: 'v7.6.2'
 
 permissions:
   contents: write

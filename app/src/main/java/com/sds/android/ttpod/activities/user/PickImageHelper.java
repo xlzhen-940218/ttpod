@@ -1,11 +1,18 @@
 package com.sds.android.ttpod.activities.user;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.widget.Toast;
 
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
 import com.sds.android.sdk.lib.util.LogUtils;
@@ -91,24 +98,43 @@ public class PickImageHelper {
     }
 
     private Uri mCameraOutputUri;
+    private File mCameraOutputFile;
+
+    private Intent buildCameraIntent(Activity act) {
+        File dir = new File(act.getCacheDir(), "camera");
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        this.mCameraOutputFile = new File(dir, "ttpod_cam_" + System.currentTimeMillis() + ".jpg");
+        this.mCameraOutputUri = FileProvider.getUriForFile(act, act.getPackageName() + ".fileprovider", this.mCameraOutputFile);
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        intent.putExtra(MediaStore.EXTRA_OUTPUT, this.mCameraOutputUri);
+        intent.setClipData(ClipData.newRawUri("", this.mCameraOutputUri));
+        intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        return intent;
+    }
 
     /* renamed from: b */
     public boolean checkCondition(CharSequence charSequence, int i, int i2, int i3) {
         try {
-            android.content.ContentValues values = new android.content.ContentValues();
-            values.put(MediaStore.Images.Media.DISPLAY_NAME, "ttpod_cam_" + System.currentTimeMillis() + ".jpg");
-            values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
-            this.mCameraOutputUri = this.activity.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
-            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-            if (this.mCameraOutputUri != null) {
-                intent.putExtra("output", this.mCameraOutputUri);
-                intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (ContextCompat.checkSelfPermission(this.activity, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this.activity, new String[]{Manifest.permission.CAMERA}, 10086);
+                Toast.makeText(this.activity, "请授予相机权限后重试", Toast.LENGTH_SHORT).show();
+                return false;
             }
-            handleIntent(intent, charSequence, i, i2, i3);
+            Intent intent = buildCameraIntent(this.activity);
+            if (intent.resolveActivity(this.activity.getPackageManager()) == null) {
+                Toast.makeText(this.activity, "未找到可用的相机应用", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            this.activity.startActivityForResult(intent, i);
+            this.stateValue = i2;
+            this.stateValue2 = i3;
             this.stateValue3 = 2;
             return true;
         } catch (Throwable e) {
             LogUtils.error("PickImageHelper", "camera launch failed", e);
+            Toast.makeText(this.activity, "无法打开相机: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             return false;
         }
     }
@@ -116,10 +142,27 @@ public class PickImageHelper {
     /* renamed from: b */
     public boolean checkCondition2(Fragment fragment, CharSequence charSequence, int i, int i2, int i3) {
         try {
-            handleFragment2(fragment, new Intent("android.media.action.IMAGE_CAPTURE").putExtra("output", Uri.fromFile(new File(CONST_TEXT))), charSequence, i, i2, i3);
+            Activity act = fragment.getActivity();
+            if (act == null) {
+                return false;
+            }
+            if (ContextCompat.checkSelfPermission(act, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(act, new String[]{Manifest.permission.CAMERA}, 10086);
+                Toast.makeText(act, "请授予相机权限后重试", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            Intent intent = buildCameraIntent(act);
+            if (intent.resolveActivity(act.getPackageManager()) == null) {
+                Toast.makeText(act, "未找到可用的相机应用", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+            fragment.startActivityForResult(intent, i);
+            this.stateValue = i2;
+            this.stateValue2 = i3;
             this.stateValue3 = 2;
             return true;
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            LogUtils.error("PickImageHelper", "fragment camera launch failed", e);
             return false;
         }
     }
@@ -153,7 +196,9 @@ public class PickImageHelper {
         Uri uri2;
         this.text = str;
         if (this.stateValue3 == 2) {
-            if (this.mCameraOutputUri != null) {
+            if (this.mCameraOutputFile != null && this.mCameraOutputFile.exists() && this.mCameraOutputFile.length() > 0) {
+                uri2 = Uri.fromFile(this.mCameraOutputFile);
+            } else if (this.mCameraOutputUri != null) {
                 uri2 = copyContentUriToCache(this.activity, this.mCameraOutputUri);
             } else {
                 File file = new File(CONST_TEXT);
@@ -184,8 +229,14 @@ public class PickImageHelper {
         Uri uri2;
         this.text = str;
         if (this.stateValue3 == 2) {
-            File file = new File(CONST_TEXT);
-            uri2 = file.exists() ? Uri.fromFile(file) : null;
+            if (this.mCameraOutputFile != null && this.mCameraOutputFile.exists() && this.mCameraOutputFile.length() > 0) {
+                uri2 = Uri.fromFile(this.mCameraOutputFile);
+            } else if (this.mCameraOutputUri != null) {
+                uri2 = copyContentUriToCache(fragment.getActivity(), this.mCameraOutputUri);
+            } else {
+                File file = new File(CONST_TEXT);
+                uri2 = file.exists() ? Uri.fromFile(file) : null;
+            }
         } else {
             uri2 = copyContentUriToCache(fragment.getActivity(), uri);
         }
