@@ -1,7 +1,7 @@
 # TTPod (天天动听) 7.6.1 Rebuild
 
 ## 项目简介
-本项目是经典音乐播放器 **天天动听 (TTPod) 7.6.1 版本** 的重新编译与现代化修复版（当前发行版本：`v7.6.2`）。旨在让这款经典应用在现代 Android 设备及 Android Studio 环境中稳定运行，并全面恢复在线音乐、账号体系与主题体验。
+本项目是经典音乐播放器 **天天动听 (TTPod) 7.6.1 版本** 的重新编译与现代化修复版（当前发行版本：`v7.6.3`）。旨在让这款经典应用在现代 Android 设备及 Android Studio 环境中稳定运行，并全面恢复在线音乐、账号体系与主题体验。
 
 ## 下载
 最新签名版 APK：[Releases](https://github.com/xlzhen-940218/ttpod/releases/latest)
@@ -21,7 +21,7 @@
     - **现代 Android 权限与媒体适配**：适配 Android 11+ 分区存储、`<queries>` 包可见性、相册 `content://` 读取、`FileProvider` 拍照与运行时 `CAMERA` 权限申请，修复 `CropImageView` 裁剪确认后原生 `libhwui` 崩溃问题。
 
 ## 技术特性
-- **编译配置**：`compileSdkVersion 37`、`minSdkVersion 23`、`targetSdkVersion 37`，当前版本 `7.6.2`（`versionCode 7620`）。
+- **编译配置**：`compileSdkVersion 37`、`minSdkVersion 23`、`targetSdkVersion 37`，当前版本 `7.6.3`（`versionCode 7630`）。
 - **内置本地服务**：基于 `NanoHTTPD`（`127.0.0.1:18098`）承载在线音乐桥接、音频流代理与本地用户认证服务。
 - **现代特性**：兼容 Android 11+ 分区存储、系统深色模式、FileProvider 及运行时权限模型。
 
@@ -33,7 +33,7 @@
 仓库内置 GitHub Actions 工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml)，签名打包在 GitHub 上完成，无需本地出包。
 
 - **触发方式**
-    - 仅在推送 `v*` 版本标签（如 `v7.6.2`），或在 Actions 页面手动运行并填写 tag 时触发构建签名 APK 并创建 Release，同时产出两个版本（普通推送到 `main` 分支不再触发打包）：
+    - 仅在推送 `v*` 版本标签（如 `v7.6.3`），或在 Actions 页面手动运行并填写 tag 时触发构建签名 APK 并创建 Release，同时产出两个版本（普通推送到 `main` 分支不再触发打包）：
         - `ttpod-full-release.apk`：完整版，内置 `assets/skin` 全套皮肤主题。
         - `ttpod-noskin-release.apk`：精简无皮肤版，不含 `assets/skin`，体积大幅缩小。
 - **签名**：密钥文件不入库，由仓库 Actions secrets 还原后签名。
