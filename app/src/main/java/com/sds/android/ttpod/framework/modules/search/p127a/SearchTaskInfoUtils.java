@@ -9,63 +9,63 @@ import com.sds.android.ttpod.media.mediastore.MediaItem;
 /* loaded from: classes.dex */
 public class SearchTaskInfoUtils {
     /* renamed from: a */
-    public static LyricSearchTaskInfo m3888a(MediaItem mediaItem) {
+    public static LyricSearchTaskInfo createLyricSearchTaskInfo(MediaItem mediaItem) {
         LyricSearchTaskInfo lyricSearchTaskInfo = new LyricSearchTaskInfo();
-        lyricSearchTaskInfo.m2209a((Object) mediaItem);
+        lyricSearchTaskInfo.setTag((Object) mediaItem);
         lyricSearchTaskInfo.setMediaItem(mediaItem);
         return lyricSearchTaskInfo;
     }
 
     /* renamed from: a */
-    public static LyricSearchTaskInfo m3887a(MediaItem mediaItem, String str, String str2) {
-        LyricSearchTaskInfo m3888a = m3888a(mediaItem);
-        m3888a.setAuto(true);
-        m3888a.m2208a(str);
-        m3888a.m2205b(str2);
-        return m3888a;
+    public static LyricSearchTaskInfo createLyricSearchTaskInfo(MediaItem mediaItem, String str, String str2) {
+        LyricSearchTaskInfo createLyricSearchTaskInfo = createLyricSearchTaskInfo(mediaItem);
+        createLyricSearchTaskInfo.setAuto(true);
+        createLyricSearchTaskInfo.setSearchArtist(str);
+        createLyricSearchTaskInfo.setSearchTitle(str2);
+        return createLyricSearchTaskInfo;
     }
 
     /* renamed from: b */
-    public static PictureSearchTaskInfo m3886b(MediaItem mediaItem) {
+    public static PictureSearchTaskInfo createPictureSearchTaskInfo(MediaItem mediaItem) {
         PictureSearchTaskInfo pictureSearchTaskInfo = new PictureSearchTaskInfo();
         pictureSearchTaskInfo.setMediaItem(mediaItem);
-        pictureSearchTaskInfo.m2209a((Object) mediaItem);
-        pictureSearchTaskInfo.m2188b(DisplayUtils.getWidth());
-        pictureSearchTaskInfo.m2187c(DisplayUtils.getHeight());
+        pictureSearchTaskInfo.setTag((Object) mediaItem);
+        pictureSearchTaskInfo.setTargetWidth(DisplayUtils.getWidth());
+        pictureSearchTaskInfo.setTargetHeight(DisplayUtils.getHeight());
         if ("artist".equals(mediaItem.getArtist())) {
-            pictureSearchTaskInfo.m2189a(2);
+            pictureSearchTaskInfo.setSearchType(2);
         } else if ("album".equals(mediaItem.getAlbum())) {
-            pictureSearchTaskInfo.m2189a(4);
+            pictureSearchTaskInfo.setSearchType(4);
         } else {
-            pictureSearchTaskInfo.m2189a(6);
+            pictureSearchTaskInfo.setSearchType(6);
         }
         return pictureSearchTaskInfo;
     }
 
     /* renamed from: b */
-    public static PictureSearchTaskInfo m3885b(MediaItem mediaItem, String str, String str2) {
-        PictureSearchTaskInfo m3886b = m3886b(mediaItem);
-        m3886b.setAuto(true);
-        m3886b.m2208a(str);
-        m3886b.m2205b(str2);
-        return m3886b;
+    public static PictureSearchTaskInfo createPictureSearchTaskInfo(MediaItem mediaItem, String str, String str2) {
+        PictureSearchTaskInfo createPictureSearchTaskInfo = createPictureSearchTaskInfo(mediaItem);
+        createPictureSearchTaskInfo.setAuto(true);
+        createPictureSearchTaskInfo.setSearchArtist(str);
+        createPictureSearchTaskInfo.setSearchTitle(str2);
+        return createPictureSearchTaskInfo;
     }
 
     /* renamed from: c */
-    public static LyricSearchTaskInfo m3884c(MediaItem mediaItem) {
-        LyricSearchTaskInfo m3888a = m3888a(mediaItem);
-        m3888a.m2207a(true);
-        m3888a.m2201c(true);
-        return m3888a;
+    public static LyricSearchTaskInfo createAutoLyricSearchTaskInfo(MediaItem mediaItem) {
+        LyricSearchTaskInfo createLyricSearchTaskInfo = createLyricSearchTaskInfo(mediaItem);
+        createLyricSearchTaskInfo.setAutoSearch(true);
+        createLyricSearchTaskInfo.setOverwrite(true);
+        return createLyricSearchTaskInfo;
     }
 
     /* renamed from: d */
-    public static PictureSearchTaskInfo m3883d(MediaItem mediaItem) {
+    public static PictureSearchTaskInfo createAutoPictureSearchTaskInfo(MediaItem mediaItem) {
         PictureSearchTaskInfo pictureSearchTaskInfo = new PictureSearchTaskInfo();
         pictureSearchTaskInfo.setMediaItem(mediaItem);
-        pictureSearchTaskInfo.m2209a((Object) mediaItem);
-        pictureSearchTaskInfo.m2207a(true);
-        pictureSearchTaskInfo.m2201c(true);
+        pictureSearchTaskInfo.setTag((Object) mediaItem);
+        pictureSearchTaskInfo.setAutoSearch(true);
+        pictureSearchTaskInfo.setOverwrite(true);
         return pictureSearchTaskInfo;
     }
 }

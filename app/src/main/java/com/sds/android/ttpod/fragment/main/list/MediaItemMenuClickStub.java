@@ -52,11 +52,11 @@ public abstract class MediaItemMenuClickStub implements View.OnClickListener {
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        ListViewUtils.m8264a(this.f5422b);
+        ListViewUtils.collapseActionViewDelayed(this.f5422b);
         //SUserUtils.m4958a(this.f5424d);
         int id = view.getId();
         if (id == R.id.media_menu_add) {
-            PopupsUtils.m6729a(this.f5421a, Cache.getInstance().m3155k(), this.f5423c, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
+            PopupsUtils.m6729a(this.f5421a, Cache.getInstance().getCustomGroupItems(), this.f5423c, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
             //LocalStatistic.m5144aJ();
             //m5442a(SAction.ACTION_RIGHT_MENU_ADD_TO, SPage.PAGE_DIALOG_ADD_SONG);
         } else if (id == R.id.media_menu_delete) {

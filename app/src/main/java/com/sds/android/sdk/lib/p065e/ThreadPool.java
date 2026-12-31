@@ -28,10 +28,8 @@ public final class ThreadPool {
         /* renamed from: b */
         private final ThreadGroup threadGroup;
 
-        /* renamed from: c */
-        private final AtomicInteger f2395c = new AtomicInteger(1);
+        private final AtomicInteger threadNumber = new AtomicInteger(1);
 
-        /* renamed from: d */
         private final String name;
 
         ThreadPoolFactory() {
@@ -40,9 +38,9 @@ public final class ThreadPool {
             this.name = "pool-" + ATOMIC_INTEGER.getAndIncrement() + "-thread-";
         }
 
-        @Override // java.util.concurrent.ThreadFactory
+        @Override
         public Thread newThread(Runnable runnable) {
-            Thread thread = new Thread(this.threadGroup, runnable, this.name + this.f2395c.getAndIncrement(), 0L);
+            Thread thread = new Thread(this.threadGroup, runnable, this.name + this.threadNumber.getAndIncrement(), 0L);
             thread.setDaemon(true);
             thread.setPriority(10);
             return thread;

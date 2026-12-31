@@ -24,7 +24,7 @@ import com.sds.android.ttpod.widget.expandablelist.ActionExpandableListView;
 import java.util.Locale;
 
 /* loaded from: classes.dex */
-public abstract class BaseSearchActivity extends SlidingClosableActivity implements AdapterView.OnItemClickListener, ThemeManager.InterfaceC2019b {
+public abstract class BaseSearchActivity extends SlidingClosableActivity implements AdapterView.OnItemClickListener, ThemeManager.OnThemeLoadedListener {
     private static final String LOG_TAG = "BaseSearchActivity";
     private BaseSearchAdapter mAdapter;
     private EditText mEdtPrompt;
@@ -54,7 +54,7 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
         return this.mSearchResultListView;
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         getActionBarController().onThemeLoaded();
     }
@@ -67,7 +67,7 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
         setContentView(R.layout.activity_local_search);
         getActionBarController().m7189b(R.string.menu_find);
         this.mTvPrompt = (TextView) findViewById(R.id.tv_no_result);
-        ThemeManager.m3269a(this.mTvPrompt, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mTvPrompt, ThemeElement.SONG_LIST_ITEM_TEXT);
         this.mEdtPrompt = (EditText) findViewById(R.id.search_input_edittext);
         this.mSearchResultListView = (ActionExpandableListView) findViewById(R.id.search_result_listview);
         this.mAdapter = onCreateAdapter();
@@ -75,19 +75,19 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
         this.mSearchResultListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.local.BaseSearchActivity.2
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-                int m8266a;
-                if (BaseSearchActivity.this.mAdapter != null && BaseSearchActivity.this.mSearchResultListView != null && (m8266a = ListViewUtils.m8266a(BaseSearchActivity.this.mSearchResultListView.getHeaderViewsCount(), i, BaseSearchActivity.this.mAdapter.getCount())) > -1) {
-                    BaseSearchActivity.this.onItemClicked(adapterView, view, m8266a, j);
+                int getDataPosition;
+                if (BaseSearchActivity.this.mAdapter != null && BaseSearchActivity.this.mSearchResultListView != null && (getDataPosition = ListViewUtils.getDataPosition(BaseSearchActivity.this.mSearchResultListView.getHeaderViewsCount(), i, BaseSearchActivity.this.mAdapter.getCount())) > -1) {
+                    BaseSearchActivity.this.onItemClicked(adapterView, view, getDataPosition, j);
                 }
             }
         });
         this.mSearchResultListView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() { // from class: com.sds.android.ttpod.activities.local.BaseSearchActivity.3
             @Override // android.widget.AdapterView.OnItemLongClickListener
             public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
-                int m8266a = ListViewUtils.m8266a(BaseSearchActivity.this.mSearchResultListView.getHeaderViewsCount(), i, BaseSearchActivity.this.mAdapter.getCount());
-                if (m8266a > -1) {
-                    //OnlineMediaStatistic.m5053a(m8266a + 1);
-                    BaseSearchActivity.this.onMediaItemLongClicked(adapterView, view, m8266a, j);
+                int getDataPosition = ListViewUtils.getDataPosition(BaseSearchActivity.this.mSearchResultListView.getHeaderViewsCount(), i, BaseSearchActivity.this.mAdapter.getCount());
+                if (getDataPosition > -1) {
+                    //OnlineMediaStatistic.m5053a(getDataPosition + 1);
+                    BaseSearchActivity.this.onMediaItemLongClicked(adapterView, view, getDataPosition, j);
                     return true;
                 }
                 return true;
@@ -109,10 +109,10 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
                 mediaItemViewHolder.getMenuView().setText(z ? R.string.icon_arrow_top : R.string.icon_arrow_down);
             }
         });
-        ThemeManager.m3269a(this.mSearchResultListView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mSearchResultListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(findViewById(R.id.search_screen_layout), "BackgroundMaskColor");
-        getRootView().setBackground(ThemeUtils.m8182a());
+        ThemeManager.applyTheme(this.mSearchResultListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mSearchResultListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(findViewById(R.id.search_screen_layout), "BackgroundMaskColor");
+        getRootView().setBackground(ThemeUtils.getBackgroundDrawable());
         this.mSearchResultListView.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.activities.local.BaseSearchActivity.5
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {

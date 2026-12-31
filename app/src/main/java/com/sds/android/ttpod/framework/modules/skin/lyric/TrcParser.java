@@ -21,7 +21,7 @@ public class TrcParser extends LrcParser {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.LrcParser
     /* renamed from: b */
-    public TrcSentence mo3623a(long j, String str) {
+    public TrcSentence createSentence(long j, String str) {
         TrcSentence trcSentence = new TrcSentence();
         trcSentence.setStartTime(j);
         StringBuilder sb = new StringBuilder();
@@ -32,7 +32,7 @@ public class TrcParser extends LrcParser {
             if (i2 > 0) {
                 String substring = str.substring(i, matcher.start());
                 sb.append(substring);
-                trcSentence.m3616a(new TrcTimeRegion(substring.length(), i2));
+                trcSentence.addTimeRegion(new TrcTimeRegion(substring.length(), i2));
             }
             try {
                 i2 = Integer.parseInt(matcher.group(1).trim());
@@ -44,9 +44,9 @@ public class TrcParser extends LrcParser {
         if (i2 > 0) {
             String substring2 = str.substring(i);
             sb.append(substring2);
-            trcSentence.m3616a(new TrcTimeRegion(substring2.length(), i2));
+            trcSentence.addTimeRegion(new TrcTimeRegion(substring2.length(), i2));
         }
-        if (trcSentence.m3609h() == null) {
+        if (trcSentence.getTimeRegions() == null) {
             trcSentence.setLrcText(str);
         } else {
             trcSentence.setLrcText(sb.toString());
@@ -56,17 +56,17 @@ public class TrcParser extends LrcParser {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.LrcParser
     /* renamed from: a */
-    protected long mo3622a(LrcSentence lrcSentence, long j) {
+    protected long computeSentenceDuration(LrcSentence lrcSentence, long j) {
         long m3676d = lrcSentence.getTimeStamp();
         long j2 = 0;
-        ArrayList<TrcTimeRegion> m3609h = ((TrcSentence) lrcSentence).m3609h();
-        if (m3609h == null) {
+        ArrayList<TrcTimeRegion> getTimeRegions = ((TrcSentence) lrcSentence).getTimeRegions();
+        if (getTimeRegions == null) {
             if (m3676d > j) {
                 return 5000L;
             }
             return j - m3676d;
         }
-        Iterator<TrcTimeRegion> it = m3609h.iterator();
+        Iterator<TrcTimeRegion> it = getTimeRegions.iterator();
         while (it.hasNext()) {
             j2 += it.next().getDuration();
         }

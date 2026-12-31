@@ -110,7 +110,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void updateRankDetailData(MediaItemListResult mediaItemListResult) {
         if (mediaItemListResult != null) {
-            updateData(mediaItemListResult.m4517a(), Integer.valueOf(mediaItemListResult.m4514b().m8556b()));
+            updateData(mediaItemListResult.getDataList(), Integer.valueOf(mediaItemListResult.getExtra().getAllPage()));
         }
     }
 
@@ -132,7 +132,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
         int indexOf;
         if (this.mOnlineMediaListFragment != null) {
             List<MediaItem> mediaItemList = this.mOnlineMediaListFragment.getMediaItemList();
-            if (ListUtils.m4717b(mediaItemList) && (indexOf = mediaItemList.indexOf(mediaItem)) > -1) {
+            if (ListUtils.isNotEmpty(mediaItemList) && (indexOf = mediaItemList.indexOf(mediaItem)) > -1) {
                // RankStatistic.m4963a(this.mMusicRank.getTitle(), z, indexOf + 1);
             }
         }
@@ -148,7 +148,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
         //StatisticUtils.m4917a(295, (int) 65537, 1L);
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mRankDetailHeader.mo5588a();
@@ -274,13 +274,13 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
 
         /* renamed from: a */
         public void mo5588a() {
-            ThemeManager.m3269a(this.headerImageLayout, ThemeElement.TILE_BACKGROUND);
-            ThemeManager.m3269a(this.headerSummaryTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.headerImageLayout, ThemeElement.TILE_BACKGROUND);
+            ThemeManager.applyTheme(this.headerSummaryTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
         }
 
         /* renamed from: b */
         public void mo5584b() {
-            ViewUtils.m4639a(this.headerImageLayout);
+            ViewUtils.clearBackgroundCallback(this.headerImageLayout);
         }
     }
 

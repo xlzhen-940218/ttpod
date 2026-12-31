@@ -29,7 +29,7 @@ public class MediaScanActivity extends SlidingClosableActivity {
                 MediaScanActivity.this.startActivityForResult(intent, 0);
             } else if (id == R.id.button_mediascan_wifi) {
                 //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_SCAN_MUSCI_WIFI, SPage.PAGE_NONE, SPage.PAGE_SCAN_MUSIC_UPLOAD_WIFI);
-                EntryUtils.m8301a(MediaScanActivity.this, 2);
+                EntryUtils.launchWifiMediaScan(MediaScanActivity.this, 2);
             } else if (id == R.id.button_mediascan_setting) {
                 //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_SCAN_MUSCI_SETTING, SPage.PAGE_NONE, SPage.PAGE_SCAN_MUSIC_SETTING);
                 MediaScanActivity.this.startActivityForResult(new Intent(MediaScanActivity.this, MediaScanSettingActivity.class), 1);

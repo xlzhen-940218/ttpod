@@ -99,7 +99,7 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
 
     @Override // android.widget.AbsListView.OnScrollListener
     public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-        if (ListViewUtils.m8262b(i, i2, i3) && this.mLoadStatus == EnumC1567a.IDLE && getDataCount() > 0) {
+        if (ListViewUtils.isNearBottom(i, i2, i3) && this.mLoadStatus == EnumC1567a.IDLE && getDataCount() > 0) {
             onRequestNextPage();
         }
     }
@@ -119,22 +119,22 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
         super.onDestroyView();
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mFooter != null) {
             this.mFooter.onThemeLoaded();
         }
-        ThemeManager.m3269a(this.mProxy.m5427a(), "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mProxy.m5427a(), "BackgroundMaskColor");
         StateView m5423b = this.mProxy.m5423b();
         if (m5423b != null) {
             m5423b.onThemeLoaded();
         }
         DragUpdateListView dragUpdateListView = (DragUpdateListView) this.mProxy.m5427a();
         if (dragUpdateListView != null) {
-            ColorStateList m3254c = ThemeManager.m3254c(ThemeElement.COMMON_CONTENT_TEXT);
-            if (m3254c != null) {
-                dragUpdateListView.setLoadingTitleColor(m3254c);
+            ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
+            if (getColorStateList != null) {
+                dragUpdateListView.setLoadingTitleColor(getColorStateList);
             }
             refreshListViewTheme();
         }
@@ -177,18 +177,18 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
     public List<MediaItem> convertMediaList(List<OnlineMediaItem> list) {
         ArrayList arrayList = new ArrayList();
         for (OnlineMediaItem onlineMediaItem : list) {
-            arrayList.add(MediaItemUtils.m4716a(onlineMediaItem));
+            arrayList.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
         }
         return arrayList;
     }
 
     public void requestPlayMediaView(final RecommendPost recommendPost) {
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<List<Long>, List<MediaItem>>(getPlaySongId(recommendPost)) { // from class: com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment.5
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<List<Long>, List<MediaItem>>(getPlaySongId(recommendPost)) { // from class: com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment.5
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public List<MediaItem> inBackground(List<Long> list) {
-                return RecommendPostListFragment.this.convertMediaList(OnlineMediaItemAPI.m8867a(list).execute().getDataList());
+                return RecommendPostListFragment.this.convertMediaList(OnlineMediaItemAPI.getDownloadSongs(list).execute().getDataList());
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
@@ -202,8 +202,8 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
 
     public void playMediaList(List<MediaItem> list, long j) {
         if (!list.isEmpty()) {
-            OnlineMediaUtils.m4673a(list, OnlinePlayingGroupUtils.m6908c(String.valueOf(j)), j);
-            Preferences.m3018a(PlayMode.REPEAT);
+            OnlineMediaUtils.playMediaListWithTargetSong(list, OnlinePlayingGroupUtils.m6908c(String.valueOf(j)), j);
+            Preferences.setPlayMode(PlayMode.REPEAT);
         }
     }
 
@@ -233,9 +233,9 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void handleResult(List<RecommendPost> list, Extra extra, int i) {
-        if (ListUtils.m4718a(list) && EnumC1567a.NEXT_PAGE == getLoadStatus()) {
+        if (ListUtils.isEmpty(list) && EnumC1567a.NEXT_PAGE == getLoadStatus()) {
             updateFooterView(i == -1 ? StateView.EnumC2248b.FAILED : StateView.EnumC2248b.NO_DATA);
-        } else if (ListUtils.m4718a(list)) {
+        } else if (ListUtils.isEmpty(list)) {
             setLoadingState(StateView.EnumC2248b.FAILED);
         } else {
             setLoadingState(StateView.EnumC2248b.SUCCESS);
@@ -261,9 +261,9 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
 
     private void handleExtra(Extra extra) {
         if (extra != null) {
-            this.mPager.m4665b(extra.m8556b());
-            this.mPager.m4660e();
-            if (!this.mPager.m4657h()) {
+            this.mPager.setTotalPages(extra.getAllPage());
+            this.mPager.incrementPage();
+            if (!this.mPager.hasMorePages()) {
                 updateFooterView(StateView.EnumC2248b.NO_DATA);
             }
         }
@@ -280,9 +280,9 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (this.mAdapter != null) {
-            int m8266a = ListViewUtils.m8266a(((ListView) adapterView).getHeaderViewsCount(), i, getDataCount());
-            RecommendPost item = this.mAdapter.getItem(m8266a);
-            startPostDetailStatistic(item.getId(), m8266a);
+            int getDataPosition = ListViewUtils.getDataPosition(((ListView) adapterView).getHeaderViewsCount(), i, getDataCount());
+            RecommendPost item = this.mAdapter.getItem(getDataPosition);
+            startPostDetailStatistic(item.getId(), getDataPosition);
             this.mAdapter.setData(item);
             launchFragment(SubPostDetailFragment.createById(item.getId(), getClass().getSimpleName()));
         }

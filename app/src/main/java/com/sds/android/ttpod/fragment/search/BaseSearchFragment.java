@@ -44,9 +44,9 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
     private AdapterView.OnItemClickListener mOnItemClickListener = new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.search.BaseSearchFragment.1
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-            int m8266a = ListViewUtils.m8266a(BaseSearchFragment.this.mListView.getHeaderViewsCount(), i, BaseSearchFragment.this.mAdapter.getCount());
-            if (m8266a > -1) {
-                BaseSearchFragment.this.performOnItemClick(m8266a);
+            int getDataPosition = ListViewUtils.getDataPosition(BaseSearchFragment.this.mListView.getHeaderViewsCount(), i, BaseSearchFragment.this.mAdapter.getCount());
+            if (getDataPosition > -1) {
+                BaseSearchFragment.this.performOnItemClick(getDataPosition);
             }
         }
     };
@@ -57,11 +57,11 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
 
         @Override // android.widget.AbsListView.OnScrollListener
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-            if (ListViewUtils.m8262b(i, i2, i3) && !BaseSearchFragment.this.mIsLoading) {
-                if (BaseSearchFragment.this.mPager.m4669a() >= BaseSearchFragment.this.mPager.m4658g()) {
+            if (ListViewUtils.isNearBottom(i, i2, i3) && !BaseSearchFragment.this.mIsLoading) {
+                if (BaseSearchFragment.this.mPager.getCurrentPage() >= BaseSearchFragment.this.mPager.getLastPage()) {
                     BaseSearchFragment.this.showLastPageFooterText();
                 } else if (!BaseSearchFragment.this.mIsErrorNotFirstPage) {
-                    BaseSearchFragment.this.requestData(BaseSearchFragment.this.mPager.m4662d());
+                    BaseSearchFragment.this.requestData(BaseSearchFragment.this.mPager.getNextPage());
                 } else {
                     BaseSearchFragment.this.showNotFirstPageError();
                 }
@@ -86,7 +86,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
             this.mIsLoading = true;
             this.mFooterView.m1877a();
             search(this.mWord, i, 10);
-            this.mPager.m4663c(i);
+            this.mPager.setCurrentPage(i);
         }
     }
 
@@ -96,7 +96,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.search.BaseSearchFragment.3
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    BaseSearchFragment.this.requestData(BaseSearchFragment.this.mPager.m4662d());
+                    BaseSearchFragment.this.requestData(BaseSearchFragment.this.mPager.getNextPage());
                 }
             });
         }
@@ -104,9 +104,9 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void onLoadNextPageError() {
-        if (this.mPager.m4669a() > 1) {
+        if (this.mPager.getCurrentPage() > 1) {
             this.mIsErrorNotFirstPage = true;
-            this.mPager.m4663c(this.mPager.m4669a() - 1);
+            this.mPager.setCurrentPage(this.mPager.getCurrentPage() - 1);
             showNotFirstPageError();
             return;
         }
@@ -133,7 +133,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
             this.mListView.setAdapter((ListAdapter) this.mAdapter);
             this.mListView.setOnItemClickListener(this.mOnItemClickListener);
             this.mListView.setOnScrollListener(this.mOnScrollListener);
-            this.mPager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+            this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
             this.mStateView.setNodataView(createEmptyView(layoutInflater));
             ((DragUpdateListView) this.mListView).setEnableDragUpdate(false);
         }
@@ -145,16 +145,16 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
         return layoutInflater.inflate(R.layout.search_result_nodata, (ViewGroup) null);
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mStateView != null) {
             this.mStateView.onThemeLoaded();
         }
-        ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.mFooterView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mFooterView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SONG_LIST_ITEM_TEXT);
         this.mAdapter.notifyDataSetChanged();
     }
 
@@ -163,7 +163,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
         this.mUserInput = str2;
         if (!StringUtils.isEmpty(str)) {
             this.mPager = new Pager();
-            this.mPager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+            this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
             this.mStateView.setState(StateView.EnumC2248b.LOADING);
             search(str, 1, 10);
         }

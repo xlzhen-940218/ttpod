@@ -84,23 +84,23 @@ public class PlayerMediaListFragment extends PlayingFragment {
         c1669a.m5450b().setText(mediaItem.getTitle());
         c1669a.m5449c().setText(mediaItem.getArtist());
         c1669a.m5451a(StringUtils.equals(this.mGroupID, Preferences.getLocalGroupId()) && StringUtils.equals(Preferences.getMediaId(), mediaItem.getID()), this.mPlayStatus);
-        c1669a.m3250a(ThemeUtils.m8163b());
+        c1669a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeUtils.m8178a(this.mListView, ThemeElement.PLAYER_MUSIC_LIST_SEPARATOR, ThemeElement.COMMON_SEPARATOR);
-        ThemeUtils.m8162b(this.mFailedView);
+        ThemeUtils.bindViewWithFallback(this.mListView, ThemeElement.PLAYER_MUSIC_LIST_SEPARATOR, ThemeElement.COMMON_SEPARATOR);
+        ThemeUtils.applyPlayerMusicListTheme(this.mFailedView);
     }
 
     public void scrollToPlayingRow() {
-        selectRow(SupportFactory.getInstance(BaseApplication.getApplication()).m2458r());
+        selectRow(SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentPlayIndex());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.list.PlayerMediaListFragment$a */
     /* loaded from: classes.dex */
-    public class C1669a extends ThemeManager.AbstractC2018a {
+    public class C1669a extends ThemeManager.ThemeObserver {
 
         /* renamed from: b */
         private View f5408b;
@@ -136,15 +136,15 @@ public class PlayerMediaListFragment extends PlayingFragment {
             this.f5408b.setSelected(z);
             if (z) {
                 this.f5411e.setVisibility(View.VISIBLE);
-                AnimationDrawable m8158e = ThemeUtils.m8158e();
-                if (m8158e.getNumberOfFrames() == 0) {
-                    m8158e = (AnimationDrawable) PlayerMediaListFragment.this.getResources().getDrawable(R.drawable.xml_spectrum_animation);
+                AnimationDrawable createSpectrumAnimationDrawable = ThemeUtils.createSpectrumAnimationDrawable();
+                if (createSpectrumAnimationDrawable.getNumberOfFrames() == 0) {
+                    createSpectrumAnimationDrawable = (AnimationDrawable) PlayerMediaListFragment.this.getResources().getDrawable(R.drawable.xml_spectrum_animation);
                     int dimensionPixelSize = PlayerMediaListFragment.this.getResources().getDimensionPixelSize(R.dimen.spectrum_padding);
                     this.f5411e.setPadding(dimensionPixelSize, dimensionPixelSize, dimensionPixelSize, dimensionPixelSize);
                 } else {
                     this.f5411e.setPadding(0, 0, 0, 0);
                 }
-                this.f5411e.setAnimationDrawable(m8158e);
+                this.f5411e.setAnimationDrawable(createSpectrumAnimationDrawable);
                 boolean z2 = playStatus == PlayStatus.STATUS_PLAYING;
                 this.f5411e.startAnim();
                 if (!z2) {
@@ -157,12 +157,12 @@ public class PlayerMediaListFragment extends PlayingFragment {
             this.f5411e.stopAnim();
         }
 
-        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.AbstractC2018a
+        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
-        public void mo3251a() {
-            ThemeManager.m3269a(this.f5408b, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND);
-            ThemeManager.m3269a(this.f5409c, ThemeElement.PLAYER_MUSIC_LIST_TEXT);
-            ThemeManager.m3269a(this.f5410d, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT);
+        public void onThemeLoaded() {
+            ThemeManager.applyTheme(this.f5408b, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND);
+            ThemeManager.applyTheme(this.f5409c, ThemeElement.PLAYER_MUSIC_LIST_TEXT);
+            ThemeManager.applyTheme(this.f5410d, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT);
         }
     }
 }

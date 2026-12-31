@@ -62,11 +62,11 @@ public class SkinCache extends SkinReader {
     private int type;
 
     public SkinCache(String str) {
-        m3592a(str);
+        setSkinPath(str);
     }
 
     /* renamed from: a */
-    public void m3592a(String str) {
+    public void setSkinPath(String str) {
         if (!TextUtils.equals(str, this.path)) {
             clear();
             this.path = str;
@@ -83,12 +83,12 @@ public class SkinCache extends SkinReader {
                 this.type = 0;
                 this.name = str;
             }
-            m3578m();
+            initPackHandle();
         }
     }
 
     /* renamed from: m */
-    private void m3578m() {
+    private void initPackHandle() {
         if (this.type == 0) {
             this.lastModified = new File(this.name).lastModified();
         }
@@ -151,7 +151,7 @@ public class SkinCache extends SkinReader {
     /* renamed from: a */
     public final DrawableCreator getStateListDrawableCreator(SBitmap sBitmap) {
         if (sBitmap != null) {
-            if (sBitmap.m3816i()) {
+            if (sBitmap.hasImageData()) {
                 StateListDrawableCreator stateListDrawableCreator = new StateListDrawableCreator();
                 stateListDrawableCreator.addStateDrawableCreator(ViewWrapper.PRESSED_ENABLED_STATE_SET, getDrawableCreator(sBitmap.getPressed()));
                 stateListDrawableCreator.addStateDrawableCreator(ViewWrapper.ENABLED_STATE_SET, getDrawableCreator(sBitmap.getEnabled()));
@@ -195,7 +195,7 @@ public class SkinCache extends SkinReader {
                     TextUtils.SimpleStringSplitter simpleStringSplitter = new TextUtils.SimpleStringSplitter(',');
                     simpleStringSplitter.setString(str2);
                     if (simpleStringSplitter.hasNext()) {
-                        bitmapDrawableCreator.m3759a(ValueParser.parseInt(simpleStringSplitter.next(), -1), simpleStringSplitter.hasNext() ? ValueParser.parseInt(simpleStringSplitter.next(), -1) : -1);
+                        bitmapDrawableCreator.setTargetSize(ValueParser.parseInt(simpleStringSplitter.next(), -1), simpleStringSplitter.hasNext() ? ValueParser.parseInt(simpleStringSplitter.next(), -1) : -1);
                     }
                 }
                 colorDrawableCreator = bitmapDrawableCreator;
@@ -290,26 +290,26 @@ public class SkinCache extends SkinReader {
     }
 
     /* renamed from: f */
-    public SSkinInfo m3582f() {
+    public SSkinInfo getSkinInfo() {
         return this.serializableSkin == null ? this.f6650g : this.serializableSkin.cloneSSKinInfo();
     }
 
     /* renamed from: g */
-    public boolean m3581g() {
+    public boolean isValidSkin() {
         if (this.name == null || TextUtils.isEmpty(this.name)) {
-            this.name = (String) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_SKIN_PROTOCOL_PATH, new Object[0]), String.class);
+            this.name = (String) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_SKIN_PROTOCOL_PATH, new Object[0]), String.class);
         }
-        return this.type == 0 ? m3526e(this.name) : m3530a(m3533a(this.type, this.name));
+        return this.type == 0 ? openSkinFile(this.name) : openStream(openResourceStream(this.type, this.name));
     }
 
     /* renamed from: h */
-    public void m3580h() {
-        if (m3581g()) {
-            BufferedReader k = m3524k();
+    public void loadSkinInfoIfNeeded() {
+        if (isValidSkin()) {
+            BufferedReader k = openXmlReader();
             try {
                 if (k != null) {
                     try {
-                        this.serializableSkin = SerializableSkin.m3845a(getPath(), getLastModified(), k, 65552);
+                        this.serializableSkin = SerializableSkin.parse(getPath(), getLastModified(), k, 65552);
                     } catch (Exception e) {
                         e.printStackTrace();
                         try {
@@ -347,12 +347,12 @@ public class SkinCache extends SkinReader {
     /* renamed from: a */
     public Drawable getBackground(Context context) {
         Drawable bitmapDrawable;
-        if (!m3581g()) {
+        if (!isValidSkin()) {
             return null;
         }
         Bitmap m3586c = loadTskBitmap("/background.jpg");
         if (m3586c == null) {
-            bitmapDrawable = getSerializableSkin().m3851a(context, this, 0);
+            bitmapDrawable = getSerializableSkin().getBackgroundDrawable(context, this, 0);
         } else {
             bitmapDrawable = new BitmapDrawable(m3586c);
         }
@@ -361,12 +361,12 @@ public class SkinCache extends SkinReader {
     }
 
     /* renamed from: b */
-    public Drawable m3589b(Context context) {
-        if (!m3581g()) {
+    public Drawable loadBackgroundDrawable(Context context) {
+        if (!isValidSkin()) {
             return null;
         }
-        Drawable m3851a = getSerializableSkin().m3851a(context, this, 0);
+        Drawable getBackgroundDrawable = getSerializableSkin().getBackgroundDrawable(context, this, 0);
         handleClose();
-        return m3851a;
+        return getBackgroundDrawable;
     }
 }

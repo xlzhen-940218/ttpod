@@ -19,7 +19,7 @@ final class SplashInfoParser {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static SplashInfoParser m4014a(SplashDataResult splashDataResult) {
+    public static SplashInfoParser parse(SplashDataResult splashDataResult) {
         if (splashDataResult == null) {
             return null;
         }
@@ -28,7 +28,7 @@ final class SplashInfoParser {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public int m4015a() {
+    public int getVersion() {
         if (this.f6285a != null) {
             return this.f6285a.getVersion();
         }
@@ -37,11 +37,11 @@ final class SplashInfoParser {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public SplashItem m4013b() {
-        List<SplashItem> m4012c = m4012c();
-        if (m4012c != null) {
+    public SplashItem getActiveSplashItem() {
+        List<SplashItem> getSplashItems = getSplashItems();
+        if (getSplashItems != null) {
             int seconds = (int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
-            for (SplashItem splashItem : m4012c) {
+            for (SplashItem splashItem : getSplashItems) {
                 if (splashItem.isContain(seconds)) {
                     return splashItem;
                 }
@@ -52,7 +52,7 @@ final class SplashInfoParser {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public List<SplashItem> m4012c() {
+    public List<SplashItem> getSplashItems() {
         if (this.f6285a == null || !this.f6285a.isSuccess() || this.f6285a.isDataListEmpty()) {
             return null;
         }

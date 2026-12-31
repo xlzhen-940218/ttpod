@@ -59,18 +59,18 @@ public abstract class ActionBarThemeListFragment extends OnlineThemeFragment {
         map.put(CommandID.APP_THEME_CHANGED, ReflectUtils.loadMethod(getClass(), "onThemeLoaded", new Class[0]));
     }
 
-    @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mActionBarController.onThemeLoaded();
-        ThemeManager.m3260b(this.mRootView, ThemeUtils.m8182a());
+        ThemeManager.setClippedBackground(this.mRootView, ThemeUtils.getBackgroundDrawable());
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     public void updateBackground(Drawable drawable) {
         super.updateBackground(drawable);
         if (drawable != null) {
-            ThemeManager.m3260b(getRootView(), drawable);
+            ThemeManager.setClippedBackground(getRootView(), drawable);
         }
     }
 

@@ -27,7 +27,7 @@ public class SkinReader {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public boolean m3530a(InputStream inputStream) {
+    public boolean openStream(InputStream inputStream) {
         boolean z = this.packHandle == null;
         if (this.packHandle == null) {
             this.packHandle = new PackHandleProxy();
@@ -35,14 +35,14 @@ public class SkinReader {
         try {
             this.packHandle.initTskPackHandle(inputStream, z);
         } catch (Exception e) {
-            m3528b(inputStream);
+            closeStream(inputStream);
         }
         return this.packHandle != null && this.packHandle.streamNotNull();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: e */
-    public boolean m3526e(String str) {
+    public boolean openSkinFile(String str) {
         if (this.packHandle == null) {
             this.packHandle = new PackHandleProxy();
         }
@@ -55,7 +55,7 @@ public class SkinReader {
     }
 
     /* renamed from: b */
-    private void m3528b(InputStream inputStream) {
+    private void closeStream(InputStream inputStream) {
         if (inputStream != null) {
             try {
                 inputStream.close();
@@ -78,20 +78,20 @@ public class SkinReader {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: k */
-    public BufferedReader m3524k() {
-        byte[] m3523l = m3523l();
-        if (m3523l != null) {
-            return new BufferedReader(new CodeIdentifyInputStreamReader(new ByteArrayInputStream(m3523l)));
+    public BufferedReader openXmlReader() {
+        byte[] readXmlBytes = readXmlBytes();
+        if (readXmlBytes != null) {
+            return new BufferedReader(new CodeIdentifyInputStreamReader(new ByteArrayInputStream(readXmlBytes)));
         }
         return null;
     }
 
     /* renamed from: l */
-    protected byte[] m3523l() {
+    protected byte[] readXmlBytes() {
         byte[] bArr;
         IOException e;
         bArr = null;
-        for (String str : m3529a(File.separatorChar + "skin")) {
+        for (String str : getDpiCandidatePaths(File.separatorChar + "skin")) {
             try {
                 bArr = this.packHandle.loadTskResource(str);
                 if (bArr != null) {
@@ -107,27 +107,27 @@ public class SkinReader {
     }
 
     /* renamed from: a */
-    private String[] m3529a(String str) {
+    private String[] getDpiCandidatePaths(String str) {
         String m7221g = DisplayUtils.getDpiName();
         return new String[]{str + DisplayUtils.getWidth() + "x" + DisplayUtils.getHeight() + ".xml", str + DisplayUtils.getDensityDpi() + ".xml", str + m7221g + ".xml", File.separatorChar + m7221g + File.separatorChar + "skin.xml", File.separatorChar + "skin.xml"};
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public InputStream m3533a(int i, String str) {
+    public InputStream openResourceStream(int i, String str) {
         BaseApplication application = BaseApplication.getApplication();
         switch (i) {
             case 1:
                 return openSkin(application.getAssets(), str);
             case 2:
-                return m3532a(application, str);
+                return openApkAssetStream(application, str);
             default:
-                return m3527b(str);
+                return openFileStream(str);
         }
     }
 
     /* renamed from: a */
-    private InputStream m3532a(Context context, String str) {
+    private InputStream openApkAssetStream(Context context, String str) {
         Resources resourcesForApplication;
         PackageManager packageManager = context.getPackageManager();
         if (packageManager != null) {
@@ -157,7 +157,7 @@ public class SkinReader {
     }
 
     /* renamed from: b */
-    private InputStream m3527b(String str) {
+    private InputStream openFileStream(String str) {
         try {
             return new RandomAccessFileInputStream(str, "r");
         } catch (FileNotFoundException e) {

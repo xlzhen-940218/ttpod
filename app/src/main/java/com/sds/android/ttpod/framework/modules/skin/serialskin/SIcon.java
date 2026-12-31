@@ -43,20 +43,20 @@ public class SIcon extends SImage<Icon> {
             Resources resources = context.getResources();
             DrawableCreator m3594a = skinCache.getStateListDrawableCreator(this.icon);
             if (this.stateNum > 1 && m3594a != null && (m3594a instanceof BitmapDrawableCreator)) {
-                Bitmap m3761a = ((BitmapDrawableCreator) m3594a).m3761a();
-                if (m3761a != null) {
-                    BitmapDrawable bitmapDrawable = new BitmapDrawable(resources, m3761a);
+                Bitmap getBitmap = ((BitmapDrawableCreator) m3594a).getBitmap();
+                if (getBitmap != null) {
+                    BitmapDrawable bitmapDrawable = new BitmapDrawable(resources, getBitmap);
                     int intrinsicWidth = bitmapDrawable.getIntrinsicWidth() / this.stateNum;
                     int intrinsicHeight = bitmapDrawable.getIntrinsicHeight();
                     int i = 0;
                     for (int i2 = 0; i2 < this.stateNum; i2++) {
                         int i3 = i + intrinsicWidth;
-                        icon.m3488a(new ClipBitmapDrawable(resources, m3761a, i, 0, i3, intrinsicHeight));
+                        icon.addStateDrawable(new ClipBitmapDrawable(resources, getBitmap, i, 0, i3, intrinsicHeight));
                         i = i3;
                     }
                 }
             } else {
-                icon.m3488a(skinCache.getDrawable(resources, this.icon));
+                icon.addStateDrawable(skinCache.getDrawable(resources, this.icon));
             }
         }
         icon.setScaleType(getScaleType(this.scaleType));

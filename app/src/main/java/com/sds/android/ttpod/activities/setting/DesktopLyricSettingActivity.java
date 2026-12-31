@@ -27,11 +27,11 @@ public class DesktopLyricSettingActivity extends SlidingClosableActivity {
             }
             switch (actionItem.m7005e()) {
                 case 0:
-                    Preferences.m2879g(z);
+                    Preferences.setShowDesktopLyricEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_DESTOP_LYRIC, z);
                     return;
                 case 1:
-                    Preferences.m2810z(z);
+                    Preferences.setMiniLyricLockedEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_DESTOP_LYRIC_LOCK_SELECT, z);
                     return;
                 default:
@@ -54,7 +54,7 @@ public class DesktopLyricSettingActivity extends SlidingClosableActivity {
     }
 
     private SettingCard buildDesktopLyricSettingCard() {
-        SettingCard settingCard = new SettingCard(this, new SettingItem[]{new CheckableSettingItem(0, 0, R.string.show_desktop_lyric, 0, 0, Preferences.m2838r()), new CheckableSettingItem(1, 0, R.string.minilyric_lock_desktop_lyric, 0, 0, Preferences.m2980aa())}, R.string.setting_desktop_lyric, this.mOnItemClickListener);
+        SettingCard settingCard = new SettingCard(this, new SettingItem[]{new CheckableSettingItem(0, 0, R.string.show_desktop_lyric, 0, 0, Preferences.isShowDesktopLyricEnabled()), new CheckableSettingItem(1, 0, R.string.minilyric_lock_desktop_lyric, 0, 0, Preferences.isMiniLyricLockedEnabled())}, R.string.setting_desktop_lyric, this.mOnItemClickListener);
         settingCard.m6995a(false);
         return settingCard;
     }

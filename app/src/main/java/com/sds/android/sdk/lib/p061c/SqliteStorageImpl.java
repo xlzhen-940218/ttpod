@@ -14,85 +14,68 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* renamed from: com.sds.android.sdk.lib.c.c */
-/* loaded from: classes.dex */
 public class SqliteStorageImpl extends SqliteStorage {
 
-    /* renamed from: a */
-    private Map<String, EntityDescriptor> f2380a = new HashMap();
+    private Map<String, EntityDescriptor> entityDescriptors = new HashMap<>();
 
-    /* renamed from: b */
     private Context context;
 
-    /* renamed from: c */
-    private String f2382c;
+    private String dbName;
 
-    /* renamed from: d */
-    private int f2383d;
+    private int dbVersion;
 
-    /* renamed from: e */
-    private InterfaceC0592a f2384e;
+    private OnUpgradeListener upgradeListener;
 
-    /* renamed from: f */
-    private SQLiteDatabase f2385f;
+    private SQLiteDatabase database;
 
-    /* compiled from: SqliteStorageImpl.java */
-    /* renamed from: com.sds.android.sdk.lib.c.c$a */
-    /* loaded from: classes.dex */
-    public interface InterfaceC0592a {
-        /* renamed from: a */
-        void mo3116a(int i, int i2);
+    public interface OnUpgradeListener {
+        void onUpgrade(int oldVersion, int newVersion);
     }
 
-    /* renamed from: a */
-    public void m8596a(Class cls) {
-        if (!this.f2380a.containsValue(cls)) {
+    public void registerEntity(Class entityClass) {
+        if (!this.entityDescriptors.containsValue(entityClass)) {
             try {
-                EntityDescriptor entityDescriptor = new EntityDescriptor(cls);
-                if (!entityDescriptor.m8660a(this.f2383d)) {
+                EntityDescriptor entityDescriptor = new EntityDescriptor(entityClass);
+                if (!entityDescriptor.isVersionCompatible(this.dbVersion)) {
                     throw new RuntimeException("SqliteStroageImpl Field version must be less than current database version !!");
                 }
-                this.f2380a.put(cls.getSimpleName(), entityDescriptor);
+                this.entityDescriptors.put(entityClass.getSimpleName(), entityDescriptor);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
         }
     }
 
-    /* renamed from: a */
-    private EntityDescriptor m8592a(String str) {
-        if (this.f2380a.containsKey(str)) {
-            return this.f2380a.get(str);
+    private EntityDescriptor getEntityDescriptor(String className) {
+        if (this.entityDescriptors.containsKey(className)) {
+            return this.entityDescriptors.get(className);
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: c */
-    public SQLiteDatabase m8588c() {
-        SQLiteDatabase sQLiteDatabase;
+    private SQLiteDatabase getWritableDatabase() {
+        SQLiteDatabase db;
         synchronized (this.context) {
-            if (this.f2385f == null) {
-                this.f2385f = new C0593b(this.context).getWritableDatabase();
+            if (this.database == null) {
+                this.database = new DatabaseHelper(this.context).getWritableDatabase();
             }
-            sQLiteDatabase = this.f2385f;
+            db = this.database;
         }
-        return sQLiteDatabase;
+        return db;
     }
 
-    public SqliteStorageImpl(Context context, String str, int i, InterfaceC0592a interfaceC0592a) {
+    public SqliteStorageImpl(Context context, String dbName, int dbVersion, OnUpgradeListener upgradeListener) {
         this.context = context;
-        this.f2382c = str;
-        this.f2383d = i;
-        this.f2384e = interfaceC0592a;
+        this.dbName = dbName;
+        this.dbVersion = dbVersion;
+        this.upgradeListener = upgradeListener;
     }
 
-    /* renamed from: a */
-    public void m8599a() {
-        Thread thread = new Thread(new Runnable() { // from class: com.sds.android.sdk.lib.c.c.1
-            @Override // java.lang.Runnable
+    public void initAsync() {
+        Thread thread = new Thread(new Runnable() {
+            @Override
             public void run() {
-                SqliteStorageImpl.this.m8588c();
+                SqliteStorageImpl.this.getWritableDatabase();
             }
         });
         thread.setDaemon(true);
@@ -100,107 +83,62 @@ public class SqliteStorageImpl extends SqliteStorage {
         thread.start();
     }
 
-    /* renamed from: b */
-    public boolean m8591b() {
-        return m8588c().isOpen();
+    public boolean isOpen() {
+        return getWritableDatabase().isOpen();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0076  */
-    /* renamed from: a */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public <Entity> List<Entity> m8593a(Entity entity, boolean z) {
-        EntityDescriptor m8592a;
-        Cursor cursor;
-        Cursor cursor2;
-        Exception e;
-        Throwable th;
-        if (m8591b() && (m8592a = m8592a(entity.getClass().getSimpleName())) != null) {
-            String m8661a = m8592a.m8661a();
+    public <Entity> List<Entity> query(Entity condition, boolean distinct) {
+        EntityDescriptor descriptor;
+        Cursor cursor = null;
+        if (isOpen() && (descriptor = getEntityDescriptor(condition.getClass().getSimpleName())) != null) {
+            String tableName = descriptor.getTableName();
             try {
-                Map.Entry<String, String[]> m8598a = m8598a(m8592a, (Object) entity);
-                cursor = m8588c().query(z, m8661a, null, m8598a.getKey(), m8598a.getValue(), null, null, null, null);
-                try {
-                    ArrayList arrayList = new ArrayList();
-                    if (cursor == null || !cursor.moveToFirst()) {
-                        if (cursor != null) {
-                            cursor.close();
-                            return arrayList;
-                        }
-                        return arrayList;
-                    }
-                    do {
-                        try {
-                            arrayList.add(m8592a.m8657a(cursor));
-                        } catch (InstantiationException e1) {
-                            e1.printStackTrace();
-                        }
-                    } while (cursor.moveToNext());
-                    if (cursor != null) {
-                        cursor.close();
-                        return arrayList;
-                    }
-                    return arrayList;
-                } catch (Exception e2) {
-                    e = e2;
-                    cursor2 = cursor;
-                    try {
-                        e.printStackTrace();
-                        if (cursor2 != null) {
-                            cursor2.close();
-                        }
-                        return null;
-                    } catch (Throwable th1) {
-                        th = th1;
-                        cursor = cursor2;
-                        if (cursor != null) {
-                            cursor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (cursor != null) {
-                    }
-                    throw th;
+                Map.Entry<String, String[]> whereClause = buildWhereClause(descriptor, condition);
+                cursor = getWritableDatabase().query(distinct, tableName, null, whereClause.getKey(), whereClause.getValue(), null, null, null, null);
+                ArrayList<Entity> results = new ArrayList<>();
+                if (cursor == null || !cursor.moveToFirst()) {
+                    return results;
                 }
-            } catch (Exception e3) {
-                e = e3;
-                cursor2 = null;
-            } catch (Throwable th3) {
-                th = th3;
-                cursor = null;
+                do {
+                    try {
+                        results.add((Entity) descriptor.fromCursor(cursor));
+                    } catch (InstantiationException e) {
+                        e.printStackTrace();
+                    }
+                } while (cursor.moveToNext());
+                return results;
+            } catch (Exception e) {
+                e.printStackTrace();
+                return null;
+            } finally {
+                if (cursor != null) {
+                    cursor.close();
+                }
             }
         }
         return null;
     }
 
-    /* renamed from: a */
-    public <Entity> long m8595a(Entity entity) {
-        EntityDescriptor m8592a;
-        if (m8591b() && (m8592a = m8592a(entity.getClass().getSimpleName())) != null) {
+    public <Entity> long insert(Entity entity) {
+        EntityDescriptor descriptor;
+        if (isOpen() && (descriptor = getEntityDescriptor(entity.getClass().getSimpleName())) != null) {
             try {
-                return m8588c().insertOrThrow(m8592a.m8661a(), null, m8592a.m8653a((Object) entity, false));
-            } catch (SQLException e) {
+                return getWritableDatabase().insertOrThrow(descriptor.getTableName(), null, descriptor.toContentValues(entity, false));
+            } catch (SQLException | ClassNotFoundException e) {
                 e.printStackTrace();
-                return -1L;
-            } catch (ClassNotFoundException e2) {
-                e2.printStackTrace();
                 return -1L;
             }
         }
         return -1L;
     }
 
-    /* renamed from: a */
-    public <Entity> long m8594a(Entity entity, Entity entity2) {
-        EntityDescriptor m8592a;
-        if (m8591b() && entity.getClass() == entity2.getClass() && (m8592a = m8592a(entity.getClass().getSimpleName())) != null) {
-            String m8661a = m8592a.m8661a();
+    public <Entity> long update(Entity entity, Entity condition) {
+        EntityDescriptor descriptor;
+        if (isOpen() && entity.getClass() == condition.getClass() && (descriptor = getEntityDescriptor(entity.getClass().getSimpleName())) != null) {
+            String tableName = descriptor.getTableName();
             try {
-                Map.Entry<String, String[]> m8598a = m8598a(m8592a, (Object) entity2);
-                return m8588c().update(m8661a, m8592a.m8653a((Object) entity, false), m8598a.getKey(), m8598a.getValue());
+                Map.Entry<String, String[]> whereClause = buildWhereClause(descriptor, condition);
+                return getWritableDatabase().update(tableName, descriptor.toContentValues(entity, false), whereClause.getKey(), whereClause.getValue());
             } catch (Exception e) {
                 e.printStackTrace();
                 return -1L;
@@ -209,14 +147,13 @@ public class SqliteStorageImpl extends SqliteStorage {
         return -1L;
     }
 
-    /* renamed from: b */
-    public <Entity> long m8589b(Entity entity) {
-        EntityDescriptor m8592a;
-        if (m8591b() && (m8592a = m8592a(entity.getClass().getSimpleName())) != null) {
-            String m8661a = m8592a.m8661a();
+    public <Entity> long delete(Entity condition) {
+        EntityDescriptor descriptor;
+        if (isOpen() && (descriptor = getEntityDescriptor(condition.getClass().getSimpleName())) != null) {
+            String tableName = descriptor.getTableName();
             try {
-                Map.Entry<String, String[]> m8598a = m8598a(m8592a, (Object) entity);
-                return m8588c().delete(m8661a, m8598a.getKey(), m8598a.getValue());
+                Map.Entry<String, String[]> whereClause = buildWhereClause(descriptor, condition);
+                return getWritableDatabase().delete(tableName, whereClause.getKey(), whereClause.getValue());
             } catch (ClassNotFoundException e) {
                 e.printStackTrace();
                 return -1L;
@@ -225,95 +162,81 @@ public class SqliteStorageImpl extends SqliteStorage {
         return -1L;
     }
 
-    /* renamed from: a */
-    private static Map.Entry<String, String[]> m8598a(EntityDescriptor entityDescriptor, Object obj) throws ClassNotFoundException {
-        int i;
-        ContentValues m8653a = entityDescriptor.m8653a(obj, false);
-        if (m8653a.size() <= 0) {
+    private static Map.Entry<String, String[]> buildWhereClause(EntityDescriptor entityDescriptor, Object condition) throws ClassNotFoundException {
+        ContentValues values = entityDescriptor.toContentValues(condition, false);
+        if (values.size() <= 0) {
             return new Pair(null, null);
         }
-        String[] strArr = new String[m8653a.size()];
-        int i2 = 0;
-        String str = "";
-        for (Map.Entry<String, Object> entry : m8653a.valueSet()) {
+        String[] selectionArgs = new String[values.size()];
+        int index = 0;
+        StringBuilder selection = new StringBuilder();
+        for (Map.Entry<String, Object> entry : values.valueSet()) {
             Object value = entry.getValue();
             if (value instanceof Boolean) {
-                int i3 = i2 + 1;
-                strArr[i2] = ((Boolean) value).booleanValue() ? "1" : "0";
-                i = i3;
+                selectionArgs[index++] = ((Boolean) value).booleanValue() ? "1" : "0";
             } else {
-                i = i2 + 1;
-                strArr[i2] = entry.getValue().toString();
+                selectionArgs[index++] = value.toString();
             }
-            String str2 = str + entry.getKey() + "=? ";
-            if (i < m8653a.size()) {
-                str2 = str2 + "AND ";
+            selection.append(entry.getKey()).append("=? ");
+            if (index < values.size()) {
+                selection.append("AND ");
             }
-            i2 = i;
-            str = str2;
         }
-        return new Pair(str, strArr);
+        return new Pair(selection.toString(), selectionArgs);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SqliteStorageImpl.java */
-    /* renamed from: com.sds.android.sdk.lib.c.c$b */
-    /* loaded from: classes.dex */
-    public class C0593b extends SQLiteOpenHelper {
-        public C0593b(Context context) {
-            super(context, SqliteStorageImpl.this.f2382c, (SQLiteDatabase.CursorFactory) null, SqliteStorageImpl.this.f2383d);
+    private class DatabaseHelper extends SQLiteOpenHelper {
+        public DatabaseHelper(Context context) {
+            super(context, SqliteStorageImpl.this.dbName, (SQLiteDatabase.CursorFactory) null, SqliteStorageImpl.this.dbVersion);
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
-        public void onCreate(SQLiteDatabase sQLiteDatabase) {
+        @Override
+        public void onCreate(SQLiteDatabase db) {
             try {
-                for (Map.Entry entry : SqliteStorageImpl.this.f2380a.entrySet()) {
-                    sQLiteDatabase.execSQL(((EntityDescriptor) entry.getValue()).m8650b());
+                for (Map.Entry<String, EntityDescriptor> entry : SqliteStorageImpl.this.entityDescriptors.entrySet()) {
+                    db.execSQL(entry.getValue().buildCreateTableSql());
                 }
-            } catch (SQLException e) {
+            } catch (Exception e) {
                 e.printStackTrace();
-            } catch (Exception e2) {
-                e2.printStackTrace();
             }
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
-        public void onOpen(SQLiteDatabase sQLiteDatabase) {
-            super.onOpen(sQLiteDatabase);
-            onCreate(sQLiteDatabase);
+        @Override
+        public void onOpen(SQLiteDatabase db) {
+            super.onOpen(db);
+            onCreate(db);
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
-        public void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        @Override
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
             try {
-                for (Map.Entry entry : SqliteStorageImpl.this.f2380a.entrySet()) {
-                    List<String> m8659a = ((EntityDescriptor) entry.getValue()).m8659a(i, i2);
-                    for (int i3 = 0; i3 < m8659a.size(); i3++) {
-                        sQLiteDatabase.execSQL(m8659a.get(i3));
+                for (Map.Entry<String, EntityDescriptor> entry : SqliteStorageImpl.this.entityDescriptors.entrySet()) {
+                    List<String> upgradeSqls = entry.getValue().buildUpgradeSqlList(oldVersion, newVersion);
+                    for (int i = 0; i < upgradeSqls.size(); i++) {
+                        db.execSQL(upgradeSqls.get(i));
                     }
                 }
-                onCreate(sQLiteDatabase);
-                if (SqliteStorageImpl.this.f2384e != null) {
-                    SqliteStorageImpl.this.f2384e.mo3116a(i, i2);
+                onCreate(db);
+                if (SqliteStorageImpl.this.upgradeListener != null) {
+                    SqliteStorageImpl.this.upgradeListener.onUpgrade(oldVersion, newVersion);
                 }
             } catch (Exception e) {
                 LogUtils.error("SqliteStorageImpl", "Upgrade Database error! drop and reCreate!");
-                m8584a(sQLiteDatabase);
+                dropAndRecreateTables(db);
                 e.printStackTrace();
             }
         }
 
-        /* renamed from: a */
-        private void m8584a(SQLiteDatabase sQLiteDatabase) {
-            for (Map.Entry entry : SqliteStorageImpl.this.f2380a.entrySet()) {
-                sQLiteDatabase.execSQL(((EntityDescriptor) entry.getValue()).m8648c());
+        private void dropAndRecreateTables(SQLiteDatabase db) {
+            for (Map.Entry<String, EntityDescriptor> entry : SqliteStorageImpl.this.entityDescriptors.entrySet()) {
+                db.execSQL(entry.getValue().buildDropTableSql());
             }
-            onCreate(sQLiteDatabase);
+            onCreate(db);
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
-        public void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-            m8584a(sQLiteDatabase);
+        @Override
+        public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            dropAndRecreateTables(db);
         }
     }
 }

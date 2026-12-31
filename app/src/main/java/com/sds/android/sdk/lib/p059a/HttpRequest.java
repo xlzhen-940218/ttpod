@@ -160,16 +160,14 @@ public class HttpRequest {
         return new DefaultHttpClient(threadSafeClientConnManager, basicHttpParams);
     }
 
-    /* renamed from: a */
-    public static Response doGetRequest(String str, HashMap<String, Object> hashMap, HashMap<String, Object> hashMap2) {
-        LogUtils.debug("HttpRequest", "doGetRequest: " + str);
-        return m8708a(new HttpGet(UrlUtils.buildGetParamsUrl(str, hashMap2)), hashMap, hashMap2);
+    public static Response doGetRequest(String url, HashMap<String, Object> headers, HashMap<String, Object> params) {
+        LogUtils.debug("HttpRequest", "doGetRequest: " + url);
+        return executeGetRequest(new HttpGet(UrlUtils.buildGetParamsUrl(url, params)), headers, params);
     }
 
-    /* renamed from: a */
-    public static Response m8708a(HttpGet httpGet, HashMap<String, Object> hashMap, HashMap<String, Object> hashMap2) {
+    public static Response executeGetRequest(HttpGet httpGet, HashMap<String, Object> headers, HashMap<String, Object> params) {
         try {
-            buildHeader((HttpRequestBase) httpGet, hashMap);
+            buildHeader((HttpRequestBase) httpGet, headers);
             Response response = createResultFromHttpResponse(getHttpClient().execute(httpGet), (HttpRequestBase) httpGet);
             closeIdleConnections();
             return response;
@@ -183,25 +181,23 @@ public class HttpRequest {
         }
     }
 
-    /* renamed from: f */
     private static void closeIdleConnections() {
         threadSafeClientConnManager.closeIdleConnections(30000L, TimeUnit.MILLISECONDS);
     }
 
-    /* renamed from: a */
-    public static Response m8712a(String uri, HashMap<String, Object> headerMaps, HttpEntity httpEntity) {
+    public static Response doPostRequest(String uri, HashMap<String, Object> headerMaps, HttpEntity httpEntity) {
         LogUtils.debug("HttpRequest", "doPostRequest: " + uri);
         try {
             HttpPost httpPost = new HttpPost(uri);
             httpPost.setEntity(httpEntity);
-            String str2 = (String) headerMaps.get("Connection");
-            if (str2 == null || !"close".equals(str2)) {
+            String connection = (String) headerMaps.get("Connection");
+            if (connection == null || !"close".equals(connection)) {
                 headerMaps.put("Connection", "close");
             }
             buildHeader((HttpRequestBase) httpPost, headerMaps);
-            Response m8709a = createResultFromHttpResponse(getHttpClient().execute(httpPost), (HttpRequestBase) httpPost);
+            Response response = createResultFromHttpResponse(getHttpClient().execute(httpPost), (HttpRequestBase) httpPost);
             closeIdleConnections();
-            return m8709a;
+            return response;
         } catch (Exception e) {
             LogUtils.error("HttpRequest", "doPostRequest exception: " + e.toString());
             e.printStackTrace();
@@ -209,54 +205,50 @@ public class HttpRequest {
         }
     }
 
-    /* renamed from: b */
-    public static Response m8703b(String str, HashMap<String, Object> hashMap, HashMap<String, Object> hashMap2) {
+    public static Response doPostRequest(String uri, HashMap<String, Object> headers, HashMap<String, Object> params) {
         try {
-            LogUtils.debug("HttpRequest", "doPostRequest Content: " + hashMap2.toString());
-            return m8712a(str, hashMap, m8710a(hashMap2));
+            LogUtils.debug("HttpRequest", "doPostRequest Content: " + params.toString());
+            return doPostRequest(uri, headers, buildFormEntity(params));
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
     }
 
-    /* renamed from: a */
-    public static Response m8714a(String str, HashMap<String, Object> hashMap, String str2) {
+    public static Response doPostRequest(String uri, HashMap<String, Object> headers, String content) {
         try {
-            LogUtils.debug("HttpRequest", "doPostRequest Content: " + str2);
-            return m8712a(str, hashMap, m8711a(str2, hashMap));
+            LogUtils.debug("HttpRequest", "doPostRequest Content: " + content);
+            return doPostRequest(uri, headers, buildStringEntity(content, headers));
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
     }
 
-    /* renamed from: a */
-    private static HttpEntity m8710a(HashMap<String, Object> hashMap) throws Exception {
-        ArrayList arrayList = new ArrayList();
-        if (hashMap != null && hashMap.size() > 0) {
-            for (String str : hashMap.keySet()) {
-                Object obj = hashMap.get(str);
-                if (obj != null) {
-                    if (obj.getClass().isArray() || (obj instanceof Collection)) {
-                        obj = JSONUtils.build(obj);
+    private static HttpEntity buildFormEntity(HashMap<String, Object> params) throws Exception {
+        ArrayList<BasicNameValuePair> nameValuePairs = new ArrayList<>();
+        if (params != null && params.size() > 0) {
+            for (String key : params.keySet()) {
+                Object value = params.get(key);
+                if (value != null) {
+                    if (value.getClass().isArray() || (value instanceof Collection)) {
+                        value = JSONUtils.build(value);
                     }
-                    String obj2 = obj.toString();
-                    LogUtils.debug("HttpRequest", "POST:key=%s,value=%s", str, obj2);
-                    arrayList.add(new BasicNameValuePair(str, obj2));
+                    String valueStr = value.toString();
+                    LogUtils.debug("HttpRequest", "POST:key=%s,value=%s", key, valueStr);
+                    nameValuePairs.add(new BasicNameValuePair(key, valueStr));
                 }
             }
         }
-        return new UrlEncodedFormEntity(arrayList, "UTF-8");
+        return new UrlEncodedFormEntity(nameValuePairs, "UTF-8");
     }
 
-    /* renamed from: a */
-    private static HttpEntity m8711a(String str, Map<String, Object> map) throws Exception {
-        StringEntity stringEntity = new StringEntity(str, "UTF-8");
-        if (!"not-gzip".equals(map.get("Accept-Gzip")) && stringEntity.getContentLength() > 500) {
-            OriginalByteArrayOutputStream m8329a = ZIPUtils.m8329a(str);
-            InputStreamEntity inputStreamEntity = new InputStreamEntity(new ByteArrayInputStream(m8329a.m8583a()), m8329a.size());
-            map.put("Content-Encoding", "gzip");
+    private static HttpEntity buildStringEntity(String content, Map<String, Object> headers) throws Exception {
+        StringEntity stringEntity = new StringEntity(content, "UTF-8");
+        if (!"not-gzip".equals(headers.get("Accept-Gzip")) && stringEntity.getContentLength() > 500) {
+            OriginalByteArrayOutputStream compressed = ZIPUtils.gzipCompress(content);
+            InputStreamEntity inputStreamEntity = new InputStreamEntity(new ByteArrayInputStream(compressed.getBuffer()), compressed.size());
+            headers.put("Content-Encoding", "gzip");
             return inputStreamEntity;
         }
         return stringEntity;
@@ -275,9 +267,8 @@ public class HttpRequest {
         }
     }
 
-    /* renamed from: a */
     private static Response createResultFromHttpResponse(HttpResponse httpResponse, HttpRequestBase httpRequestBase) throws Exception {
-        InputStream m8331a;
+        InputStream contentStream;
         LogUtils.info("HttpRequest", "in createResultFromHttpResponse lookNetProblem");
         Header[] allHeaders = httpResponse.getAllHeaders();
         HttpEntity entity = httpResponse.getEntity();
@@ -285,15 +276,15 @@ public class HttpRequest {
         String value = contentEncoding != null ? contentEncoding.getValue() : null;
         if ("gzip".equalsIgnoreCase(value) || "deflate".equalsIgnoreCase(value)) {
             LogUtils.debug("HttpRequest", "TEST: unzip GZip or Deflate stream... lookNetProblem");
-            m8331a = ZIPUtils.m8331a(entity.getContent());
+            contentStream = ZIPUtils.gzipDecompress(entity.getContent());
         } else {
             LogUtils.info("HttpRequest", "createResultFromHttpResponse not zip format lookNetProblem");
-            m8331a = entity.getContent();
+            contentStream = entity.getContent();
         }
         int statusCode = httpResponse.getStatusLine().getStatusCode();
         long contentLength = entity.getContentLength();
         LogUtils.info("HttpRequest", "createResultFromHttpResponse statusCode=%d lookNetProblem", Integer.valueOf(statusCode));
-        Response response = new Response(statusCode, allHeaders, m8331a, (int) contentLength, httpRequestBase);
+        Response response = new Response(statusCode, allHeaders, contentStream, (int) contentLength, httpRequestBase);
         LogUtils.info("HttpRequest", "createResultFromHttpResponse lookNetProblem isUseProxy=" + proxy + "  host=" + hostname + "  port=" + port);
         if (hasNetwork && contentLength > 0) {
             HttpRequest.contentLength += contentLength;
@@ -305,25 +296,23 @@ public class HttpRequest {
         response.chunked = entity.isChunked();
         if (statusCode < 200 || statusCode >= 400) {
             String uri = httpRequestBase.getURI().toString();
-            int indexOf = uri.indexOf(63);
+            int indexOf = uri.indexOf('?');
             if (indexOf > 0) {
                 uri = uri.substring(0, indexOf);
             }
             LogUtils.error("HttpRequest", "createResultFromHttpResponse lookNetProblem status=" + statusCode + " url=" + uri);
-            m8717a(statusCode, uri);
+            notifyHttpRequestError(statusCode, uri);
         }
         LogUtils.info("HttpRequest", "createResultFromHttpResponse statusCode=%d exit function lookNetProblem", Integer.valueOf(statusCode));
         return response;
     }
 
-    /* renamed from: a */
-    private static void m8717a(int i, String str) {
-        Method[] methods;
+    private static void notifyHttpRequestError(int statusCode, String url) {
         try {
             for (Method method : Class.forName(EnvironmentUtils.getAppPackageName() + ".HttpRequestErrorHook").getMethods()) {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length == 2 && parameterTypes[0] == Integer.TYPE && parameterTypes[1] == String.class) {
-                    method.invoke(null, Integer.valueOf(i), str);
+                    method.invoke(null, Integer.valueOf(statusCode), url);
                     return;
                 }
             }
@@ -437,22 +426,21 @@ public class HttpRequest {
             }
         }
 
-        /* renamed from: h */
         private long initAge() {
-            long j = 0;
-            Header[] m8689d = getHeaders();
-            if (m8689d != null) {
-                for (Header header : m8689d) {
+            long ageValue = 0;
+            Header[] headers = getHeaders();
+            if (headers != null) {
+                for (Header header : headers) {
                     if ("age".equals(header.getName())) {
                         try {
-                            j = Long.parseLong(header.getValue());
+                            ageValue = Long.parseLong(header.getValue());
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
                     }
                 }
             }
-            return j;
+            return ageValue;
         }
 
         /* renamed from: i */

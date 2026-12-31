@@ -127,7 +127,7 @@ public class LrcSentence implements Sentence {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.Sentence
     /* renamed from: c */
-    public int mo3611c(int i) {
+    public int getCharCountAtTime(int i) {
         if (LyricUtils.isEmpty(this.lrcText)) {
             return 0;
         }

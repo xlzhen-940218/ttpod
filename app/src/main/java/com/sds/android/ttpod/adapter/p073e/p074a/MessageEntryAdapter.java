@@ -42,7 +42,7 @@ public class MessageEntryAdapter extends BaseListAdapter<PrivateMessageOverView>
         ImageCacheUtils.displayImage(c0974a.f3262b, user.getAvatarUrl(), c0974a.f3262b.getWidth(), c0974a.f3262b.getHeight(), (int) R.drawable.img_avatar_default);
         c0974a.f3262b.setVFlagVisible(user.isVerified());
         c0974a.f3264d.setText(user.getNickName());
-        c0974a.f3265e.setText(TimeUtils.m8157a(privateMessageOverView.getLastModified()));
+        c0974a.f3265e.setText(TimeUtils.formatDateWithWeekday(privateMessageOverView.getLastModified()));
         CharSequence m6641a = EmoticonConversionUtil.m6639b().m6641a(getContext(), privateMessageOverView.getLastMsg());
         if (m6641a == null) {
             m6641a = "";

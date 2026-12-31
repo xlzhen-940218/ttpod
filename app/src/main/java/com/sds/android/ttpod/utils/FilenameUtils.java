@@ -10,13 +10,13 @@ import java.util.GregorianCalendar;
 /* loaded from: classes.dex */
 public class FilenameUtils {
     /* renamed from: a */
-    public static String m8280a() {
+    public static String generateLogFilePath() {
         String m5309a = TTPodConfig.getTTPodLog();
-        return m5309a + File.separator + m8279b();
+        return m5309a + File.separator + generateTimestampFilename();
     }
 
     /* renamed from: b */
-    private static String m8279b() {
+    private static String generateTimestampFilename() {
         Date date = new Date();
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         gregorianCalendar.setTime(date);

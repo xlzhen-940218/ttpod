@@ -63,15 +63,15 @@ public class KtvSongControl {
     /* renamed from: a */
     public void m8116a(Context context, String str) {
         m8107b(context, "正在连接ktv,请等待...");
-        KtvApi.m8124a(str).m8544a(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.1
+        KtvApi.m8124a(str).executeAsync(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.1
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(KtvResult ktvResult) {
                 KtvSongControl.this.f2645c = ktvResult.m8119c();
                 KtvSongControl.this.f2644b = ktvResult.m8120b();
                 LogUtils.debug("KtvSongControl", "mRoomInfo: " + KtvSongControl.this.f2645c + " mUrlDomain:" + KtvSongControl.this.f2644b);
-                Preferences.m2900c(KtvSongControl.this.f2645c);
-                Preferences.m3012a(KtvSongControl.this.f2644b);
+                Preferences.setKtvRoomInfo(KtvSongControl.this.f2645c);
+                Preferences.setKtvUrlDomain(KtvSongControl.this.f2644b);
                 KtvSongControl.this.m8101d();
             }
 
@@ -102,14 +102,14 @@ public class KtvSongControl {
         hashMap.put("roominfo", this.f2645c);
         hashMap.put("time", Integer.valueOf(m8093h));
         hashMap.put("sign", m8111a(this.f2645c, null, m8093h));
-        KtvApi.m8123a(this.f2644b + "/room", hashMap).m8544a(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.2
+        KtvApi.m8123a(this.f2644b + "/room", hashMap).executeAsync(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(KtvResult ktvResult) {
                 KtvSongControl.this.f2646d = ktvResult.m8121a();
                 LogUtils.debug("KtvSongControl", "mCheckCode: " + KtvSongControl.this.f2646d);
-                Preferences.m2933b(KtvSongControl.this.f2646d);
-                Preferences.m3025a(KtvSongControl.this.f2647e);
+                Preferences.setKtvCheckCode(KtvSongControl.this.f2646d);
+                Preferences.setKtvUserId(KtvSongControl.this.f2647e);
                 if (KtvSongControl.this.f2648f != null) {
                     KtvSongControl.this.f2648f.success();
                 }
@@ -139,8 +139,8 @@ public class KtvSongControl {
                 m8107b(context, "正在点歌,请等待...");
                 String str = this.f2644b + "/song/vod";
                 int m8093h = m8093h();
-                this.f2647e = this.f2647e <= 0 ? Preferences.m2892e() : this.f2647e;
-                m8110a(str, "D6A10423AD08459E8E384604C56E6836", this.f2645c, JSONUtils.toJson(list), String.valueOf(this.f2647e), m8093h, m8111a(this.f2645c, this.f2646d, m8093h)).m8544a(new RequestCallback<KtvSongListResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.3
+                this.f2647e = this.f2647e <= 0 ? Preferences.getKtvUserId() : this.f2647e;
+                m8110a(str, "D6A10423AD08459E8E384604C56E6836", this.f2645c, JSONUtils.toJson(list), String.valueOf(this.f2647e), m8093h, m8111a(this.f2645c, this.f2646d, m8093h)).executeAsync(new RequestCallback<KtvSongListResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.3
                     @Override // com.sds.android.sdk.lib.request.RequestCallback
                     /* renamed from: a */
                     public void onRequestSuccess(KtvSongListResult ktvSongListResult) {
@@ -183,41 +183,41 @@ public class KtvSongControl {
 
     /* renamed from: b */
     public void m8109b() {
-        Preferences.m2933b((String) null);
-        Preferences.m2900c((String) null);
+        Preferences.setKtvCheckCode((String) null);
+        Preferences.setKtvRoomInfo((String) null);
     }
 
     /* renamed from: c */
     public boolean m8104c() {
-        this.f2644b = Preferences.m2944b();
-        this.f2645c = Preferences.m2898d();
-        this.f2646d = Preferences.m2904c();
+        this.f2644b = Preferences.getKtvUrlDomain();
+        this.f2645c = Preferences.getKtvRoomInfo();
+        this.f2646d = Preferences.getKtvCheckCode();
         return (StringUtils.isEmpty(this.f2644b) || StringUtils.isEmpty(this.f2645c) || StringUtils.isEmpty(this.f2646d)) ? false : true;
     }
 
     /* renamed from: e */
     private long m8099e() {
         long currentTimeMillis = System.currentTimeMillis();
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            return m2954aq.getUserId();
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            return getUserInfo.getUserId();
         }
         return currentTimeMillis;
     }
 
     /* renamed from: f */
     private String m8097f() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq == null) {
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo == null) {
             return "ttpod_ktv";
         }
-        return m2954aq.getUserName();
+        return getUserInfo.getUserName();
     }
 
     /* renamed from: g */
     private String m8095g() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        return m2954aq != null ? m2954aq.getAvatarUrl() : "";
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        return getUserInfo != null ? getUserInfo.getAvatarUrl() : "";
     }
 
     /* renamed from: h */
@@ -280,8 +280,8 @@ public class KtvSongControl {
             e.printStackTrace();
         }
         PostContentRequest<KtvSongListResult> postContentRequest = new PostContentRequest<>(KtvSongListResult.class, str, jSONObject.toString());
-        postContentRequest.m8533d("Content-Type", "application/json");
-        postContentRequest.m8533d("Accept-Gzip", "not-gzip");
+        postContentRequest.putHeader("Content-Type", "application/json");
+        postContentRequest.putHeader("Accept-Gzip", "not-gzip");
         return postContentRequest;
     }
 

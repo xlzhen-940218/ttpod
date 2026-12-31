@@ -63,7 +63,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             if (message.what == 0) {
-                SoundSearchActivity.this.mRecognizeAnimView.setVolume(((Double) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_SEARCH_RECOGNIZE_VOLUME, new Object[0]), Double.class)).doubleValue());
+                SoundSearchActivity.this.mRecognizeAnimView.setVolume(((Double) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_SEARCH_RECOGNIZE_VOLUME, new Object[0]), Double.class)).doubleValue());
                 SoundSearchActivity.this.mRecognizeAnimView.invalidate();
                 sendEmptyMessageDelayed(0, 20L);
             }
@@ -120,11 +120,11 @@ public class SoundSearchActivity extends SlidingClosableActivity {
             }
         });
         this.mRecognizerHistory = new SoundSearchHistory(null);
-        if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
-            Preferences.m3063I(true);
+        if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
+            Preferences.setNeedResumePlayStatusFromSoundSeach(true);
             CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
         } else {
-            Preferences.m3063I(false);
+            Preferences.setNeedResumePlayStatusFromSoundSeach(false);
         }
         startSoundSearch();
     }
@@ -140,7 +140,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
         super.onDestroy();
-        if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED && Preferences.m2947ax()) {
+        if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED && Preferences.isNeedResumePlayStatusFromSoundSeach()) {
             CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
         }
         this.mHandler.removeCallbacksAndMessages(null);
@@ -151,13 +151,13 @@ public class SoundSearchActivity extends SlidingClosableActivity {
     public void onLoadCommandMap(Map<CommandID, Method> map) throws NoSuchMethodException {
         super.onLoadCommandMap(map);
         Class<?> cls = getClass();
-        map.put(CommandID.SEARCH_RECOGNIZE_ERROR, ReflectUtils.loadMethod(cls, "searchRecognizeError", SoundRecognizer.EnumC1975a.class));
+        map.put(CommandID.SEARCH_RECOGNIZE_ERROR, ReflectUtils.loadMethod(cls, "searchRecognizeError", SoundRecognizer.RecognizerStatus.class));
         map.put(CommandID.SEARCH_RECOGNIZE_SUCCESS, ReflectUtils.loadMethod(cls, "searchRecognizeSuccess", List.class));
     }
 
-    public void searchRecognizeError(SoundRecognizer.EnumC1975a enumC1975a) {
+    public void searchRecognizeError(SoundRecognizer.RecognizerStatus enumC1975a) {
         LogUtils.debug(TAG, "searchRecognizeError: " + enumC1975a);
-        if (enumC1975a == SoundRecognizer.EnumC1975a.NOT_CONNECT) {
+        if (enumC1975a == SoundRecognizer.RecognizerStatus.NOT_CONNECT) {
             updateUI(EnumC0680a.RECOGNIZE_NOT_CONNECT);
         } else {
             updateUI(EnumC0680a.RECOGNIZE_FAIL);
@@ -182,7 +182,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
     private void processResults(SoundSearchInfo[] soundSearchInfoArr) {
         LogUtils.debug(TAG, "search start ");
         this.mStartTime = System.currentTimeMillis();
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<SoundSearchInfo[], SoundSearchInfo[]>(soundSearchInfoArr) { // from class: com.sds.android.ttpod.activities.SoundSearchActivity.5
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<SoundSearchInfo[], SoundSearchInfo[]>(soundSearchInfoArr) { // from class: com.sds.android.ttpod.activities.SoundSearchActivity.5
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -192,17 +192,17 @@ public class SoundSearchActivity extends SlidingClosableActivity {
                 }
                 ArrayList arrayList = new ArrayList();
                 for (SoundSearchInfo soundSearchInfo : soundSearchInfoArr2) {
-                    OnlineMediaItemsResult m8531f = OnlineMediaSearchAPI.m8861a(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c(), 1, 50).execute();
+                    OnlineMediaItemsResult m8531f = OnlineMediaSearchAPI.searchSongs(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c(), 1, 50).execute();
                     if (m8531f != null) {
                         ArrayList<OnlineMediaItem> dataList = m8531f.getDataList();
                         if (dataList != null && !dataList.isEmpty()) {
                             SoundSearchActivity.this.chooseSuitableMediaItem(soundSearchInfo, dataList);
                             arrayList.add(soundSearchInfo);
                         } else {
-                            OnlineMediaSearchAPI.m8862a(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c()).m8544a((RequestCallback<BaseResult>) null);
+                            OnlineMediaSearchAPI.reportSearchError(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c()).executeAsync((RequestCallback<BaseResult>) null);
                         }
                     } else {
-                        OnlineMediaSearchAPI.m8862a(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c()).m8544a((RequestCallback<BaseResult>) null);
+                        OnlineMediaSearchAPI.reportSearchError(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c()).executeAsync((RequestCallback<BaseResult>) null);
                     }
                 }
                 if (arrayList.isEmpty()) {
@@ -250,8 +250,8 @@ public class SoundSearchActivity extends SlidingClosableActivity {
         if (onlineMediaItem == null) {
             onlineMediaItem = list.get(0);
         }
-        soundSearchInfo.m5828a(MediaItemUtils.m4716a(onlineMediaItem));
-        this.mRecognizerHistory.m4095a(soundSearchInfo);
+        soundSearchInfo.m5828a(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
+        this.mRecognizerHistory.addRecord(soundSearchInfo);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

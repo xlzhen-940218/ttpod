@@ -25,12 +25,12 @@ public class SPlaylistView extends SComponentView {
     }
 
     /* renamed from: e */
-    public int m3785e() {
+    public int getTextColor() {
         return this.f6475k;
     }
 
     /* renamed from: f */
-    public int m3784f() {
+    public int getHighlightColor() {
         return this.f6474j;
     }
 

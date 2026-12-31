@@ -53,7 +53,7 @@ public class CompletedDownloadFragment extends DownloadTaskListFragment {
 
     @Override // com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment
     protected List<DownloadTaskInfo> readTaskList() {
-        List<DownloadTaskInfo> list = (List) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_TASK_LIST_WITH_STATE, 0), List.class);
+        List<DownloadTaskInfo> list = (List) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TASK_LIST_WITH_STATE, 0), List.class);
         ArrayList<DownloadTaskInfo> arrayList = list == null ? new ArrayList(0) : (ArrayList) list;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             if (this.mDownloadType != arrayList.get(size).getType().intValue()) {
@@ -89,11 +89,11 @@ public class CompletedDownloadFragment extends DownloadTaskListFragment {
     }
 
     private void setRing(DownloadTaskInfo downloadTaskInfo) {
-        PopupsUtils.m6740a((Context) getActivity(), MediaItemUtils.m4712a(downloadTaskInfo.getSavePath()));
+        PopupsUtils.m6740a((Context) getActivity(), MediaItemUtils.fromLocalFile(downloadTaskInfo.getSavePath()));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void open(DownloadTaskInfo downloadTaskInfo) {
-        FileOpenUtils.m8281a(getActivity(), downloadTaskInfo);
+        FileOpenUtils.openDownloadTask(getActivity(), downloadTaskInfo);
     }
 }

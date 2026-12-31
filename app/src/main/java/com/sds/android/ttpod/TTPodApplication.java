@@ -61,7 +61,7 @@ public class TTPodApplication extends BaseApplication {
 
     @Override // com.sds.android.ttpod.framework.base.BaseApplication
     /* renamed from: b */
-    public void mo4636b() {
-        super.mo4636b();
+    public void initOnMainProcess() {
+        super.initOnMainProcess();
     }
 }

@@ -218,17 +218,17 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
         handlerC1456a.obtainMessage(0).sendToTarget();
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (isViewAccessAble() && this.mReloadTheme) {
             this.mReloadTheme = false;
             loadTheme(this.mNetworkLoadingView);
             loadDragRefreshTitleTheme(this.mDragUpdateListView);
-            ThemeManager.m3269a(this.mDragUpdateListView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mDragUpdateListView, "BackgroundMaskColor");
         }
     }
 
-    private void loadTheme(ThemeManager.InterfaceC2019b interfaceC2019b) {
+    private void loadTheme(ThemeManager.OnThemeLoadedListener interfaceC2019b) {
         if (interfaceC2019b != null) {
             interfaceC2019b.onThemeLoaded();
         }
@@ -271,12 +271,12 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
     }
 
     private void loadDragRefreshTitleTheme(DragUpdateListView dragUpdateListView) {
-        ColorStateList m3254c = ThemeManager.m3254c(ThemeElement.COMMON_CONTENT_TEXT);
+        ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
         ColorStateList valueOf = ColorStateList.valueOf(-1);
-        if (m3254c == null) {
-            m3254c = valueOf;
+        if (getColorStateList == null) {
+            getColorStateList = valueOf;
         }
-        dragUpdateListView.setLoadingTitleColor(m3254c);
+        dragUpdateListView.setLoadingTitleColor(getColorStateList);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -298,10 +298,10 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
             if (FindSongFragment.this.mMainHandler != null) {
                 int i2 = 0;
                 while (this.f5064b.hasNext()) {
-                    Fragment m8270a = FindSongFragmentFactory.m8270a(FindSongFragment.this.getActivity(), this.f5064b.next());
-                    if (m8270a != null) {
-                        ((FindSongBaseViewFragment) m8270a).setUserType(this.f5064b.getUserType());
-                        Message.obtain(FindSongFragment.this.mMainHandler, 1, m8270a).sendToTarget();
+                    Fragment createFragment = FindSongFragmentFactory.createFragment(FindSongFragment.this.getActivity(), this.f5064b.next());
+                    if (createFragment != null) {
+                        ((FindSongBaseViewFragment) createFragment).setUserType(this.f5064b.getUserType());
+                        Message.obtain(FindSongFragment.this.mMainHandler, 1, createFragment).sendToTarget();
                         i = i2 + 1;
                         if (i == 2) {
                             break;

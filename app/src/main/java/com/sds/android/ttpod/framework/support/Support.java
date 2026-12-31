@@ -37,10 +37,10 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 public class Support {
 
     /* renamed from: a */
-    protected static UnicomProxyData f7133a = null;
+    protected static UnicomProxyData sUnicomProxyData = null;
 
     /* renamed from: b */
-    protected static boolean f7134b = false;
+    protected static boolean sUseUnicomProxy = false;
 
     /* renamed from: c */
     protected Context context;
@@ -52,59 +52,59 @@ public class Support {
     protected boolean isExitCommand = false;
 
     /* renamed from: f */
-    protected ConcurrentLinkedQueue<SupportCallback> f7138f = new ConcurrentLinkedQueue<>();
+    protected ConcurrentLinkedQueue<SupportCallback> callbacks = new ConcurrentLinkedQueue<>();
 
     /* renamed from: g */
-    protected C2064a f7139g = new C2064a();
+    protected SupportBroadcastReceiver broadcastReceiver = new SupportBroadcastReceiver();
 
     /* renamed from: h */
-    protected ArrayList<Object> f7140h = new ArrayList<>();
+    protected ArrayList<Object> pendingCalls = new ArrayList<>();
 
     /* renamed from: i */
-    protected List<DownloadTaskInfo> f7141i = new ArrayList();
+    protected List<DownloadTaskInfo> cachedDownloadTasks = new ArrayList();
 
     /* renamed from: j */
-    protected ServiceConnection f7142j = new ServiceConnection() { // from class: com.sds.android.ttpod.framework.support.c.1
+    protected ServiceConnection serviceConnection = new ServiceConnection() { // from class: com.sds.android.ttpod.framework.support.c.1
         @Override // android.content.ServiceConnection
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-            Support.this.iSupportService = ISupportService.AbstractBinderC2061a.m2509a(iBinder);
-            for (DownloadTaskInfo downloadTaskInfo : Support.this.f7141i) {
-                Support.this.m2496a(downloadTaskInfo);
+            Support.this.iSupportService = ISupportService.Stub.asInterface(iBinder);
+            for (DownloadTaskInfo downloadTaskInfo : Support.this.cachedDownloadTasks) {
+                Support.this.addDownloadTask(downloadTaskInfo);
             }
-            Support.this.f7141i.clear();
-            Iterator it = new ArrayList(Support.this.f7138f).iterator();
+            Support.this.cachedDownloadTasks.clear();
+            Iterator it = new ArrayList(Support.this.callbacks).iterator();
             while (it.hasNext()) {
-                ((SupportCallback) it.next()).mo2448a();
+                ((SupportCallback) it.next()).onServiceConnected();
             }
-            Support.this.m2506C();
-            Support.this.m2499a(Support.f7133a, Support.f7134b);
+            Support.this.flushPendingCalls();
+            Support.this.setUnicomProxy(Support.sUnicomProxyData, Support.sUseUnicomProxy);
         }
 
         @Override // android.content.ServiceConnection
         public void onServiceDisconnected(ComponentName componentName) {
             Support.this.iSupportService = null;
-            Iterator<SupportCallback> it = Support.this.f7138f.iterator();
+            Iterator<SupportCallback> it = Support.this.callbacks.iterator();
             while (it.hasNext()) {
-                it.next().m2442c();
+                it.next().onServiceDisconnected();
             }
-            Support.this.context.unbindService(Support.this.f7142j);
+            Support.this.context.unbindService(Support.this.serviceConnection);
             LogUtils.info("Support", "音效:onServiceDisconnected");
         }
     };
 
     public Support(Context context) {
-        DebugUtils.m8426a(context, "context");
+        DebugUtils.assertNotNull(context, "context");
         this.context = context;
     }
 
     /* renamed from: a */
-    public void m2499a(UnicomProxyData unicomProxyData, boolean z) {
-        f7133a = unicomProxyData;
-        f7134b = z;
+    public void setUnicomProxy(UnicomProxyData unicomProxyData, boolean z) {
+        sUnicomProxyData = unicomProxyData;
+        sUseUnicomProxy = z;
         LogUtils.debug("Support", "support bindProxy is mSupportService:" + this.iSupportService);
         if (this.iSupportService != null && unicomProxyData != null) {
             try {
-                this.iSupportService.mo2389a(unicomProxyData.getHostname(), unicomProxyData.getHttpPort()
+                this.iSupportService.bindProxyServer(unicomProxyData.getHostname(), unicomProxyData.getHttpPort()
                         , unicomProxyData.getTcpPort(), unicomProxyData.getUsername(), unicomProxyData.getPassword(), z);
             } catch (RemoteException e) {
                 e.printStackTrace();
@@ -113,14 +113,14 @@ public class Support {
     }
 
     /* renamed from: a */
-    public void mo2497a(SupportCallback supportCallback) {
+    public void bindSupportService(SupportCallback supportCallback) {
         try {
-            m2476c(supportCallback);
-            this.f7138f.add(supportCallback);
-            if (m2452x()) {
-                supportCallback.mo2448a();
+            notifyConnected(supportCallback);
+            this.callbacks.add(supportCallback);
+            if (isServiceConnected()) {
+                supportCallback.onServiceConnected();
             } else {
-                m2450z();
+                doBindService();
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -128,20 +128,20 @@ public class Support {
     }
 
     /* renamed from: a */
-    public void mo2505a() {
+    public void initMediaSelector() {
         throw new IllegalStateException("must be Override");
     }
 
     /* renamed from: c */
-    public void mo2474c(String str, String str2) {
+    public void syncMediaSource(String str, String str2) {
         throw new IllegalStateException("must be Override");
     }
 
     /* renamed from: d */
-    public void m2473d() {
+    public void unbindAll() {
         try {
-            this.f7138f.clear();
-            m2508A();
+            this.callbacks.clear();
+            doUnbindService();
             this.context.stopService(new Intent(this.context, SupportService.class));
         } catch (Exception e) {
             e.printStackTrace();
@@ -149,101 +149,101 @@ public class Support {
     }
 
     /* renamed from: b */
-    public void m2482b(SupportCallback supportCallback) {
+    public void unbindSupportService(SupportCallback supportCallback) {
         try {
-            m2476c(supportCallback);
-            this.f7138f.remove(supportCallback);
-            if (this.f7138f.isEmpty()) {
-                m2508A();
+            notifyConnected(supportCallback);
+            this.callbacks.remove(supportCallback);
+            if (this.callbacks.isEmpty()) {
+                doUnbindService();
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    private void m2450z() {
-        this.context.bindService(new Intent(this.context, SupportService.class), this.f7142j, Context.BIND_AUTO_CREATE);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this.context, this.f7139g, this.f7139g.m2449a());
+    private void doBindService() {
+        this.context.bindService(new Intent(this.context, SupportService.class), this.serviceConnection, Context.BIND_AUTO_CREATE);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this.context, this.broadcastReceiver, this.broadcastReceiver.createIntentFilter());
     }
 
     /* renamed from: A */
-    private void m2508A() {
-        this.context.unbindService(this.f7142j);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this.context, this.f7139g);
+    private void doUnbindService() {
+        this.context.unbindService(this.serviceConnection);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this.context, this.broadcastReceiver);
         this.iSupportService = null;
     }
 
     /* renamed from: e */
-    public void m2471e() {
-        m2477c(m2490a("exit_command"));
+    public void exitService() {
+        startServiceCommand(createCommandIntent("exit_command"));
     }
 
     /* renamed from: a */
-    public void mo2489a(String str, String str2) {
-        m2477c(m2490a("play_command").putExtra("group", str).putExtra("media_source", str2));
+    public void playMedia(String str, String str2) {
+        startServiceCommand(createCommandIntent("play_command").putExtra("group", str).putExtra("media_source", str2));
     }
 
     /* renamed from: b */
-    public void mo2479b(String str, String str2) {
-        DebugUtils.m8426a(str2, "mediaID");
-        m2477c(m2490a("sync_command").putExtra("group", str).putExtra("media_source", str2));
+    public void syncMedia(String str, String str2) {
+        DebugUtils.assertNotNull(str2, "mediaID");
+        startServiceCommand(createCommandIntent("sync_command").putExtra("group", str).putExtra("media_source", str2));
     }
 
     /* renamed from: f */
-    public void m2470f() {
+    public void stopPlay() {
         try {
-            this.iSupportService.mo2395a();
+            this.iSupportService.stopPlay();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: g */
-    public void m2469g() {
-        m2477c(m2490a("pause_command"));
+    public void pausePlay() {
+        startServiceCommand(createCommandIntent("pause_command"));
     }
 
     /* renamed from: h */
-    public void m2468h() {
-        m2477c(m2490a("resume_command"));
+    public void resumePlay() {
+        startServiceCommand(createCommandIntent("resume_command"));
     }
 
     /* renamed from: b */
-    public void mo2485b() {
+    public void playPrevious() {
         //new //SSystemEvent("SYS_PLAY", "previous").append("type", "user").post();
-        m2477c(m2490a("previous_command"));
+        startServiceCommand(createCommandIntent("previous_command"));
     }
 
     /* renamed from: c */
-    public void mo2478c() {
+    public void playNext() {
         //new //SSystemEvent("SYS_PLAY", "next").append("type", "user").post();
-        m2477c(m2490a("next_command"));
+        startServiceCommand(createCommandIntent("next_command"));
     }
 
     /* renamed from: i */
-    public void m2467i() {
-        m2477c(m2490a("resume_image_switcher"));
+    public void resumeImageSwitcher() {
+        startServiceCommand(createCommandIntent("resume_image_switcher"));
     }
 
     /* renamed from: j */
-    public void m2466j() {
-        m2477c(m2490a("pause_image_switcher"));
+    public void pauseImageSwitcher() {
+        startServiceCommand(createCommandIntent("pause_image_switcher"));
     }
 
     /* renamed from: k */
-    public Integer m2465k() {
+    public Integer getPlayPosition() {
         try {
             if (this.iSupportService != null) {
-                return Integer.valueOf(this.iSupportService.mo2378c());
+                return Integer.valueOf(this.iSupportService.getPlayPosition());
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return m2507B();
+        return getSavedPlayPosition();
     }
 
     /* renamed from: B */
-    private Integer m2507B() {
+    private Integer getSavedPlayPosition() {
         String m2850o = Preferences.getPositionInfo();
         String str = Preferences.getMediaId() + File.pathSeparator;
         if (!StringUtils.isEmpty(m2850o) && m2850o.startsWith(str)) {
@@ -257,19 +257,19 @@ public class Support {
     }
 
     /* renamed from: a */
-    public void m2491a(Integer num) {
+    public void seekTo(Integer num) {
         try {
-            this.iSupportService.mo2394a(num.intValue());
+            this.iSupportService.seekTo(num.intValue());
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: l */
-    public float m2464l() {
+    public float getBufferPercent() {
         try {
             if (this.iSupportService != null) {
-                return this.iSupportService.mo2376d();
+                return this.iSupportService.getBufferPercent();
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -278,9 +278,9 @@ public class Support {
     }
 
     /* renamed from: m */
-    public PlayStatus m2463m() {
+    public PlayStatus getPlayStatus() {
         try {
-            return PlayStatus.values()[this.iSupportService.mo2383b()];
+            return PlayStatus.values()[this.iSupportService.getPlayStatusOrdinal()];
         } catch (Exception e) {
             e.printStackTrace();
             return PlayStatus.STATUS_STOPPED;
@@ -288,54 +288,54 @@ public class Support {
     }
 
     /* renamed from: n */
-    public void m2462n() {
-        m2477c(m2490a("reload_all_audioeffect_command"));
+    public void reloadAllAudioEffects() {
+        startServiceCommand(createCommandIntent("reload_all_audioeffect_command"));
     }
 
     /* renamed from: a */
-    public void m2504a(int i) {
-        m2477c(m2490a("reload_audioeffect_command").putExtra("effect_type", i));
+    public void reloadAudioEffect(int i) {
+        startServiceCommand(createCommandIntent("reload_audioeffect_command").putExtra("effect_type", i));
     }
 
     /* renamed from: o */
-    public void m2461o() {
-        m2477c(m2490a("reset_audioeffect_command"));
+    public void resetAudioEffect() {
+        startServiceCommand(createCommandIntent("reset_audioeffect_command"));
     }
 
     /* renamed from: p */
-    public void m2460p() {
-        m2477c(m2490a("start_mini_lyric_command"));
+    public void startMiniLyric() {
+        startServiceCommand(createCommandIntent("start_mini_lyric_command"));
     }
 
     /* renamed from: q */
-    public void m2459q() {
-        m2477c(m2490a("stop_mini_lyric_command"));
+    public void stopMiniLyric() {
+        startServiceCommand(createCommandIntent("stop_mini_lyric_command"));
     }
 
     /* renamed from: a */
-    public void m2494a(MediaItem mediaItem, String str, String str2) {
-        m2493a(mediaItem, str, str2, "picture_type");
+    public void searchPicture(MediaItem mediaItem, String str, String str2) {
+        sendSearchCommand(mediaItem, str, str2, "picture_type");
     }
 
     /* renamed from: b */
-    public void m2480b(MediaItem mediaItem, String singer, String songName) {
-        m2493a(mediaItem, singer, songName, "lyric_type");
+    public void searchLyric(MediaItem mediaItem, String singer, String songName) {
+        sendSearchCommand(mediaItem, singer, songName, "lyric_type");
     }
 
     /* renamed from: a */
-    private void m2493a(MediaItem mediaItem, String str, String str2, String str3) {
-        m2477c(m2490a("search_lyric_pic_command").putExtra("type", str3).putExtra("artist_parameter", str).putExtra("title_parameter", str2).putExtra("media", (Parcelable) mediaItem));
+    private void sendSearchCommand(MediaItem mediaItem, String str, String str2, String str3) {
+        startServiceCommand(createCommandIntent("search_lyric_pic_command").putExtra("type", str3).putExtra("artist_parameter", str).putExtra("title_parameter", str2).putExtra("media", (Parcelable) mediaItem));
     }
 
     /* renamed from: a */
-    public void m2495a(ResultData.Item item, MediaItem mediaItem) {
-        m2477c(m2490a("download_lyric_pic_command").putExtra("type", "lyric_type").putExtra("media", (Parcelable) mediaItem).putExtra("item", item));
+    public void downloadLyric(ResultData.Item item, MediaItem mediaItem) {
+        startServiceCommand(createCommandIntent("download_lyric_pic_command").putExtra("type", "lyric_type").putExtra("media", (Parcelable) mediaItem).putExtra("item", item));
     }
 
     /* renamed from: r */
-    public int m2458r() {
+    public int getCurrentPlayIndex() {
         try {
-            return this.iSupportService.mo2374e();
+            return this.iSupportService.getCurrentIndex();
         } catch (Exception e) {
             e.printStackTrace();
             return -1;
@@ -343,9 +343,9 @@ public class Support {
     }
 
     /* renamed from: a */
-    public boolean m2486a(int[] iArr, int i) {
+    public boolean getCurrentFreq(int[] iArr, int i) {
         try {
-            return this.iSupportService.mo2384a(iArr, i);
+            return this.iSupportService.getCurrentFreq(iArr, i);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -356,12 +356,12 @@ public class Support {
 
 
     /* renamed from: a */
-    public void m2488a(Map map) {
+    public void setOnlineMediaOrigin(Map map) {
         try {
             if (this.iSupportService == null) {
-                this.f7140h.add(map);
+                this.pendingCalls.add(map);
             } else {
-                this.iSupportService.mo2387a(map);
+                this.iSupportService.setOnlineMediaOrigin(map);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -370,21 +370,21 @@ public class Support {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: C */
-    public void m2506C() {
-        Iterator<Object> it = this.f7140h.iterator();
+    public void flushPendingCalls() {
+        Iterator<Object> it = this.pendingCalls.iterator();
         while (it.hasNext()) {
             Object next = it.next();if (next instanceof Map) {
-                m2488a((Map) next);
+                setOnlineMediaOrigin((Map) next);
             }
         }
-        this.f7140h.clear();
-        this.f7140h.trimToSize();
+        this.pendingCalls.clear();
+        this.pendingCalls.trimToSize();
     }
 
     /* renamed from: s */
-    public AudioEffectParam m2457s() {
+    public AudioEffectParam getAudioEffectParam() {
         try {
-            return (AudioEffectParam) JSONUtils.fromJson(this.iSupportService.mo2369j(), AudioEffectParam.class);
+            return (AudioEffectParam) JSONUtils.fromJson(this.iSupportService.getAudioEffectParamJson(), AudioEffectParam.class);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -392,45 +392,45 @@ public class Support {
     }
 
     /* renamed from: t */
-    public void m2456t() {
+    public void loadAudioEffect() {
         try {
-            this.iSupportService.mo2372g();
+            this.iSupportService.loadAudioEffect();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: u */
-    public void m2455u() {
+    public void reloadAudioEffectNow() {
         try {
-            this.iSupportService.mo2371h();
+            this.iSupportService.reloadAudioEffect();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: a */
-    public void m2492a(Boolean bool) {
+    public void setAudioEffectEnabled(Boolean bool) {
         try {
-            this.iSupportService.mo2386a(bool.booleanValue());
+            this.iSupportService.setAudioEffectEnabled(bool.booleanValue());
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: a */
-    public void m2501a(AudioEffectItem audioEffectItem, boolean z) {
+    public void applyAudioEffectItem(AudioEffectItem audioEffectItem, boolean z) {
         try {
-            this.iSupportService.mo2388a(JSONUtils.toJson(audioEffectItem), z);
+            this.iSupportService.applyAudioEffectItem(JSONUtils.toJson(audioEffectItem), z);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: v */
-    public MediaItem m2454v() {
+    public MediaItem getCurrentMediaItem() {
         try {
-            return this.iSupportService.mo2373f();
+            return this.iSupportService.getCurrentMediaItem();
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -438,12 +438,12 @@ public class Support {
     }
 
     /* renamed from: a */
-    public void m2496a(DownloadTaskInfo downloadTaskInfo) {
+    public void addDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         try {
-            if (m2452x()) {
-                this.iSupportService.mo2391a(downloadTaskInfo);
+            if (isServiceConnected()) {
+                this.iSupportService.addDownloadTask(downloadTaskInfo);
             } else {
-                this.f7141i.add(downloadTaskInfo);
+                this.cachedDownloadTasks.add(downloadTaskInfo);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -451,10 +451,10 @@ public class Support {
     }
 
     /* renamed from: b */
-    public DownloadTaskInfo m2481b(DownloadTaskInfo downloadTaskInfo) {
+    public DownloadTaskInfo cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         try {
-            if (m2452x()) {
-                return this.iSupportService.mo2381b(downloadTaskInfo);
+            if (isServiceConnected()) {
+                return this.iSupportService.cancelDownloadTask(downloadTaskInfo);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -463,10 +463,10 @@ public class Support {
     }
 
     /* renamed from: c */
-    public DownloadTaskInfo m2475c(DownloadTaskInfo downloadTaskInfo) {
+    public DownloadTaskInfo removeDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         try {
-            if (m2452x()) {
-                return this.iSupportService.mo2377c(downloadTaskInfo);
+            if (isServiceConnected()) {
+                return this.iSupportService.removeDownloadTask(downloadTaskInfo);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -475,10 +475,10 @@ public class Support {
     }
 
     /* renamed from: d */
-    public int m2472d(DownloadTaskInfo downloadTaskInfo) {
+    public int getDownloadTaskProgress(DownloadTaskInfo downloadTaskInfo) {
         if (this.iSupportService != null) {
             try {
-                return this.iSupportService.mo2375d(downloadTaskInfo);
+                return this.iSupportService.getDownloadTaskProgress(downloadTaskInfo);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -487,34 +487,34 @@ public class Support {
     }
 
     /* renamed from: a */
-    protected void mo2502a(Intent intent) {
+    protected void onMediaItemChangedIntent(Intent intent) {
         MediaItem mediaItem = (MediaItem) intent.getExtras().get("mediaItem");
-        Iterator<SupportCallback> it = this.f7138f.iterator();
+        Iterator<SupportCallback> it = this.callbacks.iterator();
         while (it.hasNext()) {
-            it.next().mo2446a(mediaItem);
+            it.next().onMediaItemChanged(mediaItem);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public void mo2483b(Intent intent) {
+    public void onPlayStatusChangedIntent(Intent intent) {
         PlayStatus playStatus = PlayStatus.values()[intent.getIntExtra("play_status", PlayStatus.STATUS_STOPPED.ordinal())];
         if (playStatus == PlayStatus.STATUS_ERROR) {
-            Iterator<SupportCallback> it = this.f7138f.iterator();
+            Iterator<SupportCallback> it = this.callbacks.iterator();
             while (it.hasNext()) {
-                it.next().mo2447a(intent.getIntExtra("play_error_code", 0));
+                it.next().onPlaySecondChanged(intent.getIntExtra("play_error_code", 0));
             }
         }
-        Iterator<SupportCallback> it2 = this.f7138f.iterator();
+        Iterator<SupportCallback> it2 = this.callbacks.iterator();
         while (it2.hasNext()) {
-            it2.next().mo2445a(playStatus);
+            it2.next().onPlayStatusChanged(playStatus);
         }
     }
 
     /* renamed from: w */
-    public long m2453w() {
+    public long getNetworkTraffic() {
         try {
-            return this.iSupportService.mo2368k();
+            return this.iSupportService.getNetworkTraffic();
         } catch (Exception e) {
             e.printStackTrace();
             return 0L;
@@ -522,23 +522,23 @@ public class Support {
     }
 
     /* renamed from: a */
-    public void m2503a(long j) {
+    public void setNetworkTraffic(long j) {
         try {
-            this.iSupportService.mo2393a(j);
+            this.iSupportService.setNetworkTraffic(j);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: x */
-    public boolean m2452x() {
+    public boolean isServiceConnected() {
         return this.iSupportService != null;
     }
 
     /* renamed from: a */
-    public List<DownloadTaskInfo> m2487a(int[] iArr) {
+    public List<DownloadTaskInfo> getDownloadTaskListByTypes(int[] iArr) {
         try {
-            return this.iSupportService.mo2385a(iArr);
+            return this.iSupportService.getDownloadTaskListByTypes(iArr);
         } catch (Exception e) {
             e.printStackTrace();
             return new ArrayList();
@@ -546,18 +546,18 @@ public class Support {
     }
 
     /* renamed from: b */
-    public void m2484b(long j) {
+    public void startSleepMode(long j) {
         try {
-            this.iSupportService.mo2382b(j);
+            this.iSupportService.startSleepMode(j);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: y */
-    public void m2451y() {
+    public void stopSleepMode() {
         try {
-            this.iSupportService.mo2367l();
+            this.iSupportService.stopSleepMode();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -565,13 +565,13 @@ public class Support {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public Intent m2490a(String str) {
+    public Intent createCommandIntent(String str) {
         return new Intent(this.context, SupportService.class).putExtra("command", str);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: c */
-    public void m2477c(Intent intent) {
+    public void startServiceCommand(Intent intent) {
         if (this.context != null && !this.isExitCommand) {
             this.isExitCommand = "exit_command".equals(intent.getStringExtra("command"));
             try {
@@ -583,11 +583,11 @@ public class Support {
     }
 
     /* renamed from: c */
-    private void m2476c(SupportCallback supportCallback) {
+    private void notifyConnected(SupportCallback supportCallback) {
         if (supportCallback == null) {
             throw new NullPointerException("SupportCallback must not be null.");
         }
-        if (this.f7138f.contains(supportCallback)) {
+        if (this.callbacks.contains(supportCallback)) {
             throw new IllegalArgumentException(supportCallback.getClass().getName() + " callback is added already.");
         }
     }
@@ -596,42 +596,42 @@ public class Support {
     /* compiled from: Support.java */
     /* renamed from: com.sds.android.ttpod.framework.support.c$a */
     /* loaded from: classes.dex */
-    public class C2064a extends BroadcastReceiver {
-        private C2064a() {
+    public class SupportBroadcastReceiver extends BroadcastReceiver {
+        private SupportBroadcastReceiver() {
         }
 
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             if (Action.PLAY_MEDIA_CHANGED.equals(action)) {
-                Support.this.mo2502a(intent);
+                Support.this.onMediaItemChangedIntent(intent);
             } else if (Action.UPDATE_MEDIA_DURATION.equals(action)) {
-                Iterator<SupportCallback> it = Support.this.f7138f.iterator();
+                Iterator<SupportCallback> it = Support.this.callbacks.iterator();
                 while (it.hasNext()) {
-                    it.next().mo2444a(intent.getStringExtra("media_id"), intent.getIntExtra("media_duration", 0));
+                    it.next().onPlayError(intent.getStringExtra("media_id"), intent.getIntExtra("media_duration", 0));
                 }
             } else if (Action.PLAY_BUFFERING_STARTED.equals(action)) {
-                Iterator<SupportCallback> it2 = Support.this.f7138f.iterator();
+                Iterator<SupportCallback> it2 = Support.this.callbacks.iterator();
                 while (it2.hasNext()) {
-                    it2.next().mo2443b();
+                    it2.next().onBufferingDone();
                 }
             } else if (Action.PLAY_BUFFERING_DONE.equals(action)) {
-                Iterator<SupportCallback> it3 = Support.this.f7138f.iterator();
+                Iterator<SupportCallback> it3 = Support.this.callbacks.iterator();
                 while (it3.hasNext()) {
-                    it3.next().mo2443b();
+                    it3.next().onBufferingDone();
                 }
             } else if (Action.PLAY_STATUS_CHANGED.equals(action)) {
-                Support.this.mo2483b(intent);
+                Support.this.onPlayStatusChangedIntent(intent);
             } else if (Action.EXIT.equals(action)) {
-                Support.this.f7138f.clear();
+                Support.this.callbacks.clear();
                 if (BaseApplication.getApplication() != null) {
-                    BaseApplication.getApplication().mo4636b();
+                    BaseApplication.getApplication().initOnMainProcess();
                 }
             }
         }
 
         /* renamed from: a */
-        public IntentFilter m2449a() {
+        public IntentFilter createIntentFilter() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(Action.PLAY_MEDIA_CHANGED);
             intentFilter.addAction(Action.PLAY_STATUS_CHANGED);

@@ -45,27 +45,27 @@ class HttpResponse {
     }
 
     /* renamed from: a */
-    public void m4223a(String str, String str2) {
+    public void addHeader(String str, String str2) {
         this.f6007d.put(str, str2);
     }
 
     /* renamed from: a */
-    public String m4224a() {
+    public String getStatus() {
         return this.f6004a;
     }
 
     /* renamed from: b */
-    public String m4222b() {
+    public String getMimeType() {
         return this.f6005b;
     }
 
     /* renamed from: c */
-    public InputStream m4221c() {
+    public InputStream getData() {
         return this.f6006c;
     }
 
     /* renamed from: d */
-    public Properties m4220d() {
+    public Properties getHeaders() {
         return this.f6007d;
     }
 }

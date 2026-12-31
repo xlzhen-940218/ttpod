@@ -37,23 +37,23 @@ public class VersionCompactModule extends BaseModule {
         if (this.f6074a) {
             return true;
         }
-        return Boolean.valueOf((MediaLibraryVersionManager.instance().isCompacted(sContext) && OldPreferenceCompact.m4147a()) ? false : false);
+        return Boolean.valueOf((MediaLibraryVersionManager.instance().isCompacted(sContext) && OldPreferenceCompact.hasOldPreferences()) ? false : false);
     }
 
     public void doVersionCompact() {
         this.f6074a = true;
-        CommandCenter.getInstance().m4604a(new Command(CommandID.DO_VERSION_COMPACT_STARTED, new Object[0]), ModuleID.VERSION_COMPACT);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DO_VERSION_COMPACT_STARTED, new Object[0]), ModuleID.VERSION_COMPACT);
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.g.b.1
             @Override // java.lang.Runnable
             public void run() {
-                if (!OldPreferenceCompact.m4147a()) {
-                    OldPreferenceCompact.m4144b();
+                if (!OldPreferenceCompact.hasOldPreferences()) {
+                    OldPreferenceCompact.migrateOldPreferences();
                 }
                 if (!MediaLibraryVersionManager.instance().isCompacted(VersionCompactModule.sContext)) {
                     MediaLibraryVersionManager.instance().doCompact(VersionCompactModule.sContext);
                 }
                 VersionCompactModule.this.f6074a = false;
-                CommandCenter.getInstance().m4595b(new Command(CommandID.DO_VERSION_COMPACT_FINISHED, new Object[0]), ModuleID.VERSION_COMPACT);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.DO_VERSION_COMPACT_FINISHED, new Object[0]), ModuleID.VERSION_COMPACT);
             }
         });
     }

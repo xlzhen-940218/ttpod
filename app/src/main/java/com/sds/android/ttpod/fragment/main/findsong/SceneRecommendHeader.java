@@ -127,16 +127,16 @@ public class SceneRecommendHeader {
 
     /* renamed from: d */
     public void m5483d() {
-        ThemeManager.m3269a(this.f5313k, ThemeElement.TILE_MASK);
-        ThemeManager.m3269a(this.f5314l, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.f5307e, ThemeElement.COMMON_TITLE_TEXT);
-        ThemeManager.m3269a(this.f5304b.findViewById(R.id.scene_recommend_divider), ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.f5313k, ThemeElement.TILE_MASK);
+        ThemeManager.applyTheme(this.f5314l, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.f5307e, ThemeElement.COMMON_TITLE_TEXT);
+        ThemeManager.applyTheme(this.f5304b.findViewById(R.id.scene_recommend_divider), ThemeElement.COMMON_SEPARATOR);
         String str = ThemeElement.SONG_LIST_ITEM_TEXT;
         String str2 = ThemeElement.SONG_LIST_ITEM_SUB_TEXT;
-        ThemeUtils.m8172a(this.f5308f, str, (int) R.string.icon_next_page, str);
-        ThemeUtils.m8172a(this.f5309g, str, (int) R.string.icon_post_header_download, str);
-        ThemeUtils.m8172a(this.f5310h, str2, (int) R.string.icon_arrow_right, str2);
-        ThemeManager.m3269a(this.f5311i, str2);
-        ThemeManager.m3269a(this.f5312j, str2);
+        ThemeUtils.applyIconDrawableOrText(this.f5308f, str, (int) R.string.icon_next_page, str);
+        ThemeUtils.applyIconDrawableOrText(this.f5309g, str, (int) R.string.icon_post_header_download, str);
+        ThemeUtils.applyIconDrawableOrText(this.f5310h, str2, (int) R.string.icon_arrow_right, str2);
+        ThemeManager.applyTheme(this.f5311i, str2);
+        ThemeManager.applyTheme(this.f5312j, str2);
     }
 }

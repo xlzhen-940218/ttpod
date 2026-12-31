@@ -15,7 +15,7 @@ public class ResultUtils {
     public static boolean m7706a(Context context, BaseResult baseResult) {
         if (baseResult.getCode() == 30301 || baseResult.getCode() == 30305) {
             PopupsUtils.m6760a((int) R.string.userinfo_access_token_invalid);
-            Preferences.m3022a((User) null);
+            Preferences.setUserInfo((User) null);
             context.startActivity(new Intent(context, LoginActivity.class));
             return true;
         }

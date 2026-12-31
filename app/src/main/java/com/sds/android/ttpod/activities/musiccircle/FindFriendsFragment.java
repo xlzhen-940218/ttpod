@@ -60,7 +60,7 @@ public class FindFriendsFragment extends SlidingClosableFragment {
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
             public void mo5433a(ActionBarController.C1070a c1070a) {
-                if (Preferences.m2954aq() != null) {
+                if (Preferences.getUserInfo() != null) {
                     if (c1070a == FindFriendsFragment.this.mRadarAction) {
                         FindFriendsFragment.this.launchFragment(new ScanRadarToFindFriendsFragment());
                         return;
@@ -74,7 +74,7 @@ public class FindFriendsFragment extends SlidingClosableFragment {
                         return;
                     }
                 }
-                EntryUtils.m8297a(true);
+                EntryUtils.launchLogin(true);
             }
         };
         this.mRadarAction.m7167a(interfaceC1072b);
@@ -87,12 +87,12 @@ public class FindFriendsFragment extends SlidingClosableFragment {
         return false;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeUtils.m8168a(this.mRadarAction, "", (int) R.string.icon_radar, ThemeElement.TOP_BAR_TEXT);
-        ThemeUtils.m8168a(this.mShakeAction, "", (int) R.string.icon_shake_switch_song, ThemeElement.TOP_BAR_TEXT);
-        ThemeUtils.m8168a(this.mSearchAction, "", (int) R.string.icon_search, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItem(this.mRadarAction, "", (int) R.string.icon_radar, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItem(this.mShakeAction, "", (int) R.string.icon_shake_switch_song, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItem(this.mSearchAction, "", (int) R.string.icon_search, ThemeElement.TOP_BAR_TEXT);
         getActionBarController().onThemeLoaded();
     }
 

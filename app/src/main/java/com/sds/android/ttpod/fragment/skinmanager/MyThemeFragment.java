@@ -67,7 +67,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         super.onPause();
-        Cache.getInstance().m3180c(getThemeDataList());
+        Cache.getInstance().setLocalSkinItems(getThemeDataList());
     }
 
     @Override // android.support.v4.app.Fragment
@@ -80,7 +80,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     protected ArrayList<SkinItem> loadDataFromCache() {
-        return Cache.getInstance().m3143u();
+        return Cache.getInstance().getLocalSkinItems();
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
@@ -167,7 +167,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
     }
 
     private Boolean deleteSkin(String str, int i) {
-        return (Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.DELETE_SKIN, str, Integer.valueOf(i)), Boolean.class);
+        return (Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.DELETE_SKIN, str, Integer.valueOf(i)), Boolean.class);
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
@@ -283,9 +283,9 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.C1761a
         /* renamed from: a */
         protected void mo5325a(SkinItem skinItem, ImageView imageView) {
-            Bitmap m4748a = ImageCacheUtils.m4748a(skinItem.getPath(), this.f5552b, this.f5553c);
-            if (m4748a != null) {
-                imageView.setImageBitmap(m4748a);
+            Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(skinItem.getPath(), this.f5552b, this.f5553c);
+            if (getCachedBitmap != null) {
+                imageView.setImageBitmap(getCachedBitmap);
                 return;
             }
             imageView.setImageResource(R.drawable.img_skin_default_thumbnail);
@@ -350,7 +350,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     protected void refreshEditButton() {
-        this.mInternalThemeCount = ThemeUtils.m8159d();
+        this.mInternalThemeCount = ThemeUtils.getCachedBuiltInSkinCount();
         FragmentActivity activity = getActivity();
         if (activity instanceof ThemeManagementActivity) {
             ((ThemeManagementActivity) activity).refreshEditButton();

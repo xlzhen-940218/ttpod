@@ -9,7 +9,7 @@ import com.sds.android.sdk.lib.util.EnvironmentUtils;
 /* loaded from: classes.dex */
 public class AssociateWordsAPI {
     /* renamed from: a */
-    public static Request<AssociateWordsResult> m8935a(String str) {
+    public static Request<AssociateWordsResult> suggest(String str) {
         return new GetMethodRequest(AssociateWordsResult.class, "http://so.ard.iyyin.com/suggest.do").putParams("q", str).putParams("v", EnvironmentUtils.UUIDConfig.getV());
     }
 }

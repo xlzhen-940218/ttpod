@@ -38,11 +38,11 @@ public class SubPostDetailFragment extends SlidingClosableFragment {
         return this.mRootView;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mRootView != null) {
-            ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
         }
     }
 

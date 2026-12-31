@@ -21,107 +21,107 @@ import java.util.ArrayList;
 public class ImageSwitcherEngine {
 
     /* renamed from: b */
-    private static ImageSwitcherEngine f5642b = new ImageSwitcherEngine();
+    private static ImageSwitcherEngine instance = new ImageSwitcherEngine();
 
     /* renamed from: c */
-    private String f5644c;
+    private String currentArtist;
 
     /* renamed from: d */
-    private int f5645d;
+    private int currentIndex;
 
     /* renamed from: a */
-    private ArrayList<String> f5643a = new ArrayList<>();
+    private ArrayList<String> imagePaths = new ArrayList<>();
 
     /* renamed from: e */
-    private boolean f5646e = true;
+    private boolean isRunning = true;
 
     /* renamed from: f */
-    private Handler f5647f = new Handler() { // from class: com.sds.android.ttpod.framework.a.g.1
+    private Handler handler = new Handler() { // from class: com.sds.android.ttpod.framework.a.g.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             if (message.what == 2) {
-                if (!BaseApplication.getApplication().m4627k() && ImageSwitcherEngine.this.f5646e && Player.getInstance().m2604h() == PlayStatus.STATUS_PLAYING) {
-                    ImageSwitcherEngine.this.m4720g();
+                if (!BaseApplication.getApplication().isAppInForeground() && ImageSwitcherEngine.this.isRunning && Player.getInstance().getPlayStatus() == PlayStatus.STATUS_PLAYING) {
+                    ImageSwitcherEngine.this.switchNextImage();
                 }
-                ImageSwitcherEngine.this.m4719h();
+                ImageSwitcherEngine.this.stopSwitching();
             }
         }
     };
 
     /* renamed from: g */
-    private Preferences.InterfaceC2031a f5648g = new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.framework.a.g.2
-        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+    private Preferences.OnPreferenceChangeListener preferenceListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.a.g.2
+        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
         /* renamed from: a */
-        public void mo2553a(PreferencesID preferencesID) {
-            boolean m3003aD = Preferences.m3003aD();
-            LogUtils.debug("ImageSwitcherEngine", "onPreferencesChanged artistPic artistPicPlay=%b", Boolean.valueOf(m3003aD));
-            if (m3003aD) {
-                ImageSwitcherEngine.this.m4719h();
+        public void onPreferenceChanged(PreferencesID preferencesID) {
+            boolean isArtistPicPlay = Preferences.isArtistPicPlay();
+            LogUtils.debug("ImageSwitcherEngine", "onPreferencesChanged artistPic artistPicPlay=%b", Boolean.valueOf(isArtistPicPlay));
+            if (isArtistPicPlay) {
+                ImageSwitcherEngine.this.stopSwitching();
             } else {
-                ImageSwitcherEngine.this.f5647f.removeCallbacksAndMessages(null);
+                ImageSwitcherEngine.this.handler.removeCallbacksAndMessages(null);
             }
         }
     };
 
     /* renamed from: a */
-    public void m4731a() {
-        this.f5646e = true;
+    public void resume() {
+        this.isRunning = true;
     }
 
     /* renamed from: b */
-    public void m4728b() {
-        this.f5646e = false;
+    public void pause() {
+        this.isRunning = false;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: g */
-    public void m4720g() {
-        this.f5645d++;
-        int size = this.f5643a.size();
-        if (this.f5645d >= size) {
-            this.f5645d = 0;
+    public void switchNextImage() {
+        this.currentIndex++;
+        int size = this.imagePaths.size();
+        if (this.currentIndex >= size) {
+            this.currentIndex = 0;
         }
-        String str = this.f5645d < size ? this.f5643a.get(this.f5645d) : null;
+        String str = this.currentIndex < size ? this.imagePaths.get(this.currentIndex) : null;
         Intent intent = new Intent(Action.SWITCH_ARTIST_BITMAP);
-        intent.putExtra("media_id", this.f5644c);
+        intent.putExtra("media_id", this.currentArtist);
         intent.putExtra("path", str);
         ReceiverUtils.sendBroadcast(BaseApplication.getApplication(), intent);
     }
 
     /* renamed from: c */
-    public synchronized void m4726c() {
-        this.f5643a.clear();
-        this.f5647f.removeCallbacksAndMessages(null);
+    public synchronized void clearImages() {
+        this.imagePaths.clear();
+        this.handler.removeCallbacksAndMessages(null);
     }
 
     /* renamed from: d */
-    public static ImageSwitcherEngine m4724d() {
-        return f5642b;
+    public static ImageSwitcherEngine getInstance() {
+        return instance;
     }
 
     /* renamed from: a */
-    public synchronized void m4729a(String str, ArrayList<String> arrayList) {
+    public synchronized void setImages(String str, ArrayList<String> arrayList) {
         boolean z = false;
         synchronized (this) {
             MediaItem queryMediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), Preferences.getLocalGroupId(), Preferences.getMediaId());
-            if (queryMediaItem != null && !queryMediaItem.isNull() && StringUtils.equals(str, queryMediaItem.getID()) && (!this.f5643a.isEmpty() || (arrayList != null && !arrayList.isEmpty()))) {
-                if (StringUtils.equals(this.f5644c, str) && arrayList != null && !this.f5643a.isEmpty() && arrayList.containsAll(this.f5643a)) {
+            if (queryMediaItem != null && !queryMediaItem.isNull() && StringUtils.equals(str, queryMediaItem.getID()) && (!this.imagePaths.isEmpty() || (arrayList != null && !arrayList.isEmpty()))) {
+                if (StringUtils.equals(this.currentArtist, str) && arrayList != null && !this.imagePaths.isEmpty() && arrayList.containsAll(this.imagePaths)) {
                     z = true;
                 }
-                this.f5644c = str;
-                this.f5643a.clear();
+                this.currentArtist = str;
+                this.imagePaths.clear();
                 if (arrayList != null) {
-                    this.f5643a.addAll(arrayList);
+                    this.imagePaths.addAll(arrayList);
                 }
-                boolean m3003aD = Preferences.m3003aD();
+                boolean isArtistPicPlay = Preferences.isArtistPicPlay();
                 if (z) {
-                    if (!this.f5647f.hasMessages(2) && m3003aD) {
-                        m4719h();
+                    if (!this.handler.hasMessages(2) && isArtistPicPlay) {
+                        stopSwitching();
                     }
                 } else {
-                    this.f5645d = 0;
-                    if (m3003aD) {
-                        m4719h();
+                    this.currentIndex = 0;
+                    if (isArtistPicPlay) {
+                        stopSwitching();
                     }
                 }
             }
@@ -130,20 +130,20 @@ public class ImageSwitcherEngine {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: h */
-    public void m4719h() {
-        this.f5647f.removeCallbacksAndMessages(null);
-        if (this.f5643a.size() > 1 && PlatformUtils.sdkThan14()) {
-            this.f5647f.sendMessageDelayed(this.f5647f.obtainMessage(2), 15000L);
+    public void stopSwitching() {
+        this.handler.removeCallbacksAndMessages(null);
+        if (this.imagePaths.size() > 1 && PlatformUtils.sdkThan14()) {
+            this.handler.sendMessageDelayed(this.handler.obtainMessage(2), 15000L);
         }
     }
 
     /* renamed from: e */
-    public void m4722e() {
-        Preferences.m3019a(PreferencesID.ARTIST_PIC_PLAY, this.f5648g);
+    public void registerPreferenceListener() {
+        Preferences.registerPreferenceChangeListener(PreferencesID.ARTIST_PIC_PLAY, this.preferenceListener);
     }
 
     /* renamed from: f */
-    public void m4721f() {
-        Preferences.m2938b(PreferencesID.ARTIST_PIC_PLAY, this.f5648g);
+    public void unregisterPreferenceListener() {
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.ARTIST_PIC_PLAY, this.preferenceListener);
     }
 }

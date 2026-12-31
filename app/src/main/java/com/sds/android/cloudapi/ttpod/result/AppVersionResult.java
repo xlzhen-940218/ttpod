@@ -27,13 +27,13 @@ public class AppVersionResult extends ExtraDataListResult<AppVersionResult.Updat
     }
 
     public boolean isUpdateMandatory() {
-        return (getExtra() == null || StringUtils.isEmpty(getExtra().m8557a()) || Integer.parseInt(getExtra().m8557a()) == 0) ? false : true;
+        return (getExtra() == null || StringUtils.isEmpty(getExtra().getIsUpdate()) || Integer.parseInt(getExtra().getIsUpdate()) == 0) ? false : true;
     }
 
     public String getLatestVersion() {
-        Object m8555c;
+        Object getVersion;
         Extra extra = getExtra();
-        return (extra == null || (m8555c = extra.m8555c()) == null || !(m8555c instanceof String)) ? "" : (String) m8555c;
+        return (extra == null || (getVersion = extra.getVersion()) == null || !(getVersion instanceof String)) ? "" : (String) getVersion;
     }
 
     public String getUpdateUrl() {

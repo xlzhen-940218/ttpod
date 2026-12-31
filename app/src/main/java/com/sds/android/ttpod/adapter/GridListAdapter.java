@@ -53,9 +53,9 @@ public abstract class GridListAdapter<D> extends BaseListAdapter<D> {
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
     public void m7607a(GridViewHolder c0966a) {
-        ThemeManager.m3269a(c0966a.getMask(), ThemeElement.TILE_BACKGROUND);
-        ThemeUtils.m8178a(c0966a.getName(), ThemeElement.TILE_TEXT, ThemeElement.HOME_TEXT);
-        ThemeUtils.m8178a(c0966a.getNumber(), ThemeElement.TILE_SUB_TEXT, ThemeElement.HOME_SUB_TEXT);
+        ThemeManager.applyTheme(c0966a.getMask(), ThemeElement.TILE_BACKGROUND);
+        ThemeUtils.bindViewWithFallback(c0966a.getName(), ThemeElement.TILE_TEXT, ThemeElement.HOME_TEXT);
+        ThemeUtils.bindViewWithFallback(c0966a.getNumber(), ThemeElement.TILE_SUB_TEXT, ThemeElement.HOME_SUB_TEXT);
     }
 
     /* compiled from: GridListAdapter.java */

@@ -10,46 +10,42 @@ import java.util.zip.GZIPOutputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-/* renamed from: com.sds.android.sdk.lib.util.o */
-/* loaded from: classes.dex */
 public class ZIPUtils {
-    /* renamed from: a */
-    public static OriginalByteArrayOutputStream m8329a(String str) throws IOException {
-        OriginalByteArrayOutputStream originalByteArrayOutputStream = new OriginalByteArrayOutputStream(str.length());
-        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(originalByteArrayOutputStream);
-        gZIPOutputStream.write(str.getBytes(), 0, str.getBytes().length);
-        gZIPOutputStream.close();
-        return originalByteArrayOutputStream;
+    public static OriginalByteArrayOutputStream gzipCompress(String content) throws IOException {
+        OriginalByteArrayOutputStream outputStream = new OriginalByteArrayOutputStream(content.length());
+        GZIPOutputStream gzipOutputStream = new GZIPOutputStream(outputStream);
+        byte[] bytes = content.getBytes();
+        gzipOutputStream.write(bytes, 0, bytes.length);
+        gzipOutputStream.close();
+        return outputStream;
     }
 
-    /* renamed from: a */
-    public static InputStream m8331a(InputStream inputStream) throws IOException {
+    public static InputStream gzipDecompress(InputStream inputStream) throws IOException {
         return new GZIPInputStream(inputStream);
     }
 
-    /* renamed from: a */
-    public static void m8330a(InputStream inputStream, String str) throws Exception {
+    public static void unzip(InputStream inputStream, String destDir) throws Exception {
         ZipInputStream zipInputStream = new ZipInputStream(inputStream);
         while (true) {
-            ZipEntry nextEntry = zipInputStream.getNextEntry();
-            if (nextEntry != null) {
-                String name = nextEntry.getName();
-                if (nextEntry.isDirectory()) {
-                    new File(str + File.separator + name.substring(0, name.length() - 1)).mkdirs();
+            ZipEntry entry = zipInputStream.getNextEntry();
+            if (entry != null) {
+                String name = entry.getName();
+                if (entry.isDirectory()) {
+                    new File(destDir + File.separator + name.substring(0, name.length() - 1)).mkdirs();
                 } else {
-                    File file = new File(str + File.separator + name);
+                    File file = new File(destDir + File.separator + name);
                     if (file.getParentFile() != null && !file.exists()) {
                         file.getParentFile().mkdirs();
                     }
                     file.createNewFile();
                     FileOutputStream fileOutputStream = new FileOutputStream(file);
-                    byte[] bArr = new byte[1024];
+                    byte[] buffer = new byte[1024];
                     while (true) {
-                        int read = zipInputStream.read(bArr);
+                        int read = zipInputStream.read(buffer);
                         if (read == -1) {
                             break;
                         }
-                        fileOutputStream.write(bArr, 0, read);
+                        fileOutputStream.write(buffer, 0, read);
                         fileOutputStream.flush();
                     }
                     fileOutputStream.close();

@@ -11,26 +11,26 @@ import com.sds.android.ttpod.framework.modules.core.monitor.CallStateReceiver;
 public class CallMonitor {
 
     /* renamed from: c */
-    private InterfaceC2086a f7247c;
+    private OnCallStateListener callStateListener;
 
     /* renamed from: d */
-    private boolean f7248d = false;
+    private boolean isRegistered = false;
 
     /* renamed from: e */
-    private int f7249e = -1;
+    private int lastCallState = -1;
 
     /* renamed from: b */
-    private final PhoneStateListener f7246b = new PhoneStateListener() { // from class: com.sds.android.ttpod.framework.support.monitor.a.1
+    private final PhoneStateListener phoneStateListener = new PhoneStateListener() { // from class: com.sds.android.ttpod.framework.support.monitor.a.1
         @Override // android.telephony.PhoneStateListener
         public void onCallStateChanged(int i, String str) {
             super.onCallStateChanged(i, str);
-            if (CallMonitor.this.f7249e != i) {
-                CallMonitor.this.f7249e = i;
-                if (CallMonitor.this.f7247c != null) {
+            if (CallMonitor.this.lastCallState != i) {
+                CallMonitor.this.lastCallState = i;
+                if (CallMonitor.this.callStateListener != null) {
                     if (i == 0) {
-                        CallMonitor.this.f7247c.mo2234a();
+                        CallMonitor.this.callStateListener.onCallActive();
                     } else {
-                        CallMonitor.this.f7247c.mo2233b();
+                        CallMonitor.this.callStateListener.onCallIdle();
                     }
                 }
             }
@@ -38,21 +38,21 @@ public class CallMonitor {
     };
 
     /* renamed from: a */
-    private final BroadcastReceiver f7245a = new CallStateReceiver(this.f7246b);
+    private final BroadcastReceiver callStateReceiver = new CallStateReceiver(this.phoneStateListener);
 
     /* compiled from: CallMonitor.java */
     /* renamed from: com.sds.android.ttpod.framework.support.monitor.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2086a {
+    public interface OnCallStateListener {
         /* renamed from: a */
-        void mo2234a();
+        void onCallActive();
 
         /* renamed from: b */
-        void mo2233b();
+        void onCallIdle();
     }
 
     /* renamed from: a */
-    public boolean m2239a(Context context) {
+    public boolean isCalling(Context context) {
         try {
             return ((TelephonyManager) context.getSystemService("phone")).getCallState() == 0;
         } catch (Throwable th) {
@@ -61,32 +61,32 @@ public class CallMonitor {
     }
 
     /* renamed from: a */
-    public void m2238a(Context context, InterfaceC2086a interfaceC2086a) {
-        this.f7247c = interfaceC2086a;
-        if (this.f7247c != null && !this.f7248d) {
-            this.f7248d = true;
-            com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, this.f7245a, CallStateReceiver.m4130a());
+    public void register(Context context, OnCallStateListener interfaceC2086a) {
+        this.callStateListener = interfaceC2086a;
+        if (this.callStateListener != null && !this.isRegistered) {
+            this.isRegistered = true;
+            com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, this.callStateReceiver, CallStateReceiver.createIntentFilter());
             if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S || context.checkSelfPermission(android.Manifest.permission.READ_PHONE_STATE) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 try {
-                    ((TelephonyManager) context.getSystemService("phone")).listen(this.f7246b, 32);
+                    ((TelephonyManager) context.getSystemService("phone")).listen(this.phoneStateListener, 32);
                 } catch (Throwable th) {
                     th.printStackTrace();
                 }
             }
-        } else if (this.f7247c == null && this.f7248d) {
-            this.f7248d = false;
-            com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(context, this.f7245a);
+        } else if (this.callStateListener == null && this.isRegistered) {
+            this.isRegistered = false;
+            com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(context, this.callStateReceiver);
             try {
-                ((TelephonyManager) context.getSystemService("phone")).listen(this.f7246b, 0);
+                ((TelephonyManager) context.getSystemService("phone")).listen(this.phoneStateListener, 0);
             } catch (Throwable th) {
                 th.printStackTrace();
             }
-            m2240a();
+            resetState();
         }
     }
 
     /* renamed from: a */
-    private void m2240a() {
-        this.f7249e = -1;
+    private void resetState() {
+        this.lastCallState = -1;
     }
 }

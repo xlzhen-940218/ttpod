@@ -21,7 +21,7 @@ import com.sds.android.ttpod.framework.p106a.Pager;
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */
-public abstract class SimpleSongView extends FrameLayout implements ThemeManager.InterfaceC2019b {
+public abstract class SimpleSongView extends FrameLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: l */
     private static final int f7926l = (int) (0.4d * DisplayUtils.getHeight());
@@ -163,7 +163,7 @@ public abstract class SimpleSongView extends FrameLayout implements ThemeManager
             public void onClick(View view) {
                 if (SimpleSongView.this.f7936j != null) {
                     SimpleSongView.this.m1539c();
-                    SimpleSongView.this.f7936j.m1538a(SimpleSongView.this.f7933g.m4669a(), SimpleSongView.this.f7934h.intValue());
+                    SimpleSongView.this.f7936j.m1538a(SimpleSongView.this.f7933g.getCurrentPage(), SimpleSongView.this.f7934h.intValue());
                 }
             }
         });
@@ -185,15 +185,15 @@ public abstract class SimpleSongView extends FrameLayout implements ThemeManager
     }
 
     public void onThemeLoaded() {
-        ThemeManager.m3269a(this.f7927a, ThemeElement.TILE_TEXT);
-        ThemeManager.m3269a(this.f7930d, ThemeElement.TILE_TEXT);
-        ThemeManager.m3269a(this.f7931e, ThemeElement.TILE_MASK);
-        ThemeManager.m3269a(this.f7932f, ThemeElement.TILE_BACKGROUND);
+        ThemeManager.applyTheme(this.f7927a, ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.f7930d, ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.f7931e, ThemeElement.TILE_MASK);
+        ThemeManager.applyTheme(this.f7932f, ThemeElement.TILE_BACKGROUND);
     }
 
     /* renamed from: a */
     public void mo1543a(ArrayList arrayList, int i) {
-        if (!ListUtils.m4718a(arrayList)) {
+        if (!ListUtils.isEmpty(arrayList)) {
             int size = arrayList.size();
             if (size > i) {
                 size = i - 1;
@@ -285,15 +285,15 @@ public abstract class SimpleSongView extends FrameLayout implements ThemeManager
     }
 
     public void setPager(Extra extra) {
-        int m8556b = extra.m8556b();
-        if (this.f7933g.m4669a() == 1) {
-            if (m8556b == 0) {
-                m8556b = 1;
+        int getAllPage = extra.getAllPage();
+        if (this.f7933g.getCurrentPage() == 1) {
+            if (getAllPage == 0) {
+                getAllPage = 1;
             }
-            this.f7933g.m4665b(m8556b);
+            this.f7933g.setTotalPages(getAllPage);
         }
-        this.f7933g.m4663c(this.f7933g.m4669a() >= this.f7933g.m4658g() ? 1 : this.f7933g.m4662d());
-        this.f7930d.setVisibility(m8556b > 1 ? View.VISIBLE : View.INVISIBLE);
+        this.f7933g.setCurrentPage(this.f7933g.getCurrentPage() >= this.f7933g.getLastPage() ? 1 : this.f7933g.getNextPage());
+        this.f7930d.setVisibility(getAllPage > 1 ? View.VISIBLE : View.INVISIBLE);
     }
 
     public void setPageSize(Integer num) {

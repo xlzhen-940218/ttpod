@@ -9,15 +9,15 @@ import android.os.Build;
 /* loaded from: classes.dex */
 public abstract class BaseService extends Service {
 
-    private NotificationManager f5700a;
+    private NotificationManager notificationManager;
 
-    private void m4621a() {
-        this.f5700a = (NotificationManager) getSystemService("notification");
+    private void initNotificationManager() {
+        this.notificationManager = (NotificationManager) getSystemService("notification");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m4619a(int i, Notification notification) {
+    public void startForegroundNotification(int i, Notification notification) {
         if (notification == null) {
             return;
         }
@@ -31,8 +31,8 @@ public abstract class BaseService extends Service {
         } catch (Throwable e) {
             e.printStackTrace();
             try {
-                if (this.f5700a != null) {
-                    this.f5700a.notify(i, notification);
+                if (this.notificationManager != null) {
+                    this.notificationManager.notify(i, notification);
                 }
             } catch (Throwable th) {
                 th.printStackTrace();
@@ -42,7 +42,7 @@ public abstract class BaseService extends Service {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m4620a(int i) {
+    public void cancelNotification(int i) {
         try {
             stopForeground(true);
         } catch (Throwable e) {
@@ -53,6 +53,6 @@ public abstract class BaseService extends Service {
     @Override // android.app.Service
     public void onCreate() {
         super.onCreate();
-        m4621a();
+        initNotificationManager();
     }
 }

@@ -65,7 +65,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class MainActivity extends ThemeActivity implements GlobalMenuDialog.InterfaceC1152b, OnClosePlayerPanelRequestListener, MainFragment.InterfaceC1462a, ThemeManager.InterfaceC2019b {
+public class MainActivity extends ThemeActivity implements GlobalMenuDialog.InterfaceC1152b, OnClosePlayerPanelRequestListener, MainFragment.InterfaceC1462a, ThemeManager.OnThemeLoadedListener {
     private static final String LOG_TAG = "MainActivity";
     private static final long READY_BACKGROUND_TIMEOUT = 3500;
     private static final int TIME_DELAY_MILLISECOND = 30000;
@@ -83,7 +83,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     private boolean mIsCheckMonthBeginPopupDialog = true;
 
     public static void handleAccessTokenInvalid() {
-        Preferences.m3022a((User) null);
+        Preferences.setUserInfo((User) null);
         PopupsUtils.m6760a((int) R.string.please_login);
         BaseApplication m4635c = BaseApplication.getApplication();
         m4635c.startActivity(new Intent(m4635c, LoginActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
@@ -104,7 +104,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
             this.mMainContentView.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.activities.MainActivity.1
                 @Override // java.lang.Runnable
                 public void run() {
-                    //StatisticUtils.m4906a("local", "click", "fade-over-start", 0L, Preferences.m2985aV() + "_" + Preferences.m2984aW() + "_" + Preferences.m2982aY(), "");
+                    //StatisticUtils.m4906a("local", "click", "fade-over-start", 0L, Preferences.getAudioFadeLength() + "_" + Preferences.getAudioFadePalyPauseLength() + "_" + Preferences.m2982aY(), "");
                 }
             }, 30000L);
         }
@@ -120,18 +120,18 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         onNewIntent(getIntent());
         checkExternalStorageExisted();
         if (EnvironmentUtils.DeviceConfig.isConnected()) {
-            Long lastCheckTime = Preferences.m2953ar();
+            Long lastCheckTime = Preferences.getLatestUpdateVersionTime();
             if (lastCheckTime != null && new Date().getTime() - lastCheckTime.longValue() > 86400000) {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.CHECK_UPGRADE, Boolean.TRUE), 30);
             }
             requestUpdateSkinList();
         }
-        Preferences.m2877h(getResources().getStringArray(R.array.environment_title).length);
-        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PRELOAD_ASYNCLOAD_MEDIA_ITEM_LIST, MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.m2860l(MediaStorage.GROUP_ID_ALL_LOCAL)), 1000);
+        Preferences.setCurrentReverbNum(getResources().getStringArray(R.array.environment_title).length);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PRELOAD_ASYNCLOAD_MEDIA_ITEM_LIST, MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.getSortOrderPrefix(MediaStorage.GROUP_ID_ALL_LOCAL)), 1000);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_GROUP_ITEM_LIST, GroupType.DEFAULT_ALBUM));
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_GROUP_ITEM_LIST, GroupType.DEFAULT_FOLDER));
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_GROUP_ITEM_LIST, GroupType.DEFAULT_ARTIST));
-        UnicomFlowUtil.m3954a(this);
+        UnicomFlowUtil.startProxyIfNeeded(this);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1001);
@@ -177,12 +177,12 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
             } else {
                 ((DownloadManagerFragment) topFragment).setCurrentPage(intExtra);
             }
-            Preferences.m3043S(false);
+            Preferences.setShowDownloadHighlight(false);
             return;
         }
         StartAction startAction = new StartAction(this, getPrimaryFragment());
-        if (!startAction.m8216b(intent.getData())) {
-            startAction.m8228a(intent.getExtras());
+        if (!startAction.handleUri(intent.getData())) {
+            startAction.handleBundle(intent.getExtras());
         }
     }
 
@@ -245,7 +245,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
 
     /* JADX INFO: Access modifiers changed from: private */
     public void reloadRequestedOrientation() {
-        super.setRequestedOrientation((Preferences.m2842q() && this.mPanelPlayerLayout != null
+        super.setRequestedOrientation((Preferences.isAutoOrientateEnabled() && this.mPanelPlayerLayout != null
                 && this.mPanelPlayerLayout.m1494h()) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
 
@@ -283,10 +283,10 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
             } else if (!isFragmentBackStackEmpty()) {
                 this.mLastReadyBackgroundTimeStamp = null;
                 super.onBackPressed();
-            } else if (StartAction.m8233a()) {
+            } else if (StartAction.isPlayActionTriggered()) {
                 moveTaskToBack(true);
                 this.mLastReadyBackgroundTimeStamp = null;
-                StartAction.m8219a(false);
+                StartAction.setPlayActionTriggered(false);
             } else if (this.mLastReadyBackgroundTimeStamp == null || System.currentTimeMillis() - this.mLastReadyBackgroundTimeStamp.longValue() > READY_BACKGROUND_TIMEOUT) {
                 this.mLastReadyBackgroundTimeStamp = Long.valueOf(System.currentTimeMillis());
                 PopupsUtils.m6760a((int) R.string.ready_to_move_back);
@@ -303,9 +303,9 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         BaseFragment topFragment = getTopFragment();
         FragmentBackStackManager childFragmentBackStackManager = topFragment.getChildFragmentBackStackManager();
         if (childFragmentBackStackManager != null) {
-            List<BaseFragment> m4575d = childFragmentBackStackManager.m4575d();
-            if (m4575d != null) {
-                for (BaseFragment baseFragment : m4575d) {
+            List<BaseFragment> getBackStackFragments = childFragmentBackStackManager.getBackStackFragments();
+            if (getBackStackFragments != null) {
+                for (BaseFragment baseFragment : getBackStackFragments) {
                     if ((baseFragment instanceof BaseFragment) && baseFragment.getUserVisibleHint()) {
                         baseFragment.onKeyPressed(i, keyEvent);
                     }
@@ -453,17 +453,17 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     }
 
     private void checkoutVersionCompact() {
-        if (!((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.CHECK_VERSION_COMPACT, new Object[0]), Boolean.class)).booleanValue()) {
+        if (!((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.CHECK_VERSION_COMPACT, new Object[0]), Boolean.class)).booleanValue()) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DO_VERSION_COMPACT, new Object[0]));
         }
     }
 
     private void tryToShowViewPagerGuide() {
         if (mIsShowViewPagerGuideEnabled == null) {
-            mIsShowViewPagerGuideEnabled = Boolean.valueOf(Preferences.m2996aK());
+            mIsShowViewPagerGuideEnabled = Boolean.valueOf(Preferences.isShowViewPagerGuideEnabled());
             if (mIsShowViewPagerGuideEnabled.booleanValue()) {
                 new ViewPagerGuideFragment().show(getSupportFragmentManager(), "main");
-                Preferences.m3047Q(false);
+                Preferences.setShowViewPagerGuideEnabled(false);
             }
         }
     }
@@ -506,7 +506,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (this.mGlobalMenuDialog != null) {
             this.mGlobalMenuDialog.m6872c();
@@ -570,61 +570,61 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     public void processMenuClick(int i) {
         switch (i) {
             case 0:
-                EntryUtils.m8292c((Context) this);
+                EntryUtils.launchSettings((Context) this);
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_SETTING, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_SETTING_PAGE);
                 return;
             case 1:
-                EntryUtils.m8287h(this);
+                EntryUtils.toggleSleepMode(this);
                 //LocalStatistic.m5171L();
                 return;
             case 2:
-                EntryUtils.m8289f(this);
+                EntryUtils.launchMediaScan(this);
                 //LocalStatistic.m5175H();
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_SCAN, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_SCAN_MUSIC);
                 return;
             case 3:
-                EntryUtils.m8303a();
+                EntryUtils.switchPlayMode();
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_PLAY_MODE, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_NONE);
                 return;
             case 4:
-                EntryUtils.m8290e(this);
+                EntryUtils.launchThemeManagement(this);
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_THEME, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_THEME_BACKGROUND);
                 return;
             case 5:
-                EntryUtils.m8286i(this);
+                EntryUtils.launchBackgroundManagement(this);
                 return;
             case 6:
-                EntryUtils.m8302a((Activity) this);
+                EntryUtils.launchAudioEffect((Activity) this);
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_AUDIO_EFFECT, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_AUDIO_BOOST);
                 return;
             case 7:
-                EntryUtils.m8299a(this, (String) null);
+                EntryUtils.launchApShare(this, (String) null);
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_UPLOAD_SONG, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_UPLOAD_SONG);
                 return;
             case 8:
-                EntryUtils.m8291d(this);
+                EntryUtils.launchSoundSearch(this);
                 //LocalStatistic.m5128ae();
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_SOUND_RECOGNIZE, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_RECOGNIZE);
                 return;
             case 9:
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_APP, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_MARKET_APP);
-                EntryUtils.m8298a((BaseActivity) this);
+                EntryUtils.launchRecommendWeb((BaseActivity) this);
                 return;
             case 10:
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_EXIT, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_NONE);
-                EntryUtils.m8296b();
+                EntryUtils.exitApp();
                 return;
             case 11:
-                EntryUtils.m8294b((Context) this);
+                EntryUtils.launchKtv((Context) this);
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_KTV, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_KTV);
                 return;
             case 12:
                 //UnicomFlowStatistic.m4817j();
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_UNION_FLOW, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_UNICOM_SUBSCRIBE);
-                EntryUtils.m8295b((Activity) this);
+                EntryUtils.launchUnicomFlowDetail((Activity) this);
                 return;
             case 13:
-                EntryUtils.m8300a((Context) this);
+                EntryUtils.launchTTPodFm((Context) this);
                 return;
             default:
                 return;

@@ -51,8 +51,8 @@ public class MediaItemSearchActivity extends BaseSearchActivity {
     public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         this.mGroupID = intent.getStringExtra(AbsMediaListFragment.KEY_GROUP_ID);
-        DebugUtils.m8426a(this.mGroupID, "mGroupID");
-        CommandCenter.getInstance().execute(new Command(CommandID.QUERY_MEDIA_ITEM_LIST, this.mGroupID, Preferences.m2860l(this.mGroupID)));
+        DebugUtils.assertNotNull(this.mGroupID, "mGroupID");
+        CommandCenter.getInstance().execute(new Command(CommandID.QUERY_MEDIA_ITEM_LIST, this.mGroupID, Preferences.getSortOrderPrefix(this.mGroupID)));
     }
 
     @Override // com.sds.android.ttpod.activities.local.BaseSearchActivity
@@ -216,7 +216,7 @@ public class MediaItemSearchActivity extends BaseSearchActivity {
             m8061a((MediaItemMenuHolder) mediaItemViewHolder.getExpandable().getTag(), i);
             mediaItemViewHolder.m6970a(MediaItemSearchActivity.this.mSearchResultListView, m8044a, i, true);
             mediaItemViewHolder.m6953l().setVisibility(View.INVISIBLE);
-            mediaItemViewHolder.m3250a(ThemeUtils.m8163b());
+            mediaItemViewHolder.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
             mediaItemViewHolder.m6962c(m8044a);
             mediaItemViewHolder.m6955j().setText(getItem(i).m8043b());
             mediaItemViewHolder.m6969a(getItem(i).m8042d(), 0, false);

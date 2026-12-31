@@ -13,8 +13,8 @@ import com.sds.android.ttpod.common.p082a.BaseDialog;
 public class RecommendsEffectHelpDialog extends BaseDialog {
     public RecommendsEffectHelpDialog(Context context) {
         super(context);
-        m7254b(R.string.effect_know, (OnClickListener) null);
-        m7244e(true);
+        setMiddleButton(R.string.effect_know, (OnClickListener) null);
+        setMiddleButtonHighlight(true);
         setTitle(R.string.recommends_effect_help_dialog_title);
     }
 

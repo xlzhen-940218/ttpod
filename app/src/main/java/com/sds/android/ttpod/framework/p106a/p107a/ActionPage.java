@@ -5,23 +5,23 @@ package com.sds.android.ttpod.framework.p106a.p107a;
 public class ActionPage {
 
     /* renamed from: a */
-    private SAction f5563a;
+    private SAction action;
 
     /* renamed from: b */
-    private SPage f5564b;
+    private SPage page;
 
     public ActionPage(SAction sAction, SPage sPage) {
-        this.f5563a = sAction;
-        this.f5564b = sPage;
+        this.action = sAction;
+        this.page = sPage;
     }
 
     /* renamed from: a */
-    public SAction m5275a() {
-        return this.f5563a;
+    public SAction getAction() {
+        return this.action;
     }
 
     /* renamed from: b */
-    public SPage m5274b() {
-        return this.f5564b;
+    public SPage getPage() {
+        return this.page;
     }
 }

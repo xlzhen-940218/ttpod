@@ -22,23 +22,23 @@ public class OfflineModeUtils {
     /* compiled from: OfflineModeUtils.java */
     /* renamed from: com.sds.android.ttpod.a.p$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0635a {
+    public interface OnOfflineContinueListener {
         /* renamed from: a */
-        void mo5379a();
+        void onContinue();
     }
 
     /* renamed from: a */
-    public static View m8254a(View view) {
-        return m8253a(view, (InterfaceC0635a) null);
+    public static View showOfflineOverlay(View view) {
+        return showOfflineOverlay(view, (OnOfflineContinueListener) null);
     }
 
     /* renamed from: a */
-    public static View m8253a(View view, final InterfaceC0635a interfaceC0635a) {
+    public static View showOfflineOverlay(View view, final OnOfflineContinueListener interfaceC0635a) {
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
         ViewGroup viewGroup = (ViewGroup) view.getParent();
         View findViewById = viewGroup.findViewById(R.id.offline_mode_frame);
         if (findViewById == null) {
-            findViewById = m8252a(viewGroup);
+            findViewById = inflateOfflineOverlay(viewGroup);
             viewGroup.addView(findViewById, layoutParams);
         }
         findViewById.setVisibility(View.VISIBLE);
@@ -47,10 +47,10 @@ public class OfflineModeUtils {
         ((Button) findViewById.findViewById(R.id.button_offline_continue)).setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.a.p.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                Preferences.m2814x(false);
+                Preferences.setOnlyUseWifi(false);
                 finalFindViewById.setVisibility(View.GONE);
                 if (interfaceC0635a != null) {
-                    interfaceC0635a.mo5379a();
+                    interfaceC0635a.onContinue();
                 }
             }
         });
@@ -58,22 +58,22 @@ public class OfflineModeUtils {
     }
 
     /* renamed from: a */
-    private static View m8252a(ViewGroup viewGroup) {
+    private static View inflateOfflineOverlay(ViewGroup viewGroup) {
         return LayoutInflater.from(BaseApplication.getApplication()).inflate(R.layout.layout_offline_mode, viewGroup, false);
     }
 
     /* renamed from: a */
-    public static Dialog m8255a(Context context, final DialogInterface.OnClickListener onClickListener) {
-        if (!m8256a()) {
+    public static Dialog showOfflineConfirmDialog(Context context, final DialogInterface.OnClickListener onClickListener) {
+        if (!isOfflineMode()) {
             onClickListener.onClick(null, -1);
             return null;
         }
-        final DialogC0636b dialogC0636b = new DialogC0636b(context);
-        dialogC0636b.m7261a(R.string.continue_text, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.a.p.2
+        final OfflineModeConfirmDialog dialogC0636b = new OfflineModeConfirmDialog(context);
+        dialogC0636b.setOKCancelButton(R.string.continue_text, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.a.p.2
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a */
             public void onClick(Object obj) {
-                Preferences.m2814x(false);
+                Preferences.setOnlyUseWifi(false);
                 onClickListener.onClick(dialogC0636b, -1);
             }
         }, R.string.cancel, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.a.p.3
@@ -83,21 +83,21 @@ public class OfflineModeUtils {
                 onClickListener.onClick(dialogC0636b, -2);
             }
         });
-        dialogC0636b.m7257a(false);
+        dialogC0636b.setHeaderVisible(false);
         dialogC0636b.show();
         return dialogC0636b;
     }
 
     /* renamed from: a */
-    public static boolean m8256a() {
-        return EnvironmentUtils.DeviceConfig.getNetworkType() != 2 && Preferences.m3066H();
+    public static boolean isOfflineMode() {
+        return EnvironmentUtils.DeviceConfig.getNetworkType() != 2 && Preferences.isOnlyUseWifi();
     }
 
     /* compiled from: OfflineModeUtils.java */
     /* renamed from: com.sds.android.ttpod.a.p$b */
     /* loaded from: classes.dex */
-    public static class DialogC0636b extends BaseDialog {
-        public DialogC0636b(Context context) {
+    public static class OfflineModeConfirmDialog extends BaseDialog {
+        public OfflineModeConfirmDialog(Context context) {
             super(context);
         }
 

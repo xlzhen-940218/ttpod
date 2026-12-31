@@ -57,7 +57,7 @@ public class SeekBarDialog extends BaseDialog {
         if (i4 <= 0) {
             throw new IllegalArgumentException("step must be > 0");
         }
-        m7261a(R.string.ok, onClickListener, R.string.cancel, (OnClickListener) null);
+        setOKCancelButton(R.string.ok, onClickListener, R.string.cancel, (OnClickListener) null);
         this.f3992c = str;
         this.f3993d = i2;
         this.f3994e = i3 - i;

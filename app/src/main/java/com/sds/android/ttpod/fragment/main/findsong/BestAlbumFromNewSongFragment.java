@@ -138,10 +138,10 @@ public class BestAlbumFromNewSongFragment extends SlidingClosableFragment {
         return arrayList;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeUtils.m8166a(this.mSlidingTabHost);
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.best_album_background), "BackgroundMaskColor");
+        ThemeUtils.applySlidingTabHostTheme(this.mSlidingTabHost);
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.best_album_background), "BackgroundMaskColor");
     }
 }

@@ -28,7 +28,7 @@ import com.sds.android.ttpod.utils.ThemeUtils;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class FindSongListViewFragment extends FindSongBaseViewFragment implements ThemeManager.InterfaceC2019b {
+public class FindSongListViewFragment extends FindSongBaseViewFragment implements ThemeManager.OnThemeLoadedListener {
     private C1519a mFindSongListAdapter;
     private ViewGroup mFindSongListViewContainer;
     private ListView mListView;
@@ -49,7 +49,7 @@ public class FindSongListViewFragment extends FindSongBaseViewFragment implement
     private ListView createListView() {
         this.mListView = new ListView(getActivity());
         this.mListView.addHeaderView(new View(getActivity()));
-        this.mListView.setLayoutParams(new LinearLayout.LayoutParams(-1, FindSongConfig.C0627b.m8273a(getModuleData().getDataList().size())));
+        this.mListView.setLayoutParams(new LinearLayout.LayoutParams(-1, FindSongConfig.ListConfig.calculateListHeight(getModuleData().getDataList().size())));
         this.mListView.setDivider(new ColorDrawable(0));
         this.mListView.setDividerHeight(DisplayUtils.dp2px(1));
         this.mListView.setHeaderDividersEnabled(false);
@@ -123,18 +123,18 @@ public class FindSongListViewFragment extends FindSongBaseViewFragment implement
 
         /* renamed from: a */
         private void m5648a(C1520a c1520a) {
-            ThemeManager.m3269a(c1520a.f5155d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.m3269a(c1520a.f5154c, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.m3269a(c1520a.f5156e, ThemeElement.TILE_BACKGROUND);
-            ThemeManager.m3269a(c1520a.f5157f, ThemeElement.TILE_BACKGROUND);
-            ThemeUtils.m8173a(c1520a.f5158g, ThemeElement.TILE_SUB_TEXT);
+            ThemeManager.applyTheme(c1520a.f5155d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(c1520a.f5154c, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(c1520a.f5156e, ThemeElement.TILE_BACKGROUND);
+            ThemeManager.applyTheme(c1520a.f5157f, ThemeElement.TILE_BACKGROUND);
+            ThemeUtils.applyIconTextColor(c1520a.f5158g, ThemeElement.TILE_SUB_TEXT);
             m5646b();
         }
 
         /* renamed from: b */
         private void m5646b() {
             if (SDKVersionUtils.sdkThan11()) {
-                FindSongListViewFragment.this.mListView.setDivider(m5649a(ThemeManager.m3265a(ThemeElement.COMMON_SEPARATOR), DisplayUtils.dp2px(85), 0));
+                FindSongListViewFragment.this.mListView.setDivider(m5649a(ThemeManager.getDrawable(ThemeElement.COMMON_SEPARATOR), DisplayUtils.dp2px(85), 0));
                 FindSongListViewFragment.this.mListView.setDividerHeight(1);
                 FindSongListViewFragment.this.mListView.setHeaderDividersEnabled(true);
                 FindSongListViewFragment.this.mListView.setFooterDividersEnabled(true);
@@ -150,7 +150,7 @@ public class FindSongListViewFragment extends FindSongBaseViewFragment implement
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (isViewAccessAble() && this.mThemeReload) {

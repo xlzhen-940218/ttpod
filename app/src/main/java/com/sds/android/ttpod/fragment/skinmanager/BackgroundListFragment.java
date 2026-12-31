@@ -39,11 +39,11 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
 
         @Override // android.widget.AbsListView.OnScrollListener
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-            if (ListViewUtils.m8262b(i, i2, i3) && !BackgroundListFragment.this.mIsLoading) {
-                if (BackgroundListFragment.this.mDataPager.m4669a() >= BackgroundListFragment.this.mDataPager.m4658g()) {
+            if (ListViewUtils.isNearBottom(i, i2, i3) && !BackgroundListFragment.this.mIsLoading) {
+                if (BackgroundListFragment.this.mDataPager.getCurrentPage() >= BackgroundListFragment.this.mDataPager.getLastPage()) {
                     BackgroundListFragment.this.mBackgroundListView.removeFooterView(BackgroundListFragment.this.mListFooterView);
                 } else if (!BackgroundListFragment.this.mIsErrorNotFirstPage) {
-                    BackgroundListFragment.this.requestData(BackgroundListFragment.this.mDataPager.m4662d());
+                    BackgroundListFragment.this.requestData(BackgroundListFragment.this.mDataPager.getNextPage());
                 } else {
                     BackgroundListFragment.this.showNotFirstPageError();
                 }
@@ -96,17 +96,17 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
             this.mListFooterView.m1877a();
         }
         loadDataList(i, 12);
-        this.mDataPager.m4663c(i);
+        this.mDataPager.setCurrentPage(i);
     }
 
     private void loadDataList(int i, int i2) {
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_PAGED_BKG_LIST, Integer.valueOf(this.mId), Integer.valueOf(i), Integer.valueOf(i2)));
     }
 
-    @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mListFooterView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListFooterView, "BackgroundMaskColor");
     }
 
     public void updateDataListForAdapter(OnlinePagedSkinListResult onlinePagedSkinListResult) {
@@ -135,17 +135,17 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
                 if (arrayList.size() == 0) {
                     this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
                 } else {
-                    this.mDataPager.m4665b((int) Math.ceil(8.333333333333334d));
-                    if (this.mDataPager.m4669a() > 1) {
+                    this.mDataPager.setTotalPages((int) Math.ceil(8.333333333333334d));
+                    if (this.mDataPager.getCurrentPage() > 1) {
                         this.mListFooterView.m1873c();
                     }
                     this.mBackgroundAdapter.m5366a(arrayList);
                     this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
                 }
                 this.mIsErrorNotFirstPage = false;
-            } else if (this.mDataPager.m4669a() > 1) {
+            } else if (this.mDataPager.getCurrentPage() > 1) {
                 this.mIsErrorNotFirstPage = true;
-                this.mDataPager.m4663c(this.mDataPager.m4669a() - 1);
+                this.mDataPager.setCurrentPage(this.mDataPager.getCurrentPage() - 1);
                 showNotFirstPageError();
             } else {
                 this.mIsErrorNotFirstPage = false;
@@ -161,7 +161,7 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
             this.mListFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.BackgroundListFragment.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    BackgroundListFragment.this.requestData(BackgroundListFragment.this.mDataPager.m4662d());
+                    BackgroundListFragment.this.requestData(BackgroundListFragment.this.mDataPager.getNextPage());
                 }
             });
         }

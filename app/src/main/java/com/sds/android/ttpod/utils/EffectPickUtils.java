@@ -18,7 +18,7 @@ import com.sds.android.ttpod.framework.modules.CommandID;
 /* loaded from: classes.dex */
 public class EffectPickUtils {
     /* renamed from: a */
-    public static void m8305a() {
+    public static void showPickAnimation() {
         Activity m4614c = ActivityManager.getInstance().getActiveActivity();
         final ViewGroup viewGroup = (ViewGroup) m4614c.findViewById(android.R.id.content);
         ImageView imageView = (ImageView) viewGroup.findViewWithTag(FavoriteUtils.class);
@@ -57,7 +57,7 @@ public class EffectPickUtils {
     }
 
     /* renamed from: a */
-    public static void m8304a(String str) {
+    public static void pickEffect(String str) {
         CommandCenter.getInstance().execute(new Command(CommandID.PICK_EFFECT, str));
     }
 }

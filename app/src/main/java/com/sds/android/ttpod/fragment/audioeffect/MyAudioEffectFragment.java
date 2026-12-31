@@ -155,8 +155,8 @@ public class MyAudioEffectFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void getCurrentMediaItemAndEffect() {
         this.mCurrentMediaItem = Cache.getInstance().getCurrentPlayMediaItem();
-        if (SupportFactory.getInstance(BaseApplication.getApplication()).m2457s() != null) {
-            this.mUsedEffect = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s().m4420h();
+        if (SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam() != null) {
+            this.mUsedEffect = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam().getStyle();
         }
     }
 
@@ -215,7 +215,7 @@ public class MyAudioEffectFragment extends BaseFragment {
     }
 
     private void updateCloudAudioEffectState() {
-        if (Preferences.m2974ad()) {
+        if (Preferences.isCloudAudioEffectEnabled()) {
             this.mIsCloudAudioOpen = true;
         } else {
             this.mIsCloudAudioOpen = false;
@@ -309,28 +309,28 @@ public class MyAudioEffectFragment extends BaseFragment {
     }
 
     private boolean visitNetWifi() {
-        return !OfflineModeUtils.m8256a();
+        return !OfflineModeUtils.isOfflineMode();
     }
 
     private void setUserinfo(User user, String str) {
-        ImageCacheUtils.m4750a(this.mAvatar, str, (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), String.format(UserInfoActivity.LOCAL_AVATAR_IMAGE_PATH_FORMAT, Long.valueOf(user.getUserId() + (user.getAvatarUrl() == null ? 0 : user.getAvatarUrl().hashCode()))));
+        ImageCacheUtils.displayImage(this.mAvatar, str, (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), String.format(UserInfoActivity.LOCAL_AVATAR_IMAGE_PATH_FORMAT, Long.valueOf(user.getUserId() + (user.getAvatarUrl() == null ? 0 : user.getAvatarUrl().hashCode()))));
         this.mUserName.setText(user.getNickName());
     }
 
     private void setUserInfoView() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null && visitNetWifi()) {
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null && visitNetWifi()) {
             this.mLayoutEffectDetail.setVisibility(View.VISIBLE);
             if (getUserVisibleHint()) {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_EFFECT_USERINFO, new Object[0]));
             }
-            setUserinfo(m2954aq, m2954aq.getAvatarUrl());
+            setUserinfo(getUserInfo, getUserInfo.getAvatarUrl());
             setControlsVisible(0, 4);
-        } else if (m2954aq == null) {
+        } else if (getUserInfo == null) {
             this.mLayoutEffectDetail.setVisibility(View.GONE);
         } else {
             this.mLayoutEffectDetail.setVisibility(View.VISIBLE);
-            setUserinfo(m2954aq, null);
+            setUserinfo(getUserInfo, null);
             setControlsVisible(4, 0);
         }
     }
@@ -379,31 +379,31 @@ public class MyAudioEffectFragment extends BaseFragment {
             }
             PrivateEffectItem privateEffectItem = this.mMyEffectItemList.get(i);
             C1407a c1407a = (C1407a) view.getTag();
-            String m4332a = privateEffectItem.m4332a();
-            int lastIndexOf = m4332a.lastIndexOf("-");
-            String str = m4332a.substring(0, lastIndexOf) + "   " + getString(R.string.effect_provide_by, privateEffectItem.m4329b());
+            String getEffectId = privateEffectItem.getEffectId();
+            int lastIndexOf = getEffectId.lastIndexOf("-");
+            String str = getEffectId.substring(0, lastIndexOf) + "   " + getString(R.string.effect_provide_by, privateEffectItem.getSongName());
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
             spannableStringBuilder.setSpan(new ForegroundColorSpan(Color.parseColor("#80ffffff")), lastIndexOf, str.length(), 33);
             c1407a.f4975b.setText(spannableStringBuilder);
-            c1407a.f4976c.setText(m4332a.substring(lastIndexOf + 1));
-            EqualizerWaveViewHelper.m7147a(c1407a.f4977d, privateEffectItem.m4323h());
+            c1407a.f4976c.setText(getEffectId.substring(lastIndexOf + 1));
+            EqualizerWaveViewHelper.m7147a(c1407a.f4977d, privateEffectItem.getEqualizerData());
             if (!MyAudioEffectFragment.this.mIsItemClicked) {
-                if (MyAudioEffectFragment.this.mIsCloudAudioOpen && MyAudioEffectFragment.this.mCurrentMediaItem != null && StringUtils.equals(privateEffectItem.m4325f().getID(), MyAudioEffectFragment.this.mCurrentMediaItem.getID())) {
+                if (MyAudioEffectFragment.this.mIsCloudAudioOpen && MyAudioEffectFragment.this.mCurrentMediaItem != null && StringUtils.equals(privateEffectItem.getMediaItem().getID(), MyAudioEffectFragment.this.mCurrentMediaItem.getID())) {
                     this.mSelectItem = i;
                 } else {
                     this.mSelectItem = -1;
                 }
             }
-            if (i != this.mSelectItem || SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+            if (i != this.mSelectItem || SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
                 c1407a.f4982i.setBackgroundResource(R.drawable.recommand_list_hit_xml);
             } else {
                 c1407a.f4982i.setBackgroundResource(R.drawable.myeffect_pause);
             }
             c1407a.f4978e.setSelected(i == this.mSelectItem);
             c1407a.f4982i.setSelected(i == this.mSelectItem);
-            c1407a.f4979f.setValue(RadialProgressWidget.m1404b(privateEffectItem.m4322i()));
-            c1407a.f4980g.setValue(RadialProgressWidget.m1404b(privateEffectItem.m4321j()));
-            c1407a.f4981h.setValue(RadialProgressWidget.m1404b(privateEffectItem.m4320k()));
+            c1407a.f4979f.setValue(RadialProgressWidget.m1404b(privateEffectItem.getBass()));
+            c1407a.f4980g.setValue(RadialProgressWidget.m1404b(privateEffectItem.getVirtualizer()));
+            c1407a.f4981h.setValue(RadialProgressWidget.m1404b(privateEffectItem.getReverb()));
             return view;
         }
 
@@ -423,16 +423,16 @@ public class MyAudioEffectFragment extends BaseFragment {
                 CommandCenter.getInstance().execute(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP, MyAudioEffectFragment.this.mMediaItemList));
                 MyAudioEffectFragment.this.mNetTemporaryGroupSynced = true;
             }
-            MediaItem m4325f = this.mMyEffectItemList.get(i).m4325f();
-            MyAudioEffectFragment.this.mSelectedMediaItem = m4325f;
-            if (!StringUtils.equals(MediaStorage.GROUP_ID_ONLINE_TEMPORARY, Preferences.getLocalGroupId()) || !StringUtils.equals(m4325f.getID(), Preferences.getMediaId())) {
+            MediaItem getMediaItem = this.mMyEffectItemList.get(i).getMediaItem();
+            MyAudioEffectFragment.this.mSelectedMediaItem = getMediaItem;
+            if (!StringUtils.equals(MediaStorage.GROUP_ID_ONLINE_TEMPORARY, Preferences.getLocalGroupId()) || !StringUtils.equals(getMediaItem.getID(), Preferences.getMediaId())) {
                 MyAudioEffectFragment.this.mHandler.postDelayed(this.mUpdateRunnable, z ? 2100L : 0L);
                 return;
             }
-            PlayStatus m2463m = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
-            if (m2463m == PlayStatus.STATUS_PAUSED) {
+            PlayStatus getPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
+            if (getPlayStatus == PlayStatus.STATUS_PAUSED) {
                 CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
-            } else if (m2463m == PlayStatus.STATUS_PLAYING) {
+            } else if (getPlayStatus == PlayStatus.STATUS_PLAYING) {
                 CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
             } else {
                 CommandCenter.getInstance().execute(new Command(CommandID.START, new Object[0]));

@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class CustomEqualizerActivity extends ActionBarActivity implements ThemeManager.InterfaceC2019b {
+public class CustomEqualizerActivity extends ActionBarActivity implements ThemeManager.OnThemeLoadedListener {
     private static final int COUNT_EQU_BAND = 10;
     private static final int FACTOR = 100;
     private static final String GENRE_CUSTOM = "自定义/custom";
@@ -100,11 +100,11 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
                     if (!StringUtils.isEmpty(str)) {
                         String validateFileName = CustomEqualizerActivity.validateFileName(str);
                         if (!validateFileName.equals(str)) {
-                            f2578b.m7242f(false);
+                            f2578b.setAutoDismiss(false);
                             PopupsUtils.m6760a((int) R.string.effect_custom_equalizer_input_name_invalid);
                             return;
                         }
-                        f2578b.m7242f(true);
+                        f2578b.setAutoDismiss(true);
                         TTEqualizer.Settings settings = new TTEqualizer.Settings(validateFileName, (short) CustomEqualizerActivity.this.mCustomData.length, CustomEqualizerActivity.this.mCustomData);
                         CustomEqualizerActivity.this.mCustomEqualizerMap.put(str, settings);
                         CommandCenter.getInstance().execute(new Command(CommandID.SAVE_CUSTOM_EQUALIZER, settings));
@@ -113,7 +113,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
                         //AudioEffectStatistic.m5261k();
                         return;
                     }
-                    f2578b.m7242f(false);
+                    f2578b.setAutoDismiss(false);
                     PopupsUtils.m6760a((int) R.string.effect_custom_equalizer_input_name);
                 }
             }, null);
@@ -149,7 +149,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
         public void mo1367b(TTSeekBar tTSeekBar, int i) {
             CustomEqualizerActivity.this.mCustomData[this.f2581b] = (short) ((15 - i) * 100);
             CustomEqualizerActivity.this.mWaveView.mo1411a(this.f2581b, CustomEqualizerActivity.this.mCustomData[this.f2581b]);
-            Preferences.m3075C(true);
+            Preferences.setEffectIsEdit(true);
             CustomEqualizerActivity.this.setEqualizer();
             ((Vibrator) CustomEqualizerActivity.this.getSystemService(Context.VIBRATOR_SERVICE)).vibrate(20L);
         }
@@ -201,9 +201,9 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
     }
 
     public void updateAudioEffectInfo() {
-        AudioEffectParam m2457s;
-        if (!isFinishing() && (m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s()) != null) {
-            TTEqualizer.Settings settings = new TTEqualizer.Settings(m2457s.m4421g());
+        AudioEffectParam getAudioEffectParam;
+        if (!isFinishing() && (getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam()) != null) {
+            TTEqualizer.Settings settings = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText());
             this.mCustomData = settings.getBandLevels();
             updateView();
             this.mEqualizerStyeName.setText(settings.getName());
@@ -221,7 +221,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onPause() {
         super.onPause();
-        Preferences.m2864k(new TTEqualizer.Settings("自定义/custom", (short) this.mCustomData.length, this.mCustomData).toString());
+        Preferences.setCustomEqualizerSetting(new TTEqualizer.Settings("自定义/custom", (short) this.mCustomData.length, this.mCustomData).toString());
     }
 
     public void updateCustomEqualizerList(List<TTEqualizer.Settings> list) {
@@ -430,7 +430,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
     }
 }

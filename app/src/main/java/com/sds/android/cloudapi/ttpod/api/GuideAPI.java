@@ -8,7 +8,7 @@ import com.sds.android.sdk.lib.request.Request;
 /* loaded from: classes.dex */
 public class GuideAPI {
     /* renamed from: a */
-    public static Request<GuideResult> m8885a(int i, String str, String str2, int i2) {
+    public static Request<GuideResult> reportSplashLog(int i, String str, String str2, int i2) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(GuideResult.class, "http://api.busdh.com/market-api/splash/log");
         getMethodRequest.putParams("app_id", Integer.valueOf(i));
         getMethodRequest.putParams("f", str);

@@ -82,12 +82,12 @@ public class MovableBitmapDrawable extends BitmapDrawable {
     }
 
     /* renamed from: a */
-    public void m3726a(int i) {
+    public void setOffsetX(int i) {
         this.f6529a = i;
     }
 
     /* renamed from: a */
-    public int m3727a() {
+    public int getOffsetX() {
         return this.f6529a;
     }
 }

@@ -103,14 +103,14 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
     }
 
     private int getAuditionActionIcon(int i) {
-        if (getQualityById(i).ordinal() == Preferences.m3060K().ordinal()) {
+        if (getQualityById(i).ordinal() == Preferences.getAuditionQualityWifi().ordinal()) {
             return R.drawable.img_setting_single_choice_checked;
         }
         return 0;
     }
 
     private int getDownloadActionIcon(int i) {
-        if (getQualityById(i).ordinal() == Preferences.m3058L().ordinal()) {
+        if (getQualityById(i).ordinal() == Preferences.getAutoDownloadAudioQuality().ordinal()) {
             return R.drawable.img_setting_single_choice_checked;
         }
         return 0;
@@ -121,7 +121,7 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
         cleanSettingItemActionIcon(this.mAuditionSettingCard);
         ((SettingItem) actionItem).m7782a(getResources().getDrawable(R.drawable.img_setting_single_choice_checked));
         this.mAuditionSettingCard.m7796c();
-        Preferences.m2901c(getQualityById(actionItem.m7005e()));
+        Preferences.setAuditionQualityWifi(getQualityById(actionItem.m7005e()));
 
     }
 
@@ -130,7 +130,7 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
         cleanSettingItemActionIcon(this.mDownloadSettingCard);
         ((SettingItem) actionItem).m7782a(getResources().getDrawable(R.drawable.img_setting_single_choice_checked));
         this.mDownloadSettingCard.m7796c();
-        Preferences.m2895d(getQualityById(actionItem.m7005e()));
+        Preferences.setAutoDownloadAudioQuality(getQualityById(actionItem.m7005e()));
 
     }
 

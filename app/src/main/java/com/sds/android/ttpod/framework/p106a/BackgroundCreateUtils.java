@@ -21,21 +21,21 @@ import java.io.InputStream;
 /* loaded from: classes.dex */
 public class BackgroundCreateUtils {
     /* renamed from: a */
-    public static Bitmap m5280a(BackgroundItem backgroundItem) {
-        return m5279a(backgroundItem, 3);
+    public static Bitmap createBackgroundBitmap(BackgroundItem backgroundItem) {
+        return createBackgroundBitmap(backgroundItem, 3);
     }
 
     /* renamed from: a */
-    public static Bitmap m5279a(BackgroundItem backgroundItem, int i) {
+    public static Bitmap createBackgroundBitmap(BackgroundItem backgroundItem, int i) {
         Bitmap bitmap = null;
         float m7225c = DisplayUtils.getWidth() / i;
         float m7224d = DisplayUtils.getHeight() / i;
-        InputStream m5276c = m5276c(backgroundItem);
+        InputStream openBackgroundStream = openBackgroundStream(backgroundItem);
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inJustDecodeBounds = true;
         options.inPurgeable = true;
         options.inInputShareable = true;
-        BitmapFactory.decodeStream(m5276c, null, options);
+        BitmapFactory.decodeStream(openBackgroundStream, null, options);
         if (options.outWidth >= m7225c || options.outHeight >= m7224d) {
             options.inSampleSize = (int) Math.max(options.outWidth / m7225c, options.outHeight / m7224d);
             options.outWidth = (int) m7225c;
@@ -46,22 +46,22 @@ public class BackgroundCreateUtils {
             if (backgroundItem.getResourceTypeEnum() == BackgroundItem.ResourceTypeEnum.ADD_BY_USER) {
                 bitmap = BitmapFactory.decodeFile(TTPodConfig.getBkgsPath() + File.separator + backgroundItem.getImageName(), options);
             } else {
-                bitmap = BitmapFactory.decodeStream(m5276c, null, options);
+                bitmap = BitmapFactory.decodeStream(openBackgroundStream, null, options);
             }
         } catch (Throwable th) {
             try {
                 th.printStackTrace();
-                if (m5276c != null) {
+                if (openBackgroundStream != null) {
                     try {
-                        m5276c.close();
+                        openBackgroundStream.close();
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
                 }
             } finally {
-                if (m5276c != null) {
+                if (openBackgroundStream != null) {
                     try {
-                        m5276c.close();
+                        openBackgroundStream.close();
                     } catch (IOException e2) {
                         e2.printStackTrace();
                     }
@@ -72,21 +72,21 @@ public class BackgroundCreateUtils {
     }
 
     /* renamed from: c */
-    private static InputStream m5276c(BackgroundItem backgroundItem) {
+    private static InputStream openBackgroundStream(BackgroundItem backgroundItem) {
         BaseApplication m4635c = BaseApplication.getApplication();
         if (BackgroundItem.ResourceTypeEnum.ORIGINAL == backgroundItem.getResourceTypeEnum()) {
-            return m5281a(m4635c.getAssets(), backgroundItem.getImageName());
+            return openAssetStream(m4635c.getAssets(), backgroundItem.getImageName());
         }
         if (BackgroundItem.ResourceTypeEnum.ADD_BY_USER != backgroundItem.getResourceTypeEnum()) {
             return null;
         }
-        return m5278a(backgroundItem.getImageName());
+        return openFileStream(backgroundItem.getImageName());
     }
 
     /* renamed from: a */
-    private static InputStream m5281a(AssetManager assetManager, String str) {
+    private static InputStream openAssetStream(AssetManager assetManager, String str) {
         try {
-            return assetManager.open(TTPodConfig.m5292p() + File.separator + str, 1);
+            return assetManager.open(TTPodConfig.getBkgsFolderName() + File.separator + str, 1);
         } catch (IOException e) {
             e.printStackTrace();
             return null;
@@ -94,7 +94,7 @@ public class BackgroundCreateUtils {
     }
 
     /* renamed from: a */
-    private static InputStream m5278a(String str) {
+    private static InputStream openFileStream(String str) {
         try {
             return new FileInputStream(TTPodConfig.getBkgsPath() + File.separator + str);
         } catch (FileNotFoundException e) {
@@ -104,7 +104,7 @@ public class BackgroundCreateUtils {
     }
 
     /* renamed from: b */
-    public static void m5277b(BackgroundItem backgroundItem) {
+    public static void createBlurBackground(BackgroundItem backgroundItem) {
         Bitmap bitmap;
         File file = new File(TTPodConfig.getBkgsPath() + File.separator + backgroundItem.getImageName());
         if (file.exists()) {
@@ -114,12 +114,12 @@ public class BackgroundCreateUtils {
             }
             file.delete();
         }
-        Bitmap m3327f = backgroundItem.m3327f();
-        if (m3327f != null && !m3327f.isRecycled()) {
-            m3327f.recycle();
+        Bitmap getThumbnailBitmap = backgroundItem.getThumbnailBitmap();
+        if (getThumbnailBitmap != null && !getThumbnailBitmap.isRecycled()) {
+            getThumbnailBitmap.recycle();
         }
-        Drawable m3328e = backgroundItem.m3328e();
-        if (m3328e != null && (m3328e instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) m3328e).getBitmap()) != null && !bitmap.isRecycled()) {
+        Drawable getDrawable = backgroundItem.getDrawable();
+        if (getDrawable != null && (getDrawable instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) getDrawable).getBitmap()) != null && !bitmap.isRecycled()) {
             bitmap.recycle();
         }
     }

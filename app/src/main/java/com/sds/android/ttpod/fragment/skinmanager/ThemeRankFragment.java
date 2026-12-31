@@ -61,12 +61,12 @@ public class ThemeRankFragment extends ActionBarThemeListFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         super.onPause();
-        Cache.getInstance().m3190b(getThemeDataList());
+        Cache.getInstance().setRankSkinItems(getThemeDataList());
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     protected ArrayList<SkinItem> loadDataFromCache() {
-        return Cache.getInstance().m3144t();
+        return Cache.getInstance().getRankSkinItems();
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment

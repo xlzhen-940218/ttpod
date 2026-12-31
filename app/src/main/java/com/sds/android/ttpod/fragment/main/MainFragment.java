@@ -124,24 +124,24 @@ public class MainFragment extends ActionBarFragment {
         this.mCurrentFragmentChangeListener = interfaceC1462a;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeUtils.m8166a(this.mSlidingTabHost);
-        updateBackground(ThemeUtils.m8182a());
+        ThemeUtils.applySlidingTabHostTheme(this.mSlidingTabHost);
+        updateBackground(ThemeUtils.getBackgroundDrawable());
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onPostViewCreated(View view, Bundle bundle) {
         super.onPostViewCreated(view, bundle);
-        updateBackground(ThemeUtils.m8182a());
+        updateBackground(ThemeUtils.getBackgroundDrawable());
     }
 
     public void updateBackground(Drawable drawable) {
         if (drawable == null) {
             LogUtils.error("MainFragment", "MainFragment.updateBackground background is null");
         } else {
-            ThemeManager.m3260b(getRootView(), drawable);
+            ThemeManager.setClippedBackground(getRootView(), drawable);
         }
     }
 
@@ -162,11 +162,11 @@ public class MainFragment extends ActionBarFragment {
                 MainFragment.this.mCurrentItem = i;
                 final BaseFragment baseFragment = (BaseFragment) MainFragment.this.mMainFragmentPagerAdapter.getItem(i);
                 MainFragment.this.doStatistic(i);
-                if (OfflineModeUtils.m8256a() && baseFragment.isSupportOfflineMode()) {
-                    MainFragment.this.mOfflineModeView = OfflineModeUtils.m8253a(MainFragment.this.mViewPager, new OfflineModeUtils.InterfaceC0635a() { // from class: com.sds.android.ttpod.fragment.main.MainFragment.2.1
-                        @Override // com.sds.android.ttpod.p067a.OfflineModeUtils.InterfaceC0635a
+                if (OfflineModeUtils.isOfflineMode() && baseFragment.isSupportOfflineMode()) {
+                    MainFragment.this.mOfflineModeView = OfflineModeUtils.showOfflineOverlay(MainFragment.this.mViewPager, new OfflineModeUtils.OnOfflineContinueListener() { // from class: com.sds.android.ttpod.fragment.main.MainFragment.2.1
+                        @Override // com.sds.android.ttpod.p067a.OfflineModeUtils.OnOfflineContinueListener
                         /* renamed from: a */
-                        public void mo5379a() {
+                        public void onContinue() {
                             m5696a(baseFragment);
                         }
                     });
@@ -228,7 +228,7 @@ public class MainFragment extends ActionBarFragment {
         BaseFragment myFragment = (BaseFragment) Fragment.instantiate(getActivity(), MyFragment.class.getName());
         myFragment.setPage(SPage.PAGE_MY);
         arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.my, 0, myFragment));
-        if (!Preferences.m2998aI()) {
+        if (!Preferences.isIpSupport()) {
             findSongFragment = new IPUnSupportedFragment();
             BaseFragment iPUnSupportedFragment = new IPUnSupportedFragment();
             baseFragment = new IPUnSupportedFragment();
@@ -267,13 +267,13 @@ public class MainFragment extends ActionBarFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public void onTitleClicked() {
-        if (Preferences.m2954aq() == null) {
-            EntryUtils.m8297a(false);
+        if (Preferences.getUserInfo() == null) {
+            EntryUtils.launchLogin(false);
             //LocalStatistic.m5113at();
-        } else if (Preferences.m2998aI()) {
+        } else if (Preferences.isIpSupport()) {
             Bundle bundle = new Bundle();
             bundle.putBoolean("new_flag", false);
-            bundle.putSerializable("user", Preferences.m2954aq());
+            bundle.putSerializable("user", Preferences.getUserInfo());
             MusicCircleEntryFragment musicCircleEntryFragment = new MusicCircleEntryFragment();
             musicCircleEntryFragment.setArguments(bundle);
             launchFragment(musicCircleEntryFragment);
@@ -286,30 +286,30 @@ public class MainFragment extends ActionBarFragment {
     private void loadUserInfoView() {
         ActionBarController actionBarController = getActionBarController();
         if (isViewAccessAble()) {
-            TTPodUser m2954aq = Preferences.m2954aq();
-            ThemeFramework.AbstractC2016e m3258b = ThemeManager.m3258b(ThemeElement.SETTING_AVATAR);
+            TTPodUser getUserInfo = Preferences.getUserInfo();
+            ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.SETTING_AVATAR);
             final int m3285g = m3258b != null ? m3258b.getCornerRadius() : (int) getResources().getDimension(R.dimen.avatar_frame_width);
             IconTextView m7190b = getActionBarController().m7190b();
-            if (m2954aq == null) {
+            if (getUserInfo == null) {
                 m7190b.setImageDrawable(null);
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) ThemeManager.m3265a(ThemeElement.SETTING_AVATAR_IMAGE);
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) ThemeManager.getDrawable(ThemeElement.SETTING_AVATAR_IMAGE);
                 if (bitmapDrawable != null) {
-                    m7190b.setImageDrawable(new BitmapDrawable(getResources(), BitmapUtils.m4785a(bitmapDrawable.getBitmap(), m3285g, false)));
+                    m7190b.setImageDrawable(new BitmapDrawable(getResources(), BitmapUtils.scaleBitmapBySize(bitmapDrawable.getBitmap(), m3285g, false)));
                 } else {
                     m7190b.setText(R.string.icon_avatar_hollow);
-                    ThemeUtils.m8173a(m7190b, ThemeElement.TOP_BAR_TEXT);
+                    ThemeUtils.applyIconTextColor(m7190b, ThemeElement.TOP_BAR_TEXT);
                 }
                 actionBarController.m7189b(R.string.login_register);
                 return;
             }
-            ImageCacheUtils.m4749a(m7190b, m2954aq.getAvatarUrl(), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), String.format(UserInfoActivity.LOCAL_AVATAR_IMAGE_PATH_FORMAT, Long.valueOf(m2954aq.getUserId() + (m2954aq.getAvatarUrl() == null ? 0 : m2954aq.getAvatarUrl().hashCode()))), new ImageCacheUtils.InterfaceC1786a() { // from class: com.sds.android.ttpod.fragment.main.MainFragment.3
-                @Override // com.sds.android.ttpod.framework.p106a.ImageCacheUtils.InterfaceC1786a
+            ImageCacheUtils.displayIconImage(m7190b, getUserInfo.getAvatarUrl(), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), String.format(UserInfoActivity.LOCAL_AVATAR_IMAGE_PATH_FORMAT, Long.valueOf(getUserInfo.getUserId() + (getUserInfo.getAvatarUrl() == null ? 0 : getUserInfo.getAvatarUrl().hashCode()))), new ImageCacheUtils.BitmapProcessor() { // from class: com.sds.android.ttpod.fragment.main.MainFragment.3
+                @Override // com.sds.android.ttpod.framework.p106a.ImageCacheUtils.BitmapProcessor
                 /* renamed from: a */
-                public Bitmap mo4732a(Bitmap bitmap) {
-                    return BitmapUtils.m4785a(bitmap, m3285g, false);
+                public Bitmap process(Bitmap bitmap) {
+                    return BitmapUtils.scaleBitmapBySize(bitmap, m3285g, false);
                 }
             });
-            actionBarController.m7193a((CharSequence) m2954aq.getNickName());
+            actionBarController.m7193a((CharSequence) getUserInfo.getNickName());
         }
     }
 }

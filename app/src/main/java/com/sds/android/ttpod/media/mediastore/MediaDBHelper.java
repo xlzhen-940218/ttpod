@@ -657,7 +657,7 @@ public final class MediaDBHelper extends SQLiteOpenHelper {
         if (sQLiteDatabase == null) {
             sQLiteDatabase = tryConnectDatabase();
         }
-        DebugUtils.m8426a(sQLiteDatabase, "database");
+        DebugUtils.assertNotNull(sQLiteDatabase, "database");
         if (sQLiteDatabase != null) {
             sQLiteDatabase.beginTransaction();
             try {
@@ -788,10 +788,10 @@ public final class MediaDBHelper extends SQLiteOpenHelper {
         }
 
         public static String buildMediaItemSelectionSelection(String str, String str2, String str3, String str4) {
-            DebugUtils.m8426a(str3, "favCountSelection");
-            DebugUtils.m8426a(str2, "associateMediaTableName");
-            DebugUtils.m8426a(str, "groupMapTableName");
-            DebugUtils.m8426a(str4, "orderBy");
+            DebugUtils.assertNotNull(str3, "favCountSelection");
+            DebugUtils.assertNotNull(str2, "associateMediaTableName");
+            DebugUtils.assertNotNull(str, "groupMapTableName");
+            DebugUtils.assertNotNull(str4, "orderBy");
             return "SELECT " + str + "._id AS _id,song_id," + MediaDBHelper.MEDIA_COLUMN_LOCAL_DATA_SOURCE + ",folder,title,artist,album,genre,composer,mime_type," + MediaDBHelper.MEDIA_COLUMN_START_TIME + ",duration,track,year," + MediaDBHelper.MEDIA_COLUMN_GRADE + "," + MediaDBHelper.MEDIA_COLUMN_BIT_RATE + ",sample_rate,channels,comment," + MediaDBHelper.MEDIA_COLUMN_ERROR_STATUS + ",use_count,added_time," + MediaDBHelper.MEDIA_COLUMN_MODIFIED_TIME_STAMP + ",last_play_time," + str3 + "," + MediaDBHelper.MEDIA_COLUMN_EXTRA + ",group_map_added_time," + str4 + " FROM " + str2 + "," + str + " WHERE " + str2 + "._id=" + str + "._id";
         }
 

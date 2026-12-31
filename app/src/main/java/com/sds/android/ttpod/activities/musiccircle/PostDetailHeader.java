@@ -134,7 +134,7 @@ public class PostDetailHeader {
 
     /* renamed from: a */
     public void m7929a(Post post) {
-        ImageCacheUtils.displayImage(this.f2796t, PostUtils.m4023d(post), this.f2796t.getWidth(), this.f2796t.getHeight(), (int) R.drawable.img_musiccircle_post_pic_default);
+        ImageCacheUtils.displayImage(this.f2796t, PostUtils.getPostCoverUrl(post), this.f2796t.getWidth(), this.f2796t.getHeight(), (int) R.drawable.img_musiccircle_post_pic_default);
         if (!StringUtils.isEmpty(post.getTweet())) {
             this.f2789m.setText(post.getTweet());
         }
@@ -143,7 +143,7 @@ public class PostDetailHeader {
             this.f2787k.setText(post.getCommentCount() + "");
         }
         ImageCacheUtils.displayImage(this.f2791o, post.getUser().getAvatarUrl(), this.f2791o.getWidth(), this.f2791o.getHeight(), (int) R.drawable.img_avatar_default);
-        m7927a(((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FAVORITE_POST, Long.valueOf(post.getId())), Boolean.class)).booleanValue(), post.getFavoriteCount());
+        m7927a(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FAVORITE_POST, Long.valueOf(post.getId())), Boolean.class)).booleanValue(), post.getFavoriteCount());
     }
 
     /* renamed from: a */
@@ -161,13 +161,13 @@ public class PostDetailHeader {
 
     /* renamed from: b */
     public void mo7925b() {
-        ThemeManager.m3269a(this.f2788l, ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(this.f2789m, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.m3269a(this.f2778b.findViewById(R.id.post_header_info_divider), ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.f2778b.findViewById(R.id.post_header_bottom_divider), ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.f2792p, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.f2793q, ThemeElement.TILE_MASK);
-        ThemeUtils.m8172a(this.f2790n, ThemeElement.SONG_LIST_ITEM_SUB_TEXT, (int) R.string.icon_arrow_right, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(this.f2788l, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.f2789m, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(this.f2778b.findViewById(R.id.post_header_info_divider), ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.f2778b.findViewById(R.id.post_header_bottom_divider), ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.f2792p, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.f2793q, ThemeElement.TILE_MASK);
+        ThemeUtils.applyIconDrawableOrText(this.f2790n, ThemeElement.SONG_LIST_ITEM_SUB_TEXT, (int) R.string.icon_arrow_right, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
         m7926c();
     }
 
@@ -176,13 +176,13 @@ public class PostDetailHeader {
         String str = ThemeElement.SONG_LIST_ITEM_TEXT;
         String str2 = ThemeElement.SONG_LIST_ITEM_SUB_TEXT;
         m7928a(this.f2797u);
-        ThemeUtils.m8172a(this.f2783g, str, (int) R.string.icon_post_header_comments, str);
-        ThemeUtils.m8172a(this.f2784h, str, (int) R.string.icon_post_header_share, str);
-        ThemeUtils.m8172a(this.f2785i, str, (int) R.string.icon_post_header_download, str);
-        ThemeManager.m3269a(this.f2786j, str2);
-        ThemeManager.m3269a(this.f2787k, str2);
-        ThemeManager.m3269a(this.f2781e, str2);
-        ThemeManager.m3269a(this.f2780d, str2);
+        ThemeUtils.applyIconDrawableOrText(this.f2783g, str, (int) R.string.icon_post_header_comments, str);
+        ThemeUtils.applyIconDrawableOrText(this.f2784h, str, (int) R.string.icon_post_header_share, str);
+        ThemeUtils.applyIconDrawableOrText(this.f2785i, str, (int) R.string.icon_post_header_download, str);
+        ThemeManager.applyTheme(this.f2786j, str2);
+        ThemeManager.applyTheme(this.f2787k, str2);
+        ThemeManager.applyTheme(this.f2781e, str2);
+        ThemeManager.applyTheme(this.f2780d, str2);
     }
 
     /* renamed from: a */
@@ -190,7 +190,7 @@ public class PostDetailHeader {
         if (z) {
             this.f2782f.setTextColor(Color.parseColor("#FF617C"));
         } else {
-            ThemeUtils.m8172a(this.f2782f, ThemeElement.SONG_LIST_ITEM_TEXT, (int) R.string.icon_post_header_favorite_no, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeUtils.applyIconDrawableOrText(this.f2782f, ThemeElement.SONG_LIST_ITEM_TEXT, (int) R.string.icon_post_header_favorite_no, ThemeElement.SONG_LIST_ITEM_TEXT);
         }
     }
 

@@ -36,9 +36,9 @@ public class SComponentGroup extends SComponent<ViewGroup> implements Container<
         SkinAbsoluteLayout skinAbsoluteLayout = (SkinAbsoluteLayout) viewGroup;
         if (this.f6447c != null) {
             for (SComponent sComponent : this.f6447c) {
-                View m3811c = sComponent.m3811c(context, skinCache);
-                if (m3811c != null) {
-                    int id = m3811c.getId();
+                View buildView = sComponent.buildView(context, skinCache);
+                if (buildView != null) {
+                    int id = buildView.getId();
                     int childCount = skinAbsoluteLayout.getChildCount() - 1;
                     while (childCount >= 0) {
                         skinAbsoluteLayout.getChildAt(childCount);
@@ -47,7 +47,7 @@ public class SComponentGroup extends SComponent<ViewGroup> implements Container<
                         }
                         childCount--;
                     }
-                    skinAbsoluteLayout.addView(m3811c, childCount + 1);
+                    skinAbsoluteLayout.addView(buildView, childCount + 1);
                 }
             }
         }

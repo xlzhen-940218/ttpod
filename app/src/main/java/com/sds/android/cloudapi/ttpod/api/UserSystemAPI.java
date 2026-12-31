@@ -21,133 +21,133 @@ import java.io.File;
 /* loaded from: classes.dex */
 public class UserSystemAPI {
     /* renamed from: a */
-    public static Request<UserResult> m8952a(String str, String str2) {
+    public static Request<UserResult> login(String str, String str2) {
         return new PostMethodRequest(UserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "login").putParams(User.KEY_USER_EMAIL, str).putParams("password", str2);
     }
 
     /* renamed from: a */
-    public static Request<UserResult> m8951a(String str, String str2, String str3) {
+    public static Request<UserResult> loginByQQ(String str, String str2, String str3) {
         return new PostMethodRequestV2(UserResult.class, "http://ttus.ttpod.com/third/login/qq").putParams("access_token", str).putParams("expires_in", str3).putParams("openid", str2);
     }
 
     /* renamed from: b */
-    public static Request<UserResult> m8946b(String str, String str2, String str3) {
+    public static Request<UserResult> loginBySina(String str, String str2, String str3) {
         return new PostMethodRequestV2(UserResult.class, "http://ttus.ttpod.com/third/login/sina").putParams("access_token", str).putParams("expires_in", str3).putParams("openid", str2);
     }
 
     /* renamed from: c */
-    public static Request<UserResult> m8943c(String str, String str2, String str3) {
+    public static Request<UserResult> register(String str, String str2, String str3) {
         return new PostMethodRequest(UserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "register").putParams(User.KEY_USER_EMAIL, str).putParams("password", str2).putParams(User.KEY_NICK_NAME, str3);
     }
 
     /* renamed from: b */
-    public static Request<UserListResult> m8947b(String str, String str2) {
-        return new PostMethodRequest(UserListResult.class, "http://v2.ttus.ttpod.com/ttus/user", "search").m8535c("access_token", str).putParams(User.KEY_NICK_NAME, str2);
+    public static Request<UserListResult> searchUsers(String str, String str2) {
+        return new PostMethodRequest(UserListResult.class, "http://v2.ttus.ttpod.com/ttus/user", "search").putJsonField("access_token", str).putParams(User.KEY_NICK_NAME, str2);
     }
 
     /* renamed from: a */
-    public static Request<TTPodUserResult> m8956a(String str) {
-        return new PostMethodRequest(TTPodUserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "show").m8535c("access_token", str);
+    public static Request<TTPodUserResult> showUser(String str) {
+        return new PostMethodRequest(TTPodUserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "show").putJsonField("access_token", str);
     }
 
     /* renamed from: a */
-    public static Request<TTPodUserResult> m8955a(String str, long j) {
-        return new PostMethodRequest(TTPodUserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "info").m8535c("access_token", str).putParams(User.KEY_USER_ID, Long.valueOf(j));
+    public static Request<TTPodUserResult> getUserInfo(String str, long j) {
+        return new PostMethodRequest(TTPodUserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "info").putJsonField("access_token", str).putParams(User.KEY_USER_ID, Long.valueOf(j));
     }
 
     /* renamed from: b */
-    public static Request<BaseResult> m8950b(String str) {
+    public static Request<BaseResult> checkEmail(String str) {
         return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "checkname").putParams(User.KEY_USER_EMAIL, str);
     }
 
     /* renamed from: c */
-    public static Request<BaseResult> m8945c(String str) {
+    public static Request<BaseResult> findPassword(String str) {
         return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "find_pwd").putParams(User.KEY_USER_EMAIL, str);
     }
 
     /* renamed from: d */
-    public static Request<BaseResult> m8942d(String str) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "alter").m8535c("access_token", str);
+    public static Request<BaseResult> createAlterRequest(String str) {
+        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "alter").putJsonField("access_token", str);
     }
 
     /* renamed from: d */
-    public static Request<BaseResult> m8941d(String str, String str2, String str3) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "loginbind").m8535c("access_token", str).putParams(User.KEY_USER_EMAIL, str2).putParams("password", str3);
+    public static Request<BaseResult> loginBind(String str, String str2, String str3) {
+        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "loginbind").putJsonField("access_token", str).putParams(User.KEY_USER_EMAIL, str2).putParams("password", str3);
     }
 
     /* renamed from: a */
-    private static Request<BaseResult> m8958a(Request<BaseResult> request, String str, String str2) {
+    private static Request<BaseResult> putEmailAndPassword(Request<BaseResult> request, String str, String str2) {
         return request.putParams(User.KEY_USER_EMAIL, str).putParams("password", str2);
     }
 
     /* renamed from: a */
-    private static Request<BaseResult> m8959a(Request<BaseResult> request, String str) {
+    private static Request<BaseResult> putNickName(Request<BaseResult> request, String str) {
         return request.putParams(User.KEY_NICK_NAME, str);
     }
 
     /* renamed from: a */
-    public static Request<BaseResult> m8961a(Request<BaseResult> request, int i) {
+    public static Request<BaseResult> putSex(Request<BaseResult> request, int i) {
         return request.putParams(User.KEY_SEX, Integer.valueOf(i));
     }
 
     /* renamed from: a */
-    public static Request<BaseResult> m8960a(Request<BaseResult> request, long j) {
+    public static Request<BaseResult> putBirthday(Request<BaseResult> request, long j) {
         return request.putParams(User.KEY_BIRTHDAY, Long.valueOf(j));
     }
 
     /* renamed from: e */
-    public static Request<BaseResult> m8939e(String str, String str2, String str3) {
-        Request<BaseResult> m8942d = m8942d(str);
-        m8958a(m8942d, str2, str3);
-        return m8942d;
+    public static Request<BaseResult> alterEmailAndPassword(String str, String str2, String str3) {
+        Request<BaseResult> createAlterRequest = createAlterRequest(str);
+        putEmailAndPassword(createAlterRequest, str2, str3);
+        return createAlterRequest;
     }
 
     /* renamed from: f */
-    public static Request<BaseResult> m8938f(String str, String str2, String str3) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "alter_pwd").m8535c("access_token", str).putParams("old_password", str2).putParams("password", str3);
+    public static Request<BaseResult> alterPassword(String str, String str2, String str3) {
+        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "alter_pwd").putJsonField("access_token", str).putParams("old_password", str2).putParams("password", str3);
     }
 
     /* renamed from: c */
-    public static Request<BaseResult> m8944c(String str, String str2) {
-        Request<BaseResult> m8942d = m8942d(str);
-        m8959a(m8942d, str2);
-        return m8942d;
+    public static Request<BaseResult> alterNickName(String str, String str2) {
+        Request<BaseResult> createAlterRequest = createAlterRequest(str);
+        putNickName(createAlterRequest, str2);
+        return createAlterRequest;
     }
 
     /* renamed from: a */
-    public static Request<PostFileResult> m8953a(String str, File file, RequestCallback<PostFileResult> requestCallback) {
-        if (m8957a(file)) {
-            Request<PostFileResult> m8954a = m8954a(str, file);
-            m8954a.m8544a(requestCallback);
-            return m8954a;
+    public static Request<PostFileResult> uploadCover(String str, File file, RequestCallback<PostFileResult> requestCallback) {
+        if (isValidFileForPost(file)) {
+            Request<PostFileResult> createUploadCoverRequest = createUploadCoverRequest(str, file);
+            createUploadCoverRequest.executeAsync(requestCallback);
+            return createUploadCoverRequest;
         }
         requestCallback.onRequestFailure(new PostFileResult());
         return null;
     }
 
     /* renamed from: b */
-    public static Request<PostFileResult> m8948b(String str, File file, RequestCallback<PostFileResult> requestCallback) {
-        if (m8957a(file)) {
-            Request<PostFileResult> m8949b = m8949b(str, file);
-            m8949b.m8544a(requestCallback);
-            return m8949b;
+    public static Request<PostFileResult> uploadAvatar(String str, File file, RequestCallback<PostFileResult> requestCallback) {
+        if (isValidFileForPost(file)) {
+            Request<PostFileResult> createUploadAvatarRequest = createUploadAvatarRequest(str, file);
+            createUploadAvatarRequest.executeAsync(requestCallback);
+            return createUploadAvatarRequest;
         }
         requestCallback.onRequestFailure(new PostFileResult());
         return null;
     }
 
     /* renamed from: a */
-    private static Request<PostFileResult> m8954a(String str, File file) {
-        return new PostMethodRequest(PostFileResult.class, "http://v2.ttus.ttpod.com/ttus/user", "cover").m8553a("image", file).m8535c("access_token", str).m8542a("alter_image/cover");
+    private static Request<PostFileResult> createUploadCoverRequest(String str, File file) {
+        return new PostMethodRequest(PostFileResult.class, "http://v2.ttus.ttpod.com/ttus/user", "cover").putFilePart("image", file).putJsonField("access_token", str).addPathSegment("alter_image/cover");
     }
 
     /* renamed from: b */
-    private static Request<PostFileResult> m8949b(String str, File file) {
-        return new PostMethodRequest(PostFileResult.class, "http://v2.ttus.ttpod.com/ttus/user", "avatar").m8553a("image", file).m8535c("access_token", str).m8542a("alter_image/avatar");
+    private static Request<PostFileResult> createUploadAvatarRequest(String str, File file) {
+        return new PostMethodRequest(PostFileResult.class, "http://v2.ttus.ttpod.com/ttus/user", "avatar").putFilePart("image", file).putJsonField("access_token", str).addPathSegment("alter_image/avatar");
     }
 
     /* renamed from: a */
-    private static boolean m8957a(File file) {
+    private static boolean isValidFileForPost(File file) {
         if (file == null || !file.exists() || file.length() == 0 || file.length() > 1048576) {
             Object[] objArr = new Object[3];
             objArr[0] = file != null ? file.getPath() : "null";
@@ -160,7 +160,7 @@ public class UserSystemAPI {
     }
 
     /* renamed from: e */
-    public static Request<AlikeUserListResult> m8940e(String str) {
+    public static Request<AlikeUserListResult> getAlikeUsers(String str) {
         return new GetMethodRequest(AlikeUserListResult.class, "http://v1.ard.y.itlily.com/user", "alike_infos").putParams("access_token", str);
     }
 }

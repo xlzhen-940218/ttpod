@@ -11,7 +11,7 @@ import com.sds.android.ttpod.framework.TTPodConfig;
 /* loaded from: classes.dex */
 public class SDCardMountReceiver extends BroadcastReceiver {
     /* renamed from: a */
-    public static IntentFilter m4124a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.MEDIA_MOUNTED");
         intentFilter.addAction("android.intent.action.MEDIA_UNMOUNTED");

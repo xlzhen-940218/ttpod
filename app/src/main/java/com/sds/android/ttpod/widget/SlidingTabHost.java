@@ -458,7 +458,7 @@ public class SlidingTabHost extends HorizontalScrollView {
         if (!isInEditMode() && this.f8005i != 0) {
             int height = getHeight();
             if (this.drawable == null || (this.drawable instanceof ColorDrawable)) {
-                this.indicatorColor = this.drawable == null ? this.indicatorColor : ThemeManager.m3272a((ColorDrawable) this.drawable);
+                this.indicatorColor = this.drawable == null ? this.indicatorColor : ThemeManager.getColorFromDrawable((ColorDrawable) this.drawable);
                 this.underlinePaint.setColor(this.indicatorColor);
                 View childAt2 = this.f8003g.getChildAt(this.f7999b);
                 float left = childAt2.getLeft();

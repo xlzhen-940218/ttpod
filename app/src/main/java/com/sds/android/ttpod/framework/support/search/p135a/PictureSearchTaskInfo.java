@@ -7,13 +7,13 @@ import com.sds.android.ttpod.framework.support.search.SearchTaskType;
 public class PictureSearchTaskInfo extends LyrPicSearchTaskBaseInfo {
 
     /* renamed from: a */
-    private int f7285a;
+    private int targetWidth;
 
     /* renamed from: b */
-    private int f7286b;
+    private int targetHeight;
 
     /* renamed from: c */
-    private int f7287c;
+    private int searchType;
 
     @Override // com.sds.android.ttpod.framework.support.search.p135a.LyrPicSearchTaskBaseInfo
     /* renamed from: d */
@@ -22,22 +22,22 @@ public class PictureSearchTaskInfo extends LyrPicSearchTaskBaseInfo {
     }
 
     /* renamed from: l */
-    public int m2185l() {
-        return this.f7287c;
+    public int getSearchType() {
+        return this.searchType;
     }
 
     /* renamed from: a */
-    public void m2189a(int i) {
-        this.f7287c = i;
+    public void setSearchType(int i) {
+        this.searchType = i;
     }
 
     /* renamed from: b */
-    public void m2188b(int i) {
-        this.f7285a = i;
+    public void setTargetWidth(int i) {
+        this.targetWidth = i;
     }
 
     /* renamed from: c */
-    public void m2187c(int i) {
-        this.f7286b = i;
+    public void setTargetHeight(int i) {
+        this.targetHeight = i;
     }
 }

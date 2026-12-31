@@ -6,12 +6,12 @@ import java.util.List;
 /* loaded from: classes.dex */
 public class ListUtils {
     /* renamed from: a */
-    public static boolean m4718a(List list) {
+    public static boolean isEmpty(List list) {
         return list == null || list.size() == 0;
     }
 
     /* renamed from: b */
-    public static boolean m4717b(List list) {
-        return !m4718a(list);
+    public static boolean isNotEmpty(List list) {
+        return !isEmpty(list);
     }
 }

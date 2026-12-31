@@ -21,7 +21,7 @@ public class DownloadProgressDialog extends BaseDialog {
 
     public DownloadProgressDialog(Context context, OnClickListener onClickListener, OnClickListener onClickListener2) {
         super(context, R.style.Theme_NoTitle_Dialog);
-        m7261a(R.string.version_upgrade_hide_dialog, onClickListener2, R.string.cancel, onClickListener);
+        setOKCancelButton(R.string.version_upgrade_hide_dialog, onClickListener2, R.string.cancel, onClickListener);
     }
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog

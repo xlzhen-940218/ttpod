@@ -31,82 +31,82 @@ public class CDRWinSheetEntry {
     private int f5974h = -1;
 
     /* renamed from: a */
-    public int m4264a() {
+    public int getStartTime() {
         return this.f5971e;
     }
 
     /* renamed from: b */
-    public int m4260b() {
+    public int getEndTime() {
         return this.f5972f;
     }
 
     /* renamed from: a */
-    public void m4261a(int[] iArr) {
+    public void addIndex(int[] iArr) {
         this.f5967a.add(iArr);
     }
 
     /* renamed from: a */
-    public void m4262a(String str) {
+    public void setTitle(String str) {
         this.f5968b = str;
     }
 
     /* renamed from: b */
-    public void m4258b(String str) {
+    public void setPerformer(String str) {
         this.f5969c = str;
     }
 
     /* renamed from: a */
-    public void m4263a(int i) {
+    public void setTrackNumber(int i) {
         this.f5970d = i;
     }
 
     /* renamed from: b */
-    public void m4259b(int i) {
+    public void setStartTime(int i) {
         this.f5971e = i;
     }
 
     /* renamed from: c */
-    public void m4256c(int i) {
+    public void setEndTime(int i) {
         this.f5972f = i;
     }
 
     /* renamed from: d */
-    public void m4254d(int i) {
+    public void setIndex00(int i) {
         this.f5973g = i;
     }
 
     /* renamed from: e */
-    public void m4252e(int i) {
+    public void setIndex01(int i) {
         this.f5974h = i;
     }
 
     /* renamed from: c */
-    public String m4257c() {
+    public String getTitle() {
         return this.f5968b;
     }
 
     /* renamed from: d */
-    public String m4255d() {
+    public String getPerformer() {
         return this.f5969c;
     }
 
     /* renamed from: e */
-    public int m4253e() {
+    public int getTrackNumber() {
         return this.f5970d;
     }
 
     /* renamed from: f */
-    public int m4251f() {
+    public int getIndex00() {
         return this.f5973g;
     }
 
     /* renamed from: g */
-    public int m4250g() {
+    public int getIndex01() {
         return this.f5974h;
     }
 
     /* renamed from: h */
-    public int m4249h() {
+    public int getStartTimeValue() {
         return this.f5971e;
     }
 }

@@ -22,7 +22,7 @@ public class SharePostSelectDialog extends ShareSelectDialog {
     private Post f2798c;
 
     public SharePostSelectDialog(Activity activity, Post post) {
-        super(activity, ShareInfoConvertUtils.m8239a(post, ""));
+        super(activity, ShareInfoConvertUtils.fromPost(post, ""));
         if (post == null) {
             throw new IllegalArgumentException("post should not be null");
         }
@@ -34,8 +34,8 @@ public class SharePostSelectDialog extends ShareSelectDialog {
     /* renamed from: b */
     public void mo2020b() {
         super.mo2020b();
-        if (Preferences.m2954aq() == null) {
-            EntryUtils.m8297a(true);
+        if (Preferences.getUserInfo() == null) {
+            EntryUtils.launchLogin(true);
             return;
         }
         Context context = getContext();

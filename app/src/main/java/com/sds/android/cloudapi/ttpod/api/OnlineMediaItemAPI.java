@@ -11,27 +11,27 @@ import java.util.Collection;
 /* loaded from: classes.dex */
 public class OnlineMediaItemAPI {
     /* renamed from: a */
-    public static Request<OnlineMediaItemsResult> m8866a(Long... lArr) {
+    public static Request<OnlineMediaItemsResult> getDownloadSongs(Long... lArr) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/v2/songs", "download").putParams("song_id", StringUtils.spliceStringAndArray(",", (Object) lArr));
     }
 
     /* renamed from: a */
-    public static Request<OnlineMediaItemsResult> m8867a(Collection<?> collection) {
+    public static Request<OnlineMediaItemsResult> getDownloadSongs(Collection<?> collection) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/v2/songs", "download").putParams("song_id", StringUtils.arrayToString(",", collection));
     }
 
     /* renamed from: b */
-    public static Request<OnlineMediaItemsResult> m8864b(Collection<?> collection) {
+    public static Request<OnlineMediaItemsResult> getDownWhiteSongs(Collection<?> collection) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/songs", "downwhite").putParams("song_id", StringUtils.arrayToString(",", collection));
     }
 
     /* renamed from: a */
-    public static Request<OnlineMediaItemsResult> m8868a(Long l) {
+    public static Request<OnlineMediaItemsResult> getSong(Long l) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/songs", "downone").putParams("song_id", l);
     }
 
     /* renamed from: b */
-    public static Request<OnlineMediaItemsResult> m8865b(Long l) {
+    public static Request<OnlineMediaItemsResult> getSongByIp(Long l) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://ting.hotchanson.com/songs", "downone_by_ip").putParams("song_id", l);
     }
 }

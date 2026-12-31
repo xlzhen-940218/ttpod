@@ -27,11 +27,9 @@ public final class ObjectCache {
     /* renamed from: c */
     private File cacheFolderPath;
 
-    /* renamed from: d */
-    private boolean f2299d = false;
+    private boolean isClosed = false;
 
-    /* renamed from: e */
-    private C0572b f2300e = new C0572b();
+    private CacheWriterThread cacheWriterThread = new CacheWriterThread();
 
     /* renamed from: f */
     private LruCache<String, SerialCache> serialLruCaches;
@@ -69,7 +67,7 @@ public final class ObjectCache {
             public int sizeOf(String str2, SerialCache serialCache) {
                 int i = 0;
                 if (serialCache.getObject() instanceof ISizeOfObject) {
-                    i = ((ISizeOfObject) serialCache.getObject()).m8816a() / 1024;
+                    i = ((ISizeOfObject) serialCache.getObject()).sizeOf() / 1024;
                 }
                 if (i == 0) {
                     return 1;
@@ -78,76 +76,68 @@ public final class ObjectCache {
             }
         };
         this.serialMapCaches = new HashMap<>();
-        this.f2300e.setPriority(10);
-        this.f2300e.setDaemon(true);
-        this.f2300e.start();
+        this.cacheWriterThread.setPriority(10);
+        this.cacheWriterThread.setDaemon(true);
+        this.cacheWriterThread.start();
     }
 
-    /* renamed from: a */
-    public synchronized void m8771a(String str, Object obj) {
-        m8770a(str, obj, 315360000000L);
+    public synchronized void put(String key, Object value) {
+        put(key, value, 315360000000L);
     }
 
-    /* renamed from: a */
-    public synchronized void m8768a(String str, Object obj, boolean z) {
-        m8769a(str, obj, 315360000000L, z);
+    public synchronized void put(String key, Object value, boolean persist) {
+        put(key, value, 315360000000L, persist);
     }
 
-    /* renamed from: a */
-    public synchronized void m8770a(String str, Object obj, long j) {
-        m8769a(str, obj, j, true);
+    public synchronized void put(String key, Object value, long ttlMillis) {
+        put(key, value, ttlMillis, true);
     }
 
-    /* renamed from: a */
-    public synchronized void m8769a(String str, Object obj, long j, boolean z) {
-        if (this.f2299d) {
+    public synchronized void put(String key, Object value, long ttlMillis, boolean persist) {
+        if (this.isClosed) {
             throw new IllegalStateException("Cache has been closed!");
         }
-        long currentTimeMillis = System.currentTimeMillis() + j;
-        if (z && (obj instanceof Serializable)) {
-            SerialCache serialCache = new SerialCache(obj, currentTimeMillis);
-            this.serialLruCaches.put(str, serialCache);
-            synchronized (this.f2300e) {
-                this.f2300e.m8755a(str, serialCache);
-                this.f2300e.notify();
+        long expireTimeMillis = System.currentTimeMillis() + ttlMillis;
+        if (persist && (value instanceof Serializable)) {
+            SerialCache serialCache = new SerialCache(value, expireTimeMillis);
+            this.serialLruCaches.put(key, serialCache);
+            synchronized (this.cacheWriterThread) {
+                this.cacheWriterThread.putPendingCache(key, serialCache);
+                this.cacheWriterThread.notify();
             }
         } else {
-            if (z) {
+            if (persist) {
                 LogUtils.error("ObjectCache", "Object must be implement Serializable if can be serialized");
             }
-            this.serialMapCaches.put(str, new SerialCache(obj, currentTimeMillis));
+            this.serialMapCaches.put(key, new SerialCache(value, expireTimeMillis));
         }
     }
 
-    /* renamed from: a */
     public synchronized void evictAll() {
         this.serialLruCaches.evictAll();
     }
 
-    /* renamed from: a */
-    public synchronized boolean m8773a(String str) {
-        boolean z = false;
-        if (getValue(str) == null) {
-            z = getCacheByKey(str) != null;
+    public synchronized boolean contains(String key) {
+        boolean found = false;
+        if (getValue(key) == null) {
+            found = getCacheByKey(key) != null;
         }
-        return z;
+        return found;
     }
 
-    /* renamed from: b */
-    public synchronized <T> T m8765b(String str, T t) throws Exception {
-        return (T) m8764b(str, t, true);
+    public synchronized <T> T get(String key, T defaultValue) throws Exception {
+        return (T) get(key, defaultValue, true);
     }
 
-    /* renamed from: b */
-    public synchronized <T> T m8764b(String str, T t, boolean z) throws Exception {
-        Object value = getValue(str);
-        if (z && value == null) {
-            value = getCacheByKey(str);
+    public synchronized <T> T get(String key, T defaultValue, boolean fromDisk) throws Exception {
+        Object value = getValue(key);
+        if (fromDisk && value == null) {
+            value = getCacheByKey(key);
         }
         if (value != null) {
-            t = (T) value;
+            defaultValue = (T) value;
         }
-        return t;
+        return defaultValue;
     }
 
     /* renamed from: c */
@@ -369,36 +359,27 @@ public final class ObjectCache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ObjectCache.java */
-    /* renamed from: com.sds.android.sdk.core.a.f$b */
-    /* loaded from: classes.dex */
-    public final class C0572b extends Thread {
+    private final class CacheWriterThread extends Thread {
 
-        /* renamed from: b */
         private LinkedHashMap<String, SerialCache> serialMapCaches;
 
-        /* renamed from: c */
         private long timeMillis;
 
-        /* renamed from: d */
         private ReentrantLock reentrantLock;
 
-        private C0572b() {
+        private CacheWriterThread() {
             this.serialMapCaches = new LinkedHashMap<>();
             this.timeMillis = 0L;
             this.reentrantLock = new ReentrantLock();
         }
 
-        /* renamed from: a */
-        public void m8755a(String cacheKey, SerialCache serialCache) {
+        public void putPendingCache(String cacheKey, SerialCache serialCache) {
             this.reentrantLock.lock();
             this.serialMapCaches.put(cacheKey, serialCache);
             this.reentrantLock.unlock();
         }
 
-        /* renamed from: a */
-        private void m8756a() {
+        private void flushPendingCaches() {
             this.reentrantLock.lock();
             LinkedHashMap<String, SerialCache> linkedHashMap = new LinkedHashMap<String, SerialCache>(this.serialMapCaches);
             this.reentrantLock.unlock();
@@ -410,12 +391,7 @@ public final class ObjectCache {
             }
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:17:0x005b  */
-        /* renamed from: b */
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-        */
-        private void m8754b() {
+        private void cleanExpiredFiles() {
             FileInputStream fileInputStream = null;
             ObjectInputStream objectInputStream = null;
             FileInputStream fileInputStream2;
@@ -524,11 +500,11 @@ public final class ObjectCache {
                 try {
                     if (System.currentTimeMillis() > this.timeMillis + 1800000) {
                         if (this.timeMillis != 0) {
-                            m8754b();
+                            cleanExpiredFiles();
                         }
                         this.timeMillis = System.currentTimeMillis();
                     }
-                    m8756a();
+                    flushPendingCaches();
                     synchronized (this) {
                         if (this.serialMapCaches.size() <= 0) {
                             wait();

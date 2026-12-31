@@ -5,39 +5,32 @@ import androidx.fragment.app.Fragment;
 import com.sds.android.ttpod.common.p082a.BaseDialog;
 import java.util.ArrayList;
 
-/* renamed from: com.sds.android.ttpod.common.b.a */
-/* loaded from: classes.dex */
 public final class AutoDelloc {
 
-    /* renamed from: a */
-    private static final ArrayList<String> f3577a = new ArrayList<>();
+    private static final ArrayList<String> IGNORED_PREFIXES = new ArrayList<>();
 
     static {
-        f3577a.add("android.");
-        f3577a.add("java.");
-        f3577a.add("org.");
-        f3577a.add("javax.");
-        f3577a.add("com.android.");
-        f3577a.add("junit.");
-        f3577a.add("dalvik.");
+        IGNORED_PREFIXES.add("android.");
+        IGNORED_PREFIXES.add("java.");
+        IGNORED_PREFIXES.add("org.");
+        IGNORED_PREFIXES.add("javax.");
+        IGNORED_PREFIXES.add("com.android.");
+        IGNORED_PREFIXES.add("junit.");
+        IGNORED_PREFIXES.add("dalvik.");
     }
 
-    /* renamed from: a */
-    private static void m7231a(Object obj) {
+    private static void dealloc(Object obj) {
     }
 
-    /* renamed from: a */
-    public static void m7232a(BaseDialog baseDialog) {
-        m7231a((Object) baseDialog);
+    public static void dealloc(BaseDialog baseDialog) {
+        dealloc((Object) baseDialog);
     }
 
-    /* renamed from: a */
-    public static void m7233a(Fragment fragment) {
-        m7231a((Object) fragment);
+    public static void dealloc(Fragment fragment) {
+        dealloc((Object) fragment);
     }
 
-    /* renamed from: a */
-    public static void m7234a(Activity activity) {
-        m7231a((Object) activity);
+    public static void dealloc(Activity activity) {
+        dealloc((Object) activity);
     }
 }

@@ -148,23 +148,23 @@ public class MainScene extends Scene implements ActionInstant.InterfaceC1253a, N
         int m7225c = DisplayUtils.getWidth();
         int m7224d = DisplayUtils.getHeight();
         this.f4464g = new Background();
-        Bitmap m4789a = c1780b.m4789a(this.f4461b.getResources(), R.raw.background, m7225c, m7224d);
-        if (m4789a != null) {
-            LogUtils.debug("MainScene", "initChildren background bmpWidth=" + m4789a.getWidth() + " bmpHeight=" + m4789a.getHeight());
+        Bitmap decodeResource = c1780b.decodeResource(this.f4461b.getResources(), R.raw.background, m7225c, m7224d);
+        if (decodeResource != null) {
+            LogUtils.debug("MainScene", "initChildren background bmpWidth=" + decodeResource.getWidth() + " bmpHeight=" + decodeResource.getHeight());
         }
-        this.f4464g.m6324a(m4789a);
+        this.f4464g.m6324a(decodeResource);
         m6276a(this.f4464g, 0);
         if (this.f4460a == 1) {
             this.f4465h = new BaseParticleSystem(null);
             m7224d = m7225c <= 320 ? 32 : 64;
-            this.f4465h.m6322a(c1780b.m4789a(this.f4461b.getResources(), R.raw.torus, m7224d, m7224d), true);
+            this.f4465h.m6322a(c1780b.decodeResource(this.f4461b.getResources(), R.raw.torus, m7224d, m7224d), true);
         } else if (this.f4460a == 2) {
             this.f4465h = new ParticleSystemWithConfig(this.f4461b);
         } else {
             this.f4465h = new TTPodParticleSystem(this.f4461b);
         }
         this.f4466i = new Torus();
-        this.f4466i.m6186a(c1780b.m4789a(this.f4461b.getResources(), R.raw.torus, m7224d, m7224d));
+        this.f4466i.m6186a(c1780b.decodeResource(this.f4461b.getResources(), R.raw.torus, m7224d, m7224d));
         this.f4467j = new Scene();
         if (this.f4465h != null) {
             this.f4467j.m6276a(this.f4465h, 0);
@@ -175,7 +175,7 @@ public class MainScene extends Scene implements ActionInstant.InterfaceC1253a, N
         this.f4467j.m6257m().m6248b(-90.0f);
         this.f4468k = new PhotoFrame();
         int i = m7225c <= 320 ? 128 : 256;
-        this.f4454C = c1780b.m4789a(this.f4461b.getResources(), R.raw.landscape_default, i, i);
+        this.f4454C = c1780b.decodeResource(this.f4461b.getResources(), R.raw.landscape_default, i, i);
         this.f4469n = new Scene();
         this.f4469n.m6276a(this.f4467j, 0);
         if (this.f4468k != null) {

@@ -108,7 +108,7 @@ public class AsyncLoadMediaItemList implements List<MediaItem> {
 
     @Override // java.util.List, java.util.Collection
     public void clear() {
-        DebugUtils.m8427a();
+        DebugUtils.assertDebug();
         int i = this.mRefCount - 1;
         this.mRefCount = i;
         if (i <= 0) {
@@ -310,7 +310,7 @@ public class AsyncLoadMediaItemList implements List<MediaItem> {
     }
 
     public synchronized void addRef() {
-        DebugUtils.m8427a();
+        DebugUtils.assertDebug();
         this.mRefCount++;
     }
 

@@ -25,7 +25,7 @@ public class ValidateUtil {
         @Override // com.sds.android.ttpod.activities.user.ValidateUtil.InterfaceC0940a
         /* renamed from: a */
         public boolean mo7703a(String str) {
-            return StringUtils.m8336c(str);
+            return StringUtils.isLooseEmail(str);
         }
     };
 

@@ -87,14 +87,13 @@ public class StringUtils {
     }
 
 
-    /* renamed from: b */
-    public static List<Long> stringToLongArray(String str, String str2) {
-        List<String> m8335c = stringToArray(str, str2);
-        ArrayList arrayList = new ArrayList(m8335c.size());
-        for (String str3 : m8335c) {
-            arrayList.add(Long.valueOf(Long.parseLong(str3)));
+    public static List<Long> stringToLongArray(String str, String delimiter) {
+        List<String> parts = stringToArray(str, delimiter);
+        ArrayList<Long> result = new ArrayList<>(parts.size());
+        for (String part : parts) {
+            result.add(Long.valueOf(Long.parseLong(part)));
         }
-        return arrayList;
+        return result;
     }
 
     /* renamed from: c */
@@ -168,8 +167,7 @@ public class StringUtils {
         return Pattern.matches("^\\s*\\w+(?:\\.{0,1}[\\w-]+)*@[a-zA-Z0-9]+(?:[-.][a-zA-Z0-9]+)*\\.[a-zA-Z]+\\s*$", str);
     }
 
-    /* renamed from: c */
-    public static boolean m8336c(String str) {
+    public static boolean isLooseEmail(String str) {
         if (isEmpty(str)) {
             return false;
         }

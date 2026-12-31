@@ -51,11 +51,11 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
 
         @Override // android.widget.AbsListView.OnScrollListener
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-            if (ListViewUtils.m8262b(i, i2, i3) && !SkinCategoryDetailFragment.this.mIsLoading) {
-                if (SkinCategoryDetailFragment.this.mPager.m4669a() >= SkinCategoryDetailFragment.this.mPager.m4658g()) {
+            if (ListViewUtils.isNearBottom(i, i2, i3) && !SkinCategoryDetailFragment.this.mIsLoading) {
+                if (SkinCategoryDetailFragment.this.mPager.getCurrentPage() >= SkinCategoryDetailFragment.this.mPager.getLastPage()) {
                     SkinCategoryDetailFragment.this.mThemeListView.removeFooterView(SkinCategoryDetailFragment.this.mFooterView);
                 } else if (!SkinCategoryDetailFragment.this.mIsErrorNotFirstPage) {
-                    SkinCategoryDetailFragment.this.requestData(SkinCategoryDetailFragment.this.mPager.m4662d());
+                    SkinCategoryDetailFragment.this.requestData(SkinCategoryDetailFragment.this.mPager.getNextPage());
                 } else {
                     SkinCategoryDetailFragment.this.showNotFirstPageError();
                 }
@@ -93,7 +93,7 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
             this.mFooterView.m1877a();
         }
         loadDataList(i, 12);
-        this.mPager.m4663c(i);
+        this.mPager.setCurrentPage(i);
     }
 
     private void loadDataList(int i, int i2) {
@@ -110,7 +110,7 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
                 Iterator<OnlineSkinItem> it = skins.iterator();
                 while (it.hasNext()) {
                     OnlineSkinItem next = it.next();
-                    if (SkinUtils.m4649a(next)) {
+                    if (SkinUtils.isSkinVersionSupported(next)) {
                         next.setPictureUrl(mainUrl + next.getRecommendPicUrl());
                         next.setSkinUrl("http://api.skin.ttpod.com/skin/apiSkin/download?id=" + next.getId());
                         SkinItem skinItem = new SkinItem(next);
@@ -123,8 +123,8 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
                 if (arrayList.size() == 0) {
                     this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
                 } else {
-                    this.mPager.m4665b((int) Math.ceil(data.getSkinsCount() / 12.0d));
-                    if (this.mPager.m4669a() > 1) {
+                    this.mPager.setTotalPages((int) Math.ceil(data.getSkinsCount() / 12.0d));
+                    if (this.mPager.getCurrentPage() > 1) {
                         this.mThemeAdapter.m5333b(arrayList);
                         setOnlineSkinInfoMap(arrayList);
                         this.mFooterView.m1873c();
@@ -135,9 +135,9 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
                     this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
                 }
                 this.mIsErrorNotFirstPage = false;
-            } else if (this.mPager.m4669a() > 1) {
+            } else if (this.mPager.getCurrentPage() > 1) {
                 this.mIsErrorNotFirstPage = true;
-                this.mPager.m4663c(this.mPager.m4669a() - 1);
+                this.mPager.setCurrentPage(this.mPager.getCurrentPage() - 1);
                 showNotFirstPageError();
             } else {
                 this.mIsErrorNotFirstPage = false;
@@ -156,10 +156,10 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
         this.mSubClassTag = SkinCategoryDetailFragment.class.getSimpleName() + this.mCategoryName;
     }
 
-    @Override // com.sds.android.ttpod.fragment.skinmanager.base.ActionBarThemeListFragment, com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.skinmanager.base.ActionBarThemeListFragment, com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mFooterView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mFooterView, "BackgroundMaskColor");
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
@@ -183,7 +183,7 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.SkinCategoryDetailFragment.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    SkinCategoryDetailFragment.this.requestData(SkinCategoryDetailFragment.this.mPager.m4662d());
+                    SkinCategoryDetailFragment.this.requestData(SkinCategoryDetailFragment.this.mPager.getNextPage());
                 }
             });
         }

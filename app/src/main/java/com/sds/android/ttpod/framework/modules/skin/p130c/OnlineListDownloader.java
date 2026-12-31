@@ -40,31 +40,31 @@ public class OnlineListDownloader implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         LogUtils.debug("OnlineListDownloader", getClass().getSimpleName() + ".OnlineListDownloader [skin]---> " + this.f6541c);
-        boolean m3718b = m3718b(this.f6542d);
-        if (m3718b && !TextUtils.isEmpty(this.f6539a)) {
+        boolean isCachedFilePresent = isCachedFilePresent(this.f6542d);
+        if (isCachedFilePresent && !TextUtils.isEmpty(this.f6539a)) {
             FileUtils.exists(this.f6539a);
         }
-        CommandCenter.getInstance().m4595b(new Command(this.f6541c, Boolean.valueOf(m3718b)), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(this.f6541c, Boolean.valueOf(isCachedFilePresent)), ModuleID.SKIN);
     }
 
     /* renamed from: a */
-    protected String mo3599a(Long l) {
+    protected String getCacheFileName(Long l) {
         return "list_" + l + ".json";
     }
 
     /* renamed from: a */
-    protected String mo3720a(String str) {
+    protected String getSaveDir(String str) {
         return !TextUtils.isEmpty(str) ? FileUtils.getParentPath(str) : TTPodConfig.getSkinPath();
     }
 
     /* renamed from: b */
-    private boolean m3718b(Long l) {
-        String mo3599a = mo3599a(l);
-        return m3719a(this.f6540b + l + ".json", mo3720a(this.f6539a) + File.separator + mo3599a);
+    private boolean isCachedFilePresent(Long l) {
+        String getCacheFileName = getCacheFileName(l);
+        return downloadFile(this.f6540b + l + ".json", getSaveDir(this.f6539a) + File.separator + getCacheFileName);
     }
 
     /* renamed from: a */
-    private static void m3721a(Closeable closeable) {
+    private static void closeQuietly(Closeable closeable) {
         if (closeable != null) {
             try {
                 closeable.close();
@@ -83,7 +83,7 @@ public class OnlineListDownloader implements Runnable {
         	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
         */
     /* renamed from: a */
-    protected boolean m3719a(java.lang.String r8, java.lang.String r9) {
+    protected boolean downloadFile(java.lang.String r8, java.lang.String r9) {
         /*
             r7 = this;
             r3 = 0
@@ -122,23 +122,23 @@ public class OnlineListDownloader implements Runnable {
         L41:
             com.sds.android.sdk.lib.util.FileUtils.deleteFile(r5)     // Catch: java.lang.Throwable -> L66
             r0.printStackTrace()     // Catch: java.lang.Throwable -> L66
-            m3721a(r3)
-            m3721a(r2)
+            closeQuietly(r3)
+            closeQuietly(r2)
             r0 = r1
         L4e:
             r1 = r0
             goto Ld
         L50:
             r0 = 1
-            m3721a(r4)
-            m3721a(r2)
+            closeQuietly(r4)
+            closeQuietly(r2)
             goto L4e
         L58:
             r0 = move-exception
             r4 = r3
         L5a:
-            m3721a(r4)
-            m3721a(r3)
+            closeQuietly(r4)
+            closeQuietly(r3)
             throw r0
         L61:
             r0 = move-exception
@@ -163,6 +163,6 @@ public class OnlineListDownloader implements Runnable {
             goto L41
         */
         return false;
-        //throw new UnsupportedOperationException("Method not decompiled: com.sds.android.ttpod.framework.modules.skin.p130c.OnlineListDownloader.m3719a(java.lang.String, java.lang.String):boolean");
+        //throw new UnsupportedOperationException("Method not decompiled: com.sds.android.ttpod.framework.modules.skin.p130c.OnlineListDownloader.downloadFile(java.lang.String, java.lang.String):boolean");
     }
 }

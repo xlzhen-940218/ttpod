@@ -6,30 +6,26 @@ import java.util.HashMap;
 import org.apache.http.client.utils.URLEncodedUtils;
 import org.apache.http.message.BasicNameValuePair;
 
-/* renamed from: com.sds.android.sdk.lib.util.m */
-/* loaded from: classes.dex */
 public class UrlUtils {
-    /* renamed from: a */
     public static String buildGetParamsUrl(String url, HashMap<String, Object> paramsMaps) {
         if (paramsMaps != null && paramsMaps.size() != 0) {
-            ArrayList arrayList = new ArrayList(paramsMaps.size());
-            for (String str2 : paramsMaps.keySet()) {
-                arrayList.add(new BasicNameValuePair(str2, String.valueOf(paramsMaps.get(str2))));
+            ArrayList<BasicNameValuePair> params = new ArrayList<>(paramsMaps.size());
+            for (String key : paramsMaps.keySet()) {
+                params.add(new BasicNameValuePair(key, String.valueOf(paramsMaps.get(key))));
             }
             StringBuilder sb = new StringBuilder(url);
-            if (arrayList.size() > 0) {
-                sb.append(sb.indexOf("?") == -1 ? "?" : "&").append(URLEncodedUtils.format(arrayList, "UTF-8"));
+            if (params.size() > 0) {
+                sb.append(sb.indexOf("?") == -1 ? "?" : "&").append(URLEncodedUtils.format(params, "UTF-8"));
             }
             return sb.toString();
         }
         return url;
     }
 
-    /* renamed from: a */
-    public static String m8334a(String str) {
-        if (!StringUtils.isEmpty(str) && str.indexOf(63) > 0) {
-            return str.substring(0, str.indexOf(63));
+    public static String removeQueryString(String url) {
+        if (!StringUtils.isEmpty(url) && url.indexOf('?') > 0) {
+            return url.substring(0, url.indexOf('?'));
         }
-        return str;
+        return url;
     }
 }

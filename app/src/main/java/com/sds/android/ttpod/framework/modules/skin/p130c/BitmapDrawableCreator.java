@@ -32,7 +32,7 @@ public class BitmapDrawableCreator extends DrawableCreator {
         if (bitmap != null) {
             byte[] ninePatchChunk = bitmap.getNinePatchChunk();
             if (ninePatchChunk != null && NinePatch.isNinePatchChunk(ninePatchChunk)) {
-                return new NinePatchDrawable(resources, bitmap, ninePatchChunk, NinePatchChunk.m3723a(ninePatchChunk).m3725a(), null);
+                return new NinePatchDrawable(resources, bitmap, ninePatchChunk, NinePatchChunk.deserialize(ninePatchChunk).getPadding(), null);
             }
             BitmapDrawable bitmapDrawable = new BitmapDrawable(resources, bitmap);
             bitmapDrawable.setTileModeXY(m3760a(this.f6510b), m3760a(this.f6511c));
@@ -42,12 +42,12 @@ public class BitmapDrawableCreator extends DrawableCreator {
     }
 
     /* renamed from: a */
-    public Bitmap m3761a() {
+    public Bitmap getBitmap() {
         return this.f6509a;
     }
 
     /* renamed from: a */
-    public void m3759a(int i, int i2) {
+    public void setTargetSize(int i, int i2) {
         this.f6510b = i;
         this.f6511c = i2;
     }

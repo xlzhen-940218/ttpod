@@ -99,7 +99,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
         super.onCreate(bundle);
         setPage(SPage.PAGE_ONLINE_RANK);
         this.mActiveChannelTitle = Preferences.getOnlineMediaListGroupName();
-        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.m6912a(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.m6912a(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
             this.mCurrentChannelState = 2;
         }
     }
@@ -141,16 +141,16 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
         return LayoutInflater.from(getActivity()).inflate(R.layout.rank_category_header, (ViewGroup) null);
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (isViewAccessAble() && this.mReloadTheme) {
             if (this.mFooterView != null) {
-                ThemeManager.m3269a(this.mFooterView, "BackgroundMaskColor");
-                ThemeManager.m3269a(this.mFooterView, ThemeElement.COMMON_SUB_TITLE_TEXT);
+                ThemeManager.applyTheme(this.mFooterView, "BackgroundMaskColor");
+                ThemeManager.applyTheme(this.mFooterView, ThemeElement.COMMON_SUB_TITLE_TEXT);
             }
             this.mLoadingView.onThemeLoaded();
-            ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
-            ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
+            ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
             this.mReloadTheme = false;
             if (this.mListView != null) {
                 this.mListView.setDivider(null);
@@ -224,7 +224,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PAUSE, new Object[0]));
                 return;
             case 3:
-                CommandCenter.getInstance().execute(new Command(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED ? CommandID.RESUME : CommandID.START, new Object[0]));
+                CommandCenter.getInstance().execute(new Command(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED ? CommandID.RESUME : CommandID.START, new Object[0]));
                 return;
             default:
                 return;
@@ -235,17 +235,17 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
         if (mediaItemListResult == null) {
             PopupsUtils.m6760a((int) R.string.network_unavailable);
         } else if (isVisible()) {
-            ArrayList<MediaItem> m4517a = mediaItemListResult.m4517a();
-            LogUtils.debug(TAG, "RankCategoryFragment.updateRankMusicList---musicList.size: " + m4517a.size() + " mNetMusicListNeedSynced: " + this.mNetMusicListNeedSynced);
-            if (m4517a.size() > 0 && this.mCurrentChannelState == 4) {
+            ArrayList<MediaItem> getDataList = mediaItemListResult.getDataList();
+            LogUtils.debug(TAG, "RankCategoryFragment.updateRankMusicList---musicList.size: " + getDataList.size() + " mNetMusicListNeedSynced: " + this.mNetMusicListNeedSynced);
+            if (getDataList.size() > 0 && this.mCurrentChannelState == 4) {
                 if (this.mNetMusicListNeedSynced) {
-                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP_WITH_NAME, m4517a, this.mActiveChannelTitle));
-                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PLAY_GROUP, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, m4517a.get(0)));
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP_WITH_NAME, getDataList, this.mActiveChannelTitle));
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PLAY_GROUP, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, getDataList.get(0)));
                     this.mNetMusicListNeedSynced = false;
                 } else {
-                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.APPEND_NET_TEMPORARY_MEDIA_ITEMS, m4517a));
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.APPEND_NET_TEMPORARY_MEDIA_ITEMS, getDataList));
                 }
-                this.mPlayingListLastMediaItem = m4517a.get(m4517a.size() - 1);
+                this.mPlayingListLastMediaItem = getDataList.get(getDataList.size() - 1);
             }
         }
     }
@@ -255,7 +255,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
             this.mActiveChannelTitle = "";
         }
         if (isAdded()) {
-            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         }
     }
 
@@ -310,9 +310,9 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
                 return;
             }
             ArrayList<MusicRank> dataList = musicRanksResult.getDataList();
-            if (ListUtils.m4717b(dataList)) {
+            if (ListUtils.isNotEmpty(dataList)) {
                 updateMusicRanks(dataList, (Integer) 1);
-            } else if (ListUtils.m4718a(this.mMusicRankList)) {
+            } else if (ListUtils.isEmpty(this.mMusicRankList)) {
                 this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
             }
         }
@@ -407,7 +407,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
                 });
                 int m7229a = DisplayUtils.dp2px((int) RankCategoryFragment.WIDTH);
                 ImageCacheUtils.displayImage(rankCategoryViewHolder.image, musicRank2.getPicUrl(), m7229a, m7229a, (int) R.drawable.img_music_default_icon);
-                rankCategoryViewHolder.m3250a(ThemeUtils.m8163b());
+                rankCategoryViewHolder.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
                 LogUtils.info(RankCategoryFragment.TAG, "time: " + (SystemClock.uptimeMillis() - uptimeMillis));
             }
         }
@@ -434,7 +434,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.RankCategoryFragment$b */
     /* loaded from: classes.dex */
-    public static class RankCategoryViewHolder extends ThemeManager.AbstractC2018a {
+    public static class RankCategoryViewHolder extends ThemeManager.ThemeObserver {
 
         /* renamed from: a */
         private View convertView;
@@ -470,17 +470,17 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
             this.layoutContent = view.findViewById(R.id.layout_content);
         }
 
-        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.AbstractC2018a
+        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
-        protected void mo3251a() {
-            ThemeManager.m3269a(this.layoutContent, ThemeElement.TILE_BACKGROUND);
-            ThemeManager.m3269a(this.titleBarLeftLine, ThemeElement.SONG_LIST_ITEM_INDICATOR);
-            ThemeManager.m3269a(this.title, ThemeElement.TILE_TEXT);
-            ThemeManager.m3269a(this.title, ThemeElement.TILE_BACKGROUND);
-            ThemeUtils.m8173a((IconTextView) this.convertView.findViewById(R.id.item_click_arrow), ThemeElement.TILE_SUB_TEXT);
+        protected void onThemeLoaded() {
+            ThemeManager.applyTheme(this.layoutContent, ThemeElement.TILE_BACKGROUND);
+            ThemeManager.applyTheme(this.titleBarLeftLine, ThemeElement.SONG_LIST_ITEM_INDICATOR);
+            ThemeManager.applyTheme(this.title, ThemeElement.TILE_TEXT);
+            ThemeManager.applyTheme(this.title, ThemeElement.TILE_BACKGROUND);
+            ThemeUtils.applyIconTextColor((IconTextView) this.convertView.findViewById(R.id.item_click_arrow), ThemeElement.TILE_SUB_TEXT);
             int size = this.songList.size();
             for (int i = 0; i < size; i++) {
-                ThemeManager.m3269a(this.songList.get(i), ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(this.songList.get(i), ThemeElement.SONG_LIST_ITEM_TEXT);
             }
         }
     }

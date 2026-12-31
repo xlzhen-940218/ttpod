@@ -24,11 +24,11 @@ public class NewSongPublishHeaderView extends SongPublishSectionView {
         super(context, attributeSet, i);
     }
 
-    @Override // com.sds.android.ttpod.widget.SimpleSongView, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.widget.SimpleSongView, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ColorStateList m3254c = ThemeManager.m3254c(ThemeElement.COMMON_CONTENT_TEXT);
-        if (m3254c != null) {
-            this.f7929c = m3254c;
+        ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
+        if (getColorStateList != null) {
+            this.f7929c = getColorStateList;
         }
         setSectionItemTextColor(this.f7929c);
     }

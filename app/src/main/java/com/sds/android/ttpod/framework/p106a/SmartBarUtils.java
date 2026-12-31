@@ -8,8 +8,8 @@ import java.lang.reflect.Method;
 /* loaded from: classes.dex */
 public class SmartBarUtils {
     /* renamed from: a */
-    public static void m4642a(View view) {
-        if (m4643a()) {
+    public static void hideSmartBar(View view) {
+        if (hasSmartBar()) {
             try {
                 Method method = View.class.getMethod("setSystemUiVisibility", Integer.TYPE);
                 Object[] objArr = new Object[1];
@@ -25,7 +25,7 @@ public class SmartBarUtils {
     }
 
     /* renamed from: a */
-    public static boolean m4643a() {
+    public static boolean hasSmartBar() {
         try {
             return ((Boolean) Class.forName("android.os.Build").getMethod("hasSmartBar", new Class[0]).invoke(null, new Object[0])).booleanValue();
         } catch (Exception e) {

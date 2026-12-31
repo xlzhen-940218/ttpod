@@ -174,11 +174,11 @@ public class ThemeActivity extends BaseActivity {
     }
 
     public void headSetPlugged() {
-        if (ActivityManager.getInstance().isActiveActivity(this) && !Preferences.m2951at()) {
-            Preferences.m3069F(true);
+        if (ActivityManager.getInstance().isActiveActivity(this) && !Preferences.isHeadsetPlugTipDone()) {
+            Preferences.setHeadsetPlugTipDone(true);
             MessageDialog messageDialog = new MessageDialog(this, (int) R.string.headset_plug_tip, (int) R.string.iknown, (BaseDialog.OnClickListener<MessageDialog>) null);
             messageDialog.setTitle(R.string.headset_plugged);
-            messageDialog.m7244e(true);
+            messageDialog.setMiddleButtonHighlight(true);
             messageDialog.show();
         }
     }
@@ -191,18 +191,18 @@ public class ThemeActivity extends BaseActivity {
                 if (thirdPartyApp.m8320g()) {
                     //StatisticUtils.m4908a(thirdPartyApp.m8325b(), thirdPartyApp.m8324c(), thirdPartyApp.m8323d(), 0L, thirdPartyApp.m8319h());
                     thirdPartyApp.m8322e();
-                    Preferences.m2840q(JSONUtils.toJson(thirdPartyApp));
+                    Preferences.setInstallInfo(JSONUtils.toJson(thirdPartyApp));
                 }
             }
-            ApkUtils.m8311a(this, downloadTaskInfo.getSavePath());
+            ApkUtils.installApk(this, downloadTaskInfo.getSavePath());
         }
     }
 
     public void updateCommonUpgradeInfo(CommonResult commonResult) {
         if (ActivityManager.getInstance().isActiveActivity(this)) {
-            Integer num = (Integer) commonResult.m4583c();
+            Integer num = (Integer) commonResult.getResultType();
             boolean z = this instanceof AboutActivity;
-            VersionUpdateData versionUpdateData = (VersionUpdateData) commonResult.m4582d();
+            VersionUpdateData versionUpdateData = (VersionUpdateData) commonResult.getResultObj();
             if (num.intValue() == 0) {
                 CommandCenter.getInstance().execute(new Command(CommandID.START_COMMON_UPGRADE, versionUpdateData.getUpdateUrl()));
                 startActivity(new Intent(this, VersionUpgradeProgressActivity.class));
@@ -287,8 +287,8 @@ public class ThemeActivity extends BaseActivity {
     }
 
     private void loadTheme() {
-        if (this instanceof ThemeManager.InterfaceC2019b) {
-            ((ThemeManager.InterfaceC2019b) this).onThemeLoaded();
+        if (this instanceof ThemeManager.OnThemeLoadedListener) {
+            ((ThemeManager.OnThemeLoadedListener) this).onThemeLoaded();
         }
     }
 

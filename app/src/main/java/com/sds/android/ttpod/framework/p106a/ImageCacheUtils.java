@@ -28,9 +28,9 @@ public final class ImageCacheUtils {
     /* compiled from: ImageCacheUtils.java */
     /* renamed from: com.sds.android.ttpod.framework.a.f$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1786a {
+    public interface BitmapProcessor {
         /* renamed from: a */
-        Bitmap mo4732a(Bitmap bitmap);
+        Bitmap process(Bitmap bitmap);
     }
 
     /* renamed from: a */
@@ -62,7 +62,7 @@ public final class ImageCacheUtils {
             if (m4746a == null) {
                 ImageView imageView3 = (ImageView) weakReference.get();
                 if (imageView3 != null) {
-                    m4755a(imageView3, i3);
+                    setDefaultImage(imageView3, i3);
                 }
                 ImageView imageView4 = (ImageView) weakReference.get();
                 if (imageView4 != null) {
@@ -89,27 +89,27 @@ public final class ImageCacheUtils {
         }
         ImageView imageView6 = (ImageView) weakReference.get();
         if (imageView6 != null) {
-            m4755a(imageView6, i3);
+            setDefaultImage(imageView6, i3);
         }
     }
 
     /* renamed from: a */
-    public static void m4744a(String str, String str2, int i, int i2) {
+    public static void removeCache(String str, String str2, int i, int i2) {
         imageCache.removeLruCache(str, i, i2);
         FileUtils.copyFile(imageCache.getCacheImagePath() + File.separator + SecurityUtils.MD5Hex.stringToHex(str), str2);
     }
 
     /* renamed from: a */
-    public static final Bitmap m4745a(String str, int i, int i2, boolean z) {
+    public static final Bitmap getCachedBitmap(String str, int i, int i2, boolean z) {
         Bitmap m4746a = getLruCacheBitmap(str, i, i2, (String) null);
-        if (m4746a == null && !z && (m4746a = bitmapUtils.m4779a(str, i, i2)) != null && imageCache != null) {
+        if (m4746a == null && !z && (m4746a = bitmapUtils.decodeBitmap(str, i, i2)) != null && imageCache != null) {
             imageCache.putImageToLrcCache(str, (String) null, i, i2, m4746a);
         }
         return m4746a;
     }
 
     /* renamed from: a */
-    public static final void m4750a(ImageView imageView, String str, int i, int i2, String str2) {
+    public static final void displayImage(ImageView imageView, String str, int i, int i2, String str2) {
         if (!StringUtils.isEmpty(str)) {
             final WeakReference weakReference = new WeakReference(imageView);
             Bitmap m4746a = getLruCacheBitmap(str, i, i2, str2);
@@ -121,11 +121,11 @@ public final class ImageCacheUtils {
                 }
                 return;
             }
-            Bitmap m4779a = bitmapUtils.m4779a(str2, i, i2);
-            if (m4779a != null) {
+            Bitmap decodeBitmap = bitmapUtils.decodeBitmap(str2, i, i2);
+            if (decodeBitmap != null) {
                 ImageView imageView3 = (ImageView) weakReference.get();
                 if (imageView3 != null) {
-                    imageView3.setImageBitmap(m4779a);
+                    imageView3.setImageBitmap(decodeBitmap);
                     return;
                 }
                 return;
@@ -148,18 +148,18 @@ public final class ImageCacheUtils {
     }
 
     /* renamed from: a */
-    public static final void m4747a(String str, int i, int i2, Bitmap bitmap) {
+    public static final void putCachedBitmap(String str, int i, int i2, Bitmap bitmap) {
         imageCache.removeLruCache(str, i, i2);
         imageCache.putImageToLrcCache(str, (String) null, i, i2, bitmap);
         BitmapUtils c1780b = bitmapUtils;
-        BitmapUtils.m4777a(imageCache.getCacheImagePath() + File.separator + SecurityUtils.MD5Hex.stringToHex(str), bitmap);
+        BitmapUtils.saveBitmap(imageCache.getCacheImagePath() + File.separator + SecurityUtils.MD5Hex.stringToHex(str), bitmap);
     }
 
     /* renamed from: a */
-    public static final Bitmap m4748a(String str, int i, int i2) {
+    public static final Bitmap getCachedBitmap(String str, int i, int i2) {
         Bitmap m4746a = getLruCacheBitmap(str, i, i2, (String) null);
         if (m4746a == null) {
-            m4746a = bitmapUtils.m4779a(imageCache.getCacheImagePath() + File.separator + SecurityUtils.MD5Hex.stringToHex(str), i, i2);
+            m4746a = bitmapUtils.decodeBitmap(imageCache.getCacheImagePath() + File.separator + SecurityUtils.MD5Hex.stringToHex(str), i, i2);
             if (m4746a != null && imageCache != null) {
                 imageCache.putImageToLrcCache(str, (String) null, i, i2, m4746a);
             }
@@ -168,12 +168,12 @@ public final class ImageCacheUtils {
     }
 
     /* renamed from: b */
-    public static final void m4739b(String str, int i, int i2) {
+    public static final void removeCache(String str, int i, int i2) {
         imageCache.removeLruCache(str, i, i2);
     }
 
     /* renamed from: a */
-    private static void m4755a(ImageView imageView, int i) {
+    private static void setDefaultImage(ImageView imageView, int i) {
         try {
             imageView.setImageResource(i);
         } catch (Throwable th) {
@@ -191,7 +191,7 @@ public final class ImageCacheUtils {
     }
 
     /* renamed from: b */
-    public static final void m4740b(ImageView imageView, String str, int i, int i2, int i3, final int i4) {
+    public static final void displayImageWithScale(ImageView imageView, String str, int i, int i2, int i3, final int i4) {
         if (!StringUtils.isEmpty(str)) {
             Bitmap m4746a = getLruCacheBitmap(str, i, i2, (String) null);
             final WeakReference weakReference = new WeakReference(imageView);
@@ -206,7 +206,7 @@ public final class ImageCacheUtils {
                     public void loaded(String url, int width, int height, Bitmap bitmap) {
                         ImageView imageView3 = (ImageView) weakReference.get();
                         if (imageView3 != null && imageView3.getTag() != null && imageView3.getTag().equals(url)) {
-                            ImageCacheUtils.m4736d(imageView3, bitmap, i4);
+                            ImageCacheUtils.setImageBitmapWithAnim(imageView3, bitmap, i4);
                             ImageCacheUtils.imageCache.putImageToLrcCache(url, (String) null, width, height, bitmap);
                         }
                     }
@@ -215,21 +215,21 @@ public final class ImageCacheUtils {
             }
             ImageView imageView3 = (ImageView) weakReference.get();
             if (imageView3 != null) {
-                m4736d(imageView3, m4746a, i4);
+                setImageBitmapWithAnim(imageView3, m4746a, i4);
                 return;
             }
             return;
         }
         ImageView imageView4 = (ImageView) new WeakReference(imageView).get();
         if (imageView4 != null) {
-            m4754a(imageView4, i, i2, i3, i4);
+            setSampledDefaultImage(imageView4, i, i2, i3, i4);
         }
     }
 
     /* renamed from: a */
-    private static void m4754a(ImageView imageView, int i, int i2, int i3, int i4) {
+    private static void setSampledDefaultImage(ImageView imageView, int i, int i2, int i3, int i4) {
         try {
-            m4736d(imageView, com.sds.android.sdk.lib.util.BitmapUtils.m8440b(BaseApplication.getApplication().getResources(), i3, i, i2), i4);
+            setImageBitmapWithAnim(imageView, com.sds.android.sdk.lib.util.BitmapUtils.decodeSampledResource(BaseApplication.getApplication().getResources(), i3, i, i2), i4);
         } catch (Throwable th) {
             th.printStackTrace();
         }
@@ -237,15 +237,15 @@ public final class ImageCacheUtils {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public static void m4736d(final ImageView imageView, Bitmap bitmap, final int i) {
+    public static void setImageBitmapWithAnim(final ImageView imageView, Bitmap bitmap, final int i) {
         if (imageView != null && bitmap != null) {
-            TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<Bitmap, Bitmap>(bitmap) { // from class: com.sds.android.ttpod.framework.a.f.4
+            TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Bitmap, Bitmap>(bitmap) { // from class: com.sds.android.ttpod.framework.a.f.4
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public Bitmap inBackground(Bitmap bitmap2) {
                     try {
-                        return BitmapUtils.m4791a(BaseApplication.getApplication(), bitmap2, i);
+                        return BitmapUtils.fastBlur(BaseApplication.getApplication(), bitmap2, i);
                     } catch (OutOfMemoryError e) {
                         e.printStackTrace();
                         return null;
@@ -263,23 +263,23 @@ public final class ImageCacheUtils {
     }
 
     /* renamed from: a */
-    public static final void m4749a(IconTextView iconTextView, String str, int i, int i2, String str2, final InterfaceC1786a interfaceC1786a) {
+    public static final void displayIconImage(IconTextView iconTextView, String str, int i, int i2, String str2, final BitmapProcessor interfaceC1786a) {
         if (!StringUtils.isEmpty(str)) {
             final WeakReference weakReference = new WeakReference(iconTextView);
             Bitmap m4746a = getLruCacheBitmap(str, i, i2, str2);
             if (m4746a != null) {
                 IconTextView iconTextView2 = (IconTextView) weakReference.get();
                 if (iconTextView2 != null) {
-                    iconTextView2.setImageDrawable(m4742b(m4746a, interfaceC1786a));
+                    iconTextView2.setImageDrawable(createProcessedDrawable(m4746a, interfaceC1786a));
                     return;
                 }
                 return;
             }
-            Bitmap m4779a = bitmapUtils.m4779a(str2, i, i2);
-            if (m4779a != null) {
+            Bitmap decodeBitmap = bitmapUtils.decodeBitmap(str2, i, i2);
+            if (decodeBitmap != null) {
                 IconTextView iconTextView3 = (IconTextView) weakReference.get();
                 if (iconTextView3 != null) {
-                    iconTextView3.setImageDrawable(m4742b(m4779a, interfaceC1786a));
+                    iconTextView3.setImageDrawable(createProcessedDrawable(decodeBitmap, interfaceC1786a));
                     return;
                 }
                 return;
@@ -294,7 +294,7 @@ public final class ImageCacheUtils {
                 public void loaded(String url, int width, int height, Bitmap bitmap) {
                     IconTextView iconTextView5 = (IconTextView) weakReference.get();
                     if (iconTextView5 != null && iconTextView5.getTag().equals(url)) {
-                        iconTextView5.setImageDrawable(ImageCacheUtils.m4742b(bitmap, interfaceC1786a));
+                        iconTextView5.setImageDrawable(ImageCacheUtils.createProcessedDrawable(bitmap, interfaceC1786a));
                     }
                 }
             });
@@ -311,9 +311,9 @@ public final class ImageCacheUtils {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static BitmapDrawable m4742b(Bitmap bitmap, InterfaceC1786a interfaceC1786a) {
+    public static BitmapDrawable createProcessedDrawable(Bitmap bitmap, BitmapProcessor interfaceC1786a) {
         if (interfaceC1786a != null) {
-            bitmap = interfaceC1786a.mo4732a(bitmap);
+            bitmap = interfaceC1786a.process(bitmap);
         }
         return new BitmapDrawable(BaseApplication.getApplication().getResources(), bitmap);
     }

@@ -16,15 +16,15 @@ public class HeadsetPlugReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         String action = intent.getAction();
         if (Action.PLAY_HEADSET_PLUG.equals(action)) {
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_HEADSET_PLUGGED, new Object[0]), ModuleID.MONITOR);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_HEADSET_PLUGGED, new Object[0]), ModuleID.MONITOR);
         } else if (Action.PLAY_HEADSET_UNPLUG.equals(action)) {
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_HEADSET_UNPLUGGED, new Object[0]), ModuleID.MONITOR);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_HEADSET_UNPLUGGED, new Object[0]), ModuleID.MONITOR);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static IntentFilter m4127a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(Action.PLAY_HEADSET_PLUG);
         intentFilter.addAction(Action.PLAY_HEADSET_UNPLUG);

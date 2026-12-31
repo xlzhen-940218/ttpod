@@ -62,102 +62,102 @@ public final class Cache {
     }
 
     /* renamed from: c */
-    public SplashDataResult m3185c() {
+    public SplashDataResult getSplashConfig() {
         try {
-            return (SplashDataResult) this.objectCache.m8765b(ObjectCacheID.SPLASH_CONFIG.name(), null);
+            return (SplashDataResult) this.objectCache.get(ObjectCacheID.SPLASH_CONFIG.name(), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: a */
-    public void m3214a(SplashDataResult splashDataResult) {
+    public void setSplashConfig(SplashDataResult splashDataResult) {
         if (this.objectCache != null) {
-            this.objectCache.m8771a(ObjectCacheID.SPLASH_CONFIG.name(), splashDataResult);
+            this.objectCache.put(ObjectCacheID.SPLASH_CONFIG.name(), splashDataResult);
         }
     }
 
     /* renamed from: d */
-    public LinkedList<Long> m3176d() {
+    public LinkedList<Long> getFavoriteAddedRequestCache() {
         LinkedList<Long> linkedList = new LinkedList<>();
         try {
-            return (LinkedList) this.objectCache.m8765b(ObjectCacheID.FAVORITE_ADDED_REQUEST_CACHE.name(), linkedList);
+            return (LinkedList) this.objectCache.get(ObjectCacheID.FAVORITE_ADDED_REQUEST_CACHE.name(), linkedList);
         } catch (Exception e) {
             return linkedList;
         }
     }
 
     /* renamed from: a */
-    public void m3200a(LinkedList<Long> linkedList) {
-        this.objectCache.m8771a(ObjectCacheID.FAVORITE_ADDED_REQUEST_CACHE.name(), linkedList);
+    public void setFavoriteAddedRequestCache(LinkedList<Long> linkedList) {
+        this.objectCache.put(ObjectCacheID.FAVORITE_ADDED_REQUEST_CACHE.name(), linkedList);
     }
 
     /* renamed from: e */
-    public LinkedList<Long> m3171e() {
+    public LinkedList<Long> getFavoriteRemovedRequestCache() {
         LinkedList<Long> linkedList = new LinkedList<>();
         try {
-            return (LinkedList) this.objectCache.m8765b(ObjectCacheID.FAVORITE_REMOVED_REQUEST_CACHE.name(), linkedList);
+            return (LinkedList) this.objectCache.get(ObjectCacheID.FAVORITE_REMOVED_REQUEST_CACHE.name(), linkedList);
         } catch (Exception e) {
             return linkedList;
         }
     }
 
     /* renamed from: b */
-    public void m3188b(LinkedList<Long> linkedList) {
-        this.objectCache.m8771a(ObjectCacheID.FAVORITE_REMOVED_REQUEST_CACHE.name(), linkedList);
+    public void removeFavoriteRemovedRequestCache(LinkedList<Long> linkedList) {
+        this.objectCache.put(ObjectCacheID.FAVORITE_REMOVED_REQUEST_CACHE.name(), linkedList);
     }
 
     /* renamed from: a */
-    public void m3205a(String str, MediaItem mediaItem) {
+    public void setCurrentArtistBitmapPath(String str, MediaItem mediaItem) {
         if (this.objectCache != null && !mediaItem.isNull()) {
-            this.objectCache.m8771a(ObjectCacheID.CURRENT_ARTIST_BITMAP_PATH.name(), str);
+            this.objectCache.put(ObjectCacheID.CURRENT_ARTIST_BITMAP_PATH.name(), str);
         }
     }
 
     /* renamed from: f */
-    public void m3167f() {
+    public void removeCurrentArtistBitmapPath() {
         this.objectCache.syncMapLruCache(ObjectCacheID.CURRENT_ARTIST_BITMAP_PATH.name());
     }
 
     /* renamed from: g */
-    public String m3164g() {
-        return m3209a(getInstance().getCurrentPlayMediaItem());
+    public String getCurrentArtistBitmapPath() {
+        return getCurrentArtistBitmapPath(getInstance().getCurrentPlayMediaItem());
     }
 
     /* renamed from: a */
-    public String m3209a(MediaItem mediaItem) {
+    public String getCurrentArtistBitmapPath(MediaItem mediaItem) {
         try {
             if (mediaItem.isNull()) {
                 return null;
             }
-            return (String) this.objectCache.m8765b(ObjectCacheID.CURRENT_ARTIST_BITMAP_PATH.name(), null);
+            return (String) this.objectCache.get(ObjectCacheID.CURRENT_ARTIST_BITMAP_PATH.name(), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: b */
-    public void m3191b(String str, MediaItem mediaItem) {
+    public void setCurrentLyricPath(String str, MediaItem mediaItem) {
         if (this.objectCache != null && !mediaItem.isNull()) {
-            this.objectCache.m8771a(ObjectCacheID.CURRENT_LYRIC_PATH.name(), mediaItem.getID() + str);
+            this.objectCache.put(ObjectCacheID.CURRENT_LYRIC_PATH.name(), mediaItem.getID() + str);
         }
     }
 
     /* renamed from: h */
-    public void m3161h() {
+    public void removeCurrentLyricPath() {
         this.objectCache.syncMapLruCache(ObjectCacheID.CURRENT_LYRIC_PATH.name());
     }
 
     /* renamed from: i */
-    public String m3159i() {
-        return m3193b(getInstance().getCurrentPlayMediaItem());
+    public String getCurrentLyricPath() {
+        return getCurrentLyricPath(getInstance().getCurrentPlayMediaItem());
     }
 
     /* renamed from: b */
-    public String m3193b(MediaItem mediaItem) {
+    public String getCurrentLyricPath(MediaItem mediaItem) {
         if (!mediaItem.isNull()) {
             try {
-                String str = (String) this.objectCache.m8765b(ObjectCacheID.CURRENT_LYRIC_PATH.name(), "");
+                String str = (String) this.objectCache.get(ObjectCacheID.CURRENT_LYRIC_PATH.name(), "");
                 if (str.startsWith(mediaItem.getID())) {
                     return str.substring(mediaItem.getID().length());
                 }
@@ -169,55 +169,55 @@ public final class Cache {
     }
 
     /* renamed from: j */
-    public List<HotWords> m3157j() {
+    public List<HotWords> getHotwordsCache() {
         ArrayList arrayList = new ArrayList();
         try {
-            return (List) this.objectCache.m8765b(ObjectCacheID.HOTWORDS_CACHE.name(), arrayList);
+            return (List) this.objectCache.get(ObjectCacheID.HOTWORDS_CACHE.name(), arrayList);
         } catch (Exception e) {
             return arrayList;
         }
     }
 
     /* renamed from: a */
-    public void m3199a(List<HotWords> list) {
-        this.objectCache.m8771a(ObjectCacheID.HOTWORDS_CACHE.name(), list);
+    public void setHotwordsCache(List<HotWords> list) {
+        this.objectCache.put(ObjectCacheID.HOTWORDS_CACHE.name(), list);
     }
 
     /* renamed from: a */
-    public void m3215a(long j, List<Post> list) {
+    public void setMusicCircleEntryPostInfos(long j, List<Post> list) {
         if (list == null) {
             throw new IllegalArgumentException("posts should not be null");
         }
-        this.objectCache.m8771a(ObjectCacheID.MUSIC_CIRCLE_ENTRY_POST_INFOS.name() + j, list);
+        this.objectCache.put(ObjectCacheID.MUSIC_CIRCLE_ENTRY_POST_INFOS.name() + j, list);
     }
 
     /* renamed from: a */
-    public List<Post> m3216a(long j) {
+    public List<Post> getMusicCircleEntryPostInfos(long j) {
         ArrayList arrayList = new ArrayList();
         try {
-            return (List) this.objectCache.m8765b(ObjectCacheID.MUSIC_CIRCLE_ENTRY_POST_INFOS.name() + j, arrayList);
+            return (List) this.objectCache.get(ObjectCacheID.MUSIC_CIRCLE_ENTRY_POST_INFOS.name() + j, arrayList);
         } catch (Exception e) {
             return arrayList;
         }
     }
 
     /* renamed from: b */
-    public void m3187b(List<GroupItem> list) {
+    public void setCustomGroupItems(List<GroupItem> list) {
         ArrayList arrayList = new ArrayList();
         for (GroupItem groupItem : list) {
             arrayList.add(groupItem);
         }
-        this.objectCache.m8771a(ObjectCacheID.CUSTOM_GROUP_ITEMS.name(), arrayList);
+        this.objectCache.put(ObjectCacheID.CUSTOM_GROUP_ITEMS.name(), arrayList);
     }
 
     /* renamed from: k */
-    public List<GroupItem> m3155k() {
+    public List<GroupItem> getCustomGroupItems() {
         List<GroupItem> list;
-        if (this.objectCache == null || !this.objectCache.m8773a(ObjectCacheID.CUSTOM_GROUP_ITEMS.name())) {
+        if (this.objectCache == null || !this.objectCache.contains(ObjectCacheID.CUSTOM_GROUP_ITEMS.name())) {
             return new ArrayList();
         }
         try {
-            list = (List) this.objectCache.m8765b(ObjectCacheID.CUSTOM_GROUP_ITEMS.name(), null);
+            list = (List) this.objectCache.get(ObjectCacheID.CUSTOM_GROUP_ITEMS.name(), null);
         } catch (Exception e) {
             e.printStackTrace();
             list = null;
@@ -232,105 +232,105 @@ public final class Cache {
     }
 
     /* renamed from: a */
-    public void m3213a(SkinCache skinCache) {
-        this.objectCache.m8771a(ObjectCacheID.SKIN_CACHE.name(), skinCache);
+    public void setSkinCache(SkinCache skinCache) {
+        this.objectCache.put(ObjectCacheID.SKIN_CACHE.name(), skinCache);
     }
 
     /* renamed from: l */
-    public void m3153l() {
+    public void removeSkinCache() {
         this.objectCache.syncMapLruCache(ObjectCacheID.SKIN_CACHE.name());
     }
 
     /* renamed from: m */
     public SkinCache getSkinCache() {
         try {
-            return (SkinCache) this.objectCache.m8765b(ObjectCacheID.SKIN_CACHE.name(), null);
+            return (SkinCache) this.objectCache.get(ObjectCacheID.SKIN_CACHE.name(), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: a */
-    public void m3206a(String str, ValidityResult validityResult) {
-        this.objectCache.m8771a(SecurityUtils.MD5Hex.stringToMD5Hex(str), validityResult);
+    public void putValidityResult(String str, ValidityResult validityResult) {
+        this.objectCache.put(SecurityUtils.MD5Hex.stringToMD5Hex(str), validityResult);
     }
 
     /* renamed from: a */
-    public ValidityResult m3207a(String str) {
+    public ValidityResult getValidityResult(String str) {
         try {
-            return (ValidityResult) this.objectCache.m8765b(SecurityUtils.MD5Hex.stringToMD5Hex(str), null);
+            return (ValidityResult) this.objectCache.get(SecurityUtils.MD5Hex.stringToMD5Hex(str), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: a */
-    public List<String> m3211a(GroupType groupType) {
+    public List<String> getGroupTypeOrderPrefix(GroupType groupType) {
         try {
-            return (List) this.objectCache.m8765b(ObjectCacheID.GROUP_TYPE_ORDER_PREFIX + groupType.name(), null);
+            return (List) this.objectCache.get(ObjectCacheID.GROUP_TYPE_ORDER_PREFIX + groupType.name(), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: a */
-    public void m3210a(GroupType groupType, List<String> list) {
-        this.objectCache.m8771a(ObjectCacheID.GROUP_TYPE_ORDER_PREFIX + groupType.name(), list);
+    public void setGroupTypeOrderPrefix(GroupType groupType, List<String> list) {
+        this.objectCache.put(ObjectCacheID.GROUP_TYPE_ORDER_PREFIX + groupType.name(), list);
     }
 
     /* renamed from: b */
     public <T> List<T> getHistoryPrefixDataList(String key) {
         ArrayList arrayList = new ArrayList();
         try {
-            return (List) this.objectCache.m8765b(ObjectCacheID.HISTORY_PREFIX.name() + key, arrayList);
+            return (List) this.objectCache.get(ObjectCacheID.HISTORY_PREFIX.name() + key, arrayList);
         } catch (Exception e) {
             return arrayList;
         }
     }
 
     /* renamed from: a */
-    public <T> void m3204a(String str, List<T> list) {
-        this.objectCache.m8771a(ObjectCacheID.HISTORY_PREFIX.name() + str, list);
+    public <T> void getHistoryPrefix(String str, List<T> list) {
+        this.objectCache.put(ObjectCacheID.HISTORY_PREFIX.name() + str, list);
     }
 
     /* renamed from: a */
-    public void m3212a(BackgroundItem backgroundItem) {
-        this.objectCache.m8771a(ObjectCacheID.BACKGROUND.name(), backgroundItem);
+    public void setBackground(BackgroundItem backgroundItem) {
+        this.objectCache.put(ObjectCacheID.BACKGROUND.name(), backgroundItem);
     }
 
     /* renamed from: n */
-    public BackgroundItem m3150n() {
+    public BackgroundItem getBackground() {
         try {
-            return (BackgroundItem) this.objectCache.m8765b(ObjectCacheID.BACKGROUND.name(), null);
+            return (BackgroundItem) this.objectCache.get(ObjectCacheID.BACKGROUND.name(), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: o */
-    public void m3149o() {
+    public void removeArtistBitmapPath() {
         this.objectCache.syncMapLruCache(ObjectCacheID.ARTIST_BITMAP_PATH.name());
     }
 
     /* renamed from: p */
-    public HashMap<String, Boolean> m3148p() {
+    public HashMap<String, Boolean> getPickedEffectRecords() {
         HashMap<String, Boolean> hashMap = new HashMap<>();
         try {
-            return (HashMap) this.objectCache.m8765b(ObjectCacheID.PICKED_EFFECT_RECORDS.name(), hashMap);
+            return (HashMap) this.objectCache.get(ObjectCacheID.PICKED_EFFECT_RECORDS.name(), hashMap);
         } catch (Exception e) {
             return hashMap;
         }
     }
 
     /* renamed from: a */
-    public void m3201a(HashMap<String, Boolean> hashMap) {
-        this.objectCache.m8771a(ObjectCacheID.PICKED_EFFECT_RECORDS.name(), hashMap);
+    public void setPickedEffectRecords(HashMap<String, Boolean> hashMap) {
+        this.objectCache.put(ObjectCacheID.PICKED_EFFECT_RECORDS.name(), hashMap);
     }
 
     /* renamed from: q */
-    public Map<String, FeedbackItem> m3147q() {
+    public Map<String, FeedbackItem> getFeedback() {
         try {
-            return (Map) this.objectCache.m8765b(ObjectCacheID.FEEDBACK.name(), null);
+            return (Map) this.objectCache.get(ObjectCacheID.FEEDBACK.name(), null);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -338,33 +338,33 @@ public final class Cache {
     }
 
     /* renamed from: a */
-    public void m3198a(Map<String, FeedbackItem> map) {
-        this.objectCache.m8771a(ObjectCacheID.FEEDBACK.name(), map);
+    public void setFeedback(Map<String, FeedbackItem> map) {
+        this.objectCache.put(ObjectCacheID.FEEDBACK.name(), map);
     }
 
     /* renamed from: c */
-    public void m3181c(String str) {
-        this.objectCache.m8771a(ObjectCacheID.MV_PLUGIN_INSTALLED_NAME.name(), str);
+    public void setMvPluginInstalledName(String str) {
+        this.objectCache.put(ObjectCacheID.MV_PLUGIN_INSTALLED_NAME.name(), str);
     }
 
     /* renamed from: r */
-    public String m3146r() {
+    public String getMvPluginInstalledName() {
         try {
-            return (String) this.objectCache.m8765b(ObjectCacheID.MV_PLUGIN_INSTALLED_NAME.name(), "");
+            return (String) this.objectCache.get(ObjectCacheID.MV_PLUGIN_INSTALLED_NAME.name(), "");
         } catch (Exception e) {
             return "";
         }
     }
 
     /* renamed from: a */
-    public void m3203a(ArrayList<SkinItem> arrayList) {
-        this.objectCache.m8771a(ObjectCacheID.RECOMMEND_SKIN_ITEMS.name(), arrayList);
+    public void setRecommendSkinItems(ArrayList<SkinItem> arrayList) {
+        this.objectCache.put(ObjectCacheID.RECOMMEND_SKIN_ITEMS.name(), arrayList);
     }
 
     /* renamed from: s */
-    public ArrayList<SkinItem> m3145s() {
+    public ArrayList<SkinItem> getRecommendSkinItems() {
         try {
-            return (ArrayList) this.objectCache.m8765b(ObjectCacheID.RECOMMEND_SKIN_ITEMS.name(), new ArrayList());
+            return (ArrayList) this.objectCache.get(ObjectCacheID.RECOMMEND_SKIN_ITEMS.name(), new ArrayList());
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -372,14 +372,14 @@ public final class Cache {
     }
 
     /* renamed from: b */
-    public void m3190b(ArrayList<SkinItem> arrayList) {
-        this.objectCache.m8771a(ObjectCacheID.RANK_SKIN_ITEMS.name(), arrayList);
+    public void setRankSkinItems(ArrayList<SkinItem> arrayList) {
+        this.objectCache.put(ObjectCacheID.RANK_SKIN_ITEMS.name(), arrayList);
     }
 
     /* renamed from: t */
-    public ArrayList<SkinItem> m3144t() {
+    public ArrayList<SkinItem> getRankSkinItems() {
         try {
-            return (ArrayList) this.objectCache.m8765b(ObjectCacheID.RANK_SKIN_ITEMS.name(), new ArrayList());
+            return (ArrayList) this.objectCache.get(ObjectCacheID.RANK_SKIN_ITEMS.name(), new ArrayList());
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -387,14 +387,14 @@ public final class Cache {
     }
 
     /* renamed from: c */
-    public void m3180c(ArrayList<SkinItem> arrayList) {
-        this.objectCache.m8771a(ObjectCacheID.LOCAL_SKIN_ITEMS.name(), arrayList);
+    public void setLocalSkinItems(ArrayList<SkinItem> arrayList) {
+        this.objectCache.put(ObjectCacheID.LOCAL_SKIN_ITEMS.name(), arrayList);
     }
 
     /* renamed from: u */
-    public ArrayList<SkinItem> m3143u() {
+    public ArrayList<SkinItem> getLocalSkinItems() {
         try {
-            return (ArrayList) this.objectCache.m8765b(ObjectCacheID.LOCAL_SKIN_ITEMS.name(), new ArrayList());
+            return (ArrayList) this.objectCache.get(ObjectCacheID.LOCAL_SKIN_ITEMS.name(), new ArrayList());
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -402,19 +402,19 @@ public final class Cache {
     }
 
     /* renamed from: v */
-    public void m3142v() {
+    public void removeLocalSkinItems() {
         this.objectCache.syncMapLruCache(ObjectCacheID.LOCAL_SKIN_ITEMS.name());
     }
 
     /* renamed from: a */
-    public void m3208a(Integer num) {
-        this.objectCache.m8771a(ObjectCacheID.INTERNAL_SKIN_COUNT.name(), num);
+    public void setInternalSkinCount(Integer num) {
+        this.objectCache.put(ObjectCacheID.INTERNAL_SKIN_COUNT.name(), num);
     }
 
     /* renamed from: w */
-    public Integer m3141w() {
+    public Integer getInternalSkinCount() {
         try {
-            return (Integer) this.objectCache.m8765b(ObjectCacheID.INTERNAL_SKIN_COUNT.name(), new Integer(0));
+            return (Integer) this.objectCache.get(ObjectCacheID.INTERNAL_SKIN_COUNT.name(), new Integer(0));
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -422,75 +422,75 @@ public final class Cache {
     }
 
     /* renamed from: c */
-    public void m3178c(List<Billboards> list) {
-        this.objectCache.m8771a(ObjectCacheID.BILLBOARD_CACHE.name(), list);
+    public void setBillboardCache(List<Billboards> list) {
+        this.objectCache.put(ObjectCacheID.BILLBOARD_CACHE.name(), list);
     }
 
     /* renamed from: x */
-    public List<Billboards> m3140x() {
+    public List<Billboards> getBillboardCache() {
         try {
-            return (List) this.objectCache.m8765b(ObjectCacheID.BILLBOARD_CACHE.name(), null);
+            return (List) this.objectCache.get(ObjectCacheID.BILLBOARD_CACHE.name(), null);
         } catch (Exception e) {
             return null;
         }
     }
 
     /* renamed from: y */
-    public int m3139y() {
+    public int getUnicomFlowTrial() {
         try {
-            return ((Integer) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_TRIAL.name(), 0)).intValue();
+            return ((Integer) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_TRIAL.name(), 0)).intValue();
         } catch (Exception e) {
             return 0;
         }
     }
 
     /* renamed from: z */
-    public int m3138z() {
+    public int getUnicomFlowOpen() {
         try {
-            return ((Integer) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_OPEN.name(), 0)).intValue();
+            return ((Integer) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_OPEN.name(), 0)).intValue();
         } catch (Exception e) {
             return 0;
         }
     }
 
     /* renamed from: a */
-    public void m3217a(int i) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_TRIAL.name(), Integer.valueOf(i));
+    public void setUnicomFlowTrial(int i) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_TRIAL.name(), Integer.valueOf(i));
     }
 
     /* renamed from: b */
-    public void m3195b(int i) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_OPEN.name(), Integer.valueOf(i));
+    public void setUnicomFlowOpen(int i) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_OPEN.name(), Integer.valueOf(i));
     }
 
     /* renamed from: d */
-    public void m3174d(String str) {
-        this.objectCache.m8771a(ObjectCacheID.PHONE.name(), str);
+    public void setPhone(String str) {
+        this.objectCache.put(ObjectCacheID.PHONE.name(), str);
     }
 
     /* renamed from: A */
-    public String m3238A() {
+    public String getPhone() {
         try {
-            return (String) this.objectCache.m8765b(ObjectCacheID.PHONE.name(), "");
+            return (String) this.objectCache.get(ObjectCacheID.PHONE.name(), "");
         } catch (Exception e) {
             return "";
         }
     }
 
     /* renamed from: e */
-    public void m3170e(String str) {
-        this.objectCache.m8771a(ObjectCacheID.TOKEN.name(), str);
+    public void setToken(String str) {
+        this.objectCache.put(ObjectCacheID.TOKEN.name(), str);
     }
 
     /* renamed from: f */
-    public void m3166f(String str) {
-        this.objectCache.m8771a(ObjectCacheID.MATTERS_ATTENTION.name(), str);
+    public void setMattersAttention(String str) {
+        this.objectCache.put(ObjectCacheID.MATTERS_ATTENTION.name(), str);
     }
 
     /* renamed from: g */
-    public String m3163g(String str) {
+    public String getMattersAttention(String str) {
         try {
-            String str2 = (String) this.objectCache.m8765b(ObjectCacheID.MATTERS_ATTENTION.name(), str);
+            String str2 = (String) this.objectCache.get(ObjectCacheID.MATTERS_ATTENTION.name(), str);
             return "".equals(str2) ? str : str2;
         } catch (Exception e) {
             return str;
@@ -498,213 +498,213 @@ public final class Cache {
     }
 
     /* renamed from: c */
-    public void m3184c(int i) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_PRICE.name(), Integer.valueOf(i));
+    public void setUnicomFlowPrice(int i) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_PRICE.name(), Integer.valueOf(i));
     }
 
     /* renamed from: d */
-    public void m3175d(int i) {
-        this.objectCache.m8771a(ObjectCacheID.TRIAL_DAY.name(), Integer.valueOf(i));
+    public void setTrialDay(int i) {
+        this.objectCache.put(ObjectCacheID.TRIAL_DAY.name(), Integer.valueOf(i));
     }
 
     /* renamed from: h */
-    public void m3160h(String str) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_OPEN_TIME.name(), str);
+    public void setUnicomFlowOpenTime(String str) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_OPEN_TIME.name(), str);
     }
 
     /* renamed from: B */
-    public String m3237B() {
+    public String getUnicomFlowOpenTime() {
         try {
-            return (String) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_OPEN_TIME.name(), "");
+            return (String) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_OPEN_TIME.name(), "");
         } catch (Exception e) {
             return "";
         }
     }
 
     /* renamed from: i */
-    public void m3158i(String str) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_TRIAL_TIME.name(), str);
+    public void setUnicomFlowTrialTime(String str) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_TRIAL_TIME.name(), str);
     }
 
     /* renamed from: j */
-    public void m3156j(String str) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_UNSUBSCRIBE_TIME.name(), str);
+    public void setUnicomFlowUnsubscribeTime(String str) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_UNSUBSCRIBE_TIME.name(), str);
     }
 
     /* renamed from: C */
-    public String m3236C() {
+    public String getUnicomFlowUnsubscribeTime() {
         try {
-            return (String) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_UNSUBSCRIBE_TIME.name(), "");
+            return (String) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_UNSUBSCRIBE_TIME.name(), "");
         } catch (Exception e) {
             return "";
         }
     }
 
     /* renamed from: a */
-    public void m3197a(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG.name(), Boolean.valueOf(z));
+    public void setUnicomFlowBeginMonthDialog(boolean z) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: D */
-    public boolean m3235D() {
+    public boolean isUnicomFlowBeginMonthDialog() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG.name(), true)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG.name(), true)).booleanValue();
         } catch (Exception e) {
             return true;
         }
     }
 
     /* renamed from: a */
-    public void m3202a(Date date) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG_DATE.name(), date);
+    public void setUnicomFlowBeginMonthDialogDate(Date date) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG_DATE.name(), date);
     }
 
     /* renamed from: b */
-    public Date m3189b(Date date) {
+    public Date getUnicomFlowBeginMonthDialogDate(Date date) {
         try {
-            return (Date) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG_DATE.name(), date);
+            return (Date) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_BEGIN_MONTH_DIALOG_DATE.name(), date);
         } catch (Exception e) {
             return date;
         }
     }
 
     /* renamed from: b */
-    public void m3186b(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG.name(), Boolean.valueOf(z));
+    public void setUnicomFlowIsPopupDialog(boolean z) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: E */
-    public boolean m3234E() {
+    public boolean isUnicomFlowIsPopupDialog() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG.name(), true)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG.name(), true)).booleanValue();
         } catch (Exception e) {
             return true;
         }
     }
 
     /* renamed from: c */
-    public void m3177c(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_30M_DIALOG.name(), Boolean.valueOf(z));
+    public void setUnicomFlow30mDialog(boolean z) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_30M_DIALOG.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: F */
-    public boolean m3233F() {
+    public boolean isUnicomFlow30mDialog() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_30M_DIALOG.name(), true)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_30M_DIALOG.name(), true)).booleanValue();
         } catch (Exception e) {
             return true;
         }
     }
 
     /* renamed from: c */
-    public void m3179c(Date date) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG_DATE.name(), date);
+    public void setUnicomFlowIsPopupDialogDate(Date date) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG_DATE.name(), date);
     }
 
     /* renamed from: G */
-    public Date m3232G() {
+    public Date getUnicomFlowIsPopupDialogDate() {
         try {
-            return (Date) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG_DATE.name(), new Date());
+            return (Date) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_IS_POPUP_DIALOG_DATE.name(), new Date());
         } catch (Exception e) {
             return new Date();
         }
     }
 
     /* renamed from: d */
-    public void m3172d(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_ENABLE.name(), Boolean.valueOf(z));
+    public void setUnicomFlowEnable(boolean z) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_ENABLE.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: H */
-    public boolean m3231H() {
+    public boolean isUnicomFlowEnable() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_ENABLE.name(), true)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_ENABLE.name(), true)).booleanValue();
         } catch (Exception e) {
             return false;
         }
     }
 
     /* renamed from: e */
-    public void m3168e(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_USABLE.name(), Boolean.valueOf(z));
+    public void setUnicomFlowUsable(boolean z) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_USABLE.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: I */
-    public boolean m3230I() {
+    public boolean isUnicomFlowUsable() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_USABLE.name(), true)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_USABLE.name(), true)).booleanValue();
         } catch (Exception e) {
             return false;
         }
     }
 
     /* renamed from: f */
-    public void m3165f(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_FLOW_TRIAL_ENABLE.name(), Boolean.valueOf(z));
+    public void setUnicomFlowTrialEnable(boolean z) {
+        this.objectCache.put(ObjectCacheID.UNICOM_FLOW_TRIAL_ENABLE.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: J */
-    public boolean m3229J() {
+    public boolean isUnicomFlowTrialEnable() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.UNICOM_FLOW_TRIAL_ENABLE.name(), false)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.UNICOM_FLOW_TRIAL_ENABLE.name(), false)).booleanValue();
         } catch (Exception e) {
             return false;
         }
     }
 
     /* renamed from: b */
-    public void m3194b(long j) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_GPRS_TOTAL_FLOW.name(), Long.valueOf(j));
+    public void setUnicomGprsTotalFlow(long j) {
+        this.objectCache.put(ObjectCacheID.UNICOM_GPRS_TOTAL_FLOW.name(), Long.valueOf(j));
     }
 
     /* renamed from: K */
-    public long m3228K() {
+    public long getUnicomGprsTotalFlow() {
         try {
-            return ((Long) this.objectCache.m8765b(ObjectCacheID.UNICOM_GPRS_TOTAL_FLOW.name(), 0L)).longValue();
+            return ((Long) this.objectCache.get(ObjectCacheID.UNICOM_GPRS_TOTAL_FLOW.name(), 0L)).longValue();
         } catch (Exception e) {
             return 0L;
         }
     }
 
     /* renamed from: c */
-    public void m3183c(long j) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_PROXY_TOTAL_FLOW.name(), Long.valueOf(j));
+    public void setUnicomProxyTotalFlow(long j) {
+        this.objectCache.put(ObjectCacheID.UNICOM_PROXY_TOTAL_FLOW.name(), Long.valueOf(j));
     }
 
     /* renamed from: L */
-    public long m3227L() {
+    public long getUnicomProxyTotalFlow() {
         try {
-            return ((Long) this.objectCache.m8765b(ObjectCacheID.UNICOM_PROXY_TOTAL_FLOW.name(), 0L)).longValue();
+            return ((Long) this.objectCache.get(ObjectCacheID.UNICOM_PROXY_TOTAL_FLOW.name(), 0L)).longValue();
         } catch (Exception e) {
             return 0L;
         }
     }
 
     /* renamed from: g */
-    public void m3162g(boolean z) {
-        this.objectCache.m8771a(ObjectCacheID.IS_SHOW_MY_FRAGMENT_UNICOM.name(), Boolean.valueOf(z));
+    public void setShowMyFragmentUnicom(boolean z) {
+        this.objectCache.put(ObjectCacheID.IS_SHOW_MY_FRAGMENT_UNICOM.name(), Boolean.valueOf(z));
     }
 
     /* renamed from: M */
-    public boolean m3226M() {
+    public boolean isShowMyFragmentUnicom() {
         try {
-            return ((Boolean) this.objectCache.m8765b(ObjectCacheID.IS_SHOW_MY_FRAGMENT_UNICOM.name(), true)).booleanValue();
+            return ((Boolean) this.objectCache.get(ObjectCacheID.IS_SHOW_MY_FRAGMENT_UNICOM.name(), true)).booleanValue();
         } catch (Exception e) {
             return true;
         }
     }
 
     /* renamed from: d */
-    public void m3173d(List<String> list) {
-        this.objectCache.m8768a(ObjectCacheID.LOCAL_FAV_MEDIA_ID_LIST.name(), (Object) list, false);
+    public void setLocalFavMediaIdList(List<String> list) {
+        this.objectCache.put(ObjectCacheID.LOCAL_FAV_MEDIA_ID_LIST.name(), (Object) list, false);
     }
 
     /* renamed from: N */
     public MediaItem getCurrentPlayMediaItem() {
         try {
-            MediaItem mediaItem = (MediaItem) this.objectCache.m8764b(ObjectCacheID.CURRENT_PLAYING_MEDIAITEM.name(), MediaItem.MEDIA_ITEM_NULL, false);
+            MediaItem mediaItem = (MediaItem) this.objectCache.get(ObjectCacheID.CURRENT_PLAYING_MEDIAITEM.name(), MediaItem.MEDIA_ITEM_NULL, false);
             if (mediaItem.isOnline()) {
-                mediaItem.setFav(MediaItemUtils.m4715a(mediaItem));
+                mediaItem.setFav(MediaItemUtils.isFavorite(mediaItem));
                 return mediaItem;
             }
             return mediaItem;
@@ -715,61 +715,61 @@ public final class Cache {
     }
 
     /* renamed from: c */
-    public void m3182c(MediaItem mediaItem) {
-        this.objectCache.m8768a(ObjectCacheID.CURRENT_PLAYING_MEDIAITEM.name(), (Object) mediaItem, false);
+    public void setCurrentPlayingMediaitem(MediaItem mediaItem) {
+        this.objectCache.put(ObjectCacheID.CURRENT_PLAYING_MEDIAITEM.name(), (Object) mediaItem, false);
     }
 
     /* renamed from: O */
-    public List<String> m3224O() {
+    public List<String> getOnlineFavMediaIdList() {
         try {
-            return (List) this.objectCache.m8764b(ObjectCacheID.ONLINE_FAV_MEDIA_ID_LIST.name(), new ArrayList(), false);
+            return (List) this.objectCache.get(ObjectCacheID.ONLINE_FAV_MEDIA_ID_LIST.name(), new ArrayList(), false);
         } catch (Exception e) {
             return new ArrayList();
         }
     }
 
     /* renamed from: k */
-    public void m3154k(String str) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_IMSI.name(), str);
+    public void setUnicomImsi(String str) {
+        this.objectCache.put(ObjectCacheID.UNICOM_IMSI.name(), str);
     }
 
     /* renamed from: P */
-    public String m3223P() {
+    public String getUnicomImsi() {
         try {
-            return (String) this.objectCache.m8765b(ObjectCacheID.UNICOM_IMSI.name(), "");
+            return (String) this.objectCache.get(ObjectCacheID.UNICOM_IMSI.name(), "");
         } catch (Exception e) {
             return "";
         }
     }
 
     /* renamed from: l */
-    public void m3152l(String str) {
-        this.objectCache.m8771a(ObjectCacheID.UNICOM_SERVER_TIME.name(), str);
+    public void setUnicomServerTime(String str) {
+        this.objectCache.put(ObjectCacheID.UNICOM_SERVER_TIME.name(), str);
     }
 
     /* renamed from: Q */
-    public String m3222Q() {
+    public String getUnicomServerTime() {
         try {
-            return (String) this.objectCache.m8765b(ObjectCacheID.UNICOM_SERVER_TIME.name(), "");
+            return (String) this.objectCache.get(ObjectCacheID.UNICOM_SERVER_TIME.name(), "");
         } catch (Exception e) {
             return "";
         }
     }
 
     /* renamed from: e */
-    public void m3169e(List<String> list) {
-        this.objectCache.m8768a(ObjectCacheID.ONLINE_FAV_MEDIA_ID_LIST.name(), (Object) list, false);
+    public void setOnlineFavMediaIdList(List<String> list) {
+        this.objectCache.put(ObjectCacheID.ONLINE_FAV_MEDIA_ID_LIST.name(), (Object) list, false);
     }
 
     /* renamed from: R */
-    public void m3221R() {
+    public void removeOnlineFavMediaIdList() {
         this.objectCache.syncMapLruCache(ObjectCacheID.ONLINE_FAV_MEDIA_ID_LIST.name());
     }
 
     /* renamed from: S */
-    public List<String> m3220S() {
+    public List<String> getLocalFavMediaIdList() {
         try {
-            return (List) this.objectCache.m8764b(ObjectCacheID.LOCAL_FAV_MEDIA_ID_LIST.name(), new ArrayList(), false);
+            return (List) this.objectCache.get(ObjectCacheID.LOCAL_FAV_MEDIA_ID_LIST.name(), new ArrayList(), false);
         } catch (Exception e) {
             return new ArrayList();
         }

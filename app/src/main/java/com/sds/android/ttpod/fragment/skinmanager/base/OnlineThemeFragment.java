@@ -57,7 +57,7 @@ public abstract class OnlineThemeFragment extends BaseThemeFragment {
             String pictureUrl = skinItem.getOnlineSkinItem().getPictureUrl();
             Bitmap bitmap = null;
             if (!OnlineThemeFragment.this.checkUpdateForSkin(skinItem)) {
-                bitmap = ImageCacheUtils.m4748a(skinItem.getPath(), this.f5552b, this.f5553c);
+                bitmap = ImageCacheUtils.getCachedBitmap(skinItem.getPath(), this.f5552b, this.f5553c);
             }
             if (bitmap != null) {
                 imageView.setImageBitmap(bitmap);

@@ -87,19 +87,19 @@ public abstract class DoubleItemGridSectionListFragment<D> extends SlidingClosab
         getActionBarController().m7193a((CharSequence) onLoadTitleText());
         this.mLoadingView = (NetworkLoadView) view.findViewById(R.id.market_load_view);
         this.mListView = (ListView) view.findViewById(R.id.market_app_list);
-        this.mListView.setOnScrollListener(new ListViewUtils.C0631a());
+        this.mListView.setOnScrollListener(new ListViewUtils.ScrollStateListener());
         this.mLoadingView.setOnStartLoadingListener(this.mOnLoadingViewStartLoadingListener);
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         this.mListView.setDividerHeight(0);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mLoadingView != null) {
             this.mLoadingView.onThemeLoaded();
         }
-        ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
         if (this.mAdapter != null) {
             this.mAdapter.notifyDataSetChanged();
         }
@@ -134,7 +134,7 @@ public abstract class DoubleItemGridSectionListFragment<D> extends SlidingClosab
         ArrayList<FindSongGridSectionListAdapter.C0963a<D>> dataList = dataListResult.getDataList();
         if (isViewAccessAble()) {
             this.mDataLoading = false;
-            if (ListUtils.m4718a(dataList)) {
+            if (ListUtils.isEmpty(dataList)) {
                 this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
                 return;
             }

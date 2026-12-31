@@ -88,7 +88,7 @@ public abstract class BaseApi {
 
     /* renamed from: a */
     public void mo2096a(final ShareInfo shareInfo, final ApiCallback apiCallback) {
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask(null) { // from class: com.sds.android.ttpod.share.a.b.1
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask(null) { // from class: com.sds.android.ttpod.share.a.b.1
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a */
             protected Object inBackground(Object obj) {

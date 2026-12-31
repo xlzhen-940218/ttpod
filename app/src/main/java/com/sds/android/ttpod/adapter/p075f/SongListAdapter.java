@@ -125,7 +125,7 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
     /* renamed from: a */
     public MediaItem getItem(int i) {
         int count = getCount();
-        if (!ListUtils.m4717b(this.mediaItems) || i >= count) {
+        if (!ListUtils.isNotEmpty(this.mediaItems) || i >= count) {
             return null;
         }
         return this.mediaItems.get(i);
@@ -218,11 +218,11 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
         if (item != null) {
             LogUtils.debug("ListStatistic", "onMediaItemClicked=" + item.getSongID() + "," + item.getTitle());
             if (StringUtils.equals(this.groupId, Preferences.getLocalGroupId()) && StringUtils.equals(item.getID(), Preferences.getMediaId())) {
-                PlayStatus m2463m = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
-                if (m2463m == PlayStatus.STATUS_PAUSED) {
+                PlayStatus getPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
+                if (getPlayStatus == PlayStatus.STATUS_PAUSED) {
                     CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
                     return;
-                } else if (m2463m == PlayStatus.STATUS_PLAYING) {
+                } else if (getPlayStatus == PlayStatus.STATUS_PLAYING) {
                     CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
                     return;
                 } else {

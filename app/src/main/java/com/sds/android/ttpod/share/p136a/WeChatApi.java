@@ -117,9 +117,9 @@ public class WeChatApi extends BaseApi {
     /* renamed from: a */
     private boolean m2079a(WXMediaMessage wXMediaMessage, String str) {
         if (FileUtils.exists(str)) {
-            wXMediaMessage.thumbData = m2081a(this.f7351b.m8444a(str, 60, 100), true);
+            wXMediaMessage.thumbData = m2081a(this.f7351b.decodeBitmap(str, 60, 100), true);
         } else {
-            wXMediaMessage.thumbData = m2081a(this.f7351b.m8455a(this.f7354e.getResources(), R.drawable.share_ttpod), true);
+            wXMediaMessage.thumbData = m2081a(this.f7351b.decodeResource(this.f7354e.getResources(), R.drawable.share_ttpod), true);
         }
         return true;
     }

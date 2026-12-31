@@ -7,27 +7,18 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
-/* renamed from: com.sds.android.sdk.lib.c.a.a.b */
-/* loaded from: classes.dex */
 public @interface Field {
-    /* renamed from: a */
-    int m8643a() default 0;
+    int order() default 0;
 
-    /* renamed from: b */
-    int m8642b();
+    int version();
 
-    /* renamed from: c */
-    boolean m8641c() default false;
+    boolean primaryKey() default false;
 
-    /* renamed from: d */
-    boolean m8640d() default false;
+    boolean nullable() default false;
 
-    /* renamed from: e */
-    boolean m8639e() default false;
+    boolean autoIncrement() default false;
 
-    /* renamed from: f */
-    String m8638f() default "";
+    String defaultValue() default "";
 
-    /* renamed from: g */
-    String m8637g() default "";
+    String comment() default "";
 }

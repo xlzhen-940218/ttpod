@@ -10,22 +10,22 @@ import com.sds.android.sdk.lib.util.DebugUtils;
 public class LockScreenMonitor extends BroadcastReceiver {
 
     /* renamed from: a */
-    private InterfaceC2082a f7239a;
+    private OnLockScreenListener lockScreenListener;
 
     /* renamed from: com.sds.android.ttpod.framework.support.monitor.LockScreenMonitor$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2082a {
+    public interface OnLockScreenListener {
         /* renamed from: a */
-        void mo2255a(int i);
+        void onScreenStateChanged(int i);
     }
 
-    public LockScreenMonitor(InterfaceC2082a interfaceC2082a) {
-        DebugUtils.m8426a(interfaceC2082a, "screenStateChangeListener");
-        this.f7239a = interfaceC2082a;
+    public LockScreenMonitor(OnLockScreenListener interfaceC2082a) {
+        DebugUtils.assertNotNull(interfaceC2082a, "screenStateChangeListener");
+        this.lockScreenListener = interfaceC2082a;
     }
 
     /* renamed from: a */
-    public static IntentFilter m2256a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.SCREEN_OFF");
         intentFilter.addAction("android.intent.action.SCREEN_ON");
@@ -36,9 +36,9 @@ public class LockScreenMonitor extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         String action = intent.getAction();
         if ("android.intent.action.SCREEN_OFF".equals(action)) {
-            this.f7239a.mo2255a(0);
+            this.lockScreenListener.onScreenStateChanged(0);
         } else if ("android.intent.action.SCREEN_ON".equals(action)) {
-            this.f7239a.mo2255a(1);
+            this.lockScreenListener.onScreenStateChanged(1);
         }
     }
 }

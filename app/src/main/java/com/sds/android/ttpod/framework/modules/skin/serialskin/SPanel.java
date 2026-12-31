@@ -23,7 +23,7 @@ public class SPanel extends SBase implements Container<SComponent>, HasEvent {
     }
 
     /* renamed from: b */
-    public SComponent[] m3790b() {
+    public SComponent[] getComponents() {
         return this.f6468c;
     }
 
@@ -34,7 +34,7 @@ public class SPanel extends SBase implements Container<SComponent>, HasEvent {
     }
 
     /* renamed from: c */
-    public SEvent[] m3789c() {
+    public SEvent[] getEvents() {
         return this.f6469d;
     }
 

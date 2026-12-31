@@ -12,7 +12,7 @@ public class SearchMediaLinkInfo {
     private Long mLyricSearchTime;
     private String mMediaId;
 
-    @Field(m8643a = 0, m8642b = 16777216, m8641c = true)
+    @Field(order = 0, version = 16777216, primaryKey = true)
     public String getMediaId() {
         return this.mMediaId;
     }
@@ -21,7 +21,7 @@ public class SearchMediaLinkInfo {
         this.mMediaId = str;
     }
 
-    @Field(m8643a = 1, m8642b = 16777216)
+    @Field(order = 1, version = 16777216)
     public String getLyricPath() {
         return this.mLyricPath;
     }
@@ -30,7 +30,7 @@ public class SearchMediaLinkInfo {
         this.mLyricPath = str;
     }
 
-    @Field(m8643a = 2, m8642b = 16777216)
+    @Field(order = 2, version = 16777216)
     public Long getLyricSearchTime() {
         return this.mLyricSearchTime;
     }
@@ -39,7 +39,7 @@ public class SearchMediaLinkInfo {
         this.mLyricSearchTime = l;
     }
 
-    @Field(m8643a = 3, m8642b = 16777216)
+    @Field(order = 3, version = 16777216)
     public String getArtist() {
         return this.mArtist;
     }
@@ -48,7 +48,7 @@ public class SearchMediaLinkInfo {
         this.mArtist = str;
     }
 
-    @Field(m8643a = 4, m8642b = 16777216)
+    @Field(order = 4, version = 16777216)
     public Long getArtistSearchTime() {
         return this.mArtistSearchTime;
     }

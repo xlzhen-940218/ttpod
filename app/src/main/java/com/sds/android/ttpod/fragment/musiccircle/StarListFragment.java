@@ -45,7 +45,7 @@ public abstract class StarListFragment extends UserListFragment<LabeledTTPodUser
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void onRequestDataFinished(LabeledTTPodUserListResult labeledTTPodUserListResult) {
-        setPageTotal(labeledTTPodUserListResult.getExtra().m8556b());
+        setPageTotal(labeledTTPodUserListResult.getExtra().getAllPage());
         addData(labeledTTPodUserListResult.getDataList(), true);
     }
 

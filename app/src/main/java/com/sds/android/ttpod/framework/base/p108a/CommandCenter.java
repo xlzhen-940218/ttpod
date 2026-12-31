@@ -42,9 +42,9 @@ public final class CommandCenter {
     }
 
     /* renamed from: a */
-    public void m4597a(Object obj, Map<CommandID, Method> map) {
-        DebugUtils.m8426a(obj, "target");
-        DebugUtils.m8427a();
+    public void registerReceiver(Object obj, Map<CommandID, Method> map) {
+        DebugUtils.assertNotNull(obj, "target");
+        DebugUtils.assertDebug();
         if (this.objectCommandIDMethodInvokeMap.containsKey(obj)) {
             throw new IllegalArgumentException("the target Already registered!");
         }
@@ -52,23 +52,23 @@ public final class CommandCenter {
             throw new IllegalArgumentException("the commandMap must not be null!");
         }
         if (!map.isEmpty()) {
-            m4592b(obj, map);
+            registerMethods(obj, map);
         }
     }
 
     /* renamed from: b */
-    private void m4592b(Object obj, Map<CommandID, Method> map) {
+    private void registerMethods(Object obj, Map<CommandID, Method> map) {
         EnumMap enumMap = new EnumMap(CommandID.class);
         for (CommandID commandID : map.keySet()) {
             Method method = map.get(commandID);
             enumMap.put(commandID, new MethodInvoke(method, method.getParameterTypes(), method.getReturnType()));
-            m4598a(obj, commandID);
+            registerCommandTarget(obj, commandID);
         }
         this.objectCommandIDMethodInvokeMap.put(obj, enumMap);
     }
 
     /* renamed from: a */
-    private void m4598a(Object obj, CommandID commandID) {
+    private void registerCommandTarget(Object obj, CommandID commandID) {
         Map<CommandID, Set<Object>> map = this.moduleIDMapMap.get(commandID.getModuleID());
         EnumMap enumMap = map == null ? new EnumMap(CommandID.class) : (EnumMap) map;
         Set<Object> set = (Set<Object>) enumMap.get(commandID);
@@ -81,26 +81,26 @@ public final class CommandCenter {
     }
 
     /* renamed from: a */
-    public void m4599a(Object obj) {
-        DebugUtils.m8426a(obj, "target");
-        DebugUtils.m8427a();
-        m4593b(obj);
+    public void unregisterReceiver(Object obj) {
+        DebugUtils.assertNotNull(obj, "target");
+        DebugUtils.assertDebug();
+        unregisterMethods(obj);
     }
 
     /* renamed from: b */
-    private void m4593b(Object obj) {
+    private void unregisterMethods(Object obj) {
         Iterator<Object> it = this.objectCommandIDMethodInvokeMap.keySet().iterator();
         while (it.hasNext()) {
             if (it.next() == obj) {
                 it.remove();
-                m4590c(obj);
+                unregisterCommandTargets(obj);
                 return;
             }
         }
     }
 
     /* renamed from: c */
-    private void m4590c(Object obj) {
+    private void unregisterCommandTargets(Object obj) {
         Iterator<ModuleID> it = this.moduleIDMapMap.keySet().iterator();
         while (it.hasNext()) {
             Map<CommandID, Set<Object>> map = this.moduleIDMapMap.get(it.next());
@@ -131,14 +131,14 @@ public final class CommandCenter {
     }
 
     /* renamed from: a */
-    public void m4604a(Command command, ModuleID moduleID) {
+    public void postInvokeResult(Command command, ModuleID moduleID) {
         moduleIDNotNull(moduleID);
         checkCommandAndModuleId(command, moduleID);
         invokeResult(command, (Class) null);
     }
 
     /* renamed from: a */
-    public <Result> Result m4602a(Command command, Class<Result> cls) {
+    public <Result> Result syncExecute(Command command, Class<Result> cls) {
         checkCommandAndModuleId(command, null);
         if (!command.getCommandId().getCommandType().equals(CommandType.TO_MODULE)) {
             throw new IllegalArgumentException("id of Command with result must be CommandType.TO_MODULE");
@@ -163,12 +163,12 @@ public final class CommandCenter {
     }
 
     /* renamed from: b */
-    public void m4595b(Command command, ModuleID moduleID) {
-        m4603a(command, moduleID, 0);
+    public void executeOnModule(Command command, ModuleID moduleID) {
+        executeDelayed(command, moduleID, 0);
     }
 
     /* renamed from: a */
-    public void m4603a(final Command command, ModuleID moduleID, int i) {
+    public void executeDelayed(final Command command, ModuleID moduleID, int i) {
         moduleIDNotNull(moduleID);
         checkCommandAndModuleId(command, moduleID);
         this.handler.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.base.a.b.2
@@ -182,7 +182,7 @@ public final class CommandCenter {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
     public <Result> Result invokeResult(Command command, Class<Result> cls) {
-        DebugUtils.m8427a();
+        DebugUtils.assertDebug();
         CommandID commandId = command.getCommandId();
         ModuleID moduleID = commandId.getModuleID();
         ModuleManager.getInstance().loadCommandById(commandId);
@@ -253,22 +253,22 @@ public final class CommandCenter {
         private Method method;
 
         /* renamed from: b */
-        private Class[] f5720b;
+        private Class[] paramTypes;
 
         /* renamed from: c */
-        private Class f5721c;
+        private Class returnType;
 
         private MethodInvoke(Method method, Class[] clsArr, Class cls) {
             this.method = method;
-            this.f5720b = clsArr;
-            this.f5721c = cls;
+            this.paramTypes = clsArr;
+            this.returnType = cls;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
         public <Result> Result invoke(Object obj, Command command, Class<Result> cls) {
             Result result;
-            m4589a(command, cls);
+            validateReturnType(command, cls);
             if (EnvironmentUtils.AppConfig.getTestMode() ) {
                 try {
                     result = (Result) this.method.invoke(obj, command.getObjects());
@@ -295,23 +295,23 @@ public final class CommandCenter {
         }
 
         /* renamed from: a */
-        private <Result> void m4589a(Command command, Class<Result> cls) {
+        private <Result> void validateReturnType(Command command, Class<Result> cls) {
             if (EnvironmentUtils.AppConfig.getTestMode()) {
                 Object[] m4608b = command.getObjects();
                 for (int i = 0; i < m4608b.length; i++) {
                     Class<?> cls2 = m4608b[i] == null ? null : m4608b[i].getClass();
-                    if (!m4587a(this.f5720b[i], cls2)) {
-                        throw new IllegalArgumentException("Command(CommandID." + command.getCommandId().name() + ") param " + i + " Type not match, " + this.f5720b[i].getName() + " while expected to be " + cls2.getName());
+                    if (!isAssignableOrNull(this.paramTypes[i], cls2)) {
+                        throw new IllegalArgumentException("Command(CommandID." + command.getCommandId().name() + ") param " + i + " Type not match, " + this.paramTypes[i].getName() + " while expected to be " + cls2.getName());
                     }
                 }
-                if (cls != null && !m4587a(cls, this.f5721c)) {
-                    throw new IllegalArgumentException("Command(CommandID." + command.getCommandId().name() + ") Return Type not match, " + cls.getName() + " while expected to be " + this.f5721c.getName());
+                if (cls != null && !isAssignableOrNull(cls, this.returnType)) {
+                    throw new IllegalArgumentException("Command(CommandID." + command.getCommandId().name() + ") Return Type not match, " + cls.getName() + " while expected to be " + this.returnType.getName());
                 }
             }
         }
 
         /* renamed from: a */
-        private static boolean m4587a(Class cls, Class cls2) {
+        private static boolean isAssignableOrNull(Class cls, Class cls2) {
             return cls2 == null || cls.isAssignableFrom(cls2);
         }
     }

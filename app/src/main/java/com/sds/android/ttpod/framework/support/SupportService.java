@@ -51,65 +51,65 @@ import com.sds.android.ttpod.media.text.TTTextUtils;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class SupportService extends BaseService implements Player.InterfaceC2054a, Player.InterfaceC2055b, Player.InterfaceC2056c, SearchManager.InterfaceC2089b {
+public class SupportService extends BaseService implements Player.OnPlayerTrafficListener, Player.OnMediaItemChangedListener, Player.OnPlayStatusChangedListener, SearchManager.OnSearchStateListener {
 
     /* renamed from: a */
-    private static long f6992a;
+    private static long baseNetworkTraffic;
 
     /* renamed from: b */
-    private AppInstallMonitor f6993b;
+    private AppInstallMonitor appInstallMonitor;
 
     /* renamed from: c */
-    private NetworkBroadcast f6994c;
+    private NetworkBroadcast networkBroadcast;
 
     /* renamed from: d */
-    private SupportServiceStub f6995d;
+    private SupportServiceStub serviceStub;
 
     /* renamed from: e */
-    private boolean f6996e = false;
+    private boolean isSleepModeActive = false;
 
     /* renamed from: f */
-    private DownloadTaskFacade f6997f = new DownloadTaskFacade(new SqliteDbWrapper(), new ManagerWrapper());
+    private DownloadTaskFacade downloadTaskFacade = new DownloadTaskFacade(new SqliteDbWrapper(), new ManagerWrapper());
 
     /* renamed from: g */
-    private Preferences.InterfaceC2031a f6998g = new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.framework.support.SupportService.1
-        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+    private Preferences.OnPreferenceChangeListener preferenceChangeListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.support.SupportService.1
+        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
         /* renamed from: a */
-        public void mo2553a(PreferencesID preferencesID) {
+        public void onPreferenceChanged(PreferencesID preferencesID) {
             if (preferencesID == PreferencesID.IS_HEADSET_CONTROL_ENABLED) {
-                MediaButtonReceiver.m2252b();
+                MediaButtonReceiver.registerMediaButtonEvent();
             } else if (preferencesID == PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED) {
-                if (Preferences.m2838r()) {
-                    MiniLyricManager.m2344a().m2341a(Preferences.m2935b(Player.getInstance().getMediaItem()));
+                if (Preferences.isShowDesktopLyricEnabled()) {
+                    MiniLyricManager.getInstance().startMiniLyric(Preferences.getCurrentLyricPath(Player.getInstance().getMediaItem()));
                 } else {
-                    MiniLyricManager.m2344a().m2336c();
+                    MiniLyricManager.getInstance().stopMiniLyric();
                 }
             } else if (preferencesID == PreferencesID.USER_INFO) {
-                TTPodUser m2954aq = Preferences.m2954aq();
-                EnvironmentUtils.UUIDConfig.setTid(m2954aq != null ? m2954aq.getUserId() : 0L);
+                TTPodUser getUserInfo = Preferences.getUserInfo();
+                EnvironmentUtils.UUIDConfig.setTid(getUserInfo != null ? getUserInfo.getUserId() : 0L);
             } else if (PreferencesID.NOTIFICATION_PRIORITY == preferencesID) {
-                SupportService.this.m4620a(15121720);
-                SupportService.this.m2769r();
+                SupportService.this.cancelNotification(15121720);
+                SupportService.this.updateNotification();
             } else {
-                SupportService.this.m2769r();
+                SupportService.this.updateNotification();
             }
         }
     };
 
     /* renamed from: h */
-    private Runnable f6999h = new Runnable() { // from class: com.sds.android.ttpod.framework.support.SupportService.2
+    private Runnable sleepRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.SupportService.2
         @Override // java.lang.Runnable
         public void run() {
             LogUtils.error("SupportService", "Sleep Runnable");
-            m2767a();
-            SupportService.this.m2772o();
+            handleSleep();
+            SupportService.this.performExit();
         }
 
         /* renamed from: a */
-        private void m2767a() {
+        private void handleSleep() {
             try {
                 LogUtils.error("SupportService", "handleSleep");
-                if (Preferences.m3074D()) {
+                if (Preferences.isAirplaneWhileSleepingEnabled()) {
                     Settings.System.putInt(BaseApplication.getApplication().getContentResolver(), "airplane_mode_on", 1);
                     BaseApplication.getApplication().sendBroadcast(new Intent("android.intent.action.AIRPLANE_MODE").putExtra("state", true));
                 }
@@ -122,25 +122,25 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
     };
 
     /* renamed from: i */
-    private Handler f7000i = new Handler();
+    private Handler handler = new Handler();
 
     @Override // android.app.Service
     public IBinder onBind(Intent intent) {
-        if (this.f6995d == null) {
-            this.f6995d = new SupportServiceStub(this);
+        if (this.serviceStub == null) {
+            this.serviceStub = new SupportServiceStub(this);
         }
-        return this.f6995d;
+        return this.serviceStub;
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseService, android.app.Service
     public void onCreate() {
         super.onCreate();
-        this.f6997f.m2439a();
-        //OnlineMediaStatistic.m5045a(Preferences.m2928ba());
-        m2771p();
+        this.downloadTaskFacade.init();
+        //OnlineMediaStatistic.m5045a(Preferences.getOnlineOrigin());
+        initComponents();
         MediaItem m2606g = Player.getInstance().getMediaItem();
         if (m2606g != null) {
-            m2792b(m2606g);
+            broadcastMediaItemChanged(m2606g);
         }
         sendBroadcast(new Intent(Action.LAUNCHER).setPackage(getPackageName()));
     }
@@ -148,23 +148,23 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
     @Override // android.app.Service
     public int onStartCommand(Intent intent, int i, int i2) {
         if (intent != null) {
-            m2787c(intent);
-            m2809a(intent);
+            handleNotificationClickStatistic(intent);
+            dispatchCommandIntent(intent);
         }
         return super.onStartCommand(intent, i, i2);
     }
 
     /* renamed from: a */
-    private void m2809a(Intent intent) {
-        if (!m2795b(intent) && !Player.getInstance().m2635a(intent) && !AppWidgetManager.m2557a().m2556a(intent) && !MiniLyricManager.m2344a().m2343a(intent)) {
-            SearchManager.m2232a().m2231a(intent);
+    private void dispatchCommandIntent(Intent intent) {
+        if (!handleExitCommand(intent) && !Player.getInstance().handleIntent(intent) && !AppWidgetManager.getInstance().handleIntent(intent) && !MiniLyricManager.getInstance().handleIntent(intent)) {
+            SearchManager.getInstance().handleIntent(intent);
         }
     }
 
     /* renamed from: b */
-    private boolean m2795b(Intent intent) {
+    private boolean handleExitCommand(Intent intent) {
         if (StringUtils.equals(intent.getStringExtra("command"), "exit_command")) {
-            m2772o();
+            performExit();
             return true;
         }
         return false;
@@ -172,28 +172,28 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: o */
-    public void m2772o() {
-        UnicomFlowUtil.m3938n();
+    public void performExit() {
+        UnicomFlowUtil.cancelProxyNotification();
         LogUtils.error("SupportService", "handle intent exit");
-        m2776k();
-        if (Player.getInstance().m2604h() != PlayStatus.STATUS_STOPPED) {
-            Player.getInstance().m2594m();
+        stopSleepMode();
+        if (Player.getInstance().getPlayStatus() != PlayStatus.STATUS_STOPPED) {
+            Player.getInstance().stop();
         }
-        this.f6997f.m2424b();
+        this.downloadTaskFacade.stopAll();
         sendBroadcast(new Intent(Action.EXIT).setPackage(getPackageName()));
         stopSelf();
     }
 
     /* renamed from: c */
-    private void m2787c(Intent intent) {
-        if (m2784d(intent)) {
+    private void handleNotificationClickStatistic(Intent intent) {
+        if (isFromNotification(intent)) {
             String stringExtra = intent.getStringExtra("command");
             if (StringUtils.equals(stringExtra, "play_pause_command")) {
-                PlayStatus m2604h = Player.getInstance().m2604h();
-                if (m2604h == PlayStatus.STATUS_PLAYING) {
+                PlayStatus getPlayStatus = Player.getInstance().getPlayStatus();
+                if (getPlayStatus == PlayStatus.STATUS_PLAYING) {
                     //LocalStatistic.m5095k();
                     //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_NOTIFY_PAUSE.getValue(), SPage.PAGE_SETTING_NOTIFICATION.getValue(), SPage.PAGE_NONE.getValue()).post();
-                } else if (m2604h == PlayStatus.STATUS_PAUSED || m2604h == PlayStatus.STATUS_STOPPED) {
+                } else if (getPlayStatus == PlayStatus.STATUS_PAUSED || getPlayStatus == PlayStatus.STATUS_STOPPED) {
                     //LocalStatistic.m5096j();
                     //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_NOTIFY_START.getValue(), SPage.PAGE_SETTING_NOTIFICATION.getValue(), SPage.PAGE_NONE.getValue()).post();
                 }
@@ -211,7 +211,7 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
     }
 
     /* renamed from: d */
-    private boolean m2784d(Intent intent) {
+    private boolean isFromNotification(Intent intent) {
         return StringUtils.equals(intent == null ? null : intent.getStringExtra("key_origin"), "notification");
     }
 
@@ -219,9 +219,9 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
     public void onDestroy() {
         super.onDestroy();
 
-        m2770q();
-        m4620a(15121720);
-        NotificationUtils.m4697a();
+        releaseComponents();
+        cancelNotification(15121720);
+        NotificationUtils.cancelPlayerNotification();
         //AppRuntimeStatistic.m5272a(//AppRuntimeStatistic.EnumC1767a.EXIT_STATE);
         //SSystemEvent //SSystemEvent = //new //SSystemEvent("SYS_STARTUP", "exit");
         //SSystemEvent.setPostStrategy(SPostStrategy.IMMEDIATELAY_WRITE_FILE);
@@ -232,287 +232,287 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
     }
 
     /* renamed from: p */
-    private void m2771p() {
-        Player.getInstance().m2636a(getApplication());
-        Player.getInstance().m2633a((Player.InterfaceC2055b) this);
-        Player.getInstance().m2632a((Player.InterfaceC2056c) this);
-        Player.getInstance().m2634a((Player.InterfaceC2054a) this);
-        SearchManager.m2232a().m2230a(this);
-        AppWidgetManager.m2557a().m2555b();
-        MiniLyricManager.m2344a().m2334d();
-        Preferences.m3019a(PreferencesID.IS_SHOW_NOTIFICATION_WHILE_PAUSED_ENABLED, this.f6998g);
-        Preferences.m3019a(PreferencesID.IS_SHOW_PREVIOUS_IN_NOTIFICATION_ENABLED, this.f6998g);
-        Preferences.m3019a(PreferencesID.IS_SHOW_CLOSE_IN_NOTIFICATION_ENABLED, this.f6998g);
-        Preferences.m3019a(PreferencesID.IS_HEADSET_CONTROL_ENABLED, this.f6998g);
-        Preferences.m3019a(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.f6998g);
-        Preferences.m3019a(PreferencesID.USER_INFO, this.f6998g);
-        Preferences.m3019a(PreferencesID.NOTIFICATION_PRIORITY, this.f6998g);
-        this.f6993b = new AppInstallMonitor();
-        this.f6994c = new NetworkBroadcast(this);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this, this.f6993b, AppInstallMonitor.m2265a());
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this, this.f6994c, NetworkBroadcast.m2243a());
+    private void initComponents() {
+        Player.getInstance().init(getApplication());
+        Player.getInstance().setOnMediaItemChangedListener((Player.OnMediaItemChangedListener) this);
+        Player.getInstance().setOnPlayStatusChangedListener((Player.OnPlayStatusChangedListener) this);
+        Player.getInstance().setOnPlayerTrafficListener((Player.OnPlayerTrafficListener) this);
+        SearchManager.getInstance().setOnSearchStateListener(this);
+        AppWidgetManager.getInstance().init();
+        MiniLyricManager.getInstance().init();
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_NOTIFICATION_WHILE_PAUSED_ENABLED, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_PREVIOUS_IN_NOTIFICATION_ENABLED, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_CLOSE_IN_NOTIFICATION_ENABLED, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_HEADSET_CONTROL_ENABLED, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.USER_INFO, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.NOTIFICATION_PRIORITY, this.preferenceChangeListener);
+        this.appInstallMonitor = new AppInstallMonitor();
+        this.networkBroadcast = new NetworkBroadcast(this);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this, this.appInstallMonitor, AppInstallMonitor.createIntentFilter());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this, this.networkBroadcast, NetworkBroadcast.createIntentFilter());
     }
 
     /* renamed from: q */
-    private void m2770q() {
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this, this.f6993b);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this, this.f6994c);
-        this.f6993b = null;
-        this.f6994c = null;
-        Preferences.m2938b(PreferencesID.IS_SHOW_NOTIFICATION_WHILE_PAUSED_ENABLED, this.f6998g);
-        Preferences.m2938b(PreferencesID.IS_SHOW_PREVIOUS_IN_NOTIFICATION_ENABLED, this.f6998g);
-        Preferences.m2938b(PreferencesID.IS_SHOW_CLOSE_IN_NOTIFICATION_ENABLED, this.f6998g);
-        Preferences.m2938b(PreferencesID.IS_HEADSET_CONTROL_ENABLED, this.f6998g);
-        Preferences.m2938b(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.f6998g);
-        Preferences.m2938b(PreferencesID.USER_INFO, this.f6998g);
-        Preferences.m2938b(PreferencesID.NOTIFICATION_PRIORITY, this.f6998g);
-        SearchManager.m2232a().m2230a((SearchManager.InterfaceC2089b) null);
-        SearchManager.m2232a().m2222b();
-        MiniLyricManager.m2344a().m2332e();
-        AppWidgetManager.m2557a().m2554c();
-        Player.getInstance().m2632a((Player.InterfaceC2056c) null);
-        Player.getInstance().m2633a((Player.InterfaceC2055b) null);
-        Player.getInstance().m2634a((Player.InterfaceC2054a) null);
-        Player.getInstance().m2608f();
+    private void releaseComponents() {
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this, this.appInstallMonitor);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this, this.networkBroadcast);
+        this.appInstallMonitor = null;
+        this.networkBroadcast = null;
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_SHOW_NOTIFICATION_WHILE_PAUSED_ENABLED, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_SHOW_PREVIOUS_IN_NOTIFICATION_ENABLED, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_SHOW_CLOSE_IN_NOTIFICATION_ENABLED, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_HEADSET_CONTROL_ENABLED, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.USER_INFO, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.NOTIFICATION_PRIORITY, this.preferenceChangeListener);
+        SearchManager.getInstance().setOnSearchStateListener((SearchManager.OnSearchStateListener) null);
+        SearchManager.getInstance().release();
+        MiniLyricManager.getInstance().unInit();
+        AppWidgetManager.getInstance().release();
+        Player.getInstance().setOnPlayStatusChangedListener((Player.OnPlayStatusChangedListener) null);
+        Player.getInstance().setOnMediaItemChangedListener((Player.OnMediaItemChangedListener) null);
+        Player.getInstance().setOnPlayerTrafficListener((Player.OnPlayerTrafficListener) null);
+        Player.getInstance().release();
     }
 
-    @Override // com.sds.android.ttpod.framework.support.p134a.Player.InterfaceC2055b
+    @Override // com.sds.android.ttpod.framework.support.p134a.Player.OnMediaItemChangedListener
     /* renamed from: a */
-    public void mo2559a(MediaItem mediaItem) {
-        m2790b(Preferences.getLocalGroupId(), mediaItem);
-        m2792b(mediaItem);
-        m2768s();
+    public void onMediaItemChanged(MediaItem mediaItem) {
+        recordRecentlyPlayed(Preferences.getLocalGroupId(), mediaItem);
+        broadcastMediaItemChanged(mediaItem);
+        showPlayerNotification();
     }
 
-    @Override // com.sds.android.ttpod.framework.support.p134a.Player.InterfaceC2054a
+    @Override // com.sds.android.ttpod.framework.support.p134a.Player.OnPlayerTrafficListener
     /* renamed from: a */
-    public void mo2560a(long j) {
+    public void onPlayerTrafficUpdated(long j) {
         if (HttpRequest.hasNetwork()) {
-            f6992a += j;
-            LogUtils.debug("SupportService", "unicom flow play flow changed: flowSize:" + j + "  totalSize:" + f6992a);
+            baseNetworkTraffic += j;
+            LogUtils.debug("SupportService", "unicom flow play flow changed: flowSize:" + j + "  totalSize:" + baseNetworkTraffic);
         }
     }
 
     /* renamed from: b */
-    private void m2792b(MediaItem mediaItem) {
+    private void broadcastMediaItemChanged(MediaItem mediaItem) {
         Bundle bundle = new Bundle();
         bundle.putParcelable("mediaItem", mediaItem);
         Intent intent = new Intent(Action.PLAY_MEDIA_CHANGED);
         intent.setPackage(getPackageName());
         intent.putExtra("song_title", mediaItem != null ? mediaItem.getTitle() : "");
-        intent.putExtra("play_status", Player.getInstance().m2604h().ordinal());
+        intent.putExtra("play_status", Player.getInstance().getPlayStatus().ordinal());
         intent.putExtras(bundle);
         sendBroadcast(intent);
     }
 
-    @Override // com.sds.android.ttpod.framework.support.p134a.Player.InterfaceC2056c
+    @Override // com.sds.android.ttpod.framework.support.p134a.Player.OnPlayStatusChangedListener
     /* renamed from: a */
-    public void mo2558a() {
+    public void onPlayStatusChanged() {
         LogUtils.debug("SupportService", "onPlayStatusChanged");
         MediaItem m2606g = Player.getInstance().getMediaItem();
         Intent intent = new Intent(Action.PLAY_STATUS_CHANGED);
         intent.setPackage(getPackageName());
-        intent.putExtra("play_status", Player.getInstance().m2604h().ordinal());
+        intent.putExtra("play_status", Player.getInstance().getPlayStatus().ordinal());
         intent.putExtra("song_title", m2606g != null ? m2606g.getTitle() : "");
         sendBroadcast(intent);
-        m2769r();
+        updateNotification();
     }
 
-    @Override // com.sds.android.ttpod.framework.support.search.SearchManager.InterfaceC2089b
+    @Override // com.sds.android.ttpod.framework.support.search.SearchManager.OnSearchStateListener
     /* renamed from: b */
-    public void mo2190b() {
-        m2769r();
+    public void onSearchResultUpdated() {
+        updateNotification();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public void m2789c() {
-        Player.getInstance().m2594m();
+    public void stopPlay() {
+        Player.getInstance().stop();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: d */
-    public int m2785d() {
-        return Player.getInstance().m2604h().ordinal();
+    public int getPlayStatusOrdinal() {
+        return Player.getInstance().getPlayStatus().ordinal();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: e */
-    public int m2782e() {
-        return Player.getInstance().m2602i();
+    public int getPlayPosition() {
+        return Player.getInstance().getPlayPosition();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: f */
-    public float m2781f() {
-        return Player.getInstance().m2600j();
+    public float getBufferPercent() {
+        return Player.getInstance().getBufferPercent();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void m2797b(int i) {
-        Player.getInstance().m2620b(i);
+    public void seekTo(int i) {
+        Player.getInstance().seekTo(i);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: g */
-    public int m2780g() {
-        return Player.getInstance().m2598k();
+    public int getCurrentIndex() {
+        return Player.getInstance().getCurrentIndex();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public boolean m2799a(int[] iArr, int i) {
-        return Player.getInstance().m2622a(iArr, i);
+    public boolean getCurrentFreq(int[] iArr, int i) {
+        return Player.getInstance().getCurrentFreq(iArr, i);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public boolean m2798a(short[] sArr, int i) {
-        return Player.getInstance().m2621a(sArr, i);
+    public boolean getCurrentWave(short[] sArr, int i) {
+        return Player.getInstance().getCurrentWave(sArr, i);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: h */
-    public String m2779h() {
-        return Player.getInstance().m2596l();
+    public String getEqualizerName() {
+        return Player.getInstance().getEqualizerName();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: i */
-    public void m2778i() {
-        Player.getInstance().m2588p();
+    public void loadAudioEffect() {
+        Player.getInstance().loadAudioEffect();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: j */
-    public void m2777j() {
-        Player.getInstance().m2587q();
+    public void reloadAudioEffect() {
+        Player.getInstance().reloadAudioEffectNow();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2801a(boolean z) {
-        Player.getInstance().m2626a(Boolean.valueOf(z));
+    public void setAudioEffectEnabled(boolean z) {
+        Player.getInstance().setAudioEffectEnabled(Boolean.valueOf(z));
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2802a(String str, boolean z) {
-        Player.getInstance().m2623a(str, z);
+    public void applyAudioEffectItem(String str, boolean z) {
+        Player.getInstance().applyAudioEffectItem(str, z);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2805a(String str) {
-        this.f6997f.m2418b(str);
+    public void pauseDownloadGroup(String str) {
+        this.downloadTaskFacade.pauseDownloadGroup(str);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void m2791b(String str) {
-        this.f6997f.m2428a(str);
+    public void resumeDownloadGroup(String str) {
+        this.downloadTaskFacade.resumeDownloadGroup(str);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2806a(DownloadTaskInfo downloadTaskInfo) {
-        this.f6997f.m2435a(downloadTaskInfo);
+    public void addDownloadTask(DownloadTaskInfo downloadTaskInfo) {
+        this.downloadTaskFacade.addDownloadTask(downloadTaskInfo);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public DownloadTaskInfo m2793b(DownloadTaskInfo downloadTaskInfo) {
-        return this.f6997f.m2421b(downloadTaskInfo);
+    public DownloadTaskInfo cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) {
+        return this.downloadTaskFacade.cancelDownloadTask(downloadTaskInfo);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public DownloadTaskInfo m2786c(DownloadTaskInfo downloadTaskInfo) {
-        return this.f6997f.m2415c(downloadTaskInfo);
+    public DownloadTaskInfo removeDownloadTask(DownloadTaskInfo downloadTaskInfo) {
+        return this.downloadTaskFacade.removeDownloadTask(downloadTaskInfo);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: d */
-    public int m2783d(DownloadTaskInfo downloadTaskInfo) {
-        return this.f6997f.m2413d(downloadTaskInfo);
+    public int getDownloadTaskProgress(DownloadTaskInfo downloadTaskInfo) {
+        return this.downloadTaskFacade.getDownloadTaskProgress(downloadTaskInfo);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public List<DownloadTaskInfo> m2800a(int[] iArr) {
-        return this.f6997f.m2425a(iArr);
+    public List<DownloadTaskInfo> getDownloadTaskListByTypes(int[] iArr) {
+        return this.downloadTaskFacade.getDownloadTaskListByTypes(iArr);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void m2796b(long j) {
+    public void startSleepMode(long j) {
         LogUtils.error("SupportService", "startSleepMode");
-        this.f7000i.removeCallbacks(this.f6999h);
-        this.f7000i.postDelayed(this.f6999h, j);
+        this.handler.removeCallbacks(this.sleepRunnable);
+        this.handler.postDelayed(this.sleepRunnable, j);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: k */
-    public void m2776k() {
+    public void stopSleepMode() {
         LogUtils.error("SupportService", "stopSleepMode");
-        this.f7000i.removeCallbacks(this.f6999h);
+        this.handler.removeCallbacks(this.sleepRunnable);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: l */
-    public String m2775l() {
-        return Player.getInstance().m2590o();
+    public String getAudioEffectParamJson() {
+        return Player.getInstance().getAudioEffectParamJson();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: m */
-    public MediaItem m2774m() {
+    public MediaItem getCurrentMediaItem() {
         return Player.getInstance().getMediaItem();
     }
 
     /* renamed from: a */
-    public void m2804a(String str, int i, int i2, String username, String password, boolean z) {
+    public void bindProxyServer(String str, int i, int i2, String username, String password, boolean z) {
         LogUtils.debug("SupportService", "unicom flow Support Service bindProxy:" + z);
-        this.f6996e = z;
+        this.isSleepModeActive = z;
         if (z) {
             HttpRequest.setData(str, i, username, password);
         }
         HttpRequest.setProxy(z);
-        Player.getInstance().m2625a(str, i2, UnicomFlowUtil.m3953a(username, password), z);
+        Player.getInstance().setProxyServerParameter(str, i2, UnicomFlowUtil.encryptParam(username, password), z);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: n */
-    public long m2773n() {
-        long m8718a = f6992a + HttpRequest.getContentLength() ;
-        LogUtils.debug("SupportService", "unicom flow support http proxy:" + HttpRequest.isProxy() + "  service proxy:" + this.f6996e);
+    public long getNetworkTraffic() {
+        long m8718a = baseNetworkTraffic + HttpRequest.getContentLength() ;
+        LogUtils.debug("SupportService", "unicom flow support http proxy:" + HttpRequest.isProxy() + "  service proxy:" + this.isSleepModeActive);
         LogUtils.debug("SupportService", "unicom flow get flow size :" + m8718a);
         return m8718a;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public void m2788c(long j) {
-        f6992a = j;
+    public void setNetworkTraffic(long j) {
+        baseNetworkTraffic = j;
         HttpRequest.setContentLength(j);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: r */
-    public void m2769r() {
-        if (Player.getInstance().m2604h() == PlayStatus.STATUS_PAUSED && !Preferences.m2986aU()) {
-            m4620a(15121720);
+    public void updateNotification() {
+        if (Player.getInstance().getPlayStatus() == PlayStatus.STATUS_PAUSED && !Preferences.isShowNotificationWhilePausedEnabled()) {
+            cancelNotification(15121720);
             return;
         }
         MediaItem m2606g = Player.getInstance().getMediaItem();
         if (m2606g != null) {
-            m4619a(15121720, m2803a((String) null, m2606g));
+            startForegroundNotification(15121720, buildPlayerNotification((String) null, m2606g));
         }
     }
 
     /* renamed from: s */
-    private void m2768s() {
+    private void showPlayerNotification() {
         MediaItem m2606g = Player.getInstance().getMediaItem();
         if (m2606g != null) {
             String title = m2606g.getTitle();
@@ -520,19 +520,19 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
             if (TTTextUtils.isValidateMediaString(artist)) {
                 title = artist + " - " + title;
             }
-            m4619a(15121720, m2803a(title, m2606g));
+            startForegroundNotification(15121720, buildPlayerNotification(title, m2606g));
         }
     }
 
     /* renamed from: a */
-    private Notification m2803a(String str, MediaItem mediaItem) {
+    private Notification buildPlayerNotification(String str, MediaItem mediaItem) {
         PendingIntent pendingIntent;
         PendingIntent pendingIntent2;
         PendingIntent pendingIntent3;
         PendingIntent pendingIntent4;
         Bitmap bitmap;
         Throwable th;
-        DebugUtils.m8426a(mediaItem, "mediaItem");
+        DebugUtils.assertNotNull(mediaItem, "mediaItem");
         if (SDKVersionUtils.sdkThan14()) {
             pendingIntent4 = PendingIntent.getService(BaseApplication.getApplication(), 0, new Intent(BaseApplication.getApplication(), SupportService.class).setAction("previous_command").putExtra("command", "previous_command").putExtra("key_origin", "notification"), PendingIntent.FLAG_IMMUTABLE);
             pendingIntent3 = PendingIntent.getService(BaseApplication.getApplication(), 0, new Intent(BaseApplication.getApplication(), SupportService.class).setAction("play_pause_command").putExtra("command", "play_pause_command").putExtra("key_origin", "notification"), PendingIntent.FLAG_IMMUTABLE);
@@ -544,9 +544,9 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
             pendingIntent3 = null;
             pendingIntent4 = null;
         }
-        String substring = SearchManager.m2232a().m2219c().startsWith(mediaItem.getID()) ? SearchManager.m2232a().m2219c().substring(mediaItem.getID().length()) : null;
+        String substring = SearchManager.getInstance().getCurrentMediaId().startsWith(mediaItem.getID()) ? SearchManager.getInstance().getCurrentMediaId().substring(mediaItem.getID().length()) : null;
         try {
-            Bitmap m8445a = StringUtils.isEmpty(substring) ? null : BitmapUtils.m8445a(substring, DisplayUtils.dp2px(128));
+            Bitmap m8445a = StringUtils.isEmpty(substring) ? null : BitmapUtils.decodeSquareBitmap(substring, DisplayUtils.dp2px(128));
             if (m8445a == null) {
                 try {
                     m8445a = BitmapFactory.decodeResource(getResources(), SDKVersionUtils.sdkThan11() ? R.drawable.img_notification_artist_default_hashoneycomb : R.drawable.img_notification_artist_default, null);
@@ -554,16 +554,16 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
                     bitmap = m8445a;
                     th = th2;
                     th.printStackTrace();
-                    Notification m4692a = NotificationUtils.m4692a(BaseApplication.getApplication()
-                            , Player.getInstance().m2604h(), mediaItem.getTitle()
+                    Notification createPlayerNotification = NotificationUtils.createPlayerNotification(BaseApplication.getApplication()
+                            , Player.getInstance().getPlayStatus(), mediaItem.getTitle()
                             , TTTextUtils.validateString(getApplicationContext(), mediaItem.getArtist())
                             , TTTextUtils.validateString(getApplicationContext(), mediaItem.getAlbum())
                             , bitmap, PendingIntent.getActivity(this, 0
                                     , new Intent(Action.START_ENTRY).setPackage(getPackageName()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
                             , pendingIntent4, pendingIntent3, pendingIntent2, pendingIntent);
-                    m4692a.flags |= 32;
-                    m4692a.tickerText = str;
-                    return m4692a;
+                    createPlayerNotification.flags |= 32;
+                    createPlayerNotification.tickerText = str;
+                    return createPlayerNotification;
                 }
             }
             bitmap = m8445a;
@@ -571,7 +571,7 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
             bitmap = null;
             th = th3;
         }
-        Notification notification = NotificationUtils.m4692a(BaseApplication.getApplication(), Player.getInstance().m2604h(), mediaItem.getTitle(), TTTextUtils.validateString(getApplicationContext(), mediaItem.getArtist()), TTTextUtils.validateString(getApplicationContext(), mediaItem.getAlbum()), bitmap, PendingIntent.getActivity(this, 0, new Intent(Action.START_ENTRY).setPackage(getPackageName()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        Notification notification = NotificationUtils.createPlayerNotification(BaseApplication.getApplication(), Player.getInstance().getPlayStatus(), mediaItem.getTitle(), TTTextUtils.validateString(getApplicationContext(), mediaItem.getArtist()), TTTextUtils.validateString(getApplicationContext(), mediaItem.getAlbum()), bitmap, PendingIntent.getActivity(this, 0, new Intent(Action.START_ENTRY).setPackage(getPackageName()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 , PendingIntent.FLAG_IMMUTABLE), pendingIntent4, pendingIntent3, pendingIntent2, pendingIntent);
         notification.flags |= 32;
         notification.tickerText = str;
@@ -579,7 +579,7 @@ public class SupportService extends BaseService implements Player.InterfaceC2054
     }
 
     /* renamed from: b */
-    private void m2790b(String str, MediaItem mediaItem) {
+    private void recordRecentlyPlayed(String str, MediaItem mediaItem) {
         if (!StringUtils.equals(str, MediaStorage.GROUP_ID_RECENTLY_PLAY) && mediaItem != null) {
             List<String> queryMediaIDs = MediaStorage.queryMediaIDs(this, MediaStorage.GROUP_ID_RECENTLY_PLAY, MediaStorage.MEDIA_ORDER_BY_PLAY_TIME_DESC);
             if (queryMediaIDs.size() >= 100) {

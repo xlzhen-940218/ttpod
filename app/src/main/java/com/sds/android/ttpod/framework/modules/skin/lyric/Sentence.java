@@ -13,7 +13,7 @@ public interface Sentence extends Comparable<Sentence> {
     int getIndex();
 
     /* renamed from: c */
-    int mo3611c(int i);
+    int getCharCountAtTime(int i);
 
     /* renamed from: e */
     long getNextTime();

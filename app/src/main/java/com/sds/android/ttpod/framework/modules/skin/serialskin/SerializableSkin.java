@@ -38,7 +38,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     }
 
     /* renamed from: a */
-    public void m3849a(KXmlParser kXmlParser) {
+    public void parseSkinInfo(KXmlParser kXmlParser) {
         this.sSkinInfo = new SSkinInfo(kXmlParser);
     }
 
@@ -105,10 +105,10 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     }
 
     /* renamed from: a */
-    public Drawable m3851a(Context context, SkinCache skinCache, int transform) {
+    public Drawable getBackgroundDrawable(Context context, SkinCache skinCache, int transform) {
         SPlayerView sPlayerView;
         Drawable drawable = this.sSkinInfo != null ? skinCache.getDrawable(context.getResources(), this.sSkinInfo.background) : null;
-        if (!m3850a(drawable) && (sPlayerView = getPlayerViewByTransForm(transform)) != null) {
+        if (!isVisibleDrawable(drawable) && (sPlayerView = getPlayerViewByTransForm(transform)) != null) {
             drawable = sPlayerView.getDrawable(context, skinCache);
         }
         if (drawable != null) {
@@ -118,7 +118,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     }
 
     /* renamed from: a */
-    private boolean m3850a(Drawable drawable) {
+    private boolean isVisibleDrawable(Drawable drawable) {
         return (drawable == null || ((drawable instanceof ColorDrawable) && ((ColorDrawable) drawable).getAlpha() == 0)) ? false : true;
     }
 
@@ -132,21 +132,21 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     }
 
     /* renamed from: a */
-    public static SerializableSkin m3845a(String str, long lastModified, Reader reader, int i) throws Exception {
+    public static SerializableSkin parse(String str, long lastModified, Reader reader, int i) throws Exception {
         int next;
-        Object m3844a;
+        Object createComponentFromXml;
         SerializableSkin serializableSkin = new SerializableSkin(str, lastModified, i);
         KXmlParser kXmlParser = new KXmlParser();
         kXmlParser.setInput(reader);
         kXmlParser.nextTag();
         kXmlParser.require(2, null, "Theme");
-        serializableSkin.m3849a(kXmlParser);
+        serializableSkin.parseSkinInfo(kXmlParser);
         int i2 = serializableSkin.sSkinInfo.loaderVersion;
         ArrayList arrayList = new ArrayList(10);
         HashMap hashMap = new HashMap(10);
         HashMap hashMap2 = new HashMap(10);
         SparseBooleanArray sparseBooleanArray = new SparseBooleanArray(10);
-        arrayList.add(new C1978a(serializableSkin));
+        arrayList.add(new SkinParseResult(serializableSkin));
         sparseBooleanArray.put(kXmlParser.getDepth(), true);
         do {
             next = kXmlParser.next();
@@ -163,26 +163,26 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
                         break;
                     } else {
                         int size = arrayList.size();
-                        C1978a c1978a = size > 0 ? (C1978a) arrayList.get(size - 1) : null;
+                        SkinParseResult c1978a = size > 0 ? (SkinParseResult) arrayList.get(size - 1) : null;
                         if (c1978a != null) {
                             if ("View".equals(name)) {
-                                m3844a = m3848a(kXmlParser, hashMap, i2);
+                                createComponentFromXml = createViewFromXml(kXmlParser, hashMap, i2);
                             } else if ("Panel".equals(name)) {
-                                m3844a = new SPanel(kXmlParser);
+                                createComponentFromXml = new SPanel(kXmlParser);
                             } else {
-                                m3844a = m3844a(name, kXmlParser, hashMap, hashMap2, i2);
-                                if (m3844a == null) {
+                                createComponentFromXml = createComponentFromXml(name, kXmlParser, hashMap, hashMap2, i2);
+                                if (createComponentFromXml == null) {
                                     if ("Event".equals(name)) {
-                                        m3844a = new SEvent(kXmlParser);
+                                        createComponentFromXml = new SEvent(kXmlParser);
                                     } else if ("Motion".equals(name)) {
-                                        m3844a = new SMotion(kXmlParser);
+                                        createComponentFromXml = new SMotion(kXmlParser);
                                     }
                                 }
                             }
-                            if (m3844a != null) {
-                                c1978a.m3840a(m3844a);
-                                if (m3844a instanceof Container) {
-                                    arrayList.add(new C1978a((Container) m3844a));
+                            if (createComponentFromXml != null) {
+                                c1978a.m3840a(createComponentFromXml);
+                                if (createComponentFromXml instanceof Container) {
+                                    arrayList.add(new SkinParseResult((Container) createComponentFromXml));
                                     sparseBooleanArray.put(kXmlParser.getDepth(), true);
                                     break;
                                 }
@@ -194,7 +194,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
                     int depth = kXmlParser.getDepth();
                     if (sparseBooleanArray.get(depth)) {
                         int size2 = arrayList.size();
-                        C1978a c1978a2 = size2 > 0 ? (C1978a) arrayList.remove(size2 - 1) : null;
+                        SkinParseResult c1978a2 = size2 > 0 ? (SkinParseResult) arrayList.remove(size2 - 1) : null;
                         if (c1978a2 != null) {
                             c1978a2.m3841a();
                         }
@@ -208,12 +208,12 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     }
 
     /* renamed from: a */
-    private static SBaseView m3848a(KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap, int i) {
+    private static SBaseView createViewFromXml(KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap, int i) {
         return "Playlist".equals(kXmlParser.getAttributeValue(null, "ID")) ? new SPlaylistView(kXmlParser, hashMap, i) : new SPlayerView(kXmlParser, hashMap, i);
     }
 
     /* renamed from: a */
-    private static SComponent m3844a(String key, KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap
+    private static SComponent createComponentFromXml(String key, KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap
             , HashMap<String, SFont> hashMap2, int i) {
         if ("Button".equals(key)) {
             return new SButton(kXmlParser, hashMap, i);
@@ -252,7 +252,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     /* compiled from: SerializableSkin.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.b.aa$a */
     /* loaded from: classes.dex */
-    public static class C1978a {
+    public static class SkinParseResult {
 
         /* renamed from: a */
         private final ArrayList f6406a = new ArrayList(10);
@@ -263,7 +263,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
         /* renamed from: c */
         private Container f6408c;
 
-        C1978a(Container container) {
+        SkinParseResult(Container container) {
             this.f6408c = container;
         }
 

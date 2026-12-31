@@ -28,9 +28,9 @@ public class WaitingDialog extends BaseDialog {
 
     public WaitingDialog(Context context) {
         super(context, R.style.Theme_Dialog_Waiting);
-        m7257a(false);
-        m7251b(false);
-        m7264a(R.drawable.xml_background_dialog_waiting);
+        setHeaderVisible(false);
+        setFooterVisible(false);
+        setBackgroundResource(R.drawable.xml_background_dialog_waiting);
         setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.sds.android.ttpod.component.d.a.r.1
             @Override // android.content.DialogInterface.OnDismissListener
             public void onDismiss(DialogInterface dialogInterface) {

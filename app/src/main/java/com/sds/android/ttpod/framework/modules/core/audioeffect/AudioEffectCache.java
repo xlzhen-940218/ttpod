@@ -96,187 +96,187 @@ public class AudioEffectCache implements Serializable {
     private String f5847u = "";
 
     /* renamed from: a */
-    public void m4411a(String str) {
+    public void setEffectId(String str) {
         this.f5827a = str;
     }
 
     /* renamed from: a */
-    public String m4416a() {
+    public String getEffectId() {
         return this.f5827a;
     }
 
     /* renamed from: a */
-    public void m4412a(Long l) {
+    public void setSongId(Long l) {
         this.f5828b = l.longValue();
     }
 
     /* renamed from: b */
-    public Long m4408b() {
+    public Long getSongId() {
         return Long.valueOf(this.f5828b);
     }
 
     /* renamed from: b */
-    public void m4405b(String str) {
+    public void setSongName(String str) {
         this.f5829c = str;
     }
 
     /* renamed from: c */
-    public String m4404c() {
+    public String getSongName() {
         return this.f5829c;
     }
 
     /* renamed from: c */
-    public void m4402c(String str) {
+    public void setSingerName(String str) {
         this.f5830d = str;
     }
 
     /* renamed from: d */
-    public String m4401d() {
+    public String getSingerName() {
         return this.f5830d;
     }
 
     /* renamed from: a */
-    public void m4414a(int i) {
+    public void setStyle(int i) {
         this.f5831e = i;
     }
 
     /* renamed from: e */
-    public int m4398e() {
+    public int getStyle() {
         return this.f5831e;
     }
 
     /* renamed from: b */
-    public void m4407b(int i) {
+    public void setOutput(int i) {
         this.f5832f = i;
     }
 
     /* renamed from: f */
-    public int m4395f() {
+    public int getOutput() {
         return this.f5832f;
     }
 
     /* renamed from: d */
-    public void m4399d(String str) {
+    public void setDevice(String str) {
         this.f5833g = str;
     }
 
     /* renamed from: c */
-    public void m4403c(int i) {
+    public void setPickCount(int i) {
         this.f5834h = i;
     }
 
     /* renamed from: d */
-    public void m4400d(int i) {
+    public void setUserId(int i) {
         this.f5835i = i;
     }
 
     /* renamed from: e */
-    public void m4396e(String str) {
+    public void setUserPic(String str) {
         this.f5837k = str;
     }
 
     /* renamed from: f */
-    public void m4393f(String str) {
+    public void setNickName(String str) {
         this.f5836j = str;
     }
 
     /* renamed from: g */
-    public String m4392g() {
+    public String getNickName() {
         return this.f5836j;
     }
 
     /* renamed from: a */
-    public void m4413a(long j) {
+    public void setCreateTime(long j) {
         this.f5838l = j;
     }
 
     /* renamed from: e */
-    public void m4397e(int i) {
+    public void setBass(int i) {
         this.f5839m = i;
     }
 
     /* renamed from: h */
-    public int m4389h() {
+    public int getBass() {
         return this.f5839m;
     }
 
     /* renamed from: f */
-    public void m4394f(int i) {
+    public void setTreble(int i) {
         this.f5840n = i;
     }
 
     /* renamed from: i */
-    public int m4387i() {
+    public int getTreble() {
         return this.f5840n;
     }
 
     /* renamed from: g */
-    public void m4391g(int i) {
+    public void setVirtualizer(int i) {
         this.f5841o = i;
     }
 
     /* renamed from: j */
-    public int m4386j() {
+    public int getVirtualizer() {
         return this.f5841o;
     }
 
     /* renamed from: h */
-    public void m4388h(int i) {
+    public void setReverb(int i) {
         this.f5842p = i;
     }
 
     /* renamed from: k */
-    public int m4385k() {
+    public int getReverb() {
         return this.f5842p;
     }
 
     /* renamed from: a */
-    public void m4415a(float f) {
+    public void setChannelBalance(float f) {
         this.f5843q = f;
     }
 
     /* renamed from: l */
-    public float m4384l() {
+    public float getChannelBalance() {
         return this.f5843q;
     }
 
     /* renamed from: a */
-    public void m4410a(boolean z) {
+    public void setBoostLimit(boolean z) {
         this.f5844r = z;
     }
 
     /* renamed from: m */
-    public boolean m4383m() {
+    public boolean isBoostLimit() {
         return this.f5844r;
     }
 
     /* renamed from: a */
-    public void m4409a(short[] sArr) {
+    public void setEqualizerData(short[] sArr) {
         this.f5845s = sArr;
     }
 
     /* renamed from: n */
-    public short[] m4382n() {
+    public short[] getEqualizerData() {
         return this.f5845s;
     }
 
     /* renamed from: b */
-    public void m4406b(long j) {
+    public void setUpdateTime(long j) {
         this.f5846t = j;
     }
 
     /* renamed from: o */
-    public long m4381o() {
+    public long getUpdateTime() {
         return this.f5846t;
     }
 
     /* renamed from: g */
-    public void m4390g(String str) {
+    public void setFilePath(String str) {
         this.f5847u = str;
     }
 
     /* renamed from: p */
-    public String m4380p() {
+    public String getFilePath() {
         return this.f5847u;
     }
 }

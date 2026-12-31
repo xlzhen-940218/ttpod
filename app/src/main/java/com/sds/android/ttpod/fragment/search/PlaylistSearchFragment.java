@@ -80,8 +80,8 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
                     this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
                 } else {
                     int pages = playlistResult.getPages();
-                    this.mPager.m4665b(pages);
-                    if (this.mPager.m4669a() > 1) {
+                    this.mPager.setTotalPages(pages);
+                    if (this.mPager.getCurrentPage() > 1) {
                         this.mPlaylist.addAll(playlistResult.getDataList());
                         this.mAdapter.notifyDataSetChanged();
                         this.mFooterView.m1873c();
@@ -146,9 +146,9 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
             if (view == null) {
                 view = View.inflate(PlaylistSearchFragment.this.getActivity(), R.layout.album_list_item, null);
                 C1722b c1722b = new C1722b(view);
-                ThemeManager.m3269a(c1722b.f5479c, ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.m3269a(c1722b.f5480d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeManager.m3269a(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+                ThemeManager.applyTheme(c1722b.f5479c, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(c1722b.f5480d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
                 view.setTag(c1722b);
             }
             C1722b c1722b2 = (C1722b) view.getTag();

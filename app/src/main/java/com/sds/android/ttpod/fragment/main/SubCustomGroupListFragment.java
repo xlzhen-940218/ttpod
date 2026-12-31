@@ -67,8 +67,8 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
         switch (i) {
             case 16:
                 //SUserUtils.m4956a(SAction.ACTION_MENU_SONGLIST_SYNC, SPage.PAGE_NONE);
-                if (Preferences.m2954aq() == null) {
-                    EntryUtils.m8297a(true);
+                if (Preferences.getUserInfo() == null) {
+                    EntryUtils.launchLogin(true);
                 } else if (!EnvironmentUtils.DeviceConfig.isConnected()) {
                     PopupsUtils.m6760a((int) R.string.network_unavailable);
                     return;
@@ -139,7 +139,7 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
 
         @Override // com.sds.android.ttpod.fragment.main.list.GroupListFragment, com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment
         public void onReloadData() {
-            if (Preferences.m2954aq() != null) {
+            if (Preferences.getUserInfo() != null) {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REQUEST_FAVORITE_SONG_LIST_POSTS, new Object[0]));
             } else {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_LOCAL_AND_ONLINE_GROUP_LIST, new Object[0]));
@@ -235,12 +235,12 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
                 public void onClick(EditTextDialog editTextDialog2) {
                     EditTextDialog.C1144a m6902c = editTextDialog2.m6902c(1);
                     if (m6902c != null) {
-                        if (GroupItemUtils.m8268a(m6902c.m6896d().toString())) {
-                            editTextDialog2.m7242f(false);
+                        if (GroupItemUtils.isPlaylistNameExists(m6902c.m6896d().toString())) {
+                            editTextDialog2.setAutoDismiss(false);
                             PopupsUtils.m6760a((int) R.string.playlist_name_existed);
                             return;
                         }
-                        editTextDialog2.m7242f(true);
+                        editTextDialog2.setAutoDismiss(true);
                         CommandCenter.getInstance().execute(new Command(CommandID.UPDATE_GROUP_ITEM, new GroupItem(m6902c.m6896d().toString(), groupItem.getGroupID(), groupItem.getCount())));
                     }
                 }

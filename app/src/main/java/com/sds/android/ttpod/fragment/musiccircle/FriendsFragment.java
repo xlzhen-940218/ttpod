@@ -71,7 +71,7 @@ public abstract class FriendsFragment extends UserListFragment<TTPodUser> {
     public void onUpdateData(UserListResult userListResult, String str) {
         updateRequestTime();
         addData(userListResult.getDataList(), true);
-        setPageTotal(userListResult.getExtra().m8556b());
+        setPageTotal(userListResult.getExtra().getAllPage());
     }
 
     private void updateRequestTime() {

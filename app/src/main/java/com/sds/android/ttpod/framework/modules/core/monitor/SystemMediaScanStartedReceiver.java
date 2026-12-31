@@ -16,7 +16,7 @@ import java.util.Set;
 /* loaded from: classes.dex */
 public class SystemMediaScanStartedReceiver extends BroadcastReceiver {
     /* renamed from: a */
-    public static IntentFilter m4122a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.MEDIA_SCANNER_STARTED");
         intentFilter.addDataScheme(FeedbackMessage.TYPE_FILE);
@@ -28,9 +28,9 @@ public class SystemMediaScanStartedReceiver extends BroadcastReceiver {
         LogUtils.error("SystemMediaScanStartedReceiver", "receive:" + intent.getAction());
         if ("android.intent.action.MEDIA_SCANNER_STARTED".equals(intent.getAction())) {
             try {
-                Set<String> m2866k = Preferences.m2866k();
-                if (m2866k != null && m2866k.size() > 0) {
-                    CommandCenter.getInstance().execute(new Command(CommandID.START_SCAN, m2866k, MediaStorage.GROUP_ID_ALL_LOCAL));
+                Set<String> getMediaScanAutoFolderSet = Preferences.getMediaScanAutoFolderSet();
+                if (getMediaScanAutoFolderSet != null && getMediaScanAutoFolderSet.size() > 0) {
+                    CommandCenter.getInstance().execute(new Command(CommandID.START_SCAN, getMediaScanAutoFolderSet, MediaStorage.GROUP_ID_ALL_LOCAL));
                 }
             } catch (Exception e) {
                 e.printStackTrace();

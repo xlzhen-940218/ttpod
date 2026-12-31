@@ -39,7 +39,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
     private UpdateCallback mUpdateCallback = new UpdateCallback() { // from class: com.sds.android.ttpod.framework.modules.version.VersionUpdateModule.2
         @Override // com.sds.android.ttpod.ThirdParty.update.UpdateCallback
         public void updateInfo(VersionUpdateData versionUpdateData) {
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SMART_UPDATE_INFO, versionUpdateData), ModuleID.VERSION);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SMART_UPDATE_INFO, versionUpdateData), ModuleID.VERSION);
         }
 
         @Override // com.sds.android.ttpod.ThirdParty.update.UpdateCallback
@@ -49,7 +49,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
 
         @Override // com.sds.android.ttpod.ThirdParty.update.UpdateCallback
         public void installApp(String str, String str2) {
-            CommandCenter.getInstance().m4604a(new Command(CommandID.INSTALL_APP, VersionUpdateModule.this.getSavePath(str, str2)), ModuleID.VERSION);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.INSTALL_APP, VersionUpdateModule.this.getSavePath(str, str2)), ModuleID.VERSION);
         }
 
         @Override // com.sds.android.ttpod.ThirdParty.update.UpdateCallback
@@ -105,17 +105,17 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
         if (bool.booleanValue()) {
            // UpdateStatistic.m4800a();
         }
-        new AppVersionAPI().m8964a(EnvironmentUtils.UUIDConfig.getV(), EnvironmentUtils.UUIDConfig.getS(), EnvironmentUtils.UUIDConfig.getF(), false).m8544a(new RequestCallback<AppVersionResult>() { // from class: com.sds.android.ttpod.framework.modules.version.VersionUpdateModule.1
+        new AppVersionAPI().checkVersion(EnvironmentUtils.UUIDConfig.getV(), EnvironmentUtils.UUIDConfig.getS(), EnvironmentUtils.UUIDConfig.getF(), false).executeAsync(new RequestCallback<AppVersionResult>() { // from class: com.sds.android.ttpod.framework.modules.version.VersionUpdateModule.1
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             public void onRequestSuccess(AppVersionResult appVersionResult) {
-                Preferences.m3013a(Long.valueOf(new Date().getTime()));
-                Preferences.m2848o(appVersionResult.getLatestVersion());
+                Preferences.setLatestUpdateVersionTime(Long.valueOf(new Date().getTime()));
+                Preferences.setLatestUpdateVersion(appVersionResult.getLatestVersion());
                 VersionUpdateData versionUpdateData = new VersionUpdateData(appVersionResult);
                 if (VersionUpdateModule.compare(appVersionResult.getLatestVersion(), EnvironmentUtils.UUIDConfig.getV()) <= 0) {
                     ignoreUpdate(versionUpdateData);
                 } else if (versionUpdateData.isUpdateMandatory()) {
                     mandatoryUpdate(versionUpdateData);
-                } else if (bool.booleanValue() && Preferences.m2952as().equals(appVersionResult.getLatestVersion())) {
+                } else if (bool.booleanValue() && Preferences.getIgnoreUpdateVersion().equals(appVersionResult.getLatestVersion())) {
                     ignoreUpdate(versionUpdateData);
                 } else {
                     thirdUpdate(versionUpdateData);
@@ -129,9 +129,9 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
             }
 
             private void statisticUpdateError() {
-                String m8532e = new AppVersionAPI().m8964a(EnvironmentUtils.UUIDConfig.getV(), EnvironmentUtils.UUIDConfig.getS(), EnvironmentUtils.UUIDConfig.getF(), false).m8532e();
-                //ErrorStatistic.m5233f(m8532e);
-                //ErrorStatistic.m5239a("update", m8532e);
+                String getFinalUri = new AppVersionAPI().checkVersion(EnvironmentUtils.UUIDConfig.getV(), EnvironmentUtils.UUIDConfig.getS(), EnvironmentUtils.UUIDConfig.getF(), false).getFinalUri();
+                //ErrorStatistic.m5233f(getFinalUri);
+                //ErrorStatistic.m5239a("update", getFinalUri);
             }
 
             private void thirdUpdate(VersionUpdateData versionUpdateData) {
@@ -150,7 +150,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
             }
 
             private void notify(String str, VersionUpdateData versionUpdateData, int i) {
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_COMMON_UPGRADE_INFO, new CommonResult(ErrCode.ErrNone, str, versionUpdateData, Integer.valueOf(i))), ModuleID.VERSION);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_COMMON_UPGRADE_INFO, new CommonResult(ErrCode.ErrNone, str, versionUpdateData, Integer.valueOf(i))), ModuleID.VERSION);
             }
         });
     }
@@ -163,10 +163,10 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
     /* JADX INFO: Access modifiers changed from: private */
     public void doDownload(String str, String str2) {
         String savePath = getSavePath(str, str2);
-        final DownloadTaskInfo m4760a = DownloadUtils.m4760a(str, savePath, 0L, FileUtils.getFilename(savePath), DownloadTaskInfo.TYPE_APP, true, "ttpod".equals(str2) ? "update" : "update-" + str2);
-        m4760a.setTag(str);
-        this.mDownloadTaskInfo = m4760a;
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_SHOW_DOWNLOAD_PROGRESS, Boolean.FALSE), ModuleID.VERSION);
+        final DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(str, savePath, 0L, FileUtils.getFilename(savePath), DownloadTaskInfo.TYPE_APP, true, "ttpod".equals(str2) ? "update" : "update-" + str2);
+        createDownloadTaskInfo.setTag(str);
+        this.mDownloadTaskInfo = createDownloadTaskInfo;
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_SHOW_DOWNLOAD_PROGRESS, Boolean.FALSE), ModuleID.VERSION);
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.version.VersionUpdateModule.3
             /* JADX WARN: Can't wrap try/catch for region: R(10:9|(5:32|33|34|36|27)(1:15)|16|(1:31)|22|23|24|26|27|5) */
             /* JADX WARN: Code restructure failed: missing block: B:31:0x00da, code lost:
@@ -182,10 +182,10 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
             */
             public void run() {
                 VersionUpdateModule.this.mIsStop = false;
-                if (FileUtils.exists(m4760a.getSavePath())) {
-                    FileUtils.exists(m4760a.getSavePath());
+                if (FileUtils.exists(createDownloadTaskInfo.getSavePath())) {
+                    FileUtils.exists(createDownloadTaskInfo.getSavePath());
                 }
-                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, m4760a));
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, createDownloadTaskInfo));
                 while (!VersionUpdateModule.this.mIsStop && VersionUpdateModule.this.mDownloadTaskInfo != null) {
                     if (VersionUpdateModule.this.mDownloadTaskInfo.getState() == null || VersionUpdateModule.this.mDownloadTaskInfo.getState().intValue() == 0 || 1 == VersionUpdateModule.this.mDownloadTaskInfo.getState().intValue()) {
                         try {
@@ -195,7 +195,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
                             VersionUpdateModule.this.mIsStop = true;
                         }
                     }
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_ALL_UPGRADE_PROGRESS_INFO, VersionUpdateModule.this.mDownloadTaskInfo), ModuleID.VERSION);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ALL_UPGRADE_PROGRESS_INFO, VersionUpdateModule.this.mDownloadTaskInfo), ModuleID.VERSION);
                     if (5 == VersionUpdateModule.this.mDownloadTaskInfo.getState().intValue() || 3 == VersionUpdateModule.this.mDownloadTaskInfo.getState().intValue() || 4 == VersionUpdateModule.this.mDownloadTaskInfo.getState().intValue()) {
                         VersionUpdateModule.this.mIsStop = true;
                         VersionUpdateModule.this.mDownloadTaskInfo = null;
@@ -221,7 +221,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
     }
 
     public static boolean hasNewVersion() {
-        return compare(Preferences.m3002aE(), EnvironmentUtils.UUIDConfig.getV()) > 0;
+        return compare(Preferences.getLatestUpdateVersion(), EnvironmentUtils.UUIDConfig.getV()) > 0;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -235,12 +235,12 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
     @Override // com.sds.android.ttpod.ThirdParty.update.DownloadProgressListener
     public void onDownloadStateChanged(DownloadState downloadState, int i, String str) {
         if (DownloadState.DOWNLOADING.equals(downloadState)) {
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SHOW_DOWNLOAD_PROGRESS, Boolean.TRUE), ModuleID.VERSION);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SHOW_DOWNLOAD_PROGRESS, Boolean.TRUE), ModuleID.VERSION);
         }
     }
 
     @Override // com.sds.android.ttpod.ThirdParty.update.DownloadProgressListener
     public void onDownloadProgressChanged(long j, long j2) {
-        CommandCenter.getInstance().m4595b(new Command(CommandID.THIRDPARTY_DOWNLOAD_PROGRESS, Long.valueOf(j), Long.valueOf(j2)), ModuleID.VERSION);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.THIRDPARTY_DOWNLOAD_PROGRESS, Long.valueOf(j), Long.valueOf(j2)), ModuleID.VERSION);
     }
 }

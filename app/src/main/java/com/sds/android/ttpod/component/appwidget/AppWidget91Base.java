@@ -44,7 +44,7 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
     private static final int VALUE_OF_EACH_DECIMAL = 10;
     protected boolean mClickedPlay;
     private Handler mHandler;
-    protected Preferences.InterfaceC2031a mOnPreferencesChangeListener;
+    protected Preferences.OnPreferenceChangeListener mOnPreferencesChangeListener;
     private C1077a mRefreshWidgetMonitor;
     private Runnable mRunnable;
     protected int mSongDuration;
@@ -73,38 +73,38 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
     public AppWidget91Base(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.mSupport = null;
-        this.mOnPreferencesChangeListener = new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Base.1
-            @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+        this.mOnPreferencesChangeListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Base.1
+            @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
             /* renamed from: a */
-            public void mo2553a(PreferencesID preferencesID) {
+            public void onPreferenceChanged(PreferencesID preferencesID) {
                 LogUtils.debug(AppWidget91Base.TAG, "onPreferencesChanged " + preferencesID + " mSupport=" + AppWidget91Base.this.mSupport);
                 if (PreferencesID.CURRENT_ARTIST_BITMAP_PATH == preferencesID) {
                     if (AppWidget91Base.this.mSupport != null) {
-                        AppWidget91Base.this.onAlbumCoverChanged(Preferences.m3014a(AppWidget91Base.this.mSupport.m2454v()));
+                        AppWidget91Base.this.onAlbumCoverChanged(Preferences.getCurrentArtistBitmapPath(AppWidget91Base.this.mSupport.getCurrentMediaItem()));
                     }
                 } else if (PreferencesID.PLAY_MODE == preferencesID) {
                     if (AppWidget91Base.this.mSupport != null) {
-                        AppWidget91Base.this.setPlayModeBackground(Preferences.m2862l());
+                        AppWidget91Base.this.setPlayModeBackground(Preferences.getPlayMode());
                     }
                 } else if (PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED == preferencesID && AppWidget91Base.this.mSupport != null) {
-                    AppWidget91Base.this.setMiniLyricButton(Preferences.m2838r());
+                    AppWidget91Base.this.setMiniLyricButton(Preferences.isShowDesktopLyricEnabled());
                 }
             }
         };
         this.mSupportCallback = new SupportCallback() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Base.2
             @Override // com.sds.android.ttpod.framework.support.SupportCallback
             /* renamed from: a */
-            public void mo2448a() {
-                super.mo2448a();
+            public void onServiceConnected() {
+                super.onServiceConnected();
                 LogUtils.debug(AppWidget91Base.TAG, "onSupportServiceConnected");
                 try {
-                    MediaItem m2454v = AppWidget91Base.this.mSupport.m2454v();
-                    if (m2454v != null && !m2454v.isNull()) {
-                        AppWidget91Base.this.onMetaChanged(m2454v.getArtist(), m2454v.getAlbum(), m2454v.getTitle());
-                        AppWidget91Base.this.onAlbumCoverChanged(Preferences.m3014a(AppWidget91Base.this.mSupport.m2454v()));
+                    MediaItem getCurrentMediaItem = AppWidget91Base.this.mSupport.getCurrentMediaItem();
+                    if (getCurrentMediaItem != null && !getCurrentMediaItem.isNull()) {
+                        AppWidget91Base.this.onMetaChanged(getCurrentMediaItem.getArtist(), getCurrentMediaItem.getAlbum(), getCurrentMediaItem.getTitle());
+                        AppWidget91Base.this.onAlbumCoverChanged(Preferences.getCurrentArtistBitmapPath(AppWidget91Base.this.mSupport.getCurrentMediaItem()));
                     }
-                    AppWidget91Base.this.setPlayModeBackground(Preferences.m2862l());
-                    AppWidget91Base.this.setPlayStateBackground(AppWidget91Base.this.mSupport.m2463m());
+                    AppWidget91Base.this.setPlayModeBackground(Preferences.getPlayMode());
+                    AppWidget91Base.this.setPlayStateBackground(AppWidget91Base.this.mSupport.getPlayStatus());
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -112,14 +112,14 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
 
             @Override // com.sds.android.ttpod.framework.support.SupportCallback
             /* renamed from: a */
-            public void mo2446a(MediaItem mediaItem) {
-                super.mo2446a(mediaItem);
+            public void onMediaItemChanged(MediaItem mediaItem) {
+                super.onMediaItemChanged(mediaItem);
                 LogUtils.debug(AppWidget91Base.TAG, "onPlayMediaChanged");
                 if (mediaItem != null) {
                     try {
                         if (!mediaItem.isNull()) {
                             AppWidget91Base.this.onMetaChanged(mediaItem.getArtist(), mediaItem.getAlbum(), mediaItem.getTitle());
-                            AppWidget91Base.this.onAlbumCoverChanged(Preferences.m3014a(AppWidget91Base.this.mSupport.m2454v()));
+                            AppWidget91Base.this.onAlbumCoverChanged(Preferences.getCurrentArtistBitmapPath(AppWidget91Base.this.mSupport.getCurrentMediaItem()));
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -129,13 +129,13 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
 
             @Override // com.sds.android.ttpod.framework.support.SupportCallback
             /* renamed from: a */
-            public void mo2445a(PlayStatus playStatus) {
-                super.mo2445a(playStatus);
+            public void onPlayStatusChanged(PlayStatus playStatus) {
+                super.onPlayStatusChanged(playStatus);
                 try {
                     if (!AppWidget91Base.this.mUpdatedHandlerRun) {
                         AppWidget91Base.this.mHandler.postDelayed(AppWidget91Base.this.mRunnable, 1000L);
                     }
-                    AppWidget91Base.this.setPlayStateBackground(AppWidget91Base.this.mSupport.m2463m());
+                    AppWidget91Base.this.setPlayStateBackground(AppWidget91Base.this.mSupport.getPlayStatus());
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -145,15 +145,15 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
         this.mRunnable = new Runnable() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Base.3
             @Override // java.lang.Runnable
             public void run() {
-                if (AppWidget91Base.this.mSupport == null || !AppWidget91Base.this.mSupport.m2452x()) {
+                if (AppWidget91Base.this.mSupport == null || !AppWidget91Base.this.mSupport.isServiceConnected()) {
                     AppWidget91Base.this.mUpdatedHandlerRun = false;
                     return;
                 }
                 try {
                     if (AppWidget91Base.this.mSongDuration == 0) {
-                        AppWidget91Base.this.mSongDuration = AppWidget91Base.this.mSupport.m2454v().getDuration().intValue();
+                        AppWidget91Base.this.mSongDuration = AppWidget91Base.this.mSupport.getCurrentMediaItem().getDuration().intValue();
                     }
-                    if (AppWidget91Base.this.mSongDuration > 0 && AppWidget91Base.this.mSupport.m2465k() != null) {
+                    if (AppWidget91Base.this.mSongDuration > 0 && AppWidget91Base.this.mSupport.getPlayPosition() != null) {
                         AppWidget91Base.this.updatePlayTime();
                     }
                 } catch (Exception e) {
@@ -182,13 +182,13 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
     private synchronized void initSupport() {
         LogUtils.debug(TAG, "initSupport");
         this.mSupport = SupportFactory.getInstance(getContext());
-        this.mSupport.mo2497a(this.mSupportCallback);
+        this.mSupport.bindSupportService(this.mSupportCallback);
     }
 
     private synchronized void unInitSupport() {
         LogUtils.debug(TAG, "unInitSupport");
         if (this.mSupport != null) {
-            this.mSupport.m2482b(this.mSupportCallback);
+            this.mSupport.unbindSupportService(this.mSupportCallback);
         }
     }
 
@@ -213,10 +213,10 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
 
     private void initAppWidget(Support support) {
         LogUtils.debug(TAG, "initAppWidget");
-        if (support != null && support.m2452x()) {
-            setPlayStateBackground(this.mSupport.m2463m());
-            setPlayModeBackground(Preferences.m2862l());
-            onAlbumCoverChanged(Preferences.m3014a(this.mSupport.m2454v()));
+        if (support != null && support.isServiceConnected()) {
+            setPlayStateBackground(this.mSupport.getPlayStatus());
+            setPlayModeBackground(Preferences.getPlayMode());
+            onAlbumCoverChanged(Preferences.getCurrentArtistBitmapPath(this.mSupport.getCurrentMediaItem()));
         }
     }
 
@@ -253,7 +253,7 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
 
     protected void onAlbumCoverChanged(String str) {
         try {
-            Bitmap m8445a = BitmapUtils.m8445a(str, dp2px(200, getContext().getResources().getDisplayMetrics().density));
+            Bitmap m8445a = BitmapUtils.decodeSquareBitmap(str, dp2px(200, getContext().getResources().getDisplayMetrics().density));
             ImageView albumImageView = getAlbumImageView();
             if (albumImageView != null) {
                 albumImageView.setImageBitmap(m8445a);
@@ -279,22 +279,22 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
                     String stringExtra = intent.getStringExtra(AppWidget91Base.KEY_PACKAGENAME);
                     if (stringExtra == null || stringExtra.equals(AppWidget91Base.this.getContext().getPackageName())) {
                         AppWidget91Base.this.applyTheme(intent);
-                        AppWidget91Base.this.setPlayModeBackground(Preferences.m2862l());
-                        AppWidget91Base.this.setPlayStateBackground(AppWidget91Base.this.mSupport.m2463m());
+                        AppWidget91Base.this.setPlayModeBackground(Preferences.getPlayMode());
+                        AppWidget91Base.this.setPlayStateBackground(AppWidget91Base.this.mSupport.getPlayStatus());
                     }
                 } else if (Action.LAUNCHER.equals(action)) {
-                    if (AppWidget91Base.this.mSupport != null && !AppWidget91Base.this.mSupport.m2452x()) {
-                        AppWidget91Base.this.mSupport.m2482b(AppWidget91Base.this.mSupportCallback);
-                        AppWidget91Base.this.mSupport.mo2497a(AppWidget91Base.this.mSupportCallback);
+                    if (AppWidget91Base.this.mSupport != null && !AppWidget91Base.this.mSupport.isServiceConnected()) {
+                        AppWidget91Base.this.mSupport.unbindSupportService(AppWidget91Base.this.mSupportCallback);
+                        AppWidget91Base.this.mSupport.bindSupportService(AppWidget91Base.this.mSupportCallback);
                     }
                     AppWidget91Base.this.registerPreferenceListener();
                 } else if (Action.EXIT.equals(action)) {
                     AppWidget91Base.this.setPlayStateBackground(PlayStatus.STATUS_PAUSED);
                     LogUtils.debug(AppWidget91Base.TAG, "EXIT");
                     AppWidget91Base.this.unRegisterPreferenceListener();
-                    if (AppWidget91Base.this.mSupport != null && AppWidget91Base.this.mSupport.m2452x()) {
-                        AppWidget91Base.this.mSupport.m2482b(AppWidget91Base.this.mSupportCallback);
-                        AppWidget91Base.this.mSupport.m2473d();
+                    if (AppWidget91Base.this.mSupport != null && AppWidget91Base.this.mSupport.isServiceConnected()) {
+                        AppWidget91Base.this.mSupport.unbindSupportService(AppWidget91Base.this.mSupportCallback);
+                        AppWidget91Base.this.mSupport.unbindAll();
                     }
                 } else if (Action.PLAYLIST_IS_EMPTY.equals(action) && AppWidget91Base.this.mClickedPlay) {
                     AppWidget91Base.this.mClickedPlay = false;

@@ -35,29 +35,29 @@ public class UnicomFlowUtil {
     private static final String TAG = UnicomFlowModule.class.getSimpleName();
 
     /* renamed from: a */
-    public static boolean m3957a() {
-        boolean m3231H = Cache.getInstance().m3231H();
-        boolean m3230I = Cache.getInstance().m3230I();
-        boolean m3946f = m3946f();
-        LogUtils.debug(TAG, "unicom flow isUnicomFlowEnable enable:" + m3231H + "  usable:" + m3230I + "  is unicom sdcard:" + m3946f);
-        return m3231H && m3230I && m3946f;
+    public static boolean isUnicomFlowEnabled() {
+        boolean isUnicomFlowEnable = Cache.getInstance().isUnicomFlowEnable();
+        boolean isUnicomFlowUsable = Cache.getInstance().isUnicomFlowUsable();
+        boolean isUnicomSimCard = isUnicomSimCard();
+        LogUtils.debug(TAG, "unicom flow isUnicomFlowEnable enable:" + isUnicomFlowEnable + "  usable:" + isUnicomFlowUsable + "  is unicom sdcard:" + isUnicomSimCard);
+        return isUnicomFlowEnable && isUnicomFlowUsable && isUnicomSimCard;
     }
 
     /* renamed from: b */
-    public static boolean m3951b() {
-        return Cache.getInstance().m3138z() != UnicomFlowStatus.OPEN.ordinal() && m3957a();
+    public static boolean isUnicomFlowNotOpened() {
+        return Cache.getInstance().getUnicomFlowOpen() != UnicomFlowStatus.OPEN.ordinal() && isUnicomFlowEnabled();
     }
 
     /* renamed from: c */
-    public static boolean m3949c() {
-        int m3138z = Cache.getInstance().m3138z();
-        int m3139y = Cache.getInstance().m3139y();
-        LogUtils.debug(TAG, "is need use proxy open status:" + m3138z + "  trial status:" + m3139y);
-        return m3138z == UnicomFlowStatus.OPEN.ordinal() || m3138z == UnicomFlowStatus.UNSUBSCRIBE.ordinal() || m3139y == FlowTrialStatus.TRIAL.ordinal();
+    public static boolean isUnicomFlowActive() {
+        int getUnicomFlowOpen = Cache.getInstance().getUnicomFlowOpen();
+        int getUnicomFlowTrial = Cache.getInstance().getUnicomFlowTrial();
+        LogUtils.debug(TAG, "is need use proxy open status:" + getUnicomFlowOpen + "  trial status:" + getUnicomFlowTrial);
+        return getUnicomFlowOpen == UnicomFlowStatus.OPEN.ordinal() || getUnicomFlowOpen == UnicomFlowStatus.UNSUBSCRIBE.ordinal() || getUnicomFlowTrial == FlowTrialStatus.TRIAL.ordinal();
     }
 
     /* renamed from: a */
-    public static String m3953a(String str, String str2) {
+    public static String encryptParam(String str, String str2) {
         try {
             if (!SDKVersionUtils.sdkThan8()) {
                 return "MzAwMDAwNDU1MDpCREFBQUQ5QjczOUQzQjNG";
@@ -70,18 +70,18 @@ public class UnicomFlowUtil {
     }
 
     /* renamed from: a */
-    public static double m3955a(long j) {
-        return m3956a(j / 1048576.0d);
+    public static double bytesToMB(long j) {
+        return roundTwoDecimals(j / 1048576.0d);
     }
 
     /* renamed from: a */
-    public static double m3956a(double d) {
+    public static double roundTwoDecimals(double d) {
         return new BigDecimal(d).setScale(2, 4).doubleValue();
     }
 
     /* renamed from: d */
-    public static boolean m3948d() {
-        return m3944h() && m3949c();
+    public static boolean shouldUseUnicomProxy() {
+        return isUnicomNetworkAvailable() && isUnicomFlowActive();
     }
 
     /* renamed from: e */
@@ -90,7 +90,7 @@ public class UnicomFlowUtil {
     }
 
     /* renamed from: f */
-    public static boolean m3946f() {
+    public static boolean isUnicomSimCard() {
         LogUtils.debug(TAG, "imsi" + EnvironmentUtils.DeviceConfig.getSubscriberId());
         return EnvironmentUtils.DeviceConfig.getSubscriberId().startsWith("46001") || EnvironmentUtils.DeviceConfig.getSubscriberId().startsWith("46006");
     }
@@ -102,37 +102,37 @@ public class UnicomFlowUtil {
     }
 
     /* renamed from: h */
-    public static boolean m3944h() {
-        return m3957a() && hasNetwork();
+    public static boolean isUnicomNetworkAvailable() {
+        return isUnicomFlowEnabled() && hasNetwork();
     }
 
     /* renamed from: i */
-    public static int m3943i() {
+    public static int getCurrentDayOfMonth() {
         Calendar calendar = Calendar.getInstance();
         return calendar.getActualMaximum(5) - calendar.get(5);
     }
 
     /* renamed from: j */
-    public static boolean m3942j() {
+    public static boolean isLateMonth() {
         return Calendar.getInstance().get(5) >= 20;
     }
 
     /* renamed from: k */
-    public static boolean m3941k() {
+    public static boolean isEarlyMonth() {
         return Calendar.getInstance().get(5) < 15;
     }
 
     /* renamed from: l */
-    public static String m3940l() {
-        String m3238A = Cache.getInstance().m3238A();
-        if (StringUtils.isEmpty(m3238A)) {
-            return m3939m();
+    public static String getMaskedPhone() {
+        String getPhone = Cache.getInstance().getPhone();
+        if (StringUtils.isEmpty(getPhone)) {
+            return getStatusDescription();
         }
-        return m3238A;
+        return getPhone;
     }
 
     /* renamed from: m */
-    public static String m3939m() {
+    public static String getStatusDescription() {
         String str;
         TelephonyManager telephonyManager = (TelephonyManager) BaseApplication.getApplication().getSystemService(Context.TELEPHONY_SERVICE);
         if (telephonyManager == null) {
@@ -154,7 +154,7 @@ public class UnicomFlowUtil {
     }
 
     /* renamed from: a */
-    public static void m3952a(boolean z, String str) {
+    public static void showProxyNotification(boolean z, String str) {
         BaseApplication m4635c = BaseApplication.getApplication();
         final NotificationManager notificationManager = (NotificationManager) m4635c.getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.cancel(1000);
@@ -179,43 +179,43 @@ public class UnicomFlowUtil {
     }
 
     /* renamed from: n */
-    public static void m3938n() {
+    public static void cancelProxyNotification() {
         ((NotificationManager) BaseApplication.getApplication().getSystemService(Context.NOTIFICATION_SERVICE)).cancel(1000);
     }
 
     /* renamed from: a */
-    public static void m3954a(Context context) {
-        if (m3948d()) {
-            m3952a(HttpRequest.isProxy(), context.getString(HttpRequest.isProxy() ? R.string.unicom_flow_open : R.string.unicom_flow_close));
+    public static void startProxyIfNeeded(Context context) {
+        if (shouldUseUnicomProxy()) {
+            showProxyNotification(HttpRequest.isProxy(), context.getString(HttpRequest.isProxy() ? R.string.unicom_flow_open : R.string.unicom_flow_close));
         }
     }
 
     /* renamed from: b */
-    public static void m3950b(Context context) {
+    public static void stopProxyIfActive(Context context) {
         if (HttpRequest.isProxy()) {
-            m3952a(HttpRequest.isProxy(), context.getString(R.string.unicom_flow_close));
+            showProxyNotification(HttpRequest.isProxy(), context.getString(R.string.unicom_flow_close));
         }
     }
 
     /* renamed from: o */
-    public static Date m3937o() {
+    public static Date getNextMonthFirstDay() {
         Calendar calendar = Calendar.getInstance();
         calendar.set(1, 2100);
         return calendar.getTime();
     }
 
     /* renamed from: p */
-    public static void m3936p() {
-        Cache.getInstance().m3202a(m3934r());
+    public static void recordBeginMonthDialogDate() {
+        Cache.getInstance().setUnicomFlowBeginMonthDialogDate(getTodayDate());
     }
 
     /* renamed from: q */
-    public static void m3935q() {
-        Cache.getInstance().m3179c(m3934r());
+    public static void recordPopupDialogDate() {
+        Cache.getInstance().setUnicomFlowIsPopupDialogDate(getTodayDate());
     }
 
     /* renamed from: r */
-    private static Date m3934r() {
+    private static Date getTodayDate() {
         Calendar calendar = Calendar.getInstance();
         calendar.add(2, 1);
         calendar.set(5, 1);

@@ -118,9 +118,9 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
     }
 
     private void tryToShowLoginView(View view) {
-        TTPodUser m2954aq = Preferences.m2954aq();
+        TTPodUser getUserInfo = Preferences.getUserInfo();
         this.mLoginStub = (ViewStub) view.findViewById(R.id.social_login_stub);
-        if (m2954aq == null) {
+        if (getUserInfo == null) {
             this.mLoginStub.inflate().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.musiccircle.HeaderPostListFragment.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
@@ -140,10 +140,10 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
     }
 
     private void requestUserInfo() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            final Request<TTPodUserResult> m8955a = UserSystemAPI.m8955a(m2954aq.getAccessToken(), this.mUser.getUserId());
-            m8955a.m8544a(new RequestCallback<TTPodUserResult>() { // from class: com.sds.android.ttpod.fragment.musiccircle.HeaderPostListFragment.2
+        TTPodUser currentUser = Preferences.getUserInfo();
+        if (currentUser != null) {
+            final Request<TTPodUserResult> request = UserSystemAPI.getUserInfo(currentUser.getAccessToken(), this.mUser.getUserId());
+            request.executeAsync(new RequestCallback<TTPodUserResult>() {
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(TTPodUserResult tTPodUserResult) {
@@ -166,7 +166,7 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: b */
                 public void onRequestFailure(TTPodUserResult tTPodUserResult) {
-                    //ErrorStatistic.m5232g(m8955a.m8532e());
+                    //ErrorStatistic.m5232g(getUserInfo.getFinalUri());
                 }
             });
         }
@@ -178,13 +178,13 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
 
     protected void bindAvatar(String str) {
         if (this.mImageAvatar != null) {
-            ImageCacheUtils.m4750a(this.mImageAvatar, str, (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), this.mLocalAvatarImagePath);
+            ImageCacheUtils.displayImage(this.mImageAvatar, str, (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), this.mLocalAvatarImagePath);
         }
     }
 
     protected void bindCover(String str) {
         if (this.mImageCover != null) {
-            ImageCacheUtils.m4750a(this.mImageCover, str, DisplayUtils.getWidth(), (int) getResources().getDimension(R.dimen.cover_height), this.mLocalCoverImagePath);
+            ImageCacheUtils.displayImage(this.mImageCover, str, DisplayUtils.getWidth(), (int) getResources().getDimension(R.dimen.cover_height), this.mLocalCoverImagePath);
         }
     }
 
@@ -209,7 +209,7 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
 
     /* JADX INFO: Access modifiers changed from: protected */
     public boolean isMe() {
-        return (this.mUser == null || Preferences.m2954aq() == null || this.mUser.getUserId() != Preferences.m2954aq().getUserId()) ? false : true;
+        return (this.mUser == null || Preferences.getUserInfo() == null || this.mUser.getUserId() != Preferences.getUserInfo().getUserId()) ? false : true;
     }
 
     private void initCoverLocalPath() {
@@ -232,7 +232,7 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment
     public void onLoginFinished(CommonResult commonResult) {
         super.onLoginFinished(commonResult);
-        if (Preferences.m2954aq() != null && this.mLoginStub != null) {
+        if (Preferences.getUserInfo() != null && this.mLoginStub != null) {
             this.mLoginStub.setVisibility(View.GONE);
         }
     }
@@ -289,9 +289,9 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
     }
 
     public void onRefreshUserInfo() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null && this.mUser != null && this.mUser.getUserId() == m2954aq.getUserId()) {
-            this.mUser = m2954aq;
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null && this.mUser != null && this.mUser.getUserId() == getUserInfo.getUserId()) {
+            this.mUser = getUserInfo;
             refreshUserInfo();
         }
     }

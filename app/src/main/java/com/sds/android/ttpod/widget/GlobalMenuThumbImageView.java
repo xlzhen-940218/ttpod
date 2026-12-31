@@ -74,7 +74,7 @@ public class GlobalMenuThumbImageView extends ImageView {
             this.f7683a = ((BitmapDrawable) this.f7687e).getBitmap();
         } else {
             float f = (height * 1.0f) / intrinsicHeight;
-            this.f7683a = BitmapUtils.m4781a(this.f7687e, (int) (this.f7687e.getIntrinsicWidth() * f), (int) (intrinsicHeight * f));
+            this.f7683a = BitmapUtils.drawableToBitmap(this.f7687e, (int) (this.f7687e.getIntrinsicWidth() * f), (int) (intrinsicHeight * f));
         }
         this.f7686d.setShader(new BitmapShader(this.f7683a, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
     }
@@ -108,7 +108,7 @@ public class GlobalMenuThumbImageView extends ImageView {
 
     /* renamed from: a */
     public void m1742a() {
-        setImageDrawable(ThemeUtils.m8165a(ThemeElement.SETTING_MENU_INDICATOR_BACKGROUND_IMAGE, (int) R.drawable.img_menu_indicator_background));
+        setImageDrawable(ThemeUtils.getThemeDrawableOrDefault(ThemeElement.SETTING_MENU_INDICATOR_BACKGROUND_IMAGE, (int) R.drawable.img_menu_indicator_background));
         setThumbDrawable(getResources().getDrawable(R.drawable.img_menu_indicator_thumb));
     }
 }

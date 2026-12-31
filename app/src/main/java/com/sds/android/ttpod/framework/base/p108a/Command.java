@@ -15,7 +15,7 @@ public final class Command {
 
     public Command(CommandID commandID, Object... objArr) {
         objArr = objArr == null ? new Object[1] : objArr;
-        m4609a(commandID, objArr);
+        validateParams(commandID, objArr);
         this.objects = (Object[]) objArr.clone();
         this.commandID = commandID;
     }
@@ -31,7 +31,7 @@ public final class Command {
     }
 
     /* renamed from: a */
-    private void m4609a(CommandID commandID, Object... objArr) {
+    private void validateParams(CommandID commandID, Object... objArr) {
         if (EnvironmentUtils.AppConfig.getTestMode()) {
             Class[] paramTypes = commandID.getParamTypes();
             if (paramTypes.length != objArr.length) {

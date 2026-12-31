@@ -12,7 +12,7 @@ import com.sds.android.ttpod.framework.modules.CommandID;
 /* loaded from: classes.dex */
 public class SearchEventReceiver extends BroadcastReceiver {
     /* renamed from: a */
-    public static IntentFilter m4123a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(Action.LYRIC_PIC_OPERATE_RESULT);
         intentFilter.addAction(Action.SWITCH_ARTIST_BITMAP);

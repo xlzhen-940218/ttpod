@@ -69,7 +69,7 @@ public abstract class MediaMenuLayout extends LinearLayout {
             TextView textView = (TextView) inflate.findViewById(R.id.tv_media_menu_text);
             if (menuItem.m1223c() > 0) {
                 iconTextView.setCheckable(true);
-                iconTextView.m7217a(menuItem.m1224b(), menuItem.m1223c());
+                iconTextView.setText(menuItem.m1224b(), menuItem.m1223c());
             } else {
                 iconTextView.setText(menuItem.m1224b());
             }

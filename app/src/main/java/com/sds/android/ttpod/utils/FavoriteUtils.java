@@ -23,10 +23,10 @@ import com.sds.android.ttpod.media.mediastore.MediaItem;
 public class FavoriteUtils {
 
     /* renamed from: a */
-    private static AnimationSet f2495a = null;
+    private static AnimationSet favoriteAnimation = null;
 
     /* renamed from: a */
-    public static void m8284a() {
+    public static void showFavoriteAnimation() {
         Activity m4614c = ActivityManager.getInstance().getActiveActivity();
         final ViewGroup viewGroup = (ViewGroup) m4614c.findViewById(android.R.id.content);
         ImageView imageView = (ImageView) viewGroup.findViewWithTag(FavoriteUtils.class);
@@ -37,12 +37,12 @@ public class FavoriteUtils {
         final ImageView imageView2 = new ImageView(m4614c);
         imageView2.setTag(FavoriteUtils.class);
         imageView2.setImageResource(R.drawable.img_favorite_large);
-        if (f2495a == null) {
-            f2495a = (AnimationSet) AnimationUtils.loadAnimation(m4614c, R.anim.scale_in_out_addfavorite);
+        if (favoriteAnimation == null) {
+            favoriteAnimation = (AnimationSet) AnimationUtils.loadAnimation(m4614c, R.anim.scale_in_out_addfavorite);
         } else if (SDKVersionUtils.sdkThan8()) {
-            f2495a.cancel();
+            favoriteAnimation.cancel();
         }
-        f2495a.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.a.g.1
+        favoriteAnimation.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.a.g.1
             @Override // android.view.animation.Animation.AnimationListener
             public void onAnimationStart(Animation animation) {
             }
@@ -64,23 +64,23 @@ public class FavoriteUtils {
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
         layoutParams.gravity = Gravity.CENTER;
         viewGroup.addView(imageView2, layoutParams);
-        imageView2.setAnimation(f2495a);
-        f2495a.start();
+        imageView2.setAnimation(favoriteAnimation);
+        favoriteAnimation.start();
     }
 
     /* renamed from: a */
-    public static void m8283a(MediaItem mediaItem, boolean z) {
+    public static void addFavorite(MediaItem mediaItem, boolean z) {
         if (z) {
-            m8284a();
+            showFavoriteAnimation();
         }
         PopupsUtils.m6721a(BaseApplication.getApplication().getString(R.string.collect_favorite));
         CommandCenter.getInstance().execute(new Command(CommandID.ADD_FAVORITE_MEDIA_ITEM, mediaItem));
     }
 
     /* renamed from: b */
-    public static void m8282b(MediaItem mediaItem, boolean z) {
-        if (f2495a != null && SDKVersionUtils.sdkThan8()) {
-            f2495a.cancel();
+    public static void removeFavorite(MediaItem mediaItem, boolean z) {
+        if (favoriteAnimation != null && SDKVersionUtils.sdkThan8()) {
+            favoriteAnimation.cancel();
         }
         PopupsUtils.m6721a(BaseApplication.getApplication().getString(R.string.favorite_canceled));
         CommandCenter.getInstance().execute(new Command(CommandID.DELETE_FAVORITE_MEDIA_ITEM, mediaItem, Boolean.FALSE));

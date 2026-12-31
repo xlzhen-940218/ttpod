@@ -54,9 +54,9 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        DebugUtils.m8426a(getArguments(), "Arguments");
+        DebugUtils.assertNotNull(getArguments(), "Arguments");
         this.mSelectAction = getActionBarController().m7199a((Drawable) null);
-        ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
         this.mSelectAction.m7172a();
         this.mSelectAction.m7167a(this.mOnActionClickListener);
         updateActionBar();
@@ -68,10 +68,10 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
         return true;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(getView().findViewById(R.id.content_local_media_list), "BackgroundMaskColor");
+        ThemeManager.applyTheme(getView().findViewById(R.id.content_local_media_list), "BackgroundMaskColor");
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
@@ -171,10 +171,10 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
             hideFixedAction();
             if (this.mMediaListFragment.totalCount() != 0 && this.mMediaListFragment.totalCount() == this.mMediaListFragment.selectedCount()) {
                 this.mSelectAction.m7166a((Object) this.mSelectAction);
-                ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
+                ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
             } else {
                 this.mSelectAction.m7166a((Object) null);
-                ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
+                ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
             }
             this.mSelectAction.m7163b();
             actionBarController.m7193a((CharSequence) getResources().getString(R.string.select_media_with_count, Integer.valueOf(this.mMediaListFragment.selectedCount())));
@@ -268,7 +268,7 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
                 if (this.mMediaListFragment instanceof DraggableMediaListFragment) {
                     ((DraggableMediaListFragment) this.mMediaListFragment).addMedia(false);
                 }
-                if (GroupItemUtils.m8267b(string)) {
+                if (GroupItemUtils.isCustomGroupId(string)) {
                     //LocalStatistic.m5120am();
                     return;
                 }
@@ -281,7 +281,7 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
                     public void onClick(EditTextDialog editTextDialog) {
                         if (SubMediaListFragment.this.mMediaListFragment != null && !SubMediaListFragment.this.mMediaListFragment.isEmpty()) {
                             //SUserUtils.m4956a(SAction.ACTION_LOCAL_SONG_DETAIL_ADD_TO_SONGLIST_SURE, SPage.PAGE_NONE);
-                            CommandCenter.getInstance().execute(new Command(CommandID.ADD_MEDIA_ITEM_LIST, (String) CommandCenter.getInstance().m4602a(new Command(CommandID.ADD_GROUP, editTextDialog.m6902c(0).m6896d().toString()), String.class), SubMediaListFragment.this.mMediaListFragment.getMediaItemList()));
+                            CommandCenter.getInstance().execute(new Command(CommandID.ADD_MEDIA_ITEM_LIST, (String) CommandCenter.getInstance().syncExecute(new Command(CommandID.ADD_GROUP, editTextDialog.m6902c(0).m6896d().toString()), String.class), SubMediaListFragment.this.mMediaListFragment.getMediaItemList()));
                             PopupsUtils.m6760a((int) R.string.add_to_main_success);
                         }
                     }
@@ -297,7 +297,7 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
                 return;
             case 23:
                 rename(string, string2);
-                if (GroupItemUtils.m8267b(string)) {
+                if (GroupItemUtils.isCustomGroupId(string)) {
                     //LocalStatistic.m5119an();
                     //SUserUtils.m4956a(SAction.ACTION_MENU_RENAME_SONGLIST, SPage.PAGE_NONE);
                     return;
@@ -305,7 +305,7 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
                 return;
             case 24:
                 remove(string);
-                if (GroupItemUtils.m8267b(string)) {
+                if (GroupItemUtils.isCustomGroupId(string)) {
                     //SUserUtils.m4956a(SAction.ACTION_MENU_DELETE_SONGLIST, SPage.PAGE_NONE);
                     //LocalStatistic.m5118ao();
                     return;
@@ -321,12 +321,12 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
             public void onClick(EditTextDialog editTextDialog2) {
                 EditTextDialog.C1144a m6902c = editTextDialog2.m6902c(1);
                 if (m6902c != null) {
-                    if (GroupItemUtils.m8268a(m6902c.m6896d().toString())) {
-                        editTextDialog2.m7242f(false);
+                    if (GroupItemUtils.isPlaylistNameExists(m6902c.m6896d().toString())) {
+                        editTextDialog2.setAutoDismiss(false);
                         PopupsUtils.m6760a((int) R.string.playlist_name_existed);
                         return;
                     }
-                    editTextDialog2.m7242f(true);
+                    editTextDialog2.setAutoDismiss(true);
                     GroupItem groupItem = new GroupItem(m6902c.m6896d().toString(), str, Integer.valueOf(SubMediaListFragment.this.mMediaListFragment != null ? SubMediaListFragment.this.mMediaListFragment.totalCount() : 0));
                     SubMediaListFragment.this.getArguments().putString(SubMediaListFragment.KEY_GROUP_NAME, groupItem.getName());
                     SubMediaListFragment.this.getActionBarController().m7193a((CharSequence) groupItem.getName());
@@ -374,7 +374,7 @@ public class SubMediaListFragment extends SlidingClosableFragment implements IEd
     }
 
     public static String selectSubMediaListFragmentClassName(String str) {
-        if (GroupItemUtils.m8267b(str)) {
+        if (GroupItemUtils.isCustomGroupId(str)) {
             return DraggableSubMediaListFragment.class.getName();
         }
         if (StringUtils.equals(str, MediaStorage.GROUP_ID_FAV)) {

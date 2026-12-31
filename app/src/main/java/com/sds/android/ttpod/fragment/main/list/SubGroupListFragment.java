@@ -48,11 +48,11 @@ public class SubGroupListFragment extends SlidingClosableFragment {
             public void onClick(View view2) {
                 //SUserUtils.m4956a(SAction.ACTION_MY_SONGLIST_CREATE, SPage.PAGE_NONE);
                 //LocalStatistic.m5162U();
-                PopupsUtils.m6710b(SubGroupListFragment.this.getActivity(), DateUtils.m8432a(0), new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.SubGroupListFragment.1.1
+                PopupsUtils.m6710b(SubGroupListFragment.this.getActivity(), DateUtils.formatCurrentDate(0), new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.SubGroupListFragment.1.1
                     @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                     /* renamed from: a  reason: avoid collision after fix types in other method */
                     public void onClick(EditTextDialog editTextDialog) {
-                        CommandCenter.getInstance().m4602a(new Command(CommandID.ADD_GROUP, editTextDialog.m6902c(0).m6896d().toString()), String.class);
+                        CommandCenter.getInstance().syncExecute(new Command(CommandID.ADD_GROUP, editTextDialog.m6902c(0).m6896d().toString()), String.class);
                     }
                 });
             }
@@ -77,12 +77,12 @@ public class SubGroupListFragment extends SlidingClosableFragment {
         return this.mGroupListFragment;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.content_custom_group), "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.layout_create_playlist), ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.content_custom_group), "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.layout_create_playlist), ThemeElement.SONG_LIST_ITEM_BACKGROUND);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -104,7 +104,7 @@ public class SubGroupListFragment extends SlidingClosableFragment {
         switch (i) {
             case 4:
                 //SUserUtils.m4956a(SAction.ACTION_MENU_SCAN_MUSIC, SPage.PAGE_SCAN_MUSIC);
-                EntryUtils.m8289f(getActivity());
+                EntryUtils.launchMediaScan(getActivity());
                 return;
             default:
                 return;

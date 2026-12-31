@@ -98,8 +98,8 @@ public class NewAlbumFragment extends SlidingClosableFragment {
 
             @Override // android.widget.AbsListView.OnScrollListener
             public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-                if (ListViewUtils.m8262b(i, i2, i3) && NewAlbumFragment.this.mRequestState != RequestState.REQUESTING) {
-                    NewAlbumFragment.this.requestAlbumList(NewAlbumFragment.this.mPager.m4669a());
+                if (ListViewUtils.isNearBottom(i, i2, i3) && NewAlbumFragment.this.mRequestState != RequestState.REQUESTING) {
+                    NewAlbumFragment.this.requestAlbumList(NewAlbumFragment.this.mPager.getCurrentPage());
                 }
             }
         });
@@ -119,13 +119,13 @@ public class NewAlbumFragment extends SlidingClosableFragment {
         updatePublishData(this.mResult);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mAdapter.notifyDataSetChanged();
         this.mLoadingView.onThemeLoaded();
         this.mFooter.onThemeLoaded();
-        ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -153,7 +153,7 @@ public class NewAlbumFragment extends SlidingClosableFragment {
         boolean z;
         if (firstPublishNewAlbumResult != null) {
             if (!firstPublishNewAlbumResult.isSuccess()) {
-                if (this.mPager.m4664c() == 1) {
+                if (this.mPager.getTotalPages() == 1) {
                     this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
                 } else {
                     this.mFooter.m7932a(true, 8, getString(R.string.load_comment_fail));
@@ -161,10 +161,10 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                 this.mRequestState = RequestState.REQUESTED_FAIL;
                 return;
             }
-            if (this.mPager.m4664c() == 1) {
-                this.mPager.m4668a(1);
-                this.mPager.m4665b(firstPublishNewAlbumResult.getPageCount());
-                this.mPager.m4663c(1);
+            if (this.mPager.getTotalPages() == 1) {
+                this.mPager.setStartPage(1);
+                this.mPager.setTotalPages(firstPublishNewAlbumResult.getPageCount());
+                this.mPager.setCurrentPage(1);
             } else {
                 this.mFooter.m7932a(true, 8, getString(R.string.load_comment_fail));
             }
@@ -191,8 +191,8 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                     this.mListDataList.add(new C1534b(firstPublishAlbumData.getYear(), firstPublishAlbumData.getWeek(), firstPublishAlbumData));
                 }
             }
-            if (!this.mPager.m4661d(this.mPager.m4662d())) {
-                this.mPager.m4663c(this.mPager.m4662d());
+            if (!this.mPager.isBeyondLastPage(this.mPager.getNextPage())) {
+                this.mPager.setCurrentPage(this.mPager.getNextPage());
             } else {
                 this.mListView.setOnScrollListener(null);
             }
@@ -347,10 +347,10 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                     str = String.valueOf(c1534b.m5622b()) + NewAlbumFragment.WEEK;
                 }
                 textView.setText(str);
-                ThemeManager.m3269a(textView, ThemeElement.TILE_TEXT);
-                ThemeManager.m3269a(textView2, ThemeElement.TILE_SUB_TEXT);
-                ThemeManager.m3269a(view.findViewById(R.id.id_title_bar_left_line), ThemeElement.SONG_LIST_ITEM_INDICATOR);
-                ThemeManager.m3269a(view.findViewById(R.id.id_title_bar_layout), ThemeElement.TILE_BACKGROUND);
+                ThemeManager.applyTheme(textView, ThemeElement.TILE_TEXT);
+                ThemeManager.applyTheme(textView2, ThemeElement.TILE_SUB_TEXT);
+                ThemeManager.applyTheme(view.findViewById(R.id.id_title_bar_left_line), ThemeElement.SONG_LIST_ITEM_INDICATOR);
+                ThemeManager.applyTheme(view.findViewById(R.id.id_title_bar_layout), ThemeElement.TILE_BACKGROUND);
             }
         }
 
@@ -391,8 +391,8 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                 c1533a.f5180d.setText(str2);
                 c1533a.f5178b.setTag(R.id.view_bind_data, firstPublishAlbumData);
                 c1533a.f5178b.setOnClickListener(this.f5175e);
-                ThemeManager.m3269a(c1533a.f5179c, ThemeElement.COMMON_TITLE_TEXT);
-                ThemeManager.m3269a(c1533a.f5180d, ThemeElement.COMMON_CONTENT_TEXT);
+                ThemeManager.applyTheme(c1533a.f5179c, ThemeElement.COMMON_TITLE_TEXT);
+                ThemeManager.applyTheme(c1533a.f5180d, ThemeElement.COMMON_CONTENT_TEXT);
                 ImageView imageView = c1533a.f5181e;
                 if (imageView.getTag(R.id.view_bind_data) != firstPublishAlbumData.getPicUrl()) {
                     imageView.setTag(R.id.view_bind_data, firstPublishAlbumData.getPicUrl());

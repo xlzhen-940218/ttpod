@@ -154,10 +154,10 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     public void onResume() {
         super.onResume();
         if (this.mAutoSelectPlayingMedia && StringUtils.equals(Preferences.getLocalGroupId(), this.mGroupID)) {
-            int m2458r = SupportFactory.getInstance(BaseApplication.getApplication()).m2458r();
-            selectRow(m2458r);
+            int getCurrentPlayIndex = SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentPlayIndex();
+            selectRow(getCurrentPlayIndex);
             if (this.mAZSideBar != null) {
-                this.mAZSideBar.m1920a(m2458r);
+                this.mAZSideBar.m1920a(getCurrentPlayIndex);
             }
         }
         if (this.mGroupID.equals(MediaStorage.GROUP_ID_DOWNLOAD)) {
@@ -166,7 +166,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     }
 
     private void assertGroupID() {
-        DebugUtils.m8426a(this.mGroupID, "mGroupID");
+        DebugUtils.assertNotNull(this.mGroupID, "mGroupID");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -260,14 +260,14 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
         if (this.mGroupID != null) {
             this.mPlayingGroupID = Preferences.getLocalGroupId();
             this.mPlayingMediaID = Preferences.getMediaId();
-            this.mOrderBy = Preferences.m2860l(this.mGroupID);
+            this.mOrderBy = Preferences.getSortOrderPrefix(this.mGroupID);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
     public void onReloadData() {
-        CommandCenter.getInstance().execute(new Command(CommandID.QUERY_ASYNCLOAD_MEDIA_ITEM_LIST, this.mGroupID, Preferences.m2860l(this.mGroupID)));
+        CommandCenter.getInstance().execute(new Command(CommandID.QUERY_ASYNCLOAD_MEDIA_ITEM_LIST, this.mGroupID, Preferences.getSortOrderPrefix(this.mGroupID)));
     }
 
     public void putSelectedMediaItem(Collection<MediaItem> collection) {
@@ -283,7 +283,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
     protected void onMediaItemClicked(MediaItem mediaItem, int i) {
         //OnlineMediaStatistic.m5054a();
-        ListViewUtils.m8264a(this.mListView);
+        ListViewUtils.collapseActionViewDelayed(this.mListView);
         if (this.mIsEditing) {
             int hashCode = mediaItem.hashCode();
             if (this.mSelectMediaItemHashMap.containsKey(Integer.valueOf(hashCode))) {
@@ -294,10 +294,10 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
             tryNotifySelectedCountChanged();
             notifyDataSetChanged();
         } else if (StringUtils.equals(this.mGroupID, Preferences.getLocalGroupId()) && StringUtils.equals(mediaItem.getID(), Preferences.getMediaId())) {
-            PlayStatus m2463m = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
-            if (m2463m == PlayStatus.STATUS_PAUSED) {
+            PlayStatus getPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
+            if (getPlayStatus == PlayStatus.STATUS_PAUSED) {
                 CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
-            } else if (m2463m == PlayStatus.STATUS_PLAYING) {
+            } else if (getPlayStatus == PlayStatus.STATUS_PLAYING) {
                 CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
             } else {
                 CommandCenter.getInstance().execute(new Command(CommandID.START, new Object[0]));
@@ -347,8 +347,8 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
             return false;
         }
         if (this.mGroupID.equals(MediaStorage.GROUP_ID_ALL_LOCAL) || this.mGroupID.equals(MediaStorage.GROUP_ID_FAV) || this.mGroupID.startsWith(MediaStorage.GROUP_ID_ARTIST_PREFIX) || this.mGroupID.startsWith(MediaStorage.GROUP_ID_FOLDER_PREFIX)) {
-            String m2860l = Preferences.m2860l(this.mGroupID);
-            return m2860l.equals("title_key") || m2860l.equals("artist_key");
+            String getSortOrderPrefix = Preferences.getSortOrderPrefix(this.mGroupID);
+            return getSortOrderPrefix.equals("title_key") || getSortOrderPrefix.equals("artist_key");
         }
         return false;
     }
@@ -406,7 +406,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     /* JADX INFO: Access modifiers changed from: private */
     public List<String> buildAZKeys(List<MediaItem> list) {
         ArrayList arrayList = new ArrayList(list.size());
-        if (this.mGroupID.equals(MediaStorage.GROUP_ID_ALL_LOCAL) && "artist_key".equals(Preferences.m2860l(this.mGroupID))) {
+        if (this.mGroupID.equals(MediaStorage.GROUP_ID_ALL_LOCAL) && "artist_key".equals(Preferences.getSortOrderPrefix(this.mGroupID))) {
             for (MediaItem mediaItem : list) {
                 arrayList.add(mediaItem.getArtist());
             }
@@ -577,7 +577,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
 
     @Override // com.sds.android.ttpod.fragment.main.list.IEditAble
     public void addTo() {
-        PopupsUtils.m6726a(getActivity(), Cache.getInstance().m3155k(), this.mSelectMediaItemHashMap.values(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.6
+        PopupsUtils.m6726a(getActivity(), Cache.getInstance().getCustomGroupItems(), this.mSelectMediaItemHashMap.values(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.6
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
             public void mo5409a(ActionItem actionItem, int i) {
@@ -610,7 +610,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
                         i = i2;
                     }
                 } else {
-                    BlueToothUtils.m8308a(getActivity(), fileArr);
+                    BlueToothUtils.sendFiles(getActivity(), fileArr);
                     tryNotifyStopEditRequested();
                     return;
                 }

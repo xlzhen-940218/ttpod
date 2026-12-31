@@ -120,7 +120,7 @@ public class TTPodConfig {
     }
 
     /* renamed from: p */
-    public static String m5292p() {
+    public static String getBkgsFolderName() {
         return "bkgs";
     }
 

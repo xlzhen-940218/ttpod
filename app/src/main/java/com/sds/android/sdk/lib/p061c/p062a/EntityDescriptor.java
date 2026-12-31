@@ -16,311 +16,266 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* renamed from: com.sds.android.sdk.lib.c.a.a */
-/* loaded from: classes.dex */
 public class EntityDescriptor {
 
-    /* renamed from: a */
-    private Class f2365a;
+    private Class entityClass;
 
-    /* renamed from: b */
-    private FieldAnnotationReader f2366b;
+    private FieldAnnotationReader annotationReader;
 
-    /* renamed from: c */
-    private Entity f2367c;
+    private Entity entityAnnotation;
 
-    /* renamed from: d */
-    private LinkedHashMap<String, FieldDescriptor> f2368d = new LinkedHashMap<>();
+    private LinkedHashMap<String, FieldDescriptor> fieldDescriptors = new LinkedHashMap<>();
 
-    /* renamed from: a */
-    private boolean m8651a(String str, Method[] methodArr, FieldDescriptor fieldDescriptor) throws Exception {
+    private boolean bindSetter(String setterName, Method[] methods, FieldDescriptor fieldDescriptor) throws Exception {
         Class<?>[] parameterTypes;
-        for (Method method : methodArr) {
-            if (str.equals(method.getName()) && (parameterTypes = method.getParameterTypes()) != null && parameterTypes.length == 1 && parameterTypes[0] == fieldDescriptor.m8631a()) {
+        for (Method method : methods) {
+            if (setterName.equals(method.getName()) && (parameterTypes = method.getParameterTypes()) != null && parameterTypes.length == 1 && parameterTypes[0] == fieldDescriptor.getFieldType()) {
                 int modifiers = method.getModifiers();
                 if (!Modifier.isPublic(modifiers) || Modifier.isStatic(modifiers)) {
-                    throw new Exception("EntityDescriptor: Invalid Language Modifier " + str);
+                    throw new Exception("EntityDescriptor: Invalid Language Modifier " + setterName);
                 }
-                fieldDescriptor.m8622b(method);
+                fieldDescriptor.setSetter(method);
                 return true;
             }
         }
         return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public EntityDescriptor(Class cls) throws Exception {
         Class<?>[] parameterTypes;
-        this.f2366b = null;
-        this.f2367c = null;
-        this.f2365a = cls;
-        this.f2367c = (Entity) this.f2365a.getAnnotation(Entity.class);
-        this.f2366b = FieldAnnotationReader.m8636a();
+        this.annotationReader = null;
+        this.entityAnnotation = null;
+        this.entityClass = cls;
+        this.entityAnnotation = (Entity) this.entityClass.getAnnotation(Entity.class);
+        this.annotationReader = FieldAnnotationReader.createDefault();
         Method[] methods = cls.getMethods();
         for (Method method : methods) {
             if (method.getDeclaringClass().isAssignableFrom(cls)) {
                 String name = method.getName();
                 if (name.startsWith("get")) {
-                    String substring = name.substring("get".length());
-                    if (substring.length() > 0 && (parameterTypes = method.getParameterTypes()) != null && parameterTypes.length <= 0) {
+                    String fieldName = name.substring("get".length());
+                    if (fieldName.length() > 0 && (parameterTypes = method.getParameterTypes()) != null && parameterTypes.length <= 0) {
                         Class<?> returnType = method.getReturnType();
-                        if (MappingPolicy.m8611a((Class) returnType)) {
+                        if (MappingPolicy.isSupportedType(returnType)) {
                             int modifiers = method.getModifiers();
                             if (!Modifier.isPublic(modifiers) || Modifier.isStatic(modifiers)) {
                                 throw new Exception("EntityDescriptor: Invalid Language Modifiers " + name);
                             }
                             FieldDescriptor fieldDescriptor = new FieldDescriptor();
-                            if (this.f2366b.mo8635a(fieldDescriptor, method)) {
-                                fieldDescriptor.m8627a(method);
-                                fieldDescriptor.m8629a(returnType);
-                                if (fieldDescriptor.m8617e() && fieldDescriptor.m8631a() != Long.class && fieldDescriptor.m8631a() != Integer.class && fieldDescriptor.m8631a() != Short.class) {
+                            if (this.annotationReader.read(fieldDescriptor, method)) {
+                                fieldDescriptor.setGetter(method);
+                                fieldDescriptor.setFieldType(returnType);
+                                if (fieldDescriptor.isAutoIncrement() && fieldDescriptor.getFieldType() != Long.class && fieldDescriptor.getFieldType() != Integer.class && fieldDescriptor.getFieldType() != Short.class) {
                                     throw new Exception("EntityDescriptor: AutoIncrement Field must be Long, Short or Integer !!");
                                 }
-                                String str = "set" + substring;
-                                if (!m8651a(str, methods, fieldDescriptor)) {
-                                    throw new Exception("EntityDescriptor: Invalid Setter " + str);
+                                String setterName = "set" + fieldName;
+                                if (!bindSetter(setterName, methods, fieldDescriptor)) {
+                                    throw new Exception("EntityDescriptor: Invalid Setter " + setterName);
                                 }
-                                this.f2368d.put(substring, fieldDescriptor);
-                            } else {
-                                continue;
+                                this.fieldDescriptors.put(fieldName, fieldDescriptor);
                             }
-                        } else {
-                            continue;
                         }
                     }
-                } else {
-                    continue;
                 }
             }
         }
-        Object[] array = this.f2368d.entrySet().toArray();
-        Arrays.sort(array, new Comparator<Object>() { // from class: com.sds.android.sdk.lib.c.a.a.1
-            @Override // java.util.Comparator
+        Object[] entries = this.fieldDescriptors.entrySet().toArray();
+        Arrays.sort(entries, new Comparator<Object>() {
+            @Override
             public int compare(Object obj, Object obj2) {
-                int m8625b = ((FieldDescriptor) ((Map.Entry) obj).getValue()).m8625b();
-                int m8625b2 = ((FieldDescriptor) ((Map.Entry) obj2).getValue()).m8625b();
-                if (m8625b == m8625b2) {
-                    return 0;
-                }
-                if (m8625b < m8625b2) {
-                    return -1;
-                }
-                return 1;
+                int order1 = ((FieldDescriptor) ((Map.Entry) obj).getValue()).getOrder();
+                int order2 = ((FieldDescriptor) ((Map.Entry) obj2).getValue()).getOrder();
+                return Integer.compare(order1, order2);
             }
         });
-        this.f2368d.clear();
-        for (Object obj : array) {
+        this.fieldDescriptors.clear();
+        for (Object obj : entries) {
             Map.Entry entry = (Map.Entry) obj;
-            this.f2368d.put((String) entry.getKey(), (FieldDescriptor) entry.getValue());
+            this.fieldDescriptors.put((String) entry.getKey(), (FieldDescriptor) entry.getValue());
         }
     }
 
-    /* renamed from: a */
-    public String m8661a() {
-        return (this.f2367c == null || this.f2367c.m8646a().length() <= 0) ? this.f2365a.getSimpleName() : this.f2367c.m8646a();
+    public String getTableName() {
+        return (this.entityAnnotation == null || this.entityAnnotation.tableName().length() <= 0) ? this.entityClass.getSimpleName() : this.entityAnnotation.tableName();
     }
 
-    /* renamed from: a */
-    private Object m8655a(Object obj, String str) throws ClassNotFoundException, NoSuchFieldException, InvocationTargetException {
-        m8656a(obj);
-        Method m8652a = m8652a(str);
-        if (m8652a == null) {
-            throw new NoSuchFieldException("No Such Getter " + str);
+    private Object getFieldValue(Object entity, String fieldName) throws ClassNotFoundException, NoSuchFieldException, InvocationTargetException {
+        validateEntityType(entity);
+        Method getter = getGetter(fieldName);
+        if (getter == null) {
+            throw new NoSuchFieldException("No Such Getter " + fieldName);
         }
         try {
-            return m8652a.invoke(obj, new Object[0]);
+            return getter.invoke(entity, new Object[0]);
         } catch (IllegalAccessException e) {
             e.printStackTrace();
             return null;
         }
     }
 
-    /* renamed from: a */
-    private void m8654a(Object obj, String str, Object obj2) throws ClassNotFoundException, NoSuchFieldException, InvocationTargetException {
-        m8656a(obj);
-        Method m8649b = m8649b(str);
-        if (m8649b == null) {
-            throw new NoSuchFieldException("No Such Setter " + str);
+    private void setFieldValue(Object entity, String fieldName, Object value) throws ClassNotFoundException, NoSuchFieldException, InvocationTargetException {
+        validateEntityType(entity);
+        Method setter = getSetter(fieldName);
+        if (setter == null) {
+            throw new NoSuchFieldException("No Such Setter " + fieldName);
         }
         try {
-            m8649b.invoke(obj, MappingPolicy.m8609a(obj2, m8647c(str)));
+            setter.invoke(entity, MappingPolicy.convertValue(value, getFieldType(fieldName)));
         } catch (ClassCastException e) {
             e.printStackTrace();
-            throw new IllegalArgumentException("Illegal Argument Cast " + str);
+            throw new IllegalArgumentException("Illegal Argument Cast " + fieldName);
         } catch (IllegalAccessException e2) {
             e2.printStackTrace();
         }
     }
 
-    /* renamed from: a */
-    public Object m8657a(Cursor cursor) throws IllegalAccessException, InstantiationException, ClassNotFoundException {
-        Object newInstance = this.f2365a.newInstance();
+    public Object fromCursor(Cursor cursor) throws IllegalAccessException, InstantiationException, ClassNotFoundException {
+        Object instance = this.entityClass.newInstance();
         int columnCount = cursor.getColumnCount();
         for (int i = 0; i < columnCount; i++) {
             try {
-                m8654a(newInstance, cursor.getColumnName(i), cursor.getString(i));
-            } catch (ClassNotFoundException e) {
+                setFieldValue(instance, cursor.getColumnName(i), cursor.getString(i));
+            } catch (ClassNotFoundException | NoSuchFieldException | InvocationTargetException e) {
                 e.printStackTrace();
-            } catch (NoSuchFieldException e2) {
-                e2.printStackTrace();
-            } catch (InvocationTargetException e3) {
-                e3.printStackTrace();
             }
         }
-        return newInstance;
+        return instance;
     }
 
-    /* renamed from: a */
-    public ContentValues m8653a(Object obj, boolean z) throws ClassNotFoundException {
+    public ContentValues toContentValues(Object entity, boolean includeNulls) throws ClassNotFoundException {
         ContentValues contentValues = new ContentValues();
-        m8658a(contentValues, obj, z);
+        fillContentValues(contentValues, entity, includeNulls);
         return contentValues;
     }
 
-    /* renamed from: a */
-    void m8658a(ContentValues contentValues, Object obj, boolean z) throws ClassNotFoundException {
-        m8656a(obj);
-        for (Map.Entry<String, FieldDescriptor> entry : this.f2368d.entrySet()) {
+    void fillContentValues(ContentValues contentValues, Object entity, boolean includeNulls) throws ClassNotFoundException {
+        validateEntityType(entity);
+        for (Map.Entry<String, FieldDescriptor> entry : this.fieldDescriptors.entrySet()) {
             try {
                 String key = entry.getKey();
-                Object m8655a = m8655a(obj, key);
-                if (m8655a != null || z) {
-                    MappingPolicy.m8612a(contentValues, key, m8655a);
+                Object value = getFieldValue(entity, key);
+                if (value != null || includeNulls) {
+                    MappingPolicy.putContentValue(contentValues, key, value);
                 }
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | NoSuchFieldException | InvocationTargetException e) {
                 e.printStackTrace();
-            } catch (NoSuchFieldException e2) {
-                e2.printStackTrace();
-            } catch (InvocationTargetException e3) {
-                e3.printStackTrace();
             }
         }
     }
 
-    /* renamed from: b */
-    public String m8650b() {
-        String str;
-        Index[] m8644c;
+    public String buildCreateTableSql() {
+        String primaryKeyClause;
         StringBuilder sb = new StringBuilder();
-        if (this.f2367c == null || this.f2367c.m8645b().m8632a().length <= 0) {
-            str = null;
+        if (this.entityAnnotation == null || this.entityAnnotation.primaryKey().columns().length <= 0) {
+            primaryKeyClause = null;
         } else {
             sb.replace(0, sb.length(), "PRIMARY KEY (");
-            sb.append(StringUtils.spliceStringAndArray(", ", (Object[]) this.f2367c.m8645b().m8632a()));
+            sb.append(StringUtils.spliceStringAndArray(", ", (Object[]) this.entityAnnotation.primaryKey().columns()));
             sb.append(")");
-            str = sb.toString();
+            primaryKeyClause = sb.toString();
         }
-        ArrayList arrayList = new ArrayList();
-        if (this.f2367c != null) {
-            for (Index index : this.f2367c.m8644c()) {
-                if (index.m8633b().length > 0) {
-                    sb.replace(0, sb.length(), "INDEX ").append(index.m8634a()).append(" (");
-                    sb.append(StringUtils.spliceStringAndArray(", ", (Object[]) index.m8633b()));
+        ArrayList<String> indexClauses = new ArrayList<>();
+        if (this.entityAnnotation != null) {
+            for (Index index : this.entityAnnotation.indices()) {
+                if (index.columns().length > 0) {
+                    sb.replace(0, sb.length(), "INDEX ").append(index.name()).append(" (");
+                    sb.append(StringUtils.spliceStringAndArray(", ", (Object[]) index.columns()));
                     sb.append(")");
-                    arrayList.add(sb.toString());
+                    indexClauses.add(sb.toString());
                 }
             }
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (Map.Entry<String, FieldDescriptor> entry : this.f2368d.entrySet()) {
-            FieldDescriptor value = entry.getValue();
-            sb.replace(0, sb.length(), entry.getKey()).append(" ").append(MappingPolicy.m8608b(value.m8631a()));
-            if (value.m8618d() && str == null) {
+        ArrayList<String> columnDefs = new ArrayList<>();
+        for (Map.Entry<String, FieldDescriptor> entry : this.fieldDescriptors.entrySet()) {
+            FieldDescriptor descriptor = entry.getValue();
+            sb.replace(0, sb.length(), entry.getKey()).append(" ").append(MappingPolicy.getSqlType(descriptor.getFieldType()));
+            if (descriptor.isPrimaryKey() && primaryKeyClause == null) {
                 sb.append(" PRIMARY KEY");
             }
-            if (value.m8617e()) {
+            if (descriptor.isAutoIncrement()) {
                 sb.append(" AUTOINCREMENT");
             }
-            if (value.m8616f() != null && value.m8616f().length() > 0) {
-                sb.append(" DEFAULT ").append(value.m8616f());
+            if (descriptor.getDefaultValue() != null && descriptor.getDefaultValue().length() > 0) {
+                sb.append(" DEFAULT ").append(descriptor.getDefaultValue());
             }
-            if (value.m8615g() != null && value.m8615g().length() > 0) {
-                sb.append(" COMMENT ").append("'").append(value.m8615g()).append("'");
+            if (descriptor.getComment() != null && descriptor.getComment().length() > 0) {
+                sb.append(" COMMENT ").append("'").append(descriptor.getComment()).append("'");
             }
-            arrayList2.add(sb.toString());
+            columnDefs.add(sb.toString());
         }
-        sb.replace(0, sb.length(), "CREATE TABLE IF NOT EXISTS ").append(m8661a()).append(" (").append(StringUtils.arrayToString(", ", arrayList2));
-        if (str != null) {
-            sb.append(", ").append(str);
+        sb.replace(0, sb.length(), "CREATE TABLE IF NOT EXISTS ").append(getTableName()).append(" (").append(StringUtils.arrayToString(", ", columnDefs));
+        if (primaryKeyClause != null) {
+            sb.append(", ").append(primaryKeyClause);
         }
-        if (arrayList.size() > 0) {
-            sb.append(", ").append(StringUtils.arrayToString(", ", arrayList));
+        if (indexClauses.size() > 0) {
+            sb.append(", ").append(StringUtils.arrayToString(", ", indexClauses));
         }
         sb.append(")");
         return sb.toString();
     }
 
-    /* renamed from: c */
-    public String m8648c() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("DROP TABLE IF EXISTS ").append(m8661a());
-        return sb.toString();
+    public String buildDropTableSql() {
+        return "DROP TABLE IF EXISTS " + getTableName();
     }
 
-    /* renamed from: a */
-    public boolean m8660a(int i) {
-        for (String str : this.f2368d.keySet()) {
-            if (this.f2368d.get(str).m8620c() > i) {
+    public boolean isVersionCompatible(int dbVersion) {
+        for (String key : this.fieldDescriptors.keySet()) {
+            if (this.fieldDescriptors.get(key).getVersion() > dbVersion) {
                 return false;
             }
         }
         return true;
     }
 
-    /* renamed from: a */
-    public List<String> m8659a(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        for (String str : this.f2368d.keySet()) {
-            FieldDescriptor fieldDescriptor = this.f2368d.get(str);
-            if (fieldDescriptor.m8620c() > i) {
+    public List<String> buildUpgradeSqlList(int oldVersion, int newVersion) {
+        ArrayList<String> sqlList = new ArrayList<>();
+        for (String key : this.fieldDescriptors.keySet()) {
+            FieldDescriptor descriptor = this.fieldDescriptors.get(key);
+            if (descriptor.getVersion() > oldVersion) {
                 StringBuilder sb = new StringBuilder();
-                sb.append("ALTER TABLE ").append(m8661a()).append(" ADD COLUMN ").append(str).append(" ").append(MappingPolicy.m8608b(fieldDescriptor.m8631a()));
-                if (fieldDescriptor.m8618d()) {
+                sb.append("ALTER TABLE ").append(getTableName()).append(" ADD COLUMN ").append(key).append(" ").append(MappingPolicy.getSqlType(descriptor.getFieldType()));
+                if (descriptor.isPrimaryKey()) {
                     sb.append(" PRIMARY KEY");
                 }
-                if (fieldDescriptor.m8617e()) {
+                if (descriptor.isAutoIncrement()) {
                     sb.append(" AUTOINCREMENT");
                 }
-                if (fieldDescriptor.m8616f() != null && fieldDescriptor.m8616f().length() > 0) {
-                    sb.append(" DEFAULT ").append(fieldDescriptor.m8616f());
+                if (descriptor.getDefaultValue() != null && descriptor.getDefaultValue().length() > 0) {
+                    sb.append(" DEFAULT ").append(descriptor.getDefaultValue());
                 }
-                if (fieldDescriptor.m8615g() != null && fieldDescriptor.m8615g().length() > 0) {
-                    sb.append(" COMMENT ").append("'").append(fieldDescriptor.m8615g()).append("'");
+                if (descriptor.getComment() != null && descriptor.getComment().length() > 0) {
+                    sb.append(" COMMENT ").append("'").append(descriptor.getComment()).append("'");
                 }
-                arrayList.add(sb.toString());
+                sqlList.add(sb.toString());
             }
         }
-        return arrayList;
+        return sqlList;
     }
 
-    /* renamed from: a */
-    protected boolean m8656a(Object obj) throws ClassNotFoundException {
-        if (obj.getClass() != this.f2365a) {
+    protected boolean validateEntityType(Object entity) throws ClassNotFoundException {
+        if (entity.getClass() != this.entityClass) {
             throw new ClassNotFoundException();
         }
         return true;
     }
 
-    /* renamed from: a */
-    protected Method m8652a(String str) {
-        if (this.f2368d.containsKey(str)) {
-            return this.f2368d.get(str).m8614h();
+    protected Method getGetter(String fieldName) {
+        if (this.fieldDescriptors.containsKey(fieldName)) {
+            return this.fieldDescriptors.get(fieldName).getGetter();
         }
         return null;
     }
 
-    /* renamed from: b */
-    protected Method m8649b(String str) {
-        if (this.f2368d.containsKey(str)) {
-            return this.f2368d.get(str).m8613i();
+    protected Method getSetter(String fieldName) {
+        if (this.fieldDescriptors.containsKey(fieldName)) {
+            return this.fieldDescriptors.get(fieldName).getSetter();
         }
         return null;
     }
 
-    /* renamed from: c */
-    protected Class m8647c(String str) {
-        if (this.f2368d.containsKey(str)) {
-            return this.f2368d.get(str).m8631a();
+    protected Class getFieldType(String fieldName) {
+        if (this.fieldDescriptors.containsKey(fieldName)) {
+            return this.fieldDescriptors.get(fieldName).getFieldType();
         }
         return null;
     }

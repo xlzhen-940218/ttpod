@@ -50,7 +50,7 @@ public class ZipPackHandle extends PackHandle {
         this.f6523c = new ZipFile(file);
         long lastModified = file.lastModified();
         if (this.f6524d.isEmpty() || !TextUtils.equals(this.f6521a, str) || lastModified != this.f6522b) {
-            m3754b();
+            loadZipEntries();
         }
         this.f6521a = str;
         this.f6522b = lastModified;
@@ -69,7 +69,7 @@ public class ZipPackHandle extends PackHandle {
     }
 
     /* renamed from: b */
-    private void m3754b() {
+    private void loadZipEntries() {
         if (streamNotNull()) {
             this.f6524d.clear();
             Enumeration<? extends ZipEntry> entries = this.f6523c.entries();
@@ -92,10 +92,10 @@ public class ZipPackHandle extends PackHandle {
     public byte[] loadTskResource(String str) throws IOException {
         int size;
         byte[] bArr = null;
-        ZipEntry m3752c = m3752c(str);
-        if (m3752c != null && (size = (int) m3752c.getSize()) > 0) {
+        ZipEntry findZipEntry = findZipEntry(str);
+        if (findZipEntry != null && (size = (int) findZipEntry.getSize()) > 0) {
             bArr = new byte[size];
-            InputStream inputStream = this.f6523c.getInputStream(m3752c);
+            InputStream inputStream = this.f6523c.getInputStream(findZipEntry);
             int i = 0;
             do {
                 try {
@@ -113,7 +113,7 @@ public class ZipPackHandle extends PackHandle {
     }
 
     /* renamed from: c */
-    private ZipEntry m3752c(String str) {
+    private ZipEntry findZipEntry(String str) {
         return this.f6524d.get(str.toLowerCase(Locale.US));
     }
 }

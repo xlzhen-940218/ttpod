@@ -54,14 +54,14 @@ public abstract class BaseActivity extends FragmentActivity {
         public void handleMessage(Message message) {
             try {
                 boolean booleanValue = ((Boolean) message.obj).booleanValue();
-                Preferences.m3033X(booleanValue);
+                Preferences.setBackgroundState(booleanValue);
                 if (booleanValue) {
-                    SupportFactory.getInstance(BaseApplication.getApplication()).m2460p();
+                    SupportFactory.getInstance(BaseApplication.getApplication()).startMiniLyric();
                     CommandCenter.getInstance().execute(new Command(CommandID.SAVE_UNICOM_TOTAL_FLOW, new Object[0]));
                     //StartupStatistic.m4922b();
                     return;
                 }
-                SupportFactory.getInstance(BaseApplication.getApplication()).m2459q();
+                SupportFactory.getInstance(BaseApplication.getApplication()).stopMiniLyric();
             } catch (Throwable th) {
                 th.printStackTrace();
             }
@@ -75,13 +75,13 @@ public abstract class BaseActivity extends FragmentActivity {
     @Override // android.support.v4.app.FragmentActivity, android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        SmartBarUtils.m4642a(getWindow().getDecorView());
+        SmartBarUtils.hideSmartBar(getWindow().getDecorView());
         WindowCompatUtils.applyEdgeToEdge(this);
         this.mStatus = 0;
-        ActivityManager.getInstance().m4617a(this);
+        ActivityManager.getInstance().addActivity(this);
         Map<CommandID, Method> requestCommandMap = requestCommandMap();
         assertCommandMap(requestCommandMap);
-        CommandCenter.getInstance().m4597a(this, requestCommandMap);
+        CommandCenter.getInstance().registerReceiver(this, requestCommandMap);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -117,7 +117,7 @@ public abstract class BaseActivity extends FragmentActivity {
         ActivityManager.getInstance().resumeActivity(this);
         setBackgroundState(false);
         //UmengStatisticUtils.m4868a(this);
-        MediaButtonReceiver.m2252b();
+        MediaButtonReceiver.registerMediaButtonEvent();
         if (!"none".equals(this.mSPage)) {
 
         }
@@ -186,9 +186,9 @@ public abstract class BaseActivity extends FragmentActivity {
         this.mStatus = 5;
         ActivityManager.getInstance().removeActivity(this);
         if (this.mFragmentBackStackManager != null) {
-            this.mFragmentBackStackManager.m4578b();
+            this.mFragmentBackStackManager.clearRootFragment();
         }
-        CommandCenter.getInstance().m4599a(this);
+        CommandCenter.getInstance().unregisterReceiver(this);
         super.onDestroy();
     }
 
@@ -199,17 +199,17 @@ public abstract class BaseActivity extends FragmentActivity {
             super.onBackPressed();
         } else if (this.mCurrentFragment != null && !this.mCurrentFragment.isChildFragmentBackStackEmpty()) {
             this.mCurrentFragment.processBackPressed();
-        } else if (this.mFragmentBackStackManager.m4581a()) {
+        } else if (this.mFragmentBackStackManager.isBackStackEmpty()) {
             super.onBackPressed();
         } else {
-            this.mFragmentBackStackManager.m4576c().onBackPressed();
+            this.mFragmentBackStackManager.getTopFragment().onBackPressed();
         }
     }
 
     @Override // android.app.Activity
     public void finish() {
         if (!isFinishing()) {
-            CommandCenter.getInstance().m4599a(this);
+            CommandCenter.getInstance().unregisterReceiver(this);
             super.finish();
         }
     }
@@ -222,7 +222,7 @@ public abstract class BaseActivity extends FragmentActivity {
         if (this.mCurrentFragment != null && !this.mCurrentFragment.isChildFragmentBackStackEmpty()) {
             return false;
         }
-        return this.mFragmentBackStackManager.m4581a();
+        return this.mFragmentBackStackManager.isBackStackEmpty();
     }
 
     private Map<CommandID, Method> requestCommandMap() {
@@ -247,7 +247,7 @@ public abstract class BaseActivity extends FragmentActivity {
 
     public final void launchFragment(BaseFragment baseFragment) {
         baseFragment.setFragmentHandler(this.mFragmentBackStackManager);
-        this.mFragmentBackStackManager.mo4568c(baseFragment);
+        this.mFragmentBackStackManager.launchFragment(baseFragment);
     }
 
     public final void setCurrentFragment(BaseFragment baseFragment) {
@@ -261,12 +261,12 @@ public abstract class BaseActivity extends FragmentActivity {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public final void setPrimaryFragment(BaseFragment baseFragment) {
-        this.mFragmentBackStackManager.m4579a(baseFragment);
+        this.mFragmentBackStackManager.setRootFragment(baseFragment);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public final BaseFragment getPrimaryFragment() {
-        return this.mFragmentBackStackManager.m4574e();
+        return this.mFragmentBackStackManager.getRootFragment();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -274,7 +274,7 @@ public abstract class BaseActivity extends FragmentActivity {
         if (this.mFragmentBackStackManager == null) {
             this.mFragmentBackStackManager = new FragmentBackStackManager(getSupportFragmentManager());
         }
-        this.mFragmentBackStackManager.m4580a(i, i2, i3);
+        this.mFragmentBackStackManager.initContainer(i, i2, i3);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -286,12 +286,12 @@ public abstract class BaseActivity extends FragmentActivity {
     @Override // android.app.Activity, android.view.Window.Callback
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        AutoDelloc.m7234a((Activity) this);
+        AutoDelloc.dealloc((Activity) this);
     }
 
     public BaseFragment getTopFragment() {
         if (this.mFragmentBackStackManager != null) {
-            return this.mFragmentBackStackManager.m4576c();
+            return this.mFragmentBackStackManager.getTopFragment();
         }
         return null;
     }

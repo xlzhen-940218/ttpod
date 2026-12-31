@@ -35,50 +35,50 @@ public final class FollowManager {
     /* compiled from: FollowManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.f.b$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1901a {
+    public interface OnSyncFollowListener {
         /* renamed from: a */
-        void mo4041a();
+        void onSyncFollowFinished();
     }
 
     private FollowManager() {
     }
 
     /* renamed from: a */
-    public static FollowManager m4064a() {
+    public static FollowManager getInstance() {
         return f6127a;
     }
 
     /* renamed from: a */
-    public BaseResult m4063a(long j) {
-        m4062a((InterfaceC1901a) null);
-        BaseResult m4056a = MusicCircleModule.m4056a(FriendsAPI.m8891a(Preferences.m2954aq().getAccessToken(), j));
-        if (1 == m4056a.getCode()) {
+    public BaseResult followUser(long j) {
+        syncFollowings((OnSyncFollowListener) null);
+        BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(FriendsAPI.addFriend(Preferences.getUserInfo().getAccessToken(), j));
+        if (1 == executeSyncRequest.getCode()) {
             synchronized (this.f6132f) {
                 this.f6128b.put(j, Long.valueOf(j));
             }
         }
-        return m4056a;
+        return executeSyncRequest;
     }
 
     /* renamed from: b */
-    public BaseResult m4061b(long j) {
-        m4062a((InterfaceC1901a) null);
-        BaseResult m4056a = MusicCircleModule.m4056a(FriendsAPI.m8888b(Preferences.m2954aq().getAccessToken(), j));
-        if (1 == m4056a.getCode()) {
+    public BaseResult unfollowUser(long j) {
+        syncFollowings((OnSyncFollowListener) null);
+        BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(FriendsAPI.deleteFriend(Preferences.getUserInfo().getAccessToken(), j));
+        if (1 == executeSyncRequest.getCode()) {
             synchronized (this.f6132f) {
                 this.f6128b.remove(j);
             }
         }
-        return m4056a;
+        return executeSyncRequest;
     }
 
     /* renamed from: c */
-    public boolean m4060c(long j) {
+    public boolean isFollowing(long j) {
         return this.f6128b.get(j) != null;
     }
 
     /* renamed from: a */
-    public void m4062a(InterfaceC1901a interfaceC1901a) {
+    public void syncFollowings(OnSyncFollowListener interfaceC1901a) {
         if (this.f6130d != this.f6129c) {
             this.f6130d = this.f6129c;
             this.f6128b.clear();
@@ -88,7 +88,7 @@ public final class FollowManager {
             synchronized (this.f6132f) {
                 if (!this.f6131e) {
                     this.f6133g = System.currentTimeMillis();
-                    IdListResult idListResult = (IdListResult) MusicCircleModule.m4056a(FriendsAPI.m8893a(this.f6130d));
+                    IdListResult idListResult = (IdListResult) MusicCircleModule.executeSyncRequest(FriendsAPI.getFollowingIds(this.f6130d));
                     if (idListResult.isSuccess()) {
                         this.f6131e = true;
                         Iterator<Long> it = idListResult.getDataList().iterator();
@@ -97,7 +97,7 @@ public final class FollowManager {
                             this.f6128b.put(longValue, Long.valueOf(longValue));
                         }
                         if (interfaceC1901a != null) {
-                            interfaceC1901a.mo4041a();
+                            interfaceC1901a.onSyncFollowFinished();
                         }
                     }
                 }
@@ -106,7 +106,7 @@ public final class FollowManager {
     }
 
     /* renamed from: d */
-    public void m4059d(long j) {
+    public void setCurrentUserId(long j) {
         if (j <= 0) {
             throw new IllegalArgumentException("invalid loginUid");
         }

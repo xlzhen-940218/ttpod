@@ -147,13 +147,13 @@ public class BoostFragment extends BaseFragment {
     }
 
     public void updateAudioEffectInfo() {
-        updateView(SupportFactory.getInstance(BaseApplication.getApplication()).m2457s());
+        updateView(SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam());
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.mIsEdit = Preferences.m2960ak();
+        this.mIsEdit = Preferences.isEffectIsEdit();
     }
 
     @Override // android.support.v4.app.Fragment
@@ -161,7 +161,7 @@ public class BoostFragment extends BaseFragment {
         if (this.mRootView == null) {
             this.mRootView = layoutInflater.inflate(R.layout.fragment_audio_effect_boost_new, viewGroup, false);
             initViews();
-            updateView(SupportFactory.getInstance(BaseApplication.getApplication()).m2457s(), true);
+            updateView(SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam(), true);
         }
         return this.mRootView;
     }
@@ -208,35 +208,35 @@ public class BoostFragment extends BaseFragment {
 
     public void updateView(AudioEffectParam audioEffectParam) {
         if (audioEffectParam != null) {
-            int m1404b = RadialProgressWidget.m1404b(audioEffectParam.m4448a());
+            int m1404b = RadialProgressWidget.m1404b(audioEffectParam.getBass());
             if (mBass != m1404b) {
                 mBass = m1404b;
                 this.mButtonBass.setCurrentValue(m1404b);
                 this.mBassText.setText(String.valueOf(m1404b));
             }
-            int m1404b2 = RadialProgressWidget.m1404b(audioEffectParam.m4439b());
+            int m1404b2 = RadialProgressWidget.m1404b(audioEffectParam.getTreble());
             if (mTreble != m1404b2) {
                 mTreble = m1404b2;
                 this.mButtonTreble.setCurrentValue(m1404b2);
                 this.mTrebleText.setText(String.valueOf(m1404b2));
             }
-            int m1404b3 = RadialProgressWidget.m1404b(audioEffectParam.m4433c());
+            int m1404b3 = RadialProgressWidget.m1404b(audioEffectParam.getVirtualizer());
             if (mVirtualizer != m1404b3) {
                 mVirtualizer = m1404b3;
                 this.mButtonVirtualizer.setCurrentValue(m1404b3);
                 this.mVirtualizerText.setText(String.valueOf(m1404b3));
             }
-            boolean m4423f = audioEffectParam.m4423f();
+            boolean isBoostLimit = audioEffectParam.isBoostLimit();
             boolean isChecked = this.mImageLimit.isChecked();
-            if (this.mLimit != m4423f || m4423f != isChecked) {
-                this.mLimit = m4423f;
-                this.mImageLimit.setChecked(m4423f);
-                Preferences.m3073D(m4423f);
+            if (this.mLimit != isBoostLimit || isBoostLimit != isChecked) {
+                this.mLimit = isBoostLimit;
+                this.mImageLimit.setChecked(isBoostLimit);
+                Preferences.setBoostlimitEnabled(isBoostLimit);
             }
-            float m4426e = audioEffectParam.m4426e();
-            if (this.mBalance != m4426e) {
-                this.mBalance = m4426e;
-                this.mSeekBarTreble.setProgress(Math.round((m4426e + 1.0f) * 5.0f));
+            float getChannelBalance = audioEffectParam.getChannelBalance();
+            if (this.mBalance != getChannelBalance) {
+                this.mBalance = getChannelBalance;
+                this.mSeekBarTreble.setProgress(Math.round((getChannelBalance + 1.0f) * 5.0f));
             }
         }
     }
@@ -290,7 +290,7 @@ public class BoostFragment extends BaseFragment {
     public void judgeEffectIsEdit() {
         if (!this.mIsEdit) {
             this.mIsEdit = true;
-            Preferences.m3075C(true);
+            Preferences.setEffectIsEdit(true);
         }
     }
 

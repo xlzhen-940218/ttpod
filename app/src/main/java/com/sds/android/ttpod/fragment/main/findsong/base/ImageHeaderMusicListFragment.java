@@ -103,10 +103,10 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
         updatePlayStatus(PlayStatus.STATUS_PLAYING);
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -144,7 +144,7 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onResume() {
         super.onResume();
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
     }
 
     private void initOnlineMediaListFragment() {
@@ -178,15 +178,15 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     public void togglePlayMedia(long j) {
         if (!this.mOnlineMediaListFragment.isEmpty()) {
-            OnlineMediaUtils.m4678a(this.mPlayingSongId, this.mOnlineMediaListFragment.getMediaItemList(), this.mPlayingGroupName, j);
+            OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mOnlineMediaListFragment.getMediaItemList(), this.mPlayingGroupName, j);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void replayPlayMediaRepeat(long j) {
         if (!this.mOnlineMediaListFragment.isEmpty()) {
-            OnlineMediaUtils.m4673a(this.mOnlineMediaListFragment.getMediaItemList(), this.mPlayingGroupName, j);
-            Preferences.m3018a(PlayMode.REPEAT);
+            OnlineMediaUtils.playMediaListWithTargetSong(this.mOnlineMediaListFragment.getMediaItemList(), this.mPlayingGroupName, j);
+            Preferences.setPlayMode(PlayMode.REPEAT);
         }
     }
 
@@ -197,7 +197,7 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public boolean isSongListNotLoaded() {
-        return this.mOnlineMediaListFragment == null || ListUtils.m4718a(this.mOnlineMediaListFragment.getMediaItemList());
+        return this.mOnlineMediaListFragment == null || ListUtils.isEmpty(this.mOnlineMediaListFragment.getMediaItemList());
     }
 
     protected ActionExpandableListView getListView() {

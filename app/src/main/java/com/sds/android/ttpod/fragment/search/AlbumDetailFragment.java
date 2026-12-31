@@ -105,13 +105,13 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
         return this.mRootView;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mRootView != null) {
-            ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
-            ThemeManager.m3269a(this.mSongCount, ThemeElement.SUB_BAR_BACKGROUND);
-            ThemeManager.m3269a(this.mSongCount, ThemeElement.SUB_BAR_TEXT);
+            ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mSongCount, ThemeElement.SUB_BAR_BACKGROUND);
+            ThemeManager.applyTheme(this.mSongCount, ThemeElement.SUB_BAR_TEXT);
             if (this.mAlbumHeader != null) {
                 loadHeaderTheme();
             } else {
@@ -129,14 +129,14 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void loadHeaderTheme() {
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.layout_album_introduce), ThemeElement.CARD_BACKGROUND);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_name), ThemeElement.CARD_TEXT);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_artist), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_lang), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_publish_time), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_introduce), ThemeElement.CARD_TEXT);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_song_count), ThemeElement.TILE_TEXT);
-        ThemeManager.m3269a(this.mAlbumHeader.findViewById(R.id.album_song_count), ThemeElement.TILE_MASK);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.layout_album_introduce), ThemeElement.CARD_BACKGROUND);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_name), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_artist), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_lang), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_publish_time), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_introduce), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_song_count), ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.mAlbumHeader.findViewById(R.id.album_song_count), ThemeElement.TILE_MASK);
     }
 
     private void initActionBar() {
@@ -194,7 +194,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void togglePlayMedia() {
         if (!this.mAlbumListFragment.isEmpty()) {
-            OnlineMediaUtils.m4679a(this.mPlayingSongId, this.mAlbumListFragment.getList(), OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
+            OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mAlbumListFragment.getList(), OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
         }
     }
 
@@ -236,13 +236,13 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onLoadFinished() {
         super.onLoadFinished();
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void requestSongList() {
         this.mAlbumListFragment.updateStateViews(null);
-        OnlineMediaUtils.m4677a(this.mAlbumItem, new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.fragment.search.AlbumDetailFragment.5
+        OnlineMediaUtils.loadAlbumSongs(this.mAlbumItem, new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.fragment.search.AlbumDetailFragment.5
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
@@ -250,7 +250,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
                 ArrayList arrayList = new ArrayList();
                 for (OnlineMediaItem onlineMediaItem : dataList) {
                     if (onlineMediaItem != null) {
-                        arrayList.add(MediaItemUtils.m4716a(onlineMediaItem));
+                        arrayList.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
                     }
                 }
                 if (AlbumDetailFragment.this.isAdded()) {

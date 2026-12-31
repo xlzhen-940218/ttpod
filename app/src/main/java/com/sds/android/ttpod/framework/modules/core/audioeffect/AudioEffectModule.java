@@ -77,7 +77,7 @@ public class AudioEffectModule extends BaseModule {
     private Runnable f5862e = new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.1
         @Override // java.lang.Runnable
         public void run() {
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
         }
     };
 
@@ -85,18 +85,18 @@ public class AudioEffectModule extends BaseModule {
     private Handler f5863f = new Handler();
 
     /* renamed from: g */
-    private RunnableC1855a f5864g = new RunnableC1855a();
+    private ReloadEffectRunnable f5864g = new ReloadEffectRunnable();
 
     /* compiled from: AudioEffectModule.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.core.audioeffect.c$a */
     /* loaded from: classes.dex */
-    private class RunnableC1855a implements Runnable {
-        private RunnableC1855a() {
+    private class ReloadEffectRunnable implements Runnable {
+        private ReloadEffectRunnable() {
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            AudioEffectModule.this.m4355h();
+            AudioEffectModule.this.reloadAllEffectGroups();
         }
     }
 
@@ -109,12 +109,12 @@ public class AudioEffectModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        m4357f();
-        this.f5861d = Cache.getInstance().m3148p();
+        loadLocalEffectListsAsync();
+        this.f5861d = Cache.getInstance().getPickedEffectRecords();
     }
 
     /* renamed from: f */
-    private void m4357f() {
+    private void loadLocalEffectListsAsync() {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.5
             @Override // java.lang.Runnable
             public void run() {
@@ -122,12 +122,12 @@ public class AudioEffectModule extends BaseModule {
                 if (!MediaStorage.isGroupExisted(AudioEffectModule.sContext, MediaStorage.GROUP_ID_EFFECT_LOCAL)) {
                     MediaStorage.insertGroup(AudioEffectModule.sContext, MediaStorage.GROUP_NAME_EFFECT_LOCAL, MediaStorage.GROUP_ID_EFFECT_LOCAL, GroupType.CUSTOM_LOCAL);
                 } else {
-                    AudioEffectModule.this.f5859b = AudioEffectModule.this.m4358e(MediaStorage.GROUP_ID_EFFECT_LOCAL);
+                    AudioEffectModule.this.f5859b = AudioEffectModule.this.queryEffectMediaIds(MediaStorage.GROUP_ID_EFFECT_LOCAL);
                 }
                 if (!MediaStorage.isGroupExisted(AudioEffectModule.sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE)) {
                     MediaStorage.insertGroup(AudioEffectModule.sContext, MediaStorage.GROUP_NAME_EFFECT_ONLINE, MediaStorage.GROUP_ID_EFFECT_ONLINE, GroupType.CUSTOM_ONLINE);
                 } else {
-                    AudioEffectModule.this.f5860c = AudioEffectModule.this.m4358e(MediaStorage.GROUP_ID_EFFECT_ONLINE);
+                    AudioEffectModule.this.f5860c = AudioEffectModule.this.queryEffectMediaIds(MediaStorage.GROUP_ID_EFFECT_ONLINE);
                 }
                 AudioEffectModule.f5858a.unlock();
             }
@@ -137,7 +137,7 @@ public class AudioEffectModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onDestroy() {
         super.onDestroy();
-        Cache.getInstance().m3201a(this.f5861d);
+        Cache.getInstance().setPickedEffectRecords(this.f5861d);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -179,49 +179,49 @@ public class AudioEffectModule extends BaseModule {
     }
 
     public void setCloudAudioEffectEnabled(Boolean bool) {
-        Preferences.m3079A(bool.booleanValue());
+        Preferences.setCloudAudioEffectEnabled(bool.booleanValue());
     }
 
     public void setLocalAudioEffectEnabled(Boolean bool) {
         if (bool.booleanValue()) {
-            SupportFactory.getInstance(BaseApplication.getApplication()).m2455u();
+            SupportFactory.getInstance(BaseApplication.getApplication()).reloadAudioEffectNow();
         } else {
-            SupportFactory.getInstance(BaseApplication.getApplication()).m2456t();
+            SupportFactory.getInstance(BaseApplication.getApplication()).loadAudioEffect();
         }
     }
 
     public void setAudioEffectTryMode(Boolean bool) {
-        SupportFactory.getInstance(BaseApplication.getApplication()).m2492a(bool);
+        SupportFactory.getInstance(BaseApplication.getApplication()).setAudioEffectEnabled(bool);
     }
 
     public void applyCloudAudioEffect(AudioEffectItem audioEffectItem, Boolean bool) {
-        SupportFactory.getInstance(BaseApplication.getApplication()).m2501a(audioEffectItem, bool.booleanValue());
+        SupportFactory.getInstance(BaseApplication.getApplication()).applyAudioEffectItem(audioEffectItem, bool.booleanValue());
     }
 
     public void setEqualizer(TTEqualizer.Settings settings) {
-        Preferences.m2868j(settings.toString());
-        m4376a(7);
+        Preferences.setEqualizerSetting(settings.toString());
+        reloadAudioEffect(7);
     }
 
     /* renamed from: g */
-    private void m4356g() {
-        CommandCenter.getInstance().m4603a(new Command(CommandID.UPDATE_MANUAL_SETTING_EFFECT, new Object[0]), ModuleID.AUDIO_EFFECT, 500);
+    private void notifyManualEffectUpdated() {
+        CommandCenter.getInstance().executeDelayed(new Command(CommandID.UPDATE_MANUAL_SETTING_EFFECT, new Object[0]), ModuleID.AUDIO_EFFECT, 500);
     }
 
     /* renamed from: a */
-    private void m4376a(int i) {
-        SupportFactory.getInstance(BaseApplication.getApplication()).m2504a(i);
-        m4356g();
+    private void reloadAudioEffect(int i) {
+        SupportFactory.getInstance(BaseApplication.getApplication()).reloadAudioEffect(i);
+        notifyManualEffectUpdated();
     }
 
     public TTEqualizer.Settings getEqualizer() {
         TTEqualizer.Settings settings;
         try {
-            AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-            if (m2457s == null) {
-                settings = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+            AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+            if (getAudioEffectParam == null) {
+                settings = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
             } else {
-                settings = new TTEqualizer.Settings(m2457s.m4421g());
+                settings = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText());
             }
             return settings;
         } catch (Exception e) {
@@ -230,57 +230,57 @@ public class AudioEffectModule extends BaseModule {
     }
 
     public void setBassBoost(Integer num) {
-        Preferences.m2869j(num.intValue());
-        m4376a(1);
+        Preferences.setBassboostStrength(num.intValue());
+        reloadAudioEffect(1);
     }
 
     public void setAudioEffectReset() {
-        SupportFactory.getInstance(BaseApplication.getApplication()).m2461o();
-        m4356g();
+        SupportFactory.getInstance(BaseApplication.getApplication()).resetAudioEffect();
+        notifyManualEffectUpdated();
     }
 
     public void setBoostLimitEnabled(Boolean bool) {
-        Preferences.m3073D(bool.booleanValue());
-        m4376a(6);
+        Preferences.setBoostlimitEnabled(bool.booleanValue());
+        reloadAudioEffect(6);
     }
 
     public void setTrebleBoost(Integer num) {
-        Preferences.m2865k(num.intValue());
-        m4376a(2);
+        Preferences.setTrebleboostStrength(num.intValue());
+        reloadAudioEffect(2);
     }
 
     public void setVirtualizer(Integer num) {
-        Preferences.m2861l(num.intValue());
-        m4376a(3);
+        Preferences.setVirtualizerStrength(num.intValue());
+        reloadAudioEffect(3);
     }
 
     public void setReverb(Integer num) {
-        Preferences.m2873i(num.intValue());
-        m4376a(4);
+        Preferences.setReverbPreset(num.intValue());
+        reloadAudioEffect(4);
     }
 
     public void setChannelBalance(Float f) {
-        Preferences.m3027a(f.floatValue());
-        m4376a(5);
+        Preferences.setChannelBalance(f.floatValue());
+        reloadAudioEffect(5);
     }
 
     public void saveCustomEqualizer(TTEqualizer.Settings settings) {
-        DebugUtils.m8426a(settings, "TTEqualizer.Settings");
-        m4364b(settings.getName());
-        String m4369a = m4369a(settings.getName());
-        FileUtils.exists(m4369a);
-        FileUtils.writeStringToFile(settings.toString(), m4369a);
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_CUSTOM_EQUALIZER, settings), ModuleID.AUDIO_EFFECT);
+        DebugUtils.assertNotNull(settings, "TTEqualizer.Settings");
+        validateCustomEqualizerName(settings.getName());
+        String getEqualizerFilePath = getEqualizerFilePath(settings.getName());
+        FileUtils.exists(getEqualizerFilePath);
+        FileUtils.writeStringToFile(settings.toString(), getEqualizerFilePath);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_CUSTOM_EQUALIZER, settings), ModuleID.AUDIO_EFFECT);
     }
 
     public void deleteCustomEqualizer(String str) {
-        DebugUtils.m8426a(str, "equalizerName");
-        m4364b(str);
-        FileUtils.exists(m4369a(str));
+        DebugUtils.assertNotNull(str, "equalizerName");
+        validateCustomEqualizerName(str);
+        FileUtils.exists(getEqualizerFilePath(str));
     }
 
     /* renamed from: a */
-    private String m4369a(String str) {
+    private String getEqualizerFilePath(String str) {
         return TTPodConfig.getEqualizerPath() + File.separator + str + ".tteq";
     }
 
@@ -338,84 +338,84 @@ public class AudioEffectModule extends BaseModule {
                         }
                     }
                 }
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_CUSTOM_EQUALIZER_LIST, arrayList), ModuleID.AUDIO_EFFECT);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_CUSTOM_EQUALIZER_LIST, arrayList), ModuleID.AUDIO_EFFECT);
             }
         });
     }
 
     /* renamed from: b */
-    private void m4364b(String str) {
-        if (EnvironmentUtils.AppConfig.getTestMode() && EqualizerPreset.m4337a().contains(str)) {
+    private void validateCustomEqualizerName(String str) {
+        if (EnvironmentUtils.AppConfig.getTestMode() && EqualizerPreset.getPresetNames().contains(str)) {
             throw new IllegalArgumentException(str + " is default preset!");
         }
     }
 
     public void queryEffectUserInfo() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CloudAudioEffectAPI.m8929a(m2954aq.getAccessToken()).m8544a(new RequestCallback<AudioEffectUserResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.7
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CloudAudioEffectAPI.getUserInfo(getUserInfo.getAccessToken()).executeAsync(new RequestCallback<AudioEffectUserResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.7
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(AudioEffectUserResult audioEffectUserResult) {
-                    CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_QUERY_EFFECT_USERINFO, audioEffectUserResult), ModuleID.AUDIO_EFFECT);
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_QUERY_EFFECT_USERINFO, audioEffectUserResult), ModuleID.AUDIO_EFFECT);
                 }
 
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: b */
                 public void onRequestFailure(AudioEffectUserResult audioEffectUserResult) {
-                    CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_QUERY_EFFECT_USERINFO, audioEffectUserResult), ModuleID.AUDIO_EFFECT);
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_QUERY_EFFECT_USERINFO, audioEffectUserResult), ModuleID.AUDIO_EFFECT);
                 }
             });
         }
     }
 
     public void queryEffect(MediaItem mediaItem, Integer num, Integer num2) {
-        Request<AudioEffectItemResult> m8927a;
+        Request<AudioEffectItemResult> queryBySongInfo;
         if (mediaItem.getSongID() != null && mediaItem.getSongID().longValue() != 0) {
-            m8927a = CloudAudioEffectAPI.m8930a(mediaItem.getSongID().longValue(), num.intValue(), num2.intValue());
+            queryBySongInfo = CloudAudioEffectAPI.queryBySongId(mediaItem.getSongID().longValue(), num.intValue(), num2.intValue());
         } else {
-            m8927a = CloudAudioEffectAPI.m8927a(mediaItem.getTitle(), mediaItem.getArtist(), num.intValue(), num2.intValue());
+            queryBySongInfo = CloudAudioEffectAPI.queryBySongInfo(mediaItem.getTitle(), mediaItem.getArtist(), num.intValue(), num2.intValue());
         }
-        m8927a.m8544a(new RequestCallback<AudioEffectItemResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.8
+        queryBySongInfo.executeAsync(new RequestCallback<AudioEffectItemResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.8
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(AudioEffectItemResult audioEffectItemResult) {
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_QUERY_EFFECT, audioEffectItemResult), ModuleID.AUDIO_EFFECT);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_QUERY_EFFECT, audioEffectItemResult), ModuleID.AUDIO_EFFECT);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(AudioEffectItemResult audioEffectItemResult) {
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_QUERY_EFFECT, audioEffectItemResult), ModuleID.AUDIO_EFFECT);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_QUERY_EFFECT, audioEffectItemResult), ModuleID.AUDIO_EFFECT);
             }
         });
     }
 
     public void pickEffect(final String str) {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CloudAudioEffectAPI.m8928a(m2954aq.getAccessToken(), str).m8544a(new RequestCallback<AudioEffectCommResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.9
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CloudAudioEffectAPI.pickAudioEffect(getUserInfo.getAccessToken(), str).executeAsync(new RequestCallback<AudioEffectCommResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.9
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(AudioEffectCommResult audioEffectCommResult) {
                     AudioEffectModule.this.f5861d.put(str, Boolean.TRUE);
-                    CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_PICK_EFFECT, audioEffectCommResult, str), ModuleID.AUDIO_EFFECT);
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_PICK_EFFECT, audioEffectCommResult, str), ModuleID.AUDIO_EFFECT);
                 }
 
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: b */
                 public void onRequestFailure(AudioEffectCommResult audioEffectCommResult) {
                     AudioEffectModule.this.f5861d.put(str, Boolean.TRUE);
-                    CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_PICK_EFFECT, audioEffectCommResult, str), ModuleID.AUDIO_EFFECT);
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_PICK_EFFECT, audioEffectCommResult, str), ModuleID.AUDIO_EFFECT);
                 }
             });
         }
     }
 
     public void bindEffect(String str) {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CloudAudioEffectAPI.m8924b(m2954aq.getAccessToken(), str).m8544a(new RequestCallback<AudioEffectCommResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.10
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CloudAudioEffectAPI.bindAudioEffect(getUserInfo.getAccessToken(), str).executeAsync(new RequestCallback<AudioEffectCommResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.10
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(AudioEffectCommResult audioEffectCommResult) {
@@ -435,68 +435,68 @@ public class AudioEffectModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: h */
-    public void m4355h() {
-        m4354i();
+    public void reloadAllEffectGroups() {
+        reloadLocalEffectGroup();
         File file = new File(TTPodConfig.getEffectPath());
         if (!file.exists()) {
             file.mkdirs();
         }
         File[] listFiles = file.listFiles();
         if (listFiles == null) {
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_QUERY_PRIVATE_EFFECT, new ArrayList(), new ArrayList()), ModuleID.AUDIO_EFFECT);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_QUERY_PRIVATE_EFFECT, new ArrayList(), new ArrayList()), ModuleID.AUDIO_EFFECT);
             return;
         }
         ArrayList<PrivateEffectItem> arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList<PrivateEffectItem> arrayList3 = new ArrayList();
         for (File file2 : listFiles) {
-            PrivateEffectItem m4360d = m4360d(file2.getAbsolutePath());
-            if (m4360d != null) {
-                long m4326e = m4360d.m4326e();
-                if (m4326e == 0 && !StringUtils.isEmpty(m4360d.m4327d())) {
-                    MediaItem m4712a = MediaItemUtils.m4712a(m4360d.m4327d());
-                    LogUtils.debug("AudioEffectModule", "buildMediaItem from " + m4360d.m4327d() + ", mediaitem=" + m4712a);
-                    if (m4712a != null) {
-                        m4712a.setSongID(Long.valueOf(m4326e));
-                        m4360d.m4330a(m4712a);
-                        arrayList.add(m4360d);
+            PrivateEffectItem loadPrivateEffectItem = loadPrivateEffectItem(file2.getAbsolutePath());
+            if (loadPrivateEffectItem != null) {
+                long getSongId = loadPrivateEffectItem.getSongId();
+                if (getSongId == 0 && !StringUtils.isEmpty(loadPrivateEffectItem.getNickName())) {
+                    MediaItem fromLocalFile = MediaItemUtils.fromLocalFile(loadPrivateEffectItem.getNickName());
+                    LogUtils.debug("AudioEffectModule", "buildMediaItem from " + loadPrivateEffectItem.getNickName() + ", mediaitem=" + fromLocalFile);
+                    if (fromLocalFile != null) {
+                        fromLocalFile.setSongID(Long.valueOf(getSongId));
+                        loadPrivateEffectItem.setMediaItem(fromLocalFile);
+                        arrayList.add(loadPrivateEffectItem);
                     }
-                } else if (m4326e > 0) {
-                    String m4370a = m4370a(Long.valueOf(m4326e));
+                } else if (getSongId > 0) {
+                    String formatSongId = formatSongId(Long.valueOf(getSongId));
                     f5858a.lock();
-                    if (this.f5860c.contains(m4370a)) {
+                    if (this.f5860c.contains(formatSongId)) {
                         f5858a.unlock();
-                        MediaItem queryMediaItem = MediaStorage.queryMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, m4370a);
+                        MediaItem queryMediaItem = MediaStorage.queryMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, formatSongId);
                         if (queryMediaItem != null) {
-                            queryMediaItem.setLocalDataSource(m4360d.m4327d());
-                            m4360d.m4330a(queryMediaItem);
-                            arrayList.add(m4360d);
+                            queryMediaItem.setLocalDataSource(loadPrivateEffectItem.getNickName());
+                            loadPrivateEffectItem.setMediaItem(queryMediaItem);
+                            arrayList.add(loadPrivateEffectItem);
                         } else {
-                            arrayList2.add(Long.valueOf(m4326e));
-                            arrayList3.add(m4360d);
+                            arrayList2.add(Long.valueOf(getSongId));
+                            arrayList3.add(loadPrivateEffectItem);
                         }
                     } else {
                         f5858a.unlock();
-                        arrayList2.add(Long.valueOf(m4326e));
-                        arrayList3.add(m4360d);
+                        arrayList2.add(Long.valueOf(getSongId));
+                        arrayList3.add(loadPrivateEffectItem);
                     }
                 }
             }
         }
         if (arrayList2.size() > 0) {
-            OnlineMediaItemsResult m8531f = OnlineMediaItemAPI.m8867a(arrayList2).execute();
+            OnlineMediaItemsResult m8531f = OnlineMediaItemAPI.getDownloadSongs(arrayList2).execute();
             if (m8531f.getCode() == 1) {
                 for (OnlineMediaItem onlineMediaItem : m8531f.getDataList()) {
                     for (PrivateEffectItem privateEffectItem : arrayList3) {
-                        if (privateEffectItem.m4326e() == onlineMediaItem.getSongId()) {
-                            MediaItem m4716a = MediaItemUtils.m4716a(onlineMediaItem);
-                            m4716a.setLocalDataSource(privateEffectItem.m4327d());
-                            privateEffectItem.m4330a(m4716a);
-                            LogUtils.debug("AudioEffectModule", "insert MediaItem GROUP_ID_EFFECT_ONLINE " + m4716a.getTitle() + "-" + m4716a.getArtist());
-                            MediaStorage.insertMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, m4716a);
+                        if (privateEffectItem.getSongId() == onlineMediaItem.getSongId()) {
+                            MediaItem fromOnlineMediaItem = MediaItemUtils.fromOnlineMediaItem(onlineMediaItem);
+                            fromOnlineMediaItem.setLocalDataSource(privateEffectItem.getNickName());
+                            privateEffectItem.setMediaItem(fromOnlineMediaItem);
+                            LogUtils.debug("AudioEffectModule", "insert MediaItem GROUP_ID_EFFECT_ONLINE " + fromOnlineMediaItem.getTitle() + "-" + fromOnlineMediaItem.getArtist());
+                            MediaStorage.insertMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, fromOnlineMediaItem);
                             f5858a.lock();
-                            if (!this.f5860c.contains(m4716a.getID())) {
-                                this.f5860c.add(m4716a.getID());
+                            if (!this.f5860c.contains(fromOnlineMediaItem.getID())) {
+                                this.f5860c.add(fromOnlineMediaItem.getID());
                             }
                             f5858a.unlock();
                         }
@@ -509,11 +509,11 @@ public class AudioEffectModule extends BaseModule {
             @Override // java.util.Comparator
             /* renamed from: a */
             public int compare(PrivateEffectItem privateEffectItem2, PrivateEffectItem privateEffectItem3) {
-                long m4324g = privateEffectItem2.m4324g() - privateEffectItem3.m4324g();
-                if (m4324g < 0) {
+                long getUpdateTime = privateEffectItem2.getUpdateTime() - privateEffectItem3.getUpdateTime();
+                if (getUpdateTime < 0) {
                     return 1;
                 }
-                if (m4324g > 0) {
+                if (getUpdateTime > 0) {
                     return -1;
                 }
                 return 0;
@@ -521,13 +521,13 @@ public class AudioEffectModule extends BaseModule {
         });
         ArrayList arrayList4 = new ArrayList(arrayList.size());
         for (PrivateEffectItem privateEffectItem2 : arrayList) {
-            arrayList4.add(privateEffectItem2.m4325f());
+            arrayList4.add(privateEffectItem2.getMediaItem());
         }
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_QUERY_PRIVATE_EFFECT, arrayList, arrayList4), ModuleID.AUDIO_EFFECT);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_QUERY_PRIVATE_EFFECT, arrayList, arrayList4), ModuleID.AUDIO_EFFECT);
     }
 
     /* renamed from: a */
-    private String m4370a(Long l) {
+    private String formatSongId(Long l) {
         if (l == null) {
             throw new IllegalArgumentException("SongId must not be null!");
         }
@@ -535,17 +535,17 @@ public class AudioEffectModule extends BaseModule {
     }
 
     /* renamed from: i */
-    private void m4354i() {
-        m4362c(MediaStorage.GROUP_ID_EFFECT_LOCAL);
-        m4362c(MediaStorage.GROUP_ID_EFFECT_ONLINE);
+    private void reloadLocalEffectGroup() {
+        loadEffectGroupItems(MediaStorage.GROUP_ID_EFFECT_LOCAL);
+        loadEffectGroupItems(MediaStorage.GROUP_ID_EFFECT_ONLINE);
     }
 
     /* renamed from: c */
-    private void m4362c(String str) {
-        Iterator<MediaItem> it = MediaStorage.queryMediaItemList(sContext, str, Preferences.m2860l(str)).iterator();
+    private void loadEffectGroupItems(String str) {
+        Iterator<MediaItem> it = MediaStorage.queryMediaItemList(sContext, str, Preferences.getSortOrderPrefix(str)).iterator();
         while (it.hasNext()) {
             MediaItem next = it.next();
-            if (!FileUtils.isFile(AudioEffectUtils.m4341a(next))) {
+            if (!FileUtils.isFile(AudioEffectUtils.getEffectCacheFilePath(next))) {
                 MediaStorage.deleteMediaItem(sContext, str, next.getID());
                 it.remove();
             }
@@ -554,13 +554,13 @@ public class AudioEffectModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public PrivateEffectItem m4360d(String str) {
+    public PrivateEffectItem loadPrivateEffectItem(String str) {
         AudioEffectCache audioEffectCache = (AudioEffectCache) JSONUtils.fromJson(FileUtils.readStringFromFile(str), AudioEffectCache.class);
         if (audioEffectCache == null) {
             return null;
         }
         PrivateEffectItem privateEffectItem = new PrivateEffectItem(str, audioEffectCache);
-        privateEffectItem.m4331a(audioEffectCache.m4381o());
+        privateEffectItem.setUpdateTime(audioEffectCache.getUpdateTime());
         return privateEffectItem;
     }
 
@@ -571,9 +571,9 @@ public class AudioEffectModule extends BaseModule {
                     @Override // java.lang.Runnable
                     public void run() {
                         for (Object privateEffectItem : list) {
-                            FileUtils.exists(((PrivateEffectItem)privateEffectItem).m4328c());
+                            FileUtils.exists(((PrivateEffectItem)privateEffectItem).getFilePath());
                         }
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_DELETE_PRIVATE_EFFECT_LIST, new Object[0]), ModuleID.AUDIO_EFFECT);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_DELETE_PRIVATE_EFFECT_LIST, new Object[0]), ModuleID.AUDIO_EFFECT);
                     }
                 });
             } else if (list.get(0).getClass().equals(MediaItem.class)) {
@@ -586,9 +586,9 @@ public class AudioEffectModule extends BaseModule {
                             File[] listFiles = file.listFiles();
                             ArrayList arrayList = new ArrayList();
                             for (File file2 : listFiles) {
-                                PrivateEffectItem m4360d = AudioEffectModule.this.m4360d(file2.getAbsolutePath());
-                                if (m4360d != null) {
-                                    arrayList.add(m4360d);
+                                PrivateEffectItem loadPrivateEffectItem = AudioEffectModule.this.loadPrivateEffectItem(file2.getAbsolutePath());
+                                if (loadPrivateEffectItem != null) {
+                                    arrayList.add(loadPrivateEffectItem);
                                 }
                             }
                             int size = arrayList.size();
@@ -601,10 +601,10 @@ public class AudioEffectModule extends BaseModule {
                                     while (i4 < size) {
                                         PrivateEffectItem privateEffectItem = (PrivateEffectItem) arrayList.get(i4);
                                         if (privateEffectItem != null) {
-                                            if (privateEffectItem.m4327d() == null) {
+                                            if (privateEffectItem.getNickName() == null) {
                                                 i = i2;
-                                            } else if (StringUtils.equals(privateEffectItem.m4327d(), mediaItem.getLocalDataSource())) {
-                                                FileUtils.exists(privateEffectItem.m4328c());
+                                            } else if (StringUtils.equals(privateEffectItem.getNickName(), mediaItem.getLocalDataSource())) {
+                                                FileUtils.exists(privateEffectItem.getFilePath());
                                                 i = i2 + 1;
                                             }
                                             i4++;
@@ -614,14 +614,14 @@ public class AudioEffectModule extends BaseModule {
                                         i4++;
                                         i2 = i;
                                     }
-                                    FileUtils.exists(AudioEffectUtils.m4340a(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist()));
+                                    FileUtils.exists(AudioEffectUtils.buildCacheEffectPath(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist()));
                                     if (Cache.getInstance().getCurrentPlayMediaItem().equals(mediaItem)) {
                                         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_LOCAL_AUDIO_EFFECT, true));
-                                        CommandCenter.getInstance().m4603a(new Command(CommandID.UPDATE_AUDIO_EFFECT_INFO, new Object[0]), ModuleID.AUDIO_EFFECT, 500);
+                                        CommandCenter.getInstance().executeDelayed(new Command(CommandID.UPDATE_AUDIO_EFFECT_INFO, new Object[0]), ModuleID.AUDIO_EFFECT, 500);
                                     }
                                 }
                                 if (i2 > 0) {
-                                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_DELETE_PRIVATE_EFFECT_LIST, new Object[0]), ModuleID.AUDIO_EFFECT);
+                                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_DELETE_PRIVATE_EFFECT_LIST, new Object[0]), ModuleID.AUDIO_EFFECT);
                                 }
                             }
                         }
@@ -649,10 +649,10 @@ public class AudioEffectModule extends BaseModule {
             String title = mediaItem.getTitle();
             String artist = mediaItem.getArtist();
             AudioEffectID audioEffectID = new AudioEffectID();
-            TTPodUser m2954aq = Preferences.m2954aq();
-            audioEffectID.m4378a(m2954aq == null ? 0L : m2954aq.getUserId(), title, artist, audioEffectCache);
-            audioEffectCache.m4411a(audioEffectCache.m4416a());
-            bufferedWriter = new BufferedWriter(new FileWriter(AudioEffectUtils.m4341a(mediaItem), false));
+            TTPodUser getUserInfo = Preferences.getUserInfo();
+            audioEffectID.initFromCache(getUserInfo == null ? 0L : getUserInfo.getUserId(), title, artist, audioEffectCache);
+            audioEffectCache.setEffectId(audioEffectCache.getEffectId());
+            bufferedWriter = new BufferedWriter(new FileWriter(AudioEffectUtils.getEffectCacheFilePath(mediaItem), false));
         } catch (Exception e1) {
             e = e1;
             bufferedWriter = null;
@@ -661,7 +661,7 @@ public class AudioEffectModule extends BaseModule {
             bufferedWriter.write(JSONUtils.toJson(audioEffectCache));
             bufferedWriter.flush();
             bufferedWriter.close();
-            m4371a(mediaItem);
+            savePrivateEffect(mediaItem);
             this.f5863f.postDelayed(this.f5862e, 160L);
         } catch (Exception e2) {
             e = e2;
@@ -671,7 +671,7 @@ public class AudioEffectModule extends BaseModule {
             } catch (Exception e3) {
                 e3.printStackTrace();
             }
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.FALSE), ModuleID.AUDIO_EFFECT);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.FALSE), ModuleID.AUDIO_EFFECT);
         }
     }
 
@@ -685,29 +685,29 @@ public class AudioEffectModule extends BaseModule {
             */
             public void run() {
                 BufferedWriter bufferedWriter;
-                Request<AudioEffectAddResult> m8925a;
+                Request<AudioEffectAddResult> createAudioEffect;
                 String title = mediaItem.getTitle();
                 String artist = mediaItem.getArtist();
                 Long songID = mediaItem.getSongID();
                 String str = Build.MODEL;
-                Integer valueOf = Integer.valueOf(audioEffectCache.m4398e());
-                Integer valueOf2 = Integer.valueOf(audioEffectCache.m4395f());
+                Integer valueOf = Integer.valueOf(audioEffectCache.getStyle());
+                Integer valueOf2 = Integer.valueOf(audioEffectCache.getOutput());
                 AudioEffectID audioEffectID = new AudioEffectID();
-                TTPodUser m2954aq = Preferences.m2954aq();
-                audioEffectID.m4378a(m2954aq == null ? 0L : m2954aq.getUserId(), title, artist, audioEffectCache);
-                String m4379a = audioEffectID.m4379a();
+                TTPodUser getUserInfo = Preferences.getUserInfo();
+                audioEffectID.initFromCache(getUserInfo == null ? 0L : getUserInfo.getUserId(), title, artist, audioEffectCache);
+                String toEffectIdString = audioEffectID.toEffectIdString();
                 Exception e;
                 try {
-                    audioEffectCache.m4411a(m4379a);
-                    bufferedWriter = new BufferedWriter(new FileWriter(AudioEffectUtils.m4341a(mediaItem), false));
+                    audioEffectCache.setEffectId(toEffectIdString);
+                    bufferedWriter = new BufferedWriter(new FileWriter(AudioEffectUtils.getEffectCacheFilePath(mediaItem), false));
                     try {
                         bufferedWriter.write(JSONUtils.toJson(audioEffectCache));
                         bufferedWriter.flush();
                         bufferedWriter.close();
-                        AudioEffectModule.this.m4371a(mediaItem);
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
+                        AudioEffectModule.this.savePrivateEffect(mediaItem);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
                         if (!bool.booleanValue()) {
-                            CommandCenter.getInstance().m4595b(new Command(CommandID.EFFECT_SAVE_RESULT, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
+                            CommandCenter.getInstance().executeOnModule(new Command(CommandID.EFFECT_SAVE_RESULT, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
                         }
                     } catch (Exception e1) {
                         e = e1;
@@ -717,9 +717,9 @@ public class AudioEffectModule extends BaseModule {
                         } catch (Exception e2) {
                             e2.printStackTrace();
                         }
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.FALSE), ModuleID.AUDIO_EFFECT);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.FALSE), ModuleID.AUDIO_EFFECT);
                         if (!bool.booleanValue()) {
-                            CommandCenter.getInstance().m4595b(new Command(CommandID.EFFECT_SAVE_RESULT, Boolean.FALSE), ModuleID.AUDIO_EFFECT);
+                            CommandCenter.getInstance().executeOnModule(new Command(CommandID.EFFECT_SAVE_RESULT, Boolean.FALSE), ModuleID.AUDIO_EFFECT);
                         }
                         if (!bool.booleanValue()) {
                         }
@@ -730,20 +730,20 @@ public class AudioEffectModule extends BaseModule {
                 }
                 if (!bool.booleanValue()) {
                     AudioEffectItemData audioEffectItemData = new AudioEffectItemData();
-                    audioEffectItemData.setEqualizer(audioEffectCache.m4382n());
-                    audioEffectItemData.setBalance(audioEffectCache.m4384l());
-                    audioEffectItemData.setBass(audioEffectCache.m4389h());
-                    audioEffectItemData.setTreble(audioEffectCache.m4387i());
-                    audioEffectItemData.setVirtualizer(audioEffectCache.m4386j());
-                    audioEffectItemData.setReverb(audioEffectCache.m4385k());
-                    audioEffectItemData.setIsLimit(audioEffectCache.m4383m());
-                    if (m2954aq != null) {
+                    audioEffectItemData.setEqualizer(audioEffectCache.getEqualizerData());
+                    audioEffectItemData.setBalance(audioEffectCache.getChannelBalance());
+                    audioEffectItemData.setBass(audioEffectCache.getBass());
+                    audioEffectItemData.setTreble(audioEffectCache.getTreble());
+                    audioEffectItemData.setVirtualizer(audioEffectCache.getVirtualizer());
+                    audioEffectItemData.setReverb(audioEffectCache.getReverb());
+                    audioEffectItemData.setIsLimit(audioEffectCache.isBoostLimit());
+                    if (getUserInfo != null) {
                         if (songID == null || songID.longValue() == 0) {
-                            m8925a = CloudAudioEffectAPI.m8925a(m2954aq.getAccessToken(), m4379a, valueOf.intValue(), title, artist, valueOf2.intValue(), str, audioEffectItemData);
+                            createAudioEffect = CloudAudioEffectAPI.createAudioEffect(getUserInfo.getAccessToken(), toEffectIdString, valueOf.intValue(), title, artist, valueOf2.intValue(), str, audioEffectItemData);
                         } else {
-                            m8925a = CloudAudioEffectAPI.m8926a(m2954aq.getAccessToken(), m4379a, valueOf.intValue(), songID.longValue(), title, artist, valueOf2.intValue(), str, audioEffectItemData);
+                            createAudioEffect = CloudAudioEffectAPI.createAudioEffect(getUserInfo.getAccessToken(), toEffectIdString, valueOf.intValue(), songID.longValue(), title, artist, valueOf2.intValue(), str, audioEffectItemData);
                         }
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_NETWORK, m8925a.execute()), ModuleID.AUDIO_EFFECT);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_NETWORK, createAudioEffect.execute()), ModuleID.AUDIO_EFFECT);
                     }
                 }
             }
@@ -752,7 +752,7 @@ public class AudioEffectModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4371a(MediaItem mediaItem) {
+    public void savePrivateEffect(MediaItem mediaItem) {
         f5858a.lock();
         if (mediaItem.isOnline()) {
             if (this.f5860c.contains(mediaItem.getID())) {
@@ -773,43 +773,43 @@ public class AudioEffectModule extends BaseModule {
     }
 
     public void saveEffectToNetwork(MediaItem mediaItem, AudioEffectItemData audioEffectItemData, Integer num, Integer num2) {
-        Request<AudioEffectAddResult> m8925a;
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (mediaItem != null && m2954aq != null) {
+        Request<AudioEffectAddResult> createAudioEffect;
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (mediaItem != null && getUserInfo != null) {
             String title = mediaItem.getTitle();
             String artist = mediaItem.getArtist();
             Long songID = mediaItem.getSongID();
-            String m4379a = new AudioEffectID(m2954aq == null ? 0L : m2954aq.getUserId(), title, artist, audioEffectItemData.getEqualizer(), audioEffectItemData.getBass(), audioEffectItemData.getTreble(), audioEffectItemData.getVirtualizer(), audioEffectItemData.getReverb(), audioEffectItemData.getBalance(), audioEffectItemData.getIsLimit()).m4379a();
+            String toEffectIdString = new AudioEffectID(getUserInfo == null ? 0L : getUserInfo.getUserId(), title, artist, audioEffectItemData.getEqualizer(), audioEffectItemData.getBass(), audioEffectItemData.getTreble(), audioEffectItemData.getVirtualizer(), audioEffectItemData.getReverb(), audioEffectItemData.getBalance(), audioEffectItemData.getIsLimit()).toEffectIdString();
             String str = Build.MODEL;
             if (songID == null || songID.longValue() == 0) {
-                m8925a = CloudAudioEffectAPI.m8925a(m2954aq.getAccessToken(), m4379a, num.intValue(), title, artist, num2.intValue(), str, audioEffectItemData);
+                createAudioEffect = CloudAudioEffectAPI.createAudioEffect(getUserInfo.getAccessToken(), toEffectIdString, num.intValue(), title, artist, num2.intValue(), str, audioEffectItemData);
             } else {
-                m8925a = CloudAudioEffectAPI.m8926a(m2954aq.getAccessToken(), m4379a, num.intValue(), songID.longValue(), title, artist, num2.intValue(), str, audioEffectItemData);
+                createAudioEffect = CloudAudioEffectAPI.createAudioEffect(getUserInfo.getAccessToken(), toEffectIdString, num.intValue(), songID.longValue(), title, artist, num2.intValue(), str, audioEffectItemData);
             }
-            m8925a.m8544a(new RequestCallback<AudioEffectAddResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.4
+            createAudioEffect.executeAsync(new RequestCallback<AudioEffectAddResult>() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.4
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(AudioEffectAddResult audioEffectAddResult) {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_NETWORK, audioEffectAddResult), ModuleID.AUDIO_EFFECT);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_NETWORK, audioEffectAddResult), ModuleID.AUDIO_EFFECT);
                 }
 
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: b */
                 public void onRequestFailure(AudioEffectAddResult audioEffectAddResult) {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_NETWORK, audioEffectAddResult), ModuleID.AUDIO_EFFECT);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_NETWORK, audioEffectAddResult), ModuleID.AUDIO_EFFECT);
                 }
             });
         }
     }
 
     public void audioeffectChanged() {
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_AUDIO_EFFECT_INFO, new Object[0]), ModuleID.AUDIO_EFFECT);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_AUDIO_EFFECT_INFO, new Object[0]), ModuleID.AUDIO_EFFECT);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: e */
-    public List<String> m4358e(String str) {
-        return MediaStorage.queryMediaIDs(sContext, str, Preferences.m2860l(str));
+    public List<String> queryEffectMediaIds(String str) {
+        return MediaStorage.queryMediaIDs(sContext, str, Preferences.getSortOrderPrefix(str));
     }
 
     public Boolean isPickedEffect(String str) {

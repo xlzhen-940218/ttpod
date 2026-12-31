@@ -288,7 +288,7 @@ public class GestureView extends View {
                 if (this.f4318i && motionEvent.getPointerCount() >= 2) {
                     m6388a(motionEvent);
                 }
-                ViewUtils.m4638a((View) this, true);
+                ViewUtils.setParentDisallowIntercept((View) this, true);
                 break;
             case 6:
             case 262:

@@ -75,6 +75,6 @@ public class HelpFeedbackActivity extends SlidingPagerActivity {
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity, androidx.viewpager.widget.ViewPager.OnPageChangeListener
     public void onPageSelected(int i) {
         super.onPageSelected(i);
-        //SUserUtils.m4956a(SLIST.get(i).m5275a(), SLIST.get(i).m5274b());
+        //SUserUtils.m4956a(SLIST.get(i).getAction(), SLIST.get(i).getPage());
     }
 }

@@ -67,7 +67,7 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
         loadData();
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mStateView != null) {
@@ -211,9 +211,9 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
         /* renamed from: a */
         private void m5352a(CategoryItem categoryItem, ImageView imageView) {
             String m3860e = categoryItem.getPicUrl();
-            Bitmap m4748a = ImageCacheUtils.m4748a(m3860e, this.f5543f, this.f5544g);
-            if (m4748a != null) {
-                imageView.setImageBitmap(m4748a);
+            Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(m3860e, this.f5543f, this.f5544g);
+            if (getCachedBitmap != null) {
+                imageView.setImageBitmap(getCachedBitmap);
             } else {
                 ImageCacheUtils.displayImage(imageView, m3860e, this.f5543f, this.f5544g, (int) R.drawable.img_skin_default_thumbnail);
             }

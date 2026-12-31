@@ -71,7 +71,7 @@ public class LrcLyric implements Lyric {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public boolean mo3673a(boolean z) {
+    public boolean saveToFile(boolean z) {
         FileOutputStream fileOutputStream;
         Exception exc;
         Throwable th;
@@ -189,7 +189,7 @@ public class LrcLyric implements Lyric {
             case 1:
                 return new LrcFormattedLyric(this, width, onMeasureTextListener).get();
             case 2:
-                return new LrcMtvFormattedLyric(this, width, onMeasureTextListener).m3683c();
+                return new LrcMtvFormattedLyric(this, width, onMeasureTextListener).formatForMtv();
             default:
                 return null;
         }

@@ -25,7 +25,7 @@ public abstract class OptionalDialog extends BaseDialog {
 
     public OptionalDialog(Context context, int i, int i2, OnClickListener<OptionalDialog> onClickListener, int i3, OnClickListener<OptionalDialog> onClickListener2) {
         super(context);
-        m7261a(i2, onClickListener, i3, onClickListener2);
+        setOKCancelButton(i2, onClickListener, i3, onClickListener2);
         this.f3976b.setText(i);
         this.f3976b.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.l.1
             @Override // android.view.View.OnClickListener

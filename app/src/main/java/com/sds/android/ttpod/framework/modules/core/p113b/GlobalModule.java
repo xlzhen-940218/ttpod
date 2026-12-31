@@ -59,24 +59,24 @@ public class GlobalModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        SupportFactory.getInstance(sContext).mo2497a(this.f5929e);
-        if (Preferences.m2818w()) {
-            m4292d();
+        SupportFactory.getInstance(sContext).bindSupportService(this.f5929e);
+        if (Preferences.isShakeSwitchSongEnabled()) {
+            startShakeMonitor();
         }
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.b.b.1
             @Override // java.lang.Runnable
             public void run() {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    GlobalModule.this.m4295b();
+                    GlobalModule.this.fetchGlobalConfig();
                 }
                 GlobalModule.loadGBKToUnicodeData();
-                GlobalModule.this.m4293c();
+                GlobalModule.this.fetchOperatorPage();
             }
         });
         new Handler().postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.b.b.2
             @Override // java.lang.Runnable
             public void run() {
-                if (Preferences.m3068G()) {
+                if (Preferences.isReceivePushMessageEnabled()) {
                     //PushManager.getInstance().initialize(GlobalModule.sContext.getApplicationContext());
                 }
             }
@@ -85,14 +85,14 @@ public class GlobalModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m4295b() {
-        GlobalResult m8531f = GlobalAPI.m8887a().execute();
+    public void fetchGlobalConfig() {
+        GlobalResult m8531f = GlobalAPI.getGlobalConfig().execute();
         if (m8531f != null) {
             LogUtils.debug(f5925a, "Global Api finish, IPSupport: %b, version: %s, isSearchRestricted: %b, is360GuideEnabled: %b, isShow360Union: %b", Boolean.valueOf(m8531f.isIPSupported()), m8531f.getVersion(), Boolean.valueOf(m8531f.isSearchRestricted()), Boolean.valueOf(m8531f.is360GuideEnabled()), Boolean.valueOf(m8531f.is360UnoinEnabled()));
-            Preferences.m3055M(m8531f.isIPSupported());
-            Preferences.m3051O(m8531f.is360GuideEnabled());
-            Preferences.m3049P(m8531f.is360UnoinEnabled());
-            Preferences.m3053N(m8531f.isSearchRestricted());
+            Preferences.setIpSupport(m8531f.isIPSupported());
+            Preferences.setShow360Guide(m8531f.is360GuideEnabled());
+            Preferences.setShow360Union(m8531f.is360UnoinEnabled());
+            Preferences.setSearchRestricted(m8531f.isSearchRestricted());
         }
         //SSystemEvent //SSystemEvent = //new //SSystemEvent("SYS_GLOBAL", "start");
         //SSystemEvent.setPostStrategy(SPostStrategy.IMMEDIATELAY_POST);
@@ -101,12 +101,12 @@ public class GlobalModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m4293c() {
-        OperatorPageResult m8531f = GlobalAPI.m8886a("f" + EnvironmentUtils.AppConfig.getChannelType(), "v" + EnvironmentUtils.AppConfig.getAppVersion()).execute();
+    public void fetchOperatorPage() {
+        OperatorPageResult m8531f = GlobalAPI.getOperatorPage("f" + EnvironmentUtils.AppConfig.getChannelType(), "v" + EnvironmentUtils.AppConfig.getAppVersion()).execute();
         if (m8531f != null && m8531f.getData() != null) {
             boolean z = m8531f.getData().getRecommend() != 0;
             LogUtils.debug(f5925a, "Market Global Api recommand enable: %s ", Boolean.valueOf(z));
-            Preferences.m2965ah(z);
+            Preferences.setRecommendEnable(z);
         }
     }
 
@@ -155,13 +155,13 @@ public class GlobalModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onPreDestroy() {
         super.onPreDestroy();
-        SupportFactory.getInstance(sContext).m2482b(this.f5929e);
+        SupportFactory.getInstance(sContext).unbindSupportService(this.f5929e);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onDestroy() {
         super.onDestroy();
-        m4291e();
+        stopShakeMonitor();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -177,20 +177,20 @@ public class GlobalModule extends BaseModule {
 
     public ErrCode startSleepMode(Integer num) {
         LogUtils.error(f5925a, "startSleepMode delay time = " + num);
-        if (!m4297a(num.intValue() * 60000)) {
+        if (!isValidSleepDuration(num.intValue() * 60000)) {
             LogUtils.error(f5925a, "startSleepMode errArgument");
             return ErrCode.ErrArgument;
         }
         this.f5926b = true;
-        SupportFactory.getInstance(sContext).m2484b(num.intValue() * 60000);
+        SupportFactory.getInstance(sContext).startSleepMode(num.intValue() * 60000);
         this.f5928d = SystemClock.elapsedRealtime() + (num.intValue() * 60000);
-        Preferences.m3026a(num.intValue());
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_SLEEP_MODE, new Object[0]), ModuleID.GLOBAL);
+        Preferences.setSleepDelayTime(num.intValue());
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_SLEEP_MODE, new Object[0]), ModuleID.GLOBAL);
         return ErrCode.ErrNone;
     }
 
     /* renamed from: a */
-    private boolean m4297a(long j) {
+    private boolean isValidSleepDuration(long j) {
         return 60000 <= j && 600000000 >= j;
     }
 
@@ -199,8 +199,8 @@ public class GlobalModule extends BaseModule {
         this.f5926b = false;
         this.f5928d = 0L;
         LogUtils.error(f5925a, "stopSleepMode");
-        SupportFactory.getInstance(sContext).m2451y();
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_SLEEP_MODE, new Object[0]), ModuleID.GLOBAL);
+        SupportFactory.getInstance(sContext).stopSleepMode();
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_SLEEP_MODE, new Object[0]), ModuleID.GLOBAL);
     }
 
     public Long sleepModeRemainTime() {
@@ -213,31 +213,31 @@ public class GlobalModule extends BaseModule {
 
     public void setShakeSwitchSongEnabled(Boolean bool) {
         if (bool.booleanValue()) {
-            m4292d();
+            startShakeMonitor();
         } else {
-            m4291e();
+            stopShakeMonitor();
         }
     }
 
     public void setShakeSwitchSongSensitivity(ShakeSensitivityType shakeSensitivityType) {
-        Preferences.m3021a(shakeSensitivityType);
+        Preferences.setShakePlaySensitivity(shakeSensitivityType);
         if (this.f5927c != null) {
-            this.f5927c.m4302a(shakeSensitivityType);
+            this.f5927c.setSensitivity(shakeSensitivityType);
         }
     }
 
     /* renamed from: d */
-    private void m4292d() {
+    private void startShakeMonitor() {
         if (this.f5927c == null) {
             this.f5927c = new ShakeMonitor();
-            this.f5927c.m4304a();
+            this.f5927c.start();
         }
     }
 
     /* renamed from: e */
-    private void m4291e() {
+    private void stopShakeMonitor() {
         if (this.f5927c != null) {
-            this.f5927c.m4301b();
+            this.f5927c.stop();
             this.f5927c = null;
         }
     }

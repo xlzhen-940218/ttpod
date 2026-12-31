@@ -97,7 +97,7 @@ public class SinaWeiboApi extends BaseApi {
 
     /* renamed from: f */
     public void m2082f() {
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask(null) { // from class: com.sds.android.ttpod.share.a.i.1
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask(null) { // from class: com.sds.android.ttpod.share.a.i.1
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a */
             protected Object inBackground(Object obj) {

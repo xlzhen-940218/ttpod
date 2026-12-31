@@ -76,29 +76,29 @@ public final class ThemeModule extends BaseModule {
         ArrayList arrayList = new ArrayList();
         arrayList.add("cool_white");
         arrayList.add("transparent_glass");
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_THEME_LIST, arrayList), ModuleID.THEME);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_THEME_LIST, arrayList), ModuleID.THEME);
     }
 
     public void loadSkinFinished(SkinCache skinCache) {
-        if (Preferences.m3032Y()) {
-            BackgroundItem backgroundItem = new BackgroundItem(Preferences.m3034X());
-            backgroundItem.m3335a(skinCache.getBackground(sContext));
-            Cache.getInstance().m3212a(backgroundItem);
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.m3328e()), ModuleID.THEME);
+        if (Preferences.isFollowSkinBackground()) {
+            BackgroundItem backgroundItem = new BackgroundItem(Preferences.getBackgroundPath());
+            backgroundItem.setDrawable(skinCache.getBackground(sContext));
+            Cache.getInstance().setBackground(backgroundItem);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.getDrawable()), ModuleID.THEME);
         }
     }
 
     public Drawable getBackground() {
-        Drawable m3241b = m3241b();
-        if (m3241b == null) {
+        Drawable getCurrentBackgroundDrawable = getCurrentBackgroundDrawable();
+        if (getCurrentBackgroundDrawable == null) {
             loadBackground();
             return null;
         }
-        return m3241b;
+        return getCurrentBackgroundDrawable;
     }
 
     public void setBackground(String str) {
-        Preferences.m2872i(str);
+        Preferences.setBackgroundPath(str);
         loadBackground();
     }
 
@@ -115,7 +115,7 @@ public final class ThemeModule extends BaseModule {
                     BackgroundItem backgroundItem = null;
                     Throwable th;
                     ThemeModule.this.loadedTheme = true;
-                    BackgroundItem backgroundItem2 = new BackgroundItem(Preferences.m3034X());
+                    BackgroundItem backgroundItem2 = new BackgroundItem(Preferences.getBackgroundPath());
                     Bitmap bitmap = null;
                     try {
                     } catch (Throwable th2) {
@@ -124,29 +124,29 @@ public final class ThemeModule extends BaseModule {
                     }
                     switch (C20234.f6970a[backgroundItem2.getResourceTypeEnum().ordinal()]) {
                         case 1:
-                            backgroundItem = ThemeModule.this.m3246a(backgroundItem2);
+                            backgroundItem = ThemeModule.this.createCurrentBackgroundItem(backgroundItem2);
                             if (backgroundItem == null) {
                                 return;
                             }
                             try {
-                                Cache.getInstance().m3212a(backgroundItem);
+                                Cache.getInstance().setBackground(backgroundItem);
                             } catch (Throwable th3) {
                                 th = th3;
                                 th.printStackTrace();
-                                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.m3328e()), ModuleID.THEME);
+                                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.getDrawable()), ModuleID.THEME);
                                 ThemeModule.this.loadedTheme = false;
                                 return;
                             }
-                            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.m3328e()), ModuleID.THEME);
+                            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.getDrawable()), ModuleID.THEME);
                             ThemeModule.this.loadedTheme = false;
                             return;
                         case 2:
-                            bitmap = BackgroundCreateUtils.m5279a(backgroundItem2, 1);
+                            bitmap = BackgroundCreateUtils.createBackgroundBitmap(backgroundItem2, 1);
                             if (bitmap != null) {
-                                Preferences.m2872i("follow_skin");
+                                Preferences.setBackgroundPath("follow_skin");
                                 BackgroundItem backgroundItem3 = new BackgroundItem("follow_skin");
                                 try {
-                                    backgroundItem = ThemeModule.this.m3246a(backgroundItem3);
+                                    backgroundItem = ThemeModule.this.createCurrentBackgroundItem(backgroundItem3);
                                     if (backgroundItem == null) {
                                         return;
                                     }
@@ -154,23 +154,23 @@ public final class ThemeModule extends BaseModule {
                                     th = th4;
                                     backgroundItem = backgroundItem3;
                                     th.printStackTrace();
-                                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.m3328e()), ModuleID.THEME);
+                                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.getDrawable()), ModuleID.THEME);
                                     ThemeModule.this.loadedTheme = false;
                                     return;
                                 }
                             } else {
-                                backgroundItem2.m3335a(new BitmapDrawable(bitmap));
+                                backgroundItem2.setDrawable(new BitmapDrawable(bitmap));
                                 backgroundItem = backgroundItem2;
                             }
-                            Cache.getInstance().m3212a(backgroundItem);
-                            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.m3328e()), ModuleID.THEME);
+                            Cache.getInstance().setBackground(backgroundItem);
+                            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.getDrawable()), ModuleID.THEME);
                             ThemeModule.this.loadedTheme = false;
                             return;
                         case 3:
                             if (bitmap != null) {
                             }
-                            Cache.getInstance().m3212a(backgroundItem);
-                            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.m3328e()), ModuleID.THEME);
+                            Cache.getInstance().setBackground(backgroundItem);
+                            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_BACKGROUND, backgroundItem.getDrawable()), ModuleID.THEME);
                             ThemeModule.this.loadedTheme = false;
                             return;
                         default:
@@ -207,14 +207,14 @@ public final class ThemeModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public BackgroundItem m3246a(BackgroundItem backgroundItem) {
+    public BackgroundItem createCurrentBackgroundItem(BackgroundItem backgroundItem) {
         SkinCache skinCache = Cache.getInstance().getSkinCache();
         if (skinCache == null || skinCache.getBackground(sContext) == null) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.LOAD_SKIN, new Object[0]));
             this.loadedTheme = false;
             return null;
         }
-        backgroundItem.m3335a(skinCache.getBackground(sContext));
+        backgroundItem.setDrawable(skinCache.getBackground(sContext));
         return backgroundItem;
     }
 
@@ -224,40 +224,40 @@ public final class ThemeModule extends BaseModule {
 
     public void deleteBackground(String str) {
         BackgroundItem backgroundItem = new BackgroundItem(str);
-        BackgroundCreateUtils.m5277b(backgroundItem);
-        ImageCacheUtils.m4739b(backgroundItem.toString(), this.f6963b, this.f6964c);
+        BackgroundCreateUtils.createBlurBackground(backgroundItem);
+        ImageCacheUtils.removeCache(backgroundItem.toString(), this.f6963b, this.f6964c);
     }
 
     public void decodeBackgroundThumbnail(final BackgroundItem backgroundItem) {
         this.f6965d.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.2
             @Override // java.lang.Runnable
             public void run() {
-                Bitmap m4748a;
+                Bitmap getCachedBitmap;
                 if (BackgroundItem.ResourceTypeEnum.FOLLOW_SKIN == backgroundItem.getResourceTypeEnum() && Cache.getInstance().getSkinCache() != null) {
-                    m4748a = ThemeModule.this.m3247a(Cache.getInstance().getSkinCache().getBackground(ThemeModule.sContext));
+                    getCachedBitmap = ThemeModule.this.drawableToBitmap(Cache.getInstance().getSkinCache().getBackground(ThemeModule.sContext));
                 } else {
                     String backgroundItem2 = backgroundItem.toString();
-                    m4748a = ImageCacheUtils.m4748a(backgroundItem2, ThemeModule.this.f6963b, ThemeModule.this.f6964c);
-                    if (m4748a == null) {
-                        m4748a = BackgroundCreateUtils.m5280a(backgroundItem);
-                        ImageCacheUtils.m4747a(backgroundItem2, ThemeModule.this.f6963b, ThemeModule.this.f6964c, m4748a);
+                    getCachedBitmap = ImageCacheUtils.getCachedBitmap(backgroundItem2, ThemeModule.this.f6963b, ThemeModule.this.f6964c);
+                    if (getCachedBitmap == null) {
+                        getCachedBitmap = BackgroundCreateUtils.createBackgroundBitmap(backgroundItem);
+                        ImageCacheUtils.putCachedBitmap(backgroundItem2, ThemeModule.this.f6963b, ThemeModule.this.f6964c, getCachedBitmap);
                     }
                 }
-                backgroundItem.m3336a(m4748a);
-                CommandCenter.getInstance().m4595b(new Command(CommandID.BACKGROUND_THUMBNAIL_CREATED, backgroundItem), ModuleID.THEME);
+                backgroundItem.setBlurBitmap(getCachedBitmap);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.BACKGROUND_THUMBNAIL_CREATED, backgroundItem), ModuleID.THEME);
             }
         });
     }
 
     /* renamed from: b */
-    private Drawable m3241b() {
+    private Drawable getCurrentBackgroundDrawable() {
         Bitmap bitmap;
-        BackgroundItem m3150n = Cache.getInstance().m3150n();
-        if (m3150n == null || !Preferences.m3034X().equals(m3150n.toString())) {
+        BackgroundItem getBackground = Cache.getInstance().getBackground();
+        if (getBackground == null || !Preferences.getBackgroundPath().equals(getBackground.toString())) {
             return null;
         }
-        Drawable m3328e = m3150n.m3328e();
-        Drawable drawable = (m3328e != null && (m3328e instanceof BitmapDrawable) && ((bitmap = ((BitmapDrawable) m3328e).getBitmap()) == null || bitmap.isRecycled())) ? null : m3328e;
+        Drawable getDrawable = getBackground.getDrawable();
+        Drawable drawable = (getDrawable != null && (getDrawable instanceof BitmapDrawable) && ((bitmap = ((BitmapDrawable) getDrawable).getBitmap()) == null || bitmap.isRecycled())) ? null : getDrawable;
         if (drawable == null) {
             return null;
         }
@@ -266,7 +266,7 @@ public final class ThemeModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public Bitmap m3247a(Drawable drawable) {
+    public Bitmap drawableToBitmap(Drawable drawable) {
         if (drawable instanceof BitmapDrawable) {
             return ((BitmapDrawable) drawable).getBitmap();
         }
@@ -296,10 +296,10 @@ public final class ThemeModule extends BaseModule {
         this.f6965d.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.3
             @Override // java.lang.Runnable
             public void run() {
-                BackgroundMoreCheckResult m8531f = SkinAPI.m8825d().execute();
+                BackgroundMoreCheckResult m8531f = SkinAPI.checkBackgroundMore().execute();
                 if (m8531f.getCode() == 1) {
-                    Preferences.m2961aj(1 == m8531f.getData().getStatus());
-                    Preferences.m2896d(m8531f.getCreateTime());
+                    Preferences.setShowBackgroundMore(1 == m8531f.getData().getStatus());
+                    Preferences.setBackgroundMoreCreateTime(m8531f.getCreateTime());
                 }
             }
         });

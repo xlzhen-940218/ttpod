@@ -99,7 +99,7 @@ public class LandscapeFragment extends BasePlayerFragment {
                     CommandCenter.getInstance().execute(new Command(CommandID.PREVIOUS, new Object[0]));
                 } else if (id == R.id.imagebutton_play_landscape) {
                     ((BaseActivity) LandscapeFragment.this.getActivity()).acquireFastClickSupport();
-                    CommandCenter.getInstance().execute(new Command(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED ? CommandID.RESUME : CommandID.START, new Object[0]));
+                    CommandCenter.getInstance().execute(new Command(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED ? CommandID.RESUME : CommandID.START, new Object[0]));
                 } else if (id == R.id.imagebutton_pause_landscape) {
                     ((BaseActivity) LandscapeFragment.this.getActivity()).acquireFastClickSupport();
                     CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
@@ -119,7 +119,7 @@ public class LandscapeFragment extends BasePlayerFragment {
                         });
                     }
                 } else if (id == R.id.select_landscape) {
-                    Preferences.m3067G(!Preferences.m2949av());
+                    Preferences.setShowNewLandscape(!Preferences.isShowNewLandscape());
                     LandscapeFragment.this.switchLandscape();
                 }
             }
@@ -232,7 +232,7 @@ public class LandscapeFragment extends BasePlayerFragment {
         this.mHideBottomMenuAnimal.addAnimation(alphaAnimation2);
         this.mDialog = new DialogC1248a(getActivity(), R.style.Dialog_FullScreen);
         this.mDialog.requestWindowFeature(1);
-        this.mLandscapeView.setKeepScreenOn(Preferences.m3078B());
+        this.mLandscapeView.setKeepScreenOn(Preferences.isBacklightLandscapeEnabled());
         return this.mLandscapeView;
     }
 
@@ -298,10 +298,10 @@ public class LandscapeFragment extends BasePlayerFragment {
     @Override // com.sds.android.ttpod.fragment.main.BasePlayerFragment
     public void updatePlayPosition() {
         if (this.mLyricView != null) {
-            this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+            this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
         }
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6160a(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+            this.mMediaHelper.m6160a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
         }
     }
 
@@ -405,7 +405,7 @@ public class LandscapeFragment extends BasePlayerFragment {
     public void updatePlayStatus(PlayStatus playStatus) {
         super.updatePlayStatus(playStatus);
         if (isViewAccessAble()) {
-            boolean z = PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
+            boolean z = PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
             this.mBottomMenu.findViewById(R.id.imagebutton_play_landscape).setVisibility(z ? View.GONE : View.VISIBLE);
             this.mBottomMenu.findViewById(R.id.imagebutton_pause_landscape).setVisibility(z ? View.VISIBLE : View.GONE);
         }
@@ -451,7 +451,7 @@ public class LandscapeFragment extends BasePlayerFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void switchLandscape() {
-        if (Preferences.m2949av()) {
+        if (Preferences.isShowNewLandscape()) {
             if (getActivity() != null) {
                 loadNewLandscape();
                 return;
@@ -494,9 +494,9 @@ public class LandscapeFragment extends BasePlayerFragment {
             gestureView.setGestureScale(landscapeGestureHelper);
             gestureView.setGestureState(landscapeGestureHelper);
             this.mMediaHelper = new LandscapeMediaHelper(getActivity());
-            this.mMediaHelper.m6160a(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+            this.mMediaHelper.m6160a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
             this.mMediaHelper.m6157a(Cache.getInstance().getCurrentPlayMediaItem(), 0);
-            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
             this.mMediaHelper.m6159a(getCurrentArtistBitmap());
             this.mMediaHelper.m6158a(getCurrentLyric());
             this.mScreenCapture = new LandscapeScreenCaptureHelper(new LandscapeScreenCaptureHelper.InterfaceC1271a() { // from class: com.sds.android.ttpod.component.landscape.LandscapeFragment.6
@@ -528,13 +528,13 @@ public class LandscapeFragment extends BasePlayerFragment {
             this.mSwitchLandscapeIcon.setVisibility(View.VISIBLE);
             this.mOldLandScapeView = View.inflate(getActivity(), R.layout.landscape_old_layout, this.mLandscapeContent);
             this.mOldLandScapeView.setOnClickListener(this.mClickListener);
-            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
             this.mLyricView = (LyricView) this.mOldLandScapeView.findViewById(R.id.lyricview_landscape_old);
             this.mLyricView.setTouchListener(this.mLyricTouchListener);
             this.mLyricView.setKalaOK(Preferences.kalaOkEnabled());
             this.mLyricView.setColorHighlight(Preferences.getLyricHighlightColor());
             this.mLyricView.setLyric(getCurrentLyric());
-            this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+            this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
             this.mLyricView.setOnClickListener(this.mClickListener);
             this.mLandscapeAnimTransView = (LandscapeAnimTransView) this.mOldLandScapeView.findViewById(R.id.animtransview_landscape_old);
             this.mLandscapeAnimTransView.setOnClickListener(this.mClickListener);

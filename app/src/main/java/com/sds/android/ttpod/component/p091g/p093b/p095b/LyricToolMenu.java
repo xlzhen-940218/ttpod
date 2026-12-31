@@ -109,7 +109,7 @@ public class LyricToolMenu extends PopupWindow {
                             PopupsUtils.m6721a(LyricToolMenu.this.context.getString(kalaOkEnabled ? R.string.kara_ok_off : R.string.kara_ok_on));
                             LyricToolMenu.this.switchTrcView.setImageDrawable(drawable);
                             LyricToolMenu.this.callback.kalaOkEnabled(!kalaOkEnabled);
-                            Preferences.m2812y(kalaOkEnabled ? false : true);
+                            Preferences.setLyricKalaOkEnabled(kalaOkEnabled ? false : true);
                             return;
                         }
                         int[] iArr = {0, 0};

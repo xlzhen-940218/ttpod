@@ -95,7 +95,7 @@ public class ShareContentDialog extends BaseDialog {
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
         };
-        m7261a(R.string.share, this.f7386g, R.string.cancel, this.f7387h);
+        setOKCancelButton(R.string.share, this.f7386g, R.string.cancel, this.f7387h);
         this.f7380a = baseApi;
         this.f7382c = apiCallback;
     }

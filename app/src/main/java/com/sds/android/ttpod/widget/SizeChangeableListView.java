@@ -38,7 +38,7 @@ public class SizeChangeableListView extends ListView {
         super.onSizeChanged(i, i2, i3, i4);
         Drawable background = getBackground();
         if (background instanceof ClipBitmapDrawable) {
-            ((ClipBitmapDrawable) background).m3751a(i, i2);
+            ((ClipBitmapDrawable) background).setClipScale(i, i2);
         }
         if (this.f7945a != null) {
             this.f7945a.m1535a(this, i, i2, i3, i4);

@@ -35,6 +35,6 @@ public class AvatarFrameView extends RelativeLayout {
     }
 
     public int getMaxChildHeight() {
-        return Math.max(Math.max(ThemeUtils.m8167a(ThemeManager.m3258b(ThemeElement.SETTING_AVATAR_FRAME), 0), ThemeUtils.m8167a(ThemeManager.m3258b(ThemeElement.SETTING_AVATAR_MASK), 0)), (int) getResources().getDimension(R.dimen.avatar_frame_height));
+        return Math.max(Math.max(ThemeUtils.getThemeHeight(ThemeManager.m3258b(ThemeElement.SETTING_AVATAR_FRAME), 0), ThemeUtils.getThemeHeight(ThemeManager.m3258b(ThemeElement.SETTING_AVATAR_MASK), 0)), (int) getResources().getDimension(R.dimen.avatar_frame_height));
     }
 }

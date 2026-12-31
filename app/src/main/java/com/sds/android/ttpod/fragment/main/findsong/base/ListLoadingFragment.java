@@ -67,7 +67,7 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
                 if (ListLoadingFragment.this.mFooterView != null) {
                     ListLoadingFragment.this.mFooterView.setOnClickListener(null);
                 }
-            } else if (i2 > 0 && i3 >= i2 && i + i2 >= i3 && !ListLoadingFragment.this.mDataLoading && ListLoadingFragment.this.mCurrentPage < ListLoadingFragment.this.mTotalPages && ListViewUtils.m8262b(i, i2, i3)) {
+            } else if (i2 > 0 && i3 >= i2 && i + i2 >= i3 && !ListLoadingFragment.this.mDataLoading && ListLoadingFragment.this.mCurrentPage < ListLoadingFragment.this.mTotalPages && ListViewUtils.isNearBottom(i, i2, i3)) {
                 if (ListLoadingFragment.this.mIsReqSuccess) {
                     ListLoadingFragment listLoadingFragment = ListLoadingFragment.this;
                     ListLoadingFragment listLoadingFragment2 = ListLoadingFragment.this;
@@ -125,18 +125,18 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
         setupListView();
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mFooterView != null) {
-            ThemeManager.m3269a(this.mFooterView, "BackgroundMaskColor");
-            ThemeManager.m3269a(this.mFooterView, ThemeElement.COMMON_SUB_TITLE_TEXT);
+            ThemeManager.applyTheme(this.mFooterView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mFooterView, ThemeElement.COMMON_SUB_TITLE_TEXT);
         }
         if (this.mLoadingView != null) {
             this.mLoadingView.onThemeLoaded();
         }
-        ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
         if (this.mListAdapter != null) {
             this.mListAdapter.notifyDataSetChanged();
         }
@@ -190,13 +190,13 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
     public void updateSingerData(SingerListResult singerListResult) {
         ArrayList<D> arrayList = new ArrayList<>();
         arrayList.addAll((Collection<? extends D>) singerListResult.getDataList());
-        updateData(arrayList, Integer.valueOf(singerListResult.getExtra().m8556b()));
+        updateData(arrayList, Integer.valueOf(singerListResult.getExtra().getAllPage()));
     }
 
     public void updateMVListData(ExtraDataListResult extraDataListResult) {
         ArrayList<D> arrayList = new ArrayList<>();
         arrayList.addAll(extraDataListResult.getDataList());
-        updateData(arrayList, Integer.valueOf(extraDataListResult.getExtra().m8556b()));
+        updateData(arrayList, Integer.valueOf(extraDataListResult.getExtra().getAllPage()));
     }
 
     protected void requestDataList(int i) {
@@ -257,7 +257,7 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
     }
 
     private void showLoadingAnim() {
-        if (this.mLoadingView != null && ListUtils.m4718a(this.mDataList)) {
+        if (this.mLoadingView != null && ListUtils.isEmpty(this.mDataList)) {
             this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
         }
     }

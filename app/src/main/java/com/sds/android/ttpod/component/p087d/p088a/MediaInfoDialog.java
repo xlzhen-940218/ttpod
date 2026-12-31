@@ -25,7 +25,7 @@ public class MediaInfoDialog extends ScrollableDialog {
         super(context);
         m6838a(context, mediaItem);
         setTitle(R.string.media_info);
-        m7261a(R.string.edit, new OnClickListener<MediaInfoDialog>() { // from class: com.sds.android.ttpod.component.d.a.f.1
+        setOKCancelButton(R.string.edit, new OnClickListener<MediaInfoDialog>() { // from class: com.sds.android.ttpod.component.d.a.f.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MediaInfoDialog mediaInfoDialog) {
@@ -42,7 +42,7 @@ public class MediaInfoDialog extends ScrollableDialog {
         m6837a(this.f3946a, R.id.artist, R.string.media_info_label_artist, TTTextUtils.validateString(context, mediaItem.getArtist()));
         m6837a(this.f3946a, R.id.album, R.string.media_info_label_album, TTTextUtils.validateString(context, mediaItem.getAlbum()));
         m6837a(this.f3946a, R.id.genre, R.string.media_info_label_genre, TTTextUtils.validateString(context, mediaItem.getGenre()));
-        m6837a(this.f3946a, R.id.time, R.string.media_info_label_time, DateTimeUtils.m3748a(mediaItem.getDuration().intValue()));
+        m6837a(this.f3946a, R.id.time, R.string.media_info_label_time, DateTimeUtils.formatMillis(mediaItem.getDuration().intValue()));
         m6837a(this.f3946a, R.id.size, R.string.media_info_label_size, Formatter.formatFileSize(context, FileUtils.getFolderSize(mediaItem.getLocalDataSource())));
         m6837a(this.f3946a, R.id.format, R.string.media_info_label_format, FileUtils.getSuffix(mediaItem.getLocalDataSource()));
         m6837a(this.f3946a, R.id.year, R.string.media_info_label_year, String.valueOf(mediaItem.getYear()));

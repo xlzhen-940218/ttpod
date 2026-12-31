@@ -41,45 +41,45 @@ public final class MediaScanModule extends BaseModule implements MediaScanner.Sc
     }
 
     public MediaScanModule() {
-        this.mediaScanner.m4239a(this);
+        this.mediaScanner.setScanCallback(this);
     }
 
     public void startScan(Collection<String> collection, String str) {
-        DebugUtils.m8426a(str, "groupID");
+        DebugUtils.assertNotNull(str, "groupID");
         if (!str.startsWith(MediaStorage.GROUP_ID_CUSTOM_PREFIX)) {
             throw new IllegalArgumentException("groupID " + str + " can not be scan into!");
         }
-        this.mediaScanner.m4235a(collection, str);
+        this.mediaScanner.startScan(collection, str);
     }
 
     public void stopScan() {
-        this.mediaScanner.m4240a();
+        this.mediaScanner.cancelScan();
     }
 
     public Integer progress() {
-        return this.mediaScanner.m4234b();
+        return this.mediaScanner.getScanProgress();
     }
 
     public Integer scannedFileCount() {
-        return this.mediaScanner.m4229d();
+        return this.mediaScanner.getScannedFileCount();
     }
 
     public String scanningFilePath() {
-        return this.mediaScanner.m4231c();
+        return this.mediaScanner.getCurrentScanPath();
     }
 
     public void startWifiTransmission() {
         stopWifiTransmission();
         this.wifiTransmission = new WifiTransmission();
-        this.wifiTransmission.m4179b();
+        this.wifiTransmission.start();
     }
 
     public void stopWifiTransmission() {
         try {
             if (this.wifiTransmission != null) {
-                this.wifiTransmission.m4178c();
+                this.wifiTransmission.stop();
                 this.wifiTransmission = null;
-                m4265a();
+                checkIdleState();
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -89,13 +89,13 @@ public final class MediaScanModule extends BaseModule implements MediaScanner.Sc
     @Override // com.sds.android.ttpod.framework.modules.core.p116d.MediaScanner.InterfaceC1870a
     public void onScanFinished() {
         this.mediaScanner = null;
-        m4265a();
+        checkIdleState();
     }
 
     /* renamed from: a */
-    private void m4265a() {
+    private void checkIdleState() {
         if (this.wifiTransmission == null && this.mediaScanner == null) {
-            ModuleManager.getInstance().m4113a(id());
+            ModuleManager.getInstance().loadModule(id());
         }
     }
 }

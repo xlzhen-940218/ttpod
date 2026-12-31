@@ -16,53 +16,53 @@ import java.nio.charset.CodingErrorAction;
 public class CodeIdentifyInputStreamReader extends Reader {
 
     /* renamed from: b */
-    private InputStream f5627b;
+    private InputStream inputStream;
 
     /* renamed from: c */
-    private CharsetDecoder f5628c;
+    private CharsetDecoder charsetDecoder;
 
     /* renamed from: a */
-    private final ByteBuffer f5626a = ByteBuffer.allocate(8192);
+    private final ByteBuffer byteBuffer = ByteBuffer.allocate(8192);
 
     /* renamed from: d */
-    private boolean f5629d = false;
+    private boolean endOfInput = false;
 
     public CodeIdentifyInputStreamReader(InputStream inputStream) {
         int i;
-        this.f5626a.limit(this.f5626a.capacity());
+        this.byteBuffer.limit(this.byteBuffer.capacity());
         try {
-            i = inputStream.read(this.f5626a.array(), this.f5626a.arrayOffset(), this.f5626a.capacity());
+            i = inputStream.read(this.byteBuffer.array(), this.byteBuffer.arrayOffset(), this.byteBuffer.capacity());
         } catch (Exception e) {
             e.printStackTrace();
             i = 0;
         }
         if (i > 0) {
-            String m4765a = m4765a(this.f5626a);
-            this.f5627b = inputStream;
+            String detectCharset = detectCharset(this.byteBuffer);
+            this.inputStream = inputStream;
             try {
-                m4766a(inputStream, m4765a);
+                initReader(inputStream, detectCharset);
             } catch (UnsupportedEncodingException e2) {
-                this.f5628c = Charset.defaultCharset().newDecoder().onMalformedInput(CodingErrorAction.REPLACE).onUnmappableCharacter(CodingErrorAction.REPLACE);
+                this.charsetDecoder = Charset.defaultCharset().newDecoder().onMalformedInput(CodingErrorAction.REPLACE).onUnmappableCharacter(CodingErrorAction.REPLACE);
             }
-            this.f5626a.limit(i);
+            this.byteBuffer.limit(i);
         }
     }
 
     /* renamed from: a */
-    private void m4766a(InputStream inputStream, String str) throws UnsupportedEncodingException {
+    private void initReader(InputStream inputStream, String str) throws UnsupportedEncodingException {
         if (str == null) {
             throw new NullPointerException("charsetName == null");
         }
-        this.f5627b = inputStream;
+        this.inputStream = inputStream;
         try {
-            this.f5628c = Charset.forName(str).newDecoder().onMalformedInput(CodingErrorAction.REPLACE).onUnmappableCharacter(CodingErrorAction.REPLACE);
+            this.charsetDecoder = Charset.forName(str).newDecoder().onMalformedInput(CodingErrorAction.REPLACE).onUnmappableCharacter(CodingErrorAction.REPLACE);
         } catch (IllegalArgumentException e) {
             throw ((UnsupportedEncodingException) new UnsupportedEncodingException(str).initCause(e));
         }
     }
 
     /* renamed from: a */
-    private String m4765a(ByteBuffer byteBuffer) {
+    private String detectCharset(ByteBuffer byteBuffer) {
         byteBuffer.mark();
         if (byteBuffer.get() == -1 && byteBuffer.get() == -2) {
             return "UTF-16LE";
@@ -76,14 +76,14 @@ public class CodeIdentifyInputStreamReader extends Reader {
             return "UTF-8";
         }
         byteBuffer.reset();
-        if (CodeUtils.m4764a(byteBuffer.array())) {
+        if (CodeUtils.isValidUtf8(byteBuffer.array())) {
             return "UTF-8";
         }
         return "GBK";
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:14:0x0021, code lost:
-        if (r3.f5627b.available() > 0) goto L17;
+        if (r3.inputStream.available() > 0) goto L17;
      */
     @Override // java.io.Reader
     /*
@@ -92,10 +92,10 @@ public class CodeIdentifyInputStreamReader extends Reader {
     public boolean ready() throws IOException {
         boolean z = false;
         synchronized (this.lock) {
-            if (this.f5627b == null) {
+            if (this.inputStream == null) {
                 throw new IOException("InputStreamReader is closed");
             }
-            if (!this.f5626a.hasRemaining()) {
+            if (!this.byteBuffer.hasRemaining()) {
             }
             z = true;
         }
@@ -107,14 +107,14 @@ public class CodeIdentifyInputStreamReader extends Reader {
         CoderResult coderResult;
         int r0 = 0;
         synchronized (this.lock) {
-            if (!m4768a()) {
+            if (!isOpen()) {
                 throw new IOException("CodeIdentifyInputStreamReader is closed");
             }
-            m4767a(cArr.length, i, i2);
+            checkBounds(cArr.length, i, i2);
             if (i2 != 0) {
                 CharBuffer wrap = CharBuffer.wrap(cArr, i, i2);
                 CoderResult coderResult2 = CoderResult.UNDERFLOW;
-                r0= this.f5626a.hasRemaining() ? 0 : 1;
+                r0= this.byteBuffer.hasRemaining() ? 0 : 1;
                 while (true) {
                     if (!wrap.hasRemaining()) {
                         coderResult = coderResult2;
@@ -122,41 +122,41 @@ public class CodeIdentifyInputStreamReader extends Reader {
                     }
                     if (r0 != 0) {
                         try {
-                            if (this.f5627b.available() == 0 && wrap.position() > i) {
+                            if (this.inputStream.available() == 0 && wrap.position() > i) {
                                 coderResult = coderResult2;
                                 break;
                             }
                         } catch (IOException e) {
                             e.printStackTrace();
                         }
-                        int read = this.f5627b.read(this.f5626a.array(), this.f5626a.arrayOffset() + this.f5626a.limit(), this.f5626a.capacity() - this.f5626a.limit());
+                        int read = this.inputStream.read(this.byteBuffer.array(), this.byteBuffer.arrayOffset() + this.byteBuffer.limit(), this.byteBuffer.capacity() - this.byteBuffer.limit());
                         if (read == -1) {
-                            this.f5629d = true;
+                            this.endOfInput = true;
                             coderResult = coderResult2;
                             break;
                         } else if (read == 0) {
                             coderResult = coderResult2;
                             break;
                         } else {
-                            this.f5626a.limit(read + this.f5626a.limit());
+                            this.byteBuffer.limit(read + this.byteBuffer.limit());
                         }
                     }
-                    coderResult = this.f5628c.decode(this.f5626a, wrap, false);
+                    coderResult = this.charsetDecoder.decode(this.byteBuffer, wrap, false);
                     if (!coderResult.isUnderflow()) {
                         break;
                     }
-                    if (this.f5626a.limit() == this.f5626a.capacity()) {
-                        this.f5626a.compact();
-                        this.f5626a.limit(this.f5626a.position());
-                        this.f5626a.position(0);
+                    if (this.byteBuffer.limit() == this.byteBuffer.capacity()) {
+                        this.byteBuffer.compact();
+                        this.byteBuffer.limit(this.byteBuffer.position());
+                        this.byteBuffer.position(0);
                     }
                     coderResult2 = coderResult;
                     r0 = 1;
                 }
-                if (coderResult == CoderResult.UNDERFLOW && this.f5629d) {
-                    coderResult = this.f5628c.decode(this.f5626a, wrap, true);
-                    this.f5628c.flush(wrap);
-                    this.f5628c.reset();
+                if (coderResult == CoderResult.UNDERFLOW && this.endOfInput) {
+                    coderResult = this.charsetDecoder.decode(this.byteBuffer, wrap, true);
+                    this.charsetDecoder.flush(wrap);
+                    this.charsetDecoder.reset();
                 }
                 if (coderResult.isMalformed() || coderResult.isUnmappable()) {
                     coderResult.throwException();
@@ -168,26 +168,26 @@ public class CodeIdentifyInputStreamReader extends Reader {
     }
 
     /* renamed from: a */
-    private boolean m4768a() {
-        return this.f5627b != null;
+    private boolean isOpen() {
+        return this.inputStream != null;
     }
 
     @Override // java.io.Reader, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
         synchronized (this.lock) {
-            if (this.f5628c != null) {
-                this.f5628c.reset();
+            if (this.charsetDecoder != null) {
+                this.charsetDecoder.reset();
             }
-            this.f5628c = null;
-            if (this.f5627b != null) {
-                this.f5627b.close();
-                this.f5627b = null;
+            this.charsetDecoder = null;
+            if (this.inputStream != null) {
+                this.inputStream.close();
+                this.inputStream = null;
             }
         }
     }
 
     /* renamed from: a */
-    private void m4767a(int i, int i2, int i3) {
+    private void checkBounds(int i, int i2, int i3) {
         if ((i2 | i3) < 0 || i2 > i || i - i2 < i3) {
             throw new ArrayIndexOutOfBoundsException();
         }

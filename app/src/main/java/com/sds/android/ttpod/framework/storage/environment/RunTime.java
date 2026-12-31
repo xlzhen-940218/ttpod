@@ -5,5 +5,5 @@ package com.sds.android.ttpod.framework.storage.environment;
 public class RunTime {
 
     /* renamed from: a */
-    private static final String f6991a = EnvironmentContentProvider.runTimeHost;
+    private static final String RUNTIME_HOST = EnvironmentContentProvider.runTimeHost;
 }

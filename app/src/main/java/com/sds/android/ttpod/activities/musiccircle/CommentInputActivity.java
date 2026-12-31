@@ -29,11 +29,11 @@ public class CommentInputActivity extends BaseInputActivity {
             PopupsUtils.m6721a("请输入有效评论");
             return;
         }
-        Post m4029a = PostUtils.m4029a(this.mNotice.getOriginPost());
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            final Request<CommentResult> m8849a = PostAPI.m8849a(m2954aq.getAccessToken(), m4029a.getPostId(), str, this.mNotice.getComment().getUser().getUserId(), this.mNotice.getComment().getId());
-            m8849a.m8544a(new RequestCallback<CommentResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentInputActivity.1
+        Post getOriginPost = PostUtils.getOriginPost(this.mNotice.getOriginPost());
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            final Request<CommentResult> comment = PostAPI.comment(getUserInfo.getAccessToken(), getOriginPost.getPostId(), str, this.mNotice.getComment().getUser().getUserId(), this.mNotice.getComment().getId());
+            comment.executeAsync(new RequestCallback<CommentResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentInputActivity.1
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(CommentResult commentResult) {
@@ -45,7 +45,7 @@ public class CommentInputActivity extends BaseInputActivity {
                 public void onRequestFailure(CommentResult commentResult) {
                     CommentInputActivity.this.onSendFail();
                     PopupsUtils.m6721a("评论失败");
-                    //ErrorStatistic.m5232g(m8849a.m8532e());
+                    //ErrorStatistic.m5232g(comment.getFinalUri());
                 }
             });
         }
@@ -53,7 +53,7 @@ public class CommentInputActivity extends BaseInputActivity {
 
     @Override // com.sds.android.ttpod.activities.musiccircle.BaseInputActivity
     protected String onLoadPicUrl() {
-        return getFirstPicInPost(PostUtils.m4029a(this.mNotice.getOriginPost()));
+        return getFirstPicInPost(PostUtils.getOriginPost(this.mNotice.getOriginPost()));
     }
 
     @Override // com.sds.android.ttpod.activities.musiccircle.BaseInputActivity

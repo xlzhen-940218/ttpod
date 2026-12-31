@@ -85,7 +85,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public Bitmap m4779a(String str, int i, int i2) {
+    public Bitmap decodeBitmap(String str, int i, int i2) {
         return decodeBitmap(str, i, i2, false);
     }
 
@@ -97,11 +97,11 @@ public class BitmapUtils {
                 this.options.inJustDecodeBounds = true;
                 BitmapFactory.decodeFile(filePath, this.options);
                 if (scaleBitmap(this.options, width, height)) {
-                    if (m4769d()) {
-                        m4783a(this.options);
+                    if (shouldOptimizeConfig()) {
+                        configurePreferredConfig(this.options);
                     }
                     LogUtils.debug("BitmapUtils", "decodeBitmap, filePath: " + filePath);
-                    return m4788a(BitmapFactory.decodeFile(filePath, this.options));
+                    return applyAlphaConfig(BitmapFactory.decodeFile(filePath, this.options));
                 }
             }
         } catch (OutOfMemoryError e) {
@@ -111,7 +111,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    private Bitmap m4788a(Bitmap bitmap) {
+    private Bitmap applyAlphaConfig(Bitmap bitmap) {
         if (bitmap == null) {
             return null;
         }
@@ -123,7 +123,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: d */
-    private boolean m4769d() {
+    private boolean shouldOptimizeConfig() {
         return this.options.inPreferredConfig == Bitmap.Config.ARGB_8888 && !this.newSDK;
     }
 
@@ -140,7 +140,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static boolean m4783a(BitmapFactory.Options options) {
+    public static boolean configurePreferredConfig(BitmapFactory.Options options) {
         if (TextUtils.isEmpty(options.outMimeType)) {
             return false;
         }
@@ -160,17 +160,17 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public Bitmap m4790a(Resources resources, int i) {
+    public Bitmap decodeResource(Resources resources, int i) {
         if (i != 0) {
             setNewOptions(false);
-            if (m4769d()) {
+            if (shouldOptimizeConfig()) {
                 this.options.inJustDecodeBounds = true;
                 BitmapFactory.decodeResource(resources, i, this.options);
-                m4783a(this.options);
+                configurePreferredConfig(this.options);
                 this.options.inJustDecodeBounds = false;
             }
             try {
-                return m4788a(BitmapFactory.decodeResource(resources, i, this.options));
+                return applyAlphaConfig(BitmapFactory.decodeResource(resources, i, this.options));
             } catch (OutOfMemoryError e) {
                 e.printStackTrace();
             }
@@ -179,17 +179,17 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public Bitmap m4789a(Resources resources, int i, int i2, int i3) {
+    public Bitmap decodeResource(Resources resources, int i, int i2, int i3) {
         if (i != 0 && i3 > 0 && i2 > 0) {
             try {
                 setNewOptions(false);
                 this.options.inJustDecodeBounds = true;
                 BitmapFactory.decodeResource(resources, i, this.options);
                 if (scaleBitmap(this.options, i2, i3)) {
-                    if (m4769d()) {
-                        m4783a(this.options);
+                    if (shouldOptimizeConfig()) {
+                        configurePreferredConfig(this.options);
                     }
-                    return m4788a(BitmapFactory.decodeResource(resources, i, this.options));
+                    return applyAlphaConfig(BitmapFactory.decodeResource(resources, i, this.options));
                 }
             } catch (Throwable th) {
                 th.printStackTrace();
@@ -199,19 +199,19 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public Bitmap m4780a(InputStream inputStream) {
+    public Bitmap decodeStream(InputStream inputStream) {
         if (inputStream != null) {
             if (!this.isOldOptions) {
                 setNewOptions(false);
-                if (m4769d()) {
+                if (shouldOptimizeConfig()) {
                     this.options.inJustDecodeBounds = true;
                     BitmapFactory.decodeStream(inputStream, null, this.options);
-                    m4783a(this.options);
+                    configurePreferredConfig(this.options);
                     this.options.inJustDecodeBounds = false;
                 }
             }
             try {
-                return m4788a(BitmapFactory.decodeStream(inputStream, null, this.options));
+                return applyAlphaConfig(BitmapFactory.decodeStream(inputStream, null, this.options));
             } catch (OutOfMemoryError e) {
                 e.printStackTrace();
                 return null;
@@ -221,7 +221,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static Bitmap m4787a(Bitmap bitmap, int i) {
+    public static Bitmap blurBitmap(Bitmap bitmap, int i) {
         if (bitmap == null) {
             return null;
         }
@@ -239,12 +239,12 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static Bitmap m4791a(Context context, Bitmap bitmap, int i) {
-        return m4770c(bitmap, i);
+    public static Bitmap fastBlur(Context context, Bitmap bitmap, int i) {
+        return stackBlur(bitmap, i);
     }
 
     /* renamed from: b */
-    private static int[] m4774b(Bitmap bitmap, int i) {
+    private static int[] blurPixels(Bitmap bitmap, int i) {
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
         int[] iArr = new int[width * height];
@@ -443,7 +443,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: c */
-    private static Bitmap m4770c(Bitmap bitmap, int i) {
+    private static Bitmap stackBlur(Bitmap bitmap, int i) {
         if (i < 1 || bitmap == null) {
             return null;
         }
@@ -452,11 +452,11 @@ public class BitmapUtils {
         if (width <= 0 || height <= 0) {
             return null;
         }
-        return Bitmap.createBitmap(m4774b(bitmap, i), 0, width, width, height, bitmap.getConfig());
+        return Bitmap.createBitmap(blurPixels(bitmap, i), 0, width, width, height, bitmap.getConfig());
     }
 
     /* renamed from: a */
-    public static void m4777a(String str, Bitmap bitmap) {
+    public static void saveBitmap(String str, Bitmap bitmap) {
         FileOutputStream fileOutputStream;
         Exception e;
         try {
@@ -484,7 +484,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static Bitmap m4781a(Drawable drawable, int i, int i2) {
+    public static Bitmap drawableToBitmap(Drawable drawable, int i, int i2) {
         Bitmap createBitmap = Bitmap.createBitmap(i, i2, drawable.getOpacity() != PixelFormat.UNKNOWN ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565);
         Canvas canvas = new Canvas(createBitmap);
         drawable.setBounds(0, 0, i, i2);
@@ -493,7 +493,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static Bitmap m4784a(Bitmap bitmap, boolean z) {
+    public static Bitmap createCircleBitmap(Bitmap bitmap, boolean z) {
         Throwable th;
         Bitmap bitmap2;
         int i = 0;
@@ -529,7 +529,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static Bitmap m4786a(Bitmap bitmap, int i, int i2, boolean z) {
+    public static Bitmap scaleBitmap(Bitmap bitmap, int i, int i2, boolean z) {
         Bitmap bitmap2 = null;
         if (bitmap != null) {
             int width = bitmap.getWidth();
@@ -552,7 +552,7 @@ public class BitmapUtils {
     }
 
     /* renamed from: a */
-    public static Bitmap m4785a(Bitmap bitmap, int i, boolean z) {
+    public static Bitmap scaleBitmapBySize(Bitmap bitmap, int i, boolean z) {
         Bitmap bitmap2;
         Throwable th;
         Bitmap.Config config = Bitmap.Config.ARGB_8888;

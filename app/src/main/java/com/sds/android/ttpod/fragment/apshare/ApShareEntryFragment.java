@@ -28,7 +28,7 @@ public class ApShareEntryFragment extends SlidingClosableFragment {
                 //LocalStatistic.m5101e();
                 //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_UPLOAD_SONG_RECEIVE, SPage.PAGE_UPLOAD_SONG, SPage.PAGE_UPLOAD_SONG_RECEIVE);
             } else if (id == R.id.tv_pc_send) {
-                EntryUtils.m8301a(ApShareEntryFragment.this.getActivity(), 2);
+                EntryUtils.launchWifiMediaScan(ApShareEntryFragment.this.getActivity(), 2);
                 //LocalStatistic.m5100f();
                 //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_UPLOAD_SONG_COMPUTE, SPage.PAGE_UPLOAD_SONG, SPage.PAGE_UPLOAD_SONG_PC);
             }
@@ -75,7 +75,7 @@ public class ApShareEntryFragment extends SlidingClosableFragment {
         }
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         getRootView().setBackgroundResource(R.drawable.apshare_whole_bkg);
     }

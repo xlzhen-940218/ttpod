@@ -52,7 +52,7 @@ public class AlbumListAdapter extends BaseAdapter {
     /* renamed from: a */
     public AlbumItem getItem(int i) {
         int count = getCount();
-        if (!ListUtils.m4717b(this.f3386a) || i >= count) {
+        if (!ListUtils.isNotEmpty(this.f3386a) || i >= count) {
             return null;
         }
         return this.f3386a.get(i);
@@ -74,14 +74,14 @@ public class AlbumListAdapter extends BaseAdapter {
         ImageCacheUtils.displayImage(c0999a.f3389b, albumItem.getPic200(), DisplayUtils.dp2px(50), DisplayUtils.dp2px(50), (int) R.drawable.img_album_list_item_cover_default);
         c0999a.f3390c.setText((i + 1) + "." + albumItem.getName());
         c0999a.f3391d.setText(albumItem.getSingerName() + " " + albumItem.getPublishTime());
-        c0999a.m3250a(ThemeUtils.m8163b());
+        c0999a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         return view;
     }
 
     /* compiled from: AlbumListAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.f.a$a */
     /* loaded from: classes.dex */
-    private static class C0999a extends ThemeManager.AbstractC2018a {
+    private static class C0999a extends ThemeManager.ThemeObserver {
 
         /* renamed from: a */
         private View f3388a;
@@ -102,12 +102,12 @@ public class AlbumListAdapter extends BaseAdapter {
             this.f3391d = (TextView) view.findViewById(R.id.subtitle_view);
         }
 
-        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.AbstractC2018a
+        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
-        protected void mo3251a() {
-            ThemeManager.m3269a(this.f3390c, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.m3269a(this.f3391d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.m3269a(this.f3388a, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        protected void onThemeLoaded() {
+            ThemeManager.applyTheme(this.f3390c, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.f3391d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(this.f3388a, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         }
     }
 }

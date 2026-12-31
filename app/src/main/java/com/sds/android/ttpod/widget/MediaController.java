@@ -191,14 +191,14 @@ public class MediaController extends FrameLayout {
             public void onProgressChanged(SeekBar seekBar, int i, boolean z) {
                 if (z) {
                     long j = (MediaController.this.f7727k * i) / 1000;
-                    String m3747a = DateTimeUtils.m3747a(j, ":");
+                    String formatMillisWithPattern = DateTimeUtils.formatMillisWithPattern(j, ":");
                     if (MediaController.this.f7730n) {
                         MediaController.this.f7717a.mo1690a(j);
                     }
                     if (MediaController.this.f7726j != null) {
-                        MediaController.this.f7726j.setText(m3747a);
+                        MediaController.this.f7726j.setText(formatMillisWithPattern);
                     }
-                    MediaController.this.f7725i.setText(m3747a + "/" + DateTimeUtils.m3747a(MediaController.this.f7727k, ":"));
+                    MediaController.this.f7725i.setText(formatMillisWithPattern + "/" + DateTimeUtils.formatMillisWithPattern(MediaController.this.f7727k, ":"));
                 }
             }
 
@@ -276,14 +276,14 @@ public class MediaController extends FrameLayout {
             public void onProgressChanged(SeekBar seekBar, int i, boolean z) {
                 if (z) {
                     long j = (MediaController.this.f7727k * i) / 1000;
-                    String m3747a = DateTimeUtils.m3747a(j, ":");
+                    String formatMillisWithPattern = DateTimeUtils.formatMillisWithPattern(j, ":");
                     if (MediaController.this.f7730n) {
                         MediaController.this.f7717a.mo1690a(j);
                     }
                     if (MediaController.this.f7726j != null) {
-                        MediaController.this.f7726j.setText(m3747a);
+                        MediaController.this.f7726j.setText(formatMillisWithPattern);
                     }
-                    MediaController.this.f7725i.setText(m3747a + "/" + DateTimeUtils.m3747a(MediaController.this.f7727k, ":"));
+                    MediaController.this.f7725i.setText(formatMillisWithPattern + "/" + DateTimeUtils.formatMillisWithPattern(MediaController.this.f7727k, ":"));
                 }
             }
 
@@ -519,7 +519,7 @@ public class MediaController extends FrameLayout {
             this.f7723g.setSecondaryProgress(this.f7717a.getBufferPercentage() * 10);
         }
         this.f7727k = duration;
-        this.f7725i.setText(DateTimeUtils.m3747a(currentPosition, ":") + "/" + DateTimeUtils.m3747a(this.f7727k, ":"));
+        this.f7725i.setText(DateTimeUtils.formatMillisWithPattern(currentPosition, ":") + "/" + DateTimeUtils.formatMillisWithPattern(this.f7727k, ":"));
         if (this.f7734r != null) {
             this.f7734r.onLapseChanged(null);
             return currentPosition;

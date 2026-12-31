@@ -11,23 +11,23 @@ import com.sds.android.cloudapi.ttpod.data.VIPPolicy;
 public class HeadsetPlugMonitor extends BroadcastReceiver {
 
     /* renamed from: a */
-    private static final long f7237a = System.currentTimeMillis();
+    private static final long INIT_TIME = System.currentTimeMillis();
 
     /* renamed from: b */
-    private InterfaceC2081a f7238b;
+    private OnHeadsetPlugListener headsetPlugListener;
 
     /* renamed from: com.sds.android.ttpod.framework.support.monitor.HeadsetPlugMonitor$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2081a {
+    public interface OnHeadsetPlugListener {
         /* renamed from: c */
-        void mo2258c();
+        void onHeadsetUnplugged();
 
         /* renamed from: d */
-        void mo2257d();
+        void onHeadsetPlugged();
     }
 
     /* renamed from: a */
-    public static IntentFilter m2261a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.setPriority(VIPPolicy.Entry.MAX_LIMIT);
         intentFilter.addAction("android.intent.action.HEADSET_PLUG");
@@ -36,33 +36,33 @@ public class HeadsetPlugMonitor extends BroadcastReceiver {
     }
 
     /* renamed from: a */
-    public void m2260a(InterfaceC2081a interfaceC2081a) {
-        this.f7238b = interfaceC2081a;
+    public void setOnHeadsetPlugListener(OnHeadsetPlugListener interfaceC2081a) {
+        this.headsetPlugListener = interfaceC2081a;
     }
 
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         String action = intent.getAction();
-        if (this.f7238b != null) {
+        if (this.headsetPlugListener != null) {
             if ("android.intent.action.HEADSET_PLUG".equals(action)) {
-                if (System.currentTimeMillis() - f7237a > 1500) {
+                if (System.currentTimeMillis() - INIT_TIME > 1500) {
                     if (intent.getIntExtra("state", -1) == 1) {
-                        this.f7238b.mo2257d();
-                        m2259a("headset_plugged");
+                        this.headsetPlugListener.onHeadsetPlugged();
+                        reportHeadsetEvent("headset_plugged");
                         return;
                     }
-                    this.f7238b.mo2258c();
-                    m2259a("headset_unplugged");
+                    this.headsetPlugListener.onHeadsetUnplugged();
+                    reportHeadsetEvent("headset_unplugged");
                 }
             } else if ("android.media.AUDIO_BECOMING_NOISY".equals(action)) {
-                this.f7238b.mo2258c();
-                m2259a("headset_unplugged");
+                this.headsetPlugListener.onHeadsetUnplugged();
+                reportHeadsetEvent("headset_unplugged");
             }
         }
     }
 
     /* renamed from: a */
-    private void m2259a(String str) {
+    private void reportHeadsetEvent(String str) {
         //new //SSystemEvent("SYS_HEADSET", str).post();
     }
 }

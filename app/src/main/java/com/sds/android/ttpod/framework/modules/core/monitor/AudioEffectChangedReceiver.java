@@ -15,13 +15,13 @@ public class AudioEffectChangedReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         if (Action.AUDIOEFFECT_CHANGED.equals(intent.getAction())) {
-            CommandCenter.getInstance().m4604a(new Command(CommandID.AUDIOEFFECT_CHANGED, new Object[0]), ModuleID.MONITOR);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.AUDIOEFFECT_CHANGED, new Object[0]), ModuleID.MONITOR);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static IntentFilter m4131a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(Action.AUDIOEFFECT_CHANGED);
         return intentFilter;

@@ -125,7 +125,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment, com.sds.android.ttpod.framework.base.BaseFragment
     public void onLoadFinished() {
         super.onLoadFinished();
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         setCurrentItem(this.mTab);
         new Handler().postDelayed(new Runnable() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerAlbumDetailFragmentNew.1
             @Override // java.lang.Runnable
@@ -178,7 +178,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void togglePlayMedia() {
-        if (ListUtils.m4717b(this.mPlayingList)) {
+        if (ListUtils.isNotEmpty(this.mPlayingList)) {
             playOnlineMediaGroup();
         } else {
             requestSongList();
@@ -187,7 +187,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void playOnlineMediaGroup() {
-        OnlineMediaUtils.m4679a(this.mPlayingSongId, this.mPlayingList, OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
+        OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mPlayingList, OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -196,7 +196,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
     }
 
     private void requestAlbumSongList() {
-        OnlineMediaUtils.m4677a(this.mAlbumItem, new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerAlbumDetailFragmentNew.3
+        OnlineMediaUtils.loadAlbumSongs(this.mAlbumItem, new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerAlbumDetailFragmentNew.3
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
@@ -204,7 +204,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
                 ArrayList arrayList = new ArrayList();
                 for (OnlineMediaItem onlineMediaItem : dataList) {
                     if (onlineMediaItem != null) {
-                        arrayList.add(MediaItemUtils.m4716a(onlineMediaItem));
+                        arrayList.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
                     }
                 }
                 if (SingerAlbumDetailFragmentNew.this.isAdded()) {
@@ -216,13 +216,13 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(OnlineMediaItemsResult onlineMediaItemsResult) {
-                SingerAlbumDetailFragmentNew.this.updateStateView(0, onlineMediaItemsResult.getCode(), null, onlineMediaItemsResult.getExtra().m8556b());
+                SingerAlbumDetailFragmentNew.this.updateStateView(0, onlineMediaItemsResult.getCode(), null, onlineMediaItemsResult.getExtra().getAllPage());
             }
         });
     }
 
     private void requestSongList() {
-        OnlineMediaUtils.m4677a(this.mAlbumItem, new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerAlbumDetailFragmentNew.4
+        OnlineMediaUtils.loadAlbumSongs(this.mAlbumItem, new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerAlbumDetailFragmentNew.4
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
@@ -230,10 +230,10 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
                 ArrayList arrayList = new ArrayList();
                 for (OnlineMediaItem onlineMediaItem : dataList) {
                     if (onlineMediaItem != null) {
-                        arrayList.add(MediaItemUtils.m4716a(onlineMediaItem));
+                        arrayList.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
                     }
                 }
-                if (ListUtils.m4717b(arrayList)) {
+                if (ListUtils.isNotEmpty(arrayList)) {
                     SingerAlbumDetailFragmentNew.this.mPlayingList = arrayList;
                     SingerAlbumDetailFragmentNew.this.playOnlineMediaGroup();
                 }
@@ -245,7 +245,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
                 if (SingerAlbumDetailFragmentNew.this.isViewAccessAble()) {
                     PopupsUtils.m6760a((int) R.string.network_unavailable);
                 }
-                SingerAlbumDetailFragmentNew.this.updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+                SingerAlbumDetailFragmentNew.this.updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
             }
         });
     }
@@ -255,7 +255,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
         return false;
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mIntroduceAlbumView != null) {
@@ -298,7 +298,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
     }
 
     private void onSongItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        ListViewUtils.m8264a(this.mListView);
+        ListViewUtils.collapseActionViewDelayed(this.mListView);
         this.mSongAdapter.m7408a(i, false);
         Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
         MediaItem item = this.mSongAdapter.getItem(i);

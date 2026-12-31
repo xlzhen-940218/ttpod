@@ -41,9 +41,9 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class CustomEqualizerFragment extends BaseFragment implements ThemeManager.InterfaceC2019b {
+public class CustomEqualizerFragment extends BaseFragment implements ThemeManager.OnThemeLoadedListener {
     private static final int COUNT_EQU_BAND = 10;
-    private static final TTEqualizer.Settings DEFAULT_SETTINGS = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+    private static final TTEqualizer.Settings DEFAULT_SETTINGS = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
     private static final int FACTOR = 100;
     private static final String GENRE_CUSTOM = "自定义/custom";
     private static final String GENRE_NORMAL = "普通/Normal";
@@ -108,11 +108,11 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
                     if (!StringUtils.isEmpty(str)) {
                         String validateFileName = CustomEqualizerFragment.validateFileName(str);
                         if (!validateFileName.equals(str)) {
-                            f4953b.m7242f(false);
+                            f4953b.setAutoDismiss(false);
                             PopupsUtils.m6760a((int) R.string.effect_custom_equalizer_input_name_invalid);
                             return;
                         }
-                        f4953b.m7242f(true);
+                        f4953b.setAutoDismiss(true);
                         TTEqualizer.Settings settings = new TTEqualizer.Settings(validateFileName, (short) CustomEqualizerFragment.this.mCustomData.length, CustomEqualizerFragment.this.mCustomData);
                         CustomEqualizerFragment.this.mCustomEqualizerMap.put(str, settings);
                         CommandCenter.getInstance().execute(new Command(CommandID.SAVE_CUSTOM_EQUALIZER, settings));
@@ -121,7 +121,7 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
                         //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_EQULIZER_NEW_OK, SPage.PAGE_AUDIO_EQUALIZER, SPage.PAGE_NONE);
                         return;
                     }
-                   f4953b.m7242f(false);
+                   f4953b.setAutoDismiss(false);
                     PopupsUtils.m6760a((int) R.string.effect_custom_equalizer_input_name);
                 }
             }, null);
@@ -157,7 +157,7 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
         public void mo1367b(TTSeekBar tTSeekBar, int i) {
             CustomEqualizerFragment.this.mCustomData[this.f4956b] = (short) ((15 - i) * 100);
             CustomEqualizerFragment.this.mWaveView.mo1411a(this.f4956b, CustomEqualizerFragment.this.mCustomData[this.f4956b]);
-            Preferences.m3075C(true);
+            Preferences.setEffectIsEdit(true);
             CustomEqualizerFragment.this.setEqualizer("自定义/custom");
             ((Vibrator) CustomEqualizerFragment.this.getActivity().getSystemService(Context.VIBRATOR_SERVICE)).vibrate(20L);
         }
@@ -204,11 +204,11 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
         if (this.mFragmentView == null) {
             this.mFragmentView = layoutInflater.inflate(R.layout.activity_custom_equalizer, (ViewGroup) null);
             this.mEqualizerStyeTextView = (TextView) this.mFragmentView.findViewById(R.id.textview_effect_equalizer);
-            AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-            if (m2457s != null) {
-                settings = new TTEqualizer.Settings(m2457s.m4421g());
+            AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+            if (getAudioEffectParam != null) {
+                settings = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText());
             } else {
-                settings = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+                settings = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
             }
             this.mCustomData = settings.getBandLevels();
             this.mEqualizerStyeName = settings.getName();
@@ -231,9 +231,9 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
     }
 
     public void updateAudioEffectInfo() {
-        AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-        if (m2457s != null) {
-            TTEqualizer.Settings settings = new TTEqualizer.Settings(m2457s.m4421g());
+        AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+        if (getAudioEffectParam != null) {
+            TTEqualizer.Settings settings = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText());
             short[] bandLevels = settings.getBandLevels();
             if (!Arrays.equals(bandLevels, this.mCustomData)) {
                 this.mCustomData = bandLevels;
@@ -255,7 +255,7 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         super.onPause();
-        Preferences.m2864k(new TTEqualizer.Settings("自定义/custom", (short) this.mCustomData.length, this.mCustomData).toString());
+        Preferences.setCustomEqualizerSetting(new TTEqualizer.Settings("自定义/custom", (short) this.mCustomData.length, this.mCustomData).toString());
     }
 
     public void updateCustomEqualizerList(List<TTEqualizer.Settings> list) {
@@ -487,7 +487,7 @@ public class CustomEqualizerFragment extends BaseFragment implements ThemeManage
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
     }
 }

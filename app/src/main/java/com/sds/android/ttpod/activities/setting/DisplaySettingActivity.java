@@ -39,16 +39,16 @@ public class DisplaySettingActivity extends SlidingClosableActivity {
                     DisplaySettingActivity.this.setDesktopLyric(actionItem);
                     return;
                 case 1:
-                    Preferences.m2810z(((Checkable) actionItem).isChecked());
+                    Preferences.setMiniLyricLockedEnabled(((Checkable) actionItem).isChecked());
                     return;
                 case 2:
-                    Preferences.m2875h(z);
+                    Preferences.setShowLockScreenEnabled(z);
                     return;
                 case 3:
-                    Preferences.m2819v(z);
+                    Preferences.setHideNoticeBarWhileLockscreenEnabled(z);
                     return;
                 case 4:
-                    Preferences.m2883f(((Checkable) actionItem).isChecked());
+                    Preferences.setAutoOrientateEnabled(((Checkable) actionItem).isChecked());
                     //LocalStatistic.m5105b(((Checkable) actionItem).isChecked());
                     return;
                 case 5:
@@ -80,11 +80,11 @@ public class DisplaySettingActivity extends SlidingClosableActivity {
     }
 
     private SettingCard buildLockscreenCard() {
-        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(2, 0, R.string.setting_lockscreen_enable, 0, 0, Preferences.m2871i(LockScreenModule.isAllowDefaultLockScreen())), new CheckableSettingItem(3, 0, R.string.setting_hide_status_bar, 0, 0, Preferences.m3070F())}, R.string.setting_lockscreen, this.mOnItemClickListener);
+        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(2, 0, R.string.setting_lockscreen_enable, 0, 0, Preferences.isShowLockScreenEnabled(LockScreenModule.isAllowDefaultLockScreen())), new CheckableSettingItem(3, 0, R.string.setting_hide_status_bar, 0, 0, Preferences.isHideNoticeBarWhileLockscreenEnabled())}, R.string.setting_lockscreen, this.mOnItemClickListener);
     }
 
     private SettingCard buildLandscapeCard() {
-        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(4, 0, R.string.setting_auto_orientate, 0, 0, Preferences.m2842q())}, R.string.setting_lockscreen, this.mOnItemClickListener);
+        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(4, 0, R.string.setting_auto_orientate, 0, 0, Preferences.isAutoOrientateEnabled())}, R.string.setting_lockscreen, this.mOnItemClickListener);
     }
 
     private SettingCard buildNotificationCard() {
@@ -96,16 +96,16 @@ public class DisplaySettingActivity extends SlidingClosableActivity {
     }
 
     private SettingCard buildDesktopLyricSettingCard() {
-        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(0, 0, R.string.show_desktop_lyric, 0, 0, Preferences.m2838r()), new CheckableSettingItem(1, 0, R.string.minilyric_button_lock, 0, 0, Preferences.m2980aa())}, R.string.setting_desktop_lyric, this.mOnItemClickListener);
+        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(0, 0, R.string.show_desktop_lyric, 0, 0, Preferences.isShowDesktopLyricEnabled()), new CheckableSettingItem(1, 0, R.string.minilyric_button_lock, 0, 0, Preferences.isMiniLyricLockedEnabled())}, R.string.setting_desktop_lyric, this.mOnItemClickListener);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setDesktopLyric(ActionItem actionItem) {
         OptionalDialog m6747a;
         boolean isChecked = ((Checkable) actionItem).isChecked();
-        Preferences.m2879g(isChecked);
-        if (isChecked && Preferences.m3006aA() && (m6747a = PopupsUtils.m6747a(this, (int) R.string.never_show_again, "提示", "如果遇到MIUI V5系统无法显示桌面歌词的情况，请找到设�?>应用->天天动听->打开悬浮窗即?", (BaseDialog.OnClickListener<OptionalDialog>) null)) != null) {
-            m6747a.m7261a(R.string.set_at_once, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DisplaySettingActivity.2
+        Preferences.setShowDesktopLyricEnabled(isChecked);
+        if (isChecked && Preferences.isShowDesktopLyricSettingTipShow() && (m6747a = PopupsUtils.m6747a(this, (int) R.string.never_show_again, "提示", "如果遇到MIUI V5系统无法显示桌面歌词的情况，请找到设�?>应用->天天动听->打开悬浮窗即?", (BaseDialog.OnClickListener<OptionalDialog>) null)) != null) {
+            m6747a.setOKCancelButton(R.string.set_at_once, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DisplaySettingActivity.2
                 /* renamed from: a */
                 private Intent m7817a() {
                     if (SDKVersionUtils.sdkThan9()) {
@@ -127,13 +127,13 @@ public class DisplaySettingActivity extends SlidingClosableActivity {
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(OptionalDialog optionalDialog) {
                     DisplaySettingActivity.this.startActivity(m7817a());
-                    Preferences.m3061J(!optionalDialog.m6808b());
+                    Preferences.setShowDesktopLyricSettingTipShow(!optionalDialog.m6808b());
                 }
             }, R.string.i_known, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DisplaySettingActivity.3
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(OptionalDialog optionalDialog) {
-                    Preferences.m3061J(!optionalDialog.m6808b());
+                    Preferences.setShowDesktopLyricSettingTipShow(!optionalDialog.m6808b());
                 }
             });
             m6747a.show();

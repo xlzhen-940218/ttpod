@@ -37,7 +37,7 @@ public class FavoriteAdapter extends BaseListAdapter<Post> {
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void buildDataUI(View view, Post post, int i) {
         C0986a c0986a = (C0986a) view.getTag();
-        LabeledTTPodUser user = PostUtils.m4029a(post).getUser();
+        LabeledTTPodUser user = PostUtils.getOriginPost(post).getUser();
         c0986a.f3318d.setText(user.getNickName());
         int m7229a = DisplayUtils.dp2px(48);
         ImageCacheUtils.displayImage(c0986a.f3316b, user.getAvatarUrl(), m7229a, m7229a, (int) R.drawable.img_avatar_default);

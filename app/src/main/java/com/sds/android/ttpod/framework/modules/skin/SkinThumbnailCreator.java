@@ -52,7 +52,7 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private static boolean m3519a(String str, String str2) {
+    private static boolean saveThumbnailFile(String str, String str2) {
         FileOutputStream fileOutputStream;
         BufferedOutputStream bufferedOutputStream;
         BufferedOutputStream bufferedOutputStream2;
@@ -60,7 +60,7 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
         Throwable th;
         Exception e;
         BufferedInputStream bufferedInputStream = null;
-        HttpRequest.Response m8708a = HttpRequest.m8708a(new HttpGet(str), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
+        HttpRequest.Response m8708a = HttpRequest.executeGetRequest(new HttpGet(str), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
         if (m8708a != null && m8708a.getStatusCode() == 200) {
             try {
                 fileOutputStream = new FileOutputStream(str2);
@@ -180,41 +180,41 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         boolean a;
-        Bitmap m4748a = ImageCacheUtils.m4748a(this.f6696e.getPath(), f6693a, f6694c);
-        if ((m4748a == null && 4 == this.f6696e.getType()) || 3 == this.f6696e.getType()) {
+        Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(this.f6696e.getPath(), f6693a, f6694c);
+        if ((getCachedBitmap == null && 4 == this.f6696e.getType()) || 3 == this.f6696e.getType()) {
             OnlineSkinItem m3566f = this.f6696e.getOnlineSkinItem();
             if (m3566f != null) {
-                m3521a(m3566f);
+                decodeOnlineThumbnail(m3566f);
                 return;
             }
             return;
         }
         if (this.f6696e.type == 0) {
-            a = m3526e(this.f6696e.path);
+            a = openSkinFile(this.f6696e.path);
         } else {
-            a = m3530a(m3533a(this.f6696e.type, this.f6696e.path));
+            a = openStream(openResourceStream(this.f6696e.type, this.f6696e.path));
         }
-        if (a && m3522a()) {
-            if (m4748a == null) {
-                m3517b();
+        if (a && createFromSkinInfo()) {
+            if (getCachedBitmap == null) {
+                createFromOnlineItem();
             }
-            m3520a(this.f6696e);
+            notifySkinThumbnailCreated(this.f6696e);
         }
         handleClose();
     }
 
     /* renamed from: a */
-    private boolean m3522a() {
-        SSkinInfo m3516c = m3516c();
-        if (m3516c == null) {
+    private boolean createFromSkinInfo() {
+        SSkinInfo loadSkinInfo = loadSkinInfo();
+        if (loadSkinInfo == null) {
             return false;
         }
-        this.f6696e.title = m3516c.getName();
+        this.f6696e.title = loadSkinInfo.getName();
         return true;
     }
 
     /* renamed from: b */
-    private boolean m3517b() {
+    private boolean createFromOnlineItem() {
         Bitmap bitmap;
         byte[] bArr;
         String[] strArr = f6695d;
@@ -234,32 +234,32 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
             if (bArr == null) {
                 i++;
             } else {
-                bitmap = m3518a(bArr);
+                bitmap = decodeThumbnailBytes(bArr);
                 break;
             }
         }
         if (bitmap != null) {
-            ImageCacheUtils.m4747a(this.f6696e.getPath(), f6693a, f6694c, bitmap);
+            ImageCacheUtils.putCachedBitmap(this.f6696e.getPath(), f6693a, f6694c, bitmap);
             return true;
         }
         return false;
     }
 
     /* renamed from: a */
-    private void m3521a(OnlineSkinItem onlineSkinItem) {
+    private void decodeOnlineThumbnail(OnlineSkinItem onlineSkinItem) {
         Bitmap decodeFile;
         String str = TTPodConfig.getCacheTmpPath() + File.separator + FileUtils.getFilename(onlineSkinItem.getPictureUrl());
-        if (m3519a(onlineSkinItem.getPictureUrl(), str) && (decodeFile = BitmapFactory.decodeFile(str)) != null) {
-            ImageCacheUtils.m4747a(this.f6696e.getPath(), f6693a, f6694c, decodeFile);
+        if (saveThumbnailFile(onlineSkinItem.getPictureUrl(), str) && (decodeFile = BitmapFactory.decodeFile(str)) != null) {
+            ImageCacheUtils.putCachedBitmap(this.f6696e.getPath(), f6693a, f6694c, decodeFile);
         }
-        m3520a(this.f6696e);
+        notifySkinThumbnailCreated(this.f6696e);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* renamed from: c */
-    private SSkinInfo m3516c() {
+    private SSkinInfo loadSkinInfo() {
         SSkinInfo sSkinInfo = null;
-        BufferedReader k = m3524k();
+        BufferedReader k = openXmlReader();
         try {
             if (k != null) {
                 try {
@@ -286,7 +286,7 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
     }
 
     /* renamed from: a */
-    private Bitmap m3518a(byte[] bArr) {
+    private Bitmap decodeThumbnailBytes(byte[] bArr) {
         int i = f6693a;
         int i2 = f6694c;
         if (bArr == null) {
@@ -313,8 +313,8 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
     }
 
     /* renamed from: a */
-    private void m3520a(SkinItem skinItem) {
+    private void notifySkinThumbnailCreated(SkinItem skinItem) {
         SkinModule.logD("SkinThumbnailCreator.notifySkinThumbnailCreated--->");
-        CommandCenter.getInstance().m4595b(new Command(CommandID.DECODE_SKIN_THUMBNAIL_FINISHED, skinItem), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.DECODE_SKIN_THUMBNAIL_FINISHED, skinItem), ModuleID.SKIN);
     }
 }

@@ -63,7 +63,7 @@ public class CensorHandler {
     /* renamed from: c */
     private void m6943c() {
         ArrayList<OnlineMediaItem.OutListItem> outList = this.f3855b.getOutList();
-        if (!ListUtils.m4718a(outList)) {
+        if (!ListUtils.isEmpty(outList)) {
             m6948a(outList.get(0));
         }
     }
@@ -102,7 +102,7 @@ public class CensorHandler {
     /* renamed from: a */
     private List<ActionItem> m6946a(MediaItem mediaItem) {
         ArrayList<OnlineMediaItem.OutListItem> outList = mediaItem.getOutList();
-        if (ListUtils.m4718a(outList)) {
+        if (ListUtils.isEmpty(outList)) {
             return null;
         }
         ArrayList arrayList = new ArrayList();

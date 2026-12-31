@@ -68,7 +68,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
     private boolean enableBackgroundOffset;
 
     /* renamed from: o */
-    private C2000a f6841o;
+    private BackgroundHelper f6841o;
 
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.view.MultiScreenLayout$b */
     /* loaded from: classes.dex */
@@ -78,7 +78,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
     }
 
     /* renamed from: a */
-    public void m3406a(int i) {
+    public void setCurrentScreen(int i) {
         int max = Math.max(0, Math.min(i, this.maxScreen - 1));
         if (this.f6834h <= 0) {
             int i2 = this.currentScreen;
@@ -187,11 +187,11 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                         velocityTracker.computeCurrentVelocity(1000);
                         int xVelocity = (int) velocityTracker.getXVelocity();
                         if (xVelocity > 500) {
-                            m3406a(this.currentScreen - 1);
+                            setCurrentScreen(this.currentScreen - 1);
                         } else if (xVelocity < -500) {
-                            m3406a(this.currentScreen + 1);
+                            setCurrentScreen(this.currentScreen + 1);
                         } else {
-                            m3407a();
+                            snapToDestination();
                         }
                         this.velocityTracker.recycle();
                         this.velocityTracker = null;
@@ -208,8 +208,8 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                     this.f6829c = 1;
                 }
                 if (this.f6829c == 1 && (this.enableBoundaryBounce || ((i < 0 && this.currentScreen > 0) || (i > 0 && this.currentScreen < this.maxScreen - 1)))) {
-                    this.f6841o.m3386b(i);
-                    m3402b(i);
+                    this.f6841o.scrollBackground(i);
+                    notifyScreenChanged(i);
                     break;
                 }
                 break;
@@ -218,7 +218,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
     }
 
     /* renamed from: a */
-    private void m3407a() {
+    private void snapToDestination() {
         int i;
         int i2 = this.currentScreen;
         int i3 = this.f6834h * this.currentScreen;
@@ -230,11 +230,11 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
         if (i != 0) {
             int i4 = this.f6834h >> 1;
             if (i > i4) {
-                m3406a(i2 - 1);
+                setCurrentScreen(i2 - 1);
             } else if (i < (-i4)) {
-                m3406a(i2 + 1);
+                setCurrentScreen(i2 + 1);
             } else {
-                m3406a(i2);
+                setCurrentScreen(i2);
             }
         }
     }
@@ -248,8 +248,8 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
         this.f6837k = 0;
         this.enableBoundaryBounce = true;
         this.enableBackgroundOffset = true;
-        this.f6841o = new C2000a();
-        m3405a(context);
+        this.f6841o = new BackgroundHelper();
+        initScroller(context);
     }
 
     public MultiScreenLayout(Context context, AttributeSet attributeSet) {
@@ -261,8 +261,8 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
         this.f6837k = 0;
         this.enableBoundaryBounce = true;
         this.enableBackgroundOffset = true;
-        this.f6841o = new C2000a();
-        m3405a(context);
+        this.f6841o = new BackgroundHelper();
+        initScroller(context);
     }
 
     public MultiScreenLayout(Context context, AttributeSet attributeSet, int i) {
@@ -274,12 +274,12 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
         this.f6837k = 0;
         this.enableBoundaryBounce = true;
         this.enableBackgroundOffset = true;
-        this.f6841o = new C2000a();
-        m3405a(context);
+        this.f6841o = new BackgroundHelper();
+        initScroller(context);
     }
 
     /* renamed from: a */
-    private void m3405a(Context context) {
+    private void initScroller(Context context) {
         this.scroller = new Scroller(context, new AccelerateDecelerateInterpolator());
         this.scaledTouchSlop = ViewConfiguration.get(context).getScaledTouchSlop() << 1;
         setAlwaysDrawnWithCacheEnabled(true);
@@ -338,27 +338,27 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
             this.f6834h = i3 - i;
             int i5 = this.currentScreen * this.f6834h;
             setChildPositionOffset(i5);
-            this.f6841o.m3396a(i5, true);
+            this.f6841o.scrollBackground(i5, true);
         }
     }
 
     private void setChildPositionOffset(int i) {
         if (this.currentOffsetX == 0) {
             this.currentOffsetX = 0;
-            m3402b(i);
+            notifyScreenChanged(i);
         }
     }
 
     /* renamed from: b */
-    private void m3402b(int i) {
+    private void notifyScreenChanged(int i) {
         if (i != 0) {
             int i2 = -i;
             int childCount = getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
                 View childAt = getChildAt(i3);
-                SkinLayoutParams m3559a = SkinLayoutParams.m3559a(childAt);
-                if (m3559a != null && m3559a.m3546g() >= 0) {
-                    m3559a.m3560a(i2, 0);
+                SkinLayoutParams getSkinLayoutParams = SkinLayoutParams.getSkinLayoutParams(childAt);
+                if (getSkinLayoutParams != null && getSkinLayoutParams.getScaleMode() >= 0) {
+                    getSkinLayoutParams.offsetPosition(i2, 0);
                     childAt.offsetLeftAndRight(i2);
                 }
             }
@@ -371,8 +371,8 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
     public void computeScroll() {
         if (this.scroller.computeScrollOffset()) {
             int currX = this.currentOffsetX - this.scroller.getCurrX();
-            this.f6841o.m3386b(currX);
-            m3402b(currX);
+            this.f6841o.scrollBackground(currX);
+            notifyScreenChanged(currX);
         } else if (this.f6837k != -1) {
             int i = this.currentScreen;
             if (this.currentScreen != this.f6837k) {
@@ -388,7 +388,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.view.MultiScreenLayout$a */
     /* loaded from: classes.dex */
-    public final class C2000a {
+    public final class BackgroundHelper {
 
         /* renamed from: b */
         private AsyncTask<Object, Object, Bitmap> f6843b;
@@ -417,7 +417,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
         /* renamed from: j */
         private Rect f6851j;
 
-        private C2000a() {
+        private BackgroundHelper() {
             this.transitionDrawable = null;
             this.f6845d = null;
             this.enableSecondBackground = false;
@@ -434,38 +434,38 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                                 , ((BitmapDrawable) drawable).getBitmap());
                     }
                 } else {
-                    drawable = m3379d(drawable);
+                    drawable = wrapMovableDrawable(drawable);
                 }
             }
             if (this.f6846e != drawable) {
                 this.f6846e = drawable;
                 if (this.f6847f == null) {
-                    m3380c(drawable);
+                    configureMovableDrawable(drawable);
                 }
             }
         }
 
         /* renamed from: b */
-        private void m3384b(Drawable drawable) {
+        private void updateSecondBackground(Drawable drawable) {
             if (this.enableSecondBackground) {
                 if (this.f6847f != drawable) {
                     this.f6847f = drawable;
                     if (drawable == null) {
                         drawable = this.f6846e;
                     }
-                    m3380c(drawable);
+                    configureMovableDrawable(drawable);
                     return;
                 }
                 return;
             }
-            m3398a();
+            resetBackground();
         }
 
         /* renamed from: a */
-        private void m3398a() {
+        private void resetBackground() {
             if (this.f6847f != null) {
                 this.f6847f = null;
-                m3380c(this.f6846e);
+                configureMovableDrawable(this.f6846e);
             }
         }
 
@@ -477,7 +477,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m3395a(Bitmap bitmap) {
+        public void setBackgroundBitmap(Bitmap bitmap) {
             BitmapDrawable bitmapDrawable = null;
             if (bitmap != null) {
                 if (MultiScreenLayout.this.enableBackgroundOffset) {
@@ -492,7 +492,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                     }
                 }
             }
-            m3384b(bitmapDrawable);
+            updateSecondBackground(bitmapDrawable);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -511,7 +511,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                             /* renamed from: a */
                             public Bitmap doInBackground(Object... objArr) {
                                 try {
-                                    return BitmapUtils.m4791a(MultiScreenLayout.this.getContext(), bitmap, C2000a.this.secondBackgroundBlurRadius);
+                                    return BitmapUtils.fastBlur(MultiScreenLayout.this.getContext(), bitmap, BackgroundHelper.this.secondBackgroundBlurRadius);
                                 } catch (Throwable th) {
                                     th.printStackTrace();
                                     return null;
@@ -522,20 +522,20 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                             @Override // android.os.AsyncTask
                             /* renamed from: a */
                             public void onPostExecute(Bitmap bitmap2) {
-                                if (bitmap2 != null && bitmap == C2000a.this.secondBackgroundBitmap) {
-                                    C2000a.this.m3395a(bitmap2);
+                                if (bitmap2 != null && bitmap == BackgroundHelper.this.secondBackgroundBitmap) {
+                                    BackgroundHelper.this.setBackgroundBitmap(bitmap2);
                                 }
                             }
                         };
                         this.f6843b.execute(new Object[0]);
                         return;
                     }
-                    m3395a(bitmap);
+                    setBackgroundBitmap(bitmap);
                     return;
                 }
                 return;
             }
-            m3398a();
+            resetBackground();
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -545,10 +545,10 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
         }
 
         /* renamed from: c */
-        private void m3380c(Drawable drawable) {
+        private void configureMovableDrawable(Drawable drawable) {
             if (drawable instanceof MovableBitmapDrawable) {
                 this.f6845d = (MovableBitmapDrawable) drawable;
-                m3396a(-MultiScreenLayout.this.currentOffsetX, true);
+                scrollBackground(-MultiScreenLayout.this.currentOffsetX, true);
             } else {
                 this.f6845d = null;
             }
@@ -560,12 +560,12 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
             if (MultiScreenLayout.this.getGlobalVisibleRect(this.f6851j)) {
                 this.transitionDrawable.setDrawable(drawable);
             } else {
-                this.transitionDrawable.m3707b(drawable);
+                this.transitionDrawable.setNextDrawable(drawable);
             }
         }
 
         /* renamed from: d */
-        private Drawable m3379d(Drawable drawable) {
+        private Drawable wrapMovableDrawable(Drawable drawable) {
             if (drawable instanceof BitmapDrawable) {
                 BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
                 if (bitmapDrawable.getTileModeX() == null && bitmapDrawable.getTileModeY() == null && !(bitmapDrawable instanceof ClipBitmapDrawable)) {
@@ -578,7 +578,7 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m3396a(int i, boolean z) {
+        public void scrollBackground(int i, boolean z) {
             if (this.f6845d != null) {
                 this.f6845d.setBounds(0, 0, MultiScreenLayout.this.getWidth(), MultiScreenLayout.this.getHeight());
                 int intrinsicWidth = MultiScreenLayout.this.f6834h - this.f6845d.getIntrinsicWidth();
@@ -589,14 +589,14 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
                             i2 = 1;
                         }
                         int abs = ((Math.abs(i * intrinsicWidth) + i2) - 1) / i2;
-                        int m3727a = (z ? 0 : this.f6845d.m3727a()) + (i > 0 ? -abs : abs);
-                        if (m3727a > 0) {
-                            m3727a = 0;
+                        int getOffsetX = (z ? 0 : this.f6845d.getOffsetX()) + (i > 0 ? -abs : abs);
+                        if (getOffsetX > 0) {
+                            getOffsetX = 0;
                         }
-                        if (m3727a < intrinsicWidth) {
-                            m3727a = intrinsicWidth;
+                        if (getOffsetX < intrinsicWidth) {
+                            getOffsetX = intrinsicWidth;
                         }
-                        this.f6845d.m3726a(m3727a);
+                        this.f6845d.setOffsetX(getOffsetX);
                     }
                 }
             }
@@ -604,8 +604,8 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: b */
-        public void m3386b(int i) {
-            m3396a(i, false);
+        public void scrollBackground(int i) {
+            scrollBackground(i, false);
         }
     }
 }

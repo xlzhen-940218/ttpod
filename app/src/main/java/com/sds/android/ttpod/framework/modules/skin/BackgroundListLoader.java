@@ -34,23 +34,23 @@ public class BackgroundListLoader implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         if (this.f6400a) {
-            m3855a(m3856a(), CommandID.UPDATE_LOCAL_BACKGROUND_LIST);
+            notifyBackgroundListLoaded(loadDownloadedBackgrounds(), CommandID.UPDATE_LOCAL_BACKGROUND_LIST);
         } else {
-            m3855a(m3854b(), CommandID.UPDATE_BACKGROUND_LIST);
+            notifyBackgroundListLoaded(loadBuiltInBackgrounds(), CommandID.UPDATE_BACKGROUND_LIST);
         }
     }
 
     /* renamed from: a */
-    private void m3855a(ArrayList<BackgroundItem> arrayList, CommandID commandID) {
-        CommandCenter.getInstance().m4595b(new Command(commandID, arrayList), ModuleID.THEME);
+    private void notifyBackgroundListLoaded(ArrayList<BackgroundItem> arrayList, CommandID commandID) {
+        CommandCenter.getInstance().executeOnModule(new Command(commandID, arrayList), ModuleID.THEME);
     }
 
     /* renamed from: b */
-    private ArrayList<BackgroundItem> m3854b() {
+    private ArrayList<BackgroundItem> loadBuiltInBackgrounds() {
         ArrayList<BackgroundItem> arrayList = new ArrayList<>();
         String m5295m = TTPodConfig.getBkgs();
-        String m3765a = CachedOnlineListReader.m3765a(m5295m, SkinUtils.m4645a(m5295m, "list_"), "bkg_list");
-        OnlineBackgroundListResult onlineBackgroundListResult = TextUtils.isEmpty(m3765a) ? null : (OnlineBackgroundListResult) JSONUtils.fromJson(m3765a, OnlineBackgroundListResult.class);
+        String readCachedJsonOrDefault = CachedOnlineListReader.readCachedJsonOrDefault(m5295m, SkinUtils.findSkinFile(m5295m, "list_"), "bkg_list");
+        OnlineBackgroundListResult onlineBackgroundListResult = TextUtils.isEmpty(readCachedJsonOrDefault) ? null : (OnlineBackgroundListResult) JSONUtils.fromJson(readCachedJsonOrDefault, OnlineBackgroundListResult.class);
         if (onlineBackgroundListResult == null || onlineBackgroundListResult.getSkinItems() == null) {
             return arrayList;
         }
@@ -71,7 +71,7 @@ public class BackgroundListLoader implements Runnable {
     }
 
     /* renamed from: a */
-    public static ArrayList<BackgroundItem> m3856a() {
+    public static ArrayList<BackgroundItem> loadDownloadedBackgrounds() {
         File[] listFiles;
         ArrayList<BackgroundItem> arrayList = new ArrayList<>();
         File file = new File(TTPodConfig.getBkgsPath());

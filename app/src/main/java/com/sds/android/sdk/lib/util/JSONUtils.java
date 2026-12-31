@@ -59,9 +59,8 @@ public class JSONUtils {
         }
     }
 
-    /* renamed from: b */
     public static String build(Object obj) {
-        String m8342a = StringUtils.spliceStringAndArray(",", obj);
-        return new StringBuilder(m8342a.length() + 2).append('[').append(m8342a).append(']').toString();
+        String joined = StringUtils.spliceStringAndArray(",", obj);
+        return new StringBuilder(joined.length() + 2).append('[').append(joined).append(']').toString();
     }
 }

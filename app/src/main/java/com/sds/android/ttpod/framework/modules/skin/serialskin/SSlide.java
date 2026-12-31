@@ -55,8 +55,8 @@ public class SSlide extends SComponent<SeekBarExpansion> {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SComponent
     /* renamed from: a */
-    protected SkinLayoutParams mo3772a(KXmlParser kXmlParser, int i) {
-        return new C1981a(kXmlParser, i);
+    protected SkinLayoutParams createLayoutParams(KXmlParser kXmlParser, int i) {
+        return new SlideLayoutParams(kXmlParser, i);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SComponent
@@ -98,7 +98,7 @@ public class SSlide extends SComponent<SeekBarExpansion> {
     /* compiled from: SSlide.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.b.y$a */
     /* loaded from: classes.dex */
-    private class C1981a extends SkinLayoutParams {
+    private class SlideLayoutParams extends SkinLayoutParams {
 
         /* renamed from: b */
         private int f6493b;
@@ -112,7 +112,7 @@ public class SSlide extends SComponent<SeekBarExpansion> {
         /* renamed from: e */
         private int f6496e;
 
-        public C1981a(KXmlParser kXmlParser, int i) {
+        public SlideLayoutParams(KXmlParser kXmlParser, int i) {
             super(kXmlParser, i);
             Rect m3701a = ValueParser.xmlToRect(kXmlParser.getAttributeValue(null, "SlidePadding"), (Rect) null);
             if (m3701a != null) {
@@ -126,10 +126,10 @@ public class SSlide extends SComponent<SeekBarExpansion> {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.framework.modules.skin.SkinLayoutParams
         /* renamed from: a */
-        public void mo3558a(View view, int i, int i2) {
-            super.mo3558a(view, i, i2);
-            int d = m3551d() - m3556b();
-            int e = m3549e() - m3553c();
+        public void applyLayout(View view, int i, int i2) {
+            super.applyLayout(view, i, i2);
+            int d = getRight() - getLeft();
+            int e = getBottom() - getTop();
             view.setPadding(view.getPaddingLeft() + ValueParser.getSize(this.f6493b, d), view.getPaddingTop() + ValueParser.getSize(this.f6494c, e), ValueParser.getSize(this.f6495d, d) + view.getPaddingRight(), ValueParser.getSize(this.f6496e, e) + view.getPaddingBottom());
         }
     }

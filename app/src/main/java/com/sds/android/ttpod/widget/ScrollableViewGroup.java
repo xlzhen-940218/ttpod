@@ -369,7 +369,7 @@ public class ScrollableViewGroup extends FrameLayout {
                     }
                     break;
             }
-            ViewUtils.m4638a(this, (abs <= this.f7900k && abs2 <= this.f7900k) || abs >= abs2);
+            ViewUtils.setParentDisallowIntercept(this, (abs <= this.f7900k && abs2 <= this.f7900k) || abs >= abs2);
             return this.f7897h != 0;
         }
         return true;
@@ -448,7 +448,7 @@ public class ScrollableViewGroup extends FrameLayout {
                 break;
         }
         if (action == 0 || action == 2) {
-            ViewUtils.m4638a((View) this, true);
+            ViewUtils.setParentDisallowIntercept((View) this, true);
             return true;
         }
         return true;

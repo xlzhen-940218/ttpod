@@ -2,16 +2,12 @@ package com.sds.android.sdk.lib.p061c.p062a;
 
 import android.content.ContentValues;
 
-/* renamed from: com.sds.android.sdk.lib.c.a.c */
-/* loaded from: classes.dex */
 public class MappingPolicy {
-    /* renamed from: a */
-    public static boolean m8611a(Class cls) {
+    public static boolean isSupportedType(Class cls) {
         return cls == String.class || cls == Long.class || cls == Integer.class || cls == Double.class || cls == Float.class || cls == Short.class || cls == Boolean.class || cls == Byte.class || cls == Character.class;
     }
 
-    /* renamed from: b */
-    public static String m8608b(Class cls) {
+    public static String getSqlType(Class cls) {
         if (cls == String.class) {
             return "TEXT";
         }
@@ -39,16 +35,14 @@ public class MappingPolicy {
         return null;
     }
 
-    /* renamed from: a */
-    private static Object m8610a(Object obj) {
+    private static Object toStringValue(Object obj) {
         if (obj == null) {
             return null;
         }
         return obj.toString();
     }
 
-    /* renamed from: b */
-    private static Object m8607b(Object obj) {
+    private static Object toLongValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -84,8 +78,7 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: c */
-    private static Object m8606c(Object obj) {
+    private static Object toIntegerValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -121,8 +114,7 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: d */
-    private static Object m8605d(Object obj) {
+    private static Object toDoubleValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -158,8 +150,7 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: e */
-    private static Object m8604e(Object obj) {
+    private static Object toFloatValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -195,8 +186,7 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: f */
-    private static Object m8603f(Object obj) {
+    private static Object toShortValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -232,9 +222,8 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: g */
-    private static Object m8602g(Object obj) {
-        boolean valueOf;
+    private static Object toBooleanValue(Object obj) {
+        boolean result;
         if (obj == null) {
             return null;
         }
@@ -255,15 +244,15 @@ public class MappingPolicy {
                 return Boolean.valueOf(((Character) obj).charValue() != 0);
             } else {
                 try {
-                    String obj2 = obj.toString();
-                    if (obj2.equalsIgnoreCase("true")) {
-                        valueOf = true;
-                    } else if (obj2.equalsIgnoreCase("false")) {
-                        valueOf = false;
+                    String str = obj.toString();
+                    if (str.equalsIgnoreCase("true")) {
+                        result = true;
+                    } else if (str.equalsIgnoreCase("false")) {
+                        result = false;
                     } else {
-                        valueOf = Boolean.valueOf(Double.valueOf(Double.parseDouble(obj2)).doubleValue() != 0.0d);
+                        result = Double.parseDouble(str) != 0.0d;
                     }
-                    return valueOf;
+                    return result;
                 } catch (Exception e) {
                     e.printStackTrace();
                     return null;
@@ -273,8 +262,7 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: h */
-    private static Object m8601h(Object obj) {
+    private static Object toByteValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -310,8 +298,7 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: i */
-    private static Object m8600i(Object obj) {
+    private static Object toCharValue(Object obj) {
         if (obj == null) {
             return null;
         }
@@ -337,11 +324,11 @@ public class MappingPolicy {
                 return Character.valueOf((char) ((Byte) obj).shortValue());
             } else {
                 try {
-                    String obj2 = obj.toString();
-                    if (obj2.length() <= 0) {
+                    String str = obj.toString();
+                    if (str.length() <= 0) {
                         return null;
                     }
-                    return Character.valueOf(obj2.charAt(0));
+                    return Character.valueOf(str.charAt(0));
                 } catch (Exception e) {
                     e.printStackTrace();
                     return null;
@@ -351,61 +338,58 @@ public class MappingPolicy {
         return obj;
     }
 
-    /* renamed from: a */
-    public static Object m8609a(Object obj, Class cls) {
-        if (cls == String.class) {
-            return m8610a(obj);
+    public static Object convertValue(Object obj, Class targetType) {
+        if (targetType == String.class) {
+            return toStringValue(obj);
         }
-        if (cls == Long.class) {
-            return m8607b(obj);
+        if (targetType == Long.class) {
+            return toLongValue(obj);
         }
-        if (cls == Integer.class) {
-            return m8606c(obj);
+        if (targetType == Integer.class) {
+            return toIntegerValue(obj);
         }
-        if (cls == Double.class) {
-            return m8605d(obj);
+        if (targetType == Double.class) {
+            return toDoubleValue(obj);
         }
-        if (cls == Float.class) {
-            return m8604e(obj);
+        if (targetType == Float.class) {
+            return toFloatValue(obj);
         }
-        if (cls == Short.class) {
-            return m8603f(obj);
+        if (targetType == Short.class) {
+            return toShortValue(obj);
         }
-        if (cls == Boolean.class) {
-            return m8602g(obj);
+        if (targetType == Boolean.class) {
+            return toBooleanValue(obj);
         }
-        if (cls == Byte.class) {
-            return m8601h(obj);
+        if (targetType == Byte.class) {
+            return toByteValue(obj);
         }
-        if (cls == Character.class) {
-            return m8600i(obj);
+        if (targetType == Character.class) {
+            return toCharValue(obj);
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: a */
-    public static void m8612a(ContentValues contentValues, String str, Object obj) {
-        if (obj == null) {
-            contentValues.putNull(str);
-        } else if (obj.getClass() == String.class) {
-            contentValues.put(str, (String) obj);
-        } else if (obj.getClass() == Long.class) {
-            contentValues.put(str, (Long) obj);
-        } else if (obj.getClass() == Integer.class) {
-            contentValues.put(str, (Integer) obj);
-        } else if (obj.getClass() == Double.class) {
-            contentValues.put(str, (Double) obj);
-        } else if (obj.getClass() == Float.class) {
-            contentValues.put(str, (Float) obj);
-        } else if (obj.getClass() == Short.class) {
-            contentValues.put(str, (Short) obj);
-        } else if (obj.getClass() == Boolean.class) {
-            contentValues.put(str, (Boolean) obj);
-        } else if (obj.getClass() == Byte.class) {
-            contentValues.put(str, (Byte) obj);
-        } else if (obj.getClass() == Character.class) {
-            contentValues.put(str, Short.valueOf((short) ((Character) obj).charValue()));
+    static void putContentValue(ContentValues contentValues, String key, Object value) {
+        if (value == null) {
+            contentValues.putNull(key);
+        } else if (value.getClass() == String.class) {
+            contentValues.put(key, (String) value);
+        } else if (value.getClass() == Long.class) {
+            contentValues.put(key, (Long) value);
+        } else if (value.getClass() == Integer.class) {
+            contentValues.put(key, (Integer) value);
+        } else if (value.getClass() == Double.class) {
+            contentValues.put(key, (Double) value);
+        } else if (value.getClass() == Float.class) {
+            contentValues.put(key, (Float) value);
+        } else if (value.getClass() == Short.class) {
+            contentValues.put(key, (Short) value);
+        } else if (value.getClass() == Boolean.class) {
+            contentValues.put(key, (Boolean) value);
+        } else if (value.getClass() == Byte.class) {
+            contentValues.put(key, (Byte) value);
+        } else if (value.getClass() == Character.class) {
+            contentValues.put(key, Short.valueOf((short) ((Character) value).charValue()));
         } else {
             throw new ClassCastException("");
         }

@@ -116,7 +116,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
                 hashMap.put(feedbackItem.getId(), feedbackItem);
             }
         }
-        Cache.getInstance().m3198a((Map<String, FeedbackItem>) hashMap);
+        Cache.getInstance().setFeedback((Map<String, FeedbackItem>) hashMap);
         super.onDestroyView();
     }
 
@@ -126,9 +126,9 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
             PopupsUtils.m6760a((int) R.string.network_error);
             return;
         }
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
-        if (m8266a > -1) {
-            this.mClickedFeedbackItem = this.mAdapter.getItem(m8266a);
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
+        if (getDataPosition > -1) {
+            this.mClickedFeedbackItem = this.mAdapter.getItem(getDataPosition);
             startActivity(new Intent(getActivity(), FeedbackChatActivity.class).putExtra(FeedbackChatActivity.FEEDBACK_ITEM, this.mClickedFeedbackItem));
             this.mAdapter.notifyDataSetChanged();
         }
@@ -192,16 +192,16 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
         CommandCenter m4607a = CommandCenter.getInstance();
         CommandID commandID = CommandID.REQUEST_FEEDBACK_LIST;
         Object[] objArr = new Object[2];
-        objArr[0] = Long.valueOf(Cache.getInstance().m3147q() == null ? 0L : Preferences.m2908bu());
+        objArr[0] = Long.valueOf(Cache.getInstance().getFeedback() == null ? 0L : Preferences.getFeedbackLastUpdateTime());
         objArr[1] = null;
         m4607a.postInvokeResult(new Command(commandID, objArr));
     }
 
     private void loadFeedbackCache() {
-        Map<String, FeedbackItem> m3147q = Cache.getInstance().m3147q();
-        if (m3147q != null && m3147q.size() != 0) {
+        Map<String, FeedbackItem> getFeedback = Cache.getInstance().getFeedback();
+        if (getFeedback != null && getFeedback.size() != 0) {
             this.mTvHint.setText(R.string.feedback_history_hint);
-            ArrayList arrayList = new ArrayList(m3147q.values());
+            ArrayList arrayList = new ArrayList(getFeedback.values());
             sortFeedbackItems(arrayList);
             this.mAdapter.setDataList((List) arrayList);
             this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
@@ -274,7 +274,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
         public void buildDataUI(View view, FeedbackItem feedbackItem, int i) {
             C1733b c1733b = (C1733b) view.getTag();
             c1733b.f5500c.setText(feedbackItem.getProposalContent());
-            c1733b.f5501d.setText(TimeUtils.m8156a(feedbackItem.getLastUpdated(), "yyyy-MM-dd hh:mm:ss a"));
+            c1733b.f5501d.setText(TimeUtils.formatTime(feedbackItem.getLastUpdated(), "yyyy-MM-dd hh:mm:ss a"));
             c1733b.f5499b.setVisibility(feedbackItem.isUnread() ? View.VISIBLE : View.INVISIBLE);
             int status = feedbackItem.getStatus();
             c1733b.f5502e.setText(status < this.f5496e.length ? this.f5496e[status] : FeedbackListFragment.this.getResources().getString(R.string.unknown_status));

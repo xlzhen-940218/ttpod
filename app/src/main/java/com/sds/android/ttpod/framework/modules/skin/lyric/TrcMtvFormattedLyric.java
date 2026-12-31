@@ -40,7 +40,7 @@ public class TrcMtvFormattedLyric implements FormattedLyric {
     }
 
     /* renamed from: c */
-    public FormattedLyric m3624c() {
+    public FormattedLyric formatForMtv() {
         int i;
         if (this.trcLyric == null) {
             return null;
@@ -52,13 +52,13 @@ public class TrcMtvFormattedLyric implements FormattedLyric {
         for (int i3 = 0; i3 < b; i3++) {
             TrcSentence trcSentence = (TrcSentence) this.trcLyric.getLrcLine(i3);
             if (i3 == b - 1) {
-                m3626a(trcSentence);
+                splitMtvTrcSentence(trcSentence);
             } else {
                 int f = trcSentence.getDuration();
                 LrcSentence b2 = this.trcLyric.getLrcLine(i3 + 1);
                 if (trcSentence.getCurrentLrcText().length() > 0) {
-                    m3626a(trcSentence);
-                    f = (int) (b2.getTimeStamp() - (trcSentence.getTimeStamp() + trcSentence.m3608i()));
+                    splitMtvTrcSentence(trcSentence);
+                    f = (int) (b2.getTimeStamp() - (trcSentence.getTimeStamp() + trcSentence.getTotalDuration()));
                 }
                 if (f > 0) {
                     j = i2 == 0 ? b2.getTimeStamp() - f : j;
@@ -81,11 +81,11 @@ public class TrcMtvFormattedLyric implements FormattedLyric {
     }
 
     /* renamed from: a */
-    private void m3626a(TrcSentence trcSentence) {
+    private void splitMtvTrcSentence(TrcSentence trcSentence) {
         TrcSentence trcSentence2 = new TrcSentence(trcSentence);
         this.trcLineList.add(trcSentence2);
         trcSentence2.setLrcTextWidth(this.onMeasureTextListener.measureLrcTextWidth(trcSentence.getCurrentLrcText()));
-        trcSentence2.m3618a(this.onMeasureTextListener);
+        trcSentence2.measureRegionWidths(this.onMeasureTextListener);
     }
 
     /* renamed from: a */

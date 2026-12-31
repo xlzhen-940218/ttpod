@@ -8,7 +8,7 @@ import com.sds.android.sdk.lib.request.Request;
 /* loaded from: classes.dex */
 public class BillboardAPI {
     /* renamed from: a */
-    public static Request<BillboardsResult> m8934a(int i) {
+    public static Request<BillboardsResult> getBillboards(int i) {
         return new GetMethodRequest(BillboardsResult.class, "http://so.ard.iyyin.com/sug", "billboard").putParams("size", Integer.valueOf(i));
     }
 }

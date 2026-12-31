@@ -12,7 +12,7 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 import com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper;
 
 /* loaded from: classes.dex */
-public class DragUpdateScrollView extends ScrollView implements ThemeManager.InterfaceC2019b {
+public class DragUpdateScrollView extends ScrollView implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private DragUpdateHelper f8274a;
@@ -92,9 +92,9 @@ public class DragUpdateScrollView extends ScrollView implements ThemeManager.Int
         this.f8274a.m1322a(colorStateList);
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        setLoadingTitleColor(ThemeManager.m3254c(ThemeElement.COMMON_CONTENT_TEXT));
+        setLoadingTitleColor(ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT));
     }
 
     @Override // android.view.ViewGroup, android.view.View

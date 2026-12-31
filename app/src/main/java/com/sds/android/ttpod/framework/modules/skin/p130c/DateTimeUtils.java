@@ -11,7 +11,7 @@ public final class DateTimeUtils {
     /* JADX WARN: Type inference failed for: r2v1 */
     /* JADX WARN: Type inference failed for: r2v4, types: [int] */
     /* renamed from: a */
-    public static long m3746a(String str) {
+    public static long parseDateTimeMillis(String str) {
         int parseInt;
         int r2 = 0;
         int i = 0;
@@ -29,7 +29,7 @@ public final class DateTimeUtils {
                     parseInt = Integer.parseInt(str2);
                 } else {
                     parseInt = Integer.parseInt(str2.substring(0, indexOf));
-                    i = m3744c(str2.substring(indexOf + 1));
+                    i = parseDigits(str2.substring(indexOf + 1));
                 }
                 r2 = ((parseInt2 * 60) + parseInt3) * 60;
                 return i + ((parseInt + r2) * 1000);
@@ -37,7 +37,7 @@ public final class DateTimeUtils {
                 return r2;
             }
         }
-        return m3745b(str);
+        return parseDateString(str);
     }
 
     /* JADX WARN: Type inference failed for: r2v0 */
@@ -45,7 +45,7 @@ public final class DateTimeUtils {
     /* JADX WARN: Type inference failed for: r2v4 */
     /* JADX WARN: Type inference failed for: r2v5 */
     /* renamed from: b */
-    private static long m3745b(String str) {
+    private static long parseDateString(String str) {
         boolean z;
         int parseInt;
         boolean z2;
@@ -95,7 +95,7 @@ public final class DateTimeUtils {
                             str3 = trim3;
                             z3 = z2;
                         }
-                        i = m3744c(str3);
+                        i = parseDigits(str3);
                         z6 = z3;
                     }
                     //z4 = z6;
@@ -128,7 +128,7 @@ public final class DateTimeUtils {
     }
 
     /* renamed from: c */
-    private static int m3744c(String str) {
+    private static int parseDigits(String str) {
         int length = str.length();
         int parseInt = length > 0 ? Integer.parseInt(str) : 0;
         if (length == 1) {
@@ -141,7 +141,7 @@ public final class DateTimeUtils {
     }
 
     /* renamed from: a */
-    public static String m3748a(long j) {
+    public static String formatMillis(long j) {
         String str;
         String str2;
         int i = 0;
@@ -167,7 +167,7 @@ public final class DateTimeUtils {
     }
 
     /* renamed from: a */
-    public static String m3747a(long j, String str) {
+    public static String formatMillisWithPattern(long j, String str) {
         if (TextUtils.isEmpty(str)) {
             str = ":";
         }

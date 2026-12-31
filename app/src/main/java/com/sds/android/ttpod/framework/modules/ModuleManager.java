@@ -66,7 +66,7 @@ public final class ModuleManager {
                 }
             }
             for (ModuleID moduleID2 : hashSet) {
-                ModuleManager.this.m4113a(moduleID2);
+                ModuleManager.this.loadModule(moduleID2);
             }
             ModuleManager.this.f6096d.removeMessages(1);
             if (!ModuleManager.this.moduleIdTimeMaps.isEmpty()) {
@@ -76,12 +76,12 @@ public final class ModuleManager {
     };
 
     static {
-        m4105d();
-        m4103e();
+        initCoreModules();
+        initLazyModules();
     }
 
     /* renamed from: d */
-    private static void m4105d() {
+    private static void initCoreModules() {
         moduleIdClassMaps.put(ModuleID.DOWNLOAD_MANAGER, DownloadManagerModule.class);
         moduleIdClassMaps.put(ModuleID.FAVORITE, FavoriteModule.class);
         moduleIdClassMaps.put(ModuleID.MEDIA_SCAN, MediaScanModule.class);
@@ -106,7 +106,7 @@ public final class ModuleManager {
     }
 
     /* renamed from: e */
-    private static void m4103e() {
+    private static void initLazyModules() {
         CommandID[] m4563a;
         try {
             for (ModuleID moduleID : moduleIdClassMaps.keySet()) {
@@ -132,9 +132,9 @@ public final class ModuleManager {
     }
 
     /* renamed from: a */
-    public static boolean m4114a(CommandID commandID, ModuleID moduleID) {
-        DebugUtils.m8426a(commandID, "commandID");
-        DebugUtils.m8426a(moduleID, "moduleClass");
+    public static boolean ensureModuleLoaded(CommandID commandID, ModuleID moduleID) {
+        DebugUtils.assertNotNull(commandID, "commandID");
+        DebugUtils.assertNotNull(moduleID, "moduleClass");
         Set<ModuleID> set = commandIdModuleIdMaps.get(commandID);
         return set != null && set.contains(moduleID);
     }
@@ -178,9 +178,9 @@ public final class ModuleManager {
     }
 
     /* renamed from: a */
-    public void m4113a(ModuleID moduleID) {
+    public void loadModule(ModuleID moduleID) {
         LogUtils.info("ModuleManager", "unloadModule:" + moduleID.name());
-        DebugUtils.m8427a();
+        DebugUtils.assertDebug();
         BaseModule baseModule = this.moduleIdModuleMaps.get(moduleID);
         if (baseModule != null) {
             baseModule.onPreDestroy();
@@ -220,7 +220,7 @@ public final class ModuleManager {
 
     /* renamed from: c */
     public void unInitModule() {
-        DebugUtils.m8427a();
+        DebugUtils.assertDebug();
         this.f6096d.removeMessages(1);
         LogUtils.debug("ModuleManager", "unInitModule search lookLyricPic");
         for (BaseModule baseModule : this.moduleIdModuleMaps.values()) {
@@ -231,7 +231,7 @@ public final class ModuleManager {
 
     /* renamed from: d */
     private boolean containsModule(ModuleID moduleID) {
-        DebugUtils.m8427a();
+        DebugUtils.assertDebug();
         return this.moduleIdModuleMaps.containsKey(moduleID);
     }
 

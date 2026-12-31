@@ -20,7 +20,7 @@ import java.util.Map;
 
 /* loaded from: classes.dex */
 public abstract class BaseEqualizerFragment extends BaseFragment {
-    public static final TTEqualizer.Settings DEFAULT_SETTINGS = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+    public static final TTEqualizer.Settings DEFAULT_SETTINGS = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
     private static final String TAG = "BaseEqualizerFragment";
     protected TTEqualizer.Settings mEqualizerSettings = null;
 
@@ -33,9 +33,9 @@ public abstract class BaseEqualizerFragment extends BaseFragment {
     }
 
     private void loadEqData() {
-        AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-        if (m2457s != null) {
-            this.mEqualizerSettings = new TTEqualizer.Settings(m2457s.m4421g());
+        AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+        if (getAudioEffectParam != null) {
+            this.mEqualizerSettings = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText());
         } else if (this.mEqualizerSettings == null) {
             this.mEqualizerSettings = DEFAULT_SETTINGS;
         }
@@ -59,9 +59,9 @@ public abstract class BaseEqualizerFragment extends BaseFragment {
     public void updateAudioEffectInfo() {
         if (isAdded()) {
             TTEqualizer.Settings settings = DEFAULT_SETTINGS;
-            AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-            if (m2457s != null) {
-                settings = new TTEqualizer.Settings(m2457s.m4421g());
+            AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+            if (getAudioEffectParam != null) {
+                settings = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText());
             }
             updateListView(settings.getName());
         }
@@ -75,16 +75,16 @@ public abstract class BaseEqualizerFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public TTEqualizer.Settings getEqualizerSettingsByName(String str) {
-        short[] m4333b = EqualizerPreset.m4333b(str);
-        if (m4333b == null) {
-            m4333b = DEFAULT_SETTINGS.getBandLevels();
+        short[] getPresetLevels = EqualizerPreset.getPresetLevels(str);
+        if (getPresetLevels == null) {
+            getPresetLevels = DEFAULT_SETTINGS.getBandLevels();
         }
-        return new TTEqualizer.Settings(str, (short) 10, m4333b);
+        return new TTEqualizer.Settings(str, (short) 10, getPresetLevels);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void startCustomEqualizerActivity(TTEqualizer.Settings settings) {
-        Preferences.m2864k(settings.toString());
+        Preferences.setCustomEqualizerSetting(settings.toString());
         Intent intent = new Intent(getActivity(), CustomEqualizerActivity.class);
         intent.putExtra(CustomEqualizerActivity.KEY_CUSTOM_EQUALIZER, settings.toString());
         startActivity(intent);

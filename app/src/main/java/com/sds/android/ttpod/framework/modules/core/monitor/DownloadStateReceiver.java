@@ -23,13 +23,13 @@ public class DownloadStateReceiver extends BroadcastReceiver {
             if (intExtra != -1) {
                 enumC0579b = Task.ErrorCodeType.values()[intExtra];
             }
-            CommandCenter.getInstance().m4595b(new Command(CommandID.DOWNLOAD_STATE_CHANGED, downloadTaskInfo, enumC0579b), ModuleID.MONITOR);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.DOWNLOAD_STATE_CHANGED, downloadTaskInfo, enumC0579b), ModuleID.MONITOR);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static IntentFilter m4128a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(Action.DOWNLOAD_TASK_STATE_CHANGED);
         return intentFilter;

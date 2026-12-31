@@ -26,19 +26,19 @@ public class BacklightSettingActivity extends SlidingClosableActivity {
             boolean isChecked = ((CheckableSettingItem) actionItem).isChecked();
             switch (actionItem.m7005e()) {
                 case 1:
-                    Preferences.m2847o(isChecked);
+                    Preferences.setBacklightListEnabled(isChecked);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_LIST_LIGHT, isChecked);
                     return;
                 case 2:
-                    Preferences.m2843p(isChecked);
+                    Preferences.setBacklightPlayerEnabled(isChecked);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_PLAY_LIGHT, isChecked);
                     return;
                 case 3:
-                    Preferences.m2839q(isChecked);
+                    Preferences.setBacklightLockscreenEnabled(isChecked);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_LOCK_LIGHT, isChecked);
                     return;
                 case 4:
-                    Preferences.m2835r(isChecked);
+                    Preferences.setBacklightLandscapeEnabled(isChecked);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_LANDSCAPE_LIGHT, isChecked);
                     return;
                 default:
@@ -54,6 +54,6 @@ public class BacklightSettingActivity extends SlidingClosableActivity {
         setPage(SPage.PAGE_SETTING_BACKLIGHT);
         setContentView(R.layout.activity_setting_backlight);
         SettingUtils.m7778a(this);
-        ((ViewGroup) findViewById(R.id.setting_card_container_backlight)).addView(new SettingCard(this, new SettingItem[]{new CheckableSettingItem(1, 0, R.string.backlight_list, 0, 0, Preferences.m2813y()), new CheckableSettingItem(2, 0, R.string.backlight_player, 0, 0, Preferences.m2811z()), new CheckableSettingItem(3, 0, R.string.backlight_lockscreen, 0, 0, Preferences.m3080A()), new CheckableSettingItem(4, 0, R.string.backlight_landscape, 0, 0, Preferences.m3078B())}, R.string.setting_backlight, this.mOnItemClickListener).m6992e());
+        ((ViewGroup) findViewById(R.id.setting_card_container_backlight)).addView(new SettingCard(this, new SettingItem[]{new CheckableSettingItem(1, 0, R.string.backlight_list, 0, 0, Preferences.isBacklightListEnabled()), new CheckableSettingItem(2, 0, R.string.backlight_player, 0, 0, Preferences.isBacklightPlayerEnabled()), new CheckableSettingItem(3, 0, R.string.backlight_lockscreen, 0, 0, Preferences.isBacklightLockscreenEnabled()), new CheckableSettingItem(4, 0, R.string.backlight_landscape, 0, 0, Preferences.isBacklightLandscapeEnabled())}, R.string.setting_backlight, this.mOnItemClickListener).m6992e());
     }
 }

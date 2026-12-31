@@ -119,7 +119,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                     if (KtvActivity.this.mKtvMediaListFragment instanceof DraggableMediaListFragment) {
                         KtvActivity.this.mKtvMediaListFragment.addMedia(KtvActivity.hasLocalMedia());
                     }
-                    if (GroupItemUtils.m8267b(string)) {
+                    if (GroupItemUtils.isCustomGroupId(string)) {
                         //LocalStatistic.m5120am();
                         return;
                     }
@@ -139,9 +139,9 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
     }
 
     private void initBackground() {
-        Drawable m8182a = ThemeUtils.m8182a();
-        if (m8182a != null) {
-            findViewById(R.id.layout_bkg_ktv).setBackground(m8182a.getConstantState().newDrawable());
+        Drawable getBackgroundDrawable = ThemeUtils.getBackgroundDrawable();
+        if (getBackgroundDrawable != null) {
+            findViewById(R.id.layout_bkg_ktv).setBackground(getBackgroundDrawable.getConstantState().newDrawable());
         }
     }
 
@@ -234,7 +234,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
     public void showDownloadDialog() {
         MessageDialog messageDialog = new MessageDialog(this, "需要安装KTV插件(大约120kb)才能使用，要下载?", (BaseDialog.OnClickListener<MessageDialog>) null, (BaseDialog.OnClickListener<MessageDialog>) null);
         messageDialog.setTitle(R.string.prompt_title);
-        messageDialog.m7261a(R.string.ok, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.activities.ktv.KtvActivity.2
+        messageDialog.setOKCancelButton(R.string.ok, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.activities.ktv.KtvActivity.2
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MessageDialog messageDialog2) {
@@ -295,7 +295,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
     /* JADX INFO: Access modifiers changed from: private */
     public boolean requestApkData(String str) {
         String format = String.format(REQUEST_AD, 11, str);
-        HttpRequest.Response m8708a = HttpRequest.m8708a(new HttpGet(format), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
+        HttpRequest.Response m8708a = HttpRequest.executeGetRequest(new HttpGet(format), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
         JSONObject m8393a = m8708a != null ? JSONUtils.create(m8708a.getInputStream()) : null;
         if (m8393a != null) {
             mApkUrl = getApkUrl(m8393a);
@@ -354,7 +354,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
     }
 
     public static boolean hasLocalMedia() {
-        return MediaStorage.queryMediaCount(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.m2860l(MediaStorage.GROUP_ID_ALL_LOCAL)) > 0;
+        return MediaStorage.queryMediaCount(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.getSortOrderPrefix(MediaStorage.GROUP_ID_ALL_LOCAL)) > 0;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -366,10 +366,10 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
         //StatisticUtils.m4910a("ktv", "click", "download");
         String savePath = getSavePath(str, str2);
         LogUtils.debug(LOG_TAG, "downLoadApk savePath=" + savePath + " url=" + str);
-        DownloadTaskInfo m4760a = DownloadUtils.m4760a(str, savePath, 0L, FileUtils.getFilename(savePath), DownloadTaskInfo.TYPE_PLUGIN, true, "connect");
-        m4760a.setTag(str);
-        this.mDownloadTaskInfo = m4760a;
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_SHOW_DOWNLOAD_PROGRESS, Boolean.FALSE), ModuleID.VERSION);
+        DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(str, savePath, 0L, FileUtils.getFilename(savePath), DownloadTaskInfo.TYPE_PLUGIN, true, "connect");
+        createDownloadTaskInfo.setTag(str);
+        this.mDownloadTaskInfo = createDownloadTaskInfo;
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_SHOW_DOWNLOAD_PROGRESS, Boolean.FALSE), ModuleID.VERSION);
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.activities.ktv.KtvActivity.6
             /* JADX WARN: Can't wrap try/catch for region: R(9:9|(5:36|37|38|40|27)(1:15)|16|(2:31|(1:35))|22|23|24|26|27) */
             /* JADX WARN: Code restructure failed: missing block: B:37:0x010d, code lost:
@@ -402,7 +402,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                             KtvActivity.this.mIsStopDownloading = true;
                         }
                     }
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_ALL_UPGRADE_PROGRESS_INFO, KtvActivity.this.mDownloadTaskInfo), ModuleID.VERSION);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ALL_UPGRADE_PROGRESS_INFO, KtvActivity.this.mDownloadTaskInfo), ModuleID.VERSION);
                     if (5 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() || 3 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() || 4 == KtvActivity.this.mDownloadTaskInfo.getState().intValue()) {
                         KtvActivity.this.mIsStopDownloading = true;
                         if (4 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() && !KtvSongControl.m8108b(KtvActivity.this)) {

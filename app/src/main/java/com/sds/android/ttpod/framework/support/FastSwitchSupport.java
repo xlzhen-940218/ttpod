@@ -19,149 +19,149 @@ import java.util.Iterator;
 public final class FastSwitchSupport extends Support {
 
     /* renamed from: k */
-    private MediaSelector f7003k;
+    private MediaSelector mediaSelector;
 
     /* renamed from: l */
-    private PlayStatus f7004l;
+    private PlayStatus playStatus;
 
     /* renamed from: m */
-    private Handler f7005m;
+    private Handler handler;
 
     /* renamed from: n */
-    private Runnable f7006n;
+    private Runnable playRunnable;
 
     public FastSwitchSupport(Context context) {
         super(context);
-        this.f7005m = new Handler(Looper.getMainLooper());
-        this.f7006n = new Runnable() { // from class: com.sds.android.ttpod.framework.support.a.1
+        this.handler = new Handler(Looper.getMainLooper());
+        this.playRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.a.1
             @Override // java.lang.Runnable
             public void run() {
-                FastSwitchSupport.this.m2477c(new Intent(FastSwitchSupport.this.context, SupportService.class).putExtra("command", "play_command").putExtras(FastSwitchSupport.this.m2766A()));
+                FastSwitchSupport.this.startServiceCommand(new Intent(FastSwitchSupport.this.context, SupportService.class).putExtra("command", "play_command").putExtras(FastSwitchSupport.this.createFastSwitchBundle()));
             }
         };
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: a */
-    public void mo2497a(SupportCallback supportCallback) {
-        super.mo2497a(supportCallback);
-        if (this.f7003k == null) {
-            this.f7003k = new MediaSelector(this.context);
+    public void bindSupportService(SupportCallback supportCallback) {
+        super.bindSupportService(supportCallback);
+        if (this.mediaSelector == null) {
+            this.mediaSelector = new MediaSelector(this.context);
         }
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: a */
-    public void mo2505a() {
+    public void initMediaSelector() {
         if (this.iSupportService == null) {
             try {
-                this.context.bindService(new Intent(this.context, SupportService.class), this.f7142j, Context.BIND_AUTO_CREATE);
+                this.context.bindService(new Intent(this.context, SupportService.class), this.serviceConnection, Context.BIND_AUTO_CREATE);
             } catch (Throwable th) {
                 th.printStackTrace();
             }
             LogUtils.info("Support", "音效：重现绑定service");
         }
         if (MediaStorage.queryMediaItem(BaseApplication.getApplication(), Preferences.getLocalGroupId(), Preferences.getMediaId()) == null) {
-            this.f7003k.m2652e();
+            this.mediaSelector.selectAutoNext();
         }
-        Iterator<SupportCallback> it = this.f7138f.iterator();
+        Iterator<SupportCallback> it = this.callbacks.iterator();
         while (it.hasNext()) {
-            it.next().mo2446a(this.f7003k.getMediaItem());
+            it.next().onMediaItemChanged(this.mediaSelector.getMediaItem());
         }
-        m2477c(m2490a("start_command").putExtras(m2766A()));
+        startServiceCommand(createCommandIntent("start_command").putExtras(createFastSwitchBundle()));
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: a */
-    public void mo2489a(String str, String str2) {
-        this.f7003k.m2657a(str, str2);
-        this.f7004l = PlayStatus.STATUS_PLAYING;
-        m2477c(new Intent(this.context, SupportService.class).putExtra("command", "play_command").putExtra("group", str).putExtra("media_source", str2).putExtras(m2766A()));
+    public void playMedia(String str, String str2) {
+        this.mediaSelector.selectMedia(str, str2);
+        this.playStatus = PlayStatus.STATUS_PLAYING;
+        startServiceCommand(new Intent(this.context, SupportService.class).putExtra("command", "play_command").putExtra("group", str).putExtra("media_source", str2).putExtras(createFastSwitchBundle()));
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: b */
-    public void mo2479b(String str, String str2) {
-        this.f7003k.m2657a(str, str2);
-        m2477c(new Intent(this.context, SupportService.class).putExtra("command", "sync_command").putExtra("group", str).putExtra("media_source", str2).putExtras(m2766A()));
+    public void syncMedia(String str, String str2) {
+        this.mediaSelector.selectMedia(str, str2);
+        startServiceCommand(new Intent(this.context, SupportService.class).putExtra("command", "sync_command").putExtra("group", str).putExtra("media_source", str2).putExtras(createFastSwitchBundle()));
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: c */
-    public void mo2474c(String str, String str2) {
-        MediaSelector mediaSelector = this.f7003k;
+    public void syncMediaSource(String str, String str2) {
+        MediaSelector mediaSelector = this.mediaSelector;
         if (str2 == null) {
             str2 = Preferences.getMediaId();
         }
-        mediaSelector.m2657a(str, str2);
+        mediaSelector.selectMedia(str, str2);
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: b */
-    public void mo2485b() {
-        this.f7003k.m2654c();
-        m2764z();
-        Iterator<SupportCallback> it = this.f7138f.iterator();
+    public void playPrevious() {
+        this.mediaSelector.selectPrevious();
+        scheduleFastSwitchPlay();
+        Iterator<SupportCallback> it = this.callbacks.iterator();
         while (it.hasNext()) {
-            it.next().mo2446a(this.f7003k.getMediaItem());
+            it.next().onMediaItemChanged(this.mediaSelector.getMediaItem());
         }
-        this.f7005m.removeCallbacks(this.f7006n);
-        this.f7005m.postDelayed(this.f7006n, 300L);
+        this.handler.removeCallbacks(this.playRunnable);
+        this.handler.postDelayed(this.playRunnable, 300L);
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: c */
-    public void mo2478c() {
-        this.f7003k.m2653d();
-        m2764z();
-        Iterator<SupportCallback> it = this.f7138f.iterator();
+    public void playNext() {
+        this.mediaSelector.selectNext();
+        scheduleFastSwitchPlay();
+        Iterator<SupportCallback> it = this.callbacks.iterator();
         while (it.hasNext()) {
-            it.next().mo2446a(this.f7003k.getMediaItem());
+            it.next().onMediaItemChanged(this.mediaSelector.getMediaItem());
         }
-        this.f7005m.removeCallbacks(this.f7006n);
-        this.f7005m.postDelayed(this.f7006n, 300L);
+        this.handler.removeCallbacks(this.playRunnable);
+        this.handler.postDelayed(this.playRunnable, 300L);
     }
 
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: a */
-    protected void mo2502a(Intent intent) {
+    protected void onMediaItemChangedIntent(Intent intent) {
         MediaItem mediaItem = (MediaItem) intent.getExtras().get("mediaItem");
-        this.f7003k.m2659a(mediaItem);
-        Iterator<SupportCallback> it = this.f7138f.iterator();
+        this.mediaSelector.setCurrentMediaItem(mediaItem);
+        Iterator<SupportCallback> it = this.callbacks.iterator();
         while (it.hasNext()) {
-            it.next().mo2446a(mediaItem);
+            it.next().onMediaItemChanged(mediaItem);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.framework.support.Support
     /* renamed from: b */
-    public void mo2483b(Intent intent) {
-        this.f7004l = PlayStatus.values()[intent.getIntExtra("play_status", PlayStatus.STATUS_STOPPED.ordinal())];
-        super.mo2483b(intent);
+    public void onPlayStatusChangedIntent(Intent intent) {
+        this.playStatus = PlayStatus.values()[intent.getIntExtra("play_status", PlayStatus.STATUS_STOPPED.ordinal())];
+        super.onPlayStatusChangedIntent(intent);
     }
 
     /* renamed from: z */
-    private void m2764z() {
-        if (this.f7004l == PlayStatus.STATUS_PLAYING) {
-            m2470f();
-            this.f7004l = PlayStatus.STATUS_STOPPED;
+    private void scheduleFastSwitchPlay() {
+        if (this.playStatus == PlayStatus.STATUS_PLAYING) {
+            stopPlay();
+            this.playStatus = PlayStatus.STATUS_STOPPED;
         }
     }
 
     @Override
-    public PlayStatus m2463m() {
-        if (this.f7004l != null) {
-            return this.f7004l;
+    public PlayStatus getPlayStatus() {
+        if (this.playStatus != null) {
+            return this.playStatus;
         }
-        return super.m2463m();
+        return super.getPlayStatus();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: A */
-    public Bundle m2766A() {
+    public Bundle createFastSwitchBundle() {
         Bundle bundle = new Bundle();
-        bundle.putParcelable("mediaItem", this.f7003k.getMediaItem());
+        bundle.putParcelable("mediaItem", this.mediaSelector.getMediaItem());
         return bundle;
     }
 }

@@ -73,21 +73,21 @@ public class IntroductionFragment extends SlidingClosableFragment {
         this.mHotwordView.setStringList(Arrays.asList(str.split(",")));
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mContent, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mTweetTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(this.mContent.findViewById(R.id.v_post_introduction_indicator1), ThemeElement.SONG_LIST_ITEM_INDICATOR);
-        ThemeManager.m3269a(this.mContent.findViewById(R.id.v_post_introduction_indicator2), ThemeElement.SONG_LIST_ITEM_INDICATOR);
-        ThemeManager.m3269a(this.mTagTitleView, ThemeElement.TILE_TEXT);
-        ThemeManager.m3269a(this.mIntroTitleView, ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.mContent, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mTweetTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mContent.findViewById(R.id.v_post_introduction_indicator1), ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeManager.applyTheme(this.mContent.findViewById(R.id.v_post_introduction_indicator2), ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeManager.applyTheme(this.mTagTitleView, ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.mIntroTitleView, ThemeElement.TILE_TEXT);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onDestroyView() {
         super.onDestroyView();
-        ViewUtils.m4639a(this.mContent);
-        ViewUtils.m4639a(getRootView());
+        ViewUtils.clearBackgroundCallback(this.mContent);
+        ViewUtils.clearBackgroundCallback(getRootView());
     }
 }

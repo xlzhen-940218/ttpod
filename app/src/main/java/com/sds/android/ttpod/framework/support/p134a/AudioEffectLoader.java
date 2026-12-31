@@ -92,140 +92,140 @@ public class AudioEffectLoader {
         }
         this.f7009b = mediaPlayerProxy;
         this.f7008a = 4;
-        this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+        this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
     }
 
     /* renamed from: a */
-    public void m2751a(boolean z) {
+    public void setBoostLimitEnabled(boolean z) {
         this.f7019l = z;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public String m2763a() {
+    public String getAudioEffectParamJson() {
         AudioEffectParam audioEffectParam = new AudioEffectParam();
-        audioEffectParam.m4438b(this.f7013f);
-        audioEffectParam.m4432c(this.f7014g);
-        audioEffectParam.m4428d(this.f7015h);
-        audioEffectParam.m4425e(this.f7016i);
-        audioEffectParam.m4447a(this.f7017j);
-        audioEffectParam.m4440a(this.f7018k);
-        audioEffectParam.m4434b(Preferences.m2960ak());
-        audioEffectParam.m4446a(this.f7024q);
-        audioEffectParam.m4441a(this.f7023p);
-        audioEffectParam.m4422f(this.f7008a);
-        audioEffectParam.m4430c(this.f7012e);
+        audioEffectParam.setBass(this.f7013f);
+        audioEffectParam.setTreble(this.f7014g);
+        audioEffectParam.setVirtualizer(this.f7015h);
+        audioEffectParam.setReverb(this.f7016i);
+        audioEffectParam.setChannelBalance(this.f7017j);
+        audioEffectParam.setBoostLimit(this.f7018k);
+        audioEffectParam.setIsCloudEffect(Preferences.isEffectIsEdit());
+        audioEffectParam.setOutput(this.f7024q);
+        audioEffectParam.setDevice(this.f7023p);
+        audioEffectParam.setStyle(this.f7008a);
+        audioEffectParam.setEffectId(this.f7012e);
         if (this.f7010c == null) {
-            this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+            this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
         }
-        audioEffectParam.m4435b(this.f7010c.toString());
+        audioEffectParam.setEqualizerText(this.f7010c.toString());
         return JSONUtils.toJson(audioEffectParam);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void m2750b() {
-        this.f7010c = m2733i();
-        this.f7014g = Preferences.m2958am();
-        this.f7013f = Preferences.m2962aj();
-        this.f7015h = Preferences.m2957an();
-        this.f7016i = m2737e(Preferences.m2964ai());
-        this.f7017j = Preferences.m2956ao();
-        this.f7018k = Preferences.m2959al();
+    public void reloadAudioEffect() {
+        this.f7010c = loadEqualizerSettings();
+        this.f7014g = Preferences.getTrebleboostStrength();
+        this.f7013f = Preferences.getBassboostStrength();
+        this.f7015h = Preferences.getVirtualizerStrength();
+        this.f7016i = clampReverbPreset(Preferences.getReverbPreset());
+        this.f7017j = Preferences.getChannelBalance();
+        this.f7018k = Preferences.isBoostlimitEnabled();
         this.f7023p = "";
         this.f7024q = 0;
         this.f7008a = 4;
-        m2744b(true);
+        applyAllEffects(true);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2754a(Boolean bool) {
+    public void setAudioEffectEnabled(Boolean bool) {
         this.f7021n = bool.booleanValue();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public boolean m2743c() {
+    public boolean isAudioEffectEnabled() {
         return this.f7021n;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void m2746b(Boolean bool) {
+    public void setUseCloudEffect(Boolean bool) {
         this.f7020m = bool.booleanValue();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2759a(AudioEffectItem audioEffectItem, boolean z) {
+    public void applyAudioEffectItem(AudioEffectItem audioEffectItem, boolean z) {
         this.f7020m = z;
         if (z) {
             this.f7013f = audioEffectItem.getDataBass();
             this.f7014g = audioEffectItem.getDataTreble();
             this.f7015h = audioEffectItem.getDataVirtualizer();
-            this.f7016i = m2737e(audioEffectItem.getDataReverb());
+            this.f7016i = clampReverbPreset(audioEffectItem.getDataReverb());
             this.f7017j = audioEffectItem.getDataBalance();
             this.f7018k = audioEffectItem.getDataIsLimit();
             this.f7023p = audioEffectItem.getNickName();
             this.f7024q = audioEffectItem.getStyle();
             this.f7012e = audioEffectItem.getID();
-            this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4336a(this.f7024q), (short) 10, audioEffectItem.getDataEqualizer());
+            this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getPresetNameByIndex(this.f7024q), (short) 10, audioEffectItem.getDataEqualizer());
             this.f7019l = false;
-            m2744b(true);
+            applyAllEffects(true);
             this.f7008a = 3;
             return;
         }
-        m2748b(audioEffectItem, false);
+        applyCloudEffectItem(audioEffectItem, false);
     }
 
     /* renamed from: a */
-    public void m2755a(MediaItem mediaItem, int i) {
+    public void loadAudioEffect(MediaItem mediaItem, int i) {
         if (mediaItem == null) {
-            Preferences.m3077B(false);
+            Preferences.setForceRequestAudioEffect(false);
             if (this.f7010c == null) {
-                this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+                this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
             }
             switch (i) {
                 case 1:
-                    this.f7013f = Preferences.m2962aj();
-                    m2749b(this.f7013f);
+                    this.f7013f = Preferences.getBassboostStrength();
+                    applyBassBoost(this.f7013f);
                     break;
                 case 2:
-                    this.f7014g = Preferences.m2958am();
-                    m2742c(this.f7014g);
+                    this.f7014g = Preferences.getTrebleboostStrength();
+                    applyTrebleBoost(this.f7014g);
                     break;
                 case 3:
-                    this.f7015h = Preferences.m2957an();
-                    m2739d(this.f7015h);
+                    this.f7015h = Preferences.getVirtualizerStrength();
+                    applyVirtualizer(this.f7015h);
                     break;
                 case 4:
-                    this.f7016i = m2737e(Preferences.m2964ai());
-                    m2761a(this.f7016i);
+                    this.f7016i = clampReverbPreset(Preferences.getReverbPreset());
+                    applyReverb(this.f7016i);
                     break;
                 case 5:
-                    this.f7017j = Preferences.m2956ao();
-                    m2762a(this.f7017j);
+                    this.f7017j = Preferences.getChannelBalance();
+                    applyChannelBalance(this.f7017j);
                     break;
                 case 6:
-                    this.f7018k = Preferences.m2959al();
-                    m2741c(this.f7018k);
+                    this.f7018k = Preferences.isBoostlimitEnabled();
+                    applyBoostLimit(this.f7018k);
                     break;
                 case 7:
-                    this.f7010c = new TTEqualizer.Settings(Preferences.m2968ag());
-                    m2757a(this.f7010c);
+                    this.f7010c = new TTEqualizer.Settings(Preferences.getEqualizerSetting());
+                    applyEqualizer(this.f7010c);
                     break;
                 case 8:
-                    m2744b(false);
+                    applyAllEffects(false);
                     break;
             }
-            Preferences.m2868j(this.f7010c.toString());
-            Preferences.m2869j(this.f7013f);
-            Preferences.m2865k(this.f7014g);
-            Preferences.m2861l(this.f7015h);
-            Preferences.m2873i(this.f7016i);
-            Preferences.m3027a(this.f7017j);
-            Preferences.m3073D(this.f7018k);
+            Preferences.setEqualizerSetting(this.f7010c.toString());
+            Preferences.setBassboostStrength(this.f7013f);
+            Preferences.setTrebleboostStrength(this.f7014g);
+            Preferences.setVirtualizerStrength(this.f7015h);
+            Preferences.setReverbPreset(this.f7016i);
+            Preferences.setChannelBalance(this.f7017j);
+            Preferences.setBoostlimitEnabled(this.f7018k);
             this.f7023p = "";
             this.f7024q = 0;
             this.f7012e = "";
@@ -234,78 +234,78 @@ public class AudioEffectLoader {
             this.f7020m = false;
         } else if (this.f7021n) {
             this.f7021n = false;
-            m2744b(false);
+            applyAllEffects(false);
         } else if (this.f7019l) {
-            m2750b();
+            reloadAudioEffect();
             this.f7008a = 4;
         } else {
             if (mediaItem.isOnline() && StringUtils.isEmpty(mediaItem.getLocalDataSource())) {
-                Preferences.m3075C(false);
-                m2747b(mediaItem);
+                Preferences.setEffectIsEdit(false);
+                loadCloudEffectForMedia(mediaItem);
             } else {
-                Preferences.m3075C(false);
-                m2756a(mediaItem);
+                Preferences.setEffectIsEdit(false);
+                queryCloudAudioEffect(mediaItem);
             }
-            m2744b(true);
+            applyAllEffects(true);
         }
     }
 
     /* renamed from: b */
-    private void m2744b(boolean z) {
-        m2757a(this.f7010c);
-        m2761a(this.f7016i);
-        m2749b(this.f7013f);
-        m2742c(this.f7014g);
-        m2739d(this.f7015h);
-        m2741c(this.f7018k);
-        m2762a(this.f7017j);
+    private void applyAllEffects(boolean z) {
+        applyEqualizer(this.f7010c);
+        applyReverb(this.f7016i);
+        applyBassBoost(this.f7013f);
+        applyTrebleBoost(this.f7014g);
+        applyVirtualizer(this.f7015h);
+        applyBoostLimit(this.f7018k);
+        applyChannelBalance(this.f7017j);
         if (z) {
             ReceiverUtils.sendBroadcast(this.f7025r, new Intent(Action.AUDIOEFFECT_CHANGED));
         }
     }
 
     /* renamed from: b */
-    private void m2748b(AudioEffectItem audioEffectItem, boolean z) {
-        m2757a(new TTEqualizer.Settings(EqualizerPreset.m4336a(this.f7024q), (short) 10, audioEffectItem.getDataEqualizer()));
-        m2761a(audioEffectItem.getDataReverb());
-        m2749b(audioEffectItem.getDataBass());
-        m2742c(audioEffectItem.getDataTreble());
-        m2739d(audioEffectItem.getDataVirtualizer());
-        m2741c(audioEffectItem.getDataIsLimit());
-        m2762a(audioEffectItem.getDataBalance());
+    private void applyCloudEffectItem(AudioEffectItem audioEffectItem, boolean z) {
+        applyEqualizer(new TTEqualizer.Settings(EqualizerPreset.getPresetNameByIndex(this.f7024q), (short) 10, audioEffectItem.getDataEqualizer()));
+        applyReverb(audioEffectItem.getDataReverb());
+        applyBassBoost(audioEffectItem.getDataBass());
+        applyTrebleBoost(audioEffectItem.getDataTreble());
+        applyVirtualizer(audioEffectItem.getDataVirtualizer());
+        applyBoostLimit(audioEffectItem.getDataIsLimit());
+        applyChannelBalance(audioEffectItem.getDataBalance());
         if (z) {
             ReceiverUtils.sendBroadcast(this.f7025r, new Intent(Action.AUDIOEFFECT_CHANGED));
         }
     }
 
     /* renamed from: a */
-    private void m2756a(final MediaItem mediaItem) {
-        if (Preferences.m2974ad()) {
-            String m4338b = AudioEffectUtils.m4338b(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist());
-            if (mediaItem.getSongID() != null && AudioEffectUtils.m4339b(mediaItem) && FileUtils.isFile(m4338b)) {
+    private void queryCloudAudioEffect(final MediaItem mediaItem) {
+        if (Preferences.isCloudAudioEffectEnabled()) {
+            String buildEffectPath = AudioEffectUtils.buildEffectPath(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist());
+            if (mediaItem.getSongID() != null && AudioEffectUtils.hasSavedEffect(mediaItem) && FileUtils.isFile(buildEffectPath)) {
                 this.f7008a = 1;
-                m2745b(m4338b);
-                if (Preferences.m2972ae()) {
-                    Preferences.m3077B(false);
+                loadEffectFromFile(buildEffectPath);
+                if (Preferences.isForceRequestAudioEffect()) {
+                    Preferences.setForceRequestAudioEffect(false);
                     return;
                 }
                 return;
             }
-            m2734h();
-            if (2 == EnvironmentUtils.DeviceConfig.getNetworkType() || !Preferences.m3066H() || Preferences.m2972ae()) {
-                if (Preferences.m2972ae()) {
-                    Preferences.m3077B(false);
+            resetAndApplyEffects();
+            if (2 == EnvironmentUtils.DeviceConfig.getNetworkType() || !Preferences.isOnlyUseWifi() || Preferences.isForceRequestAudioEffect()) {
+                if (Preferences.isForceRequestAudioEffect()) {
+                    Preferences.setForceRequestAudioEffect(false);
                 }
                 this.f7011d.post(new Runnable() { // from class: com.sds.android.ttpod.framework.support.a.a.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        CloudAudioEffectAPI.m8927a(mediaItem.getTitle(), mediaItem.getArtist(), 1, 1).m8544a(new RequestCallback<AudioEffectItemResult>() { // from class: com.sds.android.ttpod.framework.support.a.a.1.1
+                        CloudAudioEffectAPI.queryBySongInfo(mediaItem.getTitle(), mediaItem.getArtist(), 1, 1).executeAsync(new RequestCallback<AudioEffectItemResult>() { // from class: com.sds.android.ttpod.framework.support.a.a.1.1
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             /* renamed from: a */
                             public void onRequestSuccess(AudioEffectItemResult audioEffectItemResult) {
                                 AudioEffectItem audioEffectItem;
                                 if (audioEffectItemResult.getEffectList().size() > 0 && (audioEffectItem = audioEffectItemResult.getEffectList().get(0)) != null && audioEffectItem.getPickCount() > 1) {
-                                    AudioEffectLoader.this.m2753a(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist(), audioEffectItem);
+                                    AudioEffectLoader.this.saveCloudEffectToCache(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist(), audioEffectItem);
                                 }
                             }
 
@@ -320,35 +320,35 @@ public class AudioEffectLoader {
             }
             return;
         }
-        m2736f();
+        loadLocalEffectPreferences();
     }
 
     /* renamed from: f */
-    private void m2736f() {
-        this.f7013f = Preferences.m2962aj();
-        this.f7014g = Preferences.m2958am();
-        this.f7015h = Preferences.m2957an();
-        this.f7016i = m2737e(Preferences.m2964ai());
-        this.f7017j = Preferences.m2956ao();
-        this.f7018k = Preferences.m2959al();
+    private void loadLocalEffectPreferences() {
+        this.f7013f = Preferences.getBassboostStrength();
+        this.f7014g = Preferences.getTrebleboostStrength();
+        this.f7015h = Preferences.getVirtualizerStrength();
+        this.f7016i = clampReverbPreset(Preferences.getReverbPreset());
+        this.f7017j = Preferences.getChannelBalance();
+        this.f7018k = Preferences.isBoostlimitEnabled();
         this.f7023p = "";
         this.f7024q = 0;
         this.f7012e = "";
-        this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
-        String m2968ag = Preferences.m2968ag();
-        if (!StringUtils.isEmpty(m2968ag)) {
-            this.f7010c = new TTEqualizer.Settings(m2968ag);
+        this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
+        String getEqualizerSetting = Preferences.getEqualizerSetting();
+        if (!StringUtils.isEmpty(getEqualizerSetting)) {
+            this.f7010c = new TTEqualizer.Settings(getEqualizerSetting);
         }
         this.f7008a = 4;
     }
 
     /* renamed from: a */
-    private String m2760a(long j) {
+    private String formatTimestamp(long j) {
         return new SimpleDateFormat("yyyy-MM-dd hh:mm:ss").format(new Date(j));
     }
 
     /* renamed from: a */
-    private boolean m2752a(String str) {
+    private boolean isValidDateString(String str) {
         if (str == null || str.length() == 0) {
             return true;
         }
@@ -360,7 +360,7 @@ public class AudioEffectLoader {
     }
 
     /* renamed from: g */
-    private void m2735g() {
+    private void resetEffectValues() {
         this.f7013f = 0;
         this.f7014g = 0;
         this.f7015h = 0;
@@ -370,50 +370,50 @@ public class AudioEffectLoader {
         this.f7023p = "";
         this.f7024q = 0;
         this.f7012e = "";
-        this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+        this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
     }
 
     /* renamed from: h */
-    private void m2734h() {
-        m2735g();
+    private void resetAndApplyEffects() {
+        resetEffectValues();
         this.f7008a = 0;
     }
 
     /* renamed from: b */
-    private void m2745b(String str) {
+    private void loadEffectFromFile(String str) {
         String m8403i = FileUtils.readStringFromFile(str);
         if (m8403i != null) {
             AudioEffectCache audioEffectCache = (AudioEffectCache) JSONUtils.fromJson(m8403i, AudioEffectCache.class);
             if (audioEffectCache != null) {
-                this.f7023p = audioEffectCache.m4392g();
-                this.f7024q = audioEffectCache.m4398e();
-                this.f7013f = audioEffectCache.m4389h();
-                this.f7014g = audioEffectCache.m4387i();
-                this.f7015h = audioEffectCache.m4386j();
-                this.f7016i = m2737e(audioEffectCache.m4385k());
-                this.f7017j = audioEffectCache.m4384l();
-                this.f7018k = audioEffectCache.m4383m();
-                this.f7012e = audioEffectCache.m4416a();
-                this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4336a(this.f7024q), (short) 10, audioEffectCache.m4382n());
-                this.f7022o = m2760a(audioEffectCache.m4381o());
+                this.f7023p = audioEffectCache.getNickName();
+                this.f7024q = audioEffectCache.getStyle();
+                this.f7013f = audioEffectCache.getBass();
+                this.f7014g = audioEffectCache.getTreble();
+                this.f7015h = audioEffectCache.getVirtualizer();
+                this.f7016i = clampReverbPreset(audioEffectCache.getReverb());
+                this.f7017j = audioEffectCache.getChannelBalance();
+                this.f7018k = audioEffectCache.isBoostLimit();
+                this.f7012e = audioEffectCache.getEffectId();
+                this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getPresetNameByIndex(this.f7024q), (short) 10, audioEffectCache.getEqualizerData());
+                this.f7022o = formatTimestamp(audioEffectCache.getUpdateTime());
                 return;
             }
-            m2734h();
+            resetAndApplyEffects();
             return;
         }
-        m2734h();
+        resetAndApplyEffects();
     }
 
     /* renamed from: b */
-    private void m2747b(MediaItem mediaItem) {
-        if (Preferences.m2974ad()) {
+    private void loadCloudEffectForMedia(MediaItem mediaItem) {
+        if (Preferences.isCloudAudioEffectEnabled()) {
             try {
-                String m4338b = AudioEffectUtils.m4338b(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist());
-                if (FileUtils.isFile(m4338b) && AudioEffectUtils.m4339b(mediaItem)) {
+                String buildEffectPath = AudioEffectUtils.buildEffectPath(mediaItem.getSongID(), mediaItem.getTitle(), mediaItem.getArtist());
+                if (FileUtils.isFile(buildEffectPath) && AudioEffectUtils.hasSavedEffect(mediaItem)) {
                     this.f7008a = 1;
-                    m2745b(m4338b);
+                    loadEffectFromFile(buildEffectPath);
                 } else {
-                    m2734h();
+                    resetAndApplyEffects();
                 }
                 return;
             } catch (Exception e) {
@@ -421,18 +421,18 @@ public class AudioEffectLoader {
                 return;
             }
         }
-        m2736f();
+        loadLocalEffectPreferences();
     }
 
     /* renamed from: i */
-    private TTEqualizer.Settings m2733i() {
+    private TTEqualizer.Settings loadEqualizerSettings() {
         TTEqualizer.Settings settings;
         try {
-            String m2968ag = Preferences.m2968ag();
-            if (m2968ag != null && !StringUtils.isEmpty(m2968ag)) {
-                settings = new TTEqualizer.Settings(m2968ag);
+            String getEqualizerSetting = Preferences.getEqualizerSetting();
+            if (getEqualizerSetting != null && !StringUtils.isEmpty(getEqualizerSetting)) {
+                settings = new TTEqualizer.Settings(getEqualizerSetting);
             } else {
-                settings = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+                settings = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
             }
             return settings;
         } catch (Exception e) {
@@ -442,120 +442,120 @@ public class AudioEffectLoader {
     }
 
     /* renamed from: d */
-    public String m2740d() {
+    public String getEqualizerName() {
         if (this.f7010c == null) {
-            this.f7010c = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b()));
+            this.f7010c = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName()));
         }
         return this.f7010c.toString();
     }
 
     /* renamed from: a */
-    private void m2757a(TTEqualizer.Settings settings) {
+    private void applyEqualizer(TTEqualizer.Settings settings) {
         if (settings != null) {
-            this.f7009b.m2714a(settings);
+            this.f7009b.setEqualizer(settings);
         }
         if (settings == null || settings.isFlat()) {
-            this.f7009b.m2710a(false);
+            this.f7009b.setEqualizerEnabled(false);
         } else {
-            this.f7009b.m2710a(true);
+            this.f7009b.setEqualizerEnabled(true);
         }
     }
 
     /* renamed from: a */
-    private void m2761a(int i) {
-        this.f7009b.m2693e(i);
+    private void applyReverb(int i) {
+        this.f7009b.setReverb(i);
         if (i == 0) {
-            this.f7009b.m2688f(false);
+            this.f7009b.setReverbEnabled(false);
         } else {
-            this.f7009b.m2688f(true);
+            this.f7009b.setReverbEnabled(true);
         }
     }
 
     /* renamed from: b */
-    private void m2749b(int i) {
-        this.f7009b.m2706b(i);
+    private void applyBassBoost(int i) {
+        this.f7009b.setBassBoost(i);
         if (i == 0) {
-            this.f7009b.m2703b(false);
+            this.f7009b.setBassBoostEnabled(false);
         } else {
-            this.f7009b.m2703b(true);
+            this.f7009b.setBassBoostEnabled(true);
         }
     }
 
     /* renamed from: c */
-    private void m2741c(boolean z) {
-        this.f7009b.m2699c(z);
+    private void applyBoostLimit(boolean z) {
+        this.f7009b.setBoostLimitEnabled(z);
     }
 
     /* renamed from: c */
-    private void m2742c(int i) {
-        this.f7009b.m2701c(i);
+    private void applyTrebleBoost(int i) {
+        this.f7009b.setTrebleBoost(i);
         if (i == 0) {
-            this.f7009b.m2695d(false);
+            this.f7009b.setTrebleBoostEnabled(false);
         } else {
-            this.f7009b.m2695d(true);
+            this.f7009b.setTrebleBoostEnabled(true);
         }
     }
 
     /* renamed from: d */
-    private void m2739d(int i) {
-        this.f7009b.m2697d(i);
+    private void applyVirtualizer(int i) {
+        this.f7009b.setVirtualizer(i);
         if (i == 0) {
-            this.f7009b.m2691e(false);
+            this.f7009b.setVirtualizerEnabled(false);
         } else {
-            this.f7009b.m2691e(true);
+            this.f7009b.setVirtualizerEnabled(true);
         }
     }
 
     /* renamed from: a */
-    private void m2762a(float f) {
-        this.f7009b.m2729a(f);
+    private void applyChannelBalance(float f) {
+        this.f7009b.setChannelBalance(f);
     }
 
     /* renamed from: e */
-    public void m2738e() {
-        m2735g();
-        Preferences.m2868j(this.f7010c.toString());
-        Preferences.m2869j(this.f7013f);
-        Preferences.m2865k(this.f7014g);
-        Preferences.m2861l(this.f7015h);
-        Preferences.m2873i(this.f7016i);
-        Preferences.m3027a(this.f7017j);
-        Preferences.m3073D(this.f7018k);
-        m2744b(true);
+    public void resetAudioEffect() {
+        resetEffectValues();
+        Preferences.setEqualizerSetting(this.f7010c.toString());
+        Preferences.setBassboostStrength(this.f7013f);
+        Preferences.setTrebleboostStrength(this.f7014g);
+        Preferences.setVirtualizerStrength(this.f7015h);
+        Preferences.setReverbPreset(this.f7016i);
+        Preferences.setChannelBalance(this.f7017j);
+        Preferences.setBoostlimitEnabled(this.f7018k);
+        applyAllEffects(true);
         this.f7008a = 1;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m2753a(Long l, String str, String str2, AudioEffectItem audioEffectItem) {
-        String m4340a = AudioEffectUtils.m4340a(l, str, str2);
+    public void saveCloudEffectToCache(Long l, String str, String str2, AudioEffectItem audioEffectItem) {
+        String buildCacheEffectPath = AudioEffectUtils.buildCacheEffectPath(l, str, str2);
         AudioEffectCache audioEffectCache = new AudioEffectCache();
-        audioEffectCache.m4411a(audioEffectItem.getID());
-        audioEffectCache.m4412a(l);
-        audioEffectCache.m4405b(str2);
-        audioEffectCache.m4402c(str);
-        audioEffectCache.m4414a(audioEffectItem.getStyle());
-        audioEffectCache.m4407b(audioEffectItem.getOutput());
-        audioEffectCache.m4399d(audioEffectItem.getDevice());
-        audioEffectCache.m4403c(audioEffectItem.getTotal());
-        audioEffectCache.m4400d(audioEffectItem.getPickCount());
-        audioEffectCache.m4393f(audioEffectItem.getNickName());
-        audioEffectCache.m4396e(audioEffectItem.getPic());
-        audioEffectCache.m4413a(audioEffectItem.getUserId());
-        audioEffectCache.m4397e(audioEffectItem.getDataBass());
-        audioEffectCache.m4394f(audioEffectItem.getDataTreble());
-        audioEffectCache.m4391g(audioEffectItem.getDataVirtualizer());
-        audioEffectCache.m4388h(audioEffectItem.getDataReverb());
-        audioEffectCache.m4415a(audioEffectItem.getDataBalance());
-        audioEffectCache.m4410a(audioEffectItem.getDataIsLimit());
-        audioEffectCache.m4409a(audioEffectItem.getDataEqualizer());
-        audioEffectCache.m4406b(System.currentTimeMillis());
-        FileUtils.writeStringToFile(JSONUtils.toJson(audioEffectCache), m4340a);
+        audioEffectCache.setEffectId(audioEffectItem.getID());
+        audioEffectCache.setSongId(l);
+        audioEffectCache.setSongName(str2);
+        audioEffectCache.setSingerName(str);
+        audioEffectCache.setStyle(audioEffectItem.getStyle());
+        audioEffectCache.setOutput(audioEffectItem.getOutput());
+        audioEffectCache.setDevice(audioEffectItem.getDevice());
+        audioEffectCache.setPickCount(audioEffectItem.getTotal());
+        audioEffectCache.setUserId(audioEffectItem.getPickCount());
+        audioEffectCache.setNickName(audioEffectItem.getNickName());
+        audioEffectCache.setUserPic(audioEffectItem.getPic());
+        audioEffectCache.setCreateTime(audioEffectItem.getUserId());
+        audioEffectCache.setBass(audioEffectItem.getDataBass());
+        audioEffectCache.setTreble(audioEffectItem.getDataTreble());
+        audioEffectCache.setVirtualizer(audioEffectItem.getDataVirtualizer());
+        audioEffectCache.setReverb(audioEffectItem.getDataReverb());
+        audioEffectCache.setChannelBalance(audioEffectItem.getDataBalance());
+        audioEffectCache.setBoostLimit(audioEffectItem.getDataIsLimit());
+        audioEffectCache.setEqualizerData(audioEffectItem.getDataEqualizer());
+        audioEffectCache.setUpdateTime(System.currentTimeMillis());
+        FileUtils.writeStringToFile(JSONUtils.toJson(audioEffectCache), buildCacheEffectPath);
     }
 
     /* renamed from: e */
-    private int m2737e(int i) {
-        if (i > Preferences.m2970af() - 1) {
+    private int clampReverbPreset(int i) {
+        if (i > Preferences.getCurrentReverbNum() - 1) {
             return 0;
         }
         return i;

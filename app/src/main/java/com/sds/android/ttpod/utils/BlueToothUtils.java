@@ -17,10 +17,10 @@ import java.util.Iterator;
 /* loaded from: classes.dex */
 public class BlueToothUtils {
     /* renamed from: a */
-    public static void m8308a(Context context, File[] fileArr) {
+    public static void sendFiles(Context context, File[] fileArr) {
         if (fileArr != null && fileArr.length > 0) {
-            if (m8309a(context)) {
-                m8307b(context, fileArr);
+            if (isBluetoothSupported(context)) {
+                startBluetoothShare(context, fileArr);
             } else {
                 PopupsUtils.m6760a((int) R.string.bluetooth_unsupport);
             }
@@ -28,12 +28,12 @@ public class BlueToothUtils {
     }
 
     /* renamed from: a */
-    public static boolean m8309a(Context context) {
+    public static boolean isBluetoothSupported(Context context) {
         return BluetoothAdapter.getDefaultAdapter() != null;
     }
 
     /* renamed from: b */
-    public static void m8307b(Context context, File[] fileArr) {
+    public static void startBluetoothShare(Context context, File[] fileArr) {
         String str;
         String str2;
         Intent intent = new Intent();

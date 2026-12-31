@@ -48,7 +48,7 @@ public class SBitmap extends SBase {
         this.enabled = kXmlParser.getAttributeValue(null, "Enabled");
         this.checked = kXmlParser.getAttributeValue(null, "Checked");
         this.focused = kXmlParser.getAttributeValue(null, "Focused");
-        m3827b();
+        updateDataState();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -58,7 +58,7 @@ public class SBitmap extends SBase {
     }
 
     /* renamed from: b */
-    public void m3827b() {
+    public void updateDataState() {
         this.dataAllNull = !TextUtils.isEmpty(this.empty)
                 || !TextUtils.isEmpty(this.pressed)
                 || !TextUtils.isEmpty(this.enabled)
@@ -122,7 +122,7 @@ public class SBitmap extends SBase {
     }
 
     /* renamed from: i */
-    public boolean m3816i() {
+    public boolean hasImageData() {
         return this.dataAllNull;
     }
 }

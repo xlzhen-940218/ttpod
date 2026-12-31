@@ -37,14 +37,14 @@ class HttpServer {
     private File f6014f;
 
     /* renamed from: g */
-    private final InterfaceC1874a f6015g;
+    private final OnTransmissionCompleteListener f6015g;
 
     /* compiled from: HttpServer.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.core.d.b.b$a */
     /* loaded from: classes.dex */
-    interface InterfaceC1874a {
+    interface OnTransmissionCompleteListener {
         /* renamed from: a */
-        void mo4180a();
+        void onTransmissionComplete();
     }
 
     static {
@@ -54,7 +54,7 @@ class HttpServer {
         }
     }
 
-    public HttpServer(String str, int i, String str2, String str3, InterfaceC1874a interfaceC1874a) throws IOException {
+    public HttpServer(String str, int i, String str2, String str3, OnTransmissionCompleteListener interfaceC1874a) throws IOException {
         if (interfaceC1874a == null) {
             throw new IllegalArgumentException("callback must not be null!!");
         }
@@ -80,7 +80,7 @@ class HttpServer {
     }
 
     /* renamed from: a */
-    public void m4218a() {
+    public void startServer() {
         if (this.f6013e.isAlive()) {
             throw new IllegalStateException("already started!");
         }
@@ -89,7 +89,7 @@ class HttpServer {
     }
 
     /* renamed from: b */
-    public void m4205b() {
+    public void stopServer() {
         try {
             this.f6012d.close();
             this.f6013e.join();
@@ -102,12 +102,12 @@ class HttpServer {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public String m4201c() {
+    public String getServerUrl() {
         return this.f6011c;
     }
 
     /* renamed from: a */
-    public HttpResponse m4212a(String str, String str2, Properties properties, Properties properties2) {
+    public HttpResponse serveRequest(String str, String str2, Properties properties, Properties properties2) {
         LogUtils.debug("HttpServer", str2 + " '" + str + "' ");
         Enumeration<?> propertyNames = properties.propertyNames();
         while (propertyNames.hasMoreElements()) {
@@ -120,8 +120,8 @@ class HttpServer {
             LogUtils.debug("HttpServer", "Parameters: '" + str4 + "' = '" + properties2.getProperty(str4) + "'");
         }
         HttpResponse m4210a = m4210a(str, properties, this.f6014f);
-        if (m4210a.m4224a() == "200 OK") {
-            this.f6015g.mo4180a();
+        if (m4210a.getStatus() == "200 OK") {
+            this.f6015g.onTransmissionComplete();
         }
         return m4210a;
     }
@@ -152,7 +152,7 @@ class HttpServer {
                 int lastIndexOf = file2.getCanonicalPath().lastIndexOf(46);
                 String str2 = lastIndexOf >= 0 ? f6008h.get(file2.getCanonicalPath().substring(lastIndexOf + 1).toLowerCase()) : null;
                 HttpResponse httpResponse4 = new HttpResponse("200 OK", str2 == null ? "application/octet-stream" : str2, new FileInputStream(file2));
-                httpResponse4.m4223a("Content-Length", "" + file2.length());
+                httpResponse4.addHeader("Content-Length", "" + file2.length());
                 return httpResponse4;
             } catch (IOException e) {
                 return new HttpResponse("403 Forbidden", "text/plain", "Forbidden: Access file failed.");

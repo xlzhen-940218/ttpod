@@ -73,7 +73,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment
     protected BackgroundBaseFragment.C1752a initAdapter() {
-        return new C1740a(getActivity().getLayoutInflater(), Preferences.m3034X());
+        return new C1740a(getActivity().getLayoutInflater(), Preferences.getBackgroundPath());
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -89,7 +89,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
         if (activity instanceof BackgroundManagementActivity) {
             this.mParentEditToggle = (EditModeToggle) activity;
             this.mParentEditRequestListener = (IThemeEditable.InterfaceC1333a) activity;
-            ThemeUtils.m8181a(view);
+            ThemeUtils.hideActionBar(view);
         }
     }
 
@@ -239,7 +239,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     public void loadSkinFinished(SkinCache skinCache) {
         super.onThemeChanged();
         if (this.mBackgroundAdapter != null) {
-            this.mBackgroundAdapter.m5365b().get(0).m3336a((Bitmap) null);
+            this.mBackgroundAdapter.m5365b().get(0).setBlurBitmap((Bitmap) null);
             this.mBackgroundAdapter.notifyDataSetChanged();
         }
     }

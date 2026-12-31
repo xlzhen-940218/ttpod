@@ -50,8 +50,7 @@ public class TaskScheduler {
         }
     }
 
-    /* renamed from: a */
-    public static void m8582a(SchedulerAsyncTask schedulerAsyncTask) {
+    public static void execute(SchedulerAsyncTask schedulerAsyncTask) {
         schedulerAsyncTask.exec();
     }
 

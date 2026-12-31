@@ -14,7 +14,7 @@ public class TrcLyric extends LrcLyric {
             case 1:
                 return new TrcFormattedLyric(this, width, onMeasureTextListener).get();
             case 2:
-                return new TrcMtvFormattedLyric(this, width, onMeasureTextListener).m3624c();
+                return new TrcMtvFormattedLyric(this, width, onMeasureTextListener).formatForMtv();
             default:
                 return null;
         }

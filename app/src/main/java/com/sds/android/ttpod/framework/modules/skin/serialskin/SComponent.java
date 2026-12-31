@@ -42,7 +42,7 @@ public abstract class SComponent<T extends View> extends SBase {
 
     public SComponent(KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap, int i) {
         super(kXmlParser);
-        this.skinLayoutParams = mo3772a(kXmlParser, i);
+        this.skinLayoutParams = createLayoutParams(kXmlParser, i);
         if (this.skinLayoutParams == null) {
             throw new NullPointerException("SkinLayoutParams cannot be null.");
         }
@@ -58,7 +58,7 @@ public abstract class SComponent<T extends View> extends SBase {
     }
 
     /* renamed from: a */
-    protected SkinLayoutParams mo3772a(KXmlParser kXmlParser, int i) {
+    protected SkinLayoutParams createLayoutParams(KXmlParser kXmlParser, int i) {
         return new SkinLayoutParams(kXmlParser, i);
     }
 
@@ -66,12 +66,12 @@ public abstract class SComponent<T extends View> extends SBase {
     public static SBitmap getSBitmap(HashMap<String, SBitmap> hashMap, KXmlParser kXmlParser, String str) {
         String normal = kXmlParser.getAttributeValue(null, str);
         if (TextUtils.isEmpty(normal)) {
-            normal = m3812a(hashMap, kXmlParser.getAttributeValue(null, "Normal" + str));
+            normal = resolveBitmapId(hashMap, kXmlParser.getAttributeValue(null, "Normal" + str));
         }
-        String pressed = m3812a(hashMap, kXmlParser.getAttributeValue(null, "Pressed" + str));
-        String disable = m3812a(hashMap, kXmlParser.getAttributeValue(null, "Disable" + str));
-        String selected = m3812a(hashMap, kXmlParser.getAttributeValue(null, "Selected" + str));
-        String focused = m3812a(hashMap, kXmlParser.getAttributeValue(null, "Focused" + str));
+        String pressed = resolveBitmapId(hashMap, kXmlParser.getAttributeValue(null, "Pressed" + str));
+        String disable = resolveBitmapId(hashMap, kXmlParser.getAttributeValue(null, "Disable" + str));
+        String selected = resolveBitmapId(hashMap, kXmlParser.getAttributeValue(null, "Selected" + str));
+        String focused = resolveBitmapId(hashMap, kXmlParser.getAttributeValue(null, "Focused" + str));
         if (TextUtils.isEmpty(normal) && TextUtils.isEmpty(pressed) && TextUtils.isEmpty(disable)
                 && TextUtils.isEmpty(selected) && TextUtils.isEmpty(focused)) {
             return null;
@@ -93,18 +93,18 @@ public abstract class SComponent<T extends View> extends SBase {
             sBitmap.setEnabled(normal);
             sBitmap.setEmpty(disable);
         }
-        sBitmap.m3827b();
-        if (!sBitmap.m3816i() && hashMap != null && hashMap.containsKey(normal)) {
+        sBitmap.updateDataState();
+        if (!sBitmap.hasImageData() && hashMap != null && hashMap.containsKey(normal)) {
             return hashMap.get(normal);
         }
-        if (sBitmap.m3816i() && TextUtils.isEmpty(sBitmap.getEmpty())) {
+        if (sBitmap.hasImageData() && TextUtils.isEmpty(sBitmap.getEmpty())) {
             sBitmap.setEmpty(normal);
         }
         return sBitmap;
     }
 
     /* renamed from: a */
-    private static String m3812a(HashMap<String, SBitmap> hashMap, String str) {
+    private static String resolveBitmapId(HashMap<String, SBitmap> hashMap, String str) {
         if (TextUtils.isEmpty(str)) {
             return null;
         }
@@ -116,7 +116,7 @@ public abstract class SComponent<T extends View> extends SBase {
     }
 
     /* renamed from: c */
-    public T m3811c(Context context, SkinCache skinCache) {
+    public T buildView(Context context, SkinCache skinCache) {
         T mo3771b = getIcon(context, skinCache);
         mo3771b.setLayoutParams(this.skinLayoutParams);
         setBackground(context, mo3771b, skinCache);

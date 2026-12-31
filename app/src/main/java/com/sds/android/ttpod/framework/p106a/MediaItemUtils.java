@@ -17,13 +17,13 @@ import java.util.ArrayList;
 /* loaded from: classes.dex */
 public class MediaItemUtils {
     /* renamed from: a */
-    public static MediaItem m4716a(OnlineMediaItem onlineMediaItem) {
+    public static MediaItem fromOnlineMediaItem(OnlineMediaItem onlineMediaItem) {
         int i;
         int i2;
         int size;
         if (onlineMediaItem.getLLUrls().size() > 0) {
             int bitrate = onlineMediaItem.getLLUrls().get(0).getBitrate();
-            i = (int) DateTimeUtils.m3746a(onlineMediaItem.getLLUrls().get(0).getDuration());
+            i = (int) DateTimeUtils.parseDateTimeMillis(onlineMediaItem.getLLUrls().get(0).getDuration());
             i2 = bitrate;
         } else if (onlineMediaItem.getDownloadUrls() == null || (size = onlineMediaItem.getDownloadUrls().size()) <= 0) {
             i = 0;
@@ -31,7 +31,7 @@ public class MediaItemUtils {
         } else {
             OnlineMediaItem.Url url = onlineMediaItem.getDownloadUrls().get(size - 1);
             int bitrate2 = url.getBitrate();
-            i = (int) DateTimeUtils.m3746a(url.getDuration());
+            i = (int) DateTimeUtils.parseDateTimeMillis(url.getDuration());
             i2 = bitrate2;
         }
         if (onlineMediaItem.getAuditionUrls() == null || onlineMediaItem.getAuditionUrls().size() == 0) {
@@ -46,13 +46,13 @@ public class MediaItemUtils {
             outList = new ArrayList<>();
         }
         mediaItem.setOutListList(outList);
-        mediaItem.setHasOutList(!ListUtils.m4718a(onlineMediaItem.getOutList()));
+        mediaItem.setHasOutList(!ListUtils.isEmpty(onlineMediaItem.getOutList()));
         mediaItem.setCensorLevel(onlineMediaItem.getCensorLevel());
         return mediaItem;
     }
 
     /* renamed from: a */
-    public static MediaItem m4711a(String str, String str2, String str3, int i) {
+    public static MediaItem createStreamMediaItem(String str, String str2, String str3, int i) {
         long currentTimeMillis = System.currentTimeMillis();
         String str4 = null;
         String str5 = null;
@@ -65,8 +65,8 @@ public class MediaItemUtils {
     }
 
     /* renamed from: a */
-    public static MediaItem m4712a(String str) {
-        DebugUtils.m8426a(str, "mediaSource");
+    public static MediaItem fromLocalFile(String str) {
+        DebugUtils.assertNotNull(str, "mediaSource");
         String m8396p = FileUtils.getCanonicalPath(str);
         if (FileUtils.isFile(m8396p)) {
             String m8399m = FileUtils.getSuffix(m8396p);
@@ -84,7 +84,7 @@ public class MediaItemUtils {
     }
 
     /* renamed from: a */
-    public static void m4714a(MediaItem mediaItem, String str) {
+    public static void updateLocalPath(MediaItem mediaItem, String str) {
         mediaItem.setLocalDataSource(str);
         if (FileUtils.isFile(mediaItem.getLocalDataSource())) {
             MediaTag mediaTag = new MediaTag();
@@ -104,9 +104,9 @@ public class MediaItemUtils {
         mediaItem.setLocalDataSource("");
         OnlineMediaItem onlineMediaItem = (OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class);
         if (onlineMediaItem != null) {
-            MediaItem m4716a = m4716a(onlineMediaItem);
-            mediaItem.setBitRate(m4716a.getBitRate());
-            mediaItem.setMimeType(m4716a.getMimeType());
+            MediaItem fromOnlineMediaItem = fromOnlineMediaItem(onlineMediaItem);
+            mediaItem.setBitRate(fromOnlineMediaItem.getBitRate());
+            mediaItem.setMimeType(fromOnlineMediaItem.getMimeType());
         } else {
             mediaItem.setMimeType(null);
         }
@@ -118,19 +118,19 @@ public class MediaItemUtils {
     }
 
     /* renamed from: a */
-    public static boolean m4715a(MediaItem mediaItem) {
-        DebugUtils.m8426a(mediaItem, "mediaItem");
+    public static boolean isFavorite(MediaItem mediaItem) {
+        DebugUtils.assertNotNull(mediaItem, "mediaItem");
         if (mediaItem.isOnline()) {
-            return Cache.getInstance().m3224O().contains(mediaItem.getID());
+            return Cache.getInstance().getOnlineFavMediaIdList().contains(mediaItem.getID());
         }
-        if (Cache.getInstance().m3220S().contains(mediaItem.getID())) {
+        if (Cache.getInstance().getLocalFavMediaIdList().contains(mediaItem.getID())) {
             return true;
         }
-        return m4713a(mediaItem.getSongID());
+        return isOnlineFavorite(mediaItem.getSongID());
     }
 
     /* renamed from: a */
-    public static boolean m4713a(Long l) {
-        return (l == null || l.longValue() == 0 || !Cache.getInstance().m3224O().contains(MediaItem.genIDWithSongID(l))) ? false : true;
+    public static boolean isOnlineFavorite(Long l) {
+        return (l == null || l.longValue() == 0 || !Cache.getInstance().getOnlineFavMediaIdList().contains(MediaItem.genIDWithSongID(l))) ? false : true;
     }
 }

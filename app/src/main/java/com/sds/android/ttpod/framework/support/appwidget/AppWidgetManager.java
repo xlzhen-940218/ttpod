@@ -18,70 +18,70 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 public final class AppWidgetManager {
 
     /* renamed from: a */
-    private static AppWidgetManager f7118a = null;
+    private static AppWidgetManager instance = null;
 
     /* renamed from: b */
-    private Monitor f7119b = null;
+    private Monitor monitor = null;
 
     /* renamed from: c */
-    private Preferences.InterfaceC2031a f7120c = new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.framework.support.appwidget.AppWidgetManager.1
-        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+    private Preferences.OnPreferenceChangeListener preferenceChangeListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.support.appwidget.AppWidgetManager.1
+        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
         /* renamed from: a */
-        public void mo2553a(PreferencesID preferencesID) {
+        public void onPreferenceChanged(PreferencesID preferencesID) {
             if (preferencesID == PreferencesID.CURRENT_ARTIST_BITMAP_PATH) {
                 LogUtils.debug("AppWidgetManager", "CURRENT_ARTIST_BITMAP_PATH");
-                AppWidgetPreference.m2525a().m2514d(Preferences.m3014a(Player.getInstance().getMediaItem()));
-                AppWidgetProviderBase.m2535b();
+                AppWidgetPreference.getInstance().setCurrentArtistBitmapPath(Preferences.getCurrentArtistBitmapPath(Player.getInstance().getMediaItem()));
+                AppWidgetProviderBase.updateWidgetContent();
             } else if (preferencesID == PreferencesID.PLAY_MODE) {
-                AppWidgetPreference.m2525a().m2524a(Preferences.m2862l());
-                AppWidgetProviderBase.m2535b();
+                AppWidgetPreference.getInstance().setPlayMode(Preferences.getPlayMode());
+                AppWidgetProviderBase.updateWidgetContent();
             } else if (preferencesID == PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED) {
-                AppWidgetPreference.m2525a().m2521a(Preferences.m2838r());
-                AppWidgetProviderBase.m2535b();
+                AppWidgetPreference.getInstance().setShowDesktopLyricEnabled(Preferences.isShowDesktopLyricEnabled());
+                AppWidgetProviderBase.updateWidgetContent();
             }
         }
     };
 
     /* renamed from: a */
-    public static AppWidgetManager m2557a() {
+    public static AppWidgetManager getInstance() {
         synchronized (AppWidgetManager.class) {
-            if (f7118a == null) {
-                f7118a = new AppWidgetManager();
+            if (instance == null) {
+                instance = new AppWidgetManager();
             }
         }
-        return f7118a;
+        return instance;
     }
 
     /* renamed from: b */
-    public void m2555b() {
-        Preferences.m3019a(PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.f7120c);
-        Preferences.m3019a(PreferencesID.PLAY_MODE, this.f7120c);
-        Preferences.m3019a(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.f7120c);
-        this.f7119b = new Monitor();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.f7119b, Monitor.m2552a());
+    public void init() {
+        Preferences.registerPreferenceChangeListener(PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.PLAY_MODE, this.preferenceChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.preferenceChangeListener);
+        this.monitor = new Monitor();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.monitor, Monitor.m2552a());
     }
 
     /* renamed from: c */
-    public void m2554c() {
-        Preferences.m2938b(PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.f7120c);
-        Preferences.m2938b(PreferencesID.PLAY_MODE, this.f7120c);
-        Preferences.m2938b(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.f7120c);
-        AppWidgetProviderBase.m2551a();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(BaseApplication.getApplication(), this.f7119b);
+    public void release() {
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.PLAY_MODE, this.preferenceChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.preferenceChangeListener);
+        AppWidgetProviderBase.updateAllWidgets();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(BaseApplication.getApplication(), this.monitor);
     }
 
     /* renamed from: a */
-    public boolean m2556a(Intent intent) {
+    public boolean handleIntent(Intent intent) {
         if (intent == null) {
             throw new NullPointerException("intent should not be null!");
         }
         String stringExtra = intent.getStringExtra("command");
         if ("switch_play_mode_command".equals(stringExtra)) {
-            Preferences.m3018a(PlayMode.values()[(Preferences.m2862l().ordinal() + 1) % PlayMode.values().length]);
+            Preferences.setPlayMode(PlayMode.values()[(Preferences.getPlayMode().ordinal() + 1) % PlayMode.values().length]);
         } else if (!"switch_desktop_lyric_hide_show_command".equals(stringExtra)) {
             return false;
         } else {
-            Preferences.m2879g(Preferences.m2838r() ? false : true);
+            Preferences.setShowDesktopLyricEnabled(Preferences.isShowDesktopLyricEnabled() ? false : true);
         }
         return true;
     }
@@ -93,31 +93,31 @@ public final class AppWidgetManager {
             String action = intent.getAction();
             LogUtils.debug("AppWidgetManager", action);
             if (Action.PLAY_STATUS_CHANGED.equals(action)) {
-                PlayStatus m2604h = Player.getInstance().m2604h();
-                AppWidgetPreference.m2525a().m2523a(m2604h);
-                AppWidgetProviderBase.m2530b(m2604h);
-                AppWidgetProviderBase.m2538a(m2604h);
+                PlayStatus getPlayStatus = Player.getInstance().getPlayStatus();
+                AppWidgetPreference.getInstance().setPlayStatus(getPlayStatus);
+                AppWidgetProviderBase.updateProgressStatus(getPlayStatus);
+                AppWidgetProviderBase.updatePlayStatus(getPlayStatus);
             } else if (Action.PLAY_MEDIA_CHANGED.equals(action)) {
                 LogUtils.debug("AppWidgetManager", "PLAY_MEDIA_CHANGED");
                 MediaItem m2606g = Player.getInstance().getMediaItem();
-                AppWidgetPreference m2525a = AppWidgetPreference.m2525a();
+                AppWidgetPreference getInstance = AppWidgetPreference.getInstance();
                 if (m2606g != null && !m2606g.isNull()) {
-                    m2525a.m2522a(m2606g.getArtist());
-                    m2525a.m2519b(m2606g.getAlbum());
-                    m2525a.m2516c(m2606g.getTitle());
+                    getInstance.setMediaArtist(m2606g.getArtist());
+                    getInstance.setMediaAlbum(m2606g.getAlbum());
+                    getInstance.setMediaTitle(m2606g.getTitle());
                     try {
-                        AppWidgetProviderBase.m2535b();
+                        AppWidgetProviderBase.updateWidgetContent();
                     } catch (NoClassDefFoundError e) {
                         e.printStackTrace();
                     }
                 }
             } else if (Action.APP_WIDGET_QUERY.equals(action)) {
                 LogUtils.debug("AppWidgetManager", "APP_WIDGET_QUERY");
-                AppWidgetProviderBase.m2535b();
+                AppWidgetProviderBase.updateWidgetContent();
             } else if (Action.APP_WIDGET_ENABLE_CHANGED.equals(action)) {
                 LogUtils.debug("AppWidgetManager", "APP_WIDGET_ENABLE_CHANGED");
-                AppWidgetPreference.m2525a().m2518b(intent.getBooleanExtra("app_widget_enable", false));
-                AppWidgetProviderBase.m2530b(Player.getInstance().m2604h());
+                AppWidgetPreference.getInstance().setAppWidgetEnabled(intent.getBooleanExtra("app_widget_enable", false));
+                AppWidgetProviderBase.updateProgressStatus(Player.getInstance().getPlayStatus());
             }
         }
 

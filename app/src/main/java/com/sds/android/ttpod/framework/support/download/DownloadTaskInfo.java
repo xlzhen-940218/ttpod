@@ -94,7 +94,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mSongType = i;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public Integer getType() {
         return this.mType;
     }
@@ -103,7 +103,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mType = num;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public Long getAddTime() {
         return this.mAddTime;
     }
@@ -112,7 +112,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mAddTime = l;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public Long getFileId() {
         return this.mFileId;
     }
@@ -121,7 +121,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mFileId = l;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public String getFileName() {
         return this.mFileName;
     }
@@ -130,7 +130,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mFileName = str;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public Long getDownloadTime() {
         return this.mDownloadTime;
     }
@@ -139,7 +139,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mDownloadTime = l;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public Long getRespondTime() {
         return this.mRespondTime;
     }
@@ -151,7 +151,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mRespondTime = l;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public Integer getCutOffTimes() {
         return this.mCutOffTimes;
     }
@@ -160,7 +160,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mCutOffTimes = num;
     }
 
-    @Field(m8643a = 4, m8642b = 16777218)
+    @Field(order = 4, version = 16777218)
     public Long getCompleteTime() {
         return this.mCompleteTime;
     }
@@ -169,7 +169,7 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mCompleteTime = l;
     }
 
-    @Field(m8643a = 4, m8642b = 16777217)
+    @Field(order = 4, version = 16777217)
     public String getOrigin() {
         return this.mOrigin;
     }
@@ -210,12 +210,12 @@ public class DownloadTaskInfo extends TaskInfo {
         this.mAudioQuality = str;
     }
 
-    @Field(m8643a = 4, m8642b = 16777222)
+    @Field(order = 4, version = 16777222)
     public String getAudioQuality() {
         return this.mAudioQuality;
     }
 
-    @Field(m8643a = 4, m8642b = 16777221)
+    @Field(order = 4, version = 16777221)
     public String getGroupId() {
         return this.mGroupId;
     }

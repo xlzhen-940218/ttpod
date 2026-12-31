@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class ThemeManagementActivity extends ThemeManagementBaseActivity implements EditModeToggle, ThemeManager.InterfaceC2019b {
+public class ThemeManagementActivity extends ThemeManagementBaseActivity implements EditModeToggle, ThemeManager.OnThemeLoadedListener {
     public static final int FRAGMENT_THEME_CATEGORY = 1;
     public static final int FRAGMENT_THEME_MY = 2;
     public static final int FRAGMENT_THEME_RECOMMEND = 0;
@@ -42,7 +42,7 @@ public class ThemeManagementActivity extends ThemeManagementBaseActivity impleme
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onResume() {
         super.onResume();
-        if (Preferences.m2909bt() + 43200000 < System.currentTimeMillis()) {
+        if (Preferences.getBackgroundMoreCreateTime() + 43200000 < System.currentTimeMillis()) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REQUEST_BACKGROUND_MORE, new Object[0]));
         }
     }
@@ -71,7 +71,7 @@ public class ThemeManagementActivity extends ThemeManagementBaseActivity impleme
     protected void clickStatistic(int i) {
         int i2 = this.mCurrentPage;
         this.mCurrentPage = i;
-        //SUserUtils.m4953a("PAGE_CLICK", SLIST.get(this.mCurrentPage).m5275a(), SLIST.get(i2).m5274b(), SLIST.get(i).m5274b());
+        //SUserUtils.m4953a("PAGE_CLICK", SLIST.get(this.mCurrentPage).getAction(), SLIST.get(i2).getPage(), SLIST.get(i).getPage());
         switch (i) {
             case 0:
                 //ThemeStatistic.m4873s();

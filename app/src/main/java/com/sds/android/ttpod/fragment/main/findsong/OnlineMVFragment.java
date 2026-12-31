@@ -137,7 +137,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
                 Bundle bundle2 = new Bundle(1);
                 bundle2.putInt(DownloadManagerFragment.DOWNLOAD_TYPE, DownloadTaskInfo.TYPE_VIDEO.intValue());
                 OnlineMVFragment.this.launchFragment((BaseFragment) Fragment.instantiate(OnlineMVFragment.this.getActivity(), LocalMVFragment.class.getName(), bundle2));
-                Preferences.m3041T(false);
+                Preferences.setShowMvDownloadHighlight(false);
                 OnlineMVFragment.flushDownloadAction();
 
             }
@@ -165,7 +165,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void flushDownloadAction() {
-        ThemeUtils.m8170a(mDownloadAction, (int) R.string.icon_mv_download, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(mDownloadAction, (int) R.string.icon_mv_download, ThemeElement.TOP_BAR_TEXT);
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment
@@ -189,11 +189,11 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
         MvManager.m5560a(getActivity(), this.mMVPopupDialogCallBack, 0, 1);
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment
@@ -211,9 +211,9 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
     }
 
     protected static void startDownloadMV(String str, String str2, MVOnlineData mVOnlineData) {
-        DownloadTaskInfo m4760a = DownloadUtils.m4760a(str, str2, Long.valueOf(mVOnlineData.getId()), mVOnlineData.getName(), DownloadTaskInfo.TYPE_VIDEO, true, "mv_channel");
-        m4760a.setTag(mVOnlineData);
-        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, m4760a));
+        DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(str, str2, Long.valueOf(mVOnlineData.getId()), mVOnlineData.getName(), DownloadTaskInfo.TYPE_VIDEO, true, "mv_channel");
+        createDownloadTaskInfo.setTag(mVOnlineData);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, createDownloadTaskInfo));
     }
 
     private static void saveDownloadMvThumbnail(Context context, MVOnlineData mVOnlineData) {
@@ -274,7 +274,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
         }
         startDownloadMV(str, replace, mVOnlineData);
         saveDownloadMvThumbnail(context, mVOnlineData);
-        Preferences.m3041T(true);
+        Preferences.setShowMvDownloadHighlight(true);
         flushDownloadAction();
     }
 
@@ -307,7 +307,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
                     }
                 }
             });
-            ThemeManager.m3269a(view, ThemeElement.TILE_BACKGROUND);
+            ThemeManager.applyTheme(view, ThemeElement.TILE_BACKGROUND);
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.AbstractView$OnClickListenerC1592a

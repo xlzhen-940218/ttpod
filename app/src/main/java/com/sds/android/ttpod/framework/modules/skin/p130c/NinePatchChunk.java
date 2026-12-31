@@ -21,7 +21,7 @@ public class NinePatchChunk {
     private int[] f6538d;
 
     /* renamed from: a */
-    private static void m3722a(int[] iArr, ByteBuffer byteBuffer) {
+    private static void readIntArray(int[] iArr, ByteBuffer byteBuffer) {
         int length = iArr.length;
         for (int i = 0; i < length; i++) {
             iArr[i] = byteBuffer.getInt();
@@ -29,19 +29,19 @@ public class NinePatchChunk {
     }
 
     /* renamed from: a */
-    private static void m3724a(int i) {
+    private static void checkDivCount(int i) {
         if (i == 0 || (i & 1) != 0) {
             throw new RuntimeException("invalid nine-patch: " + i);
         }
     }
 
     /* renamed from: a */
-    public Rect m3725a() {
+    public Rect getPadding() {
         return this.f6535a;
     }
 
     /* renamed from: a */
-    public static NinePatchChunk m3723a(byte[] bArr) {
+    public static NinePatchChunk deserialize(byte[] bArr) {
         ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.nativeOrder());
         if (order.get() == 0) {
             return null;
@@ -50,8 +50,8 @@ public class NinePatchChunk {
         ninePatchChunk.f6536b = new int[order.get()];
         ninePatchChunk.f6537c = new int[order.get()];
         ninePatchChunk.f6538d = new int[order.get()];
-        m3724a(ninePatchChunk.f6536b.length);
-        m3724a(ninePatchChunk.f6537c.length);
+        checkDivCount(ninePatchChunk.f6536b.length);
+        checkDivCount(ninePatchChunk.f6537c.length);
         order.getInt();
         order.getInt();
         ninePatchChunk.f6535a.left = order.getInt();
@@ -59,9 +59,9 @@ public class NinePatchChunk {
         ninePatchChunk.f6535a.top = order.getInt();
         ninePatchChunk.f6535a.bottom = order.getInt();
         order.getInt();
-        m3722a(ninePatchChunk.f6536b, order);
-        m3722a(ninePatchChunk.f6537c, order);
-        m3722a(ninePatchChunk.f6538d, order);
+        readIntArray(ninePatchChunk.f6536b, order);
+        readIntArray(ninePatchChunk.f6537c, order);
+        readIntArray(ninePatchChunk.f6538d, order);
         return ninePatchChunk;
     }
 }

@@ -552,7 +552,7 @@ public class EnvironmentUtils {
             InputStream is = null;
             try {
                 is = context.getAssets().open("config");
-                configMaps = XmlUtils.m8332a(is);
+                configMaps = XmlUtils.parseStringMap(is);
                 parseConfigParams();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -694,8 +694,8 @@ public class EnvironmentUtils {
 
         public static void init(Context context) {
             try {
-                OpenUDIDManager.m8571a(context);
-                uuidMaps.put("openudid", OpenUDIDManager.m8572a());
+                OpenUDIDManager.sync(context);
+                uuidMaps.put("openudid", OpenUDIDManager.getOpenUDID());
                 String mac = DeviceConfig.getMacAddress().replaceAll("[-:]", "");
                 uuidMaps.put("hid", SecurityUtils.TEA.encrypt(mac));
                 String id = DeviceConfig.getDeviceId();

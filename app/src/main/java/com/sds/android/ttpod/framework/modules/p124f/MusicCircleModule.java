@@ -36,7 +36,7 @@ import com.sds.android.ttpod.framework.modules.MediaItemListResult;
 import com.sds.android.ttpod.framework.modules.ModuleID;
 import com.sds.android.ttpod.framework.modules.ModuleRequestHelper;
 import com.sds.android.ttpod.framework.modules.ResultConvert;
-import com.sds.android.ttpod.framework.p106a.C1791q;
+import com.sds.android.ttpod.framework.p106a.SensitiveWordUtils;
 import com.sds.android.ttpod.framework.p106a.MediaItemUtils;
 import com.sds.android.ttpod.framework.p106a.OnlineMediaUtils;
 import com.sds.android.ttpod.framework.p106a.Pager;
@@ -69,12 +69,12 @@ public final class MusicCircleModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        this.f6134a = Preferences.m2954aq();
-        Preferences.m3019a(PreferencesID.USER_INFO, new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.framework.modules.f.c.1
-            @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+        this.f6134a = Preferences.getUserInfo();
+        Preferences.registerPreferenceChangeListener(PreferencesID.USER_INFO, new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.modules.f.c.1
+            @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
             /* renamed from: a */
-            public void mo2553a(PreferencesID preferencesID) {
-                MusicCircleModule.this.f6134a = Preferences.m2954aq();
+            public void onPreferenceChanged(PreferencesID preferencesID) {
+                MusicCircleModule.this.f6134a = Preferences.getUserInfo();
             }
         });
     }
@@ -145,51 +145,51 @@ public final class MusicCircleModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static <Result extends BaseResult> Result m4056a(Request<Result> request) {
-        LogUtils.info("MusicCircleModule", "request begin lookNetProblem %s", request.m8532e());
+    public static <Result extends BaseResult> Result executeSyncRequest(Request<Result> request) {
+        LogUtils.info("MusicCircleModule", "request begin lookNetProblem %s", request.getFinalUri());
         Result m8531f = request.execute();
         Object[] objArr = new Object[2];
         objArr[0] = Boolean.valueOf(m8531f != null);
         objArr[1] = Integer.valueOf(m8531f != null ? m8531f.getCode() : 0);
         LogUtils.info("MusicCircleModule", "request end lookNetProblem result not null=%b code=%d", objArr);
         if (!m8531f.isSuccess()) {
-            //ErrorStatistic.m5232g(request.m8532e());
+            //ErrorStatistic.m5232g(request.getFinalUri());
         }
         return m8531f;
     }
 
     public void requestRecommendPostPosts(Integer num, Integer num2) {
-        ModuleRequestHelper.execute(MusicCircleRecommendAPI.m8879a(num.intValue(), num2.intValue()), CommandID.UPDATE_PRIVATE_CUSTOM_POSTS, id(), null);
+        ModuleRequestHelper.execute(MusicCircleRecommendAPI.getMoreRecommends(num.intValue(), num2.intValue()), CommandID.UPDATE_PRIVATE_CUSTOM_POSTS, id(), null);
     }
 
     public void requestMusicPosterList() {
-        ModuleRequestHelper.execute(MusicCircleRecommendAPI.m8880a(), CommandID.UPDATE_MUSIC_POSTER_LIST, ModuleID.MUSIC_CIRCLE, null);
+        ModuleRequestHelper.execute(MusicCircleRecommendAPI.getPosters(), CommandID.UPDATE_MUSIC_POSTER_LIST, ModuleID.MUSIC_CIRCLE, null);
     }
 
     public void requestNewSongPublishList() {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.12
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_NEW_SONG_PUBLISH_LIST, ((CircleFirstPublishListResult) MusicCircleModule.m4056a(MusicCircleRecommendAPI.m8878b())).getDataList()), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_NEW_SONG_PUBLISH_LIST, ((CircleFirstPublishListResult) MusicCircleModule.executeSyncRequest(MusicCircleRecommendAPI.getFirstPublishNewSongs())).getDataList()), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
 
     public void requestMoreNewSongPublishList(Integer num, Integer num2) {
-        ModuleRequestHelper.execute(MusicCircleRecommendAPI.m8877b(num.intValue(), num2.intValue()), CommandID.UPDATE_MORE_NEW_SONG_PUBLISH_LIST, id(), null);
+        ModuleRequestHelper.execute(MusicCircleRecommendAPI.getFirstPublishNewSongsMore(num.intValue(), num2.intValue()), CommandID.UPDATE_MORE_NEW_SONG_PUBLISH_LIST, id(), null);
     }
 
     public void requestNewSongCategoryPublishList() {
-        ModuleRequestHelper.execute(MusicCircleRecommendAPI.m8876c(), CommandID.UPDATE_NEW_SONG_CATEGORY_PUBLISH_LIST, id(), null);
+        ModuleRequestHelper.execute(MusicCircleRecommendAPI.getFirstPublishNewSongCategories(), CommandID.UPDATE_NEW_SONG_CATEGORY_PUBLISH_LIST, id(), null);
     }
 
     public void requestNewAlbumPublishList(Integer num, Integer num2) {
-        ModuleRequestHelper.execute(MusicCircleRecommendAPI.m8875c(num.intValue(), num2.intValue()), CommandID.UPDATE_NEW_ALBUM_PUBLISH_LIST, id(), null);
+        ModuleRequestHelper.execute(MusicCircleRecommendAPI.getFirstPublishNewAlbums(num.intValue(), num2.intValue()), CommandID.UPDATE_NEW_ALBUM_PUBLISH_LIST, id(), null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: f */
-    public String m4045f() {
+    public String getAccessToken() {
         return this.f6134a == null ? "" : this.f6134a.getAccessToken();
     }
 
@@ -197,7 +197,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.23
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SHAKE_RESULT, MusicCircleModule.m4056a(ShakeAPI.m8831a(MusicCircleModule.this.m4045f(), f.floatValue(), f2.floatValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SHAKE_RESULT, MusicCircleModule.executeSyncRequest(ShakeAPI.shakeAroundUsers(MusicCircleModule.this.getAccessToken(), f.floatValue(), f2.floatValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -206,7 +206,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.34
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_ALIKE_USER_LIST, MusicCircleModule.m4056a(UserSystemAPI.m8940e(MusicCircleModule.this.m4045f())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ALIKE_USER_LIST, MusicCircleModule.executeSyncRequest(UserSystemAPI.getAlikeUsers(MusicCircleModule.this.getAccessToken())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -215,7 +215,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.42
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_STAR_USER_LIST_BY_RANK, MusicCircleModule.m4056a(CelebriteAPI.m8931b(num.intValue(), num2.intValue(), num3.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_STAR_USER_LIST_BY_RANK, MusicCircleModule.executeSyncRequest(CelebriteAPI.getCelebrities(num.intValue(), num2.intValue(), num3.intValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -224,7 +224,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.43
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_STAR_CATEGORIES_LIST, MusicCircleModule.m4056a(CelebriteAPI.m8933a()), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_STAR_CATEGORIES_LIST, MusicCircleModule.executeSyncRequest(CelebriteAPI.getStarCategories()), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -233,7 +233,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.44
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_STAR_USER_lIST_BY_CATEGORY, MusicCircleModule.m4056a(CelebriteAPI.m8932a(num.intValue(), num2.intValue(), num3.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_STAR_USER_lIST_BY_CATEGORY, MusicCircleModule.executeSyncRequest(CelebriteAPI.getCategoryUsers(num.intValue(), num2.intValue(), num3.intValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -242,7 +242,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.45
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SEARCH_RESULT, MusicCircleModule.m4056a(UserSystemAPI.m8947b(MusicCircleModule.this.m4045f(), str)), str2), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SEARCH_RESULT, MusicCircleModule.executeSyncRequest(UserSystemAPI.searchUsers(MusicCircleModule.this.getAccessToken(), str)), str2), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -251,7 +251,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.46
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FOLLOW_FRIEND, FollowManager.m4064a().m4063a(l.longValue()), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FOLLOW_FRIEND, FollowManager.getInstance().followUser(l.longValue()), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -260,7 +260,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.2
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_UNFOLLOW_FRIEND, FollowManager.m4064a().m4061b(l.longValue()), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_UNFOLLOW_FRIEND, FollowManager.getInstance().unfollowUser(l.longValue()), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -272,23 +272,23 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.3
             @Override // java.lang.Runnable
             public void run() {
-                FollowManager.m4064a().m4062a(new FollowManager.InterfaceC1901a() { // from class: com.sds.android.ttpod.framework.modules.f.c.3.1
-                    @Override // com.sds.android.ttpod.framework.modules.p124f.FollowManager.InterfaceC1901a
+                FollowManager.getInstance().syncFollowings(new FollowManager.OnSyncFollowListener() { // from class: com.sds.android.ttpod.framework.modules.f.c.3.1
+                    @Override // com.sds.android.ttpod.framework.modules.p124f.FollowManager.OnSyncFollowListener
                     /* renamed from: a */
-                    public void mo4041a() {
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SYNC_FOLLOWING_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
+                    public void onSyncFollowFinished() {
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SYNC_FOLLOWING_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
                     }
                 });
             }
         });
-        return Boolean.valueOf(FollowManager.m4064a().m4060c(l.longValue()));
+        return Boolean.valueOf(FollowManager.getInstance().isFollowing(l.longValue()));
     }
 
     public void requestFollowingFriendIds(final Long l, final String str) {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.4
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FOLLOWING_FRIEND_ID_LIST, MusicCircleModule.m4056a(FriendsAPI.m8893a(l.longValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FOLLOWING_FRIEND_ID_LIST, MusicCircleModule.executeSyncRequest(FriendsAPI.getFollowingIds(l.longValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -297,7 +297,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.5
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FOLLOWING_FRIEND_LIST, MusicCircleModule.m4056a(FriendsAPI.m8892a(l.longValue(), num.intValue(), num2.intValue(), l2.longValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FOLLOWING_FRIEND_LIST, MusicCircleModule.executeSyncRequest(FriendsAPI.getFollowings(l.longValue(), num.intValue(), num2.intValue(), l2.longValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -306,7 +306,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.6
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FOLLOWER_FRIENDS, MusicCircleModule.m4056a(FriendsAPI.m8889b(l.longValue(), num.intValue(), num2.intValue(), l2.longValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FOLLOWER_FRIENDS, MusicCircleModule.executeSyncRequest(FriendsAPI.getFollowers(l.longValue(), num.intValue(), num2.intValue(), l2.longValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -315,7 +315,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.7
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FOLLOWER_FRIEND_LIST_BY_IDS, MusicCircleModule.m4056a(FriendsAPI.m8890a(collection)), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FOLLOWER_FRIEND_LIST_BY_IDS, MusicCircleModule.executeSyncRequest(FriendsAPI.getFriendsInfo(collection)), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -324,30 +324,30 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.8
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SYSTEM_NOTICE_LIST, MusicCircleModule.m4056a(NoticeAPI.m8871a(MusicCircleModule.this.m4045f(), l.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SYSTEM_NOTICE_LIST, MusicCircleModule.executeSyncRequest(NoticeAPI.getSystemMessages(MusicCircleModule.this.getAccessToken(), l.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
 
     public void requestRePostNotices(Integer num, Integer num2, String str) {
-        m4052a(NoticeType.REPOST, num, num2, str);
+        requestNoticesAsync(NoticeType.REPOST, num, num2, str);
     }
 
     public void requestCommentNotices(Integer num, Integer num2, String str) {
-        m4052a(NoticeType.COMMENT, num, num2, str);
+        requestNoticesAsync(NoticeType.COMMENT, num, num2, str);
     }
 
     /* renamed from: a */
-    private void m4052a(final NoticeType noticeType, final Integer num, final Integer num2, final String str) {
+    private void requestNoticesAsync(final NoticeType noticeType, final Integer num, final Integer num2, final String str) {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.9
             @Override // java.lang.Runnable
             public void run() {
                 switch (noticeType) {
                     case COMMENT:
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_COMMENT_NOTICE_LIST, MusicCircleModule.m4056a(NoticeAPI.m8872a(MusicCircleModule.this.m4045f(), NoticeType.COMMENT.value(), num.intValue(), num2.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_COMMENT_NOTICE_LIST, MusicCircleModule.executeSyncRequest(NoticeAPI.getNotices(MusicCircleModule.this.getAccessToken(), NoticeType.COMMENT.value(), num.intValue(), num2.intValue())), str), ModuleID.MUSIC_CIRCLE);
                         return;
                     case REPOST:
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_REPOST_NOTICE_LIST, MusicCircleModule.m4056a(NoticeAPI.m8872a(MusicCircleModule.this.m4045f(), NoticeType.REPOST.value(), num.intValue(), num2.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_REPOST_NOTICE_LIST, MusicCircleModule.executeSyncRequest(NoticeAPI.getNotices(MusicCircleModule.this.getAccessToken(), NoticeType.REPOST.value(), num.intValue(), num2.intValue())), str), ModuleID.MUSIC_CIRCLE);
                         return;
                     default:
                         return;
@@ -360,7 +360,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.10
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_NEW_FOLLOWER_NOTICE_LIST, MusicCircleModule.m4056a(NoticeAPI.m8869b(MusicCircleModule.this.m4045f())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_NEW_FOLLOWER_NOTICE_LIST, MusicCircleModule.executeSyncRequest(NoticeAPI.getNewFollowers(MusicCircleModule.this.getAccessToken())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -369,7 +369,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.11
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_PRIVATE_MESSAGE_LIST, MusicCircleModule.m4056a(PrivateMessageAPI.m8841a(MusicCircleModule.this.m4045f(), l.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PRIVATE_MESSAGE_LIST, MusicCircleModule.executeSyncRequest(PrivateMessageAPI.getMessageList(MusicCircleModule.this.getAccessToken(), l.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -378,7 +378,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.13
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_PRIVATE_MESSAGE_CONTEXT_LIST, MusicCircleModule.m4056a(PrivateMessageAPI.m8840a(MusicCircleModule.this.m4045f(), l.longValue(), l2.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PRIVATE_MESSAGE_CONTEXT_LIST, MusicCircleModule.executeSyncRequest(PrivateMessageAPI.getPrivateMessages(MusicCircleModule.this.getAccessToken(), l.longValue(), l2.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -387,7 +387,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.14
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_DELETE_PRIVATE_MESSAGE, MusicCircleModule.m4056a(PrivateMessageAPI.m8838a(MusicCircleModule.this.m4045f(), str)), str2), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_DELETE_PRIVATE_MESSAGE, MusicCircleModule.executeSyncRequest(PrivateMessageAPI.deletePrivateMessage(MusicCircleModule.this.getAccessToken(), str)), str2), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -396,7 +396,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.15
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SEND_PRIVATE_MESSAGE, MusicCircleModule.m4056a(PrivateMessageAPI.m8839a(MusicCircleModule.this.m4045f(), l.longValue(), str)), str2), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SEND_PRIVATE_MESSAGE, MusicCircleModule.executeSyncRequest(PrivateMessageAPI.sendPrivateMessage(MusicCircleModule.this.getAccessToken(), l.longValue(), str)), str2), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -405,7 +405,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.16
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_DELETE_PRIVATE_MESSAGE_LIST, MusicCircleModule.m4056a(PrivateMessageAPI.m8842a(MusicCircleModule.this.m4045f(), l.longValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_DELETE_PRIVATE_MESSAGE_LIST, MusicCircleModule.executeSyncRequest(PrivateMessageAPI.deleteMessageList(MusicCircleModule.this.getAccessToken(), l.longValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -415,13 +415,13 @@ public final class MusicCircleModule extends BaseModule {
         if (trim.length() == 0) {
             return new CommonResult(ErrCode.ErrArgument, "请输入有效评论");
         }
-        if (C1791q.m4653a(sContext).m4652a(trim)) {
+        if (SensitiveWordUtils.getInstance(sContext).containsSensitiveWord(trim)) {
             return new CommonResult(ErrCode.ErrArgument, "内容含有敏感词，提交失败");
         }
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.17
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_COMMENT_POSTED, MusicCircleModule.m4056a(PostAPI.m8849a(MusicCircleModule.this.m4045f(), l.longValue(), str, l2.longValue(), l3.longValue())), str2), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_COMMENT_POSTED, MusicCircleModule.executeSyncRequest(PostAPI.comment(MusicCircleModule.this.getAccessToken(), l.longValue(), str, l2.longValue(), l3.longValue())), str2), ModuleID.MUSIC_CIRCLE);
             }
         });
         return new CommonResult(ErrCode.ErrNone, "Success");
@@ -431,7 +431,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.18
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_COMMENT_DELETED, MusicCircleModule.m4056a(PostAPI.m8851a(MusicCircleModule.this.m4045f(), l.longValue(), comment.getId())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_COMMENT_DELETED, MusicCircleModule.executeSyncRequest(PostAPI.deleteComment(MusicCircleModule.this.getAccessToken(), l.longValue(), comment.getId())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -440,7 +440,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.19
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_RE_POSTED, MusicCircleModule.m4056a(PostAPI.m8850a(MusicCircleModule.this.m4045f(), l.longValue(), l2.longValue(), str)), str2), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_RE_POSTED, MusicCircleModule.executeSyncRequest(PostAPI.repost(MusicCircleModule.this.getAccessToken(), l.longValue(), l2.longValue(), str)), str2), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -449,7 +449,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.20
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_USER_POST_ID_LIST, MusicCircleModule.m4056a(PostAPI.m8843b(MusicCircleModule.this.m4045f(), l.longValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_USER_POST_ID_LIST, MusicCircleModule.executeSyncRequest(PostAPI.getUserPublishIds(MusicCircleModule.this.getAccessToken(), l.longValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -458,7 +458,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.21
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_TIMELINE_USER_POST_IDS, MusicCircleModule.m4056a(PostAPI.m8844b(MusicCircleModule.this.m4045f())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_TIMELINE_USER_POST_IDS, MusicCircleModule.executeSyncRequest(PostAPI.getUserTimelineIds(MusicCircleModule.this.getAccessToken())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -467,7 +467,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.22
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_COMMENT_ID_LIST_BY_POST_ID, MusicCircleModule.m4056a(PostAPI.m8852a("", l.longValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_COMMENT_ID_LIST_BY_POST_ID, MusicCircleModule.executeSyncRequest(PostAPI.getCommentIds("", l.longValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -476,26 +476,26 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.24
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_COMMENT_INFO_LIST_BY_ID_LIST, MusicCircleModule.m4056a(PostAPI.m8848a(MusicCircleModule.this.m4045f(), collection)), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_COMMENT_INFO_LIST_BY_ID_LIST, MusicCircleModule.executeSyncRequest(PostAPI.getComments(MusicCircleModule.this.getAccessToken(), collection)), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
 
     public void requestPostSongByIds(List<Long> list, String str) {
-        if (Preferences.m2997aJ()) {
-            ModuleRequestHelper.execute(OnlineMediaItemAPI.m8864b(list), CommandID.UPDATE_POST_SONG_BY_IDS, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.f.c.25
+        if (Preferences.isSearchRestricted()) {
+            ModuleRequestHelper.execute(OnlineMediaItemAPI.getDownWhiteSongs(list), CommandID.UPDATE_POST_SONG_BY_IDS, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.f.c.25
                 @Override // com.sds.android.ttpod.framework.modules.ResultConvert
                 /* renamed from: a  reason: avoid collision after fix types in other method */
-                public MediaItemListResult mo4042a(OnlineMediaItemsResult onlineMediaItemsResult) {
-                    return MusicCircleModule.this.m4057a(onlineMediaItemsResult);
+                public MediaItemListResult convertResult(OnlineMediaItemsResult onlineMediaItemsResult) {
+                    return MusicCircleModule.this.toMediaItemListResult(onlineMediaItemsResult);
                 }
             }, str);
         } else {
-            ModuleRequestHelper.execute(OnlineMediaItemAPI.m8867a(list), CommandID.UPDATE_POST_SONG_BY_IDS, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.f.c.26
+            ModuleRequestHelper.execute(OnlineMediaItemAPI.getDownloadSongs(list), CommandID.UPDATE_POST_SONG_BY_IDS, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.f.c.26
                 @Override // com.sds.android.ttpod.framework.modules.ResultConvert
                 /* renamed from: a  reason: avoid collision after fix types in other method */
-                public MediaItemListResult mo4042a(OnlineMediaItemsResult onlineMediaItemsResult) {
-                    return MusicCircleModule.this.m4057a(onlineMediaItemsResult);
+                public MediaItemListResult convertResult(OnlineMediaItemsResult onlineMediaItemsResult) {
+                    return MusicCircleModule.this.toMediaItemListResult(onlineMediaItemsResult);
                 }
             }, str);
         }
@@ -503,11 +503,11 @@ public final class MusicCircleModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public MediaItemListResult m4057a(OnlineMediaItemsResult onlineMediaItemsResult) {
+    public MediaItemListResult toMediaItemListResult(OnlineMediaItemsResult onlineMediaItemsResult) {
         MediaItemListResult mediaItemListResult = new MediaItemListResult();
         if (onlineMediaItemsResult != null) {
-            mediaItemListResult.m4515a(m4051a(onlineMediaItemsResult.getDataList()));
-            mediaItemListResult.m4516a(onlineMediaItemsResult.getExtra());
+            mediaItemListResult.setDataList(convertToMediaItems(onlineMediaItemsResult.getDataList()));
+            mediaItemListResult.setExtra(onlineMediaItemsResult.getExtra());
             mediaItemListResult.setCode(onlineMediaItemsResult.getCode());
             mediaItemListResult.setMessage(onlineMediaItemsResult.getMessage());
         }
@@ -515,7 +515,7 @@ public final class MusicCircleModule extends BaseModule {
     }
 
     /* renamed from: a */
-    private ArrayList m4051a(ArrayList arrayList) {
+    private ArrayList convertToMediaItems(ArrayList arrayList) {
         ArrayList arrayList2 = new ArrayList();
         if (arrayList == null) {
             return arrayList2;
@@ -524,34 +524,34 @@ public final class MusicCircleModule extends BaseModule {
         while (it.hasNext()) {
             Object next = it.next();
             if (next instanceof OnlineMediaItem) {
-                arrayList2.add(MediaItemUtils.m4716a((OnlineMediaItem) next));
+                arrayList2.add(MediaItemUtils.fromOnlineMediaItem((OnlineMediaItem) next));
             }
         }
         return arrayList2;
     }
 
     public void requestPostDetailById(Collection collection, String str) {
-        ModuleRequestHelper.execute(PostAPI.m8847a(collection), CommandID.UPDATE_POST_DETAIL_BY_ID, id(), null, str);
+        ModuleRequestHelper.execute(PostAPI.getUserTimeline(collection), CommandID.UPDATE_POST_DETAIL_BY_ID, id(), null, str);
     }
 
     public void requestPostInfosById(final Collection collection, final String str) {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.27
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_POST_INFO_LIST_BY_ID, (PostResult) MusicCircleModule.m4056a(PostAPI.m8847a(collection)), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_POST_INFO_LIST_BY_ID, (PostResult) MusicCircleModule.executeSyncRequest(PostAPI.getUserTimeline(collection)), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
 
     public void requestCelebrityPosts(Long l) {
-        ModuleRequestHelper.execute(PostAPI.m8855a(l.longValue()), CommandID.UPDATE_DISCOVERY_POST_INFO_LIST_BY_ID, id(), null);
+        ModuleRequestHelper.execute(PostAPI.getCelebrities(l.longValue()), CommandID.UPDATE_DISCOVERY_POST_INFO_LIST_BY_ID, id(), null);
     }
 
     public void requestRecommendCelebratePostIds(final String str) {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.28
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_RECOMMEND_CELEBRATE_POST_ID_LIST, MusicCircleModule.m4056a(PostAPI.m8856a()), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_RECOMMEND_CELEBRATE_POST_ID_LIST, MusicCircleModule.executeSyncRequest(PostAPI.getRecommendIds()), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -560,7 +560,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.29
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FIRST_PUBLISH_CELEBRATE_POST_ID_LIST, MusicCircleModule.m4056a(PostAPI.m8846b()), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FIRST_PUBLISH_CELEBRATE_POST_ID_LIST, MusicCircleModule.executeSyncRequest(PostAPI.getFirstPublishIds()), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -569,7 +569,7 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.30
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_NOTICE_DELETED, MusicCircleModule.m4056a(NoticeAPI.m8870a(MusicCircleModule.this.m4045f(), notice.getNoticeId())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_NOTICE_DELETED, MusicCircleModule.executeSyncRequest(NoticeAPI.deleteNotice(MusicCircleModule.this.getAccessToken(), notice.getNoticeId())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
@@ -579,8 +579,8 @@ public final class MusicCircleModule extends BaseModule {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.31
                 @Override // java.lang.Runnable
                 public void run() {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_ADD_FAVORITE_POSTS, FavoritePostManager.m4070a().m4067a(list, MusicCircleModule.this.f6134a.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
-                    PostResult postResult = (PostResult) MusicCircleModule.m4056a(PostAPI.m8847a(list));
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ADD_FAVORITE_POSTS, FavoritePostManager.getInstance().addFavoritePosts(list, MusicCircleModule.this.f6134a.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
+                    PostResult postResult = (PostResult) MusicCircleModule.executeSyncRequest(PostAPI.getUserTimeline(list));
                     if (postResult.getDataList().size() > 0) {
                         Iterator<Post> it = postResult.getDataList().iterator();
                         while (it.hasNext()) {
@@ -597,7 +597,7 @@ public final class MusicCircleModule extends BaseModule {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.32
                 @Override // java.lang.Runnable
                 public void run() {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_REMOVE_FAVORITE_POSTS, FavoritePostManager.m4070a().m4065b(list, MusicCircleModule.this.f6134a.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_REMOVE_FAVORITE_POSTS, FavoritePostManager.getInstance().cancelFavoritePosts(list, MusicCircleModule.this.f6134a.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
                     String buildMusicCircleFavGroupIDPrefix = MediaStorage.buildMusicCircleFavGroupIDPrefix();
                     Iterator it = list.iterator();
                     while (it.hasNext()) {
@@ -618,31 +618,31 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.33
             @Override // java.lang.Runnable
             public void run() {
-                FavoritePostManager.m4070a().m4068a(new FavoritePostManager.InterfaceC1900a() { // from class: com.sds.android.ttpod.framework.modules.f.c.33.1
-                    @Override // com.sds.android.ttpod.framework.modules.p124f.FavoritePostManager.InterfaceC1900a
+                FavoritePostManager.getInstance().syncFavoritePosts(new FavoritePostManager.OnSyncFavoritePostListener() { // from class: com.sds.android.ttpod.framework.modules.f.c.33.1
+                    @Override // com.sds.android.ttpod.framework.modules.p124f.FavoritePostManager.OnSyncFavoritePostListener
                     /* renamed from: a */
-                    public void mo4040a() {
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SYNC_FAVORITE_POST_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
+                    public void onSyncFavoritePostFinished() {
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SYNC_FAVORITE_POST_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
                     }
                 }, MusicCircleModule.this.f6134a.getAccessToken());
             }
         });
-        return Boolean.valueOf(FavoritePostManager.m4070a().m4066b(l.longValue()));
+        return Boolean.valueOf(FavoritePostManager.getInstance().isPostFavorited(l.longValue()));
     }
 
     public void requestFavoriteSongListPosts() {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.35
             @Override // java.lang.Runnable
             public void run() {
-                ArrayList<MessageCollectItem> dataList = ((MessageCollectListResult) MusicCircleModule.m4056a(MessageCollectAPI.m8883a(MusicCircleModule.this.m4045f()))).getDataList();
+                ArrayList<MessageCollectItem> dataList = ((MessageCollectListResult) MusicCircleModule.executeSyncRequest(MessageCollectAPI.getCollectMessageIds(MusicCircleModule.this.getAccessToken()))).getDataList();
                 ArrayList arrayList = new ArrayList();
                 if (!dataList.isEmpty()) {
-                    List m4667a = Pager.m4667a(dataList, 20);
+                    List partitionList = Pager.partitionList(dataList, 20);
                     Pager pager = new Pager();
-                    pager.m4665b(m4667a.size());
-                    pager.m4668a(0);
-                    pager.m4663c(0);
-                    for (Object messageCollectItem : (List) m4667a.get(pager.m4669a())) {
+                    pager.setTotalPages(partitionList.size());
+                    pager.setStartPage(0);
+                    pager.setCurrentPage(0);
+                    for (Object messageCollectItem : (List) partitionList.get(pager.getCurrentPage())) {
                         arrayList.add(Long.valueOf(((MessageCollectItem)messageCollectItem).getId()));
                     }
                 }
@@ -655,44 +655,44 @@ public final class MusicCircleModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.36
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_FAVORITE_COLLECT_LIST, MusicCircleModule.m4056a(MessageCollectAPI.m8883a(MusicCircleModule.this.m4045f())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_FAVORITE_COLLECT_LIST, MusicCircleModule.executeSyncRequest(MessageCollectAPI.getCollectMessageIds(MusicCircleModule.this.getAccessToken())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
 
     public void requestPostsByCategoryId(final Long l, final Integer num, final String str) {
-        DebugUtils.m8426a(l, "timestamp not null");
+        DebugUtils.assertNotNull(l, "timestamp not null");
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.37
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_POSTS_BY_CATEGORY_ID, MusicCircleModule.m4056a(PostAPI.m8854a(l.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_POSTS_BY_CATEGORY_ID, MusicCircleModule.executeSyncRequest(PostAPI.getCelebritiesByCategory(l.longValue(), num.intValue())), str), ModuleID.MUSIC_CIRCLE);
             }
         });
     }
 
     public void setLoginUid(Long l) {
-        FollowManager.m4064a().m4059d(l.longValue());
-        FavoritePostManager.m4070a().m4069a(l.longValue());
+        FollowManager.getInstance().setCurrentUserId(l.longValue());
+        FavoritePostManager.getInstance().setCurrentUserId(l.longValue());
     }
 
     public void changePostReplyCount(Post post) {
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_POST_REPLY_COUNT, post), ModuleID.MUSIC_CIRCLE);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_POST_REPLY_COUNT, post), ModuleID.MUSIC_CIRCLE);
     }
 
     public void changePostRepostCount(Post post) {
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_POST_REPOST_COUNT, post), ModuleID.MUSIC_CIRCLE);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_POST_REPOST_COUNT, post), ModuleID.MUSIC_CIRCLE);
     }
 
     public void addPostToMediaGroup(final Post post) {
         final String buildMusicCircleFavGroupID = MediaStorage.buildMusicCircleFavGroupID(post.getPostId());
-        OnlineMediaUtils.m4672b(OnlineMediaUtils.m4676a(PostUtils.m4027b(post)), new OnlineMediaUtils.InterfaceC1790a<List<MediaItem>>() { // from class: com.sds.android.ttpod.framework.modules.f.c.38
-            @Override // com.sds.android.ttpod.framework.p106a.OnlineMediaUtils.InterfaceC1790a
+        OnlineMediaUtils.loadMediaItemsWithWifiCheck(OnlineMediaUtils.extractSongIds(PostUtils.extractMediaItems(post)), new OnlineMediaUtils.OnLoadMediaItemsListener<List<MediaItem>>() { // from class: com.sds.android.ttpod.framework.modules.f.c.38
+            @Override // com.sds.android.ttpod.framework.p106a.OnlineMediaUtils.OnLoadMediaItemsListener
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo4039a(List<MediaItem> list) {
+            public void onLoaded(List<MediaItem> list) {
                 if (!list.isEmpty()) {
                     MediaStorage.insertGroup(MusicCircleModule.sContext, post.getSongListName(), buildMusicCircleFavGroupID, GroupType.CUSTOM_ONLINE);
                     MediaStorage.insertMediaItems(MusicCircleModule.sContext, buildMusicCircleFavGroupID, list);
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.ADD_POST_TO_MEDIA_GROUP_FINISHED, buildMusicCircleFavGroupID), ModuleID.MUSIC_CIRCLE);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.ADD_POST_TO_MEDIA_GROUP_FINISHED, buildMusicCircleFavGroupID), ModuleID.MUSIC_CIRCLE);
                 }
             }
         });
@@ -702,15 +702,15 @@ public final class MusicCircleModule extends BaseModule {
         if (list == null) {
             throw new IllegalArgumentException("postList should not be null");
         }
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<List<Post>, Boolean>(list) { // from class: com.sds.android.ttpod.framework.modules.f.c.39
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<List<Post>, Boolean>(list) { // from class: com.sds.android.ttpod.framework.modules.f.c.39
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public Boolean inBackground(List<Post> list2) {
-                if (Preferences.m2997aJ()) {
-                    m4031c(list2);
+                if (Preferences.isSearchRestricted()) {
+                    markPostFollowStates(list2);
                 } else {
-                    m4032b(list2);
+                    markPostFavoriteStates(list2);
                 }
                 return true;
             }
@@ -719,42 +719,42 @@ public final class MusicCircleModule extends BaseModule {
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a */
             public void postExecute(Boolean bool) {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.ADD_POSTS_TO_MEDIA_GROUP_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.ADD_POSTS_TO_MEDIA_GROUP_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
             }
 
             /* renamed from: b */
-            private void m4032b(List<Post> list2) {
+            private void markPostFavoriteStates(List<Post> list2) {
                 for (Post post : list2) {
-                    m4034a(post.getSongListName(), MediaStorage.buildMusicCircleFavGroupID(post.getPostId()), m4036a(OnlineMediaItemAPI.m8867a(m4037a(post)).execute()));
+                    playPostMediaItems(post.getSongListName(), MediaStorage.buildMusicCircleFavGroupID(post.getPostId()), convertResultToMediaItems(OnlineMediaItemAPI.getDownloadSongs(extractPostSongIds(post)).execute()));
                 }
             }
 
             /* renamed from: c */
-            private void m4031c(List<Post> list2) {
+            private void markPostFollowStates(List<Post> list2) {
                 for (Post post : list2) {
-                    m4034a(post.getSongListName(), MediaStorage.buildMusicCircleFavGroupID(post.getPostId()), m4036a(OnlineMediaItemAPI.m8864b(m4037a(post)).execute()));
+                    playPostMediaItems(post.getSongListName(), MediaStorage.buildMusicCircleFavGroupID(post.getPostId()), convertResultToMediaItems(OnlineMediaItemAPI.getDownWhiteSongs(extractPostSongIds(post)).execute()));
                 }
             }
 
             /* renamed from: a */
-            private List<Long> m4037a(Post post) {
-                return OnlineMediaUtils.m4676a(PostUtils.m4027b(post));
+            private List<Long> extractPostSongIds(Post post) {
+                return OnlineMediaUtils.extractSongIds(PostUtils.extractMediaItems(post));
             }
 
             /* renamed from: a */
-            private List<MediaItem> m4036a(OnlineMediaItemsResult onlineMediaItemsResult) {
+            private List<MediaItem> convertResultToMediaItems(OnlineMediaItemsResult onlineMediaItemsResult) {
                 ArrayList<OnlineMediaItem> dataList = onlineMediaItemsResult.getDataList();
                 ArrayList arrayList = new ArrayList();
                 for (OnlineMediaItem onlineMediaItem : dataList) {
                     if (onlineMediaItem != null) {
-                        arrayList.add(MediaItemUtils.m4716a(onlineMediaItem));
+                        arrayList.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
                     }
                 }
                 return arrayList;
             }
 
             /* renamed from: a */
-            private void m4034a(String str, String str2, List<MediaItem> list2) {
+            private void playPostMediaItems(String str, String str2, List<MediaItem> list2) {
                 if (!list2.isEmpty()) {
                     MediaStorage.insertGroup(MusicCircleModule.sContext, str, str2, GroupType.CUSTOM_ONLINE);
                     MediaStorage.insertMediaItems(MusicCircleModule.sContext, str2, list2);
@@ -768,7 +768,7 @@ public final class MusicCircleModule extends BaseModule {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.40
                 @Override // java.lang.Runnable
                 public void run() {
-                    PostAPI.m8845b(l.longValue()).execute();
+                    PostAPI.addListener(l.longValue()).execute();
                 }
             });
         }

@@ -120,11 +120,11 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
             str3 = ((Object) TTTextUtils.validateString(BaseApplication.getApplication(), str)) + " - " + ((Object) TTTextUtils.validateString(BaseApplication.getApplication(), str3));
         }
         this.f3650c.setText(str3);
-        MediaItem m2454v = this.mSupport.m2454v();
-        if (m2454v != null && !m2454v.isNull()) {
-            this.mSongDuration = m2454v.getDuration().intValue();
+        MediaItem getCurrentMediaItem = this.mSupport.getCurrentMediaItem();
+        if (getCurrentMediaItem != null && !getCurrentMediaItem.isNull()) {
+            this.mSongDuration = getCurrentMediaItem.getDuration().intValue();
         }
-        m7145a(0, this.mSongDuration, this.mSupport.m2464l());
+        m7145a(0, this.mSongDuration, this.mSupport.getBufferPercent());
     }
 
     /* renamed from: a */
@@ -199,19 +199,19 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void updatePlayTime() {
-        m7145a(this.mSupport.m2465k().intValue(), this.mSongDuration, this.mSupport.m2464l());
+        m7145a(this.mSupport.getPlayPosition().intValue(), this.mSongDuration, this.mSupport.getBufferPercent());
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void registerPreferenceListener() {
-        Preferences.m3023a(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
-        Preferences.m3023a(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void unRegisterPreferenceListener() {
-        Preferences.m2940b(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
-        Preferences.m2940b(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
     }
 
     /* renamed from: a */
@@ -231,8 +231,8 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
             } else {
                 this.f3653f.setImageResource(R.drawable.img_appwidget_play_next);
             }
-            setMiniLyricButton(Preferences.m2838r());
-            setPlayStateBackground(this.mSupport.m2463m());
+            setMiniLyricButton(Preferences.isShowDesktopLyricEnabled());
+            setPlayStateBackground(this.mSupport.getPlayStatus());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -240,8 +240,8 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
 
     /* renamed from: b */
     private void m7144b() {
-        setMiniLyricButton(Preferences.m2838r());
-        setPlayStateBackground(this.mSupport.m2463m());
+        setMiniLyricButton(Preferences.isShowDesktopLyricEnabled());
+        setPlayStateBackground(this.mSupport.getPlayStatus());
         this.f3651d.setImageResource(R.drawable.img_appwidget_play_prev);
         this.f3653f.setImageResource(R.drawable.img_appwidget_play_next);
     }

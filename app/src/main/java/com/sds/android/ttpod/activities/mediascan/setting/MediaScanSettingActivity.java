@@ -28,13 +28,13 @@ public class MediaScanSettingActivity extends SlidingClosableActivity {
         public void mo5409a(ActionItem actionItem, int i) {
             switch (actionItem.m7005e()) {
                 case 0:
-                    Preferences.m2899c(((Checkable) actionItem).isChecked());
+                    Preferences.setMediaScanExcludeDurationLessThan60(((Checkable) actionItem).isChecked());
                     return;
                 case 1:
-                    Preferences.m2893d(((Checkable) actionItem).isChecked());
+                    Preferences.setMediaScanExcludeAmrMid(((Checkable) actionItem).isChecked());
                     return;
                 case 2:
-                    Preferences.m2887e(((Checkable) actionItem).isChecked());
+                    Preferences.setMediaScanExcludeHiddenFolder(((Checkable) actionItem).isChecked());
                     return;
                 case 3:
                     MediaScanSettingActivity.this.startActivity(new Intent(MediaScanSettingActivity.this, MediaScanExcludeActivity.class));

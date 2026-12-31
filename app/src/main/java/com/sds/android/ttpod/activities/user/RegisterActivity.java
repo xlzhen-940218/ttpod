@@ -102,11 +102,11 @@ public class RegisterActivity extends SlidingClosableActivity {
         if (status() == 2) {
             PopupsUtils.m6761a();
         }
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
             finish();
             return;
         }
-        switch (((UserResult) commonResult.m4582d()).getCode()) {
+        switch (((UserResult) commonResult.getResultObj()).getCode()) {
             case ResultCode.ERROR_VALUE_EXIST /* 30307 */:
                 this.mNickNameEditText.requestFocus();
                 PopupsUtils.m6760a((int) R.string.nickname_has_exited);

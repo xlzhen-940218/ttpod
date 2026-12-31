@@ -28,7 +28,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class MediaPickerActivity extends SlidingClosableActivity implements ThemeManager.InterfaceC2019b {
+public class MediaPickerActivity extends SlidingClosableActivity implements ThemeManager.OnThemeLoadedListener {
     private View mConfirmView;
     private List<MediaItem> mMediaItemsInGroup;
     private MediaPickerFragment mMediaPickerFragment;
@@ -83,10 +83,10 @@ public class MediaPickerActivity extends SlidingClosableActivity implements Them
         });
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.m3270a(getRootView(), ThemeUtils.m8182a());
-        ThemeManager.m3270a(findViewById(R.id.layout_background), ThemeManager.m3273a());
+        ThemeManager.setBackgroundDrawable(getRootView(), ThemeUtils.getBackgroundDrawable());
+        ThemeManager.setBackgroundDrawable(findViewById(R.id.layout_background), ThemeManager.getBackgroundColorDrawable());
         getActionBarController().onThemeLoaded();
     }
 
@@ -151,13 +151,13 @@ public class MediaPickerActivity extends SlidingClosableActivity implements Them
         /* JADX INFO: Access modifiers changed from: private */
         public void setSelectAllAction() {
             this.mSelectAction.m7166a((Object) this.mSelectAction);
-            ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
+            ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void setSelectNoneAction() {
             this.mSelectAction.m7166a((Object) null);
-            ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
+            ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
         }
 
         @Override // com.sds.android.ttpod.fragment.main.list.MediaListFragment, com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment

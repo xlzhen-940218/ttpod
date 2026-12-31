@@ -20,7 +20,7 @@ public class SearchContentProvider extends ContentProvider {
     private static final String f6311d = SearchMediaLinkInfo.class.getSimpleName();
 
     /* renamed from: a */
-    public static final Uri f6308a = Uri.parse(f6310c + "/" + f6311d + "/");
+    public static final Uri CONTENT_URI = Uri.parse(f6310c + "/" + f6311d + "/");
 
     @Override // android.content.ContentProvider
     public boolean onCreate() {
@@ -29,7 +29,7 @@ public class SearchContentProvider extends ContentProvider {
 
     @Override // android.content.ContentProvider
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
-        return SearchSqliteDb.m3128b(SearchSqliteDb.m3129a(str));
+        return SearchSqliteDb.toCursor(SearchSqliteDb.queryByMediaId(str));
     }
 
     @Override // android.content.ContentProvider
@@ -39,7 +39,7 @@ public class SearchContentProvider extends ContentProvider {
 
     @Override // android.content.ContentProvider
     public Uri insert(Uri uri, ContentValues contentValues) {
-        SearchSqliteDb.m3131a(SearchSqliteDb.m3134a(contentValues));
+        SearchSqliteDb.insert(SearchSqliteDb.fromContentValues(contentValues));
         return uri;
     }
 
@@ -50,8 +50,8 @@ public class SearchContentProvider extends ContentProvider {
 
     @Override // android.content.ContentProvider
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
-        SearchMediaLinkInfo m3134a = SearchSqliteDb.m3134a(contentValues);
-        SearchSqliteDb.m3130a(m3134a, m3134a.getMediaId());
+        SearchMediaLinkInfo fromContentValues = SearchSqliteDb.fromContentValues(contentValues);
+        SearchSqliteDb.updateByMediaId(fromContentValues, fromContentValues.getMediaId());
         return 1;
     }
 }

@@ -157,10 +157,10 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
 
     /* JADX INFO: Access modifiers changed from: private */
     public void refreshNewNoticeCount() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            final Request<NewNoticeCountResult> m8874a = NoticeAPI.m8874a(m2954aq.getAccessToken());
-            m8874a.m8544a(new RequestCallback<NewNoticeCountResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.3
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            final Request<NewNoticeCountResult> getNoticeTips = NoticeAPI.getNoticeTips(getUserInfo.getAccessToken());
+            getNoticeTips.executeAsync(new RequestCallback<NewNoticeCountResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.3
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(NewNoticeCountResult newNoticeCountResult) {
@@ -177,7 +177,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
                     if (MessageEntryFragment.this.isViewAccessAble()) {
                         MessageEntryFragment.this.mNewNoticeCount = null;
                         MessageEntryFragment.this.mListView.m1336b();
-                        //ErrorStatistic.m5232g(m8874a.m8532e());
+                        //ErrorStatistic.m5232g(getNoticeTips.getFinalUri());
                     }
                 }
             });
@@ -227,11 +227,11 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
-        if (m8266a > -1) {
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
+        if (getDataPosition > -1) {
             PrivateMessageFragment privateMessageFragment = new PrivateMessageFragment();
             Bundle bundle = new Bundle();
-            bundle.putSerializable("user", this.mAdapter.getItem(m8266a).getUser());
+            bundle.putSerializable("user", this.mAdapter.getItem(getDataPosition).getUser());
             privateMessageFragment.setArguments(bundle);
             launchFragment(privateMessageFragment);
         }
@@ -239,17 +239,17 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
 
     @Override // android.widget.AdapterView.OnItemLongClickListener
     public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
-        if (m8266a > -1) {
-            final PrivateMessageOverView item = this.mAdapter.getItem(m8266a);
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
+        if (getDataPosition > -1) {
+            final PrivateMessageOverView item = this.mAdapter.getItem(getDataPosition);
             PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(1, 0, "删除")}, "删除信息", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.5
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
                 public void mo5409a(ActionItem actionItem, int i2) {
-                    TTPodUser m2954aq;
-                    if (actionItem.m7005e() == 1 && (m2954aq = Preferences.m2954aq()) != null) {
-                        final Request<BaseResult> m8842a = PrivateMessageAPI.m8842a(m2954aq.getAccessToken(), item.getUser().getUserId());
-                        m8842a.m8544a(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.5.1
+                    TTPodUser getUserInfo;
+                    if (actionItem.m7005e() == 1 && (getUserInfo = Preferences.getUserInfo()) != null) {
+                        final Request<BaseResult> deleteMessageList = PrivateMessageAPI.deleteMessageList(getUserInfo.getAccessToken(), item.getUser().getUserId());
+                        deleteMessageList.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.5.1
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestSuccess(BaseResult baseResult) {
                                 PopupsUtils.m6721a("删除成功");
@@ -270,7 +270,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestFailure(BaseResult baseResult) {
                                 PopupsUtils.m6721a("删除失败");
-                                //ErrorStatistic.m5232g(m8842a.m8532e());
+                                //ErrorStatistic.m5232g(deleteMessageList.getFinalUri());
                             }
                         });
                     }

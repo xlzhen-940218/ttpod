@@ -83,7 +83,7 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
         this.mUrl = String.format(this.mUrl, "f" + EnvironmentUtils.AppConfig.getChannelType());
         init();
         load();
-        UnicomFlowUtil.m3950b(getActivity());
+        UnicomFlowUtil.stopProxyIfActive(getActivity());
         inflate.setPadding(0, 0, 0, DisplayUtils.dp2px(50));
         return inflate;
     }
@@ -118,7 +118,7 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
             }
         });
         this.mWebView.setDownloadListener(this.mDownloadListener);
-        this.mDownloadAction = getActionBarController().m7178d(Preferences.m2993aN() ? R.drawable.img_download_highlight : R.drawable.img_download_normal);
+        this.mDownloadAction = getActionBarController().m7178d(Preferences.isShowAppDownloadHighlight() ? R.drawable.img_download_highlight : R.drawable.img_download_normal);
         this.mDownloadAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.RecommendWebFragment.3
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
@@ -128,7 +128,7 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
                 DownloadManagerFragment downloadManagerFragment = new DownloadManagerFragment();
                 downloadManagerFragment.setArguments(bundle);
                 RecommendWebFragment.this.launchFragment(downloadManagerFragment);
-                Preferences.m3039U(false);
+                Preferences.setShowAppDownloadHighlight(false);
                 RecommendWebFragment.this.mDownloadAction.setImageResource(R.drawable.img_download_normal);
 
             }
@@ -174,16 +174,16 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
     public void updateDownloadTaskState(DownloadTaskInfo downloadTaskInfo) {
         if (downloadTaskInfo.getType() == DownloadTaskInfo.TYPE_APP) {
             if (downloadTaskInfo.getState().intValue() == 4) {
-                ApkUtils.m8311a(getActivity(), downloadTaskInfo.getSavePath());
+                ApkUtils.installApk(getActivity(), downloadTaskInfo.getSavePath());
             } else if (!mTasks.contains(downloadTaskInfo)) {
                 mTasks.add(downloadTaskInfo);
                 this.mDownloadAction.setImageResource(R.drawable.img_download_highlight);
-                Preferences.m3039U(true);
+                Preferences.setShowAppDownloadHighlight(true);
             } else if (mTasks.contains(downloadTaskInfo)) {
                 mTasks.remove(downloadTaskInfo);
                 if (mTasks.size() == 0) {
                     this.mDownloadAction.setImageResource(R.drawable.img_download_normal);
-                    Preferences.m3039U(false);
+                    Preferences.setShowAppDownloadHighlight(false);
                 }
             }
         }
@@ -211,7 +211,7 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
         if (StringUtils.isEmpty(str2) || intValue < 0) {
             return null;
         }
-        return DownloadUtils.m4760a(str, str2, 0L, queryParameter, Integer.valueOf(intValue), true, "app");
+        return DownloadUtils.createDownloadTaskInfo(str, str2, 0L, queryParameter, Integer.valueOf(intValue), true, "app");
     }
 
     private boolean isTaobaoProtocol(String str) {

@@ -193,7 +193,7 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
             C0878c c0878c = (C0878c) view.getTag();
             boolean z = 1 == feedbackMessage.getMsgSource();
             if (i == 0 || m7809a(feedbackMessage.getTimestamp(), getItem(i - 1).getTimestamp())) {
-                c0878c.f2978c.setText(TimeUtils.m8157a(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
+                c0878c.f2978c.setText(TimeUtils.formatDateWithWeekday(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
                 c0878c.f2978c.setVisibility(View.VISIBLE);
             } else {
                 c0878c.f2978c.setVisibility(View.GONE);
@@ -209,7 +209,7 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
             }
             c0876a.f2972b.setVisibility(View.VISIBLE);
             c0876a.f2973c.setText(feedbackMessage.getContent());
-            c0876a.f2974d.setText(TimeUtils.m8154b(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
+            c0876a.f2974d.setText(TimeUtils.formatHourMinute(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
         }
 
         /* renamed from: a */

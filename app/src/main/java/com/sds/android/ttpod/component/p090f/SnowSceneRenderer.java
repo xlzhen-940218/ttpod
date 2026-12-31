@@ -81,7 +81,7 @@ public class SnowSceneRenderer implements GLSurfaceView.Renderer {
     private void m6611j() {
         try {
             InputStream open = this.f4146p.getAssets().open("scene/snow_flake.png");
-            this.f4132b = new BitmapUtils().m4780a(open);
+            this.f4132b = new BitmapUtils().decodeStream(open);
             try {
                 open.close();
             } catch (Exception e) {

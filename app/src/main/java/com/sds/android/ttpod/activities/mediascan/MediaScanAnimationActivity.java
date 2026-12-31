@@ -115,9 +115,9 @@ public class MediaScanAnimationActivity extends BaseActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void refreshProgress() {
-        this.mMediaScanCountTextView.setText(String.valueOf((Integer) CommandCenter.getInstance().m4602a(new Command(CommandID.SCANNED_FILE_COUNT, new Object[0]), Integer.class)));
-        this.mMediaScanPathTextView.setText((CharSequence) CommandCenter.getInstance().m4602a(new Command(CommandID.SCANNING_FILE_PATH, new Object[0]), String.class));
-        this.mProgressBar.setProgress(((Integer) CommandCenter.getInstance().m4602a(new Command(CommandID.SCAN_PROGRESS, new Object[0]), Integer.class)).intValue());
+        this.mMediaScanCountTextView.setText(String.valueOf((Integer) CommandCenter.getInstance().syncExecute(new Command(CommandID.SCANNED_FILE_COUNT, new Object[0]), Integer.class)));
+        this.mMediaScanPathTextView.setText((CharSequence) CommandCenter.getInstance().syncExecute(new Command(CommandID.SCANNING_FILE_PATH, new Object[0]), String.class));
+        this.mProgressBar.setProgress(((Integer) CommandCenter.getInstance().syncExecute(new Command(CommandID.SCAN_PROGRESS, new Object[0]), Integer.class)).intValue());
     }
 
     public void onScanFinished(Integer num) {

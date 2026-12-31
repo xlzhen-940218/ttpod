@@ -19,7 +19,7 @@ public class RankAPI {
     }
 
     /* renamed from: a */
-    public static Request<OnlineMediaItemsResult> m8832a(int i, int i2) {
+    public static Request<OnlineMediaItemsResult> getRankSongs(int i, int i2) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://v1.ard.tj.itlily.com/ttpod?a=getnewttpod")
                 .putParams("id", Integer.valueOf(i))
                 .putParams("page", Integer.valueOf(i2))

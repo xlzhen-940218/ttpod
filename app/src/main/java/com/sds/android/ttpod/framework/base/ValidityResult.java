@@ -9,33 +9,33 @@ import java.io.Serializable;
 public class ValidityResult implements Serializable {
 
     /* renamed from: a */
-    private BaseResult f5732a;
+    private BaseResult result;
 
     /* renamed from: b */
-    private long f5733b = System.currentTimeMillis();
+    private long timestamp = System.currentTimeMillis();
 
     /* renamed from: c */
-    private long f5734c;
+    private long validityDuration;
 
     public ValidityResult(BaseResult baseResult, String str) {
-        this.f5732a = baseResult;
-        this.f5734c = EnumC1804a.from(str).getExpiredTime();
+        this.result = baseResult;
+        this.validityDuration = ValidityDuration.from(str).getExpiredTime();
     }
 
     /* renamed from: a */
-    public BaseResult m4562a() {
-        return this.f5732a;
+    public BaseResult getResult() {
+        return this.result;
     }
 
     /* renamed from: b */
-    public boolean m4561b() {
-        return System.currentTimeMillis() - this.f5733b > this.f5734c;
+    public boolean isExpired() {
+        return System.currentTimeMillis() - this.timestamp > this.validityDuration;
     }
 
     /* compiled from: ValidityResult.java */
     /* renamed from: com.sds.android.ttpod.framework.base.j$a */
     /* loaded from: classes.dex */
-    private enum EnumC1804a {
+    private enum ValidityDuration {
         TYPE_DEFAULT(0),
         TYPE_SHORT(1800),
         TYPE_MEDIUM(3600),
@@ -43,7 +43,7 @@ public class ValidityResult implements Serializable {
         
         private long mExpiredTime;
 
-        EnumC1804a(int i) {
+        ValidityDuration(int i) {
             this.mExpiredTime = i * 1000;
         }
 
@@ -51,8 +51,8 @@ public class ValidityResult implements Serializable {
             return this.mExpiredTime;
         }
 
-        public static EnumC1804a from(String str) {
-            EnumC1804a enumC1804a = TYPE_DEFAULT;
+        public static ValidityDuration from(String str) {
+            ValidityDuration enumC1804a = TYPE_DEFAULT;
             if (str.contains(UrlList.recommend + "/recomm_modules")) {
                 return TYPE_DEFAULT;
             }

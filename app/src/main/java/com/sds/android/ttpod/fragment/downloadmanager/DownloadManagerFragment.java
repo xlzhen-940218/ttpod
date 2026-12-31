@@ -153,15 +153,15 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
     public void onPause() {
         super.onPause();
         if (this.mDownloadType == DownloadTaskInfo.TYPE_AUDIO) {
-            Preferences.m3043S(false);
+            Preferences.setShowDownloadHighlight(false);
             cancelCompletedAndErrorNotification();
         }
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeUtils.m8166a(this.mTabHost);
+        ThemeUtils.applySlidingTabHostTheme(this.mTabHost);
     }
 
     public void setCurrentPage(int i) {
@@ -177,8 +177,8 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
 
     private void cancelCompletedAndErrorNotification() {
         CommandCenter.getInstance().execute(new Command(CommandID.CLEAR_COMPLETE_TASK_COUNT, new Object[0]));
-        NotificationUtils.m4696a(15121730);
-        NotificationUtils.m4696a(15121740);
+        NotificationUtils.cancel(15121730);
+        NotificationUtils.cancel(15121740);
     }
 
     private List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {

@@ -18,7 +18,7 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 import com.sds.android.ttpod.utils.ThemeUtils;
 
 /* loaded from: classes.dex */
-public class StateView extends FrameLayout implements ThemeManager.InterfaceC2019b {
+public class StateView extends FrameLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private View f8044a;
@@ -165,22 +165,22 @@ public class StateView extends FrameLayout implements ThemeManager.InterfaceC201
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.m3269a(this, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this, "BackgroundMaskColor");
         m1451b();
-        ThemeManager.m3269a(this.f8044a, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.f8044a, "BackgroundMaskColor");
         m1453a();
-        ColorStateList m3254c = ThemeManager.m3254c(ThemeElement.COMMON_CONTENT_TEXT);
-        if (m3254c != null) {
-            this.f8049f.setTextColor(m3254c);
+        ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
+        if (getColorStateList != null) {
+            this.f8049f.setTextColor(getColorStateList);
             if (this.f8046c != null && (this.f8046c instanceof ViewGroup)) {
                 ViewGroup viewGroup = (ViewGroup) this.f8046c;
                 int childCount = viewGroup.getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     View childAt = viewGroup.getChildAt(i);
                     if ((childAt instanceof TextView) && childAt.getId() != R.id.no_data_action_view) {
-                        ((TextView) childAt).setTextColor(m3254c);
+                        ((TextView) childAt).setTextColor(getColorStateList);
                     }
                 }
             }
@@ -190,23 +190,23 @@ public class StateView extends FrameLayout implements ThemeManager.InterfaceC201
     /* renamed from: a */
     private void m1453a() {
         IconTextView iconTextView;
-        ThemeManager.m3269a(this.f8047d, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.f8047d, "BackgroundMaskColor");
         if (this.f8047d != null && (iconTextView = (IconTextView) this.f8047d.findViewById(R.id.icon_no_data)) != null) {
-            ThemeUtils.m8173a(iconTextView, ThemeElement.TILE_SUB_TEXT);
+            ThemeUtils.applyIconTextColor(iconTextView, ThemeElement.TILE_SUB_TEXT);
         }
     }
 
     /* renamed from: b */
     private void m1451b() {
-        ThemeManager.m3269a(this.f8046c, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.f8046c, "BackgroundMaskColor");
         if (this.f8046c != null) {
             IconTextView iconTextView = (IconTextView) this.f8046c.findViewById(R.id.no_media_icon);
             if (iconTextView != null) {
-                ThemeUtils.m8173a(iconTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeUtils.applyIconTextColor(iconTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
             }
             TextView textView = (TextView) this.f8046c.findViewById(R.id.textview_load_failed);
             if (textView != null) {
-                ThemeManager.m3269a(textView, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(textView, ThemeElement.SONG_LIST_ITEM_TEXT);
             }
         }
     }

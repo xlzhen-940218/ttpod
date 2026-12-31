@@ -118,7 +118,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             } else if (id == R.id.menu_view) {
                 new DownloadMenuHandler(SearchResultFragment.this.getActivity()).m6927a((MediaItem) view.getTag(), null);
             } else if (id == R.id.button_search_clear_history) {
-                SearchResultFragment.this.mSearchHistory.m4100a();
+                SearchResultFragment.this.mSearchHistory.clearHistory();
                 SearchResultFragment.this.showHistory();
             }
         }
@@ -304,16 +304,16 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
     }
 
     private void flushHotwordView() {
-        List<Billboards> m3140x = Cache.getInstance().m3140x();
-        this.mTvHotwordHint.setVisibility((m3140x == null || m3140x.isEmpty()) ? View.GONE : View.VISIBLE);
+        List<Billboards> getBillboardCache = Cache.getInstance().getBillboardCache();
+        this.mTvHotwordHint.setVisibility((getBillboardCache == null || getBillboardCache.isEmpty()) ? View.GONE : View.VISIBLE);
         this.mHotwordView.setRows(2);
-        this.mHotwordView.setContent(m3140x);
+        this.mHotwordView.setContent(getBillboardCache);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        this.mPager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+        this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
         this.mSearchHistory = new SearchHistory();
         this.mInputEditText.addTextChangedListener(this.mTextWatcher);
         this.mInputEditText.setOnEditorActionListener(this.mOnEditorActionListener);
@@ -322,7 +322,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             @Override // com.sds.android.ttpod.adapter.p076g.SearchHistoryAdapter.InterfaceC1006a
             /* renamed from: a */
             public void mo5679a(String str) {
-                SearchResultFragment.this.mSearchHistory.m4091b( str);
+                SearchResultFragment.this.mSearchHistory.removeRecord( str);
                 SearchResultFragment.this.showHistory();
             }
         });
@@ -331,13 +331,13 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         this.mHistoryListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.8
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view2, int i, long j) {
-                int m8266a = ListViewUtils.m8266a(SearchResultFragment.this.mHistoryListView.getHeaderViewsCount(), i, SearchResultFragment.this.mHistoryListAdapter.getCount());
-                if (m8266a >= 0) {
+                int getDataPosition = ListViewUtils.getDataPosition(SearchResultFragment.this.mHistoryListView.getHeaderViewsCount(), i, SearchResultFragment.this.mHistoryListAdapter.getCount());
+                if (getDataPosition >= 0) {
                     SearchResultFragment.this.updateOrigin("search-historyWord");
                     SearchResultFragment.this.updateAlbumOriginPrefix("search-historyWord");
                     SearchResultFragment.this.updateSongListOriginPrefix("search-historyWord");
                     SearchResultFragment.this.mUserInput = null;
-                    SearchResultFragment.this.requestSongList(SearchResultFragment.this.mHistoryListAdapter.getItem(m8266a));
+                    SearchResultFragment.this.requestSongList(SearchResultFragment.this.mHistoryListAdapter.getItem(getDataPosition));
                     //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_HISTORY_WORD.getValue(), SPage.PAGE_SEARCH_HOME.getValue(), 0).append("keyword", SearchResultFragment.this.mWord).post();
                 }
             }
@@ -370,20 +370,20 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         this.mTvHistoryHint.setVisibility(this.mHistoryListAdapter.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mHistoryListView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mHistoryListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.mSlidingTabHost, ThemeElement.SUB_BAR_BACKGROUND);
-        ThemeManager.m3269a(this.mHeaderView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.mClearHistoryButton, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.mClearHistoryButton, ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(this.mTvHotwordHint, ThemeElement.TILE_SUB_TEXT);
-        ThemeManager.m3269a(this.mTvHistoryHint, ThemeElement.TILE_SUB_TEXT);
-        ThemeUtils.m8168a(this.mSearchAction, ThemeElement.TOP_BAR_SEARCH_IMAGE, (int) R.string.icon_search, ThemeElement.TOP_BAR_TEXT);
-        ThemeUtils.m8166a(this.mSlidingTabHost);
+        ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mHistoryListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mHistoryListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mSlidingTabHost, ThemeElement.SUB_BAR_BACKGROUND);
+        ThemeManager.applyTheme(this.mHeaderView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mClearHistoryButton, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mClearHistoryButton, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mTvHotwordHint, ThemeElement.TILE_SUB_TEXT);
+        ThemeManager.applyTheme(this.mTvHistoryHint, ThemeElement.TILE_SUB_TEXT);
+        ThemeUtils.bindActionBarItem(this.mSearchAction, ThemeElement.TOP_BAR_SEARCH_IMAGE, (int) R.string.icon_search, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.applySlidingTabHostTheme(this.mSlidingTabHost);
         if (this.mHistoryListAdapter != null) {
             flushHistoryHintView();
             this.mHistoryListAdapter.notifyDataSetChanged();
@@ -409,7 +409,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         if (StringUtils.isEmpty(this.mWord)) {
             this.mInputEditText.setText(this.mWord);
         } else {
-            this.mSearchHistory.m4095a( this.mWord);
+            this.mSearchHistory.addRecord( this.mWord);
             this.mInputEditText.removeTextChangedListener(this.mTextWatcher);
             this.mInputEditText.setText(this.mWord);
             this.mInputEditText.addTextChangedListener(this.mTextWatcher);
@@ -468,7 +468,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
 
     public void updateBillboardSearchFinished(List list) {
         if (list != null && !list.isEmpty()) {
-            Cache.getInstance().m3178c(list);
+            Cache.getInstance().setBillboardCache(list);
             flushHotwordView();
             return;
         }
@@ -482,7 +482,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         flushHistoryHintView();
         this.mHistoryListAdapter.notifyDataSetChanged();
         this.mHistoryListView.setSelection(0);
-        if (this.mSearchHistory.m4089c() > 0) {
+        if (this.mSearchHistory.getHistoryCount() > 0) {
             addClearHistoryButton();
         } else {
             removeClearHistoryButton();
@@ -553,12 +553,12 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             String uuid = UUID.randomUUID().toString();
             //SearchStatistic.m4944a(uuid);
             //ListStatistic.m5202b(uuid);
-            this.mPager.m4663c(i);
+            this.mPager.setCurrentPage(i);
             this.mInputEditText.setText(trim);
             this.mInputEditText.setSelection(trim.length());
             showSearchResult(true);
             this.mHistoryListView.setVisibility(View.GONE);
-            this.mSearchHistory.m4095a(this.mWord);
+            this.mSearchHistory.addRecord(this.mWord);
             this.mHistoryListAdapter.notifyDataSetChanged();
             hideSoftInputFromWindow();
             CommandCenter.getInstance().execute(new Command(CommandID.GET_SEARCH_TYPES, new Object[0]));
@@ -619,7 +619,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onResume() {
         super.onResume();
-        getView().setKeepScreenOn(Preferences.m2813y());
+        getView().setKeepScreenOn(Preferences.isBacklightListEnabled());
         //OnlineMediaStatistic.m5045a(getOrigin());
         //OnlineMediaStatistic.m5054a();
     }

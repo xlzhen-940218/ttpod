@@ -196,12 +196,12 @@ public class VersionUpgradeActivity extends BaseActivity {
     }
 
     public void installApp(String str) {
-        ApkUtils.m8311a(this, str);
+        ApkUtils.installApk(this, str);
     }
 
     private void downloadApp(String str, String str2) {
-        if (!ApkUtils.m8311a(BaseApplication.getApplication(), str2)) {
-            DownloadUtils.m4760a(str, str2, 0L, FileUtils.getFilename(str2), DownloadTaskInfo.TYPE_APP, true, "update").setTag(str);
+        if (!ApkUtils.installApk(BaseApplication.getApplication(), str2)) {
+            DownloadUtils.createDownloadTaskInfo(str, str2, 0L, FileUtils.getFilename(str2), DownloadTaskInfo.TYPE_APP, true, "update").setTag(str);
             CommandCenter.getInstance().execute(new Command(CommandID.START_SMART_UPGRADE, false));
             startActivity(new Intent(this, VersionUpgradeProgressActivity.class));
         }

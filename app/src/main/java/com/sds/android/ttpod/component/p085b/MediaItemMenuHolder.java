@@ -101,17 +101,17 @@ public class MediaItemMenuHolder {
     public void favority(MediaItem mediaItem, int i) {
         if (!mediaItem.isThirdParty()) {
             boolean fav = mediaItem.getFav();
-            if (mediaItem.isOnline() && Preferences.m2954aq() == null) {
+            if (mediaItem.isOnline() && Preferences.getUserInfo() == null) {
                 m6975a(false);
-                EntryUtils.m8297a(true);
+                EntryUtils.launchLogin(true);
                 //m6978a(SPage.PAGE_CIRCLE_LOGIN, mediaItem, false);
                 return;
             }
             mediaItem.setFav(!fav);
             if (!fav) {
-                FavoriteUtils.m8283a(mediaItem, true);
+                FavoriteUtils.addFavorite(mediaItem, true);
             } else {
-                FavoriteUtils.m8282b(mediaItem, false);
+                FavoriteUtils.removeFavorite(mediaItem, false);
             }
             //OnlineMediaStatistic.m5053a(i + 1);
             if (this.f3835a != null) {

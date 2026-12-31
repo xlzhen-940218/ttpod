@@ -13,20 +13,20 @@ import java.util.List;
 public class DownloadContentProvider extends ContentProvider {
 
     /* renamed from: b */
-    private static final String f6974b = DownloadContentProvider.class.getName();
+    private static final String AUTHORITY = DownloadContentProvider.class.getName();
 
     /* renamed from: c */
-    private static final String f6975c = "content://" + f6974b;
+    private static final String CONTENT_URI_PREFIX = "content://" + AUTHORITY;
 
     /* renamed from: d */
-    private static final String f6976d = DownloadTaskInfo.class.getSimpleName();
+    private static final String TABLE_NAME = DownloadTaskInfo.class.getSimpleName();
 
     /* renamed from: a */
-    public static final Uri f6973a = Uri.parse(f6975c + "/");
+    public static final Uri CONTENT_URI = Uri.parse(CONTENT_URI_PREFIX + "/");
 
     @Override // android.content.ContentProvider
     public boolean onCreate() {
-        SqliteDb.m3126a(getContext());
+        SqliteDb.init(getContext());
         return true;
     }
 
@@ -37,11 +37,11 @@ public class DownloadContentProvider extends ContentProvider {
             int indexOf = str.indexOf("=");
             String substring = str.substring(0, indexOf);
             if (substring.equals("save_path")) {
-                arrayList = SqliteDb.m3118b(new DownloadTaskInfo(str.substring(indexOf + 1)));
+                arrayList = SqliteDb.query(new DownloadTaskInfo(str.substring(indexOf + 1)));
             } else if (substring.equals("info_type")) {
-                arrayList = SqliteDb.m3118b(new DownloadTaskInfo(Integer.valueOf(str.substring(indexOf + 1))));
+                arrayList = SqliteDb.query(new DownloadTaskInfo(Integer.valueOf(str.substring(indexOf + 1))));
             }
-            return SqliteDb.m3120a(arrayList);
+            return SqliteDb.toCursor(arrayList);
         } catch (Throwable th) {
             th.printStackTrace();
             return null;
@@ -61,7 +61,7 @@ public class DownloadContentProvider extends ContentProvider {
     @Override // android.content.ContentProvider
     public int delete(Uri uri, String str, String[] strArr) {
         try {
-            SqliteDb.m3117c(new DownloadTaskInfo(str));
+            SqliteDb.delete(new DownloadTaskInfo(str));
             return 0;
         } catch (Throwable th) {
             th.printStackTrace();

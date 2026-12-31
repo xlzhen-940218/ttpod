@@ -79,26 +79,26 @@ public final class MonitorModule extends BaseModule {
     public void onCreate() {
         super.onCreate();
         this.f6078a = new SDCardMountReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6078a, SDCardMountReceiver.m4124a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6078a, SDCardMountReceiver.createIntentFilter());
         this.f6079b = new SystemMediaScanStartedReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6079b, SystemMediaScanStartedReceiver.m4122a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6079b, SystemMediaScanStartedReceiver.createIntentFilter());
         this.f6080c = new NetworkTypeChangeReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6080c, NetworkTypeChangeReceiver.m4126a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6080c, NetworkTypeChangeReceiver.createIntentFilter());
         this.f6081d = new PushClientIdReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6081d, PushClientIdReceiver.m4125a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6081d, PushClientIdReceiver.createIntentFilter());
         this.f6082e = new CallStateReceiver(this.f6088k);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6082e, CallStateReceiver.m4130a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6082e, CallStateReceiver.createIntentFilter());
         this.f6083f = new LockScreenReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6083f, LockScreenReceiver.m4121a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6083f, LockScreenReceiver.createIntentFilter());
         this.searchEventReceiver = new SearchEventReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.searchEventReceiver, SearchEventReceiver.m4123a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.searchEventReceiver, SearchEventReceiver.createIntentFilter());
         this.f6085h = new DownloadStateReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6085h, DownloadStateReceiver.m4128a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6085h, DownloadStateReceiver.createIntentFilter());
         this.f6086i = new HeadsetPlugReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6086i, HeadsetPlugReceiver.m4127a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6086i, HeadsetPlugReceiver.createIntentFilter());
         this.f6087j = new AudioEffectChangedReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6087j, AudioEffectChangedReceiver.m4131a());
-        m4119b();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6087j, AudioEffectChangedReceiver.createIntentFilter());
+        registerReceivers();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -118,11 +118,11 @@ public final class MonitorModule extends BaseModule {
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6085h);
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6086i);
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6087j);
-        m4118c();
+        unregisterReceivers();
     }
 
     /* renamed from: b */
-    private void m4119b() {
+    private void registerReceivers() {
         try {
             ((TelephonyManager) sContext.getSystemService("phone")).listen(this.f6088k, 32);
         } catch (Throwable th) {
@@ -131,7 +131,7 @@ public final class MonitorModule extends BaseModule {
     }
 
     /* renamed from: c */
-    private void m4118c() {
+    private void unregisterReceivers() {
         try {
             ((TelephonyManager) sContext.getSystemService("phone")).listen(this.f6088k, 0);
         } catch (Throwable th) {

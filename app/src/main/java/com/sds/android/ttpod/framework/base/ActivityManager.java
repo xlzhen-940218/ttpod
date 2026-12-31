@@ -21,8 +21,7 @@ public class ActivityManager {
     /* renamed from: c */
     private Activity pauseActivity = null;
 
-    /* renamed from: d */
-    private Activity f5708d = null;
+    private Activity previousPauseActivity = null;
 
     /* renamed from: a */
     public static ActivityManager getInstance() {
@@ -33,7 +32,7 @@ public class ActivityManager {
     }
 
     /* renamed from: a */
-    public void m4617a(Activity activity) {
+    public void addActivity(Activity activity) {
         this.activities.add(activity);
     }
 
@@ -42,8 +41,8 @@ public class ActivityManager {
         if (this.pauseActivity == activity) {
             this.pauseActivity = null;
         }
-        if (this.f5708d == activity) {
-            this.f5708d = null;
+        if (this.activeActivity == activity) {
+            this.activeActivity = null;
         }
         this.activities.remove(activity);
     }
@@ -59,17 +58,15 @@ public class ActivityManager {
         this.activities.clear();
     }
 
-    /* renamed from: c */
     public void resumeActivity(Activity activity) {
         this.activeActivity = activity;
         if (this.pauseActivity == activity) {
-            this.pauseActivity = this.f5708d;
+            this.pauseActivity = this.previousPauseActivity;
         }
     }
 
-    /* renamed from: d */
     public void pauseActivity(Activity activity) {
-        this.f5708d = this.pauseActivity;
+        this.previousPauseActivity = this.pauseActivity;
         this.pauseActivity = activity;
     }
 

@@ -6,37 +6,32 @@ import com.sds.android.sdk.lib.util.StringUtils;
 
 import java.util.HashMap;
 
-/* renamed from: com.sds.android.sdk.lib.request.l */
-/* loaded from: classes.dex */
 public class PostMethodRequestV2<R extends BaseResult> extends PostMethodRequest<R> {
-    public PostMethodRequestV2(Class<R> cls, String str, String str2) {
-        super(cls, str, str2);
+    public PostMethodRequestV2(Class<R> resultClass, String url, String method) {
+        super(resultClass, url, method);
     }
 
-    public PostMethodRequestV2(Class<R> cls, String str) {
-        super(cls, str);
+    public PostMethodRequestV2(Class<R> resultClass, String url) {
+        super(resultClass, url);
     }
 
-    @Override // com.sds.android.sdk.lib.request.PostMethodRequest, com.sds.android.sdk.lib.request.Request
-    /* renamed from: a */
-    protected HttpRequest.Response doHttpRequest(String str, HashMap<String, Object> hashMap, HashMap<String, Object> hashMap2, HashMap<String, Object> hashMap3) {
+    @Override
+    protected HttpRequest.Response doHttpRequest(String url, HashMap<String, Object> headers, HashMap<String, Object> params, HashMap<String, Object> jsonFields) {
         try {
-            return HttpRequest.m8703b(str, hashMap, hashMap2);
+            return HttpRequest.doPostRequest(url, headers, params);
         } catch (Exception e) {
             LogUtils.error("PostMethodRequestV2", "%s create arguments error, cause by %s", e.getMessage());
             return null;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.sds.android.sdk.lib.request.Request
-    /* renamed from: c */
-    public String mo8536c() {
-        String b = getMethod();
-        String c = super.mo8536c();
-        if (!StringUtils.isEmpty(b)) {
-            return StringUtils.spliceStringAndArray("/", c, b);
+    @Override
+    public String buildUrl() {
+        String method = getMethod();
+        String baseUrl = super.buildUrl();
+        if (!StringUtils.isEmpty(method)) {
+            return StringUtils.spliceStringAndArray("/", baseUrl, method);
         }
-        return c;
+        return baseUrl;
     }
 }

@@ -119,19 +119,19 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
 
     private View initContainer(LayoutInflater layoutInflater) {
         View inflate = layoutInflater.inflate(R.layout.music_library_header, (ViewGroup) null);
-        ThemeUtils.m8178a(inflate.findViewById(R.id.item_picture), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
+        ThemeUtils.bindViewWithFallback(inflate.findViewById(R.id.item_picture), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
         this.mSongCategorySectionView = (SongCategorySectionView) inflate.findViewById(R.id.song_category_section);
         this.mSongCategorySectionView.m1542a(false);
         this.mSongCategorySectionView.setOnSectionViewItemClickListener(this.mSongCategoryClickListener);
         return inflate;
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (isViewAccessAble() && this.mReloadTheme) {
             super.onThemeLoaded();
             this.mReloadTheme = false;
-            ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
             if (this.mSongCategorySectionView != null) {
                 this.mSongCategorySectionView.onThemeLoaded();
                 updateView(this.mResult);

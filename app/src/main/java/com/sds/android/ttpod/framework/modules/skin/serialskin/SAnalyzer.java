@@ -49,7 +49,7 @@ public class SAnalyzer extends SComponent<LineVisualization> {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SComponent
     /* renamed from: a */
-    protected SkinLayoutParams mo3772a(KXmlParser kXmlParser, int i) {
+    protected SkinLayoutParams createLayoutParams(KXmlParser kXmlParser, int i) {
         return new SAnalyzerLayoutParams(kXmlParser, i);
     }
 

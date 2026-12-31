@@ -94,7 +94,7 @@ class HttpSession implements Runnable {
                 Properties properties = new Properties();
                 Properties properties2 = new Properties();
                 Properties properties3 = new Properties();
-                m4194a(bufferedReader, properties, properties2, properties3);
+                decodeRequestHeader(bufferedReader, properties, properties2, properties3);
                 String property = properties.getProperty("method");
                 String property2 = properties.getProperty("uri");
                 long j = Long.MAX_VALUE;
@@ -106,15 +106,15 @@ class HttpSession implements Runnable {
                         e3.printStackTrace();
                     }
                 }
-                int m4189a = m4189a(bArr, 0);
-                int i = m4189a < read ? read - m4189a : 0;
-                long j2 = (-1 == m4189a || j == Long.MAX_VALUE) ? 0L : j;
+                int findHeaderEnd = findHeaderEnd(bArr, 0);
+                int i = findHeaderEnd < read ? read - findHeaderEnd : 0;
+                long j2 = (-1 == findHeaderEnd || j == Long.MAX_VALUE) ? 0L : j;
                 if (property.equalsIgnoreCase("POST")) {
-                    String m4186b = m4186b(properties3.getProperty("content-type"));
+                    String extractQuotedFileName = extractQuotedFileName(properties3.getProperty("content-type"));
                     long j3 = 0;
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(32768);
                     if (i > 0) {
-                        byteArrayOutputStream.write(bArr, m4189a, i);
+                        byteArrayOutputStream.write(bArr, findHeaderEnd, i);
                         j3 = 0 + i;
                     }
                     boolean z = ((long) i) == j2 && j2 > 0;
@@ -129,7 +129,7 @@ class HttpSession implements Runnable {
                                 z = true;
                             }
                         }
-                        m4187a(byteArrayOutputStream.toByteArray(), m4186b);
+                        handleMultipartUpload(byteArrayOutputStream.toByteArray(), extractQuotedFileName);
                         byteArrayOutputStream.reset();
                         if (z) {
                             break;
@@ -140,11 +140,11 @@ class HttpSession implements Runnable {
                         this.f6020d = null;
                     }
                 }
-                HttpResponse m4212a = this.f6019b.m4212a(property2, property, properties3, properties2);
-                if (m4212a == null) {
-                    m4192a("500 Internal Server Error", "SERVER INTERNAL ERROR: Serve() returned a null response.");
+                HttpResponse serveRequest = this.f6019b.serveRequest(property2, property, properties3, properties2);
+                if (serveRequest == null) {
+                    sendErrorResponse("500 Internal Server Error", "SERVER INTERNAL ERROR: Serve() returned a null response.");
                 } else {
-                    m4191a(m4212a.m4224a(), m4212a.m4222b(), m4212a.m4220d(), m4212a.m4221c());
+                    sendResponse(serveRequest.getStatus(), serveRequest.getMimeType(), serveRequest.getHeaders(), serveRequest.getData());
                 }
                 inputStream.close();
                 if (this.f6020d != null) {
@@ -157,11 +157,11 @@ class HttpSession implements Runnable {
                 }
             } catch (IOException e5) {
                 try {
-                    m4195a();
+                    closeUploadStream();
                 } catch (IOException e6) {
                     e6.printStackTrace();
                 }
-                m4192a("500 Internal Server Error", "SERVER INTERNAL ERROR: IOException: " + e5.getMessage());
+                sendErrorResponse("500 Internal Server Error", "SERVER INTERNAL ERROR: IOException: " + e5.getMessage());
                 if (this.f6020d != null) {
                     try {
                         this.f6020d.close();
@@ -172,7 +172,7 @@ class HttpSession implements Runnable {
                 }
             } catch (InterruptedException e8) {
                 try {
-                    m4195a();
+                    closeUploadStream();
                 } catch (IOException e9) {
                     e9.printStackTrace();
                 }
@@ -199,7 +199,7 @@ class HttpSession implements Runnable {
     }
 
     /* renamed from: a */
-    private void m4195a() throws IOException {
+    private void closeUploadStream() throws IOException {
         File file;
         this.f6018a.close();
         if (this.f6020d != null && (file = new File(this.f6020d.getFD().toString())) != null) {
@@ -208,36 +208,36 @@ class HttpSession implements Runnable {
     }
 
     /* renamed from: a */
-    private void m4187a(byte[] bArr, String str) throws IOException {
+    private void handleMultipartUpload(byte[] bArr, String str) throws IOException {
         byte[] bytes = ("--" + str + "\r\n").getBytes();
-        long m4181a = KmpMatch.m4181a(bArr, 0, bytes);
-        if (-1 == m4181a) {
-            m4188a(bArr, 0, bArr.length, bytes);
+        long indexOf = KmpMatch.indexOf(bArr, 0, bytes);
+        if (-1 == indexOf) {
+            writeUploadChunk(bArr, 0, bArr.length, bytes);
             return;
         }
         int i = 0;
-        while (-1 != m4181a) {
+        while (-1 != indexOf) {
             if (!this.f6021e) {
-                m4188a(bArr, i, (int) ((m4181a - i) - 2), bytes);
+                writeUploadChunk(bArr, i, (int) ((indexOf - i) - 2), bytes);
                 this.f6021e = true;
             }
-            long m4181a2 = KmpMatch.m4181a(bArr, ((int) m4181a) + bytes.length, bytes);
+            long m4181a2 = KmpMatch.indexOf(bArr, ((int) indexOf) + bytes.length, bytes);
             if (m4181a2 == -1) {
-                m4188a(bArr, (int) m4181a, (int) (bArr.length - (m4181a - 0)), bytes);
+                writeUploadChunk(bArr, (int) indexOf, (int) (bArr.length - (indexOf - 0)), bytes);
                 this.f6021e = false;
                 return;
             }
             this.f6021e = true;
-            m4188a(bArr, (int) m4181a, (int) ((m4181a2 - m4181a) - 2), bytes);
+            writeUploadChunk(bArr, (int) indexOf, (int) ((m4181a2 - indexOf) - 2), bytes);
             i = (int) m4181a2;
-            m4181a = m4181a2;
+            indexOf = m4181a2;
         }
     }
 
     /* renamed from: a */
-    private void m4188a(byte[] bArr, int i, int i2, byte[] bArr2) throws IOException {
-        String m4193a;
-        int m4189a;
+    private void writeUploadChunk(byte[] bArr, int i, int i2, byte[] bArr2) throws IOException {
+        String extractBoundary;
+        int findHeaderEnd;
         int i3;
         if (!this.f6021e) {
             if (this.f6020d != null) {
@@ -256,21 +256,21 @@ class HttpSession implements Runnable {
             this.f6020d = null;
             this.f6021e = true;
         }
-        if (m4185b(bArr, i) != -1 && (m4193a = m4193a(m4183c(bArr, i))) != null) {
-            String m4201c = this.f6019b.m4201c();
-            if (m4201c == null) {
-                m4201c = System.getProperty("java.io.tmpdir");
+        if (findContentDisposition(bArr, i) != -1 && (extractBoundary = extractBoundary(extractUploadFileName(bArr, i))) != null) {
+            String getServerUrl = this.f6019b.getServerUrl();
+            if (getServerUrl == null) {
+                getServerUrl = System.getProperty("java.io.tmpdir");
             }
             try {
-                this.f6020d = new FileOutputStream(new File(m4201c, m4193a));
-                if (this.f6020d != null && -1 != (m4189a = m4189a(bArr, i))) {
-                    long m4181a = KmpMatch.m4181a(bArr, m4189a, bArr2);
-                    if (m4181a == -1) {
-                        i3 = bArr.length - m4189a;
+                this.f6020d = new FileOutputStream(new File(getServerUrl, extractBoundary));
+                if (this.f6020d != null && -1 != (findHeaderEnd = findHeaderEnd(bArr, i))) {
+                    long indexOf = KmpMatch.indexOf(bArr, findHeaderEnd, bArr2);
+                    if (indexOf == -1) {
+                        i3 = bArr.length - findHeaderEnd;
                     } else {
-                        i3 = ((int) m4181a) - m4189a;
+                        i3 = ((int) indexOf) - findHeaderEnd;
                     }
-                    this.f6020d.write(bArr, m4189a, i3);
+                    this.f6020d.write(bArr, findHeaderEnd, i3);
                     this.f6020d.flush();
                 }
             } catch (IOException e2) {
@@ -280,7 +280,7 @@ class HttpSession implements Runnable {
     }
 
     /* renamed from: a */
-    private int m4189a(byte[] bArr, int i) {
+    private int findHeaderEnd(byte[] bArr, int i) {
         boolean z;
         while (true) {
             if (i >= bArr.length - 4) {
@@ -314,28 +314,28 @@ class HttpSession implements Runnable {
     }
 
     /* renamed from: b */
-    private long m4185b(byte[] bArr, int i) {
-        return KmpMatch.m4181a(bArr, i, "Content-Disposition:".getBytes());
+    private long findContentDisposition(byte[] bArr, int i) {
+        return KmpMatch.indexOf(bArr, i, "Content-Disposition:".getBytes());
     }
 
     /* renamed from: c */
-    private String m4183c(byte[] bArr, int i) {
-        int m4185b = (int) m4185b(bArr, i);
-        if (-1 == m4185b) {
+    private String extractUploadFileName(byte[] bArr, int i) {
+        int findContentDisposition = (int) findContentDisposition(bArr, i);
+        if (-1 == findContentDisposition) {
             return null;
         }
-        int i2 = m4185b;
+        int i2 = findContentDisposition;
         while (i2 < bArr.length && bArr[i2] != 13) {
             i2++;
         }
         if (bArr[i2] == 13) {
-            return new String(bArr, m4185b, i2 - m4185b);
+            return new String(bArr, findContentDisposition, i2 - findContentDisposition);
         }
         return null;
     }
 
     /* renamed from: a */
-    private String m4193a(String str) {
+    private String extractBoundary(String str) {
         int indexOf;
         if (str.length() == 0 || str.indexOf("Content-Disposition") != 0 || -1 == (indexOf = str.indexOf("filename="))) {
             return null;
@@ -344,7 +344,7 @@ class HttpSession implements Runnable {
     }
 
     /* renamed from: b */
-    private String m4186b(String str) {
+    private String extractQuotedFileName(String str) {
         int indexOf;
         if (str == null || (indexOf = str.indexOf("boundary=")) < 0) {
             return null;
@@ -353,26 +353,26 @@ class HttpSession implements Runnable {
     }
 
     /* renamed from: a */
-    private void m4194a(BufferedReader bufferedReader, Properties properties, Properties properties2, Properties properties3) throws InterruptedException {
-        String m4184c;
+    private void decodeRequestHeader(BufferedReader bufferedReader, Properties properties, Properties properties2, Properties properties3) throws InterruptedException {
+        String percentDecode;
         try {
             String readLine = bufferedReader.readLine();
             if (readLine != null) {
                 StringTokenizer stringTokenizer = new StringTokenizer(readLine);
                 if (!stringTokenizer.hasMoreTokens()) {
-                    m4192a("400 Bad Request", "BAD REQUEST: Syntax error. Usage: GET /example/file.html");
+                    sendErrorResponse("400 Bad Request", "BAD REQUEST: Syntax error. Usage: GET /example/file.html");
                 }
                 properties.put("method", stringTokenizer.nextToken());
                 if (!stringTokenizer.hasMoreTokens()) {
-                    m4192a("400 Bad Request", "BAD REQUEST: Missing URI. Usage: GET /example/file.html");
+                    sendErrorResponse("400 Bad Request", "BAD REQUEST: Missing URI. Usage: GET /example/file.html");
                 }
                 String nextToken = stringTokenizer.nextToken();
                 int indexOf = nextToken.indexOf(63);
                 if (indexOf >= 0) {
-                    m4190a(nextToken.substring(indexOf + 1), properties2);
-                    m4184c = m4184c(nextToken.substring(0, indexOf));
+                    decodeQueryParams(nextToken.substring(indexOf + 1), properties2);
+                    percentDecode = percentDecode(nextToken.substring(0, indexOf));
                 } else {
-                    m4184c = m4184c(nextToken);
+                    percentDecode = percentDecode(nextToken);
                 }
                 if (stringTokenizer.hasMoreTokens()) {
                     String readLine2 = bufferedReader.readLine();
@@ -384,15 +384,15 @@ class HttpSession implements Runnable {
                         readLine2 = bufferedReader.readLine();
                     }
                 }
-                properties.put("uri", m4184c);
+                properties.put("uri", percentDecode);
             }
         } catch (IOException e) {
-            m4192a("500 Internal Server Error", "SERVER INTERNAL ERROR: IOException: " + e.getMessage());
+            sendErrorResponse("500 Internal Server Error", "SERVER INTERNAL ERROR: IOException: " + e.getMessage());
         }
     }
 
     /* renamed from: c */
-    private String m4184c(String str) throws InterruptedException {
+    private String percentDecode(String str) throws InterruptedException {
         try {
             StringBuffer stringBuffer = new StringBuffer();
             int i = 0;
@@ -414,33 +414,33 @@ class HttpSession implements Runnable {
             }
             return stringBuffer.toString();
         } catch (Exception e) {
-            m4192a("400 Bad Request", "BAD REQUEST: Bad percent-encoding.");
+            sendErrorResponse("400 Bad Request", "BAD REQUEST: Bad percent-encoding.");
             return null;
         }
     }
 
     /* renamed from: a */
-    private void m4190a(String str, Properties properties) throws InterruptedException {
+    private void decodeQueryParams(String str, Properties properties) throws InterruptedException {
         if (str != null) {
             StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
             while (stringTokenizer.hasMoreTokens()) {
                 String nextToken = stringTokenizer.nextToken();
                 int indexOf = nextToken.indexOf(61);
                 if (indexOf >= 0) {
-                    properties.put(m4184c(nextToken.substring(0, indexOf)).trim(), m4184c(nextToken.substring(indexOf + 1)));
+                    properties.put(percentDecode(nextToken.substring(0, indexOf)).trim(), percentDecode(nextToken.substring(indexOf + 1)));
                 }
             }
         }
     }
 
     /* renamed from: a */
-    private void m4192a(String str, String str2) throws InterruptedException {
-        m4191a(str, "text/plain", (Properties) null, new ByteArrayInputStream(str2.getBytes()));
+    private void sendErrorResponse(String str, String str2) throws InterruptedException {
+        sendResponse(str, "text/plain", (Properties) null, new ByteArrayInputStream(str2.getBytes()));
         throw new InterruptedException();
     }
 
     /* renamed from: a */
-    private void m4191a(String str, String str2, Properties properties, InputStream inputStream) {
+    private void sendResponse(String str, String str2, Properties properties, InputStream inputStream) {
         try {
             try {
                 if (str == null) {

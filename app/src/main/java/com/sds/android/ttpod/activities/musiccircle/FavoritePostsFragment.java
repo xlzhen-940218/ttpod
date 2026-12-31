@@ -94,7 +94,7 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
         this.mFooter = new MusiccircleFooter(getActivity().getLayoutInflater(), new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.FavoritePostsFragment.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                FavoritePostsFragment.this.requestFavoritePost((List) FavoritePostsFragment.this.mFavoriteMessages.get(FavoritePostsFragment.this.mPager.m4669a()));
+                FavoritePostsFragment.this.requestFavoritePost((List) FavoritePostsFragment.this.mFavoriteMessages.get(FavoritePostsFragment.this.mPager.getCurrentPage()));
             }
         });
         this.mListView = (DragUpdateListView) this.mStateView.findViewById(R.id.dragupdate_listview);
@@ -111,11 +111,11 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
 
             @Override // android.widget.AbsListView.OnScrollListener
             public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-                if (ListViewUtils.m8262b(i, i2, i3) && FavoritePostsFragment.this.mRequestState != RequestState.REQUESTING) {
-                    int m4662d = FavoritePostsFragment.this.mPager.m4662d();
-                    if (!FavoritePostsFragment.this.mPager.m4661d(m4662d)) {
-                        FavoritePostsFragment.this.mPager.m4663c(m4662d);
-                        FavoritePostsFragment.this.requestFavoritePost((List) FavoritePostsFragment.this.mFavoriteMessages.get(FavoritePostsFragment.this.mPager.m4669a()));
+                if (ListViewUtils.isNearBottom(i, i2, i3) && FavoritePostsFragment.this.mRequestState != RequestState.REQUESTING) {
+                    int getNextPage = FavoritePostsFragment.this.mPager.getNextPage();
+                    if (!FavoritePostsFragment.this.mPager.isBeyondLastPage(getNextPage)) {
+                        FavoritePostsFragment.this.mPager.setCurrentPage(getNextPage);
+                        FavoritePostsFragment.this.requestFavoritePost((List) FavoritePostsFragment.this.mFavoriteMessages.get(FavoritePostsFragment.this.mPager.getCurrentPage()));
                     }
                 }
             }
@@ -129,9 +129,9 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mFavoriteAdapter.getCount());
-        if (m8266a > -1) {
-            launchFragment(SubPostDetailFragment.createByPost(this.mFavoriteAdapter.getItem(m8266a), "favorite"));
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mFavoriteAdapter.getCount());
+        if (getDataPosition > -1) {
+            launchFragment(SubPostDetailFragment.createByPost(this.mFavoriteAdapter.getItem(getDataPosition), "favorite"));
         }
     }
 

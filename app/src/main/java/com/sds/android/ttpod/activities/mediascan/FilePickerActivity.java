@@ -98,14 +98,14 @@ public class FilePickerActivity extends SlidingClosableActivity {
         this.mListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-                int m8266a = ListViewUtils.m8266a(FilePickerActivity.this.mListView.getHeaderViewsCount(), i, FilePickerActivity.this.mAdapter.getCount());
-                if (m8266a <= -1) {
+                int getDataPosition = ListViewUtils.getDataPosition(FilePickerActivity.this.mListView.getHeaderViewsCount(), i, FilePickerActivity.this.mAdapter.getCount());
+                if (getDataPosition <= -1) {
                     return;
                 }
-                if (FileUtils.isDir(FilePickerActivity.this.mAdapter.getItem(m8266a).f2692a)) {
-                    FilePickerActivity.this.mAdapter.m8028a(FilePickerActivity.this.mAdapter.getItem(m8266a).f2692a, false, m8266a, FilePickerActivity.EMPTY_STRING_LIST);
+                if (FileUtils.isDir(FilePickerActivity.this.mAdapter.getItem(getDataPosition).f2692a)) {
+                    FilePickerActivity.this.mAdapter.m8028a(FilePickerActivity.this.mAdapter.getItem(getDataPosition).f2692a, false, getDataPosition, FilePickerActivity.EMPTY_STRING_LIST);
                 } else {
-                    FilePickerActivity.this.mAdapter.m8029a(FilePickerActivity.this.mAdapter.getItem(m8266a).f2692a);
+                    FilePickerActivity.this.mAdapter.m8029a(FilePickerActivity.this.mAdapter.getItem(getDataPosition).f2692a);
                 }
             }
         });
@@ -442,7 +442,7 @@ public class FilePickerActivity extends SlidingClosableActivity {
                     FilePickerActivity.this.setSelectNoneAction();
                 }
                 final File file2 = file;
-                TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<File, C0749a[]>(file) { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.1
+                TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<File, C0749a[]>(file) { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.1
                     /* JADX INFO: Access modifiers changed from: protected */
                     @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                     /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -521,10 +521,10 @@ public class FilePickerActivity extends SlidingClosableActivity {
             c0755c.f2711c.setOnCheckedChangeListener(null);
             c0755c.f2711c.setChecked(item.f2693b);
             c0755c.f2711c.setContentDescription("" + i);
-            c0755c.f2711c.setOnCheckedChangeListener(new IconTextView.InterfaceC1067a() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.4
-                @Override // com.sds.android.ttpod.common.widget.IconTextView.InterfaceC1067a
+            c0755c.f2711c.setOnCheckedChangeListener(new IconTextView.OnCheckedChangeListener() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.4
+                @Override // com.sds.android.ttpod.common.widget.IconTextView.OnCheckedChangeListener
                 /* renamed from: a */
-                public void mo7202a(IconTextView iconTextView, boolean z, boolean z2) {
+                public void onCheckedChanged(IconTextView iconTextView, boolean z, boolean z2) {
                     if (i < C0750b.this.f2695b.length && i >= 0) {
                         C0750b.this.m8029a(C0750b.this.getItem(i).f2692a);
                     }
@@ -559,7 +559,7 @@ public class FilePickerActivity extends SlidingClosableActivity {
             this.f2709a = textView;
             this.f2710b = textView2;
             this.f2711c = iconTextView;
-            this.f2711c.m7217a(R.string.icon_unchecked, R.string.icon_checked);
+            this.f2711c.setText(R.string.icon_unchecked, R.string.icon_checked);
             this.f2711c.setCheckable(true);
         }
     }

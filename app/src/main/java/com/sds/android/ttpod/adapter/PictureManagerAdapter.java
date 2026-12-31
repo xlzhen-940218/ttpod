@@ -78,14 +78,14 @@ public class PictureManagerAdapter extends BaseAdapter {
                 pictureDataItem.f3145g = FileUtils.exists(pictureDataItem.getLocalLyricPath()) ? false : true;
                 c0953a.m7665a(pictureDataItem);
                 String str = TTPodConfig.getArtistPath() + File.separator + PictureManagerAdapter.this.f3126d + File.separator;
-                ArrayList<Integer> m2128b = PictureSearchTask.m2128b(str);
-                if (m2128b == null) {
-                    m2128b = new ArrayList<>();
+                ArrayList<Integer> loadDownloadedPictureIds = PictureSearchTask.loadDownloadedPictureIds(str);
+                if (loadDownloadedPictureIds == null) {
+                    loadDownloadedPictureIds = new ArrayList<>();
                 }
-                m2128b.add(Integer.valueOf(pictureDataItem.getId()));
-                PictureSearchTask.m2134a(str, m2128b);
+                loadDownloadedPictureIds.add(Integer.valueOf(pictureDataItem.getId()));
+                PictureSearchTask.saveDownloadedPictureIds(str, loadDownloadedPictureIds);
             } else if (!pictureDataItem.f3144f) {
-                OfflineModeUtils.m8255a(PictureManagerAdapter.this.context, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3.1
+                OfflineModeUtils.showOfflineConfirmDialog(PictureManagerAdapter.this.context, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3.1
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i) {
                         if (i == -1) {
@@ -101,7 +101,7 @@ public class PictureManagerAdapter extends BaseAdapter {
         public void m7675a(PictureDataItem pictureDataItem, PictureManagerViewHolder.PictureManagerSubLayoutViewHolder c0953a) {
             pictureDataItem.f3144f = true;
             c0953a.m7665a(pictureDataItem);
-            TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<PictureDataItem, PictureDataItem>(pictureDataItem) { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3.2
+            TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<PictureDataItem, PictureDataItem>(pictureDataItem) { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3.2
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -111,7 +111,7 @@ public class PictureManagerAdapter extends BaseAdapter {
                         return null;
                     }
                     PictureManagerAdapter.this.reentrantReadWriteLock.readLock().unlock();
-                    HttpRequest.Response m8708a = HttpRequest.m8708a(new HttpGet(pictureDataItem2.getUrl()), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
+                    HttpRequest.Response m8708a = HttpRequest.executeGetRequest(new HttpGet(pictureDataItem2.getUrl()), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
                     InputStream m8688e = m8708a != null ? m8708a.getInputStream() : null;
                     if (m8688e != null) {
                         String str = pictureDataItem2.getLocalLyricPath() + ".tmp";
@@ -242,7 +242,7 @@ public class PictureManagerAdapter extends BaseAdapter {
             this.pictureDataItemArrayList = null;
             notifyDataSetChanged();
             this.networkLoadView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
-            TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<Void, Integer>(null) { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.2
+            TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Void, Integer>(null) { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.2
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -274,7 +274,7 @@ public class PictureManagerAdapter extends BaseAdapter {
                         if (TTTextUtils.isValidateMediaString(m8397o)) {
                             PictureManagerAdapter.this.f3126d = m8397o;
                         }
-                        PictureSearchTask.m2127b(PictureManagerAdapter.this.mediaItem.getID(), PictureManagerAdapter.this.f3126d);
+                        PictureSearchTask.updateArtistPictureLink(PictureManagerAdapter.this.mediaItem.getID(), PictureManagerAdapter.this.f3126d);
                         return items.size();
                     } catch (Exception e) {
                         e.printStackTrace();

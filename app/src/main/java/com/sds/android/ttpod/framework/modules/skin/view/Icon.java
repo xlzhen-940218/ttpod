@@ -79,7 +79,7 @@ public class Icon extends android.widget.ImageView {
     }
 
     /* renamed from: a */
-    public void m3488a(Drawable drawable) {
+    public void addStateDrawable(Drawable drawable) {
         this.stateImageVector.add(drawable);
         setState(this.state);
     }

@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 /* loaded from: classes.dex */
 public class TimeUtils {
     /* renamed from: a */
-    public static CharSequence m8155a(Context context, long j) {
+    public static CharSequence formatRelativeTime(Context context, long j) {
         long seconds = TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()) - j;
         long j2 = seconds / 31536000;
         if (j2 != 0) {
@@ -35,7 +35,7 @@ public class TimeUtils {
     }
 
     /* renamed from: a */
-    public static String m8157a(long j) {
+    public static String formatDateWithWeekday(long j) {
         String format;
         try {
             Date date = new Date(TimeUnit.SECONDS.toMillis(j));
@@ -65,12 +65,12 @@ public class TimeUtils {
     }
 
     /* renamed from: b */
-    public static String m8154b(long j) {
+    public static String formatHourMinute(long j) {
         return new SimpleDateFormat("kk:mm").format(Long.valueOf(TimeUnit.SECONDS.toMillis(j)));
     }
 
     /* renamed from: a */
-    public static String m8156a(long j, String str) {
+    public static String formatTime(long j, String str) {
         return new SimpleDateFormat(str).format(Long.valueOf(j));
     }
 }

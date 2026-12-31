@@ -39,7 +39,7 @@ public class MediaScanExcludeActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setContentView(R.layout.activity_mediascan_exclude);
         setTitle(R.string.mediascan_setting_choose_exclude_folders);
-        this.mExcludeFolderSet = Preferences.m2882g() != null ? Preferences.m2882g() : this.mExcludeFolderSet;
+        this.mExcludeFolderSet = Preferences.getMediaScanExcludeFolderSet() != null ? Preferences.getMediaScanExcludeFolderSet() : this.mExcludeFolderSet;
         for (String str : this.mExcludeFolderSet) {
             if (FileUtils.exists(str)) {
                 this.mAllFolderList.add(str);
@@ -68,7 +68,7 @@ public class MediaScanExcludeActivity extends SlidingClosableActivity {
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onPause() {
         super.onPause();
-        Preferences.m3008a(new HashSet(this.mExcludeFolderSet));
+        Preferences.setMediaScanExcludeFolderSet(new HashSet(this.mExcludeFolderSet));
     }
 
     public void updateGroupList(GroupType groupType, List<GroupItem> list) {

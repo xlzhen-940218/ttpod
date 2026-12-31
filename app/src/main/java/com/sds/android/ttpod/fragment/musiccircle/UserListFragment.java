@@ -50,9 +50,9 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CommandCenter.getInstance().execute(new Command(CommandID.SET_LOGIN_UID, Long.valueOf(m2954aq.getUserId())));
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CommandCenter.getInstance().execute(new Command(CommandID.SET_LOGIN_UID, Long.valueOf(getUserInfo.getUserId())));
         }
     }
 
@@ -69,11 +69,11 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
 
             @Override // android.widget.AbsListView.OnScrollListener
             public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-                if (ListViewUtils.m8262b(i, i2, i3) && UserListFragment.this.mRequestState != RequestState.REQUESTING) {
-                    int m4662d = UserListFragment.this.mPager.m4662d();
-                    if (!UserListFragment.this.mPager.m4661d(m4662d)) {
-                        UserListFragment.this.mPager.m4663c(m4662d);
-                        UserListFragment.this.requestData(UserListFragment.this.mPager.m4669a(), 50);
+                if (ListViewUtils.isNearBottom(i, i2, i3) && UserListFragment.this.mRequestState != RequestState.REQUESTING) {
+                    int getNextPage = UserListFragment.this.mPager.getNextPage();
+                    if (!UserListFragment.this.mPager.isBeyondLastPage(getNextPage)) {
+                        UserListFragment.this.mPager.setCurrentPage(getNextPage);
+                        UserListFragment.this.requestData(UserListFragment.this.mPager.getCurrentPage(), 50);
                     }
                 }
             }
@@ -128,16 +128,16 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
 
     public void setPageTotal(int i) {
         if (i >= 1) {
-            this.mPager.m4665b(i);
+            this.mPager.setTotalPages(i);
         }
     }
 
     public void setPageStart(int i) {
-        this.mPager.m4668a(i);
+        this.mPager.setStartPage(i);
     }
 
     public void setPageCurrent(int i) {
-        this.mPager.m4663c(i);
+        this.mPager.setCurrentPage(i);
     }
 
     public void setLoadingState(StateView.EnumC2248b enumC2248b) {
@@ -153,22 +153,22 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
     public void reload() {
         this.mUsers.clear();
         this.mStateView.setState(StateView.EnumC2248b.LOADING);
-        requestData(this.mPager.m4669a(), 50);
+        requestData(this.mPager.getCurrentPage(), 50);
     }
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
-        if (m8266a > -1) {
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
+        if (getDataPosition > -1) {
             this.mListView.getContext();
-            if (Preferences.m2954aq() != null) {
-                WrapUserPostListFragment createUserPostListFragmentByUser = WrapUserPostListFragment.createUserPostListFragmentByUser((TTPodUser) this.mAdapter.getItem(m8266a), onCreateOrigin());
+            if (Preferences.getUserInfo() != null) {
+                WrapUserPostListFragment createUserPostListFragmentByUser = WrapUserPostListFragment.createUserPostListFragmentByUser((TTPodUser) this.mAdapter.getItem(getDataPosition), onCreateOrigin());
                 createUserPostListFragmentByUser.getArguments().putString("title", onCreateTitle());
                 launchFragment(createUserPostListFragmentByUser);
-                onItemClickEvent(adapterView, view, m8266a, j);
+                onItemClickEvent(adapterView, view, getDataPosition, j);
                 return;
             }
-            EntryUtils.m8297a(true);
+            EntryUtils.launchLogin(true);
         }
     }
 

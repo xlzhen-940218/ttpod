@@ -115,27 +115,27 @@ public class BackgroundItem implements Serializable {
     }
 
     /* renamed from: a */
-    public void m3335a(Drawable drawable) {
+    public void setDrawable(Drawable drawable) {
         this.f6931e = drawable;
     }
 
     /* renamed from: e */
-    public Drawable m3328e() {
+    public Drawable getDrawable() {
         return this.f6931e;
     }
 
     /* renamed from: f */
-    public Bitmap m3327f() {
+    public Bitmap getThumbnailBitmap() {
         return this.f6932f;
     }
 
     /* renamed from: a */
-    public void m3336a(Bitmap bitmap) {
+    public void setBlurBitmap(Bitmap bitmap) {
         this.f6933g = bitmap;
     }
 
     /* renamed from: g */
-    public Bitmap m3326g() {
+    public Bitmap getBlurBitmap() {
         return this.f6933g;
     }
 
@@ -144,7 +144,7 @@ public class BackgroundItem implements Serializable {
         StringBuilder stringBuffer = new StringBuilder();
         if (this.resourceTypeEnum == ResourceTypeEnum.ORIGINAL) {
             stringBuffer.append("assets://");
-            stringBuffer.append(TTPodConfig.m5292p());
+            stringBuffer.append(TTPodConfig.getBkgsFolderName());
         } else if (this.resourceTypeEnum == ResourceTypeEnum.ADD_BY_USER) {
             stringBuffer.append("file://");
             stringBuffer.append(TTPodConfig.getBkgsPath());

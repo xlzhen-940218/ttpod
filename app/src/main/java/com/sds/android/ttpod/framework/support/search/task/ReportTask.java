@@ -27,18 +27,18 @@ import org.apache.http.params.HttpConnectionParams;
 public class ReportTask implements Runnable {
 
     /* renamed from: a */
-    private EnumC2097b f7311a;
+    private ReportReason reportReason;
 
     /* renamed from: b */
-    private EnumC2096a f7312b;
+    private ReportType reportType;
 
     /* renamed from: c */
-    private MediaItem f7313c;
+    private MediaItem mediaItem;
 
     /* compiled from: ReportTask.java */
     /* renamed from: com.sds.android.ttpod.framework.support.search.task.d$a */
     /* loaded from: classes.dex */
-    public enum EnumC2096a {
+    public enum ReportType {
         REPORT_NO_CONTENT_STATE,
         REPORT_NO_MATCH_STATE,
         REPORT_LOW_QUALITY_STATE
@@ -47,33 +47,33 @@ public class ReportTask implements Runnable {
     /* compiled from: ReportTask.java */
     /* renamed from: com.sds.android.ttpod.framework.support.search.task.d$b */
     /* loaded from: classes.dex */
-    public enum EnumC2097b {
+    public enum ReportReason {
         REPORT_TYPE_LYRIC,
         REPORT_TYPE_PICTURE
     }
 
-    public ReportTask(EnumC2097b enumC2097b, EnumC2096a enumC2096a, MediaItem mediaItem) {
-        this.f7311a = enumC2097b;
-        this.f7312b = enumC2096a;
-        this.f7313c = mediaItem;
+    public ReportTask(ReportReason enumC2097b, ReportType enumC2096a, MediaItem mediaItem) {
+        this.reportReason = enumC2097b;
+        this.reportType = enumC2096a;
+        this.mediaItem = mediaItem;
     }
 
     @Override // java.lang.Runnable
     public void run() {
         Boolean valueOf;
         Boolean.valueOf(false);
-        if (EnumC2097b.REPORT_TYPE_LYRIC == this.f7311a) {
-            //StatisticUtils.m4907a("lyric_pic", "report", "lyric", this.f7312b.ordinal(), this.f7313c.getSongID().longValue(), this.f7313c.getArtist(), this.f7313c.getTitle());
-            valueOf = Boolean.valueOf(m2120a("http://lrc.ttpod.com/report?", m2121a()));
+        if (ReportReason.REPORT_TYPE_LYRIC == this.reportReason) {
+            //StatisticUtils.m4907a("lyric_pic", "report", "lyric", this.reportType.ordinal(), this.mediaItem.getSongID().longValue(), this.mediaItem.getArtist(), this.mediaItem.getTitle());
+            valueOf = Boolean.valueOf(postReport("http://lrc.ttpod.com/report?", m2121a()));
         } else {
-            //StatisticUtils.m4907a("lyric_pic", "report", "picture", this.f7312b.ordinal(), this.f7313c.getSongID().longValue(), this.f7313c.getArtist(), this.f7313c.getTitle());
-            valueOf = Boolean.valueOf(m2120a("http://picdown.ttpod.cn/picreport?", m2118b()));
+            //StatisticUtils.m4907a("lyric_pic", "report", "picture", this.reportType.ordinal(), this.mediaItem.getSongID().longValue(), this.mediaItem.getArtist(), this.mediaItem.getTitle());
+            valueOf = Boolean.valueOf(postReport("http://picdown.ttpod.cn/picreport?", m2118b()));
         }
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_REPORT, this.f7311a, this.f7313c, valueOf), ModuleID.SEARCH);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_REPORT, this.reportReason, this.mediaItem, valueOf), ModuleID.SEARCH);
     }
 
     /* renamed from: a */
-    protected boolean m2120a(String str, List<? extends NameValuePair> list) {
+    protected boolean postReport(String str, List<? extends NameValuePair> list) {
         BasicHttpParams basicHttpParams = new BasicHttpParams();
         HttpConnectionParams.setConnectionTimeout(basicHttpParams, (int) TimeUnit.SECONDS.toMillis(5L));
         DefaultHttpClient defaultHttpClient = new DefaultHttpClient(basicHttpParams);
@@ -99,10 +99,10 @@ public class ReportTask implements Runnable {
     ArrayList<BasicNameValuePair> m2121a() {
         ArrayList<BasicNameValuePair> arrayList = new ArrayList<>();
         arrayList.add(new BasicNameValuePair("lrcid", ""));
-        arrayList.add(new BasicNameValuePair("level", String.valueOf(this.f7312b)));
+        arrayList.add(new BasicNameValuePair("level", String.valueOf(this.reportType)));
         arrayList.add(new BasicNameValuePair("ti", ""));
         arrayList.add(new BasicNameValuePair("ar", ""));
-        m2119a(arrayList);
+        appendMediaParams(arrayList);
         HashMap<String, Object> m8488e = EnvironmentUtils.UUIDConfig.getUuidMaps();
         for (String str : m8488e.keySet()) {
             arrayList.add(new BasicNameValuePair(str, m8488e.get(str).toString()));
@@ -114,9 +114,9 @@ public class ReportTask implements Runnable {
     ArrayList<BasicNameValuePair> m2118b() {
         ArrayList<BasicNameValuePair> arrayList = new ArrayList<>();
         arrayList.add(new BasicNameValuePair("arpic", ""));
-        arrayList.add(new BasicNameValuePair("level", String.valueOf(this.f7312b)));
+        arrayList.add(new BasicNameValuePair("level", String.valueOf(this.reportType)));
         arrayList.add(new BasicNameValuePair("ar", ""));
-        m2119a(arrayList);
+        appendMediaParams(arrayList);
         HashMap<String, Object> m8488e = EnvironmentUtils.UUIDConfig.getUuidMaps();
         for (String str : m8488e.keySet()) {
             arrayList.add(new BasicNameValuePair(str, m8488e.get(str).toString()));
@@ -125,15 +125,15 @@ public class ReportTask implements Runnable {
     }
 
     /* renamed from: a */
-    private void m2119a(ArrayList<BasicNameValuePair> arrayList) {
-        arrayList.add(new BasicNameValuePair("title", this.f7313c.getTitle()));
-        arrayList.add(new BasicNameValuePair("artist", this.f7313c.getArtist()));
-        arrayList.add(new BasicNameValuePair("album", this.f7313c.getAlbum()));
-        String m8402j = FileUtils.getFilename(this.f7313c.getLocalDataSource());
+    private void appendMediaParams(ArrayList<BasicNameValuePair> arrayList) {
+        arrayList.add(new BasicNameValuePair("title", this.mediaItem.getTitle()));
+        arrayList.add(new BasicNameValuePair("artist", this.mediaItem.getArtist()));
+        arrayList.add(new BasicNameValuePair("album", this.mediaItem.getAlbum()));
+        String m8402j = FileUtils.getFilename(this.mediaItem.getLocalDataSource());
         arrayList.add(new BasicNameValuePair("filename", m8402j));
         arrayList.add(new BasicNameValuePair("mediatype", m8402j.substring(m8402j.lastIndexOf(46) + 1)));
-        arrayList.add(new BasicNameValuePair("duration", String.valueOf(this.f7313c.getDuration())));
-        arrayList.add(new BasicNameValuePair("bitrate", String.valueOf(this.f7313c.getBitRate())));
-        arrayList.add(new BasicNameValuePair("srate", String.valueOf(this.f7313c.getSampleRate())));
+        arrayList.add(new BasicNameValuePair("duration", String.valueOf(this.mediaItem.getDuration())));
+        arrayList.add(new BasicNameValuePair("bitrate", String.valueOf(this.mediaItem.getBitRate())));
+        arrayList.add(new BasicNameValuePair("srate", String.valueOf(this.mediaItem.getSampleRate())));
     }
 }

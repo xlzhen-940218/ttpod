@@ -13,7 +13,7 @@ import com.sds.android.ttpod.framework.modules.ModuleID;
 /* loaded from: classes.dex */
 public class NetworkTypeChangeReceiver extends BroadcastReceiver {
     /* renamed from: a */
-    public static IntentFilter m4126a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
         return intentFilter;
@@ -22,7 +22,7 @@ public class NetworkTypeChangeReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         if ("android.net.conn.CONNECTIVITY_CHANGE".equals(intent.getAction())) {
-            CommandCenter.getInstance().m4604a(new Command(CommandID.NET_WORK_TYPE_CHANGED, new Object[0]), ModuleID.MONITOR);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.NET_WORK_TYPE_CHANGED, new Object[0]), ModuleID.MONITOR);
         }
     }
 }

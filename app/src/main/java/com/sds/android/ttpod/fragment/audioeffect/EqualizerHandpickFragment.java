@@ -40,8 +40,8 @@ public class EqualizerHandpickFragment extends BaseEqualizerFragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         if (this.mRootView == null) {
             this.mRootView = layoutInflater.inflate(R.layout.fragment_audio_effect_reverb, viewGroup, false);
-            AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-            initHandpickData(m2457s != null ? m2457s.m4421g() : "");
+            AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+            initHandpickData(getAudioEffectParam != null ? getAudioEffectParam.getEqualizerText() : "");
             initGridView();
         }
         return this.mRootView;
@@ -82,13 +82,13 @@ public class EqualizerHandpickFragment extends BaseEqualizerFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void performItemClick(String str) {
         if (str.equals(KEY_CUSTOM)) {
-            String m2966ah = Preferences.m2966ah();
-            TTEqualizer.Settings equalizerSettingsByName = StringUtils.isEmpty(m2966ah) ? getEqualizerSettingsByName(str) : new TTEqualizer.Settings(m2966ah);
+            String getCustomEqualizerSetting = Preferences.getCustomEqualizerSetting();
+            TTEqualizer.Settings equalizerSettingsByName = StringUtils.isEmpty(getCustomEqualizerSetting) ? getEqualizerSettingsByName(str) : new TTEqualizer.Settings(getCustomEqualizerSetting);
             setEqualizer(equalizerSettingsByName);
             startCustomEqualizerActivity(equalizerSettingsByName);
         } else {
             setEqualizer(getEqualizerSettingsByName(str));
-            Preferences.m3075C(true);
+            Preferences.setEffectIsEdit(true);
         }
         this.mHandpickAdapter.m7611a(str);
         if (!this.mIsSelected) {

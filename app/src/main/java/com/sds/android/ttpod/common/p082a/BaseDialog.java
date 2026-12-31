@@ -60,8 +60,7 @@ public abstract class BaseDialog extends Dialog {
     /* renamed from: o */
     private OnClickListener middleOnClickListener;
 
-    /* renamed from: p */
-    private boolean f3565p;
+    private boolean autoDismiss;
 
     /* renamed from: q */
     private DialogInterface.OnCancelListener onCancelListener;
@@ -86,24 +85,24 @@ public abstract class BaseDialog extends Dialog {
     /* renamed from: a */
     protected abstract <T> T getDialog();
 
-    public BaseDialog(Context context, int i) {
-        super(context, i);
-        this.f3565p = true;
-        this.onCancelListener = new DialogInterface.OnCancelListener() { // from class: com.sds.android.ttpod.common.a.a.2
-            @Override // android.content.DialogInterface.OnCancelListener
+    public BaseDialog(Context context, int themeResId) {
+        super(context, themeResId);
+        this.autoDismiss = true;
+        this.onCancelListener = new DialogInterface.OnCancelListener() {
+            @Override
             public void onCancel(DialogInterface dialogInterface) {
                 if (BaseDialog.this.cancelOnClickListener != null) {
                     BaseDialog.this.cancelOnClickListener.onClick(BaseDialog.this.getDialog());
                 }
             }
         };
-        this.selfOnDismissListener = new DialogInterface.OnDismissListener() { // from class: com.sds.android.ttpod.common.a.a.3
-            @Override // android.content.DialogInterface.OnDismissListener
+        this.selfOnDismissListener = new DialogInterface.OnDismissListener() {
+            @Override
             public void onDismiss(DialogInterface dialogInterface) {
                 if (BaseDialog.this.onDismissListener != null) {
                     BaseDialog.this.onDismissListener.onDismiss(dialogInterface);
                 }
-                AutoDelloc.m7232a((BaseDialog) dialogInterface);
+                AutoDelloc.dealloc((BaseDialog) dialogInterface);
             }
         };
         setCancelable(true);
@@ -127,9 +126,9 @@ public abstract class BaseDialog extends Dialog {
             this.cancelButton = leftButton;
         }
         setListener();
-        View mo6810d = mo6810d();
-        if (mo6810d != null) {
-            this.notificationView.addView(mo6810d);
+        View notificationContent = createNotificationView();
+        if (notificationContent != null) {
+            this.notificationView.addView(notificationContent);
         }
         this.bodyView.addView(inflate(getContext()));
         setContentView(this.mainDialog);
@@ -166,7 +165,7 @@ public abstract class BaseDialog extends Dialog {
                 } else {
                     BaseDialog.this.headerOnClickListener.onClick(BaseDialog.this.getDialog());
                 }
-                if (view == BaseDialog.this.cancelButton || BaseDialog.this.f3565p) {
+                if (view == BaseDialog.this.cancelButton || BaseDialog.this.autoDismiss) {
                     BaseDialog.this.dismiss();
                 }
             }
@@ -179,47 +178,40 @@ public abstract class BaseDialog extends Dialog {
         this.cancelButton.setText(R.string.cancel);
     }
 
-    /* renamed from: d */
-    protected View mo6810d() {
+    protected View createNotificationView() {
         return null;
     }
 
-    /* renamed from: a */
-    public void m7257a(boolean z) {
-        this.headerView.setVisibility(z ? View.VISIBLE : View.GONE);
+    public void setHeaderVisible(boolean visible) {
+        this.headerView.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
-    /* renamed from: b */
-    public void m7251b(boolean z) {
-        this.footerView.setVisibility(z ? View.VISIBLE : View.GONE);
+    public void setFooterVisible(boolean visible) {
+        this.footerView.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
-    /* renamed from: a */
-    public void m7264a(int i) {
-        this.mainDialog.setBackgroundResource(i);
-        this.headerView.setBackgroundResource(i);
-        this.footerView.setBackgroundResource(i);
-        this.bodyView.setBackgroundResource(i);
+    public void setBackgroundResource(int resId) {
+        this.mainDialog.setBackgroundResource(resId);
+        this.headerView.setBackgroundResource(resId);
+        this.footerView.setBackgroundResource(resId);
+        this.bodyView.setBackgroundResource(resId);
     }
 
-    /* renamed from: a */
-    public void m7262a(int i, OnClickListener onClickListener) {
+    public void setHeaderButton(int resId, OnClickListener onClickListener) {
         this.dividerButton.setVisibility(View.VISIBLE);
-        setButton(3, 0, i, onClickListener);
+        setButton(3, 0, resId, onClickListener);
     }
 
-    /* renamed from: b */
-    public void m7254b(int i, OnClickListener onClickListener) {
+    public void setMiddleButton(int resId, OnClickListener onClickListener) {
         this.okButton.setVisibility(View.GONE);
         this.cancelButton.setVisibility(View.GONE);
-        setButton(2, 0, i, onClickListener);
+        setButton(2, 0, resId, onClickListener);
     }
 
-    /* renamed from: a */
-    public void m7261a(int i, OnClickListener onClickListener, int i2, OnClickListener onClickListener2) {
+    public void setOKCancelButton(int okResId, OnClickListener okListener, int cancelResId, OnClickListener cancelListener) {
         this.middleButton.setVisibility(View.GONE);
-        setButton(0, 0, i, onClickListener);
-        setButton(1, 0, i2, onClickListener2);
+        setButton(0, 0, okResId, okListener);
+        setButton(1, 0, cancelResId, cancelListener);
     }
 
     /* renamed from: a */
@@ -276,33 +268,29 @@ public abstract class BaseDialog extends Dialog {
         this.titleTextView.setText(charSequence);
     }
 
-    /* renamed from: c */
-    public void m7248c(boolean z) {
-        m7260a(this.okButton, z);
+    public void setOKButtonHighlight(boolean highlight) {
+        setButtonHighlight(this.okButton, highlight);
     }
 
-    /* renamed from: d */
-    public void m7246d(boolean z) {
-        m7260a(this.cancelButton, z);
+    public void setCancelButtonHighlight(boolean highlight) {
+        setButtonHighlight(this.cancelButton, highlight);
     }
 
-    /* renamed from: e */
-    public void m7244e(boolean z) {
-        m7260a(this.middleButton, z);
+    public void setMiddleButtonHighlight(boolean highlight) {
+        setButtonHighlight(this.middleButton, highlight);
     }
 
-    /* renamed from: f */
-    public void m7242f(boolean z) {
-        this.f3565p = z;
+    public void setAutoDismiss(boolean autoDismiss) {
+        this.autoDismiss = autoDismiss;
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void show() {
-        m7248c(true);
+        setOKButtonHighlight(true);
         super.show();
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    @Override
     public void dismiss() {
         try {
             super.dismiss();
@@ -311,8 +299,7 @@ public abstract class BaseDialog extends Dialog {
         }
     }
 
-    /* renamed from: a */
-    private void m7260a(Button button, boolean selected) {
+    private void setButtonHighlight(Button button, boolean selected) {
         button.setBackgroundResource(selected ? R.drawable.xml_dialog_footer_button_background_highlight : R.drawable.xml_dialog_footer_button_background);
         button.setTextColor(getContext().getResources().getColor(selected ? R.color.dialog_footer_button_text_highlight : R.color.dialog_footer_button_text));
     }

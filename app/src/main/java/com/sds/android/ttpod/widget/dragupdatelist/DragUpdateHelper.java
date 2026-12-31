@@ -301,7 +301,7 @@ public class DragUpdateHelper implements ModifySizeNotifyLayout.InterfaceC2270a 
             if (this.f8290a == 0) {
                 this.f8292c.setText(this.f8297h);
             } else {
-                this.f8292c.setText(TimeUtils.m8155a(TTPodApplication.getApplication(), TimeUnit.MILLISECONDS.toSeconds(this.f8290a)).toString() + "刷新");
+                this.f8292c.setText(TimeUtils.formatRelativeTime(TTPodApplication.getApplication(), TimeUnit.MILLISECONDS.toSeconds(this.f8290a)).toString() + "刷新");
             }
         }
 

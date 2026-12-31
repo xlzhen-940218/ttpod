@@ -32,14 +32,14 @@ public abstract class BaseModule {
     public void onCreate() {
         Map<CommandID, Method> requestCommandMap = requestCommandMap();
         assertCommandMap(requestCommandMap);
-        CommandCenter.getInstance().m4597a(this, requestCommandMap);
+        CommandCenter.getInstance().registerReceiver(this, requestCommandMap);
     }
 
     public void onPreDestroy() {
     }
 
     public void onDestroy() {
-        CommandCenter.getInstance().m4599a(this);
+        CommandCenter.getInstance().unregisterReceiver(this);
     }
 
     private Map<CommandID, Method> requestCommandMap() {
@@ -58,7 +58,7 @@ public abstract class BaseModule {
                 if (commandID.getCommandType().equals(CommandType.TO_MODULE) && !commandID.getModuleID().equals(id())) {
                     throw new IllegalArgumentException("the CommandID." + commandID.name() + " is not belong to this module(ModuleID." + id().name() + ")!");
                 }
-                if (commandID.getCommandType().equals(CommandType.FROM_MODULE) && !ModuleManager.m4114a(commandID, id())) {
+                if (commandID.getCommandType().equals(CommandType.FROM_MODULE) && !ModuleManager.ensureModuleLoaded(commandID, id())) {
                     throw new IllegalArgumentException("the CommandID." + commandID.name() + " can not register in Module, because the CommandType is CommandType.FROM_MODULE and not be Declared in " + getClass() + " with annotation ObserverCommand !");
                 }
             }

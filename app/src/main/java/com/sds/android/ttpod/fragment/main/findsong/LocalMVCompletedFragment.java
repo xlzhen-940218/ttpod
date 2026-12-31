@@ -97,10 +97,10 @@ public class LocalMVCompletedFragment extends MVListFragment {
         map.put(CommandID.UPDATE_DOWNLOAD_TASK_STATE, ReflectUtils.loadMethod(getClass(), "updateTaskState", DownloadTaskInfo.class));
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(getRootView(), "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(getRootView(), "BackgroundMaskColor");
         mStateView.onThemeLoaded();
         this.mListAdapter.notifyDataSetChanged();
     }
@@ -297,10 +297,10 @@ public class LocalMVCompletedFragment extends MVListFragment {
                         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.GET_MV_THUMBNAIL, str));
                     }
                 }
-                ThemeManager.m3269a(c1594a.m5537c(), ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.m3269a(c1594a.m5535d(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeManager.m3269a(c1594a.m5539b(), ThemeElement.SONG_LIST_ITEM_MENU_IMAGE);
-                ThemeUtils.m8175a(c1594a.m5539b(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(c1594a.m5537c(), ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(c1594a.m5535d(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(c1594a.m5539b(), ThemeElement.SONG_LIST_ITEM_MENU_IMAGE);
+                ThemeUtils.applyIconText(c1594a.m5539b(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
             }
         }
 

@@ -152,12 +152,12 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         requestDataList(1);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mStateView.onThemeLoaded();
         this.mAZSideBar.onThemeLoaded();
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
         this.mSingerListAdapter.notifyDataSetChanged();
         if (this.mTopSingerManager != null) {
             this.mTopSingerManager.m5514a();
@@ -175,7 +175,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
                 }
                 this.mSingerDataList = new ArrayList<>();
                 this.mSingerDataList.addAll(dataList);
-                TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<Object, List<String>>(null) { // from class: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment.4
+                TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Object, List<String>>(null) { // from class: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment.4
                     /* JADX INFO: Access modifiers changed from: protected */
                     @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                     /* renamed from: c */
@@ -233,7 +233,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     }
 
     protected void updateAZKeys(List<String> AZKeys) {
-        DebugUtils.m8426a((Object) AZKeys, "AZKeys");
+        DebugUtils.assertNotNull((Object) AZKeys, "AZKeys");
         if (isViewAccessAble()) {
             AZKeys.add(0, this.mHotCharacter);
             this.mAZSideBar.setAZKeys(AZKeys);
@@ -295,9 +295,9 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
 
         /* renamed from: a */
         public void m5514a() {
-            ThemeManager.m3269a(this.f5286e, ThemeElement.SUB_BAR_TEXT);
-            ThemeManager.m3269a(this.f5286e, ThemeElement.TILE_MASK);
-            this.f5284c = ThemeManager.m3253d(ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.f5286e, ThemeElement.SUB_BAR_TEXT);
+            ThemeManager.applyTheme(this.f5286e, ThemeElement.TILE_MASK);
+            this.f5284c = ThemeManager.getColor(ThemeElement.SONG_LIST_ITEM_TEXT);
         }
 
         /* renamed from: b */
@@ -345,7 +345,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         if (singerData == null) {
             return null;
         }
-        return ArtistUtils.m8310a(singerData.getId());
+        return ArtistUtils.getSingerPicUrl(singerData.getId());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -485,8 +485,8 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
             String key = entry != null ? entry.getKey() : null;
             if (!TextUtils.isEmpty(key)) {
                 C1603a c1603a = (C1603a) view.getTag();
-                ThemeManager.m3269a(c1603a.f5281b, ThemeElement.SUB_BAR_TEXT);
-                ThemeManager.m3269a(c1603a.f5281b, ThemeElement.TILE_MASK);
+                ThemeManager.applyTheme(c1603a.f5281b, ThemeElement.SUB_BAR_TEXT);
+                ThemeManager.applyTheme(c1603a.f5281b, ThemeElement.TILE_MASK);
                 c1603a.f5281b.setText(key);
             }
         }
@@ -500,9 +500,9 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
             if (singerData != null) {
                 C1603a c1603a = (C1603a) view.getTag();
                 c1603a.f5281b.setText(singerData.getName());
-                ThemeManager.m3269a(c1603a.f5281b, ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.m3269a(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-                ThemeManager.m3269a(view.findViewById(R.id.item_click_view), ThemeElement.HOME_ARROW_IMAGE);
+                ThemeManager.applyTheme(c1603a.f5281b, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+                ThemeManager.applyTheme(view.findViewById(R.id.item_click_view), ThemeElement.HOME_ARROW_IMAGE);
                 view.setTag(R.id.view_bind_data, singerData);
             }
         }

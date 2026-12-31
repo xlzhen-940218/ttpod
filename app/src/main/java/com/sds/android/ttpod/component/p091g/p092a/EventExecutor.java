@@ -23,11 +23,11 @@ public class EventExecutor {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public EventExecutor(SEvent sEvent, EventHandler eventHandler, int i, int i2) {
-        SMotion[] m3802c = sEvent.m3802c();
+        SMotion[] getMotions = sEvent.getMotions();
         this.f4175c = i;
         this.f4176d = i2;
-        if (m3802c != null) {
-            for (SMotion sMotion : m3802c) {
+        if (getMotions != null) {
+            for (SMotion sMotion : getMotions) {
                 this.f4173a.add(new C1218c(sMotion, eventHandler));
             }
         }

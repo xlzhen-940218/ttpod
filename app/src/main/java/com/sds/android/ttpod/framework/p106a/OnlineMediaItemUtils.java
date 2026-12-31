@@ -16,13 +16,13 @@ import java.util.Set;
 /* loaded from: classes.dex */
 public class OnlineMediaItemUtils {
     /* renamed from: a */
-    public static String m4690a(OnlineMediaItem onlineMediaItem) {
-        return m4684a(m4686a(onlineMediaItem, m4683b(onlineMediaItem)));
+    public static String findLocalDownloadedFile(OnlineMediaItem onlineMediaItem) {
+        return findExistingFile(buildCandidateFilenames(onlineMediaItem, collectAudioFormats(onlineMediaItem)));
     }
 
     /* renamed from: a */
-    private static String m4684a(Set<String> set) {
-        StringBuilder append = new StringBuilder(Preferences.m3054N()).append(File.separator);
+    private static String findExistingFile(Set<String> set) {
+        StringBuilder append = new StringBuilder(Preferences.getAudioDownloadFolderPath()).append(File.separator);
         int length = append.length();
         for (String str : set) {
             append.append(str);
@@ -35,7 +35,7 @@ public class OnlineMediaItemUtils {
     }
 
     /* renamed from: a */
-    private static Set<String> m4686a(OnlineMediaItem onlineMediaItem, Set<String> set) {
+    private static Set<String> buildCandidateFilenames(OnlineMediaItem onlineMediaItem, Set<String> set) {
         String title = onlineMediaItem.getTitle();
         String artist = onlineMediaItem.getArtist();
         LinkedHashSet linkedHashSet = new LinkedHashSet();
@@ -49,7 +49,7 @@ public class OnlineMediaItemUtils {
     }
 
     /* renamed from: b */
-    private static Set<String> m4683b(OnlineMediaItem onlineMediaItem) {
+    private static Set<String> collectAudioFormats(OnlineMediaItem onlineMediaItem) {
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         for (OnlineMediaItem.Url url : onlineMediaItem.getDownloadUrls()) {
             linkedHashSet.add(url.getFormat());
@@ -61,19 +61,19 @@ public class OnlineMediaItemUtils {
     }
 
     /* renamed from: a */
-    public static String m4688a(OnlineMediaItem onlineMediaItem, OnlineMediaItem.Url url) {
-        DebugUtils.m8426a(onlineMediaItem, "onlineMediaItem");
-        DebugUtils.m8426a(url, "url");
-        return Preferences.m3054N() + File.separator + FileUtils.removeWrongCharacter(onlineMediaItem.getArtist() + " - " + onlineMediaItem.getTitle() + "." + url.getFormat());
+    public static String buildDownloadSavePath(OnlineMediaItem onlineMediaItem, OnlineMediaItem.Url url) {
+        DebugUtils.assertNotNull(onlineMediaItem, "onlineMediaItem");
+        DebugUtils.assertNotNull(url, "url");
+        return Preferences.getAudioDownloadFolderPath() + File.separator + FileUtils.removeWrongCharacter(onlineMediaItem.getArtist() + " - " + onlineMediaItem.getTitle() + "." + url.getFormat());
     }
 
     /* renamed from: a */
-    public static OnlineMediaItem.Url m4689a(OnlineMediaItem onlineMediaItem, int i) {
-        return m4687a(onlineMediaItem, m4691a(i));
+    public static OnlineMediaItem.Url getAuditionUrlByNetwork(OnlineMediaItem onlineMediaItem, int i) {
+        return getAuditionUrl(onlineMediaItem, getQualityByNetworkType(i));
     }
 
     /* renamed from: a */
-    public static OnlineMediaItem.Url m4687a(OnlineMediaItem onlineMediaItem, AudioQuality audioQuality) {
+    public static OnlineMediaItem.Url getAuditionUrl(OnlineMediaItem onlineMediaItem, AudioQuality audioQuality) {
         if (onlineMediaItem == null) {
             return null;
         }
@@ -81,36 +81,36 @@ public class OnlineMediaItemUtils {
         if (arrayList.size() == 0) {
             arrayList.addAll(onlineMediaItem.getDownloadUrls());
         }
-        OnlineMediaItem.Url m4685a = m4685a(arrayList, audioQuality);
+        OnlineMediaItem.Url findFirstUrlByQuality = findFirstUrlByQuality(arrayList, audioQuality);
         if (audioQuality.ordinal() == 0) {
             audioQuality = AudioQuality.values()[AudioQuality.values().length - 1];
         }
-        OnlineMediaItem.Url url = m4685a;
+        OnlineMediaItem.Url url = findFirstUrlByQuality;
         int ordinal = audioQuality.ordinal() - 1;
         while (ordinal >= 0 && url == null) {
-            OnlineMediaItem.Url m4681b = m4681b(arrayList, AudioQuality.values()[ordinal]);
+            OnlineMediaItem.Url findLastUrlByQuality = findLastUrlByQuality(arrayList, AudioQuality.values()[ordinal]);
             ordinal--;
-            url = m4681b;
+            url = findLastUrlByQuality;
         }
         return url;
     }
 
     /* renamed from: a */
-    private static AudioQuality m4691a(int i) {
+    private static AudioQuality getQualityByNetworkType(int i) {
         if (i == 0) {
-            return Preferences.m3064I();
+            return Preferences.getAuditionQuality2g();
         }
         if (3 == i) {
-            return Preferences.m3062J();
+            return Preferences.getAuditionQuality3g();
         }
         if (2 == i) {
-            return Preferences.m3060K();
+            return Preferences.getAuditionQualityWifi();
         }
         return AudioQuality.STANDARD;
     }
 
     /* renamed from: b */
-    public static OnlineMediaItem.Url m4682b(OnlineMediaItem onlineMediaItem, AudioQuality audioQuality) {
+    public static OnlineMediaItem.Url getDownloadUrl(OnlineMediaItem onlineMediaItem, AudioQuality audioQuality) {
         OnlineMediaItem.Url url = null;
         if (onlineMediaItem != null) {
             ArrayList arrayList = new ArrayList(onlineMediaItem.getDownloadUrls());
@@ -119,17 +119,17 @@ public class OnlineMediaItemUtils {
             }
             int ordinal = audioQuality.ordinal();
             while (ordinal >= 0 && url == null) {
-                OnlineMediaItem.Url m4681b = m4681b(arrayList, AudioQuality.values()[ordinal]);
+                OnlineMediaItem.Url findLastUrlByQuality = findLastUrlByQuality(arrayList, AudioQuality.values()[ordinal]);
                 ordinal--;
-                url = m4681b;
+                url = findLastUrlByQuality;
             }
         }
         return url;
     }
 
     /* renamed from: a */
-    private static OnlineMediaItem.Url m4685a(List<OnlineMediaItem.Url> list, AudioQuality audioQuality) {
-        DebugUtils.m8426a((Object) list, "Urls of OnlineMediaItem");
+    private static OnlineMediaItem.Url findFirstUrlByQuality(List<OnlineMediaItem.Url> list, AudioQuality audioQuality) {
+        DebugUtils.assertNotNull((Object) list, "Urls of OnlineMediaItem");
         int[] bitrateRange = AudioQuality.bitrateRange(audioQuality);
         for (OnlineMediaItem.Url url : list) {
             if (url.getBitrate() >= bitrateRange[0] && url.getBitrate() <= bitrateRange[1]) {
@@ -140,8 +140,8 @@ public class OnlineMediaItemUtils {
     }
 
     /* renamed from: b */
-    private static OnlineMediaItem.Url m4681b(List<OnlineMediaItem.Url> list, AudioQuality audioQuality) {
-        DebugUtils.m8426a((Object) list, "Urls of OnlineMediaItem");
+    private static OnlineMediaItem.Url findLastUrlByQuality(List<OnlineMediaItem.Url> list, AudioQuality audioQuality) {
+        DebugUtils.assertNotNull((Object) list, "Urls of OnlineMediaItem");
         int[] bitrateRange = AudioQuality.bitrateRange(audioQuality);
         for (int size = list.size() - 1; size >= 0; size--) {
             OnlineMediaItem.Url url = list.get(size);
@@ -153,8 +153,8 @@ public class OnlineMediaItemUtils {
     }
 
     /* renamed from: c */
-    public static Integer m4680c(OnlineMediaItem onlineMediaItem, AudioQuality audioQuality) {
-        OnlineMediaItem.Url m4682b = m4682b(onlineMediaItem, audioQuality);
-        return Integer.valueOf(m4682b == null ? 0 : (int) m4682b.getSizeInByte());
+    public static Integer getDownloadFileSize(OnlineMediaItem onlineMediaItem, AudioQuality audioQuality) {
+        OnlineMediaItem.Url getDownloadUrl = getDownloadUrl(onlineMediaItem, audioQuality);
+        return Integer.valueOf(getDownloadUrl == null ? 0 : (int) getDownloadUrl.getSizeInByte());
     }
 }

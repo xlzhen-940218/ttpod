@@ -30,7 +30,7 @@ public class OnOnlineMVDownloadClickListener implements View.OnClickListener {
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        ListViewUtils.m8264a(this.f8390c);
+        ListViewUtils.collapseActionViewDelayed(this.f8390c);
         if (this.f8389b != null && this.f8388a != null) {
             //MVStatistic.m5070d();
             MvManager.showMv(this.f8388a, new MvPopupDialogCallBack() { // from class: com.sds.android.ttpod.widget.mediamenu.b.1

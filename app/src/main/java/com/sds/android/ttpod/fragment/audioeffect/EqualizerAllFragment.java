@@ -143,8 +143,8 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
         if (this.mRootView == null) {
             this.mRootView = layoutInflater.inflate(R.layout.fragment_equalizer_all, (ViewGroup) null);
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_CUSTOM_EQUALIZER_LIST, new Object[0]));
-            AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-            initAllData(m2457s != null ? m2457s.m4421g() : "");
+            AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+            initAllData(getAudioEffectParam != null ? getAudioEffectParam.getEqualizerText() : "");
             initListView();
         }
         return this.mRootView;
@@ -169,7 +169,7 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
                 this.mEqualizerAllList.add(settings.getName());
                 this.mCustomEqualizerMap.put(settings.getName(), settings);
             }
-            this.mEqualizerAllList.addAll(EqualizerPreset.m4337a());
+            this.mEqualizerAllList.addAll(EqualizerPreset.getPresetNames());
             this.mEqualizerAllAdapter.notifyDataSetChanged();
         }
     }
@@ -208,7 +208,7 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
             this.mEqualizerSettings = getEqualizerSettingsByName(str);
         }
         setEqualizer(this.mEqualizerSettings);
-        Preferences.m3075C(true);
+        Preferences.setEffectIsEdit(true);
         this.mEqualizerAllAdapter.m7619a(str);
         if (!this.mIsSelected) {
             this.mIsSelected = true;
@@ -219,7 +219,7 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
 
     private void initAllData(String str) {
         if (this.mEqualizerAllList.size() == 0) {
-            this.mEqualizerAllList.addAll(EqualizerPreset.m4337a());
+            this.mEqualizerAllList.addAll(EqualizerPreset.getPresetNames());
         }
         this.mEqualizerAllAdapter = new AudioEffectAdapter(getActivity(), this.mEqualizerAllList, str);
     }

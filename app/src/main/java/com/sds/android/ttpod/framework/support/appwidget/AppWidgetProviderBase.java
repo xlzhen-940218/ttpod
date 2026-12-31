@@ -37,36 +37,36 @@ import java.io.File;
 public abstract class AppWidgetProviderBase extends AppWidgetProvider {
 
     /* renamed from: a */
-    private static volatile boolean f7122a;
+    private static volatile boolean isProgressUpdating;
 
     /* renamed from: c */
-    private static final C2060a[] f7123c = {new C2060a(R.layout.appwidget_main_4x1, "com.sds.android.ttpod.component.appwidget.DesktopPlayer1"), new C2060a(R.layout.appwidget_main_4x2, "com.sds.android.ttpod.component.appwidget.DesktopPlayer2"), new C2060a(R.layout.appwidget_main_4x4, "com.sds.android.ttpod.component.appwidget.DesktopPlayer4"), new C2060a(R.layout.appwidget_main_5x1, "com.sds.android.ttpod.component.appwidget.DesktopPlayer5x1"), new C2060a(R.layout.appwidget_main_5x2, "com.sds.android.ttpod.component.appwidget.DesktopPlayer5x2")};
+    private static final WidgetInfo[] WIDGET_INFOS = {new WidgetInfo(R.layout.appwidget_main_4x1, "com.sds.android.ttpod.component.appwidget.DesktopPlayer1"), new WidgetInfo(R.layout.appwidget_main_4x2, "com.sds.android.ttpod.component.appwidget.DesktopPlayer2"), new WidgetInfo(R.layout.appwidget_main_4x4, "com.sds.android.ttpod.component.appwidget.DesktopPlayer4"), new WidgetInfo(R.layout.appwidget_main_5x1, "com.sds.android.ttpod.component.appwidget.DesktopPlayer5x1"), new WidgetInfo(R.layout.appwidget_main_5x2, "com.sds.android.ttpod.component.appwidget.DesktopPlayer5x2")};
 
     /* renamed from: d */
-    private static Handler f7124d = new Handler(Looper.getMainLooper());
+    private static Handler mainHandler = new Handler(Looper.getMainLooper());
 
     /* renamed from: e */
-    private static Runnable f7125e = new Runnable() { // from class: com.sds.android.ttpod.framework.support.appwidget.AppWidgetProviderBase.2
+    private static Runnable progressRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.appwidget.AppWidgetProviderBase.2
         @Override // java.lang.Runnable
         public void run() {
             Player m2611e = Player.getInstance();
-            if (m2611e.m2604h() != PlayStatus.STATUS_PLAYING) {
-                boolean unused = AppWidgetProviderBase.f7122a = false;
+            if (m2611e.getPlayStatus() != PlayStatus.STATUS_PLAYING) {
+                boolean unused = AppWidgetProviderBase.isProgressUpdating = false;
                 return;
             }
             MediaItem m2606g = m2611e.getMediaItem();
             if (m2606g == null || m2606g.isNull()) {
-                boolean unused2 = AppWidgetProviderBase.f7122a = false;
+                boolean unused2 = AppWidgetProviderBase.isProgressUpdating = false;
                 return;
             }
-            AppWidgetProviderBase.m2533b(m2611e.m2602i(), m2606g.getDuration().intValue(), m2611e.m2600j());
-            boolean unused3 = AppWidgetProviderBase.f7122a = true;
-            AppWidgetProviderBase.f7124d.postDelayed(this, 1000L);
+            AppWidgetProviderBase.updateProgress(m2611e.getPlayPosition(), m2606g.getDuration().intValue(), m2611e.getBufferPercent());
+            boolean unused3 = AppWidgetProviderBase.isProgressUpdating = true;
+            AppWidgetProviderBase.mainHandler.postDelayed(this, 1000L);
         }
     };
 
     /* renamed from: b */
-    private Handler f7126b = new Handler(Looper.myLooper()) { // from class: com.sds.android.ttpod.framework.support.appwidget.AppWidgetProviderBase.1
+    private Handler widgetHandler = new Handler(Looper.myLooper()) { // from class: com.sds.android.ttpod.framework.support.appwidget.AppWidgetProviderBase.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             Process.killProcess(Process.myPid());
@@ -76,31 +76,31 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.framework.support.appwidget.AppWidgetProviderBase$a */
     /* loaded from: classes.dex */
-    public static final class C2060a {
+    public static final class WidgetInfo {
 
         /* renamed from: a */
-        private int f7128a;
+        private int layoutResId;
 
         /* renamed from: b */
-        private ComponentName f7129b;
+        private ComponentName componentName;
 
-        private C2060a(int i, String str) {
-            this.f7128a = i;
-            this.f7129b = new ComponentName("com.sds.android.ttpod", str);
+        private WidgetInfo(int i, String str) {
+            this.layoutResId = i;
+            this.componentName = new ComponentName("com.sds.android.ttpod", str);
         }
     }
 
     /* renamed from: a */
-    public static void m2551a() {
-        C2060a[] c2060aArr;
+    public static void updateAllWidgets() {
+        WidgetInfo[] c2060aArr;
         LogUtils.debug("AppWidgetProviderBase", "updateAppWidgetStop");
         android.appwidget.AppWidgetManager appWidgetManager = android.appwidget.AppWidgetManager.getInstance(BaseApplication.getApplication());
-        for (C2060a c2060a : f7123c) {
-            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.f7128a);
-            m2542a(remoteViews, PlayStatus.STATUS_STOPPED);
-            m2532b(remoteViews);
+        for (WidgetInfo c2060a : WIDGET_INFOS) {
+            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.layoutResId);
+            bindPlayPauseButton(remoteViews, PlayStatus.STATUS_STOPPED);
+            bindClickIntents(remoteViews);
             try {
-                appWidgetManager.updateAppWidget(c2060a.f7129b, remoteViews);
+                appWidgetManager.updateAppWidget(c2060a.componentName, remoteViews);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -108,24 +108,24 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: b */
-    public static void m2535b() {
-        C2060a[] c2060aArr;
+    public static void updateWidgetContent() {
+        WidgetInfo[] c2060aArr;
         android.appwidget.AppWidgetManager appWidgetManager = android.appwidget.AppWidgetManager.getInstance(BaseApplication.getApplication());
         MediaItem m2606g = Player.getInstance().getMediaItem();
-        Bitmap m8445a = BitmapUtils.m8445a(Preferences.m3014a(m2606g), DisplayUtils.dp2px(200));
-        for (C2060a c2060a : f7123c) {
-            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.f7128a);
+        Bitmap m8445a = BitmapUtils.decodeSquareBitmap(Preferences.getCurrentArtistBitmapPath(m2606g), DisplayUtils.dp2px(200));
+        for (WidgetInfo c2060a : WIDGET_INFOS) {
+            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.layoutResId);
             try {
-                m2544a(remoteViews, m8445a);
+                bindAlbumBitmap(remoteViews, m8445a);
             } catch (Exception e) {
-                String m2537a = m2537a(Preferences.m3014a(m2606g));
-                LogUtils.error("AppWidgetProviderBase", "setAlbumCoverToRemoteView e albumCoverFile = " + m2537a);
-                m2541a(remoteViews, m2537a);
+                String saveTempAlbumCover = saveTempAlbumCover(Preferences.getCurrentArtistBitmapPath(m2606g));
+                LogUtils.error("AppWidgetProviderBase", "setAlbumCoverToRemoteView e albumCoverFile = " + saveTempAlbumCover);
+                bindAlbumPath(remoteViews, saveTempAlbumCover);
             }
-            m2547a(remoteViews);
-            m2532b(remoteViews);
+            bindMediaInfo(remoteViews);
+            bindClickIntents(remoteViews);
             try {
-                appWidgetManager.updateAppWidget(c2060a.f7129b, remoteViews);
+                appWidgetManager.updateAppWidget(c2060a.componentName, remoteViews);
             } catch (Exception e2) {
                 e2.printStackTrace();
             }
@@ -133,27 +133,27 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static void m2547a(RemoteViews remoteViews) {
+    private static void bindMediaInfo(RemoteViews remoteViews) {
         MediaItem m2606g = Player.getInstance().getMediaItem();
         if (m2606g != null && !m2606g.isNull()) {
-            m2540a(remoteViews, m2606g.getArtist(), m2606g.getAlbum(), m2606g.getTitle());
+            bindMediaText(remoteViews, m2606g.getArtist(), m2606g.getAlbum(), m2606g.getTitle());
         }
-        m2542a(remoteViews, Player.getInstance().m2604h());
-        m2543a(remoteViews, Preferences.m2862l());
-        m2539a(remoteViews, Preferences.m2838r());
+        bindPlayPauseButton(remoteViews, Player.getInstance().getPlayStatus());
+        bindPlayMode(remoteViews, Preferences.getPlayMode());
+        bindMiniLyricButton(remoteViews, Preferences.isShowDesktopLyricEnabled());
     }
 
     /* renamed from: a */
-    public static void m2538a(PlayStatus playStatus) {
-        C2060a[] c2060aArr;
+    public static void updatePlayStatus(PlayStatus playStatus) {
+        WidgetInfo[] c2060aArr;
         LogUtils.error("AppWidgetProviderBase", "updatePlayStatus");
         android.appwidget.AppWidgetManager appWidgetManager = android.appwidget.AppWidgetManager.getInstance(BaseApplication.getApplication());
-        for (C2060a c2060a : f7123c) {
-            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.f7128a);
-            m2542a(remoteViews, playStatus);
-            m2532b(remoteViews);
+        for (WidgetInfo c2060a : WIDGET_INFOS) {
+            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.layoutResId);
+            bindPlayPauseButton(remoteViews, playStatus);
+            bindClickIntents(remoteViews);
             try {
-                appWidgetManager.updateAppWidget(c2060a.f7129b, remoteViews);
+                appWidgetManager.updateAppWidget(c2060a.componentName, remoteViews);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -161,7 +161,7 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static void m2540a(RemoteViews remoteViews, String str, String str2, String str3) {
+    private static void bindMediaText(RemoteViews remoteViews, String str, String str2, String str3) {
         int layoutId = remoteViews.getLayoutId();
         if (R.layout.appwidget_main_4x1 != layoutId && R.layout.appwidget_main_5x1 != layoutId) {
             remoteViews.setTextViewText(R.id.text_artist, TTTextUtils.validateString(BaseApplication.getApplication(), str));
@@ -176,7 +176,7 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static void m2544a(RemoteViews remoteViews, Bitmap bitmap) throws Exception {
+    private static void bindAlbumBitmap(RemoteViews remoteViews, Bitmap bitmap) throws Exception {
         if (bitmap != null) {
             remoteViews.setImageViewBitmap(R.id.image_album_cover, bitmap);
         } else {
@@ -185,7 +185,7 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static void m2541a(RemoteViews remoteViews, String str) {
+    private static void bindAlbumPath(RemoteViews remoteViews, String str) {
         File m8407e = FileUtils.createFile(str);
         if (m8407e != null && m8407e.exists()) {
             remoteViews.setImageViewUri(R.id.image_album_cover, Uri.fromFile(m8407e));
@@ -195,29 +195,29 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static void m2543a(RemoteViews remoteViews, PlayMode playMode) {
+    private static void bindPlayMode(RemoteViews remoteViews, PlayMode playMode) {
         int layoutId = remoteViews.getLayoutId();
         if (R.layout.appwidget_main_4x1 != layoutId && R.layout.appwidget_main_5x1 != layoutId) {
-            remoteViews.setImageViewResource(R.id.button_playmode, m2550a(playMode.ordinal()));
+            remoteViews.setImageViewResource(R.id.button_playmode, getPlayModeDrawableRes(playMode.ordinal()));
         }
     }
 
     /* renamed from: a */
-    private static void m2542a(RemoteViews remoteViews, PlayStatus playStatus) {
+    private static void bindPlayPauseButton(RemoteViews remoteViews, PlayStatus playStatus) {
         remoteViews.setImageViewResource(R.id.button_play_pause, PlayStatus.STATUS_PLAYING == playStatus ? R.drawable.img_appwidget_pause : R.drawable.img_appwidget_play);
     }
 
     /* renamed from: a */
-    private static void m2539a(RemoteViews remoteViews, boolean z) {
+    private static void bindMiniLyricButton(RemoteViews remoteViews, boolean z) {
         remoteViews.setImageViewResource(R.id.button_minilyric, z ? R.drawable.img_appwidget_minilyric_on : R.drawable.img_appwidget_minilyric_off);
     }
 
     /* renamed from: a */
-    private static String m2537a(String str) {
+    private static String saveTempAlbumCover(String str) {
         String str2 = TTPodConfig.getCacheTmpPath() + File.separator + "albumCoverFileTmp";
-        Bitmap m8445a = BitmapUtils.m8445a(str, DisplayUtils.dp2px(200));
+        Bitmap m8445a = BitmapUtils.decodeSquareBitmap(str, DisplayUtils.dp2px(200));
         if (m8445a != null) {
-            BitmapUtils.m8450a(m8445a, str2);
+            BitmapUtils.saveBitmapToFile(m8445a, str2);
             m8445a.recycle();
         }
         return str2;
@@ -228,7 +228,7 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
         LogUtils.error("AppWidgetProviderBase", "onUpdate");
         AppWidgetProviderInfo appWidgetInfo = appWidgetManager.getAppWidgetInfo(iArr[0]);
         if (appWidgetInfo != null) {
-            m2548a(context, appWidgetManager, appWidgetInfo.provider, appWidgetInfo.initialLayout);
+            initAppWidget(context, appWidgetManager, appWidgetInfo.provider, appWidgetInfo.initialLayout);
         }
     }
 
@@ -236,27 +236,27 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     public void onAppWidgetOptionsChanged(Context context, android.appwidget.AppWidgetManager appWidgetManager, int i, Bundle bundle) {
         AppWidgetProviderInfo appWidgetInfo = appWidgetManager.getAppWidgetInfo(i);
         if (appWidgetInfo != null) {
-            m2548a(context, appWidgetManager, appWidgetInfo.provider, appWidgetInfo.initialLayout);
+            initAppWidget(context, appWidgetManager, appWidgetInfo.provider, appWidgetInfo.initialLayout);
         }
     }
 
     /* renamed from: a */
-    private static void m2548a(Context context, android.appwidget.AppWidgetManager appWidgetManager, ComponentName componentName, int i) {
+    private static void initAppWidget(Context context, android.appwidget.AppWidgetManager appWidgetManager, ComponentName componentName, int i) {
         LogUtils.error("AppWidgetProviderBase", "initAppWidget");
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), i);
-        AppWidgetPreference m2525a = AppWidgetPreference.m2525a();
+        AppWidgetPreference getInstance = AppWidgetPreference.getInstance();
         try {
-            m2544a(remoteViews, BitmapUtils.m8445a(m2525a.m2513e(), DisplayUtils.dp2px(200)));
+            bindAlbumBitmap(remoteViews, BitmapUtils.decodeSquareBitmap(getInstance.getCurrentArtistBitmapPath(), DisplayUtils.dp2px(200)));
         } catch (Exception e) {
-            String m2537a = m2537a(m2525a.m2513e());
-            LogUtils.error("AppWidgetProviderBase", "setAlbumCoverToRemoteView e albumCoverFile = " + m2537a);
-            m2541a(remoteViews, m2537a);
+            String saveTempAlbumCover = saveTempAlbumCover(getInstance.getCurrentArtistBitmapPath());
+            LogUtils.error("AppWidgetProviderBase", "setAlbumCoverToRemoteView e albumCoverFile = " + saveTempAlbumCover);
+            bindAlbumPath(remoteViews, saveTempAlbumCover);
         }
-        m2540a(remoteViews, m2525a.m2520b(), m2525a.m2517c(), m2525a.m2515d());
-        m2542a(remoteViews, PlayStatus.STATUS_STOPPED);
-        m2543a(remoteViews, m2525a.m2510h());
-        m2539a(remoteViews, m2525a.m2512f());
-        m2532b(remoteViews);
+        bindMediaText(remoteViews, getInstance.getMediaArtist(), getInstance.getMediaAlbum(), getInstance.getMediaTitle());
+        bindPlayPauseButton(remoteViews, PlayStatus.STATUS_STOPPED);
+        bindPlayMode(remoteViews, getInstance.getPlayMode());
+        bindMiniLyricButton(remoteViews, getInstance.isShowDesktopLyricEnabled());
+        bindClickIntents(remoteViews);
         try {
             appWidgetManager.updateAppWidget(componentName, remoteViews);
         } catch (Exception e2) {
@@ -266,29 +266,29 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static int m2550a(int i) {
+    private static int getPlayModeDrawableRes(int i) {
         return new int[]{R.drawable.img_appwidget_playmode_repeat, R.drawable.img_appwidget_playmode_repeatone, R.drawable.img_appwidget_playmode_sequence, R.drawable.img_appwidget_playmode_shuffle}[i];
     }
 
     /* renamed from: b */
-    private static void m2532b(RemoteViews remoteViews) {
-        m2531b(remoteViews, 0, R.id.image_album_cover, Action.START_ENTRY);
-        m2545a(remoteViews, 1, R.id.button_play_pause, "play_pause_command");
-        m2545a(remoteViews, 2, R.id.button_play_prev, "previous_command");
-        m2545a(remoteViews, 3, R.id.button_play_next, "next_command");
-        m2545a(remoteViews, 4, R.id.button_playmode, "switch_play_mode_command");
-        m2545a(remoteViews, 5, R.id.button_minilyric, "switch_desktop_lyric_hide_show_command");
+    private static void bindClickIntents(RemoteViews remoteViews) {
+        setActivityClickIntent(remoteViews, 0, R.id.image_album_cover, Action.START_ENTRY);
+        setServiceClickIntent(remoteViews, 1, R.id.button_play_pause, "play_pause_command");
+        setServiceClickIntent(remoteViews, 2, R.id.button_play_prev, "previous_command");
+        setServiceClickIntent(remoteViews, 3, R.id.button_play_next, "next_command");
+        setServiceClickIntent(remoteViews, 4, R.id.button_playmode, "switch_play_mode_command");
+        setServiceClickIntent(remoteViews, 5, R.id.button_minilyric, "switch_desktop_lyric_hide_show_command");
     }
 
     /* renamed from: a */
-    private static void m2545a(RemoteViews remoteViews, int i, int i2, String str) {
+    private static void setServiceClickIntent(RemoteViews remoteViews, int i, int i2, String str) {
         remoteViews.setOnClickPendingIntent(i2, PendingIntent.getService(BaseApplication.getApplication()
                 , i, new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", str)
                         .setAction(str), PendingIntent.FLAG_IMMUTABLE));
     }
 
     /* renamed from: b */
-    private static void m2531b(RemoteViews remoteViews, int i, int i2, String str) {
+    private static void setActivityClickIntent(RemoteViews remoteViews, int i, int i2, String str) {
         Context context = BaseApplication.getApplication();
         Intent intent = new Intent(str);
         intent.setPackage(context.getPackageName());
@@ -299,15 +299,15 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);
         LogUtils.error("AppWidgetProviderBase", intent.getAction());
-        this.f7126b.removeMessages(0);
-        this.f7126b.sendEmptyMessageDelayed(0, 30000L);
+        this.widgetHandler.removeMessages(0);
+        this.widgetHandler.sendEmptyMessageDelayed(0, 30000L);
     }
 
     @Override // android.appwidget.AppWidgetProvider
     public void onEnabled(Context context) {
         super.onEnabled(context);
         LogUtils.error("AppWidgetProviderBase", "onEnabled");
-        AppWidgetPreference.m2525a().m2518b(true);
+        AppWidgetPreference.getInstance().setAppWidgetEnabled(true);
         ReceiverUtils.sendBroadcast(context, new Intent(Action.APP_WIDGET_ENABLE_CHANGED).putExtra("app_widget_enable", true));
     }
 
@@ -315,42 +315,42 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     public void onDisabled(Context context) {
         super.onDisabled(context);
         LogUtils.error("AppWidgetProviderBase", "onDisabled");
-        AppWidgetPreference.m2525a().m2518b(false);
+        AppWidgetPreference.getInstance().setAppWidgetEnabled(false);
         ReceiverUtils.sendBroadcast(context, new Intent(Action.APP_WIDGET_ENABLE_CHANGED).putExtra("app_widget_enable", false));
     }
 
     /* renamed from: b */
-    public static void m2530b(PlayStatus playStatus) {
+    public static void updateProgressStatus(PlayStatus playStatus) {
         LogUtils.error("AppWidgetProviderBase", "updateProcessStatus");
-        boolean m2511g = AppWidgetPreference.m2525a().m2511g();
+        boolean isAppWidgetEnabled = AppWidgetPreference.getInstance().isAppWidgetEnabled();
         if (playStatus == PlayStatus.STATUS_PLAYING) {
-            if (m2511g) {
-                f7122a = true;
-                f7124d.postDelayed(f7125e, 1000L);
+            if (isAppWidgetEnabled) {
+                isProgressUpdating = true;
+                mainHandler.postDelayed(progressRunnable, 1000L);
                 return;
             }
-            f7122a = false;
-            f7124d.removeCallbacks(f7125e);
+            isProgressUpdating = false;
+            mainHandler.removeCallbacks(progressRunnable);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static void m2533b(int i, int i2, float f) {
-        C2060a[] c2060aArr;
+    public static void updateProgress(int i, int i2, float f) {
+        WidgetInfo[] c2060aArr;
         LogUtils.error("AppWidgetProviderBase", "refreshProcess");
         int i3 = (int) (i2 * f);
         if (i3 < 0) {
             i3 = 0;
         }
         android.appwidget.AppWidgetManager appWidgetManager = android.appwidget.AppWidgetManager.getInstance(BaseApplication.getApplication());
-        for (C2060a c2060a : f7123c) {
-            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.f7128a);
-            m2546a(remoteViews, i, i2, i3);
-            m2547a(remoteViews);
-            m2532b(remoteViews);
+        for (WidgetInfo c2060a : WIDGET_INFOS) {
+            RemoteViews remoteViews = new RemoteViews(BaseApplication.getApplication().getPackageName(), c2060a.layoutResId);
+            bindProgressViews(remoteViews, i, i2, i3);
+            bindMediaInfo(remoteViews);
+            bindClickIntents(remoteViews);
             try {
-                appWidgetManager.updateAppWidget(c2060a.f7129b, remoteViews);
+                appWidgetManager.updateAppWidget(c2060a.componentName, remoteViews);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -358,21 +358,21 @@ public abstract class AppWidgetProviderBase extends AppWidgetProvider {
     }
 
     /* renamed from: a */
-    private static void m2546a(RemoteViews remoteViews, int i, int i2, int i3) {
-        remoteViews.setTextViewText(R.id.text_time_current, m2534b(i));
-        remoteViews.setTextViewText(R.id.text_time_duration, m2534b(i2));
+    private static void bindProgressViews(RemoteViews remoteViews, int i, int i2, int i3) {
+        remoteViews.setTextViewText(R.id.text_time_current, formatDuration(i));
+        remoteViews.setTextViewText(R.id.text_time_duration, formatDuration(i2));
         remoteViews.setProgressBar(R.id.seekbar_progress, i2, i, false);
         remoteViews.setInt(R.id.seekbar_progress, "setSecondaryProgress", i3);
     }
 
     /* renamed from: b */
-    private static String m2534b(int i) {
+    private static String formatDuration(int i) {
         int i2 = i / 1000;
-        return m2528c(i2 / 60) + ":" + m2528c(i2 % 60);
+        return formatTimeSegment(i2 / 60) + ":" + formatTimeSegment(i2 % 60);
     }
 
     /* renamed from: c */
-    private static String m2528c(int i) {
+    private static String formatTimeSegment(int i) {
         if (i < 0) {
             return "00";
         }

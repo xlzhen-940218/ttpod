@@ -110,11 +110,11 @@ public final class Register {
                     public void onClick(EditTextDialog editTextDialog2) {
                         String obj = editTextDialog2.m6902c(1).m6896d().toString();
                         if (!StringUtils.equals(m6401a, obj)) {
-                            editTextDialog2.m7242f(false);
+                            editTextDialog2.setAutoDismiss(false);
                             PopupsUtils.m6721a("注册码输入错误");
                             return;
                         }
-                        editTextDialog2.m7242f(true);
+                        editTextDialog2.setAutoDismiss(true);
                         RegisterData m6396a2 = RegisterData.m6396a(str);
                         m6396a2.m6391b("serialnumber", obj);
                         m6396a2.m6397a();

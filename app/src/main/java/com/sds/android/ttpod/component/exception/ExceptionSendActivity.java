@@ -25,18 +25,17 @@ public class ExceptionSendActivity extends BaseActivity {
         String obj2 = getIntent().getCharSequenceExtra("android.intent.extra.TEXT").toString();
         String m8478c = StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getDeviceId()) ? EnvironmentUtils.DeviceConfig.getMacAddress() : EnvironmentUtils.DeviceConfig.getDeviceId();
         StringBuilder sb = new StringBuilder();
-        sb.append("clientId:").append(Preferences.m2945az()).append("\r\n").append("imei:")
+        sb.append("clientId:").append(Preferences.getPushClientId()).append("\r\n").append("imei:")
                 .append(m8478c).append("\r\n").append(obj2);
-        ExceptionReporter.m8748a(obj, sb.toString(), new ExceptionReporter.InterfaceC0575a() { // from class: com.sds.android.ttpod.component.exception.ExceptionSendActivity.1
-            @Override // com.sds.android.sdk.core.p058b.ExceptionReporter.InterfaceC0575a
-            /* renamed from: a */
-            public void mo6637a(boolean z) {
+        ExceptionReporter.reportException(obj, sb.toString(), new ExceptionReporter.ReportCallback() {
+            @Override
+            public void onReportFinished(boolean success) {
             }
         });
         try {
             MessageDialog messageDialog = new MessageDialog(this, (int) R.string.exception_content, (BaseDialog.OnClickListener<MessageDialog>) null, (BaseDialog.OnClickListener<MessageDialog>) null);
             messageDialog.setTitle(R.string.exception);
-            messageDialog.m7261a(R.string.send, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.component.exception.ExceptionSendActivity.2
+            messageDialog.setOKCancelButton(R.string.send, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.component.exception.ExceptionSendActivity.2
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(MessageDialog messageDialog2) {

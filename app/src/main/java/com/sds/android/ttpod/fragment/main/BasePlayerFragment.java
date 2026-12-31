@@ -73,8 +73,8 @@ public abstract class BasePlayerFragment extends BaseFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onPostViewCreated(View view, Bundle bundle) {
         super.onPostViewCreated(view, bundle);
-        String m3164g = Cache.getInstance().m3164g();
-        flushArtistBitmap(ImageCacheUtils.m4745a(m3164g, DisplayUtils.getWidth(), DisplayUtils.getHeight(), true), m3164g);
+        String getCurrentArtistBitmapPath = Cache.getInstance().getCurrentArtistBitmapPath();
+        flushArtistBitmap(ImageCacheUtils.getCachedBitmap(getCurrentArtistBitmapPath, DisplayUtils.getWidth(), DisplayUtils.getHeight(), true), getCurrentArtistBitmapPath);
     }
 
     public void playMediaChanged() {
@@ -104,7 +104,7 @@ public abstract class BasePlayerFragment extends BaseFragment {
         if (playStatus == PlayStatus.STATUS_PLAYING) {
             startUpdatePlayPosition();
         } else if (Cache.getInstance().getCurrentPlayMediaItem().isOnline()) {
-            if (SupportFactory.getInstance(BaseApplication.getApplication()).m2464l() > BUFFER_COMPLETE_PERCENT) {
+            if (SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent() > BUFFER_COMPLETE_PERCENT) {
                 stopUpdatePlayPosition();
             }
         } else {
@@ -175,7 +175,7 @@ public abstract class BasePlayerFragment extends BaseFragment {
         String m2184a = (list == null || list.isEmpty()) ? "noResult" : list.get(0).getTitle();
         String id = Cache.getInstance().getCurrentPlayMediaItem().getID();
         if (searchStatus == SearchStatus.SEARCH_LOCAL_FINISHED || searchStatus == SearchStatus.SEARCH_DOWNLOAD_FINISHED) {
-            m2184a = Cache.getInstance().m3164g();
+            m2184a = Cache.getInstance().getCurrentArtistBitmapPath();
         }
         if (StringUtils.equals(id, str)) {
             this.mMediaID = str;
@@ -271,12 +271,12 @@ public abstract class BasePlayerFragment extends BaseFragment {
                     objArr[2] = Boolean.valueOf(getUserVisibleHint());
                     LogUtils.debug(LOG_TAG, "updateSearchLyricState SEARCH_ONLINE_FINISHED lookLyricPic searchList!=null_%b isPortPlayFrag=%b userVisible=%b", objArr);
                     if (list != null && (this instanceof PortraitPlayerFragment) && getUserVisibleHint()) {
-                        DebugUtils.m8424a((Collection) list, "searchList");
+                        DebugUtils.assertNotEmpty((Collection) list, "searchList");
                         showLyricPictureDownloadSelectDialog(R.string.search_lyric, list, new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.2
                             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                             /* renamed from: a */
                             public void mo5409a(ActionItem actionItem, int i) {
-                                DebugUtils.m8423a((Object[]) ((ResultData) list.get(i)).getLyricArray(), "items");
+                                DebugUtils.assertNotEmpty((Object[]) ((ResultData) list.get(i)).getLyricArray(), "items");
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START_DOWNLOAD_SEARCH_LYRIC, ((ResultData) list.get(i)).getLyricArray()[0], m3225N));
                             }
                         }, new DialogInterface.OnCancelListener() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.3
@@ -328,7 +328,7 @@ public abstract class BasePlayerFragment extends BaseFragment {
             arrayList.add(new ActionItem(i2, 0, list.get(i2).toString()));
         }
         final ListDialog listDialog = new ListDialog(getActivity(), arrayList, (BaseDialog.OnClickListener<? extends ListDialog>) null, (BaseDialog.OnClickListener<? extends ListDialog>) null);
-        listDialog.m7254b(R.string.cancel, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.4
+        listDialog.setMiddleButton(R.string.cancel, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.4
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a */
             public void onClick(Object obj) {

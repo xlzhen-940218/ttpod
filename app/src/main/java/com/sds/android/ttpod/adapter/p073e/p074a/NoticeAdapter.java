@@ -63,7 +63,7 @@ public class NoticeAdapter extends BaseListAdapter<Notice> {
         String songListName;
         C0977a c0977a = (C0977a) view.getTag();
         c0977a.f3274c.setVisibility(notice.getReadStatus() ? View.GONE : View.VISIBLE);
-        c0977a.f3275d.setText(TimeUtils.m8155a(getContext(), notice.getTimeStamp()));
+        c0977a.f3275d.setText(TimeUtils.formatRelativeTime(getContext(), notice.getTimeStamp()));
         Post post = notice.getPost();
         if (post != null) {
             final LabeledTTPodUser user = post.getUser();
@@ -80,16 +80,16 @@ public class NoticeAdapter extends BaseListAdapter<Notice> {
             c0977a.f3273b.setOnClickListener(onClickListener);
         }
         String str = "";
-        Post m4029a = PostUtils.m4029a(notice.getOriginPost());
-        if (m4029a != null) {
-            if (m4029a.getType() < MusiccircleContentType.DJ.value()) {
-                songListName = m4029a.getMediaItem().getTitle();
+        Post getOriginPost = PostUtils.getOriginPost(notice.getOriginPost());
+        if (getOriginPost != null) {
+            if (getOriginPost.getType() < MusiccircleContentType.DJ.value()) {
+                songListName = getOriginPost.getMediaItem().getTitle();
             } else {
-                songListName = m4029a.getSongListName();
+                songListName = getOriginPost.getSongListName();
             }
             int length = "分享了你的 ".length();
             SpannableString spannableString = new SpannableString("分享了你的 " + songListName);
-            spannableString.setSpan(new MessageClickableSpan(notice, m4029a, new LookNoticeListener() { // from class: com.sds.android.ttpod.adapter.e.a.c.2
+            spannableString.setSpan(new MessageClickableSpan(notice, getOriginPost, new LookNoticeListener() { // from class: com.sds.android.ttpod.adapter.e.a.c.2
                 @Override // com.sds.android.ttpod.activities.musiccircle.message.LookNoticeListener
                 /* renamed from: a */
                 public void mo7541a(Notice notice2, Post post2) {

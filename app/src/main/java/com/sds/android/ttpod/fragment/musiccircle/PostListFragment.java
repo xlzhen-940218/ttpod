@@ -56,9 +56,9 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CommandCenter.getInstance().execute(new Command(CommandID.SET_LOGIN_UID, Long.valueOf(m2954aq.getUserId())));
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CommandCenter.getInstance().execute(new Command(CommandID.SET_LOGIN_UID, Long.valueOf(getUserInfo.getUserId())));
         }
     }
 
@@ -91,7 +91,7 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
 
             @Override // android.widget.AbsListView.OnScrollListener
             public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-                if (ListViewUtils.m8262b(i, i2, i3) && PostListFragment.this.mRequestState != RequestState.REQUESTING && !PostListFragment.this.mIsFirstRequestNextPage) {
+                if (ListViewUtils.isNearBottom(i, i2, i3) && PostListFragment.this.mRequestState != RequestState.REQUESTING && !PostListFragment.this.mIsFirstRequestNextPage) {
                     PostListFragment.this.onRequestNextPage();
                 }
             }
@@ -101,13 +101,13 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FOLLOWED, Long.valueOf(m2954aq.getUserId())), Boolean.class);
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FOLLOWED, Long.valueOf(getUserInfo.getUserId())), Boolean.class);
         }
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mFooter != null) {
@@ -296,9 +296,9 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     }
 
     public void onLoginFinished(CommonResult commonResult) {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            CommandCenter.getInstance().execute(new Command(CommandID.SET_LOGIN_UID, Long.valueOf(m2954aq.getUserId())));
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            CommandCenter.getInstance().execute(new Command(CommandID.SET_LOGIN_UID, Long.valueOf(getUserInfo.getUserId())));
         }
     }
 
@@ -324,12 +324,12 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a;
-        if (this.mListView != null && this.mAdapter != null && (m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount())) > -1) {
-            Post item = this.mAdapter.getItem(m8266a);
+        int getDataPosition;
+        if (this.mListView != null && this.mAdapter != null && (getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount())) > -1) {
+            Post item = this.mAdapter.getItem(getDataPosition);
             this.mAdapter.setData(item);
             launchFragment(SubPostDetailFragment.createByPost(item, onLoadOrigin()));
-            onEntryDetail(PostUtils.m4029a(item));
+            onEntryDetail(PostUtils.getOriginPost(item));
         }
     }
 

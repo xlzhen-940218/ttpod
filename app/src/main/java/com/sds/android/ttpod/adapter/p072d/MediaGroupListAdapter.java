@@ -45,7 +45,7 @@ public class MediaGroupListAdapter extends BaseListAdapter<GroupItem> {
     /* compiled from: MediaGroupListAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.d.b$a */
     /* loaded from: classes.dex */
-    public static class C0969a extends ThemeManager.AbstractC2018a {
+    public static class C0969a extends ThemeManager.ThemeObserver {
 
         /* renamed from: a */
         private TextView f3236a;
@@ -70,12 +70,12 @@ public class MediaGroupListAdapter extends BaseListAdapter<GroupItem> {
             this.f3239d = view.findViewById(R.id.view_playstate_group);
         }
 
-        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.AbstractC2018a
+        @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
-        public void mo3251a() {
-            ThemeManager.m3269a(this.f3236a, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.m3269a(this.f3237b, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.m3269a(this.f3240e, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        public void onThemeLoaded() {
+            ThemeManager.applyTheme(this.f3236a, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.f3237b, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(this.f3240e, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         }
 
         /* renamed from: b */

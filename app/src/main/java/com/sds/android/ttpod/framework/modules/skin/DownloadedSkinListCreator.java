@@ -13,21 +13,21 @@ import java.util.ArrayList;
 public class DownloadedSkinListCreator implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
-        m3602a();
+        createDownloadedSkinList();
     }
 
     /* renamed from: a */
-    private void m3602a() {
+    private void createDownloadedSkinList() {
         ArrayList arrayList = null;
-        File[] m4650a = SkinUtils.m4650a();
-        if (m4650a != null && m4650a.length > 0) {
+        File[] listLocalSkinFiles = SkinUtils.listLocalSkinFiles();
+        if (listLocalSkinFiles != null && listLocalSkinFiles.length > 0) {
             arrayList = new ArrayList();
-            for (File file : m4650a) {
+            for (File file : listLocalSkinFiles) {
                 SkinItem skinItem = new SkinItem(file.getAbsolutePath(), 0);
-                skinItem.setSkinInfo(new SkinInfoLoader(skinItem.getPath()).m3576a());
+                skinItem.setSkinInfo(new SkinInfoLoader(skinItem.getPath()).loadSkinInfo());
                 arrayList.add(skinItem);
             }
         }
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_DOWNLOADED_SKIN_LIST, arrayList), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_DOWNLOADED_SKIN_LIST, arrayList), ModuleID.SKIN);
     }
 }

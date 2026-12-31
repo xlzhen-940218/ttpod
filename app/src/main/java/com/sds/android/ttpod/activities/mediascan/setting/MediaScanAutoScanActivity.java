@@ -55,7 +55,7 @@ public class MediaScanAutoScanActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setContentView(R.layout.activity_mediascan_auto_scan);
         setTitle(R.string.mediascan_setting_choose_auto_scan_foders);
-        this.mAutoScanFolderSet = Preferences.m2866k() != null ? Preferences.m2866k() : this.mAutoScanFolderSet;
+        this.mAutoScanFolderSet = Preferences.getMediaScanAutoFolderSet() != null ? Preferences.getMediaScanAutoFolderSet() : this.mAutoScanFolderSet;
         ListView listView = (ListView) findViewById(R.id.listview_mediascan_auto_scan);
         View inflate = LayoutInflater.from(this).inflate(R.layout.mediascan_auto_scan_listview_footer, (ViewGroup) null);
         inflate.setOnClickListener(this.mOnClickListener);
@@ -71,7 +71,7 @@ public class MediaScanAutoScanActivity extends SlidingClosableActivity {
     public void onPause() {
         LogUtils.debug(TAG, "onPause");
         super.onPause();
-        Preferences.m2930b(this.mAutoScanFolderSet);
+        Preferences.setMediaScanAutoFolderSet(this.mAutoScanFolderSet);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

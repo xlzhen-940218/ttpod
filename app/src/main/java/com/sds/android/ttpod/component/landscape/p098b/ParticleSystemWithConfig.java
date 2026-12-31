@@ -63,7 +63,7 @@ public class ParticleSystemWithConfig extends BaseParticleSystem implements Next
     public ParticleSystemWithConfig(Context context) {
         this.f4490k = context;
         m6269k();
-        this.f4487h = Preferences.m2950au();
+        this.f4487h = Preferences.getLandscapeEffectIndex();
         if (this.f4487h >= this.f4491p.size()) {
             this.f4487h = this.f4491p.size() - 1;
         }
@@ -315,7 +315,7 @@ public class ParticleSystemWithConfig extends BaseParticleSystem implements Next
         if (this.f4487h >= size) {
             this.f4487h = 0;
         }
-        Preferences.m2857m(this.f4487h);
+        Preferences.setLandscapeEffectIndex(this.f4487h);
         this.f4488i = this.f4491p.get(this.f4487h);
         m6268l();
     }

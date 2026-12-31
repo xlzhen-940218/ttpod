@@ -49,13 +49,13 @@ public final class SearchManager {
     private static SearchManager searchManager = null;
 
     /* renamed from: f */
-    private InterfaceC2089b f7256f;
+    private OnSearchStateListener searchStateListener;
 
     /* renamed from: h */
-    private List<String> f7258h;
+    private List<String> batchMediaIds;
 
     /* renamed from: i */
-    private int f7259i;
+    private int batchIndex;
 
     /* renamed from: j */
     private int successCount;
@@ -73,10 +73,10 @@ public final class SearchManager {
     private String mediaItemId;
 
     /* renamed from: o */
-    private boolean f7265o;
+    private boolean isLyricDone;
 
     /* renamed from: p */
-    private boolean f7266p;
+    private boolean isPictureDone;
 
     /* renamed from: q */
     private SearchStatus lyricSearchStatus;
@@ -96,20 +96,20 @@ public final class SearchManager {
     /* compiled from: SearchManager.java */
     /* renamed from: com.sds.android.ttpod.framework.support.search.a$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2089b {
+    public interface OnSearchStateListener {
         /* renamed from: b */
-        void mo2190b();
+        void onSearchResultUpdated();
     }
 
     /* renamed from: d */
-    private void m2218d() {
+    private void ensureHandler() {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             this.handler = new Handler() { // from class: com.sds.android.ttpod.framework.support.search.a.1
                 @Override // android.os.Handler
                 public void handleMessage(Message message) {
                     switch (message.what) {
                         case 1:
-                            SearchManager.this.m2216f();
+                            SearchManager.this.processNextBatchItem();
                             return;
                         default:
                             return;
@@ -120,21 +120,21 @@ public final class SearchManager {
     }
 
     /* renamed from: a */
-    public static SearchManager m2232a() {
+    public static SearchManager getInstance() {
         synchronized (SearchManager.class) {
             if (searchManager == null) {
                 searchManager = new SearchManager();
                 Manager.getInstance().addThreadPool("lyrics_picture_file_download", 3);
-                ImageSwitcherEngine.m4724d().m4722e();
-                searchManager.m2218d();
+                ImageSwitcherEngine.getInstance().registerPreferenceListener();
+                searchManager.ensureHandler();
             }
         }
         return searchManager;
     }
 
     /* renamed from: b */
-    public void m2222b() {
-        ImageSwitcherEngine.m4724d().m4721f();
+    public void release() {
+        ImageSwitcherEngine.getInstance().unregisterPreferenceListener();
         Manager.getInstance().removeThreadPoolByName("lyrics_picture_file_download");
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(BaseApplication.getApplication(), this.searchManagerReceiver);
         this.searchManagerReceiver = null;
@@ -142,21 +142,21 @@ public final class SearchManager {
     }
 
     private SearchManager() {
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.searchManagerReceiver, this.searchManagerReceiver.m2212a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.searchManagerReceiver, this.searchManagerReceiver.createIntentFilter());
     }
 
     /* renamed from: a */
-    public void m2230a(InterfaceC2089b interfaceC2089b) {
-        this.f7256f = interfaceC2089b;
+    public void setOnSearchStateListener(OnSearchStateListener interfaceC2089b) {
+        this.searchStateListener = interfaceC2089b;
     }
 
     /* renamed from: c */
-    public String m2219c() {
+    public String getCurrentMediaId() {
         return this.mediaId;
     }
 
     /* renamed from: a */
-    public boolean m2231a(Intent intent) {
+    public boolean handleIntent(Intent intent) {
         if (intent == null) {
             throw new NullPointerException("intent should not be null!");
         }
@@ -176,19 +176,19 @@ public final class SearchManager {
             objArr[5] = Boolean.valueOf(mediaItem != null);
             LogUtils.info("SearchManager", "handleIntent lookLyricPic command=%s type=%s artist=%s title=%s onlyLocal=%b mediaItemNotNull:%b", objArr);
             if (stringExtra2 == null) {
-                m2227a(mediaItem);
+                searchLyricAndPicture(mediaItem);
                 return true;
             } else if (booleanExtra && "picture_type".equals(stringExtra2)) {
-                m2213i();
+                searchCurrentPlayingMedia();
                 return true;
             } else if (mediaItem != null) {
                 if ("lyric_type".equals(stringExtra2)) {
-                    m2225a(mediaItem, stringExtra3, stringExtra4);
-                    TaskScheduler.start(new LyricSearchTask(SearchTaskInfoUtils.m3887a(mediaItem, stringExtra4, stringExtra3)));
+                    searchLyricForMedia(mediaItem, stringExtra3, stringExtra4);
+                    TaskScheduler.start(new LyricSearchTask(SearchTaskInfoUtils.createLyricSearchTaskInfo(mediaItem, stringExtra4, stringExtra3)));
                     return true;
                 } else if ("picture_type".equals(stringExtra2)) {
-                    m2226a(mediaItem, stringExtra3);
-                    TaskScheduler.start(new PictureSearchTask(SearchTaskInfoUtils.m3885b(mediaItem, stringExtra4, stringExtra3)));
+                    searchPictureForMedia(mediaItem, stringExtra3);
+                    TaskScheduler.start(new PictureSearchTask(SearchTaskInfoUtils.createPictureSearchTaskInfo(mediaItem, stringExtra4, stringExtra3)));
                     return true;
                 } else {
                     return true;
@@ -205,7 +205,7 @@ public final class SearchManager {
             objArr2[2] = Boolean.valueOf(mediaItem2 != null);
             LogUtils.info("SearchManager", "handleIntent lookLyricPic command=%s type=%s mediaItemNotNull:%b", objArr2);
             if (mediaItem2 != null) {
-                LyrPicBaseSearchTask.m2160a(stringExtra2, item, mediaItem2);
+                LyrPicBaseSearchTask.downloadSelectedItem(stringExtra2, item, mediaItem2);
                 return true;
             }
             return true;
@@ -213,13 +213,13 @@ public final class SearchManager {
             String stringExtra5 = intent.getStringExtra("type");
             LogUtils.debug("SearchManager", "handleIntent BATCH_SEARCH_LYRIC_PIC_COMMAND type=%s", stringExtra5);
             if ("search".equals(stringExtra5)) {
-                m2217e();
+                startBatchSearch();
                 return true;
             } else if ("stop".equals(stringExtra5)) {
-                m2215g();
+                stopBatchSearch();
                 return true;
             } else if ("query".equals(stringExtra5)) {
-                m2214h();
+                broadcastBatchSearchResult();
                 return true;
             } else {
                 return true;
@@ -227,19 +227,19 @@ public final class SearchManager {
         } else if ("remove_lyric_pic_command".equals(stringExtra)) {
             MediaItem mediaItem3 = (MediaItem) intent.getParcelableExtra("media");
             if ("lyric_type".equals(stringExtra2)) {
-                TaskScheduler.start(new LyricSearchTask(SearchTaskInfoUtils.m3884c(mediaItem3)));
+                TaskScheduler.start(new LyricSearchTask(SearchTaskInfoUtils.createAutoLyricSearchTaskInfo(mediaItem3)));
                 return true;
             } else if ("picture_type".equals(stringExtra2)) {
-                TaskScheduler.start(new PictureSearchTask(SearchTaskInfoUtils.m3883d(mediaItem3)));
+                TaskScheduler.start(new PictureSearchTask(SearchTaskInfoUtils.createAutoPictureSearchTaskInfo(mediaItem3)));
                 return true;
             } else {
                 return true;
             }
         } else if ("resume_image_switcher".equals(stringExtra)) {
-            ImageSwitcherEngine.m4724d().m4731a();
+            ImageSwitcherEngine.getInstance().resume();
             return true;
         } else if ("pause_image_switcher".equals(stringExtra)) {
-            ImageSwitcherEngine.m4724d().m4728b();
+            ImageSwitcherEngine.getInstance().pause();
             return true;
         } else {
             return false;
@@ -247,15 +247,15 @@ public final class SearchManager {
     }
 
     /* renamed from: e */
-    private void m2217e() {
-        this.f7258h = MediaStorage.queryMediaIDs(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.m2860l(MediaStorage.GROUP_ID_ALL_LOCAL));
-        this.totalCount = this.f7258h.size();
+    private void startBatchSearch() {
+        this.batchMediaIds = MediaStorage.queryMediaIDs(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.getSortOrderPrefix(MediaStorage.GROUP_ID_ALL_LOCAL));
+        this.totalCount = this.batchMediaIds.size();
         if (this.totalCount == 0) {
-            this.f7258h = null;
-            m2214h();
+            this.batchMediaIds = null;
+            broadcastBatchSearchResult();
             return;
         }
-        this.f7259i = -1;
+        this.batchIndex = -1;
         this.successCount = 0;
         this.failedCount = 0;
         this.skipCount = 0;
@@ -266,8 +266,8 @@ public final class SearchManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code restructure failed: missing block: B:10:0x002c, code lost:
-        r7.f7258h = null;
-        m2214h();
+        r7.batchMediaIds = null;
+        broadcastBatchSearchResult();
         r7.f7263m = 0;
         r7.f7260j = 0;
         r7.f7261k = 0;
@@ -280,37 +280,37 @@ public final class SearchManager {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void m2216f() {
-        this.f7259i++;
+    public void processNextBatchItem() {
+        this.batchIndex++;
         MediaItem mediaItem = null;
-        while (this.f7258h != null && this.f7259i < this.totalCount && (mediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.f7258h.get(this.f7259i))) == null) {
+        while (this.batchMediaIds != null && this.batchIndex < this.totalCount && (mediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.batchMediaIds.get(this.batchIndex))) == null) {
             this.skipCount++;
-            this.f7259i++;
+            this.batchIndex++;
         }
-        this.f7265o = false;
-        this.f7266p = false;
+        this.isLyricDone = false;
+        this.isPictureDone = false;
         this.mediaItemId = mediaItem.getID();
-        LyricSearchTaskInfo m3888a = SearchTaskInfoUtils.m3888a(mediaItem);
-        m3888a.m2204b(true);
-        TaskScheduler.start(new LyricSearchTask(m3888a));
-        PictureSearchTaskInfo m3886b = SearchTaskInfoUtils.m3886b(mediaItem);
-        m3886b.m2204b(true);
-        TaskScheduler.start(new PictureSearchTask(m3886b));
+        LyricSearchTaskInfo createLyricSearchTaskInfo = SearchTaskInfoUtils.createLyricSearchTaskInfo(mediaItem);
+        createLyricSearchTaskInfo.setBatchSearch(true);
+        TaskScheduler.start(new LyricSearchTask(createLyricSearchTaskInfo));
+        PictureSearchTaskInfo createPictureSearchTaskInfo = SearchTaskInfoUtils.createPictureSearchTaskInfo(mediaItem);
+        createPictureSearchTaskInfo.setBatchSearch(true);
+        TaskScheduler.start(new PictureSearchTask(createPictureSearchTaskInfo));
     }
 
     /* renamed from: g */
-    private void m2215g() {
-        this.f7258h = null;
+    private void stopBatchSearch() {
+        this.batchMediaIds = null;
         if (this.handler != null) {
             this.handler.removeMessages(1);
         }
-        m2214h();
+        broadcastBatchSearchResult();
     }
 
     /* renamed from: h */
-    private void m2214h() {
+    private void broadcastBatchSearchResult() {
         Intent intent = new Intent(Action.LYRIC_PIC_BATCH_OPERATE_RESULT);
-        intent.putExtra("state", this.f7258h != null);
+        intent.putExtra("state", this.batchMediaIds != null);
         intent.putExtra("total_count", this.totalCount);
         intent.putExtra("success_count", this.successCount);
         intent.putExtra("failed_count", this.failedCount);
@@ -319,33 +319,33 @@ public final class SearchManager {
     }
 
     /* renamed from: i */
-    private void m2213i() {
+    private void searchCurrentPlayingMedia() {
         MediaItem queryMediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), Preferences.getLocalGroupId(), Preferences.getMediaId());
         if (queryMediaItem != null && !queryMediaItem.isNull()) {
             LogUtils.info("SearchManager", "searchLocalArtistPicture lookLyricPic create local pic search task, artist=%s title=%s", queryMediaItem.getArtist(), queryMediaItem.getTitle());
-            PictureSearchTaskInfo m3886b = SearchTaskInfoUtils.m3886b(queryMediaItem);
-            m3886b.m2201c(true);
-            TaskScheduler.start(new PictureSearchTask(m3886b));
+            PictureSearchTaskInfo createPictureSearchTaskInfo = SearchTaskInfoUtils.createPictureSearchTaskInfo(queryMediaItem);
+            createPictureSearchTaskInfo.setOverwrite(true);
+            TaskScheduler.start(new PictureSearchTask(createPictureSearchTaskInfo));
         }
     }
 
     /* renamed from: a */
-    public void m2227a(MediaItem mediaItem) {
+    public void searchLyricAndPicture(MediaItem mediaItem) {
         if (mediaItem == null) {
             mediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), Preferences.getLocalGroupId(), Preferences.getMediaId());
         }
         if (mediaItem != null && !mediaItem.isNull()) {
-            ImageSwitcherEngine.m4724d().m4726c();
+            ImageSwitcherEngine.getInstance().clearImages();
             LogUtils.info("SearchManager", "searchLyricPicture lookLyricPic create lyric pic search task, artist=%s title=%s", mediaItem.getArtist(), mediaItem.getTitle());
-            m2225a(mediaItem, (String) null, (String) null);
-            TaskScheduler.start(new LyricSearchTask(SearchTaskInfoUtils.m3888a(mediaItem)));
-            m2226a(mediaItem, (String) null);
-            TaskScheduler.start(new PictureSearchTask(SearchTaskInfoUtils.m3886b(mediaItem)));
+            searchLyricForMedia(mediaItem, (String) null, (String) null);
+            TaskScheduler.start(new LyricSearchTask(SearchTaskInfoUtils.createLyricSearchTaskInfo(mediaItem)));
+            searchPictureForMedia(mediaItem, (String) null);
+            TaskScheduler.start(new PictureSearchTask(SearchTaskInfoUtils.createPictureSearchTaskInfo(mediaItem)));
         }
     }
 
     /* renamed from: a */
-    private static void m2225a(MediaItem mediaItem, String str, String str2) {
+    private static void searchLyricForMedia(MediaItem mediaItem, String str, String str2) {
         Object[] objArr = new Object[3];
         objArr[0] = Boolean.valueOf(str != null);
         if (str == null) {
@@ -360,7 +360,7 @@ public final class SearchManager {
     }
 
     /* renamed from: a */
-    private static void m2226a(MediaItem mediaItem, String str) {
+    private static void searchPictureForMedia(MediaItem mediaItem, String str) {
         Object[] objArr = new Object[3];
         objArr[0] = Boolean.valueOf(str != null);
         if (str == null) {
@@ -385,7 +385,7 @@ public final class SearchManager {
             if (intent != null) {
                 if (Action.PLAY_MEDIA_CHANGED.equals(intent.getAction())) {
                     LogUtils.debug("SearchManager", "SearchManager LyricPicSearchMonitor PLAY_MEDIA_CHANGED lookLyricPic");
-                    SearchManager.m2232a().m2227a((MediaItem) null);
+                    SearchManager.getInstance().searchLyricAndPicture((MediaItem) null);
                 } else if (Action.LYRIC_PIC_OPERATE_RESULT.equals(intent.getAction())) {
                     String stringExtra = intent.getStringExtra("type");
                     SearchStatus searchStatus = (SearchStatus) intent.getSerializableExtra("state");
@@ -395,15 +395,15 @@ public final class SearchManager {
                             SearchManager.this.mediaId = intent.getStringExtra("media_id") + stringArrayListExtra.get(0);
                             MediaItem mediaItem = Player.getInstance().getMediaItem();
                             if (mediaItem != null && StringUtils.equals(mediaItem.getID(), stringExtra2)) {
-                                Preferences.m3011a(stringArrayListExtra.get(0), mediaItem);
+                                Preferences.setCurrentArtistBitmapPath(stringArrayListExtra.get(0), mediaItem);
                             }
-                            SearchManager.this.f7256f.mo2190b();
+                            SearchManager.this.searchStateListener.onSearchResultUpdated();
                         } else if ("lyric_type".equals(stringExtra)) {
                             String str = stringArrayListExtra.get(0);
                             MediaItem m2606g2 = Player.getInstance().getMediaItem();
                             if (m2606g2 != null && StringUtils.equals(m2606g2.getID(), stringExtra2)) {
-                                Preferences.m2932b(str, m2606g2);
-                                MiniLyricManager.m2344a().m2331f();
+                                Preferences.setCurrentLyricPath(str, m2606g2);
+                                MiniLyricManager.getInstance().refreshPlayStatus();
                             }
                         }
                     }
@@ -412,7 +412,7 @@ public final class SearchManager {
         }
 
         /* renamed from: a */
-        public IntentFilter m2212a() {
+        public IntentFilter createIntentFilter() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(Action.LYRIC_PIC_OPERATE_RESULT);
             intentFilter.addAction(Action.PLAY_MEDIA_CHANGED);
@@ -421,29 +421,29 @@ public final class SearchManager {
     }
 
     /* renamed from: a */
-    public void m2223a(String str, String str2, SearchStatus searchStatus) {
-        if (this.handler != null && this.f7258h != null && str != null && StringUtils.equals(str, this.mediaItemId)) {
+    public void onTaskSearchStatusChanged(String str, String str2, SearchStatus searchStatus) {
+        if (this.handler != null && this.batchMediaIds != null && str != null && StringUtils.equals(str, this.mediaItemId)) {
             synchronized (searchManager) {
-                m2220b(str, str2, searchStatus);
+                handleBatchTaskFinished(str, str2, searchStatus);
             }
         }
     }
 
     /* renamed from: b */
-    private void m2220b(String str, String str2, SearchStatus searchStatus) {
+    private void handleBatchTaskFinished(String str, String str2, SearchStatus searchStatus) {
         MediaItem queryMediaItem;
-        if (this.f7258h != null && str != null && StringUtils.equals(str, this.mediaItemId)) {
+        if (this.batchMediaIds != null && str != null && StringUtils.equals(str, this.mediaItemId)) {
             if (EnvironmentUtils.AppConfig.getTestMode() && (queryMediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, str)) != null) {
                 LogUtils.debug("SearchManager", "dealBatchItemSearchState type=%s status=%s mediaId=%s artist=%s title=%s", str2, searchStatus, str, queryMediaItem.getArtist(), queryMediaItem.getTitle());
             }
             if ("lyric_type".equals(str2)) {
-                this.f7265o = true;
+                this.isLyricDone = true;
                 this.lyricSearchStatus = searchStatus;
             } else {
-                this.f7266p = true;
+                this.isPictureDone = true;
                 this.pictureSearchStatus = searchStatus;
             }
-            if (m2224a(str)) {
+            if (isBatchItemDone(str)) {
                 if (this.lyricSearchStatus == SEARCH_ONLINE_FINISHED || this.pictureSearchStatus == SEARCH_ONLINE_FINISHED) {
                     this.successCount++;
                 } else if (this.lyricSearchStatus == SEARCH_ONLINE_FAILURE || this.pictureSearchStatus == SEARCH_ONLINE_FAILURE) {
@@ -451,7 +451,7 @@ public final class SearchManager {
                 } else {
                     this.skipCount++;
                 }
-                m2214h();
+                broadcastBatchSearchResult();
                 if (this.handler != null) {
                     this.handler.sendEmptyMessage(1);
                 }
@@ -460,7 +460,7 @@ public final class SearchManager {
     }
 
     /* renamed from: a */
-    private boolean m2224a(String str) {
-        return this.f7266p && this.f7265o;
+    private boolean isBatchItemDone(String str) {
+        return this.isPictureDone && this.isLyricDone;
     }
 }

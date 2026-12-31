@@ -43,7 +43,7 @@ public class WebSlidingClosableFragment extends SlidingClosableFragment {
         getActionBarController().m7193a((CharSequence) (StringUtils.isEmpty(string) ? "" : string));
         this.mWebFragment = (WebFragment) Fragment.instantiate(getActivity(), WebFragment.class.getName(), arguments);
         ActionBarController.C1070a m7199a = getActionBarController().m7199a((Drawable) null);
-        ThemeUtils.m8170a(m7199a, (int) R.string.icon_share_action_bar, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(m7199a, (int) R.string.icon_share_action_bar, ThemeElement.TOP_BAR_TEXT);
         m7199a.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.WebSlidingClosableFragment.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */

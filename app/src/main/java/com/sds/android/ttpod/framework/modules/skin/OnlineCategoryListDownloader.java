@@ -18,10 +18,10 @@ public class OnlineCategoryListDownloader extends OnlineListDownloader {
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.OnlineListDownloader, java.lang.Runnable
     public void run() {
         String str = this.f6539a + ".tmp";
-        if (m3719a(this.f6540b, str) && !TextUtils.isEmpty(this.f6539a)) {
+        if (downloadFile(this.f6540b, str) && !TextUtils.isEmpty(this.f6539a)) {
             FileUtils.exists(this.f6539a);
         }
         FileUtils.renameFile(str, this.f6539a);
-        CommandCenter.getInstance().m4595b(new Command(this.f6541c, new Object[0]), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(this.f6541c, new Object[0]), ModuleID.SKIN);
     }
 }

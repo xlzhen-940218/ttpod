@@ -69,7 +69,7 @@ public class UserListAdapter<Data extends TTPodUser> extends BaseListAdapter<Dat
         userInfoViewHolder.m7435b().setText(data.getNickName());
         userInfoViewHolder.m7434c().setText(getContext().getString(R.string.follower_str, Integer.valueOf(data.getFollowersCount())));
         final long userId = data.getUserId();
-        final boolean booleanValue = ((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FOLLOWED, Long.valueOf(userId)), Boolean.class)).booleanValue();
+        final boolean booleanValue = ((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FOLLOWED, Long.valueOf(userId)), Boolean.class)).booleanValue();
         if (booleanValue) {
             userInfoViewHolder.m7432e().setText(R.string.remove_follow);
             userInfoViewHolder.m7432e().setBackgroundResource(R.drawable.xml_musiccircle_follow_button_bg);
@@ -87,7 +87,7 @@ public class UserListAdapter<Data extends TTPodUser> extends BaseListAdapter<Dat
         userInfoViewHolder.m7432e().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.i.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (Preferences.m2954aq() != null) {
+                if (Preferences.getUserInfo() != null) {
                     userInfoViewHolder.m7432e().setText(R.string.is_processing);
                     if (booleanValue) {
                         CommandCenter.getInstance().execute(new Command(CommandID.UNFOLLOW_FRIEND, Long.valueOf(userId), ""));
@@ -105,7 +105,7 @@ public class UserListAdapter<Data extends TTPodUser> extends BaseListAdapter<Dat
                     }
                     return;
                 }
-                EntryUtils.m8297a(true);
+                EntryUtils.launchLogin(true);
             }
         });
     }

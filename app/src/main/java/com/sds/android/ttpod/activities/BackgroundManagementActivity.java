@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class BackgroundManagementActivity extends ThemeManagementBaseActivity implements EditModeToggle, ThemeManager.InterfaceC2019b {
+public class BackgroundManagementActivity extends ThemeManagementBaseActivity implements EditModeToggle, ThemeManager.OnThemeLoadedListener {
     public static final int FRAGMENT_BACKGROUND_MORE = 1;
     public static final int FRAGMENT_BACKGROUND_MY = 2;
     public static final int FRAGMENT_BACKGROUND_RECOMMEND = 0;
@@ -47,7 +47,7 @@ public class BackgroundManagementActivity extends ThemeManagementBaseActivity im
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
     protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list) {
         list.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.recommend, 0, new BackgroundRecommendFragment()));
-        if (Preferences.m2910bs()) {
+        if (Preferences.isShowBackgroundMore()) {
             list.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.category_tab, 0, new BackgroundCategoryFragment()));
         }
         list.add(new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.my, 0, new MyBackgroundFragment()));
@@ -78,7 +78,7 @@ public class BackgroundManagementActivity extends ThemeManagementBaseActivity im
         }
         int i2 = this.mCurrentPage;
         this.mCurrentPage = i;
-        //SUserUtils.m4953a("PAGE_CLICK", SLIST.get(this.mCurrentPage).m5275a(), SLIST.get(i2).m5274b(), SLIST.get(i).m5274b());
+        //SUserUtils.m4953a("PAGE_CLICK", SLIST.get(this.mCurrentPage).getAction(), SLIST.get(i2).getPage(), SLIST.get(i).getPage());
     }
 
     @Override // com.sds.android.ttpod.activities.base.ThemeManagementBaseActivity

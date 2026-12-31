@@ -10,19 +10,19 @@ import com.sds.android.sdk.lib.util.BitmapUtils;
 /* loaded from: classes.dex */
 public class ScreenShotUtils {
     /* renamed from: a */
-    public static void m8244a(Activity activity, String str) {
-        Activity m8245a = m8245a(activity);
+    public static void captureActivity(Activity activity, String str) {
+        Activity getRootActivity = getRootActivity(activity);
         Rect rect = new Rect();
-        m8245a.getWindow().getDecorView().getWindowVisibleDisplayFrame(rect);
+        getRootActivity.getWindow().getDecorView().getWindowVisibleDisplayFrame(rect);
         int i = rect.top;
         int i2 = i >= 0 ? i : 0;
-        View decorView = m8245a.getWindow().getDecorView();
+        View decorView = getRootActivity.getWindow().getDecorView();
         try {
             decorView.setDrawingCacheEnabled(true);
             decorView.buildDrawingCache();
             Bitmap drawingCache = decorView.getDrawingCache();
             Bitmap createBitmap = Bitmap.createBitmap(drawingCache, 0, i2, drawingCache.getWidth(), drawingCache.getHeight() - i2);
-            BitmapUtils.m8450a(createBitmap, str);
+            BitmapUtils.saveBitmapToFile(createBitmap, str);
             createBitmap.recycle();
         } catch (Throwable th) {
             try {
@@ -39,7 +39,7 @@ public class ScreenShotUtils {
     }
 
     /* renamed from: a */
-    private static Activity m8245a(Activity activity) {
+    private static Activity getRootActivity(Activity activity) {
         while (activity.getParent() != null) {
             activity = activity.getParent();
         }

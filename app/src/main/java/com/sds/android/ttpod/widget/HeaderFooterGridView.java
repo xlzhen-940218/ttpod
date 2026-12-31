@@ -14,7 +14,7 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeElement;
 import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 
 /* loaded from: classes.dex */
-public class HeaderFooterGridView extends LinearLayout implements ThemeManager.InterfaceC2019b {
+public class HeaderFooterGridView extends LinearLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private ImageView f7695a;
@@ -125,9 +125,9 @@ public class HeaderFooterGridView extends LinearLayout implements ThemeManager.I
         return this.f7697c;
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.m3269a(this.f7695a, ThemeElement.SETTING_ARROW_UP_IMAGE);
-        ThemeManager.m3269a(this.f7696b, ThemeElement.SETTING_ARROW_DOWN_IMAGE);
+        ThemeManager.applyTheme(this.f7695a, ThemeElement.SETTING_ARROW_UP_IMAGE);
+        ThemeManager.applyTheme(this.f7696b, ThemeElement.SETTING_ARROW_DOWN_IMAGE);
     }
 }

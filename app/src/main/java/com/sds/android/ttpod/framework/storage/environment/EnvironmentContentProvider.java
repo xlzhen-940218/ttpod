@@ -52,9 +52,9 @@ public final class EnvironmentContentProvider extends ContentProvider {
 
     @Override // android.content.ContentProvider
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
-        m3105d(uri);
-        if (m3110a(uri)) {
-            return m3108a(uri, str);
+        validateUri(uri);
+        if (isPreferenceUri(uri)) {
+            return queryPreference(uri, str);
         }
         return null;
     }
@@ -71,47 +71,47 @@ public final class EnvironmentContentProvider extends ContentProvider {
 
     @Override // android.content.ContentProvider
     public int delete(Uri uri, String str, String[] strArr) {
-        m3105d(uri);
-        if (m3110a(uri)) {
-            return m3106c(uri);
+        validateUri(uri);
+        if (isPreferenceUri(uri)) {
+            return removePreference(uri);
         }
         return 0;
     }
 
     @Override // android.content.ContentProvider
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
-        m3105d(uri);
-        if (m3110a(uri)) {
-            return m3109a(uri, contentValues, str);
+        validateUri(uri);
+        if (isPreferenceUri(uri)) {
+            return updatePreference(uri, contentValues, str);
         }
         return 0;
     }
 
     /* renamed from: a */
-    private boolean m3110a(Uri uri) {
+    private boolean isPreferenceUri(Uri uri) {
         return uri.toString().startsWith(preferencesContent);
     }
 
     /* renamed from: b */
-    private String m3107b(Uri uri) {
-        m3105d(uri);
-        return uri.toString().substring(m3110a(uri) ? preferencesContent.length() : runTimeHost.length());
+    private String extractKeyFromUri(Uri uri) {
+        validateUri(uri);
+        return uri.toString().substring(isPreferenceUri(uri) ? preferencesContent.length() : runTimeHost.length());
     }
 
     /* renamed from: a */
-    private Cursor m3108a(Uri uri, String str) {
-        String m3107b = m3107b(uri);
-        if (this.sharedPreferences.contains(m3107b)) {
+    private Cursor queryPreference(Uri uri, String str) {
+        String extractKeyFromUri = extractKeyFromUri(uri);
+        if (this.sharedPreferences.contains(extractKeyFromUri)) {
             if (StringUtils.equals(EnumC2029a.STRING.name(), str)) {
-                MatrixCursor matrixCursor = new MatrixCursor(new String[]{m3107b});
-                matrixCursor.addRow(new Object[]{this.sharedPreferences.getString(m3107b, "")});
+                MatrixCursor matrixCursor = new MatrixCursor(new String[]{extractKeyFromUri});
+                matrixCursor.addRow(new Object[]{this.sharedPreferences.getString(extractKeyFromUri, "")});
                 return matrixCursor;
             } else if (StringUtils.equals(EnumC2029a.SET.name(), str)) {
-                Set<String> m3101a = AccessHelper.m3101a(this.sharedPreferences.getString(m3107b, null));
-                String[] strArr = new String[m3101a.size()];
-                Object[] objArr = new Object[m3101a.size()];
+                Set<String> parseStringSet = AccessHelper.parseStringSet(this.sharedPreferences.getString(extractKeyFromUri, null));
+                String[] strArr = new String[parseStringSet.size()];
+                Object[] objArr = new Object[parseStringSet.size()];
                 int i = 0;
-                for (String str2 : m3101a) {
+                for (String str2 : parseStringSet) {
                     strArr[i] = str2;
                     objArr[i] = str2;
                     i++;
@@ -125,34 +125,34 @@ public final class EnvironmentContentProvider extends ContentProvider {
     }
 
     /* renamed from: c */
-    private int m3106c(Uri uri) {
-        SharedPreferencesUtils.m8348a(this.sharedPreferences.edit().remove(m3107b(uri)));
+    private int removePreference(Uri uri) {
+        SharedPreferencesUtils.apply(this.sharedPreferences.edit().remove(extractKeyFromUri(uri)));
         return 0;
     }
 
     /* renamed from: a */
-    private int m3109a(Uri uri, ContentValues contentValues, String str) {
-        String m3107b = m3107b(uri);
+    private int updatePreference(Uri uri, ContentValues contentValues, String str) {
+        String extractKeyFromUri = extractKeyFromUri(uri);
         if (StringUtils.equals(EnumC2029a.STRING.name(), str)) {
-            SharedPreferencesUtils.m8348a(this.sharedPreferences.edit().putString(m3107b, contentValues.getAsString(m3107b)));
+            SharedPreferencesUtils.apply(this.sharedPreferences.edit().putString(extractKeyFromUri, contentValues.getAsString(extractKeyFromUri)));
         } else if (StringUtils.equals(EnumC2029a.SET.name(), str)) {
-            SharedPreferencesUtils.m8348a(this.sharedPreferences.edit().putString(m3107b, contentValues.getAsString(m3107b)));
+            SharedPreferencesUtils.apply(this.sharedPreferences.edit().putString(extractKeyFromUri, contentValues.getAsString(extractKeyFromUri)));
         }
         try {
-            if (m3107b.contains("PREFIX")) {
-                m3107b = m3107b.substring(0, m3107b.indexOf("PREFIX") + "PREFIX".length());
+            if (extractKeyFromUri.contains("PREFIX")) {
+                extractKeyFromUri = extractKeyFromUri.substring(0, extractKeyFromUri.indexOf("PREFIX") + "PREFIX".length());
             }
-            if (PreferencesID.valueOf(m3107b).isNotifyChanged()) {
-                ReceiverUtils.sendBroadcast(BaseApplication.getApplication(), new Intent(Action.PREFERENCES_CHANGED).putExtra("preferences_id", m3107b));
+            if (PreferencesID.valueOf(extractKeyFromUri).isNotifyChanged()) {
+                ReceiverUtils.sendBroadcast(BaseApplication.getApplication(), new Intent(Action.PREFERENCES_CHANGED).putExtra("preferences_id", extractKeyFromUri));
             }
         } catch (Exception e) {
-            LogUtils.warning("EnvironmentContentProvider", "key:" + m3107b + " not existed!");
+            LogUtils.warning("EnvironmentContentProvider", "key:" + extractKeyFromUri + " not existed!");
         }
         return 0;
     }
 
     /* renamed from: d */
-    private void m3105d(Uri uri) {
+    private void validateUri(Uri uri) {
         if (EnvironmentUtils.AppConfig.getTestMode()) {
             String uri2 = uri.toString();
             if (!uri2.startsWith(preferencesContent) && !uri2.startsWith(runTimeHost)) {

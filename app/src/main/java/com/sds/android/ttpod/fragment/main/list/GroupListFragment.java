@@ -48,7 +48,7 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Bundle arguments = getArguments();
-        DebugUtils.m8426a(arguments, "bundle");
+        DebugUtils.assertNotNull(arguments, "bundle");
         String string = arguments.getString(KEY_GROUP_TYPE);
         if (StringUtils.isEmpty(string)) {
             throw new IllegalArgumentException("groupType must not be empty");
@@ -171,7 +171,7 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
 
     @Override // com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment
     protected void onReloadData() {
-        if (MediaStorage.MEDIA_ORDER_BY_AMOUNT.equals(Preferences.m3016a(this.mGroupType))) {
+        if (MediaStorage.MEDIA_ORDER_BY_AMOUNT.equals(Preferences.getGroupSortOrderPrefix(this.mGroupType))) {
             CommandCenter.getInstance().execute(new Command(CommandID.QUERY_GROUP_ITEM_LIST_BY_AMOUNT_ORDER, this.mGroupType));
         } else {
             CommandCenter.getInstance().execute(new Command(CommandID.QUERY_GROUP_ITEM_LIST, this.mGroupType));
@@ -193,7 +193,7 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
 
     @Override // com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment
     protected boolean isAZSideBarEnable() {
-        return getGroupItemList() != null && getGroupItemList().size() > 20 && isLocalGroup() && !MediaStorage.MEDIA_ORDER_BY_AMOUNT.equals(Preferences.m3016a(this.mGroupType));
+        return getGroupItemList() != null && getGroupItemList().size() > 20 && isLocalGroup() && !MediaStorage.MEDIA_ORDER_BY_AMOUNT.equals(Preferences.getGroupSortOrderPrefix(this.mGroupType));
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -300,7 +300,7 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
         if (i == 12) {
             str = MediaStorage.MEDIA_ORDER_BY_AMOUNT;
         }
-        Preferences.m3015a(this.mGroupType, str);
+        Preferences.setGroupSortOrderPrefix(this.mGroupType, str);
         SAction orderAction = orderAction(i);
         if (orderAction != null) {
             //SUserUtils.m4956a(orderAction, SPage.PAGE_NONE);

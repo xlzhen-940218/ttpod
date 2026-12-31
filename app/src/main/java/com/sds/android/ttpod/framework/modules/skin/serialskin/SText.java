@@ -113,7 +113,7 @@ public abstract class SText<T extends View> extends SComponent<T> {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m3770a(TextView textView, SkinCache skinCache) {
+    public void applyTypeface(TextView textView, SkinCache skinCache) {
         if (skinCache.getTypeFace(this.font) != null) {
             textView.setTypeface(skinCache.getTypeFace(this.font));
         }

@@ -17,37 +17,37 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 public final class MiniLyricManager {
 
     /* renamed from: a */
-    private static MiniLyric f7187a;
+    private static MiniLyric miniLyric;
 
     /* renamed from: b */
-    private static MiniLyricManager f7188b;
+    private static MiniLyricManager instance;
 
     /* renamed from: c */
-    private static MiniLyricMonitor f7189c;
+    private static MiniLyricMonitor monitor;
 
     /* renamed from: d */
-    private static volatile boolean f7190d = true;
+    private static volatile boolean isScreenOn = true;
 
     /* renamed from: e */
-    private static volatile boolean f7191e = false;
+    private static volatile boolean isStarted = false;
 
     /* renamed from: f */
-    private static volatile boolean f7192f = false;
+    private static volatile boolean isShowing = false;
 
     /* renamed from: g */
-    private Runnable f7193g = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager.1
+    private Runnable refreshRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager.1
         @Override // java.lang.Runnable
         public void run() {
             LogUtils.debug("MiniLyricManager", "mRefreshRunnable");
-            while (!MiniLyricManager.f7190d) {
-                if (!MiniLyricManager.f7192f) {
-                    MiniLyricManager.f7188b.m2339b();
+            while (!MiniLyricManager.isScreenOn) {
+                if (!MiniLyricManager.isShowing) {
+                    MiniLyricManager.instance.updatePlayStatus();
                 }
                 try {
                     Thread.sleep(50L);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
-                    boolean unused = MiniLyricManager.f7190d = true;
+                    boolean unused = MiniLyricManager.isScreenOn = true;
                 }
             }
         }
@@ -55,50 +55,50 @@ public final class MiniLyricManager {
 
     private MiniLyricManager() {
         LogUtils.error("MiniLyricManager", "stopMiniLyric");
-        f7187a = new MiniLyric(BaseApplication.getApplication());
-        f7187a.m2323a();
+        miniLyric = new MiniLyric(BaseApplication.getApplication());
+        miniLyric.initViews();
     }
 
     /* renamed from: j */
-    private void m2327j() {
-        f7189c = new MiniLyricMonitor(new MiniLyricMonitor.InterfaceC2074a() { // from class: com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager.2
-            @Override // com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager.MiniLyricMonitor.InterfaceC2074a
+    private void registerMonitor() {
+        monitor = new MiniLyricMonitor(new MiniLyricMonitor.OnLockStateChangeListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager.2
+            @Override // com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager.MiniLyricMonitor.OnLockStateChangeListener
             /* renamed from: a */
-            public void mo2324a(boolean z) {
-                MiniLyricManager.this.m2337b(z);
+            public void onLockStateChanged(boolean z) {
+                MiniLyricManager.this.setLocked(z);
             }
         });
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), f7189c, MiniLyricMonitor.m2325a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), monitor, MiniLyricMonitor.createIntentFilter());
     }
 
     /* renamed from: k */
-    private void m2326k() {
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(BaseApplication.getApplication(), f7189c);
-        f7189c = null;
+    private void unregisterMonitor() {
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(BaseApplication.getApplication(), monitor);
+        monitor = null;
     }
 
     /* renamed from: a */
-    public static MiniLyricManager m2344a() {
+    public static MiniLyricManager getInstance() {
         MiniLyricManager miniLyricManager;
         synchronized (MiniLyricManager.class) {
-            if (f7188b == null) {
-                f7188b = new MiniLyricManager();
+            if (instance == null) {
+                instance = new MiniLyricManager();
             }
-            miniLyricManager = f7188b;
+            miniLyricManager = instance;
         }
         return miniLyricManager;
     }
 
     /* renamed from: a */
-    public boolean m2343a(Intent intent) {
+    public boolean handleIntent(Intent intent) {
         if (intent == null) {
             throw new NullPointerException("intent should not be null!");
         }
         String stringExtra = intent.getStringExtra("command");
         if ("start_mini_lyric_command".equals(stringExtra)) {
-            m2341a(Preferences.m2935b(Player.getInstance().getMediaItem()));
+            startMiniLyric(Preferences.getCurrentLyricPath(Player.getInstance().getMediaItem()));
         } else if ("stop_mini_lyric_command".equals(stringExtra)) {
-            m2336c();
+            stopMiniLyric();
         } else {
             return false;
         }
@@ -106,85 +106,85 @@ public final class MiniLyricManager {
     }
 
     /* renamed from: b */
-    public void m2339b() {
-        if (f7187a != null) {
-            f7187a.m2319a(Player.getInstance().m2602i());
+    public void updatePlayStatus() {
+        if (miniLyric != null) {
+            miniLyric.updatePlayTime(Player.getInstance().getPlayPosition());
         }
     }
 
     /* renamed from: b */
-    private void m2338b(String str) {
+    private void tryStart(String str) {
         LogUtils.debug("MiniLyricManager", "tryStart");
-        if (!f7191e) {
-            Lyric m3647b = LyricParser.m3647b(str);
+        if (!isStarted) {
+            Lyric parseFile = LyricParser.parseFile(str);
             Object[] objArr = new Object[2];
             objArr[0] = str;
-            objArr[1] = Boolean.valueOf(m3647b != null);
+            objArr[1] = Boolean.valueOf(parseFile != null);
             LogUtils.debug("MiniLyricManager", "tryStart parseLyric lyricPath=%s lyric!=null_%b", objArr);
-            if (!f7187a.m2310b() && m3647b == null) {
-                m2340a(true);
+            if (!miniLyric.isUnlocked() && parseFile == null) {
+                setScreenOn(true);
             } else {
-                m2342a(m3647b);
+                m2342a(parseFile);
             }
         }
     }
 
     /* renamed from: a */
-    public void m2341a(String str) {
-        if (PlayStatus.STATUS_PLAYING == Player.getInstance().m2604h() && Preferences.m2838r() && BaseApplication.getApplication().m4627k()) {
+    public void startMiniLyric(String str) {
+        if (PlayStatus.STATUS_PLAYING == Player.getInstance().getPlayStatus() && Preferences.isShowDesktopLyricEnabled() && BaseApplication.getApplication().isAppInForeground()) {
             LogUtils.error("MiniLyricManager", "lyricPath = " + str);
-            m2338b(str);
+            tryStart(str);
         }
     }
 
     /* renamed from: c */
-    public void m2336c() {
+    public void stopMiniLyric() {
         LogUtils.debug("MiniLyricManager", "stopMiniLyric");
-        m2340a(true);
+        setScreenOn(true);
     }
 
     /* renamed from: a */
     void m2342a(Lyric lyric) {
         LogUtils.debug("MiniLyricManager", "entry Start");
-        f7187a.m2317a(lyric);
-        if (f7190d) {
+        miniLyric.setLyric(lyric);
+        if (isScreenOn) {
             LogUtils.debug("MiniLyricManager", "start");
-            f7190d = false;
-            f7187a.m2296e();
-            new Thread(this.f7193g).start();
+            isScreenOn = false;
+            miniLyric.show();
+            new Thread(this.refreshRunnable).start();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m2340a(boolean z) {
-        f7190d = true;
-        f7187a.m2312a(z);
+    public void setScreenOn(boolean z) {
+        isScreenOn = true;
+        miniLyric.hide(z);
     }
 
     /* renamed from: d */
-    public void m2334d() {
-        m2327j();
+    public void init() {
+        registerMonitor();
     }
 
     /* renamed from: e */
-    public void m2332e() {
+    public void unInit() {
         LogUtils.debug("MiniLyricManager", "unInit");
-        m2326k();
-        f7191e = true;
-        f7187a.m2312a(true);
-        f7187a.m2293f();
-        f7190d = true;
-        this.f7193g = null;
-        f7188b = null;
+        unregisterMonitor();
+        isStarted = true;
+        miniLyric.hide(true);
+        miniLyric.destroy();
+        isScreenOn = true;
+        this.refreshRunnable = null;
+        instance = null;
     }
 
     /* renamed from: b */
-    public void m2337b(boolean z) {
-        f7187a.lockStateNotification(z, true);
-        if (!f7187a.m2304c()) {
+    public void setLocked(boolean z) {
+        miniLyric.lockStateNotification(z, true);
+        if (!miniLyric.hasLyric()) {
             if (z) {
-                m2340a(false);
+                setScreenOn(false);
             } else {
                 m2342a((Lyric) null);
             }
@@ -192,12 +192,12 @@ public final class MiniLyricManager {
     }
 
     /* renamed from: f */
-    public void m2331f() {
-        LogUtils.debug("MiniLyricManager", "PlayStatus = " + Player.getInstance().m2604h());
-        if (PlayStatus.STATUS_PLAYING == Player.getInstance().m2604h()) {
-            f7188b.m2341a(Preferences.m2935b(Player.getInstance().getMediaItem()));
+    public void refreshPlayStatus() {
+        LogUtils.debug("MiniLyricManager", "PlayStatus = " + Player.getInstance().getPlayStatus());
+        if (PlayStatus.STATUS_PLAYING == Player.getInstance().getPlayStatus()) {
+            instance.startMiniLyric(Preferences.getCurrentLyricPath(Player.getInstance().getMediaItem()));
         } else {
-            f7188b.m2336c();
+            instance.stopMiniLyric();
         }
     }
 
@@ -205,18 +205,18 @@ public final class MiniLyricManager {
     public static class MiniLyricMonitor extends BroadcastReceiver {
 
         /* renamed from: a */
-        private InterfaceC2074a f7196a;
+        private OnLockStateChangeListener lockStateListener;
 
         /* renamed from: com.sds.android.ttpod.framework.support.minilyric.MiniLyricManager$MiniLyricMonitor$a */
         /* loaded from: classes.dex */
-        public interface InterfaceC2074a {
+        public interface OnLockStateChangeListener {
             /* renamed from: a */
-            void mo2324a(boolean z);
+            void onLockStateChanged(boolean z);
         }
 
-        public MiniLyricMonitor(InterfaceC2074a interfaceC2074a) {
-            this.f7196a = null;
-            this.f7196a = interfaceC2074a;
+        public MiniLyricMonitor(OnLockStateChangeListener interfaceC2074a) {
+            this.lockStateListener = null;
+            this.lockStateListener = interfaceC2074a;
         }
 
         @Override // android.content.BroadcastReceiver
@@ -225,19 +225,19 @@ public final class MiniLyricManager {
             LogUtils.error("MiniLyricManager", "onReceive action=" + action);
             if (Action.MINI_LYRIC_LOCK_STATUS_CHANGED.equals(action)) {
                 boolean booleanExtra = intent.getBooleanExtra("is_locked", false);
-                Preferences.m2810z(booleanExtra);
-                this.f7196a.mo2324a(booleanExtra);
+                Preferences.setMiniLyricLockedEnabled(booleanExtra);
+                this.lockStateListener.onLockStateChanged(booleanExtra);
             } else if (Action.PLAY_STATUS_CHANGED.equals(action)) {
-                MiniLyricManager.m2344a().m2331f();
+                MiniLyricManager.getInstance().refreshPlayStatus();
             } else if ("android.intent.action.SCREEN_OFF".equals(action)) {
-                boolean unused = MiniLyricManager.f7192f = true;
+                boolean unused = MiniLyricManager.isShowing = true;
             } else if ("android.intent.action.SCREEN_ON".equals(action)) {
-                boolean unused2 = MiniLyricManager.f7192f = false;
+                boolean unused2 = MiniLyricManager.isShowing = false;
             }
         }
 
         /* renamed from: a */
-        public static IntentFilter m2325a() {
+        public static IntentFilter createIntentFilter() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(Action.MINI_LYRIC_LOCK_STATUS_CHANGED);
             intentFilter.addAction(Action.PLAY_STATUS_CHANGED);

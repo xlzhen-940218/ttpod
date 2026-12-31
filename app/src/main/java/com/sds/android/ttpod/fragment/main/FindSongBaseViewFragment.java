@@ -165,7 +165,7 @@ public class FindSongBaseViewFragment extends BaseFragment {
     }
 
     public void updatePreLoadSongList(PostResult postResult, String str) {
-        if (StringUtils.equals(str, getRequestIdForCommandParallel()) && !ListUtils.m4718a(postResult.getDataList())) {
+        if (StringUtils.equals(str, getRequestIdForCommandParallel()) && !ListUtils.isEmpty(postResult.getDataList())) {
             Iterator<Post> it = postResult.getDataList().iterator();
             while (it.hasNext()) {
                 Post next = it.next();
@@ -211,7 +211,7 @@ public class FindSongBaseViewFragment extends BaseFragment {
     private void forwardMusicCircleUserHome(Integer num) {
         try {
             Long valueOf = Long.valueOf(Long.parseLong(getForwardValue(num.intValue())));
-            if (Preferences.m2954aq() != null) {
+            if (Preferences.getUserInfo() != null) {
                 launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUserId(valueOf.longValue(), ""));
             } else {
                 startActivity(new Intent(getActivity(), LoginActivity.class));
@@ -262,12 +262,12 @@ public class FindSongBaseViewFragment extends BaseFragment {
     }
 
     private void forwardMusicCircle(Integer num) {
-        if (Preferences.m2954aq() == null) {
+        if (Preferences.getUserInfo() == null) {
             startActivity(new Intent(getActivity(), LoginActivity.class));
-        } else if (Preferences.m2998aI()) {
+        } else if (Preferences.isIpSupport()) {
             Bundle bundle = new Bundle();
             bundle.putBoolean("new_flag", false);
-            bundle.putSerializable("user", Preferences.m2954aq());
+            bundle.putSerializable("user", Preferences.getUserInfo());
             MusicCircleEntryFragment musicCircleEntryFragment = new MusicCircleEntryFragment();
             musicCircleEntryFragment.setArguments(bundle);
             launchFragment(musicCircleEntryFragment);
@@ -285,7 +285,7 @@ public class FindSongBaseViewFragment extends BaseFragment {
     }
 
     private void forwardUnicomOpen(Integer num) {
-        EntryUtils.m8293c((Activity) getActivity());
+        EntryUtils.launchUnicomFlow((Activity) getActivity());
     }
 
     private void forwardPopularSong(Integer num) {
@@ -337,11 +337,11 @@ public class FindSongBaseViewFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void setTitleBarTheme() {
-        ThemeManager.m3269a(this.mTitleBarView.findViewById(R.id.id_text_title), ThemeElement.TILE_TEXT);
-        ThemeManager.m3269a(this.mTitleBarView.findViewById(R.id.id_text_more), ThemeElement.TILE_SUB_TEXT);
-        ThemeManager.m3269a(this.mTitleBarView.findViewById(R.id.id_title_bar_layout), ThemeElement.TILE_BACKGROUND);
-        ThemeManager.m3269a(this.mTitleBarView.findViewById(R.id.id_title_bar_left_line), ThemeElement.SONG_LIST_ITEM_INDICATOR);
-        ThemeUtils.m8173a((IconTextView) this.mTitleBarView.findViewById(R.id.img_arrow_more), ThemeElement.TILE_SUB_TEXT);
+        ThemeManager.applyTheme(this.mTitleBarView.findViewById(R.id.id_text_title), ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.mTitleBarView.findViewById(R.id.id_text_more), ThemeElement.TILE_SUB_TEXT);
+        ThemeManager.applyTheme(this.mTitleBarView.findViewById(R.id.id_title_bar_layout), ThemeElement.TILE_BACKGROUND);
+        ThemeManager.applyTheme(this.mTitleBarView.findViewById(R.id.id_title_bar_left_line), ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeUtils.applyIconTextColor((IconTextView) this.mTitleBarView.findViewById(R.id.img_arrow_more), ThemeElement.TILE_SUB_TEXT);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -377,7 +377,7 @@ public class FindSongBaseViewFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public String getModuleDataType() {
-        return FindSongConfig.C0629d.m8271a(getModuleData());
+        return FindSongConfig.ResultTypeConfig.getResultType(getModuleData());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

@@ -16,72 +16,72 @@ import java.util.List;
 public class SqliteDb {
 
     /* renamed from: a */
-    private static SqliteStorageImpl f6979a;
+    private static SqliteStorageImpl sqliteStorage;
 
     /* renamed from: b */
-    private static final String[] f6980b = {"info_type", "add_time", "origin", "position", "download_time", "response_time", "connect_timestamp", "cutoff_times", "filename", "file_id", "audio_quality", "list_id", "list_type", "complete_time", AbsMediaListFragment.KEY_GROUP_ID, "url_updated", "song_type", "save_path", "source_url", "file_length", "state", "resumable", "connect_failed_IPs", "connected_IP", "response_code", "statistic_request", "download_length"};
+    private static final String[] COLUMNS = {"info_type", "add_time", "origin", "position", "download_time", "response_time", "connect_timestamp", "cutoff_times", "filename", "file_id", "audio_quality", "list_id", "list_type", "complete_time", AbsMediaListFragment.KEY_GROUP_ID, "url_updated", "song_type", "save_path", "source_url", "file_length", "state", "resumable", "connect_failed_IPs", "connected_IP", "response_code", "statistic_request", "download_length"};
 
     /* renamed from: a */
-    public static void m3126a(Context context) {
-        if (f6979a == null) {
-            f6979a = new SqliteStorageImpl(context, "ttpod.db", 16777222, new SqliteStorageImpl.InterfaceC0592a() { // from class: com.sds.android.ttpod.framework.storage.database.b.1
-                @Override // com.sds.android.sdk.lib.p061c.SqliteStorageImpl.InterfaceC0592a
+    public static void init(Context context) {
+        if (sqliteStorage == null) {
+            sqliteStorage = new SqliteStorageImpl(context, "ttpod.db", 16777222, new SqliteStorageImpl.OnUpgradeListener() { // from class: com.sds.android.ttpod.framework.storage.database.b.1
+                @Override // com.sds.android.sdk.lib.p061c.SqliteStorageImpl.OnUpgradeListener
                 /* renamed from: a */
-                public void mo3116a(int i, int i2) {
+                public void onUpgrade(int i, int i2) {
                 }
             });
-            f6979a.m8596a(DownloadTaskInfo.class);
-            f6979a.m8599a();
+            sqliteStorage.registerEntity(DownloadTaskInfo.class);
+            sqliteStorage.initAsync();
         }
     }
 
     /* renamed from: a */
-    public static void m3122a(DownloadTaskInfo downloadTaskInfo) {
-        f6979a.m8595a(downloadTaskInfo);
+    public static void insert(DownloadTaskInfo downloadTaskInfo) {
+        sqliteStorage.insert(downloadTaskInfo);
     }
 
     /* renamed from: b */
-    public static List<DownloadTaskInfo> m3118b(DownloadTaskInfo downloadTaskInfo) {
-        return f6979a.m8593a( downloadTaskInfo, false);
+    public static List<DownloadTaskInfo> query(DownloadTaskInfo downloadTaskInfo) {
+        return sqliteStorage.query( downloadTaskInfo, false);
     }
 
     /* renamed from: a */
-    public static List<DownloadTaskInfo> m3124a(Context context, String str) {
-        return m3123a(context.getContentResolver().query(DownloadContentProvider.f6973a, null, "save_path=" + str, null, null));
+    public static List<DownloadTaskInfo> queryBySavePath(Context context, String str) {
+        return fromCursor(context.getContentResolver().query(DownloadContentProvider.CONTENT_URI, null, "save_path=" + str, null, null));
     }
 
     /* renamed from: a */
-    public static List<DownloadTaskInfo> m3125a(Context context, Integer num) {
+    public static List<DownloadTaskInfo> queryByType(Context context, Integer num) {
         String num2;
         if (num == null) {
             num2 = "0";
         } else {
             num2 = num.toString();
         }
-        return m3123a(context.getContentResolver().query(DownloadContentProvider.f6973a, null, "info_type=" + num2, null, null));
+        return fromCursor(context.getContentResolver().query(DownloadContentProvider.CONTENT_URI, null, "info_type=" + num2, null, null));
     }
 
     /* renamed from: c */
-    public static void m3117c(DownloadTaskInfo downloadTaskInfo) {
-        f6979a.m8589b(downloadTaskInfo);
+    public static void delete(DownloadTaskInfo downloadTaskInfo) {
+        sqliteStorage.delete(downloadTaskInfo);
     }
 
     /* renamed from: b */
-    public static void m3119b(Context context, String str) {
-        context.getContentResolver().delete(DownloadContentProvider.f6973a, str, null);
+    public static void deleteViaProvider(Context context, String str) {
+        context.getContentResolver().delete(DownloadContentProvider.CONTENT_URI, str, null);
     }
 
     /* renamed from: a */
-    public static void m3121a(DownloadTaskInfo downloadTaskInfo, DownloadTaskInfo downloadTaskInfo2) {
-        f6979a.m8594a(downloadTaskInfo, downloadTaskInfo2);
+    public static void update(DownloadTaskInfo downloadTaskInfo, DownloadTaskInfo downloadTaskInfo2) {
+        sqliteStorage.update(downloadTaskInfo, downloadTaskInfo2);
     }
 
     /* renamed from: a */
-    public static Cursor m3120a(List<DownloadTaskInfo> list) {
+    public static Cursor toCursor(List<DownloadTaskInfo> list) {
         if (list == null || list.size() <= 0) {
             return null;
         }
-        MatrixCursor matrixCursor = new MatrixCursor(f6980b);
+        MatrixCursor matrixCursor = new MatrixCursor(COLUMNS);
         for (DownloadTaskInfo downloadTaskInfo : list) {
             Object[] objArr = new Object[27];
             objArr[0] = downloadTaskInfo.getType();
@@ -118,7 +118,7 @@ public class SqliteDb {
 
     /* renamed from: a */
     @SuppressLint("Range")
-    public static List<DownloadTaskInfo> m3123a(Cursor cursor) {
+    public static List<DownloadTaskInfo> fromCursor(Cursor cursor) {
         ArrayList arrayList = new ArrayList();
         while (cursor != null && cursor.moveToNext()) {
             DownloadTaskInfo downloadTaskInfo = new DownloadTaskInfo();

@@ -102,7 +102,7 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
             }
             this.mOnlineMediaListFragment.onThemeChanged();
             hideListFootLoadView();
-            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
             showSecondLoadView();
         }
     }
@@ -123,14 +123,14 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void updateCategoryDetailView(MediaItemListResult mediaItemListResult) {
         if (mediaItemListResult != null) {
-            Extra m4514b = mediaItemListResult.m4514b();
-            ArrayList<MediaItem> m4517a = mediaItemListResult.m4517a();
-            int m8556b = m4514b == null ? 1 : m4514b.m8556b();
+            Extra getExtra = mediaItemListResult.getExtra();
+            ArrayList<MediaItem> getDataList = mediaItemListResult.getDataList();
+            int getAllPage = getExtra == null ? 1 : getExtra.getAllPage();
             this.mOnlineMediaListFragment.clearMediaList();
             if (getDetailHeader() != null) {
                 getDetailHeader().m5484c();
             }
-            updateData(m4517a, Integer.valueOf(m8556b));
+            updateData(getDataList, Integer.valueOf(getAllPage));
             removeSecondLoadView();
             this.mOnlineMediaListFragment.showLastPageFooterText();
         }

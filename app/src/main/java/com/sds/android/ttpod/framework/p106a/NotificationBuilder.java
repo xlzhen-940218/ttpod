@@ -20,279 +20,279 @@ import com.sds.android.ttpod.R;
 public class NotificationBuilder {
 
     /* renamed from: a */
-    private static boolean f5651a = false;
+    private static boolean colorsInitialized = false;
 
     /* renamed from: b */
-    private static int f5652b;
+    private static int titleColor;
 
     /* renamed from: c */
-    private static int f5653c;
+    private static int textColor;
 
     /* renamed from: A */
-    private final Object f5654A;
+    private final Object nativeBuilder;
 
     /* renamed from: d */
-    private Context f5655d;
+    private Context context;
 
     /* renamed from: f */
-    private int f5657f;
+    private int icon;
 
     /* renamed from: g */
-    private int f5658g;
+    private int iconLevel;
 
     /* renamed from: h */
-    private int f5659h;
+    private int number;
 
     /* renamed from: i */
-    private int f5660i;
+    private int flags;
 
     /* renamed from: j */
-    private int f5661j;
+    private int defaults;
 
     /* renamed from: k */
-    private CharSequence f5662k;
+    private CharSequence contentTitle;
 
     /* renamed from: l */
-    private CharSequence f5663l;
+    private CharSequence contentText;
 
     /* renamed from: m */
-    private PendingIntent f5664m;
+    private PendingIntent contentIntent;
 
     /* renamed from: n */
-    private RemoteViews f5665n;
+    private RemoteViews contentView;
 
     /* renamed from: o */
-    private PendingIntent f5666o;
+    private PendingIntent deleteIntent;
 
     /* renamed from: p */
-    private PendingIntent f5667p;
+    private PendingIntent fullScreenIntent;
 
     /* renamed from: q */
-    private CharSequence f5668q;
+    private CharSequence tickerText;
 
     /* renamed from: r */
-    private RemoteViews f5669r;
+    private RemoteViews tickerView;
 
     /* renamed from: s */
-    private Uri f5670s;
+    private Uri sound;
 
     /* renamed from: u */
-    private long[] f5672u;
+    private long[] vibrate;
 
     /* renamed from: v */
-    private int f5673v;
+    private int ledARGB;
 
     /* renamed from: w */
-    private int f5674w;
+    private int ledOnMS;
 
     /* renamed from: x */
-    private int f5675x;
+    private int ledOffMS;
 
     /* renamed from: y */
-    private int f5676y;
+    private int progressMax;
 
     /* renamed from: z */
-    private int f5677z;
+    private int progress;
 
     /* renamed from: e */
-    private long f5656e = System.currentTimeMillis();
+    private long when = System.currentTimeMillis();
 
     /* renamed from: t */
-    private int f5671t = -1;
+    private int audioStreamType = -1;
 
     public NotificationBuilder(Context context) {
-        this.f5655d = context;
+        this.context = context;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationUtils.initNotificationChannels(context);
-            this.f5654A = new Notification.Builder(context, NotificationUtils.CHANNEL_ID_PLAYBACK);
+            this.nativeBuilder = new Notification.Builder(context, NotificationUtils.CHANNEL_ID_PLAYBACK);
         } else if (SDKVersionUtils.sdkThan11()) {
-            this.f5654A = new Notification.Builder(context);
+            this.nativeBuilder = new Notification.Builder(context);
         } else {
-            this.f5654A = null;
+            this.nativeBuilder = null;
         }
-        m4706a(context);
+        initNotificationColors(context);
     }
 
     /* renamed from: a */
-    public NotificationBuilder m4708a(long j) {
-        this.f5656e = j;
-        if (this.f5654A != null) {
-            ((Notification.Builder) this.f5654A).setWhen(j);
-        }
-        return this;
-    }
-
-    /* renamed from: a */
-    public NotificationBuilder m4709a(int i) {
-        this.f5657f = i;
-        if (this.f5654A != null && i != 0) {
-            ((Notification.Builder) this.f5654A).setSmallIcon(i);
+    public NotificationBuilder setWhen(long j) {
+        this.when = j;
+        if (this.nativeBuilder != null) {
+            ((Notification.Builder) this.nativeBuilder).setWhen(j);
         }
         return this;
     }
 
     /* renamed from: a */
-    public NotificationBuilder m4702a(CharSequence charSequence) {
-        this.f5662k = charSequence;
-        if (this.f5654A != null) {
-            ((Notification.Builder) this.f5654A).setContentTitle(charSequence);
+    public NotificationBuilder setSmallIcon(int i) {
+        this.icon = i;
+        if (this.nativeBuilder != null && i != 0) {
+            ((Notification.Builder) this.nativeBuilder).setSmallIcon(i);
+        }
+        return this;
+    }
+
+    /* renamed from: a */
+    public NotificationBuilder setContentTitle(CharSequence charSequence) {
+        this.contentTitle = charSequence;
+        if (this.nativeBuilder != null) {
+            ((Notification.Builder) this.nativeBuilder).setContentTitle(charSequence);
         }
         return this;
     }
 
     /* renamed from: b */
-    public NotificationBuilder m4700b(CharSequence charSequence) {
-        this.f5663l = charSequence;
-        if (this.f5654A != null) {
-            ((Notification.Builder) this.f5654A).setContentText(charSequence);
+    public NotificationBuilder setContentText(CharSequence charSequence) {
+        this.contentText = charSequence;
+        if (this.nativeBuilder != null) {
+            ((Notification.Builder) this.nativeBuilder).setContentText(charSequence);
         }
         return this;
     }
 
     /* renamed from: a */
-    public NotificationBuilder m4703a(RemoteViews remoteViews) {
-        this.f5665n = remoteViews;
-        if (this.f5654A != null) {
+    public NotificationBuilder setContent(RemoteViews remoteViews) {
+        this.contentView = remoteViews;
+        if (this.nativeBuilder != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                ((Notification.Builder) this.f5654A).setCustomContentView(remoteViews);
+                ((Notification.Builder) this.nativeBuilder).setCustomContentView(remoteViews);
             } else {
-                ((Notification.Builder) this.f5654A).setContent(remoteViews);
+                ((Notification.Builder) this.nativeBuilder).setContent(remoteViews);
             }
         }
         return this;
     }
 
     /* renamed from: b */
-    public NotificationBuilder m4704b(RemoteViews remoteViews) {
-        this.f5669r = remoteViews;
-        if (this.f5654A != null) {
+    public NotificationBuilder setTickerContent(RemoteViews remoteViews) {
+        this.tickerView = remoteViews;
+        if (this.nativeBuilder != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                ((Notification.Builder) this.f5654A).setCustomBigContentView(remoteViews);
+                ((Notification.Builder) this.nativeBuilder).setCustomBigContentView(remoteViews);
             }
         }
         return this;
     }
 
     /* renamed from: a */
-    public NotificationBuilder m4707a(PendingIntent pendingIntent) {
-        this.f5664m = pendingIntent;
-        if (this.f5654A != null) {
-            ((Notification.Builder) this.f5654A).setContentIntent(pendingIntent);
+    public NotificationBuilder setContentIntent(PendingIntent pendingIntent) {
+        this.contentIntent = pendingIntent;
+        if (this.nativeBuilder != null) {
+            ((Notification.Builder) this.nativeBuilder).setContentIntent(pendingIntent);
         }
         return this;
     }
 
     /* renamed from: a */
-    public NotificationBuilder m4705a(Bitmap bitmap) {
-        if (this.f5654A != null) {
-            ((Notification.Builder) this.f5654A).setLargeIcon(bitmap);
+    public NotificationBuilder setLargeIcon(Bitmap bitmap) {
+        if (this.nativeBuilder != null) {
+            ((Notification.Builder) this.nativeBuilder).setLargeIcon(bitmap);
         }
         return this;
     }
 
     /* renamed from: a */
-    public Notification m4710a() {
-        Notification m4698d;
-        if (this.f5654A != null) {
-            if (this.f5657f != 0) {
-                ((Notification.Builder) this.f5654A).setSmallIcon(this.f5657f);
+    public Notification build() {
+        Notification buildLegacyNotification;
+        if (this.nativeBuilder != null) {
+            if (this.icon != 0) {
+                ((Notification.Builder) this.nativeBuilder).setSmallIcon(this.icon);
             } else {
-                ((Notification.Builder) this.f5654A).setSmallIcon(R.drawable.img_notification_tickericon);
+                ((Notification.Builder) this.nativeBuilder).setSmallIcon(R.drawable.img_notification_tickericon);
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-                m4698d = ((Notification.Builder) this.f5654A).build();
+                buildLegacyNotification = ((Notification.Builder) this.nativeBuilder).build();
             } else {
-                m4698d = ((Notification.Builder) this.f5654A).getNotification();
+                buildLegacyNotification = ((Notification.Builder) this.nativeBuilder).getNotification();
             }
         } else {
-            m4698d = m4698d();
+            buildLegacyNotification = buildLegacyNotification();
         }
-        if (this.f5657f != 0) {
-            m4698d.icon = this.f5657f;
-            m4698d.iconLevel = this.f5658g;
+        if (this.icon != 0) {
+            buildLegacyNotification.icon = this.icon;
+            buildLegacyNotification.iconLevel = this.iconLevel;
         }
-        return m4698d;
+        return buildLegacyNotification;
     }
 
     /* renamed from: d */
-    private Notification m4698d() {
+    private Notification buildLegacyNotification() {
         Notification notification = new Notification();
-        //notification.setLatestEventInfo(this.f5655d, this.f5662k, this.f5663l, this.f5664m);
-        notification.when = this.f5656e;
-        notification.number = this.f5661j;
-        notification.icon = this.f5659h;
-        notification.iconLevel = this.f5660i;
-        notification.tickerText = this.f5668q;
-        if (this.f5665n != null) {
-            notification.contentView = this.f5665n;
+        //notification.setLatestEventInfo(this.context, this.contentTitle, this.contentText, this.contentIntent);
+        notification.when = this.when;
+        notification.number = this.defaults;
+        notification.icon = this.number;
+        notification.iconLevel = this.flags;
+        notification.tickerText = this.tickerText;
+        if (this.contentView != null) {
+            notification.contentView = this.contentView;
         }
-        if (this.f5669r != null) {
-            notification.tickerView = this.f5669r;
+        if (this.tickerView != null) {
+            notification.tickerView = this.tickerView;
         }
-        notification.deleteIntent = this.f5666o;
+        notification.deleteIntent = this.deleteIntent;
         if (SDKVersionUtils.sdkThan9()) {
-            notification.fullScreenIntent = this.f5667p;
+            notification.fullScreenIntent = this.fullScreenIntent;
         }
-        notification.sound = this.f5670s;
-        notification.audioStreamType = this.f5671t;
-        notification.vibrate = this.f5672u;
-        notification.ledARGB = this.f5673v;
-        notification.ledOnMS = this.f5674w;
-        notification.ledOffMS = this.f5675x;
-        notification.defaults = this.f5676y;
-        notification.flags = this.f5677z;
-        if (this.f5674w != 0 && this.f5675x != 0) {
+        notification.sound = this.sound;
+        notification.audioStreamType = this.audioStreamType;
+        notification.vibrate = this.vibrate;
+        notification.ledARGB = this.ledARGB;
+        notification.ledOnMS = this.ledOnMS;
+        notification.ledOffMS = this.ledOffMS;
+        notification.defaults = this.progressMax;
+        notification.flags = this.progress;
+        if (this.ledOnMS != 0 && this.ledOffMS != 0) {
             notification.flags |= 1;
         }
-        if ((this.f5676y & 4) != 0) {
+        if ((this.progressMax & 4) != 0) {
             notification.flags |= 1;
         }
         return notification;
     }
 
     /* renamed from: a */
-    private static void m4704a(ViewGroup viewGroup) {
+    private static void extractNotificationColors(ViewGroup viewGroup) {
         int childCount = viewGroup.getChildCount();
         for (int i = 0; i < childCount; i++) {
             if (viewGroup.getChildAt(i) instanceof TextView) {
                 TextView textView = (TextView) viewGroup.getChildAt(i);
                 String obj = textView.getText().toString();
                 if ("{notification_title_test_tag}".equals(obj)) {
-                    f5652b = textView.getTextColors().getDefaultColor();
+                    titleColor = textView.getTextColors().getDefaultColor();
                 } else if ("{notification_text_test_tag}".equals(obj)) {
-                    f5653c = textView.getTextColors().getDefaultColor();
+                    textColor = textView.getTextColors().getDefaultColor();
                 }
             } else if (viewGroup.getChildAt(i) instanceof ViewGroup) {
-                m4704a((ViewGroup) viewGroup.getChildAt(i));
+                extractNotificationColors((ViewGroup) viewGroup.getChildAt(i));
             }
         }
     }
 
     /* renamed from: a */
-    private static void m4706a(Context context) {
-        if (!f5651a) {
+    private static void initNotificationColors(Context context) {
+        if (!colorsInitialized) {
             try {
                 Notification notification = new Notification();
                 //notification.setLatestEventInfo(context, "{notification_title_test_tag}", "{notification_text_test_tag}", null);
                 LinearLayout linearLayout = new LinearLayout(context);
                 if (notification.contentView != null) {
-                    m4704a((ViewGroup) notification.contentView.apply(context, linearLayout));
+                    extractNotificationColors((ViewGroup) notification.contentView.apply(context, linearLayout));
                 }
                 linearLayout.removeAllViews();
-                f5651a = true;
+                colorsInitialized = true;
             } catch (Exception e) {
-                f5651a = false;
+                colorsInitialized = false;
             }
         }
     }
 
     /* renamed from: b */
-    public static int m4701b() {
-        return f5652b;
+    public static int getNotificationTitleColor() {
+        return titleColor;
     }
 
     /* renamed from: c */
-    public static int m4699c() {
-        return f5653c;
+    public static int getNotificationTextColor() {
+        return textColor;
     }
 }

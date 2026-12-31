@@ -17,31 +17,31 @@ public abstract class LyrPicSearchTaskBaseInfo {
     private String singer;
 
     /* renamed from: e */
-    private boolean f7276e;
+    private boolean isBatchSearch;
 
     /* renamed from: l */
-    private boolean f7283l;
+    private boolean isOverwrite;
 
     /* renamed from: m */
-    private boolean f7284m;
+    private boolean isAutoSearch;
 
     /* renamed from: a */
-    private List f7272a = null;
+    private List resultList = null;
 
     /* renamed from: b */
-    private Object f7273b = null;
+    private Object tag = null;
 
     /* renamed from: f */
     private boolean auto = false;
 
     /* renamed from: g */
-    private String f7278g = "";
+    private String searchArtist = "";
 
     /* renamed from: h */
-    private String f7279h = "";
+    private String searchTitle = "";
 
     /* renamed from: i */
-    private int f7280i = EnvironmentUtils.DeviceConfig.getNetworkType();
+    private int networkType = EnvironmentUtils.DeviceConfig.getNetworkType();
 
     /* renamed from: k */
     private MediaItem mediaItem = null;
@@ -53,33 +53,33 @@ public abstract class LyrPicSearchTaskBaseInfo {
     public abstract SearchTaskType getSearchTaskType();
 
     /* renamed from: a */
-    public boolean m2211a() {
-        return this.f7284m;
+    public boolean isAutoSearch() {
+        return this.isAutoSearch;
     }
 
     /* renamed from: a */
-    public void m2207a(boolean z) {
-        this.f7284m = z;
+    public void setAutoSearch(boolean z) {
+        this.isAutoSearch = z;
     }
 
     /* renamed from: b */
-    public boolean m2206b() {
-        return this.f7276e;
+    public boolean isBatchSearch() {
+        return this.isBatchSearch;
     }
 
     /* renamed from: b */
-    public void m2204b(boolean z) {
-        this.f7276e = z;
+    public void setBatchSearch(boolean z) {
+        this.isBatchSearch = z;
     }
 
     /* renamed from: c */
-    public boolean m2203c() {
-        return this.f7283l;
+    public boolean isOverwrite() {
+        return this.isOverwrite;
     }
 
     /* renamed from: c */
-    public void m2201c(boolean z) {
-        this.f7283l = z;
+    public void setOverwrite(boolean z) {
+        this.isOverwrite = z;
     }
 
     /* renamed from: e */
@@ -93,23 +93,23 @@ public abstract class LyrPicSearchTaskBaseInfo {
     }
 
     /* renamed from: f */
-    public String m2197f() {
-        return this.f7278g;
+    public String getSearchArtist() {
+        return this.searchArtist;
     }
 
     /* renamed from: a */
-    public void m2208a(String str) {
-        this.f7278g = str;
+    public void setSearchArtist(String str) {
+        this.searchArtist = str;
     }
 
     /* renamed from: g */
-    public String m2196g() {
-        return this.f7279h;
+    public String getSearchTitle() {
+        return this.searchTitle;
     }
 
     /* renamed from: b */
-    public void m2205b(String str) {
-        this.f7279h = str;
+    public void setSearchTitle(String str) {
+        this.searchTitle = str;
     }
 
     /* renamed from: h */
@@ -151,8 +151,8 @@ public abstract class LyrPicSearchTaskBaseInfo {
     }
 
     /* renamed from: a */
-    public void m2209a(Object obj) {
-        this.f7273b = obj;
+    public void setTag(Object obj) {
+        this.tag = obj;
     }
 
     /* renamed from: l */

@@ -14,34 +14,34 @@ import java.util.List;
 public class LogcatUtils {
 
     /* renamed from: a */
-    private static String f2503a;
+    private static String logFilePath;
 
     /* renamed from: a */
-    public static void m8261a() {
-        List<String> m8258d = m8258d();
+    public static void startLogcat() {
+        List<String> buildLogcatCommand = buildLogcatCommand();
         try {
-            Runtime.getRuntime().exec((String[]) m8258d.toArray(new String[m8258d.size()]));
+            Runtime.getRuntime().exec((String[]) buildLogcatCommand.toArray(new String[buildLogcatCommand.size()]));
         } catch (IOException e) {
             LogUtils.debug("LOGCAT", "something wrong with logcat");
         }
     }
 
     /* renamed from: d */
-    private static List<String> m8258d() {
-        f2503a = FilenameUtils.m8280a();
+    private static List<String> buildLogcatCommand() {
+        logFilePath = FilenameUtils.generateLogFilePath();
         ArrayList arrayList = new ArrayList(Arrays.asList("logcat", "-dv", "time", "-f"));
-        arrayList.add(f2503a);
+        arrayList.add(logFilePath);
         arrayList.add("&");
         return arrayList;
     }
 
     /* renamed from: b */
-    public static String m8260b() {
-        return f2503a;
+    public static String getLogFilePath() {
+        return logFilePath;
     }
 
     /* renamed from: c */
-    public static void m8259c() {
+    public static void clearLogs() {
         String m5309a = TTPodConfig.getTTPodLog();
         String[] list = new File(m5309a).list();
         int length = list != null ? list.length : 0;

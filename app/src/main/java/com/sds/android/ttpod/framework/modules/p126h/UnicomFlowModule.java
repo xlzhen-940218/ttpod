@@ -54,84 +54,84 @@ public class UnicomFlowModule extends BaseModule {
     }
 
     public void netWorkTypeChanged() {
-        if (UnicomFlowUtil.m3946f() && EnvironmentUtils.DeviceConfig.isConnected()) {
+        if (UnicomFlowUtil.isUnicomSimCard() && EnvironmentUtils.DeviceConfig.isConnected()) {
             //UnicomFlowStatistic.m4854J();
             //new SUserEvent("PAGE_CLICK", 1143, 0).post();
             HttpRequest.setHasNetwork(UnicomFlowUtil.hasNetwork());
-            m3977a(UnicomFlowUtil.m3948d());
-            m3976b();
-            m3973c();
+            setProxyEnabled(UnicomFlowUtil.shouldUseUnicomProxy());
+            requestConfigIfExpired();
+            isImsiChanged();
             checkStatus();
             LogUtils.debug(TAG, "unicom flow save imsi:" + EnvironmentUtils.DeviceConfig.getSubscriberId());
-            Cache.getInstance().m3154k(EnvironmentUtils.DeviceConfig.getSubscriberId());
+            Cache.getInstance().setUnicomImsi(EnvironmentUtils.DeviceConfig.getSubscriberId());
         }
     }
 
     public void checkUseGprsPopDialog() {
-        boolean z = UnicomFlowUtil.m3944h() && ((new Date().getTime() > Cache.getInstance().m3232G().getTime() ? 1 : (new Date().getTime() == Cache.getInstance().m3232G().getTime() ? 0 : -1)) >= 0 && Cache.getInstance().m3234E()) && !UnicomFlowUtil.m3949c();
+        boolean z = UnicomFlowUtil.isUnicomNetworkAvailable() && ((new Date().getTime() > Cache.getInstance().getUnicomFlowIsPopupDialogDate().getTime() ? 1 : (new Date().getTime() == Cache.getInstance().getUnicomFlowIsPopupDialogDate().getTime() ? 0 : -1)) >= 0 && Cache.getInstance().isUnicomFlowIsPopupDialog()) && !UnicomFlowUtil.isUnicomFlowActive();
         LogUtils.debug(TAG, "unicom flow check use popup dialog :" + z);
         if (z) {
-            Cache.getInstance().m3186b(false);
-            UnicomFlowUtil.m3935q();
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UNICOM_FLOW_POPUP_DIALOG, (Cache.getInstance().m3229J() && FlowTrialStatus.UN_TRIAL.ordinal() == Cache.getInstance().m3139y()) ? UnicomFlowDialogType.DIALOG_TRIAL_TYPE : UnicomFlowDialogType.DIALOG_OPEN_TYPE), ModuleID.UNICOM_FLOW);
+            Cache.getInstance().setUnicomFlowIsPopupDialog(false);
+            UnicomFlowUtil.recordPopupDialogDate();
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UNICOM_FLOW_POPUP_DIALOG, (Cache.getInstance().isUnicomFlowTrialEnable() && FlowTrialStatus.UN_TRIAL.ordinal() == Cache.getInstance().getUnicomFlowTrial()) ? UnicomFlowDialogType.DIALOG_TRIAL_TYPE : UnicomFlowDialogType.DIALOG_OPEN_TYPE), ModuleID.UNICOM_FLOW);
         }
     }
 
     public void popupFlowGreaterThan30MDialog() {
-        boolean z = UnicomFlowUtil.m3944h() && !UnicomFlowUtil.m3949c() && Cache.getInstance().m3233F();
+        boolean z = UnicomFlowUtil.isUnicomNetworkAvailable() && !UnicomFlowUtil.isUnicomFlowActive() && Cache.getInstance().isUnicomFlow30mDialog();
         LogUtils.debug(TAG, "unicom flow greater than 30M popup dialog :" + z);
         if (z) {
-            Cache.getInstance().m3177c(false);
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UNICOM_FLOW_POPUP_DIALOG, UnicomFlowDialogType.DIALOG_30M_TYPE), ModuleID.UNICOM_FLOW);
+            Cache.getInstance().setUnicomFlow30mDialog(false);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UNICOM_FLOW_POPUP_DIALOG, UnicomFlowDialogType.DIALOG_30M_TYPE), ModuleID.UNICOM_FLOW);
         }
     }
 
     public void checkBeginMonthPopDialog() {
-        boolean z = UnicomFlowUtil.m3957a() && ((new Date().getTime() > Cache.getInstance().m3189b(UnicomFlowUtil.m3937o()).getTime() ? 1 : (new Date().getTime() == Cache.getInstance().m3189b(UnicomFlowUtil.m3937o()).getTime() ? 0 : -1)) >= 0 && Cache.getInstance().m3235D() && UnicomFlowUtil.m3941k()) && Cache.getInstance().m3138z() != UnicomFlowStatus.OPEN.ordinal();
+        boolean z = UnicomFlowUtil.isUnicomFlowEnabled() && ((new Date().getTime() > Cache.getInstance().getUnicomFlowBeginMonthDialogDate(UnicomFlowUtil.getNextMonthFirstDay()).getTime() ? 1 : (new Date().getTime() == Cache.getInstance().getUnicomFlowBeginMonthDialogDate(UnicomFlowUtil.getNextMonthFirstDay()).getTime() ? 0 : -1)) >= 0 && Cache.getInstance().isUnicomFlowBeginMonthDialog() && UnicomFlowUtil.isEarlyMonth()) && Cache.getInstance().getUnicomFlowOpen() != UnicomFlowStatus.OPEN.ordinal();
         LogUtils.debug(TAG, "unicom flow checkStatus begin month popup dialog:" + z);
         if (z) {
-            Cache.getInstance().m3197a(false);
-            UnicomFlowUtil.m3936p();
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UNICOM_FLOW_POPUP_DIALOG, UnicomFlowDialogType.DIALOG_MONTH_TYPE), ModuleID.UNICOM_FLOW);
+            Cache.getInstance().setUnicomFlowBeginMonthDialog(false);
+            UnicomFlowUtil.recordBeginMonthDialogDate();
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UNICOM_FLOW_POPUP_DIALOG, UnicomFlowDialogType.DIALOG_MONTH_TYPE), ModuleID.UNICOM_FLOW);
         }
     }
 
     /* renamed from: b */
-    private void m3976b() {
-        if (new Date().getTime() <= Preferences.m2920bi().getTime() + 86400000) {
+    private void requestConfigIfExpired() {
+        if (new Date().getTime() <= Preferences.getUnicomFlowConfigLastTime().getTime() + 86400000) {
             LogUtils.debug(TAG, "unicom flow already request config:");
             return;
         }
         LogUtils.debug(TAG, "unicom flow request config:");
-        UnicomFlowAPI.m8823a().m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.1
+        UnicomFlowAPI.getConfig().executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.1
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
                 boolean isValidOpen = unicomFlowResult.getUnicomFlow().isValidOpen();
                 boolean isTrial = unicomFlowResult.getUnicomFlow().isTrial();
-                boolean z = isValidOpen && Cache.getInstance().m3230I();
+                boolean z = isValidOpen && Cache.getInstance().isUnicomFlowUsable();
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow request config success: " + isValidOpen + " isEnable:" + z + "   trial:" + isTrial);
-                Preferences.m2931b(new Date());
-                Cache.getInstance().m3172d(isValidOpen);
-                Cache.getInstance().m3165f(isTrial);
-                Cache.getInstance().m3184c(UnicomFlowModule.this.m3979a(unicomFlowResult.getUnicomFlow().getPrice(), 9));
-                Cache.getInstance().m3175d(UnicomFlowModule.this.m3979a(unicomFlowResult.getUnicomFlow().getTrialDay(), 3));
-                Cache.getInstance().m3166f(unicomFlowResult.getUnicomFlow().getAttention());
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_UNICOM_FLOW_STATUS, Boolean.valueOf(z)), ModuleID.UNICOM_FLOW);
+                Preferences.setUnicomFlowConfigLastTime(new Date());
+                Cache.getInstance().setUnicomFlowEnable(isValidOpen);
+                Cache.getInstance().setUnicomFlowTrialEnable(isTrial);
+                Cache.getInstance().setUnicomFlowPrice(UnicomFlowModule.this.parseIntSafe(unicomFlowResult.getUnicomFlow().getPrice(), 9));
+                Cache.getInstance().setTrialDay(UnicomFlowModule.this.parseIntSafe(unicomFlowResult.getUnicomFlow().getTrialDay(), 3));
+                Cache.getInstance().setMattersAttention(unicomFlowResult.getUnicomFlow().getAttention());
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_UNICOM_FLOW_STATUS, Boolean.valueOf(z)), ModuleID.UNICOM_FLOW);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(UnicomFlowResult unicomFlowResult) {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow request config fail:");
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_UNICOM_FLOW_STATUS, Boolean.valueOf(UnicomFlowUtil.m3957a())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_UNICOM_FLOW_STATUS, Boolean.valueOf(UnicomFlowUtil.isUnicomFlowEnabled())), ModuleID.UNICOM_FLOW);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public int m3979a(String str, int i) {
+    public int parseIntSafe(String str, int i) {
         try {
             return Integer.parseInt(str);
         } catch (Exception e) {
@@ -140,63 +140,63 @@ public class UnicomFlowModule extends BaseModule {
     }
 
     /* renamed from: c */
-    private boolean m3973c() {
-        String m3223P = Cache.getInstance().m3223P();
-        if (StringUtils.isEmpty(m3223P) || StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getSubscriberId()) || m3223P.equals(EnvironmentUtils.DeviceConfig.getSubscriberId())) {
+    private boolean isImsiChanged() {
+        String getUnicomImsi = Cache.getInstance().getUnicomImsi();
+        if (StringUtils.isEmpty(getUnicomImsi) || StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getSubscriberId()) || getUnicomImsi.equals(EnvironmentUtils.DeviceConfig.getSubscriberId())) {
             return false;
         }
-        Cache.getInstance().m3174d(UnicomFlowUtil.m3939m());
-        Cache.getInstance().m3195b(UnicomFlowStatus.UN_OPEN.ordinal());
-        Cache.getInstance().m3217a(FlowTrialStatus.UN_TRIAL.ordinal());
+        Cache.getInstance().setPhone(UnicomFlowUtil.getStatusDescription());
+        Cache.getInstance().setUnicomFlowOpen(UnicomFlowStatus.UN_OPEN.ordinal());
+        Cache.getInstance().setUnicomFlowTrial(FlowTrialStatus.UN_TRIAL.ordinal());
         return true;
     }
 
     public void checkStatus() {
-        String m3939m = UnicomFlowUtil.m3939m();
-        if (StringUtils.isEmpty(m3939m)) {
-            m3939m = Cache.getInstance().m3238A();
+        String getStatusDescription = UnicomFlowUtil.getStatusDescription();
+        if (StringUtils.isEmpty(getStatusDescription)) {
+            getStatusDescription = Cache.getInstance().getPhone();
         }
-        if (StringUtils.isEmpty(m3939m) && StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getSubscriberId())) {
-            LogUtils.debug(TAG, "unicom flow already checkStatus imsi:" + EnvironmentUtils.DeviceConfig.getSubscriberId() + " phone:" + m3939m);
+        if (StringUtils.isEmpty(getStatusDescription) && StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getSubscriberId())) {
+            LogUtils.debug(TAG, "unicom flow already checkStatus imsi:" + EnvironmentUtils.DeviceConfig.getSubscriberId() + " phone:" + getStatusDescription);
             return;
         }
         LogUtils.debug(TAG, "unicom flow checkStatus");
-        UnicomFlowAPI.m8818b(m3939m, EnvironmentUtils.DeviceConfig.getSubscriberId()).m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.2
+        UnicomFlowAPI.checkStatus(getStatusDescription, EnvironmentUtils.DeviceConfig.getSubscriberId()).executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
-                Preferences.m3009a(new Date());
+                Preferences.setUnicomFlowCheckLastTime(new Date());
                 String openTime = unicomFlowResult.getUnicomFlow().getOpenTime();
                 String trialTime = unicomFlowResult.getUnicomFlow().getTrialTime();
                 String serverTime = unicomFlowResult.getUnicomFlow().getServerTime();
                 String unsubscribeTime = unicomFlowResult.getUnicomFlow().getUnsubscribeTime();
                 int openStatus = unicomFlowResult.getUnicomFlow().getOpenStatus();
                 int trialStatus = unicomFlowResult.getUnicomFlow().getTrialStatus();
-                Cache.getInstance().m3195b(openStatus);
-                Cache.getInstance().m3217a(trialStatus);
+                Cache.getInstance().setUnicomFlowOpen(openStatus);
+                Cache.getInstance().setUnicomFlowTrial(trialStatus);
                 if (!StringUtils.isEmpty(openTime)) {
-                    Cache.getInstance().m3160h(openTime);
+                    Cache.getInstance().setUnicomFlowOpenTime(openTime);
                 }
                 if (!StringUtils.isEmpty(trialTime)) {
-                    Cache.getInstance().m3158i(trialTime);
+                    Cache.getInstance().setUnicomFlowTrialTime(trialTime);
                 }
                 if (!StringUtils.isEmpty(unsubscribeTime)) {
-                    Cache.getInstance().m3156j(unsubscribeTime);
+                    Cache.getInstance().setUnicomFlowUnsubscribeTime(unsubscribeTime);
                 }
                 if (!StringUtils.isEmpty(serverTime)) {
-                    UnicomFlowModule.this.m3980a(serverTime);
-                    Cache.getInstance().m3152l(serverTime);
+                    UnicomFlowModule.this.checkStatusByPhone(serverTime);
+                    Cache.getInstance().setUnicomServerTime(serverTime);
                 }
                 boolean isValidOpen = unicomFlowResult.getUnicomFlow().isValidOpen();
-                Cache.getInstance().m3168e(isValidOpen);
-                boolean z = isValidOpen && Cache.getInstance().m3231H();
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_UNICOM_FLOW_STATUS, Boolean.valueOf(z)), ModuleID.UNICOM_FLOW);
-                boolean m3948d = UnicomFlowUtil.m3948d();
-                if (m3948d) {
+                Cache.getInstance().setUnicomFlowUsable(isValidOpen);
+                boolean z = isValidOpen && Cache.getInstance().isUnicomFlowEnable();
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_UNICOM_FLOW_STATUS, Boolean.valueOf(z)), ModuleID.UNICOM_FLOW);
+                boolean shouldUseUnicomProxy = UnicomFlowUtil.shouldUseUnicomProxy();
+                if (shouldUseUnicomProxy) {
                     //UnicomFlowStatistic.m4853K();
                     //new SUserEvent("PAGE_CLICK", 1144, 0).post();
                 }
-                UnicomFlowModule.this.m3977a(m3948d);
+                UnicomFlowModule.this.setProxyEnabled(shouldUseUnicomProxy);
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow checkStatus success openTime:" + openTime + " trialTime:" + trialTime + " unsubscribeTime:" + unsubscribeTime + " openStatus:" + openStatus + " trialStatus:" + trialStatus + " valid:" + isValidOpen + " isEnable:" + z);
             }
 
@@ -210,14 +210,14 @@ public class UnicomFlowModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m3980a(String str) {
+    public void checkStatusByPhone(String str) {
         try {
             LogUtils.debug(TAG, "unicom flow handler current month flow size:" + str);
-            String m3222Q = Cache.getInstance().m3222Q();
-            if (!StringUtils.isEmpty(str) && !StringUtils.isEmpty(m3222Q)) {
+            String getUnicomServerTime = Cache.getInstance().getUnicomServerTime();
+            if (!StringUtils.isEmpty(str) && !StringUtils.isEmpty(getUnicomServerTime)) {
                 SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                 int month = simpleDateFormat.parse(str).getMonth();
-                int month2 = simpleDateFormat.parse(m3222Q).getMonth();
+                int month2 = simpleDateFormat.parse(getUnicomServerTime).getMonth();
                 if (month != month2) {
                     LogUtils.debug(TAG, "unicom flow handler change month clear flow size currentMonth:" + (month + 1) + "  lastMonth:" + (month2 + 1));
                     CommandCenter.getInstance().execute(new Command(CommandID.CLEAR_UNICOM_TOTAL_FLOW, new Object[0]));
@@ -230,7 +230,7 @@ public class UnicomFlowModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m3977a(boolean z) {
+    public void setProxyEnabled(boolean z) {
         String hostname = UnicomFlowUtil.isWap() ? PROXY_WAP_HOST : PROXY_HOST;
         HttpRequest.setData(hostname, HTTP_PROXY_PORT.intValue(), USERNAME, PASSWORD);
         HttpRequest.setProxy(z);
@@ -241,7 +241,7 @@ public class UnicomFlowModule extends BaseModule {
         unicomProxyData.setHttpPort(HTTP_PROXY_PORT.intValue());
         unicomProxyData.setUsername(USERNAME);
         unicomProxyData.setPassword(PASSWORD);
-        SupportFactory.getInstance(sContext).m2499a(unicomProxyData, z);
+        SupportFactory.getInstance(sContext).setUnicomProxy(unicomProxyData, z);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -263,12 +263,12 @@ public class UnicomFlowModule extends BaseModule {
     }
 
     public void open(final String str, String str2, String str3) {
-        UnicomFlowAPI.m8819a(str, str2, str3, EnvironmentUtils.DeviceConfig.getSubscriberId()).m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.3
+        UnicomFlowAPI.openFlow(str, str2, str3, EnvironmentUtils.DeviceConfig.getSubscriberId()).executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.3
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
-                CommandCenter.getInstance().m4604a(new Command(CommandID.OPEN_UNICOM_FLOW_RESULT, new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
-                UnicomFlowModule.this.m3978a(str, unicomFlowResult.getUnicomFlow());
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.OPEN_UNICOM_FLOW_RESULT, new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                UnicomFlowModule.this.applyOpenStatus(str, unicomFlowResult.getUnicomFlow());
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
@@ -276,64 +276,64 @@ public class UnicomFlowModule extends BaseModule {
             public void onRequestFailure(UnicomFlowResult unicomFlowResult) {
                 ErrCode errCode = unicomFlowResult.getCode() == 2 ? ErrCode.ErrAlreadyExists : ErrCode.ErrGeneral;
                 if (ErrCode.ErrAlreadyExists == errCode) {
-                    UnicomFlowModule.this.m3978a(str, unicomFlowResult.getUnicomFlow());
+                    UnicomFlowModule.this.applyOpenStatus(str, unicomFlowResult.getUnicomFlow());
                 }
-                CommandCenter.getInstance().m4604a(new Command(CommandID.OPEN_UNICOM_FLOW_RESULT, new CommonResult(errCode, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.OPEN_UNICOM_FLOW_RESULT, new CommonResult(errCode, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m3978a(String str, UnicomFlow unicomFlow) {
+    public void applyOpenStatus(String str, UnicomFlow unicomFlow) {
         LogUtils.debug(TAG, "unicom flow set open status");
-        Cache.getInstance().m3174d(str);
-        Cache.getInstance().m3154k(EnvironmentUtils.DeviceConfig.getSubscriberId());
+        Cache.getInstance().setPhone(str);
+        Cache.getInstance().setUnicomImsi(EnvironmentUtils.DeviceConfig.getSubscriberId());
         String openTime = unicomFlow.getOpenTime();
         if (!StringUtils.isEmpty(openTime)) {
-            Cache.getInstance().m3160h(openTime);
+            Cache.getInstance().setUnicomFlowOpenTime(openTime);
         }
-        Cache.getInstance().m3195b(UnicomFlowStatus.OPEN.ordinal());
-        Cache.getInstance().m3202a(UnicomFlowUtil.m3937o());
+        Cache.getInstance().setUnicomFlowOpen(UnicomFlowStatus.OPEN.ordinal());
+        Cache.getInstance().setUnicomFlowBeginMonthDialogDate(UnicomFlowUtil.getNextMonthFirstDay());
         CommandCenter.getInstance().execute(new Command(CommandID.CLEAR_UNICOM_TOTAL_FLOW, new Object[0]));
-        m3977a(UnicomFlowUtil.m3948d());
+        setProxyEnabled(UnicomFlowUtil.shouldUseUnicomProxy());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m3974b(String str, UnicomFlow unicomFlow) {
+    public void applyTrialStatus(String str, UnicomFlow unicomFlow) {
         LogUtils.debug(TAG, "unicom flow set trial status");
-        Cache.getInstance().m3174d(str);
-        Cache.getInstance().m3154k(EnvironmentUtils.DeviceConfig.getSubscriberId());
+        Cache.getInstance().setPhone(str);
+        Cache.getInstance().setUnicomImsi(EnvironmentUtils.DeviceConfig.getSubscriberId());
         String trialTime = unicomFlow.getTrialTime();
         if (!StringUtils.isEmpty(trialTime)) {
-            Cache.getInstance().m3158i(trialTime);
+            Cache.getInstance().setUnicomFlowTrialTime(trialTime);
         }
-        Cache.getInstance().m3217a(FlowTrialStatus.TRIAL.ordinal());
-        m3977a(UnicomFlowUtil.m3948d());
+        Cache.getInstance().setUnicomFlowTrial(FlowTrialStatus.TRIAL.ordinal());
+        setProxyEnabled(UnicomFlowUtil.shouldUseUnicomProxy());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m3986a(UnicomFlow unicomFlow) {
+    public void applyUnsubscribeStatus(UnicomFlow unicomFlow) {
         LogUtils.debug(TAG, "unicom flow set unsubscribe status");
         String unsubscribeTime = unicomFlow.getUnsubscribeTime();
         if (!StringUtils.isEmpty(unsubscribeTime)) {
-            Cache.getInstance().m3156j(unsubscribeTime);
+            Cache.getInstance().setUnicomFlowUnsubscribeTime(unsubscribeTime);
         }
-        Cache.getInstance().m3195b(UnicomFlowStatus.UNSUBSCRIBE.ordinal());
-        m3977a(UnicomFlowUtil.m3948d());
+        Cache.getInstance().setUnicomFlowOpen(UnicomFlowStatus.UNSUBSCRIBE.ordinal());
+        setProxyEnabled(UnicomFlowUtil.shouldUseUnicomProxy());
     }
 
     public void trial(final String str, String str2) {
-        UnicomFlowAPI.m8820a(str, str2).m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.4
+        UnicomFlowAPI.openTrial(str, str2).executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.4
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow trial sucess");
                 CommonResult commonResult = new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow());
-                UnicomFlowModule.this.m3974b(str, unicomFlowResult.getUnicomFlow());
-                CommandCenter.getInstance().m4604a(new Command(CommandID.TRIAL_UNICOM_FLOW_RESULT, commonResult), ModuleID.UNICOM_FLOW);
+                UnicomFlowModule.this.applyTrialStatus(str, unicomFlowResult.getUnicomFlow());
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.TRIAL_UNICOM_FLOW_RESULT, commonResult), ModuleID.UNICOM_FLOW);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
@@ -342,40 +342,40 @@ public class UnicomFlowModule extends BaseModule {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow trial fail");
                 ErrCode errCode = ErrCode.ErrGeneral;
                 if (unicomFlowResult.getCode() == 2) {
-                    UnicomFlowModule.this.m3974b(str, unicomFlowResult.getUnicomFlow());
+                    UnicomFlowModule.this.applyTrialStatus(str, unicomFlowResult.getUnicomFlow());
                     errCode = ErrCode.ErrAlreadyExists;
                 }
-                CommandCenter.getInstance().m4604a(new Command(CommandID.TRIAL_UNICOM_FLOW_RESULT, new CommonResult(errCode, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.TRIAL_UNICOM_FLOW_RESULT, new CommonResult(errCode, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
         });
     }
 
     public void sendVerifyCode(String str, Integer num) {
-        UnicomFlowAPI.m8822a(str, num.intValue()).m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.5
+        UnicomFlowAPI.sendVerifyCode(str, num.intValue()).executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.5
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow sendVerifyCode sucess");
-                CommandCenter.getInstance().m4604a(new Command(CommandID.SEND_VERIFY_CODE_RESULT, new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SEND_VERIFY_CODE_RESULT, new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(UnicomFlowResult unicomFlowResult) {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow sendVerifyCode fail");
-                CommandCenter.getInstance().m4604a(new Command(CommandID.SEND_VERIFY_CODE_RESULT, new CommonResult(ErrCode.ErrGeneral, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SEND_VERIFY_CODE_RESULT, new CommonResult(ErrCode.ErrGeneral, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
         });
     }
 
     public void unsubscribe(String str, Integer num, String str2, String str3) {
-        UnicomFlowAPI.m8821a(str, num.intValue(), str2, str3).m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.6
+        UnicomFlowAPI.unsubscribe(str, num.intValue(), str2, str3).executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.6
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow unsubscribe success");
-                UnicomFlowModule.this.m3986a(unicomFlowResult.getUnicomFlow());
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UNSUBSCRIBE_UNICOM_FLOW_RESULT, new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                UnicomFlowModule.this.applyUnsubscribeStatus(unicomFlowResult.getUnicomFlow());
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UNSUBSCRIBE_UNICOM_FLOW_RESULT, new CommonResult(ErrCode.ErrNone, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
@@ -384,15 +384,15 @@ public class UnicomFlowModule extends BaseModule {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow unsubscribe fail");
                 ErrCode errCode = unicomFlowResult.getCode() == 2 ? ErrCode.ErrAlreadyExists : ErrCode.ErrGeneral;
                 if (ErrCode.ErrAlreadyExists == errCode) {
-                    UnicomFlowModule.this.m3986a(unicomFlowResult.getUnicomFlow());
+                    UnicomFlowModule.this.applyUnsubscribeStatus(unicomFlowResult.getUnicomFlow());
                 }
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UNSUBSCRIBE_UNICOM_FLOW_RESULT, new CommonResult(errCode, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UNSUBSCRIBE_UNICOM_FLOW_RESULT, new CommonResult(errCode, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
         });
     }
 
     public void netAuthorize() {
-        UnicomFlowAPI.m8817c(m3972d(), EnvironmentUtils.DeviceConfig.getSubscriberId()).m8544a(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.7
+        UnicomFlowAPI.getAuthToken(generateRequestId(), EnvironmentUtils.DeviceConfig.getSubscriberId()).executeAsync(new RequestCallback<UnicomFlowResult>() { // from class: com.sds.android.ttpod.framework.modules.h.c.7
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(UnicomFlowResult unicomFlowResult) {
@@ -401,56 +401,56 @@ public class UnicomFlowModule extends BaseModule {
                 String phone = unicomFlowResult.getUnicomFlow().getPhone();
                 String token = unicomFlowResult.getUnicomFlow().getToken();
                 if (!StringUtils.isEmpty(phone)) {
-                    Cache.getInstance().m3174d(phone);
+                    Cache.getInstance().setPhone(phone);
                 }
                 if (!StringUtils.isEmpty(token)) {
-                    Cache.getInstance().m3170e(token);
+                    Cache.getInstance().setToken(token);
                 }
-                CommandCenter.getInstance().m4604a(new Command(CommandID.NET_AUTHORIZE_RESULT, commonResult), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.NET_AUTHORIZE_RESULT, commonResult), ModuleID.UNICOM_FLOW);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(UnicomFlowResult unicomFlowResult) {
                 LogUtils.debug(UnicomFlowModule.TAG, "unicom flow net auth fail");
-                CommandCenter.getInstance().m4604a(new Command(CommandID.NET_AUTHORIZE_RESULT, new CommonResult(ErrCode.ErrGeneral, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.NET_AUTHORIZE_RESULT, new CommonResult(ErrCode.ErrGeneral, unicomFlowResult.getMessage(), unicomFlowResult.getUnicomFlow())), ModuleID.UNICOM_FLOW);
             }
         });
     }
 
     public void saveTotalFlow() {
         if (HttpRequest.hasNetwork()) {
-            long m2453w = SupportFactory.getInstance(sContext).m2453w() + HttpRequest.getContentLength() + Cache.getInstance().m3227L();
-            LogUtils.debug(TAG, "unicom flow save total flow size:" + m2453w);
+            long getNetworkTraffic = SupportFactory.getInstance(sContext).getNetworkTraffic() + HttpRequest.getContentLength() + Cache.getInstance().getUnicomProxyTotalFlow();
+            LogUtils.debug(TAG, "unicom flow save total flow size:" + getNetworkTraffic);
             HttpRequest.setContentLength(0L);
-            SupportFactory.getInstance(sContext).m2503a(0L);
+            SupportFactory.getInstance(sContext).setNetworkTraffic(0L);
             if (HttpRequest.isProxy()) {
-                Cache.getInstance().m3183c(m2453w);
+                Cache.getInstance().setUnicomProxyTotalFlow(getNetworkTraffic);
             } else {
-                Cache.getInstance().m3194b(m2453w);
+                Cache.getInstance().setUnicomGprsTotalFlow(getNetworkTraffic);
             }
         }
     }
 
     public void clearTotalFlow() {
         LogUtils.debug(TAG, "unicom flow clear total flow size:");
-        SupportFactory.getInstance(sContext).m2503a(0L);
+        SupportFactory.getInstance(sContext).setNetworkTraffic(0L);
         HttpRequest.setContentLength(0L);
-        Cache.getInstance().m3183c(0L);
-        Cache.getInstance().m3194b(0L);
+        Cache.getInstance().setUnicomProxyTotalFlow(0L);
+        Cache.getInstance().setUnicomGprsTotalFlow(0L);
     }
 
     public void getTotalFlow() {
-        long m2453w = SupportFactory.getInstance(sContext).m2453w();
+        long getNetworkTraffic = SupportFactory.getInstance(sContext).getNetworkTraffic();
         long m8718a = HttpRequest.getContentLength();
-        long m3227L = Cache.getInstance().m3227L();
-        LogUtils.debug(TAG, "unicom flow get Total supportFlow:" + m2453w + " httpFlow:" + m8718a + " cacheFlow:" + m3227L);
-        //UnicomFlowStatistic.m4846a(m2453w + m8718a);
-        CommandCenter.getInstance().m4604a(new Command(CommandID.GET_UNICOM_TOTAL_FLOW_RESULT, new Long(m2453w + m8718a + m3227L)), ModuleID.UNICOM_FLOW);
+        long getUnicomProxyTotalFlow = Cache.getInstance().getUnicomProxyTotalFlow();
+        LogUtils.debug(TAG, "unicom flow get Total supportFlow:" + getNetworkTraffic + " httpFlow:" + m8718a + " cacheFlow:" + getUnicomProxyTotalFlow);
+        //UnicomFlowStatistic.m4846a(getNetworkTraffic + m8718a);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.GET_UNICOM_TOTAL_FLOW_RESULT, new Long(getNetworkTraffic + m8718a + getUnicomProxyTotalFlow)), ModuleID.UNICOM_FLOW);
     }
 
     /* renamed from: d */
-    private String m3972d() {
+    private String generateRequestId() {
         return UUID.randomUUID().toString().replaceAll("-", "");
     }
 }

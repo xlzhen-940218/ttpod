@@ -60,7 +60,7 @@ public class LrcFormattedLyric implements FormattedLyric {
         int mo3672b = this.lrcLyric.getLrcLineListSize();
         this.lrcLineList = new ArrayList<>((mo3672b >> 1) + mo3672b);
         for (int i = 0; i < mo3672b; i++) {
-            mo3634a(this.lrcLyric.getLrcLine(i), i);
+            formatSentence(this.lrcLyric.getLrcLine(i), i);
         }
         LyricUtils.setLyricInfoToLyricLineList(this.lrcLineList, this.lrcLyric.getLyricInfo());
         return this;
@@ -68,14 +68,14 @@ public class LrcFormattedLyric implements FormattedLyric {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void mo3634a(LrcSentence lrcSentence, int i) {
-        int m3692a;
+    public void formatSentence(LrcSentence lrcSentence, int i) {
+        int findWordBreakIndex;
         String mo3635g = lrcSentence.getCurrentLrcText();
         long m3676d = lrcSentence.getTimeStamp();
         int mo3636f = lrcSentence.getDuration();
         int mo3467a = this.onMeasureTextListener.measureLrcTextWidth(mo3635g);
         if (mo3467a <= this.width) {
-            mo3633a(mo3635g, m3676d, mo3636f, i, mo3467a);
+            addFormattedLine(mo3635g, m3676d, mo3636f, i, mo3467a);
             return;
         }
         float f = mo3467a / this.width;
@@ -84,23 +84,23 @@ public class LrcFormattedLyric implements FormattedLyric {
         String str = mo3635g;
         while (i2 <= 2) {
             if (f <= 2.0f) {
-                m3692a = m3689b(str);
+                findWordBreakIndex = findSplitIndex(str);
             } else {
-                m3692a = m3692a(str);
+                findWordBreakIndex = findWordBreakIndex(str);
             }
-            String substring = str.substring(0, m3692a);
-            String trim = str.substring(m3692a).trim();
+            String substring = str.substring(0, findWordBreakIndex);
+            String trim = str.substring(findWordBreakIndex).trim();
             int mo3467a2 = this.onMeasureTextListener.measureLrcTextWidth(substring);
             int mo3467a3 = this.onMeasureTextListener.measureLrcTextWidth(trim);
             int i4 = (mo3467a2 * i3) / (mo3467a2 + mo3467a3);
             if (i4 <= 0) {
                 i4 = 1;
             }
-            mo3633a(substring, m3676d, i4, i, mo3467a2);
+            addFormattedLine(substring, m3676d, i4, i, mo3467a2);
             m3676d += i4;
             int i5 = i3 - i4;
             if (mo3467a3 <= this.width) {
-                mo3633a(trim, m3676d, i5, i, mo3467a3);
+                addFormattedLine(trim, m3676d, i5, i, mo3467a3);
                 return;
             }
             i2++;
@@ -112,7 +112,7 @@ public class LrcFormattedLyric implements FormattedLyric {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public int m3692a(String str) {
+    public int findWordBreakIndex(String str) {
         int lastIndexOf = str.lastIndexOf(32);
         while (lastIndexOf > 0) {
             String substring = str.substring(0, lastIndexOf);
@@ -125,14 +125,14 @@ public class LrcFormattedLyric implements FormattedLyric {
         for (int min = Math.min(this.width / ((int) this.onMeasureTextListener.getMinTextSize()), str.length() - 1); min > 0; min--) {
             String substring2 = str.substring(0, min);
             if (this.onMeasureTextListener.measureLrcTextWidth(substring2) <= this.width && min > 1) {
-                return m3691a(substring2, str.charAt(min));
+                return findCharIndex(substring2, str.charAt(min));
             }
         }
         return 1;
     }
 
     /* renamed from: a */
-    private int m3691a(String str, char c) {
+    private int findCharIndex(String str, char c) {
         int length = str.length();
         if (LyricUtils.isAToZ(str.charAt(length - 1)) && LyricUtils.isAToZ(c)) {
             do {
@@ -147,17 +147,17 @@ public class LrcFormattedLyric implements FormattedLyric {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public int m3689b(String str) {
+    public int findSplitIndex(String str) {
         int i = Integer.MAX_VALUE;
         int i2 = -1;
         int lastIndexOf = str.lastIndexOf(32);
         while (lastIndexOf > 0) {
             String substring = str.substring(0, lastIndexOf);
             if (this.onMeasureTextListener.measureLrcTextWidth(substring) <= this.width) {
-                int[] m3690a = m3690a(str, lastIndexOf, i2, i);
-                i2 = m3690a[1];
-                if (m3690a[0] != 1) {
-                    i = m3690a[2];
+                int[] measureLineBreaks = measureLineBreaks(str, lastIndexOf, i2, i);
+                i2 = measureLineBreaks[1];
+                if (measureLineBreaks[0] != 1) {
+                    i = measureLineBreaks[2];
                 } else {
                     return i2;
                 }
@@ -171,8 +171,8 @@ public class LrcFormattedLyric implements FormattedLyric {
             while (length > 0) {
                 String substring2 = str.substring(0, length);
                 if (this.onMeasureTextListener.measureLrcTextWidth(substring2) <= this.width) {
-                    length = m3691a(substring2, str.charAt(length));
-                    int[] m3690a2 = m3690a(str, length, i3, i4);
+                    length = findCharIndex(substring2, str.charAt(length));
+                    int[] m3690a2 = measureLineBreaks(str, length, i3, i4);
                     i3 = m3690a2[1];
                     if (m3690a2[0] == 1) {
                         return i3;
@@ -187,7 +187,7 @@ public class LrcFormattedLyric implements FormattedLyric {
     }
 
     /* renamed from: a */
-    private int[] m3690a(String str, int i, int i2, int i3) {
+    private int[] measureLineBreaks(String str, int i, int i2, int i3) {
         int i4;
         int i5;
         int mo3467a = this.onMeasureTextListener.measureLrcTextWidth(str.substring(0, i));
@@ -214,7 +214,7 @@ public class LrcFormattedLyric implements FormattedLyric {
     }
 
     /* renamed from: a */
-    protected void mo3633a(String str, long j, int i, int i2, int i3) {
+    protected void addFormattedLine(String str, long j, int i, int i2, int i3) {
         this.lrcLineList.add(new LrcSentence(j, str, i, i2, i3));
     }
 

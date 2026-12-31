@@ -25,7 +25,7 @@ import java.util.List;
 
 /* renamed from: com.sds.android.ttpod.component.a */
 /* loaded from: classes.dex */
-public final class ActionBarController implements ThemeManager.InterfaceC2019b {
+public final class ActionBarController implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private ActionBarFrameLayout f3607a;
@@ -263,16 +263,16 @@ public final class ActionBarController implements ThemeManager.InterfaceC2019b {
         return m7192a;
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         int i = 0;
         if (this.f3607a != null) {
-            ThemeManager.m3271a(this.f3607a, -1, this.f3607a.getResources().getDimensionPixelSize(R.dimen.dialog_header_height), ThemeElement.TOP_BAR_BACKGROUND);
+            ThemeManager.applySizedTheme(this.f3607a, -1, this.f3607a.getResources().getDimensionPixelSize(R.dimen.dialog_header_height), ThemeElement.TOP_BAR_BACKGROUND);
         }
         if (!this.f3617k) {
-            if (ThemeManager.m3262a(ThemeElement.TOP_BAR_SEPARATOR, true, false) != null) {
+            if (ThemeManager.getThemeObject(ThemeElement.TOP_BAR_SEPARATOR, true, false) != null) {
                 this.f3618l.setVisibility(View.VISIBLE);
-                ThemeManager.m3269a(this.f3618l, ThemeElement.TOP_BAR_SEPARATOR);
+                ThemeManager.applyTheme(this.f3618l, ThemeElement.TOP_BAR_SEPARATOR);
             } else {
                 this.f3618l.setVisibility(View.GONE);
             }
@@ -284,19 +284,19 @@ public final class ActionBarController implements ThemeManager.InterfaceC2019b {
             }
             TextView textView = (TextView) this.f3609c.getChildAt(i2).findViewById(R.id.text_variable);
             if (textView.getVisibility() == View.VISIBLE) {
-                ThemeManager.m3269a(textView, ThemeElement.TOP_BAR_TEXT);
+                ThemeManager.applyTheme(textView, ThemeElement.TOP_BAR_TEXT);
             }
             i = i2 + 1;
         }
-        ThemeManager.m3269a(this.f3608b, ThemeElement.TOP_BAR_TEXT);
+        ThemeManager.applyTheme(this.f3608b, ThemeElement.TOP_BAR_TEXT);
         if (!this.f3620n) {
-            Drawable m3265a = ThemeManager.m3265a(ThemeElement.TOP_BAR_BACK_IMAGE);
-            if (m3265a != null) {
-                this.f3615i.setImageDrawable(m3265a);
+            Drawable getDrawable = ThemeManager.getDrawable(ThemeElement.TOP_BAR_BACK_IMAGE);
+            if (getDrawable != null) {
+                this.f3615i.setImageDrawable(getDrawable);
                 return;
             }
             this.f3615i.setText(R.string.icon_arrow_left);
-            ThemeUtils.m8173a(this.f3615i, ThemeElement.TOP_BAR_TEXT);
+            ThemeUtils.applyIconTextColor(this.f3615i, ThemeElement.TOP_BAR_TEXT);
         }
     }
 

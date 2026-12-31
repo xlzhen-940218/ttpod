@@ -20,7 +20,7 @@ public class ClipBitmapDrawable extends BitmapDrawable {
         super(resources, bitmap);
         this.f6525a = new Rect();
         this.f6526b = false;
-        m3750a(i, i2, i3, i4);
+        setClipBounds(i, i2, i3, i4);
     }
 
     public ClipBitmapDrawable(Resources resources, Bitmap bitmap) {
@@ -30,7 +30,7 @@ public class ClipBitmapDrawable extends BitmapDrawable {
     }
 
     /* renamed from: a */
-    public void m3750a(int i, int i2, int i3, int i4) {
+    public void setClipBounds(int i, int i2, int i3, int i4) {
         this.f6525a.set(i, i2, i3, i4);
         this.f6526b = (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? false : true;
     }
@@ -39,13 +39,13 @@ public class ClipBitmapDrawable extends BitmapDrawable {
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         if (!this.f6526b) {
-            m3751a(rect.width(), rect.height());
+            setClipScale(rect.width(), rect.height());
             this.f6526b = false;
         }
     }
 
     /* renamed from: a */
-    public void m3751a(float f, float f2) {
+    public void setClipScale(float f, float f2) {
         int i;
         int intrinsicWidth = getIntrinsicWidth();
         int intrinsicHeight = getIntrinsicHeight();
@@ -62,7 +62,7 @@ public class ClipBitmapDrawable extends BitmapDrawable {
             } else {
                 i = 0;
             }
-            m3750a(i, 0, intrinsicWidth, intrinsicHeight);
+            setClipBounds(i, 0, intrinsicWidth, intrinsicHeight);
         }
     }
 

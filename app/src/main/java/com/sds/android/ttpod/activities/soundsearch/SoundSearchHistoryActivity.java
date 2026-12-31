@@ -30,7 +30,7 @@ public class SoundSearchHistoryActivity extends SoundSearchMediaListActivity {
                 int size = list.size();
                 for (int i = 0; i < size; i++) {
                     SoundSearchInfo soundSearchInfo = list.get(i);
-                    soundSearchInfo.m5823f().setFav(MediaItemUtils.m4715a(soundSearchInfo.m5823f()));
+                    soundSearchInfo.m5823f().setFav(MediaItemUtils.isFavorite(soundSearchInfo.m5823f()));
                     soundSearchInfoArr[i] = soundSearchInfo;
                 }
                 c0896a.m7771a(soundSearchInfoArr);

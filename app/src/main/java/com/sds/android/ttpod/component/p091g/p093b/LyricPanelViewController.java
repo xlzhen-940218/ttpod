@@ -67,7 +67,7 @@ public class LyricPanelViewController extends PanelViewController implements Lyr
     /* renamed from: a */
     public void mo6447a(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
         super.mo6447a(mediaItem, bitmap, lyric);
-        m6510b(Preferences.m3044S());
+        m6510b(Preferences.getLyricAlignment());
         m6523h(Preferences.getLyricFontSize());
     }
 

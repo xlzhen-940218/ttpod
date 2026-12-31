@@ -102,13 +102,13 @@ public class UncompletedDownloadFragment extends DownloadTaskListFragment {
         setTopActionPanelVisible(0);
     }
 
-    @Override // com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mTopActionPanel.findViewById(R.id.left_action_name), ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(this.mTopActionPanel.findViewById(R.id.right_action_name), ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeUtils.m8173a((IconTextView) this.mTopActionPanel.findViewById(R.id.left_action_icon), ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeUtils.m8173a((IconTextView) this.mTopActionPanel.findViewById(R.id.right_action_icon), ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mTopActionPanel.findViewById(R.id.left_action_name), ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mTopActionPanel.findViewById(R.id.right_action_name), ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeUtils.applyIconTextColor((IconTextView) this.mTopActionPanel.findViewById(R.id.left_action_icon), ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeUtils.applyIconTextColor((IconTextView) this.mTopActionPanel.findViewById(R.id.right_action_icon), ThemeElement.SONG_LIST_ITEM_TEXT);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
@@ -154,7 +154,7 @@ public class UncompletedDownloadFragment extends DownloadTaskListFragment {
 
     @Override // com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment
     protected List<DownloadTaskInfo> readTaskList() {
-        List<DownloadTaskInfo> list = (List) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_TASK_LIST_WITH_STATE, 1), List.class);
+        List<DownloadTaskInfo> list = (List) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TASK_LIST_WITH_STATE, 1), List.class);
         ArrayList<DownloadTaskInfo> arrayList = list == null ? new ArrayList(0) : (ArrayList<DownloadTaskInfo>) list;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             DownloadTaskInfo downloadTaskInfo = arrayList.get(size);

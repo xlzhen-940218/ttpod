@@ -38,7 +38,7 @@ public class ActionBarActivity extends ThemeActivity implements OnDropdownMenuCl
         super.onPostCreate(bundle);
         if (needMenuAction()) {
             this.mMenuAction = this.mActionBarController.m7199a((Drawable) null);
-            ThemeUtils.m8168a(this.mMenuAction, ThemeElement.TOP_BAR_MORE_IMAGE, (int) R.string.icon_more_vertical, ThemeElement.TOP_BAR_TEXT);
+            ThemeUtils.bindActionBarItem(this.mMenuAction, ThemeElement.TOP_BAR_MORE_IMAGE, (int) R.string.icon_more_vertical, ThemeElement.TOP_BAR_TEXT);
             this.mMenuAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.base.ActionBarActivity.1
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */

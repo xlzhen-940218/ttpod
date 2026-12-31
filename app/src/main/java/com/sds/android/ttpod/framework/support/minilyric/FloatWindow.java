@@ -22,110 +22,110 @@ public class FloatWindow {
     private final WindowManager windowManager;
 
     /* renamed from: c */
-    private boolean f7160c;
+    private boolean isShowing;
 
     /* renamed from: d */
     private View floatWindow;
 
     /* renamed from: e */
-    private View f7162e;
+    private View popupView;
 
     /* renamed from: f */
-    private boolean f7163f;
+    private boolean focusable;
 
     /* renamed from: g */
-    private int f7164g;
+    private int inputMethodMode;
 
     /* renamed from: h */
-    private boolean f7165h;
+    private boolean touchable;
 
     /* renamed from: i */
-    private boolean f7166i;
+    private boolean outsideTouchable;
 
     /* renamed from: j */
-    private boolean f7167j;
+    private boolean clippingEnabled;
 
     /* renamed from: k */
-    private int f7168k;
+    private int widthMode;
 
     /* renamed from: l */
-    private int f7169l;
+    private int width;
 
     /* renamed from: m */
-    private int f7170m;
+    private int lastWidth;
 
     /* renamed from: n */
-    private int f7171n;
+    private int heightMode;
 
     /* renamed from: o */
-    private int f7172o;
+    private int height;
 
     /* renamed from: p */
-    private int f7173p;
+    private int lastHeight;
 
     /* renamed from: q */
     private final Handler handler;
 
     /* renamed from: r */
-    private InterfaceC2071a f7175r;
+    private OnWindowStateChangeListener windowStateChangeListener;
 
     /* renamed from: s */
-    private boolean f7176s;
+    private boolean isAboveAnchor;
 
     /* renamed from: t */
-    private int f7177t;
+    private int showGravity;
 
     /* renamed from: u */
-    private int f7178u;
+    private int showX;
 
     /* renamed from: v */
-    private int f7179v;
+    private int showY;
 
     /* renamed from: w */
-    private WeakReference<View> f7180w;
+    private WeakReference<View> anchorViewRef;
 
     /* renamed from: x */
     private ViewTreeObserver.OnScrollChangedListener f7181x;
 
     /* renamed from: y */
-    private Runnable f7182y;
+    private Runnable showRunnable;
 
     /* renamed from: z */
-    private Runnable f7183z;
+    private Runnable dismissRunnable;
 
     /* renamed from: com.sds.android.ttpod.framework.support.minilyric.FloatWindow$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2071a {
+    public interface OnWindowStateChangeListener {
         /* renamed from: a */
         void m2345a();
     }
 
     public FloatWindow(Context context, AttributeSet attributeSet) {
-        this.f7164g = 0;
-        this.f7165h = true;
-        this.f7166i = false;
-        this.f7167j = true;
+        this.inputMethodMode = 0;
+        this.touchable = true;
+        this.outsideTouchable = false;
+        this.clippingEnabled = true;
         this.handler = new Handler(Looper.getMainLooper());
-        this.f7176s = false;
+        this.isAboveAnchor = false;
         this.f7181x = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.1
             @Override // android.view.ViewTreeObserver.OnScrollChangedListener
             public void onScrollChanged() {
-                if (((View) FloatWindow.this.f7180w.get()) != null && FloatWindow.this.f7162e != null) {
-                    WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) FloatWindow.this.f7162e.getLayoutParams();
-                    FloatWindow.this.m2362a(layoutParams.x, layoutParams.y, -1, -1, true);
+                if (((View) FloatWindow.this.anchorViewRef.get()) != null && FloatWindow.this.popupView != null) {
+                    WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) FloatWindow.this.popupView.getLayoutParams();
+                    FloatWindow.this.updateLayout(layoutParams.x, layoutParams.y, -1, -1, true);
                 }
             }
         };
-        this.f7182y = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.2
+        this.showRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.2
             @Override // java.lang.Runnable
             public void run() {
-                FloatWindow.this.m2348e();
+                FloatWindow.this.doShow();
             }
         };
-        this.f7183z = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.3
+        this.dismissRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.3
             @Override // java.lang.Runnable
             public void run() {
-                FloatWindow.this.m2347f();
+                FloatWindow.this.doDismiss();
             }
         };
         this.context = context;
@@ -141,83 +141,83 @@ public class FloatWindow {
     }
 
     public FloatWindow(View view, int i, int i2, boolean z) {
-        this.f7164g = 0;
-        this.f7165h = true;
-        this.f7166i = false;
-        this.f7167j = true;
+        this.inputMethodMode = 0;
+        this.touchable = true;
+        this.outsideTouchable = false;
+        this.clippingEnabled = true;
         this.handler = new Handler(Looper.getMainLooper());
-        this.f7176s = false;
+        this.isAboveAnchor = false;
         this.f7181x = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.1
             @Override // android.view.ViewTreeObserver.OnScrollChangedListener
             public void onScrollChanged() {
-                if (((View) FloatWindow.this.f7180w.get()) != null && FloatWindow.this.f7162e != null) {
-                    WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) FloatWindow.this.f7162e.getLayoutParams();
-                    FloatWindow.this.m2362a(layoutParams.x, layoutParams.y, -1, -1, true);
+                if (((View) FloatWindow.this.anchorViewRef.get()) != null && FloatWindow.this.popupView != null) {
+                    WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) FloatWindow.this.popupView.getLayoutParams();
+                    FloatWindow.this.updateLayout(layoutParams.x, layoutParams.y, -1, -1, true);
                 }
             }
         };
-        this.f7182y = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.2
+        this.showRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.2
             @Override // java.lang.Runnable
             public void run() {
-                FloatWindow.this.m2348e();
+                FloatWindow.this.doShow();
             }
         };
-        this.f7183z = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.3
+        this.dismissRunnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.3
             @Override // java.lang.Runnable
             public void run() {
-                FloatWindow.this.m2347f();
+                FloatWindow.this.doDismiss();
             }
         };
         this.context = view.getContext();
         this.windowManager = (WindowManager) this.context.getSystemService(Context.WINDOW_SERVICE);
-        m2361a(view);
-        m2356b(i);
-        m2365a(i2);
-        m2359a(z);
+        setContentView(view);
+        setWidth(i);
+        setHeight(i2);
+        setFocusable(z);
     }
 
     /* renamed from: a */
-    public void m2361a(View view) {
-        if (!m2366a()) {
+    public void setContentView(View view) {
+        if (!isShowing()) {
             this.floatWindow = view;
         }
     }
 
     /* renamed from: a */
-    public void m2359a(boolean z) {
-        this.f7163f = z;
+    public void setFocusable(boolean z) {
+        this.focusable = z;
     }
 
     /* renamed from: b */
-    public void m2354b(boolean z) {
-        this.f7165h = z;
+    public void setTouchable(boolean z) {
+        this.touchable = z;
     }
 
     /* renamed from: a */
-    public void m2365a(int i) {
-        this.f7172o = i;
+    public void setHeight(int i) {
+        this.height = i;
     }
 
     /* renamed from: b */
-    public void m2356b(int i) {
-        this.f7169l = i;
+    public void setWidth(int i) {
+        this.width = i;
     }
 
     /* renamed from: a */
-    public boolean m2366a() {
-        return this.f7160c;
+    public boolean isShowing() {
+        return this.isShowing;
     }
 
     /* renamed from: a */
-    public void m2364a(int i, int i2, int i3) {
-        this.f7177t = i;
-        this.f7178u = i2;
-        this.f7179v = i3;
+    public void setShowLocation(int i, int i2, int i3) {
+        this.showGravity = i;
+        this.showX = i2;
+        this.showY = i3;
     }
 
     /* renamed from: b */
-    public void m2357b() {
-        this.handler.post(this.f7182y);
+    public void show() {
+        this.handler.post(this.showRunnable);
     }
 
     /* renamed from: d */
@@ -225,12 +225,12 @@ public class FloatWindow {
     private WindowManager.LayoutParams m2350d() {
         WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
         layoutParams.gravity = 83;
-        this.f7170m = this.f7169l;
-        layoutParams.width = this.f7169l;
-        this.f7173p = this.f7172o;
-        layoutParams.height = this.f7172o;
+        this.lastWidth = this.width;
+        layoutParams.width = this.width;
+        this.lastHeight = this.height;
+        layoutParams.height = this.height;
         layoutParams.format = -3;
-        layoutParams.flags = m2352c(layoutParams.flags);
+        layoutParams.flags = computeLayoutFlags(layoutParams.flags);
         layoutParams.type = 2003;
         layoutParams.token = null;
         layoutParams.setTitle("FloatWindow:" + Integer.toHexString(hashCode()));
@@ -238,26 +238,26 @@ public class FloatWindow {
     }
 
     /* renamed from: c */
-    private int m2352c(int i) {
+    private int computeLayoutFlags(int i) {
         int i2 = (-426521) & i;
-        if (this.f7176s) {
+        if (this.isAboveAnchor) {
             i2 |= 32768;
         }
-        if (!this.f7163f) {
+        if (!this.focusable) {
             i2 |= 8;
-            if (this.f7164g == 1) {
+            if (this.inputMethodMode == 1) {
                 i2 |= 131072;
             }
-        } else if (this.f7164g == 2) {
+        } else if (this.inputMethodMode == 2) {
             i2 |= 131072;
         }
-        if (!this.f7165h) {
+        if (!this.touchable) {
             i2 |= 16;
         }
-        if (this.f7166i) {
+        if (this.outsideTouchable) {
             i2 |= AccessibilityEventCompat.TYPE_GESTURE_DETECTION_START;
         }
-        if (!this.f7167j) {
+        if (!this.clippingEnabled) {
             return i2 | 512;
         }
         return i2;
@@ -265,22 +265,22 @@ public class FloatWindow {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: e */
-    public void m2348e() {
-        if (!m2366a() && this.floatWindow != null) {
-            this.f7160c = true;
+    public void doShow() {
+        if (!isShowing() && this.floatWindow != null) {
+            this.isShowing = true;
             WindowManager.LayoutParams m2350d = m2350d();
-            this.f7162e = this.floatWindow;
-            if (this.f7177t == 0) {
-                this.f7177t = 83;
+            this.popupView = this.floatWindow;
+            if (this.showGravity == 0) {
+                this.showGravity = 83;
             }
-            m2350d.gravity = this.f7177t;
-            m2350d.x = this.f7178u;
-            m2350d.y = this.f7179v;
-            if (this.f7162e.getParent() != null) {
-                this.windowManager.removeView(this.f7162e);
+            m2350d.gravity = this.showGravity;
+            m2350d.x = this.showX;
+            m2350d.y = this.showY;
+            if (this.popupView.getParent() != null) {
+                this.windowManager.removeView(this.popupView);
             }
             try {
-                this.windowManager.addView(this.f7162e, m2350d);
+                this.windowManager.addView(this.popupView, m2350d);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -289,65 +289,65 @@ public class FloatWindow {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: f */
-    public void m2347f() {
-        if (m2366a() && this.f7162e != null) {
-            m2346g();
-            if (this.f7162e.getParent() != null) {
-                this.windowManager.removeView(this.f7162e);
-                if (this.f7162e != this.floatWindow && (this.f7162e instanceof ViewGroup)) {
-                    ((ViewGroup) this.f7162e).removeView(this.floatWindow);
+    public void doDismiss() {
+        if (isShowing() && this.popupView != null) {
+            updateAnchorView();
+            if (this.popupView.getParent() != null) {
+                this.windowManager.removeView(this.popupView);
+                if (this.popupView != this.floatWindow && (this.popupView instanceof ViewGroup)) {
+                    ((ViewGroup) this.popupView).removeView(this.floatWindow);
                 }
             }
-            this.f7162e = null;
-            this.f7160c = false;
-            if (this.f7175r != null) {
-                this.f7175r.m2345a();
+            this.popupView = null;
+            this.isShowing = false;
+            if (this.windowStateChangeListener != null) {
+                this.windowStateChangeListener.m2345a();
             }
         }
     }
 
     /* renamed from: c */
-    public void m2353c() {
-        this.handler.post(this.f7183z);
+    public void dismiss() {
+        this.handler.post(this.dismissRunnable);
     }
 
     /* renamed from: a */
-    private boolean m2358a(boolean z, WindowManager.LayoutParams layoutParams) {
-        int m2352c = m2352c(layoutParams.flags);
-        if (m2352c != layoutParams.flags) {
-            layoutParams.flags = m2352c;
+    private boolean updateTouchableFlags(boolean z, WindowManager.LayoutParams layoutParams) {
+        int computeLayoutFlags = computeLayoutFlags(layoutParams.flags);
+        if (computeLayoutFlags != layoutParams.flags) {
+            layoutParams.flags = computeLayoutFlags;
             return true;
         }
         return z;
     }
 
     /* renamed from: a */
-    public void m2363a(int i, int i2, int i3, int i4) {
-        m2362a(i, i2, i3, i4, false);
+    public void updateLayout(int i, int i2, int i3, int i4) {
+        updateLayout(i, i2, i3, i4, false);
     }
 
     /* renamed from: a */
-    public void m2362a(int i, int i2, int i3, int i4, boolean z) {
+    public void updateLayout(int i, int i2, int i3, int i4, boolean z) {
         WindowManager.LayoutParams layoutParams;
         boolean z2 = true;
         if (i3 != -1) {
-            this.f7170m = i3;
-            m2356b(i3);
+            this.lastWidth = i3;
+            setWidth(i3);
         }
         if (i4 != -1) {
-            this.f7173p = i4;
-            m2365a(i4);
+            this.lastHeight = i4;
+            setHeight(i4);
         }
-        if (m2366a() && this.floatWindow != null && (layoutParams = (WindowManager.LayoutParams) this.f7162e.getLayoutParams()) != null) {
-            int i5 = this.f7168k < 0 ? this.f7168k : this.f7170m;
+        if (isShowing() && this.floatWindow != null && (layoutParams = (WindowManager.LayoutParams) this.popupView.getLayoutParams()) != null) {
+            int i5 = this.widthMode < 0 ? this.widthMode : this.lastWidth;
             if (i3 != -1 && layoutParams.width != i5) {
-                this.f7170m = i5;
+                this.lastWidth = i5;
                 layoutParams.width = i5;
                 z = true;
             }
-            int i6 = this.f7171n < 0 ? this.f7171n : this.f7173p;
+            int i6 = this.heightMode < 0 ? this.heightMode : this.lastHeight;
             if (i4 != -1 && layoutParams.height != i6) {
-                this.f7173p = i6;
+                this.lastHeight = i6;
                 layoutParams.height = i6;
                 z = true;
             }
@@ -359,25 +359,25 @@ public class FloatWindow {
                 layoutParams.y = i2;
                 z = true;
             }
-            int m2352c = m2352c(layoutParams.flags);
-            if (m2352c != layoutParams.flags) {
-                layoutParams.flags = m2352c;
+            int computeLayoutFlags = computeLayoutFlags(layoutParams.flags);
+            if (computeLayoutFlags != layoutParams.flags) {
+                layoutParams.flags = computeLayoutFlags;
             } else {
                 z2 = z;
             }
-            if (m2358a(z2, layoutParams)) {
-                this.windowManager.updateViewLayout(this.f7162e, layoutParams);
+            if (updateTouchableFlags(z2, layoutParams)) {
+                this.windowManager.updateViewLayout(this.popupView, layoutParams);
             }
         }
     }
 
     /* renamed from: g */
-    private void m2346g() {
-        WeakReference<View> weakReference = this.f7180w;
+    private void updateAnchorView() {
+        WeakReference<View> weakReference = this.anchorViewRef;
         View view = weakReference != null ? weakReference.get() : null;
         if (view != null) {
             view.getViewTreeObserver().removeOnScrollChangedListener(this.f7181x);
         }
-        this.f7180w = null;
+        this.anchorViewRef = null;
     }
 }

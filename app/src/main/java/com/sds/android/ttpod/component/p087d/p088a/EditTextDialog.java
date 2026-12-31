@@ -38,7 +38,7 @@ public class EditTextDialog extends ScrollableDialog {
                 }
             }
         }
-        m7261a(i, onClickListener, i2, onClickListener2);
+        setOKCancelButton(i, onClickListener, i2, onClickListener2);
     }
 
     public EditTextDialog(Context context, C1144a[] c1144aArr, int i, OnClickListener<EditTextDialog> onClickListener, OnClickListener<EditTextDialog> onClickListener2) {
@@ -70,7 +70,7 @@ public class EditTextDialog extends ScrollableDialog {
                 View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.b.1
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
-                        ClipboardUtils.m8306a(BaseApplication.getApplication(), textView.getText());
+                        ClipboardUtils.copyToClipboard(BaseApplication.getApplication(), textView.getText());
                         PopupsUtils.m6721a("已复制到剪贴板");
                     }
                 };

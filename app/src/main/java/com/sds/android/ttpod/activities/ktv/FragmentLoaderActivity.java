@@ -43,9 +43,9 @@ public class FragmentLoaderActivity extends SlidingClosableActivity {
             FrameLayout frameLayout = new FrameLayout(this);
             frameLayout.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             frameLayout.setId(R.id.layout_primary);
-            Drawable m8182a = ThemeUtils.m8182a();
-            if (m8182a != null) {
-                frameLayout.setBackground(m8182a);
+            Drawable getBackgroundDrawable = ThemeUtils.getBackgroundDrawable();
+            if (getBackgroundDrawable != null) {
+                frameLayout.setBackground(getBackgroundDrawable);
             }
             setContentView(frameLayout);
             File file = new File(getFilesDir(), FOLDER_APK + File.separator + "Ktv.apk");

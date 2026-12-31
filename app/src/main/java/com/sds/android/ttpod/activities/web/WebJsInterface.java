@@ -79,10 +79,10 @@ public class WebJsInterface {
         if (!StringUtils.isEmpty(str)) {
             List<Long> m8338b = StringUtils.stringToLongArray(str, ",");
             if (m8338b.size() != 0) {
-                OnlineMediaUtils.m4675a(m8338b, new OnlineMediaUtils.InterfaceC1790a<List<MediaItem>>() { // from class: com.sds.android.ttpod.activities.web.WebJsInterface.1
-                    @Override // com.sds.android.ttpod.framework.p106a.OnlineMediaUtils.InterfaceC1790a
+                OnlineMediaUtils.loadMediaItemsByIds(m8338b, new OnlineMediaUtils.OnLoadMediaItemsListener<List<MediaItem>>() { // from class: com.sds.android.ttpod.activities.web.WebJsInterface.1
+                    @Override // com.sds.android.ttpod.framework.p106a.OnlineMediaUtils.OnLoadMediaItemsListener
                     /* renamed from: a  reason: avoid collision after fix types in other method */
-                    public void mo4039a(List<MediaItem> list) {
+                    public void onLoaded(List<MediaItem> list) {
                         if (list != null && list.size() > 0) {
                             CommandCenter.getInstance().execute(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP, list));
                             CommandCenter.getInstance().execute(new Command(CommandID.PLAY_GROUP, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, list.get(0)));
@@ -110,7 +110,7 @@ public class WebJsInterface {
         PlayStatus playStatus = PlayStatus.STATUS_STOPPED;
         if (!m3225N.isNull() && m3225N.isOnline()) {
             j = m3225N.getSongID();
-            playStatus = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
+            playStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
         }
         addJson(jSONObject, KEY_SONG_ID, j);
         addJson(jSONObject, "status", playStatus.toString());

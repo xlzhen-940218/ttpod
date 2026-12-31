@@ -11,10 +11,10 @@ import java.util.Map;
 
 /* renamed from: com.sds.android.ttpod.framework.support.f */
 /* loaded from: classes.dex */
-public class SupportServiceStub extends ISupportService.AbstractBinderC2061a {
+public class SupportServiceStub extends ISupportService.Stub {
 
     /* renamed from: b */
-    private static final short[] f7156b = new short[2048];
+    private static final short[] waveBuffer = new short[2048];
 
     /* renamed from: a */
     protected SoftReference<SupportService> softReference;
@@ -25,52 +25,52 @@ public class SupportServiceStub extends ISupportService.AbstractBinderC2061a {
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2395a() throws RemoteException {
-        this.softReference.get().m2789c();
+    public void stopPlay() throws RemoteException {
+        this.softReference.get().stopPlay();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: b */
-    public int mo2383b() throws RemoteException {
-        return this.softReference.get().m2785d();
+    public int getPlayStatusOrdinal() throws RemoteException {
+        return this.softReference.get().getPlayStatusOrdinal();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: c */
-    public int mo2378c() throws RemoteException {
-        return this.softReference.get().m2782e();
+    public int getPlayPosition() throws RemoteException {
+        return this.softReference.get().getPlayPosition();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: d */
-    public float mo2376d() throws RemoteException {
-        return this.softReference.get().m2781f();
+    public float getBufferPercent() throws RemoteException {
+        return this.softReference.get().getBufferPercent();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2394a(int i) throws RemoteException {
-        this.softReference.get().m2797b(i);
+    public void seekTo(int i) throws RemoteException {
+        this.softReference.get().seekTo(i);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: e */
-    public int mo2374e() throws RemoteException {
-        return this.softReference.get().m2780g();
+    public int getCurrentIndex() throws RemoteException {
+        return this.softReference.get().getCurrentIndex();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public boolean mo2384a(int[] iArr, int i) throws RemoteException {
-        return this.softReference.get().m2799a(iArr, i);
+    public boolean getCurrentFreq(int[] iArr, int i) throws RemoteException {
+        return this.softReference.get().getCurrentFreq(iArr, i);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: b */
-    public boolean mo2379b(int[] iArr, int i) throws RemoteException {
-        if (this.softReference.get().m2798a(f7156b, i)) {
+    public boolean getCurrentWave(int[] iArr, int i) throws RemoteException {
+        if (this.softReference.get().getCurrentWave(waveBuffer, i)) {
             for (int i2 = 0; i2 < i; i2++) {
-                iArr[i2] = f7156b[i2];
+                iArr[i2] = waveBuffer[i2];
             }
             return true;
         }
@@ -79,124 +79,124 @@ public class SupportServiceStub extends ISupportService.AbstractBinderC2061a {
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: g */
-    public void mo2372g() throws RemoteException {
-        this.softReference.get().m2778i();
+    public void loadAudioEffect() throws RemoteException {
+        this.softReference.get().loadAudioEffect();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: h */
-    public void mo2371h() throws RemoteException {
-        this.softReference.get().m2777j();
+    public void reloadAudioEffect() throws RemoteException {
+        this.softReference.get().reloadAudioEffect();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2386a(boolean z) throws RemoteException {
-        this.softReference.get().m2801a(z);
+    public void setAudioEffectEnabled(boolean z) throws RemoteException {
+        this.softReference.get().setAudioEffectEnabled(z);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: b */
-    public void mo2382b(long j) throws RemoteException {
-        this.softReference.get().m2796b(j);
+    public void startSleepMode(long j) throws RemoteException {
+        this.softReference.get().startSleepMode(j);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: l */
-    public void mo2367l() throws RemoteException {
-        this.softReference.get().m2776k();
+    public void stopSleepMode() throws RemoteException {
+        this.softReference.get().stopSleepMode();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2388a(String str, boolean z) {
-        this.softReference.get().m2802a(str, z);
+    public void applyAudioEffectItem(String str, boolean z) {
+        this.softReference.get().applyAudioEffectItem(str, z);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: i */
-    public String mo2370i() throws RemoteException {
-        return this.softReference.get().m2779h();
+    public String getEqualizerName() throws RemoteException {
+        return this.softReference.get().getEqualizerName();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: j */
-    public String mo2369j() throws RemoteException {
-        return this.softReference.get().m2775l();
+    public String getAudioEffectParamJson() throws RemoteException {
+        return this.softReference.get().getAudioEffectParamJson();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: f */
-    public MediaItem mo2373f() {
-        return this.softReference.get().m2774m();
+    public MediaItem getCurrentMediaItem() {
+        return this.softReference.get().getCurrentMediaItem();
     }
 
 
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2389a(String str, int i, int i2, String str2, String str3, boolean z) throws RemoteException {
-        this.softReference.get().m2804a(str, i, i2, str2, str3, z);
+    public void bindProxyServer(String str, int i, int i2, String str2, String str3, boolean z) throws RemoteException {
+        this.softReference.get().bindProxyServer(str, i, i2, str2, str3, z);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: k */
-    public long mo2368k() throws RemoteException {
-        return this.softReference.get().m2773n();
+    public long getNetworkTraffic() throws RemoteException {
+        return this.softReference.get().getNetworkTraffic();
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2393a(long j) throws RemoteException {
-        this.softReference.get().m2788c(j);
+    public void setNetworkTraffic(long j) throws RemoteException {
+        this.softReference.get().setNetworkTraffic(j);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2387a(Map map) {
+    public void setOnlineMediaOrigin(Map map) {
         LogUtils.debug("SupportServiceStub", "setOnlineMediaOrigin origin = " + map.get("origin"));
         //OnlineMediaStatistic.m5044a(map);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2390a(String str) throws RemoteException {
-        this.softReference.get().m2805a(str);
+    public void pauseDownloadGroup(String str) throws RemoteException {
+        this.softReference.get().pauseDownloadGroup(str);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: b */
-    public void mo2380b(String str) throws RemoteException {
-        this.softReference.get().m2791b(str);
+    public void resumeDownloadGroup(String str) throws RemoteException {
+        this.softReference.get().resumeDownloadGroup(str);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public void mo2391a(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
-        this.softReference.get().m2806a(downloadTaskInfo);
+    public void addDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+        this.softReference.get().addDownloadTask(downloadTaskInfo);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: b */
-    public DownloadTaskInfo mo2381b(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
-        return this.softReference.get().m2793b(downloadTaskInfo);
+    public DownloadTaskInfo cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+        return this.softReference.get().cancelDownloadTask(downloadTaskInfo);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: c */
-    public DownloadTaskInfo mo2377c(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
-        return this.softReference.get().m2786c(downloadTaskInfo);
+    public DownloadTaskInfo removeDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+        return this.softReference.get().removeDownloadTask(downloadTaskInfo);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: d */
-    public int mo2375d(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
-        return this.softReference.get().m2783d(downloadTaskInfo);
+    public int getDownloadTaskProgress(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+        return this.softReference.get().getDownloadTaskProgress(downloadTaskInfo);
     }
 
     @Override // com.sds.android.ttpod.framework.support.ISupportService
     /* renamed from: a */
-    public List<DownloadTaskInfo> mo2385a(int[] iArr) {
-        return this.softReference.get().m2800a(iArr);
+    public List<DownloadTaskInfo> getDownloadTaskListByTypes(int[] iArr) {
+        return this.softReference.get().getDownloadTaskListByTypes(iArr);
     }
 }

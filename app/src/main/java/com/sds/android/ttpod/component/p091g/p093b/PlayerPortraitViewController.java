@@ -106,11 +106,11 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: L */
     public void m6465L() {
-        int m3437e;
+        int getTimeOffset;
         LyricView currentLyricView = getCurrentLyricView();
-        if (currentLyricView != null && (m3437e = currentLyricView.m3437e()) != 0) {
-            mo6442a_(m3437e);
-            currentLyricView.m3465a(true);
+        if (currentLyricView != null && (getTimeOffset = currentLyricView.getTimeOffset()) != 0) {
+            mo6442a_(getTimeOffset);
+            currentLyricView.saveLyricFile(true);
         }
     }
 
@@ -132,12 +132,12 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
         if (skinCache == null || skinCache.getSerializableSkin() == null) {
             throw new IllegalArgumentException("illegal SkinCache");
         }
-        skinCache.m3581g();
+        skinCache.isValidSkin();
         SPlayerView m3852a = skinCache.getSerializableSkin().getPlayerViewByTransForm(0);
         long currentTimeMillis = System.currentTimeMillis();
         LogUtils.debug("PlayerPortraitViewController", "create player views.");
         if (m3852a != null) {
-            MultiScreenLayout multiScreenLayout = (MultiScreenLayout) m3852a.m3811c(context, skinCache);
+            MultiScreenLayout multiScreenLayout = (MultiScreenLayout) m3852a.buildView(context, skinCache);
             multiScreenLayout.setDrawingCacheBackgroundColor(0xff000000);
             m6552c(m3852a.getFullScreen());
             SPanel[] c = m3852a.getSkinViews();
@@ -167,20 +167,20 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
                         mainPanelViewController = playingPanelViewController;
                     }
                     if (mainPanelViewController != null) {
-                        SComponent[] m3790b = sPanel.m3790b();
-                        if (m3790b != null) {
-                            for (SComponent sComponent : m3790b) {
-                                View m3811c = sComponent.m3811c(context, skinCache);
-                                if (m3811c != null) {
-                                    mainPanelViewController.m6529c(m3811c);
+                        SComponent[] getComponents = sPanel.getComponents();
+                        if (getComponents != null) {
+                            for (SComponent sComponent : getComponents) {
+                                View buildView = sComponent.buildView(context, skinCache);
+                                if (buildView != null) {
+                                    mainPanelViewController.m6529c(buildView);
                                 }
                             }
                         }
-                        SEvent[] m3789c = sPanel.m3789c();
-                        if (m3789c != null) {
+                        SEvent[] getEvents = sPanel.getEvents();
+                        if (getEvents != null) {
                             EventHandler eventHandler = new EventHandler(Looper.myLooper());
-                            for (SEvent sEvent : m3789c) {
-                                mainPanelViewController.m6517a(sEvent.m3803b(), eventHandler.m6562a(sEvent));
+                            for (SEvent sEvent : getEvents) {
+                                mainPanelViewController.m6517a(sEvent.getTriggers(), eventHandler.m6562a(sEvent));
                             }
                         }
                     }
@@ -245,7 +245,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     public void mo6441b() {
         super.mo6441b();
         if (this.multiScreenLayout != null) {
-            Preferences.m2897d(getLastDisplayPanelId());
+            Preferences.setPlayerLastDisplayPanel(getLastDisplayPanelId());
             this.multiScreenLayout.setScreenChangeListener(null);
             this.multiScreenLayout.removeAllViews();
             this.multiScreenLayout.setMaxScreen(1);
@@ -348,7 +348,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     public void setPlayLastDisplayPanelId(int id) {
         if (this.multiScreenLayout != null && id >= 0 && id < this.multiScreenLayout.getChildCount()) {
             setLastDisplayPanelId(id);
-            this.multiScreenLayout.m3406a(id);
+            this.multiScreenLayout.setCurrentScreen(id);
         }
     }
 
@@ -655,14 +655,14 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     private void m6444a(Collection<View> collection, MultiScreenLayout multiScreenLayout, int i) {
         if (collection != null) {
             for (View view : collection) {
-                SkinLayoutParams m3559a = SkinLayoutParams.m3559a(view);
-                m3559a.m3548e(i);
-                int m3547f = m3559a.m3547f();
+                SkinLayoutParams getSkinLayoutParams = SkinLayoutParams.getSkinLayoutParams(view);
+                getSkinLayoutParams.setScaleMode(i);
+                int getZOrder = getSkinLayoutParams.getZOrder();
                 int childCount = multiScreenLayout.getChildCount() - 1;
                 while (childCount >= 0) {
                     multiScreenLayout.getChildAt(childCount);
-                    SkinLayoutParams m3559a2 = SkinLayoutParams.m3559a(multiScreenLayout.getChildAt(childCount));
-                    if (m3547f > (m3559a2 == null ? 0 : m3559a2.m3547f())) {
+                    SkinLayoutParams m3559a2 = SkinLayoutParams.getSkinLayoutParams(multiScreenLayout.getChildAt(childCount));
+                    if (getZOrder > (m3559a2 == null ? 0 : m3559a2.getZOrder())) {
                         break;
                     }
                     childCount--;
@@ -727,7 +727,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     /* renamed from: r */
     public void onPanelShow() {
         super.onPanelShow();
-        getMultiScreenLayout().setKeepScreenOn(Preferences.m2811z());
+        getMultiScreenLayout().setKeepScreenOn(Preferences.isBacklightPlayerEnabled());
         m6463N();
     }
 
@@ -775,7 +775,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricToolMenu.InterfaceC1231a
     /* renamed from: b */
     public void kalaOkEnabled(boolean z) {
-        Preferences.m2812y(z);
+        Preferences.setLyricKalaOkEnabled(z);
         if (this.currentViewEventController instanceof LyricPanelViewController) {
             getCurrentLyricView().setKalaOK(z);
         }
@@ -819,9 +819,9 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
         LyricView m6464M = getCurrentLyricView();
         if (m6464M != null) {
             if (i == 0) {
-                m6464M.m3434f();
+                m6464M.resetTimeOffset();
             } else {
-                m6420j(m6464M.m3483a(i));
+                m6420j(m6464M.adjustTimeOffset(i));
             }
         }
     }

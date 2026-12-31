@@ -17,29 +17,29 @@ import java.util.ArrayList;
 public class FindSongFragmentFactory {
 
     /* renamed from: a */
-    private static final SparseArray<String> f2500a = new SparseArray<>();
+    private static final SparseArray<String> STYLE_FRAGMENT_MAP = new SparseArray<>();
 
     static {
-        f2500a.put(0, FindSongPostFragment.class.getName());
-        f2500a.put(1, FindSongBannerFragment.class.getName());
-        f2500a.put(2, FindSongListViewFragment.class.getName());
-        f2500a.put(3, FindSongGridViewFragment.class.getName());
-        f2500a.put(4, FindSongGridViewFragment.class.getName());
-        f2500a.put(5, FindSongGridViewFragment.class.getName());
-        f2500a.put(6, FindSongGridViewFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(0, FindSongPostFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(1, FindSongBannerFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(2, FindSongListViewFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(3, FindSongGridViewFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(4, FindSongGridViewFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(5, FindSongGridViewFragment.class.getName());
+        STYLE_FRAGMENT_MAP.put(6, FindSongGridViewFragment.class.getName());
     }
 
     /* renamed from: a */
-    public static Fragment m8270a(Context context, StyleDataListResult styleDataListResult) {
+    public static Fragment createFragment(Context context, StyleDataListResult styleDataListResult) {
         int style = styleDataListResult.getStyle();
         ArrayList dataList = styleDataListResult.getDataList();
-        if (dataList == null || dataList.isEmpty() || style < 0 || style >= f2500a.size()) {
+        if (dataList == null || dataList.isEmpty() || style < 0 || style >= STYLE_FRAGMENT_MAP.size()) {
             return null;
         }
         Bundle bundle = new Bundle();
         ArrayList arrayList = new ArrayList<>();
         arrayList.add(styleDataListResult);
         bundle.putParcelableArrayList("result", arrayList);
-        return Fragment.instantiate(context, f2500a.get(style), bundle);
+        return Fragment.instantiate(context, STYLE_FRAGMENT_MAP.get(style), bundle);
     }
 }

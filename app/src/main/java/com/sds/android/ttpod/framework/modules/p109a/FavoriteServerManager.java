@@ -40,10 +40,10 @@ class FavoriteServerManager {
     private final Object f5750d = new Object();
 
     /* renamed from: e */
-    private LinkedList<InterfaceC1815a> f5751e = new LinkedList<>();
+    private LinkedList<OnSyncListener> f5751e = new LinkedList<>();
 
     /* renamed from: f */
-    private LinkedList<InterfaceC1815a> f5752f = new LinkedList<>();
+    private LinkedList<OnSyncListener> f5752f = new LinkedList<>();
 
     /* renamed from: g */
     private LinkedList<Long> f5753g = null;
@@ -57,22 +57,22 @@ class FavoriteServerManager {
     /* compiled from: FavoriteServerManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.a.b$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1815a {
+    public interface OnSyncListener {
         /* renamed from: a */
-        void mo4520a();
+        void onSyncComplete();
 
         /* renamed from: b */
-        void mo4519b();
+        void onSyncError();
 
         /* renamed from: c */
-        void mo4518c();
+        void onSyncInvalid();
     }
 
     FavoriteServerManager() {
     }
 
     /* renamed from: a */
-    public static FavoriteServerManager m4544a() {
+    public static FavoriteServerManager getInstance() {
         synchronized (FavoriteServerManager.class) {
             if (f5747a == null) {
                 f5747a = new FavoriteServerManager();
@@ -82,7 +82,7 @@ class FavoriteServerManager {
     }
 
     /* renamed from: a */
-    public void m4542a(long j) {
+    public void addFavoriteSongId(long j) {
         synchronized (this.f5750d) {
             if (this.f5754h.contains(Long.valueOf(j))) {
                 this.f5754h.remove(Long.valueOf(j));
@@ -97,7 +97,7 @@ class FavoriteServerManager {
     }
 
     /* renamed from: b */
-    public void m4535b(long j) {
+    public void removeFavoriteSongId(long j) {
         synchronized (this.f5750d) {
             if (this.f5753g.contains(Long.valueOf(j))) {
                 this.f5753g.remove(Long.valueOf(j));
@@ -112,7 +112,7 @@ class FavoriteServerManager {
     }
 
     /* renamed from: b */
-    public void m4537b() {
+    public void requestPull() {
         if (this.f5749c != null) {
             this.f5749c.removeMessages(1);
             this.f5749c.sendEmptyMessageDelayed(1, 2000L);
@@ -120,7 +120,7 @@ class FavoriteServerManager {
     }
 
     /* renamed from: c */
-    public void m4531c() {
+    public void requestPush() {
         if (this.f5748b != null) {
             this.f5748b.removeMessages(1);
             this.f5748b.sendEmptyMessage(1);
@@ -128,8 +128,8 @@ class FavoriteServerManager {
     }
 
     /* renamed from: d */
-    public void m4529d() {
-        m4525g();
+    public void init() {
+        loadPendingCache();
         HandlerThread handlerThread = new HandlerThread("favorites_push_work_thread");
         HandlerThread handlerThread2 = new HandlerThread("favorites_pull_work_thread");
         handlerThread.start();
@@ -138,7 +138,7 @@ class FavoriteServerManager {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 if (message.what == 1) {
-                    FavoriteServerManager.this.m4523i();
+                    FavoriteServerManager.this.schedulePush();
                 }
             }
         };
@@ -146,45 +146,45 @@ class FavoriteServerManager {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 if (message.what == 1) {
-                    FavoriteServerManager.this.m4521k();
+                    FavoriteServerManager.this.doPull();
                 }
             }
         };
     }
 
     /* renamed from: e */
-    public void m4527e() {
+    public void stop() {
         if (this.f5748b != null) {
             this.f5748b.getLooper().quit();
         }
-        m4526f();
+        pushIfNeeded();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: i */
-    public void m4523i() {
-        if (!m4524h()) {
+    public void schedulePush() {
+        if (!hasPendingChanges()) {
             if (this.f5755i != null) {
                 this.f5755i.clear();
             }
-            Iterator<InterfaceC1815a> it = this.f5751e.iterator();
+            Iterator<OnSyncListener> it = this.f5751e.iterator();
             while (it.hasNext()) {
-                it.next().mo4520a();
+                it.next().onSyncComplete();
             }
             return;
         }
         if (this.f5753g.size() > 0) {
-            m4539a(this.f5753g);
-            m4543a(1);
+            mergePendingIds(this.f5753g);
+            doPush(1);
         }
         if (this.f5754h.size() > 0) {
-            m4539a(this.f5754h);
-            m4543a(0);
+            mergePendingIds(this.f5754h);
+            doPush(0);
         }
     }
 
     /* renamed from: a */
-    private void m4539a(LinkedList<Long> linkedList) {
+    private void mergePendingIds(LinkedList<Long> linkedList) {
         synchronized (this.f5750d) {
             this.f5755i = new LinkedList<>();
             this.f5755i.addAll(linkedList);
@@ -193,46 +193,46 @@ class FavoriteServerManager {
     }
 
     /* renamed from: a */
-    private void m4543a(int i) {
+    private void doPush(int i) {
         LogUtils.error("FavoriteServerManager", "doPush");
-        String accessToken = Preferences.m2954aq().getAccessToken();
-        BaseResult m8531f = i == 1 ? FavoritesAPI.m8922a(accessToken, this.f5755i).execute() : FavoritesAPI.m8921b(accessToken, this.f5755i).execute();
+        String accessToken = Preferences.getUserInfo().getAccessToken();
+        BaseResult m8531f = i == 1 ? FavoritesAPI.addFavorites(accessToken, this.f5755i).execute() : FavoritesAPI.removeFavorites(accessToken, this.f5755i).execute();
         if (m8531f.isSuccess()) {
-            Iterator<InterfaceC1815a> it = this.f5751e.iterator();
+            Iterator<OnSyncListener> it = this.f5751e.iterator();
             while (it.hasNext()) {
-                it.next().mo4520a();
+                it.next().onSyncComplete();
             }
         } else if (m8531f.getCode() == 30305) {
-            m4536b(i);
-            Iterator<InterfaceC1815a> it2 = this.f5751e.iterator();
+            notifySyncResult(i);
+            Iterator<OnSyncListener> it2 = this.f5751e.iterator();
             while (it2.hasNext()) {
-                it2.next().mo4518c();
+                it2.next().onSyncInvalid();
             }
         } else {
-            m4536b(i);
-            Iterator<InterfaceC1815a> it3 = this.f5751e.iterator();
+            notifySyncResult(i);
+            Iterator<OnSyncListener> it3 = this.f5751e.iterator();
             while (it3.hasNext()) {
-                it3.next().mo4519b();
+                it3.next().onSyncError();
             }
         }
     }
 
     /* renamed from: f */
-    public void m4526f() {
-        if (m4524h()) {
-            Cache.getInstance().m3200a(this.f5753g);
-            Cache.getInstance().m3188b(this.f5754h);
+    public void pushIfNeeded() {
+        if (hasPendingChanges()) {
+            Cache.getInstance().setFavoriteAddedRequestCache(this.f5753g);
+            Cache.getInstance().removeFavoriteRemovedRequestCache(this.f5754h);
         }
     }
 
     /* renamed from: g */
-    public void m4525g() {
-        this.f5753g = Cache.getInstance().m3176d();
-        this.f5754h = Cache.getInstance().m3171e();
+    public void loadPendingCache() {
+        this.f5753g = Cache.getInstance().getFavoriteAddedRequestCache();
+        this.f5754h = Cache.getInstance().getFavoriteRemovedRequestCache();
     }
 
     /* renamed from: b */
-    private void m4536b(int i) {
+    private void notifySyncResult(int i) {
         LinkedList<Long> linkedList = null;
         if (i == 1) {
             linkedList = this.f5753g;
@@ -244,13 +244,13 @@ class FavoriteServerManager {
             synchronized (this.f5750d) {
                 linkedList.addAll(this.f5755i);
                 this.f5755i.clear();
-                m4522j();
+                savePendingCache();
             }
         }
     }
 
     /* renamed from: j */
-    private void m4522j() {
+    private void savePendingCache() {
         LinkedList linkedList = new LinkedList();
         linkedList.addAll(this.f5753g);
         if (linkedList.retainAll(this.f5754h)) {
@@ -260,27 +260,27 @@ class FavoriteServerManager {
     }
 
     /* renamed from: h */
-    public boolean m4524h() {
+    public boolean hasPendingChanges() {
         return this.f5753g.size() > 0 || this.f5754h.size() > 0;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: k */
-    public synchronized void m4521k() {
+    public synchronized void doPull() {
         synchronized (this) {
-            if (Preferences.m2954aq() != null) {
-                OnlineMediaItemIdListResult m8531f = FavoritesAPI.m8923a(Preferences.m2954aq().getUserId()).execute();
+            if (Preferences.getUserInfo() != null) {
+                OnlineMediaItemIdListResult m8531f = FavoritesAPI.getFavoriteSongIds(Preferences.getUserInfo().getUserId()).execute();
                 if (m8531f != null && 1 == m8531f.getCode() && m8531f.getDataList() != null && m8531f.getDataList().size() > 0) {
-                    List<Long> m4532b = m4532b(m8531f.getDataList().get(0).getOnlineMediaItemIdList());
-                    int size = m4532b.size();
+                    List<Long> filterValidSongIds = filterValidSongIds(m8531f.getDataList().get(0).getOnlineMediaItemIdList());
+                    int size = filterValidSongIds.size();
                     if (size > 0) {
                         try {
                             String buildOnlineFavGroupID = MediaStorage.buildOnlineFavGroupID();
-                            List<String> queryMediaIDs = MediaStorage.queryMediaIDs(BaseApplication.getApplication(), buildOnlineFavGroupID, Preferences.m2860l(buildOnlineFavGroupID));
+                            List<String> queryMediaIDs = MediaStorage.queryMediaIDs(BaseApplication.getApplication(), buildOnlineFavGroupID, Preferences.getSortOrderPrefix(buildOnlineFavGroupID));
                             for (int i = 0; i < size; i += 100) {
-                                List<MediaItem> m4538a = m4538a(m4532b.subList(i, Math.min(i + 100, size)));
+                                List<MediaItem> fetchOnlineMediaItems = fetchOnlineMediaItems(filterValidSongIds.subList(i, Math.min(i + 100, size)));
                                 if (!queryMediaIDs.isEmpty()) {
-                                    Iterator<MediaItem> it = m4538a.iterator();
+                                    Iterator<MediaItem> it = fetchOnlineMediaItems.iterator();
                                     while (it.hasNext()) {
                                         String id = it.next().getID();
                                         if (queryMediaIDs.contains(id)) {
@@ -289,34 +289,34 @@ class FavoriteServerManager {
                                         }
                                     }
                                 }
-                                if (m4538a.size() > 0) {
-                                    MediaStorage.insertMediaItems(BaseApplication.getApplication(), buildOnlineFavGroupID, m4538a);
+                                if (fetchOnlineMediaItems.size() > 0) {
+                                    MediaStorage.insertMediaItems(BaseApplication.getApplication(), buildOnlineFavGroupID, fetchOnlineMediaItems);
                                 }
                             }
                             for (String str : queryMediaIDs) {
                                 MediaStorage.deleteMediaItem(BaseApplication.getApplication(), buildOnlineFavGroupID, str);
                             }
-                            Iterator<InterfaceC1815a> it2 = this.f5752f.iterator();
+                            Iterator<OnSyncListener> it2 = this.f5752f.iterator();
                             while (it2.hasNext()) {
-                                it2.next().mo4520a();
+                                it2.next().onSyncComplete();
                             }
                         } catch (Exception e) {
                             e.printStackTrace();
-                            Iterator<InterfaceC1815a> it3 = this.f5752f.iterator();
+                            Iterator<OnSyncListener> it3 = this.f5752f.iterator();
                             while (it3.hasNext()) {
-                                it3.next().mo4519b();
+                                it3.next().onSyncError();
                             }
                         }
                     } else {
-                        Iterator<InterfaceC1815a> it4 = this.f5752f.iterator();
+                        Iterator<OnSyncListener> it4 = this.f5752f.iterator();
                         while (it4.hasNext()) {
-                            it4.next().mo4520a();
+                            it4.next().onSyncComplete();
                         }
                     }
                 } else {
-                    Iterator<InterfaceC1815a> it5 = this.f5752f.iterator();
+                    Iterator<OnSyncListener> it5 = this.f5752f.iterator();
                     while (it5.hasNext()) {
-                        it5.next().mo4519b();
+                        it5.next().onSyncError();
                     }
                 }
             }
@@ -324,8 +324,8 @@ class FavoriteServerManager {
     }
 
     /* renamed from: a */
-    private List<MediaItem> m4538a(List<Long> list) throws Exception {
-        OnlineMediaItemsResult m8531f = OnlineMediaItemAPI.m8867a(list).execute();
+    private List<MediaItem> fetchOnlineMediaItems(List<Long> list) throws Exception {
+        OnlineMediaItemsResult m8531f = OnlineMediaItemAPI.getDownloadSongs(list).execute();
         if (m8531f == null || 1 != m8531f.getCode() || m8531f.getDataList() == null || m8531f.getDataList().size() <= 0) {
             return null;
         }
@@ -333,22 +333,22 @@ class FavoriteServerManager {
         Iterator<OnlineMediaItem> it = m8531f.getDataList().iterator();
         while (it.hasNext()) {
             OnlineMediaItem next = it.next();
-            MediaItem m4716a = MediaItemUtils.m4716a(next);
-            MediaItemUtils.m4714a(m4716a, OnlineMediaItemUtils.m4690a(next));
-            arrayList.add(m4716a);
-            String localDataSource = m4716a.getLocalDataSource();
+            MediaItem fromOnlineMediaItem = MediaItemUtils.fromOnlineMediaItem(next);
+            MediaItemUtils.updateLocalPath(fromOnlineMediaItem, OnlineMediaItemUtils.findLocalDownloadedFile(next));
+            arrayList.add(fromOnlineMediaItem);
+            String localDataSource = fromOnlineMediaItem.getLocalDataSource();
             if (!StringUtils.isEmpty(localDataSource)) {
-                MediaItem m4712a = MediaItemUtils.m4712a(localDataSource);
-                m4712a.setGroupID(MediaStorage.GROUP_ID_ALL_LOCAL);
-                m4712a.setSongID(Long.valueOf(next.getSongId()));
-                MediaStorage.updateMediaItem(BaseApplication.getApplication(), m4712a);
+                MediaItem fromLocalFile = MediaItemUtils.fromLocalFile(localDataSource);
+                fromLocalFile.setGroupID(MediaStorage.GROUP_ID_ALL_LOCAL);
+                fromLocalFile.setSongID(Long.valueOf(next.getSongId()));
+                MediaStorage.updateMediaItem(BaseApplication.getApplication(), fromLocalFile);
             }
         }
         return arrayList;
     }
 
     /* renamed from: b */
-    private List<Long> m4532b(List<Long> list) {
+    private List<Long> filterValidSongIds(List<Long> list) {
         if (list != null && !list.isEmpty()) {
             int size = list.size();
             for (int i = 1; i < size; i++) {
@@ -359,26 +359,26 @@ class FavoriteServerManager {
     }
 
     /* renamed from: a */
-    public void m4541a(InterfaceC1815a interfaceC1815a) {
+    public void addPushListener(OnSyncListener interfaceC1815a) {
         if (!this.f5751e.contains(interfaceC1815a)) {
             this.f5751e.add(interfaceC1815a);
         }
     }
 
     /* renamed from: b */
-    public void m4534b(InterfaceC1815a interfaceC1815a) {
+    public void removePushListener(OnSyncListener interfaceC1815a) {
         this.f5751e.remove(interfaceC1815a);
     }
 
     /* renamed from: c */
-    public void m4530c(InterfaceC1815a interfaceC1815a) {
+    public void addPullListener(OnSyncListener interfaceC1815a) {
         if (!this.f5752f.contains(interfaceC1815a)) {
             this.f5752f.add(interfaceC1815a);
         }
     }
 
     /* renamed from: d */
-    public void m4528d(InterfaceC1815a interfaceC1815a) {
+    public void removePullListener(OnSyncListener interfaceC1815a) {
         this.f5752f.remove(interfaceC1815a);
     }
 }

@@ -27,13 +27,13 @@ public class NoCopyrightDialog extends ListDialog<ActionItem> {
     public NoCopyrightDialog(Context context, List<ActionItem> list, MediaItem mediaItem) {
         super(context, (ActionItem[]) list.toArray(new ActionItem[0]), (int) R.string.cancel, (OnClickListener<? extends ListDialog>) null);
         setTitle(mediaItem.getTitle());
-        if (!ListUtils.m4718a(list)) {
+        if (!ListUtils.isEmpty(list)) {
             this.f3972a.setText(R.string.search_notification_no_copyright);
             m6811b(context);
         } else {
             this.f3972a.setText(R.string.search_notification_no_resource);
         }
-        m7254b(R.string.cancel, new OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.k.1
+        setMiddleButton(R.string.cancel, new OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.k.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a */
             public void onClick(Object obj) {
@@ -44,7 +44,7 @@ public class NoCopyrightDialog extends ListDialog<ActionItem> {
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog
     /* renamed from: d */
-    protected View mo6810d() {
+    protected View createNotificationView() {
         View inflate = getLayoutInflater().inflate(R.layout.dialog_copyright_notification_title, (ViewGroup) null);
         this.f3972a = (TextView) inflate.findViewById(R.id.tv_dialog_notification);
         this.f3973b = (TextView) inflate.findViewById(R.id.unicom_flow_message);

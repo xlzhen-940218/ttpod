@@ -71,11 +71,11 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
         setContentView(R.layout.cmmusic_sound_content_activity);
         setTitle(R.string.cailing);
         initActionBar();
-        final String m2905bx = Preferences.m2905bx();
+        final String getLastCmmusicInitSuccessImsi = Preferences.getLastCmmusicInitSuccessImsi();
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenContentActivity.1
             @Override // java.lang.Runnable
             public void run() {
-                /*if (!StringUtils.m8344a(m2905bx, EnvironmentUtils.C0604c.m8481b())) {
+                /*if (!StringUtils.m8344a(getLastCmmusicInitSuccessImsi, EnvironmentUtils.C0604c.m8481b())) {
                     Hashtable<String, String> m10389a = InitCmmInterface.m10389a(ListenContentActivity.this.getApplicationContext());
                     if (!ListenContentActivity.this.isFinishing()) {
                         Message message = new Message();
@@ -119,7 +119,7 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
                 try {
                     Thread.sleep(10000L);
                     if (UserSelectListenQuery.m7315b()) {
-                        Preferences.m2820v(EnvironmentUtils.DeviceConfig.getSubscriberId());
+                        Preferences.setLastCmmusicInitSuccessImsi(EnvironmentUtils.DeviceConfig.getSubscriberId());
                     }
                 } catch (Exception e) {
                     e.printStackTrace();

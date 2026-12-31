@@ -89,8 +89,8 @@ public class AlbumSearchFragment extends BaseSearchFragment {
                     this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
                 } else {
                     int allPage = albumItemsResult.getAllPage();
-                    this.mPager.m4665b(allPage);
-                    if (this.mPager.m4669a() > 1) {
+                    this.mPager.setTotalPages(allPage);
+                    if (this.mPager.getCurrentPage() > 1) {
                         this.mAlbumItemList.addAll(albumItemsResult.getDataList());
                         this.mAdapter.notifyDataSetChanged();
                         this.mFooterView.m1873c();
@@ -122,7 +122,7 @@ public class AlbumSearchFragment extends BaseSearchFragment {
     public void searchAlbum(String str) {
         if (!StringUtils.isEmpty(str)) {
             this.mPager = new Pager();
-            this.mPager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+            this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
             this.mStateView.setState(StateView.EnumC2248b.LOADING);
             search(str, 1, 10);
         }
@@ -173,9 +173,9 @@ public class AlbumSearchFragment extends BaseSearchFragment {
             ImageCacheUtils.displayImage(c1715b.f5469b, albumItem.getPic200(), DisplayUtils.dp2px(50), DisplayUtils.dp2px(50), (int) R.drawable.img_album_list_item_cover_default);
             c1715b.f5470c.setText(albumItem.getName());
             c1715b.f5471d.setText(albumItem.getSingerName() + " " + albumItem.getPublishTime());
-            ThemeManager.m3269a(c1715b.f5470c, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.m3269a(c1715b.f5471d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.m3269a(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+            ThemeManager.applyTheme(c1715b.f5470c, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(c1715b.f5471d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
             return view;
         }
     }

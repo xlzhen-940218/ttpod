@@ -20,7 +20,7 @@ public class CallStateReceiver extends BroadcastReceiver {
     private PhoneStateListener f6077b;
 
     /* renamed from: a */
-    public static IntentFilter m4130a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.NEW_OUTGOING_CALL");
         intentFilter.addAction("android.intent.action.PHONE_STATE");
@@ -58,11 +58,11 @@ public class CallStateReceiver extends BroadcastReceiver {
         if (this.f6077b != null) {
             this.f6077b.onCallStateChanged(callState, stringExtra);
         }
-        m4129a(callState);
+        reportPhoneState(callState);
     }
 
     /* renamed from: a */
-    private void m4129a(int i) {
+    private void reportPhoneState(int i) {
         //new //SSystemEvent("SYS_PHONE_STATE", String.valueOf(i)).append("process_id", Integer.valueOf(Process.myPid())).post();
     }
 }

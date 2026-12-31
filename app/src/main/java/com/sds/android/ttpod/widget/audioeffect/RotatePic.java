@@ -107,8 +107,8 @@ public class RotatePic extends View {
         BitmapUtils c1780b = new BitmapUtils();
         c1780b.setNewSDK(false);
         Resources resources = getResources();
-        setBackground(c1780b.m4790a(resources, this.f8222d));
-        this.f8224g = c1780b.m4790a(resources, this.f8222d);
+        setBackground(c1780b.decodeResource(resources, this.f8222d));
+        this.f8224g = c1780b.decodeResource(resources, this.f8222d);
         this.f8225h = new Paint();
         this.f8225h.setAntiAlias(true);
         this.f8225h.setStyle(Paint.Style.STROKE);

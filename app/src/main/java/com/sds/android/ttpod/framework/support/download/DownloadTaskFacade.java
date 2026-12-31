@@ -38,19 +38,19 @@ import java.util.concurrent.TimeUnit;
 public final class DownloadTaskFacade {
 
     /* renamed from: c */
-    private static ManagerWrapper f7145c;
+    private static ManagerWrapper managerWrapper;
 
     /* renamed from: a */
-    private final Map<String, C2067a> f7146a = new ConcurrentHashMap();
+    private final Map<String, DownloadGroupQueue> downloadQueues = new ConcurrentHashMap();
 
     /* renamed from: b */
-    private SqliteDbWrapper f7147b;
+    private SqliteDbWrapper sqliteDbWrapper;
 
     /* renamed from: d */
 
 
     public DownloadTaskFacade(SqliteDbWrapper sqliteDbWrapper, ManagerWrapper managerWrapper) {
-        this.f7146a.put("download_normal", new C2067a(1, new Task.TaskCallback() { // from class: com.sds.android.ttpod.framework.support.download.a.1
+        this.downloadQueues.put("download_normal", new DownloadGroupQueue(1, new Task.TaskCallback() { // from class: com.sds.android.ttpod.framework.support.download.a.1
             @Override // com.sds.android.sdk.core.download.Task.AbstractC0578a
             /* renamed from: a */
             public void connecting(TaskInfo taskInfo) {
@@ -60,7 +60,7 @@ public final class DownloadTaskFacade {
             @Override // com.sds.android.sdk.core.download.Task.AbstractC0578a
             /* renamed from: b */
             public void start(TaskInfo taskInfo) {
-                DownloadTaskFacade.this.m2423b(taskInfo);
+                DownloadTaskFacade.this.onStarted(taskInfo);
             }
 
             @Override // com.sds.android.sdk.core.download.Task.AbstractC0578a
@@ -75,14 +75,13 @@ public final class DownloadTaskFacade {
                 DownloadTaskFacade.this.onError(taskInfo, errorCodeType);
             }
 
-            @Override // com.sds.android.sdk.core.download.Task.AbstractC0578a
-            /* renamed from: b */
-            public void mo2409b(TaskInfo taskInfo, Task.ErrorCodeType errorCodeType) {
-                //DownloadTaskFacade.this.m2422b(taskInfo, enumC0579b);
+            @Override
+            public void retryError(TaskInfo taskInfo, Task.ErrorCodeType errorCodeType) {
+                //DownloadTaskFacade.this.m2422b(taskInfo, errorCodeType);
             }
         }, sqliteDbWrapper));
-        this.f7147b = sqliteDbWrapper;
-        f7145c = managerWrapper;
+        this.sqliteDbWrapper = sqliteDbWrapper;
+        managerWrapper = managerWrapper;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -90,28 +89,28 @@ public final class DownloadTaskFacade {
     public void onConnecting(TaskInfo taskInfo) {
         LogUtils.debug("DownloadTaskFacade", taskInfo.getSavePath() + " onConnecting");
         DownloadTaskInfo downloadTaskInfo = (DownloadTaskInfo) taskInfo;
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (c2067a != null && c2067a.m2401c(downloadTaskInfo)) {
-            DownloadTaskInfo m2400d = c2067a.m2400d(downloadTaskInfo);
-            m2400d.setState(taskInfo.getState());
-            m2400d.setConnectTimeStamp(Long.valueOf(System.nanoTime()));
-            m2434a(m2400d, (Task.ErrorCodeType) null);
-            //m2427a("connection", m2400d);
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (c2067a != null && c2067a.containsTask(downloadTaskInfo)) {
+            DownloadTaskInfo getTask = c2067a.getTask(downloadTaskInfo);
+            getTask.setState(taskInfo.getState());
+            getTask.setConnectTimeStamp(Long.valueOf(System.nanoTime()));
+            broadcastTaskStateChanged(getTask, (Task.ErrorCodeType) null);
+            //m2427a("connection", getTask);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m2423b(TaskInfo taskInfo) {
+    public void onStarted(TaskInfo taskInfo) {
         LogUtils.debug("DownloadTaskFacade", taskInfo.getSavePath() + " onStarted");
         DownloadTaskInfo downloadTaskInfo = (DownloadTaskInfo) taskInfo;
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (c2067a != null && c2067a.m2401c(downloadTaskInfo)) {
-            DownloadTaskInfo m2400d = c2067a.m2400d(downloadTaskInfo);
-            m2400d.setRespondTime(Long.valueOf(System.nanoTime() - m2400d.getConnectTimeStamp().longValue()));
-            m2400d.setState(taskInfo.getState());
-            m2434a(m2400d, (Task.ErrorCodeType) null);
-            //m2427a("start_download", m2400d);
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (c2067a != null && c2067a.containsTask(downloadTaskInfo)) {
+            DownloadTaskInfo getTask = c2067a.getTask(downloadTaskInfo);
+            getTask.setRespondTime(Long.valueOf(System.nanoTime() - getTask.getConnectTimeStamp().longValue()));
+            getTask.setState(taskInfo.getState());
+            broadcastTaskStateChanged(getTask, (Task.ErrorCodeType) null);
+            //m2427a("start_download", getTask);
         }
     }
 
@@ -121,45 +120,45 @@ public final class DownloadTaskFacade {
         MediaItem mediaItem;
         LogUtils.debug("DownloadTaskFacade", taskInfo.getSavePath() + " onFinished");
         DownloadTaskInfo downloadTaskInfo = (DownloadTaskInfo) taskInfo;
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (c2067a != null && c2067a.m2401c(downloadTaskInfo)) {
-            DownloadTaskInfo m2400d = c2067a.m2400d(downloadTaskInfo);
-            m2400d.setState(taskInfo.getState());
-            m2400d.setDownloadTime(Long.valueOf(m2400d.getDownloadTime().longValue() + (System.nanoTime() - m2400d.getConnectTimeStamp().longValue())));
-            m2400d.setCompleteTime(Long.valueOf(System.currentTimeMillis()));
-            if (m2400d.getStatisticRequest()) {
-                m2400d.setResponseCode(m2400d.getResponseCode());
-                m2400d.statisticConnectFailedIPs(m2400d.getStatisticConnectFailedIP());
-                m2400d.setConnectedIP(m2400d.getConnectedIP());
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (c2067a != null && c2067a.containsTask(downloadTaskInfo)) {
+            DownloadTaskInfo getTask = c2067a.getTask(downloadTaskInfo);
+            getTask.setState(taskInfo.getState());
+            getTask.setDownloadTime(Long.valueOf(getTask.getDownloadTime().longValue() + (System.nanoTime() - getTask.getConnectTimeStamp().longValue())));
+            getTask.setCompleteTime(Long.valueOf(System.currentTimeMillis()));
+            if (getTask.getStatisticRequest()) {
+                getTask.setResponseCode(getTask.getResponseCode());
+                getTask.statisticConnectFailedIPs(getTask.getStatisticConnectFailedIP());
+                getTask.setConnectedIP(getTask.getConnectedIP());
             }
-            if (m2400d.resumeBrokenTransferSupported()) {
-                SqliteDb.m3121a(m2400d, new DownloadTaskInfo(m2400d.getSavePath()));
-                if (DownloadTaskInfo.TYPE_AUDIO.equals(m2400d.getType()) && (mediaItem = MediaItemUtils.m4712a(m2400d.getSavePath())) != null) {
-                    mediaItem.setSongID(m2400d.getFileId());
-                    m2429a(mediaItem);
-                    if (StringUtils.equals(MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.getLocalGroupId()) || StringUtils.equals(DownloadUtils.m4762a(m2400d), Preferences.getLocalGroupId())) {
-                        Player.getInstance().m2624a(Preferences.getLocalGroupId(), (String) null);
+            if (getTask.resumeBrokenTransferSupported()) {
+                SqliteDb.update(getTask, new DownloadTaskInfo(getTask.getSavePath()));
+                if (DownloadTaskInfo.TYPE_AUDIO.equals(getTask.getType()) && (mediaItem = MediaItemUtils.fromLocalFile(getTask.getSavePath())) != null) {
+                    mediaItem.setSongID(getTask.getFileId());
+                    saveDownloadedMediaToStore(mediaItem);
+                    if (StringUtils.equals(MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.getLocalGroupId()) || StringUtils.equals(DownloadUtils.getDownloadTaskKey(getTask), Preferences.getLocalGroupId())) {
+                        Player.getInstance().playMedia(Preferences.getLocalGroupId(), (String) null);
                     }
                 }
             }
-            m2433a(m2400d, false);
-            //m2427a("finish", m2400d);
-            c2067a.m2406a(m2400d);
-            if (c2067a.m2405a(m2400d.getGroupId()) == null) {
-                this.f7146a.remove(m2400d.getGroupId());
+            reportDownloadEvent(getTask, false);
+            //m2427a("finish", getTask);
+            c2067a.addOrUpdateTask(getTask);
+            if (c2067a.getGroupTasks(getTask.getGroupId()) == null) {
+                this.downloadQueues.remove(getTask.getGroupId());
             }
-            m2434a(m2400d, (Task.ErrorCodeType) null);
+            broadcastTaskStateChanged(getTask, (Task.ErrorCodeType) null);
         }
     }
 
     /* renamed from: a */
-    private void m2429a(MediaItem mediaItem) {
+    private void saveDownloadedMediaToStore(MediaItem mediaItem) {
         MediaItem queryMediaItemBySongID;
         if (!MediaStorage.isGroupExisted(BaseApplication.getApplication(), MediaStorage.GROUP_ID_DOWNLOAD)) {
             MediaStorage.insertGroup(BaseApplication.getApplication(), MediaStorage.GROUP_NAME_DOWNLOADED_SONG, MediaStorage.GROUP_ID_DOWNLOAD, GroupType.CUSTOM_LOCAL);
         }
-        if (Preferences.m2954aq() != null && (queryMediaItemBySongID = MediaStorage.queryMediaItemBySongID(BaseApplication.getApplication(), MediaStorage.buildOnlineFavGroupID(), mediaItem.getSongID())) != null) {
-            MediaItemUtils.m4714a(queryMediaItemBySongID, mediaItem.getLocalDataSource());
+        if (Preferences.getUserInfo() != null && (queryMediaItemBySongID = MediaStorage.queryMediaItemBySongID(BaseApplication.getApplication(), MediaStorage.buildOnlineFavGroupID(), mediaItem.getSongID())) != null) {
+            MediaItemUtils.updateLocalPath(queryMediaItemBySongID, mediaItem.getLocalDataSource());
             MediaStorage.updateMediaItem(BaseApplication.getApplication(), queryMediaItemBySongID);
         }
         MediaStorage.deleteMediaItem(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, mediaItem.getID());
@@ -182,19 +181,19 @@ public final class DownloadTaskFacade {
             downloadTaskInfo.setConnectedIP(downloadTaskInfo.getConnectedIP());
         }
         if (enumC0579b != Task.ErrorCodeType.URL_REQUEST_FAILED || downloadTaskInfo.isUrlUpdated()) {
-            m2433a(downloadTaskInfo, false);
+            reportDownloadEvent(downloadTaskInfo, false);
         }
         if (downloadTaskInfo.resumeBrokenTransferSupported()) {
-            SqliteDb.m3121a(downloadTaskInfo, new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
+            SqliteDb.update(downloadTaskInfo, new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
         }
-        if (this.f7146a.containsKey(downloadTaskInfo.getGroupId())) {
-            C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-            c2067a.m2406a(downloadTaskInfo);
-            if (c2067a.m2405a(downloadTaskInfo.getGroupId()) == null) {
-                this.f7146a.remove(downloadTaskInfo.getGroupId());
+        if (this.downloadQueues.containsKey(downloadTaskInfo.getGroupId())) {
+            DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+            c2067a.addOrUpdateTask(downloadTaskInfo);
+            if (c2067a.getGroupTasks(downloadTaskInfo.getGroupId()) == null) {
+                this.downloadQueues.remove(downloadTaskInfo.getGroupId());
             }
         }
-        m2434a(downloadTaskInfo, enumC0579b);
+        broadcastTaskStateChanged(downloadTaskInfo, enumC0579b);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -205,58 +204,58 @@ public final class DownloadTaskFacade {
  
 
     /* renamed from: a */
-    public void m2439a() {
+    public void init() {
         int i = 0;
-        Iterator<C2067a> it = this.f7146a.values().iterator();
+        Iterator<DownloadGroupQueue> it = this.downloadQueues.values().iterator();
         while (true) {
             int i2 = i;
             if (it.hasNext()) {
-                i = it.next().m2402c() + i2;
+                i = it.next().getMaxConcurrentCount() + i2;
             } else {
-                this.f7147b.m3115a(BaseApplication.getApplication());
-                C2067a.m2407a(i2);
+                this.sqliteDbWrapper.init(BaseApplication.getApplication());
+                DownloadGroupQueue.m2407a(i2);
                 return;
             }
         }
     }
 
     /* renamed from: b */
-    public void m2424b() {
-        for (C2067a c2067a : this.f7146a.values()) {
-            m2432a(c2067a);
+    public void stopAll() {
+        for (DownloadGroupQueue c2067a : this.downloadQueues.values()) {
+            loadPendingTasks(c2067a);
         }
-        this.f7146a.clear();
-        C2067a.m2408a();
+        this.downloadQueues.clear();
+        DownloadGroupQueue.m2408a();
     }
 
     /* renamed from: a */
-    private void m2432a(C2067a c2067a) {
-        List<DownloadTaskInfo> m3118b;
-        for (DownloadTaskInfo downloadTaskInfo : c2067a.m2404b()) {
-            m2412e(downloadTaskInfo);
-            if (!downloadTaskInfo.resumeBrokenTransferSupported() && ((m3118b = SqliteDb.m3118b(new DownloadTaskInfo(downloadTaskInfo.getSavePath()))) == null || m3118b.isEmpty())) {
+    private void loadPendingTasks(DownloadGroupQueue c2067a) {
+        List<DownloadTaskInfo> query;
+        for (DownloadTaskInfo downloadTaskInfo : c2067a.getAllTasks()) {
+            validateTaskInfo(downloadTaskInfo);
+            if (!downloadTaskInfo.resumeBrokenTransferSupported() && ((query = SqliteDb.query(new DownloadTaskInfo(downloadTaskInfo.getSavePath()))) == null || query.isEmpty())) {
                 FileUtils.exists(downloadTaskInfo.getSavePath() + ".tmp");
             }
         }
     }
 
     /* renamed from: e */
-    private void m2412e(DownloadTaskInfo downloadTaskInfo) {
-        m2426a(downloadTaskInfo == null, "taskInfo is null!");
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (c2067a != null && c2067a.m2401c(downloadTaskInfo)) {
+    private void validateTaskInfo(DownloadTaskInfo downloadTaskInfo) {
+        assertCondition(downloadTaskInfo == null, "taskInfo is null!");
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (c2067a != null && c2067a.containsTask(downloadTaskInfo)) {
             //m2427a("cancel", downloadTaskInfo);
             downloadTaskInfo.setDownloadTime(Long.valueOf((downloadTaskInfo.getConnectTimeStamp() == null ? 0L : System.nanoTime() - downloadTaskInfo.getConnectTimeStamp().longValue()) + downloadTaskInfo.getDownloadTime().longValue()));
             downloadTaskInfo.setState(3);
-            c2067a.m2406a(downloadTaskInfo);
-            if (c2067a.m2405a(downloadTaskInfo.getGroupId()) == null) {
-                this.f7146a.remove(downloadTaskInfo.getGroupId());
+            c2067a.addOrUpdateTask(downloadTaskInfo);
+            if (c2067a.getGroupTasks(downloadTaskInfo.getGroupId()) == null) {
+                this.downloadQueues.remove(downloadTaskInfo.getGroupId());
             }
         }
     }
 
     /* renamed from: a */
-    private static void m2434a(DownloadTaskInfo downloadTaskInfo, Task.ErrorCodeType enumC0579b) {
+    private static void broadcastTaskStateChanged(DownloadTaskInfo downloadTaskInfo, Task.ErrorCodeType enumC0579b) {
         Intent intent = new Intent(Action.DOWNLOAD_TASK_STATE_CHANGED);
         intent.putExtra("download_task", downloadTaskInfo);
         if (enumC0579b != null) {
@@ -266,122 +265,122 @@ public final class DownloadTaskFacade {
     }
 
     /* renamed from: a */
-    private static void m2426a(boolean z, String str) {
+    private static void assertCondition(boolean z, String str) {
         if (EnvironmentUtils.AppConfig.getTestMode() && z) {
             throw new IllegalArgumentException(str);
         }
     }
 
     /* renamed from: a */
-    public void m2435a(DownloadTaskInfo downloadTaskInfo) {
+    public void addDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         LogUtils.debug("DownloadTaskFacade", "addDownloadTask");
-        C2067a c2067a = this.f7146a.get("download_normal");
-        if (!c2067a.m2401c(downloadTaskInfo)) {
-            if (!this.f7146a.containsKey(downloadTaskInfo.getGroupId())) {
-                this.f7146a.put(downloadTaskInfo.getGroupId(), c2067a);
+        DownloadGroupQueue c2067a = this.downloadQueues.get("download_normal");
+        if (!c2067a.containsTask(downloadTaskInfo)) {
+            if (!this.downloadQueues.containsKey(downloadTaskInfo.getGroupId())) {
+                this.downloadQueues.put(downloadTaskInfo.getGroupId(), c2067a);
             }
             //m2427a("start", downloadTaskInfo);
             if (downloadTaskInfo.resumeBrokenTransferSupported()) {
-                if (this.f7147b.m3112b(new DownloadTaskInfo(downloadTaskInfo.getSavePath())).isEmpty()) {
-                    this.f7147b.m3114a(downloadTaskInfo);
+                if (this.sqliteDbWrapper.query(new DownloadTaskInfo(downloadTaskInfo.getSavePath())).isEmpty()) {
+                    this.sqliteDbWrapper.insert(downloadTaskInfo);
                 } else {
-                    this.f7147b.m3113a(downloadTaskInfo, new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
+                    this.sqliteDbWrapper.update(downloadTaskInfo, new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
                 }
             }
-            c2067a.m2403b(downloadTaskInfo);
+            c2067a.removeTask(downloadTaskInfo);
         }
     }
 
     /* renamed from: b */
-    public DownloadTaskInfo m2421b(DownloadTaskInfo downloadTaskInfo) {
+    public DownloadTaskInfo cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         LogUtils.debug("DownloadTaskFacade", "cancelDownloadTask");
-        DownloadTaskInfo m2411f = m2411f(downloadTaskInfo);
-        if (m2411f != null) {
-            m2412e(m2411f);
+        DownloadTaskInfo findExistingTask = findExistingTask(downloadTaskInfo);
+        if (findExistingTask != null) {
+            validateTaskInfo(findExistingTask);
         }
-        return m2411f;
+        return findExistingTask;
     }
 
     /* renamed from: c */
-    public DownloadTaskInfo m2415c(DownloadTaskInfo downloadTaskInfo) {
+    public DownloadTaskInfo removeDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         LogUtils.debug("DownloadTaskFacade", "removeDownloadTask");
-        m2426a(downloadTaskInfo == null, "remoteTaskInfo is null!");
-        DownloadTaskInfo m2411f = m2411f(downloadTaskInfo);
-        if (m2411f != null) {
-            m2412e(m2411f);
+        assertCondition(downloadTaskInfo == null, "remoteTaskInfo is null!");
+        DownloadTaskInfo findExistingTask = findExistingTask(downloadTaskInfo);
+        if (findExistingTask != null) {
+            validateTaskInfo(findExistingTask);
         }
-        List<DownloadTaskInfo> m3112b = this.f7147b.m3112b(new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
-        if (downloadTaskInfo.resumeBrokenTransferSupported() && m3112b != null && !m3112b.isEmpty()) {
-            DownloadTaskInfo downloadTaskInfo2 = m3112b.get(0);
-            this.f7147b.m3111c(new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
+        List<DownloadTaskInfo> query = this.sqliteDbWrapper.query(new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
+        if (downloadTaskInfo.resumeBrokenTransferSupported() && query != null && !query.isEmpty()) {
+            DownloadTaskInfo downloadTaskInfo2 = query.get(0);
+            this.sqliteDbWrapper.delete(new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
             downloadTaskInfo2.setDownloadTime(Long.valueOf((downloadTaskInfo2.getConnectTimeStamp() == null ? 0L : System.nanoTime() - downloadTaskInfo2.getConnectTimeStamp().longValue()) + downloadTaskInfo2.getDownloadTime().longValue()));
-            m2433a(downloadTaskInfo2, true);
+            reportDownloadEvent(downloadTaskInfo2, true);
             //m2427a("remove", downloadTaskInfo2);
         }
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (m3112b == null || m3112b.isEmpty() || c2067a == null || c2067a.m2400d(downloadTaskInfo) == null) {
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (query == null || query.isEmpty() || c2067a == null || c2067a.getTask(downloadTaskInfo) == null) {
             FileUtils.exists(downloadTaskInfo.getSavePath() + ".tmp");
         }
-        return m2411f != null ? m2411f : downloadTaskInfo;
+        return findExistingTask != null ? findExistingTask : downloadTaskInfo;
     }
 
     /* renamed from: f */
-    private DownloadTaskInfo m2411f(DownloadTaskInfo downloadTaskInfo) {
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (c2067a == null || !c2067a.m2401c(downloadTaskInfo)) {
+    private DownloadTaskInfo findExistingTask(DownloadTaskInfo downloadTaskInfo) {
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (c2067a == null || !c2067a.containsTask(downloadTaskInfo)) {
             return null;
         }
-        return c2067a.m2400d(downloadTaskInfo);
+        return c2067a.getTask(downloadTaskInfo);
     }
 
     /* renamed from: a */
-    public void m2428a(String str) {
-        Map<String, DownloadTaskInfo> m2405a;
+    public void resumeDownloadGroup(String str) {
+        Map<String, DownloadTaskInfo> getGroupTasks;
         LogUtils.debug("DownloadTaskFacade", "removeDownloadList.....");
-        if (this.f7146a.containsKey(str) && (m2405a = this.f7146a.get(str).m2405a(str)) != null) {
-            Object[] array = m2405a.values().toArray();
+        if (this.downloadQueues.containsKey(str) && (getGroupTasks = this.downloadQueues.get(str).getGroupTasks(str)) != null) {
+            Object[] array = getGroupTasks.values().toArray();
             for (int length = array.length - 1; length >= 0; length--) {
-                m2415c((DownloadTaskInfo) array[length]);
+                removeDownloadTask((DownloadTaskInfo) array[length]);
             }
         }
     }
 
     /* renamed from: b */
-    public void m2418b(String str) {
-        Map<String, DownloadTaskInfo> m2405a;
+    public void pauseDownloadGroup(String str) {
+        Map<String, DownloadTaskInfo> getGroupTasks;
         LogUtils.debug("DownloadTaskFacade", "cancelDownloadList.....");
-        if (this.f7146a.containsKey(str) && (m2405a = this.f7146a.get(str).m2405a(str)) != null) {
-            Object[] array = m2405a.values().toArray();
+        if (this.downloadQueues.containsKey(str) && (getGroupTasks = this.downloadQueues.get(str).getGroupTasks(str)) != null) {
+            Object[] array = getGroupTasks.values().toArray();
             for (int length = array.length - 1; length >= 0; length--) {
-                m2421b((DownloadTaskInfo) array[length]);
+                cancelDownloadTask((DownloadTaskInfo) array[length]);
             }
         }
     }
 
     /* renamed from: d */
-    public int m2413d(DownloadTaskInfo downloadTaskInfo) {
-        DownloadTaskInfo m2400d;
-        C2067a c2067a = this.f7146a.get(downloadTaskInfo.getGroupId());
-        if (c2067a == null || (m2400d = c2067a.m2400d(downloadTaskInfo)) == null) {
+    public int getDownloadTaskProgress(DownloadTaskInfo downloadTaskInfo) {
+        DownloadTaskInfo getTask;
+        DownloadGroupQueue c2067a = this.downloadQueues.get(downloadTaskInfo.getGroupId());
+        if (c2067a == null || (getTask = c2067a.getTask(downloadTaskInfo)) == null) {
             return 0;
         }
-        return m2400d.getDownloadLength();
+        return getTask.getDownloadLength();
     }
 
     /* renamed from: a */
-    public List<DownloadTaskInfo> m2425a(int[] iArr) {
+    public List<DownloadTaskInfo> getDownloadTaskListByTypes(int[] iArr) {
         LogUtils.debug("DownloadTaskFacade", "getDownloadTaskListByTypes...");
         ArrayList arrayList = new ArrayList();
         for (int i : iArr) {
-            arrayList.addAll(m2438a(i));
+            arrayList.addAll(getDownloadTaskListByType(i));
         }
         return arrayList;
     }
 
     /* renamed from: a */
-    private List<DownloadTaskInfo> m2438a(int i) {
+    private List<DownloadTaskInfo> getDownloadTaskListByType(int i) {
         ArrayList arrayList = new ArrayList();
-        Iterator<DownloadTaskInfo> it = this.f7146a.get("download_normal").m2404b().iterator();
+        Iterator<DownloadTaskInfo> it = this.downloadQueues.get("download_normal").getAllTasks().iterator();
         while (it.hasNext()) {
             DownloadTaskInfo next = it.next();
             if (i == next.getType().intValue()) {
@@ -395,10 +394,10 @@ public final class DownloadTaskFacade {
     /* compiled from: DownloadTaskFacade.java */
     /* renamed from: com.sds.android.ttpod.framework.support.download.a$a */
     /* loaded from: classes.dex */
-    public static class C2067a {
+    public static class DownloadGroupQueue {
 
         /* renamed from: a */
-        private int f7150a;
+        private int maxConcurrentCount;
 
         /* renamed from: c */
         private Task.TaskCallback taskCallback;
@@ -407,10 +406,10 @@ public final class DownloadTaskFacade {
         private SqliteDbWrapper sqliteDbWrapper;
 
         /* renamed from: e */
-        private final LinkedHashMap<String, LinkedHashMap<String, DownloadTaskInfo>> f7154e = new LinkedHashMap<>();
+        private final LinkedHashMap<String, LinkedHashMap<String, DownloadTaskInfo>> groupTaskMap = new LinkedHashMap<>();
 
         /* renamed from: b */
-        private int f7151b = 0;
+        private int runningCount = 0;
 
         /* renamed from: a */
         static void m2407a(int i) {
@@ -426,92 +425,92 @@ public final class DownloadTaskFacade {
             }
         }
 
-        public C2067a(int i, Task.TaskCallback abstractC0578a, SqliteDbWrapper sqliteDbWrapper) {
+        public DownloadGroupQueue(int i, Task.TaskCallback abstractC0578a, SqliteDbWrapper sqliteDbWrapper) {
             this.taskCallback = abstractC0578a;
-            this.f7150a = i;
+            this.maxConcurrentCount = i;
             this.sqliteDbWrapper = sqliteDbWrapper;
         }
 
         /* renamed from: a */
-        public synchronized void m2406a(DownloadTaskInfo downloadTaskInfo) {
+        public synchronized void addOrUpdateTask(DownloadTaskInfo downloadTaskInfo) {
             DownloadTaskInfo downloadTaskInfo2;
             String groupId = downloadTaskInfo.getGroupId();
-            if (groupId != null && this.f7154e.get(groupId) != null && (downloadTaskInfo2 = this.f7154e.get(groupId).get(downloadTaskInfo.getSavePath())) != null) {
+            if (groupId != null && this.groupTaskMap.get(groupId) != null && (downloadTaskInfo2 = this.groupTaskMap.get(groupId).get(downloadTaskInfo.getSavePath())) != null) {
                 if (downloadTaskInfo.getState().intValue() == 3) {
                     Manager.getInstance().closeTaskInfo("download_manger", downloadTaskInfo);
                 }
-                this.f7154e.get(groupId).remove(downloadTaskInfo.getSavePath());
+                this.groupTaskMap.get(groupId).remove(downloadTaskInfo.getSavePath());
                 if (downloadTaskInfo2.resumeBrokenTransferSupported()) {
                     downloadTaskInfo.setDownloadLength(downloadTaskInfo2.getDownloadLength());
-                    this.sqliteDbWrapper.m3113a(downloadTaskInfo, new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
+                    this.sqliteDbWrapper.update(downloadTaskInfo, new DownloadTaskInfo(downloadTaskInfo.getSavePath()));
                 }
-                if (this.f7154e.get(groupId).isEmpty()) {
-                    this.f7154e.remove(groupId);
+                if (this.groupTaskMap.get(groupId).isEmpty()) {
+                    this.groupTaskMap.remove(groupId);
                 }
             }
-            if (this.f7151b >= 1) {
-                this.f7151b--;
-                ArrayList<DownloadTaskInfo> m2404b = m2404b();
-                if (m2404b.size() >= this.f7150a && this.f7151b < this.f7150a) {
-                    m2403b(m2404b.get(this.f7151b));
+            if (this.runningCount >= 1) {
+                this.runningCount--;
+                ArrayList<DownloadTaskInfo> getAllTasks = getAllTasks();
+                if (getAllTasks.size() >= this.maxConcurrentCount && this.runningCount < this.maxConcurrentCount) {
+                    removeTask(getAllTasks.get(this.runningCount));
                 }
             }
         }
 
         /* renamed from: b */
-        public synchronized void m2403b(DownloadTaskInfo downloadTaskInfo) {
+        public synchronized void removeTask(DownloadTaskInfo downloadTaskInfo) {
             String groupId = downloadTaskInfo.getGroupId();
-            if (!this.f7154e.containsKey(groupId)) {
-                this.f7154e.put(groupId, new LinkedHashMap<>());
+            if (!this.groupTaskMap.containsKey(groupId)) {
+                this.groupTaskMap.put(groupId, new LinkedHashMap<>());
             }
-            this.f7154e.get(groupId).put(downloadTaskInfo.getSavePath(), downloadTaskInfo);
-            if (this.f7151b < this.f7150a) {
+            this.groupTaskMap.get(groupId).put(downloadTaskInfo.getSavePath(), downloadTaskInfo);
+            if (this.runningCount < this.maxConcurrentCount) {
                 int intValue = downloadTaskInfo.getType().intValue();
                 if (DownloadTaskInfo.TYPE_AUDIO.equals(Integer.valueOf(intValue)) || DownloadTaskInfo.TYPE_VIDEO.equals(Integer.valueOf(intValue))) {
                     downloadTaskInfo.setStatisticRequest(true);
                 }
-                DownloadTaskFacade.f7145c.m2399a("download_manger", downloadTaskInfo, this.taskCallback);
-                this.f7151b++;
+                DownloadTaskFacade.managerWrapper.startTask("download_manger", downloadTaskInfo, this.taskCallback);
+                this.runningCount++;
             }
         }
 
         /* renamed from: c */
-        public synchronized boolean m2401c(DownloadTaskInfo downloadTaskInfo) {
+        public synchronized boolean containsTask(DownloadTaskInfo downloadTaskInfo) {
             boolean z = false;
-            if (this.f7154e.containsKey(downloadTaskInfo.getGroupId())) {
-                z = this.f7154e.get(downloadTaskInfo.getGroupId()).containsKey(downloadTaskInfo.getSavePath());
+            if (this.groupTaskMap.containsKey(downloadTaskInfo.getGroupId())) {
+                z = this.groupTaskMap.get(downloadTaskInfo.getGroupId()).containsKey(downloadTaskInfo.getSavePath());
             }
             return z;
         }
 
         /* renamed from: d */
-        public synchronized DownloadTaskInfo m2400d(DownloadTaskInfo downloadTaskInfo) {
-            return this.f7154e.containsKey(downloadTaskInfo.getGroupId()) ? this.f7154e.get(downloadTaskInfo.getGroupId()).get(downloadTaskInfo.getSavePath()) : null;
+        public synchronized DownloadTaskInfo getTask(DownloadTaskInfo downloadTaskInfo) {
+            return this.groupTaskMap.containsKey(downloadTaskInfo.getGroupId()) ? this.groupTaskMap.get(downloadTaskInfo.getGroupId()).get(downloadTaskInfo.getSavePath()) : null;
         }
 
         /* renamed from: a */
-        public synchronized Map<String, DownloadTaskInfo> m2405a(String str) {
-            return this.f7154e.containsKey(str) ? this.f7154e.get(str) : null;
+        public synchronized Map<String, DownloadTaskInfo> getGroupTasks(String str) {
+            return this.groupTaskMap.containsKey(str) ? this.groupTaskMap.get(str) : null;
         }
 
         /* renamed from: b */
-        public synchronized ArrayList<DownloadTaskInfo> m2404b() {
+        public synchronized ArrayList<DownloadTaskInfo> getAllTasks() {
             ArrayList<DownloadTaskInfo> arrayList;
             arrayList = new ArrayList<>();
-            for (LinkedHashMap<String, DownloadTaskInfo> linkedHashMap : this.f7154e.values()) {
+            for (LinkedHashMap<String, DownloadTaskInfo> linkedHashMap : this.groupTaskMap.values()) {
                 arrayList.addAll(linkedHashMap.values());
             }
             return arrayList;
         }
 
         /* renamed from: c */
-        public int m2402c() {
-            return this.f7150a;
+        public int getMaxConcurrentCount() {
+            return this.maxConcurrentCount;
         }
     }
 
     /* renamed from: a */
-    private static void m2433a(DownloadTaskInfo downloadTaskInfo, boolean z) {
+    private static void reportDownloadEvent(DownloadTaskInfo downloadTaskInfo, boolean z) {
         String str;
         long j;
         String str2 = EnvironmentCompat.MEDIA_UNKNOWN;

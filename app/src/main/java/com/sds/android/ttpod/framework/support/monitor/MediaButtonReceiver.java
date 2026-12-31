@@ -22,27 +22,27 @@ import com.sds.android.ttpod.framework.support.SupportService;
 public class MediaButtonReceiver extends BroadcastReceiver {
 
     /* renamed from: a */
-    private static long f7240a = 0;
+    private static long lastClickTime = 0;
 
     /* renamed from: b */
-    private static int f7241b = 0;
+    private static int clickCount = 0;
 
     /* renamed from: c */
-    private static Handler f7242c = new Handler() { // from class: com.sds.android.ttpod.framework.support.monitor.MediaButtonReceiver.1
+    private static Handler clickHandler = new Handler() { // from class: com.sds.android.ttpod.framework.support.monitor.MediaButtonReceiver.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             switch (message.what) {
                 case 1:
-                    MediaButtonReceiver.f7242c.removeMessages(2);
-                    MediaButtonReceiver.m2245i();
+                    MediaButtonReceiver.clickHandler.removeMessages(2);
+                    MediaButtonReceiver.performLongPress();
                     return;
                 case 2:
                     int i = message.arg1;
-                    if (i == 1 && !MediaButtonReceiver.f7242c.hasMessages(1)) {
-                        MediaButtonReceiver.m2247g();
+                    if (i == 1 && !MediaButtonReceiver.clickHandler.hasMessages(1)) {
+                        MediaButtonReceiver.performSingleClick();
                         return;
                     } else if (i == 2) {
-                        MediaButtonReceiver.m2246h();
+                        MediaButtonReceiver.performDoubleClick();
                         return;
                     } else {
                         return;
@@ -61,7 +61,7 @@ public class MediaButtonReceiver extends BroadcastReceiver {
         if (intent != null) {
             LogUtils.debug("MediaButtonReceiver", "onReceive: " + intent.toString());
         }
-        if (Preferences.m2826u() && "android.intent.action.MEDIA_BUTTON".equals(intent.getAction()) && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null) {
+        if (Preferences.isHeadsetControlEnabled() && "android.intent.action.MEDIA_BUTTON".equals(intent.getAction()) && (keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT")) != null) {
             int keyCode = keyEvent.getKeyCode();
             int action = keyEvent.getAction();
             long eventTime = keyEvent.getEventTime();
@@ -105,35 +105,35 @@ public class MediaButtonReceiver extends BroadcastReceiver {
                     str = null;
                     break;
             }
-            m2253a(keyCode);
+            isMediaKeyCode(keyCode);
             if (str != null) {
                 if (action == 0) {
                     if (keyEvent.getRepeatCount() == 0) {
                         if (keyCode == 79) {
-                            if (eventTime - f7240a < 500) {
-                                if (f7241b == 1) {
-                                    f7241b = 2;
-                                    f7242c.removeMessages(2);
-                                    f7242c.sendMessageDelayed(f7242c.obtainMessage(2, 2, 0), 500L);
-                                    f7240a = eventTime;
+                            if (eventTime - lastClickTime < 500) {
+                                if (clickCount == 1) {
+                                    clickCount = 2;
+                                    clickHandler.removeMessages(2);
+                                    clickHandler.sendMessageDelayed(clickHandler.obtainMessage(2, 2, 0), 500L);
+                                    lastClickTime = eventTime;
                                 } else {
-                                    f7242c.removeMessages(2);
-                                    f7240a = 0L;
-                                    f7241b = 0;
-                                    m2244j();
+                                    clickHandler.removeMessages(2);
+                                    lastClickTime = 0L;
+                                    clickCount = 0;
+                                    performThreeClick();
                                 }
                             } else {
-                                f7240a = eventTime;
-                                f7241b = 1;
-                                f7242c.sendMessageDelayed(f7242c.obtainMessage(2, 1, 0), 500L);
-                                f7242c.sendMessageDelayed(f7242c.obtainMessage(1), 500L);
+                                lastClickTime = eventTime;
+                                clickCount = 1;
+                                clickHandler.sendMessageDelayed(clickHandler.obtainMessage(2, 1, 0), 500L);
+                                clickHandler.sendMessageDelayed(clickHandler.obtainMessage(1), 500L);
                             }
                         } else {
                             BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", str));
                         }
                     }
                 } else {
-                    f7242c.removeMessages(1);
+                    clickHandler.removeMessages(1);
                 }
                 if (isOrderedBroadcast()) {
                     abortBroadcast();
@@ -143,7 +143,7 @@ public class MediaButtonReceiver extends BroadcastReceiver {
     }
 
     /* renamed from: a */
-    private void m2253a(int i) {
+    private void isMediaKeyCode(int i) {
         if (i == 86 || i == 79 || i == 87 || i == 88 || i == 126 || i == 127 || i == 85) {
             //new //SSystemEvent("SYS_HEADSET", String.valueOf(i)).post();
         }
@@ -151,44 +151,44 @@ public class MediaButtonReceiver extends BroadcastReceiver {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: g */
-    public static void m2247g() {
+    public static void performSingleClick() {
         LogUtils.error("MediaButtonReceiver", "performSingleClick");
         BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", "play_pause_command"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: h */
-    public static void m2246h() {
+    public static void performDoubleClick() {
         LogUtils.error("MediaButtonReceiver", "performDoubleClick");
-        BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", Preferences.m2822v() ? "previous_command" : "next_command"));
+        BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", Preferences.isHeadsetExchangeLongClickDoubleClickEnabled() ? "previous_command" : "next_command"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: i */
-    public static void m2245i() {
+    public static void performLongPress() {
         LogUtils.error("MediaButtonReceiver", "performLongPress");
-        BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", Preferences.m2822v() ? "next_command" : "previous_command"));
+        BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", Preferences.isHeadsetExchangeLongClickDoubleClickEnabled() ? "next_command" : "previous_command"));
     }
 
     /* renamed from: j */
-    private static void m2244j() {
+    private static void performThreeClick() {
         LogUtils.error("MediaButtonReceiver", "performThreeClick");
-        BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", Preferences.m2822v() ? "next_command" : "previous_command"));
+        BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", Preferences.isHeadsetExchangeLongClickDoubleClickEnabled() ? "next_command" : "previous_command"));
     }
 
     /* renamed from: a */
-    public static void m2254a() {
+    public static void reloadMediaButtonMonitorDelay() {
         LogUtils.debug("MediaButtonReceiver", "reloadMediaButtonMonitorDelay");
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.support.monitor.MediaButtonReceiver.2
             @Override // java.lang.Runnable
             public void run() {
-                MediaButtonReceiver.m2252b();
+                MediaButtonReceiver.registerMediaButtonEvent();
             }
         }, 500L);
     }
 
     /* renamed from: b */
-    public static void m2252b() {
+    public static void registerMediaButtonEvent() {
         LogUtils.debug("MediaButtonReceiver", "registerMediaButtonEvent");
         try {
             BaseApplication m4635c = BaseApplication.getApplication();
@@ -196,8 +196,8 @@ public class MediaButtonReceiver extends BroadcastReceiver {
             ComponentName componentName = new ComponentName(m4635c, MediaButtonReceiver.class);
             audioManager.unregisterMediaButtonEventReceiver(new ComponentName(m4635c, "com.sds.android.ttpod.core.playback.MediaButtonIntentReceiver"));
             audioManager.unregisterMediaButtonEventReceiver(new ComponentName(m4635c, "com.sds.android.ttpod.app.support.monitor.MediaButtonReceiver"));
-            boolean m2826u = Preferences.m2826u();
-            if (m2826u) {
+            boolean isHeadsetControlEnabled = Preferences.isHeadsetControlEnabled();
+            if (isHeadsetControlEnabled) {
                 audioManager.registerMediaButtonEventReceiver(componentName);
                 LogUtils.debug("MediaButtonReceiver", "registerMediaButtonEvent...");
             } else {
@@ -205,7 +205,7 @@ public class MediaButtonReceiver extends BroadcastReceiver {
                 LogUtils.debug("MediaButtonReceiver", "unregisterMediaButtonEvent...");
             }
             BaseApplication.getApplication().getPackageManager().setComponentEnabledSetting(componentName
-                    , m2826u ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    , isHeadsetControlEnabled ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                     , PackageManager.DONT_KILL_APP);
         } catch (Throwable th) {
             th.printStackTrace();

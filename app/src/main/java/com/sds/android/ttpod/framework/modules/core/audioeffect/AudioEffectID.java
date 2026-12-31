@@ -73,21 +73,21 @@ public class AudioEffectID {
     }
 
     /* renamed from: a */
-    public void m4378a(long j, String str, String str2, AudioEffectCache audioEffectCache) {
+    public void initFromCache(long j, String str, String str2, AudioEffectCache audioEffectCache) {
         this.f5848a = j;
         this.f5849b = str;
         this.f5850c = str2;
-        this.f5851d = audioEffectCache.m4382n();
-        this.f5852e = audioEffectCache.m4389h();
-        this.f5853f = audioEffectCache.m4387i();
-        this.f5854g = audioEffectCache.m4386j();
-        this.f5855h = audioEffectCache.m4385k();
-        this.f5856i = audioEffectCache.m4384l();
-        this.f5857j = audioEffectCache.m4383m();
+        this.f5851d = audioEffectCache.getEqualizerData();
+        this.f5852e = audioEffectCache.getBass();
+        this.f5853f = audioEffectCache.getTreble();
+        this.f5854g = audioEffectCache.getVirtualizer();
+        this.f5855h = audioEffectCache.getReverb();
+        this.f5856i = audioEffectCache.getChannelBalance();
+        this.f5857j = audioEffectCache.isBoostLimit();
     }
 
     /* renamed from: a */
-    public String m4379a() {
+    public String toEffectIdString() {
         String str = "Equalizer:{";
         for (short s = 0; s < this.f5851d.length; s = (short) (s + 1)) {
             str = str + "Level" + ((int) s) + ":" + ((int) this.f5851d[s]) + ",";

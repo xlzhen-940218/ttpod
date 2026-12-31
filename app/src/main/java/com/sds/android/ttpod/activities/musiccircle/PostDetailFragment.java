@@ -50,7 +50,7 @@ import java.util.Arrays;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class PostDetailFragment extends ImageHeaderMusicListFragment implements ThemeManager.InterfaceC2019b {
+public class PostDetailFragment extends ImageHeaderMusicListFragment implements ThemeManager.OnThemeLoadedListener {
     private String mOrigin;
     private Post mOriginPost;
     private Post mPost;
@@ -61,7 +61,7 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     private View.OnClickListener mHeaderButtonClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.PostDetailFragment.1
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (!ViewUtils.m4641a()) {
+            if (!ViewUtils.isFastDoubleClick()) {
                 int id = view.getId();
                 if (id == R.id.post_header_back || id == R.id.post_header_title) {
                     PostDetailFragment.this.onBackPressed();
@@ -181,7 +181,7 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     protected void beforeOnlineFragmentOnMediaItemClicked(MediaItem mediaItem) {
         if (isPlayingItem() && StringUtils.equals(mediaItem.getID(), Preferences.getMediaId())) {
-            if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED) {
+            if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED) {
                 CommandCenter.getInstance().execute(new Command(CommandID.ADD_LISTENER_COUNT, Long.valueOf(this.mPostId)));
                 return;
             }
@@ -192,14 +192,14 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
 
     private void onNewPost(Post post) {
         this.mPost = post;
-        this.mOriginPost = PostUtils.m4029a(this.mPost);
+        this.mOriginPost = PostUtils.getOriginPost(this.mPost);
         setTitle(this.mOriginPost.getType() < MusiccircleContentType.DJ.value() ? this.mOriginPost.getMediaItem().getTitle() : this.mOriginPost.getSongListName());
         this.mPostDetailHeader.m7929a(this.mOriginPost);
         setPlayingGroupName(OnlinePlayingGroupUtils.m6916a(this.mOriginPost));
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         this.mOnlineMediaListFragment.getStateView().setState(StateView.EnumC2248b.SUCCESS);
         this.mSecondLoadView.m7932a(false, 0, getString(R.string.loading));
-        CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_POST_SONG_BY_IDS, PostUtils.m4025c(this.mPost), getRequestId()));
+        CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_POST_SONG_BY_IDS, PostUtils.extractSongIds(this.mPost), getRequestId()));
        // FindSongNewStatistic.m5227a(origin());
     }
 
@@ -229,7 +229,7 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
         map.put(CommandID.UPDATE_PLAY_STATUS, ReflectUtils.loadMethod(cls, "updatePlayStatus", PlayStatus.class));
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mPostDetailHeader.mo7925b();
@@ -245,8 +245,8 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
 
     public void updatePostSong(MediaItemListResult mediaItemListResult, String str) {
         if (getRequestId().equals(str)) {
-            if (mediaItemListResult.m4517a() != null && !mediaItemListResult.m4517a().isEmpty()) {
-                updateData(mediaItemListResult.m4517a(), 1);
+            if (mediaItemListResult.getDataList() != null && !mediaItemListResult.getDataList().isEmpty()) {
+                updateData(mediaItemListResult.getDataList(), 1);
                 this.mSecondLoadView.m7932a(false, 8, "");
                 this.mOnlineMediaListFragment.getListView().removeFooterView(this.mSecondLoadView.m7934a());
                 return;
@@ -284,8 +284,8 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     /* JADX INFO: Access modifiers changed from: private */
     public void goUserHome() {
         //createSUserEventAndPost(SAction.ACTION_CLICK_ONLINE_SONG_LIST_USER, SPage.PAGE_ONLINE_MUSIC_CIRCLE_USER_HOME);
-        if (Preferences.m2954aq() == null) {
-            EntryUtils.m8297a(true);
+        if (Preferences.getUserInfo() == null) {
+            EntryUtils.launchLogin(true);
         } else {
             launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(this.mOriginPost.getUser(), getArguments().getString("origin")));
         }
@@ -303,13 +303,13 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
             throw new IllegalArgumentException("Post must cannot be null");
         }
         Bundle bundle = new Bundle();
-        Post m4029a = PostUtils.m4029a(this.mPost);
-        bundle.putString("name", m4029a.getSongListName());
-        if (m4029a.getPicList() != null && m4029a.getPicList().size() > 0) {
-            bundle.putString(User.KEY_AVATAR, m4029a.getPicList().get(0));
+        Post getOriginPost = PostUtils.getOriginPost(this.mPost);
+        bundle.putString("name", getOriginPost.getSongListName());
+        if (getOriginPost.getPicList() != null && getOriginPost.getPicList().size() > 0) {
+            bundle.putString(User.KEY_AVATAR, getOriginPost.getPicList().get(0));
         }
-        bundle.putString("desc", m4029a.getTweet());
-        bundle.putString("tags", m4029a.getTags());
+        bundle.putString("desc", getOriginPost.getTweet());
+        bundle.putString("tags", getOriginPost.getTags());
         return bundle;
     }
 
@@ -332,12 +332,12 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
        // FindSongNewStatistic.m5220d(origin());
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
             PopupsUtils.m6760a((int) R.string.network_unavailable);
-        } else if (Preferences.m2954aq() == null) {
-            EntryUtils.m8297a(true);
+        } else if (Preferences.getUserInfo() == null) {
+            EntryUtils.launchLogin(true);
         } else {
             ArrayList arrayList = new ArrayList();
             arrayList.add(Long.valueOf(this.mOriginPost.getId()));
-            boolean booleanValue = ((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FAVORITE_POST, Long.valueOf(this.mOriginPost.getId())), Boolean.class)).booleanValue();
+            boolean booleanValue = ((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FAVORITE_POST, Long.valueOf(this.mOriginPost.getId())), Boolean.class)).booleanValue();
             //createSUserEvent(SAction.ACTION_CLICK_ONLINE_SONG_LIST_FAVORITE, null).append("status", Integer.valueOf(booleanValue ? 0 : 1)).post();
             if (booleanValue) {
                 this.mOriginPost.decreaseFavoriteCount();

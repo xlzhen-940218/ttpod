@@ -6,7 +6,7 @@ package com.sds.android.ttpod.utils;
 /* loaded from: classes.dex */
 public class ArtistUtils {
     /* renamed from: a */
-    public static String m8310a(long j) {
+    public static String getSingerPicUrl(long j) {
         return "http://pic.ttpod.cn/singerpic" + "/" + (j / 255) + "/" + (j / 7) + "/" + j + "_320.jpg";
     }
 }

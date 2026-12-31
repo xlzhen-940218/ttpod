@@ -20,159 +20,131 @@ import com.sds.android.sdk.lib.util.StringUtils;
 import com.sds.android.ttpod.R;
 import com.sds.android.ttpod.common.p083b.DisplayUtils;
 
-/* loaded from: classes.dex */
 public class IconTextView extends View {
 
-    /* renamed from: w */
-    private static final Matrix.ScaleToFit[] f3583w = {Matrix.ScaleToFit.FILL, Matrix.ScaleToFit.START, Matrix.ScaleToFit.CENTER, Matrix.ScaleToFit.END};
+    private static final Matrix.ScaleToFit[] SCALE_TO_FIT_ARRAY = {Matrix.ScaleToFit.FILL, Matrix.ScaleToFit.START, Matrix.ScaleToFit.CENTER, Matrix.ScaleToFit.END};
 
-    /* renamed from: a */
-    private int f3584a;
+    private int drawableWidth;
 
-    /* renamed from: b */
-    private int f3585b;
+    private int drawableHeight;
 
-    /* renamed from: c */
-    private Matrix f3586c;
+    private Matrix drawMatrix;
 
-    /* renamed from: d */
-    private Matrix f3587d;
+    private Matrix matrix;
 
-    /* renamed from: e */
-    private ImageView.ScaleType f3588e;
+    private ImageView.ScaleType scaleType;
 
-    /* renamed from: f */
-    private RectF f3589f;
+    private RectF tempSrcRect;
 
-    /* renamed from: g */
-    private RectF f3590g;
+    private RectF tempDstRect;
 
-    /* renamed from: h */
     private Drawable drawable;
 
-    /* renamed from: i */
-    private Drawable f3592i;
+    private Drawable checkedDrawable;
 
-    /* renamed from: j */
     private TextPaint textPaint;
 
-    /* renamed from: k */
-    private boolean f3594k;
+    private boolean hasCustomTextSize;
 
-    /* renamed from: l */
-    private int f3595l;
+    private int textBaselineOffset;
 
-    /* renamed from: m */
     private String selectedText;
 
-    /* renamed from: n */
-    private ColorStateList f3597n;
+    private ColorStateList textColorStateList;
 
-    /* renamed from: o */
     private String unselectedText;
 
-    /* renamed from: p */
-    private ColorStateList f3599p;
+    private ColorStateList checkedTextColorStateList;
 
-    /* renamed from: q */
     private String bkgText;
 
-    /* renamed from: r */
     private int bkgTextColor;
 
-    /* renamed from: s */
-    private InterfaceC1067a f3602s;
+    private OnCheckedChangeListener onCheckedChangeListener;
 
-    /* renamed from: t */
-    private boolean f3603t;
+    private boolean checkable;
 
-    /* renamed from: u */
-    private boolean f3604u;
+    private boolean checked;
 
-    /* renamed from: v */
-    private View.OnClickListener f3605v;
+    private View.OnClickListener internalClickListener;
 
-    /* renamed from: com.sds.android.ttpod.common.widget.IconTextView$a */
-    /* loaded from: classes.dex */
-    public interface InterfaceC1067a {
-        /* renamed from: a */
-        void mo7202a(IconTextView iconTextView, boolean z, boolean z2);
+    public interface OnCheckedChangeListener {
+        void onCheckedChanged(IconTextView iconTextView, boolean checked, boolean fromUser);
     }
 
     public IconTextView(Context context) {
         super(context);
-        this.f3589f = new RectF();
-        this.f3590g = new RectF();
-        this.f3605v = new View.OnClickListener() { // from class: com.sds.android.ttpod.common.widget.IconTextView.1
-            @Override // android.view.View.OnClickListener
+        this.tempSrcRect = new RectF();
+        this.tempDstRect = new RectF();
+        this.internalClickListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
-                IconTextView.this.m7208a(!IconTextView.this.f3604u, true);
+                IconTextView.this.setChecked(!IconTextView.this.checked, true);
             }
         };
-        m7216a(context, (AttributeSet) null, 0);
+        init(context, (AttributeSet) null, 0);
     }
 
     public IconTextView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f3589f = new RectF();
-        this.f3590g = new RectF();
-        this.f3605v = new View.OnClickListener() { // from class: com.sds.android.ttpod.common.widget.IconTextView.1
-            @Override // android.view.View.OnClickListener
+        this.tempSrcRect = new RectF();
+        this.tempDstRect = new RectF();
+        this.internalClickListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
-                IconTextView.this.m7208a(!IconTextView.this.f3604u, true);
+                IconTextView.this.setChecked(!IconTextView.this.checked, true);
             }
         };
-        m7216a(context, attributeSet, 0);
+        init(context, attributeSet, 0);
     }
 
-    public IconTextView(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.f3589f = new RectF();
-        this.f3590g = new RectF();
-        this.f3605v = new View.OnClickListener() { // from class: com.sds.android.ttpod.common.widget.IconTextView.1
-            @Override // android.view.View.OnClickListener
+    public IconTextView(Context context, AttributeSet attributeSet, int defStyle) {
+        super(context, attributeSet, defStyle);
+        this.tempSrcRect = new RectF();
+        this.tempDstRect = new RectF();
+        this.internalClickListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
-                IconTextView.this.m7208a(!IconTextView.this.f3604u, true);
+                IconTextView.this.setChecked(!IconTextView.this.checked, true);
             }
         };
-        m7216a(context, attributeSet, i);
+        init(context, attributeSet, defStyle);
     }
 
-    /* renamed from: a */
-    private void m7216a(Context context, AttributeSet attributeSet, int i) {
+    private void init(Context context, AttributeSet attributeSet, int defStyle) {
         int textSize;
         CharSequence text;
         ColorStateList textColor;
-        int applyDimension = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14.0f, context.getResources().getDisplayMetrics());
+        int defaultSize = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14.0f, context.getResources().getDisplayMetrics());
         if (attributeSet != null) {
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.IconTextView, i, 0);
+            TypedArray typedArray = context.obtainStyledAttributes(attributeSet, R.styleable.IconTextView, defStyle, 0);
             text = null;
-            textSize = applyDimension;
+            textSize = defaultSize;
             textColor = null;
-            for (int indexCount = obtainStyledAttributes != null ? obtainStyledAttributes.getIndexCount() - 1 : -1; indexCount >= 0; indexCount--) {
-                int index = obtainStyledAttributes.getIndex(indexCount);
+            for (int indexCount = typedArray != null ? typedArray.getIndexCount() - 1 : -1; indexCount >= 0; indexCount--) {
+                int index = typedArray.getIndex(indexCount);
                 if (index == 2) {
-                    text = obtainStyledAttributes.getText(R.styleable.IconTextView_text);
+                    text = typedArray.getText(R.styleable.IconTextView_text);
                 } else if (index == 0) {
-                    textColor = obtainStyledAttributes.getColorStateList(R.styleable.IconTextView_textColor);
+                    textColor = typedArray.getColorStateList(R.styleable.IconTextView_textColor);
                 } else if (index == 1) {
-                    textSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.IconTextView_textSize, textSize);
-                    this.f3594k = true;
+                    textSize = typedArray.getDimensionPixelSize(R.styleable.IconTextView_textSize, textSize);
+                    this.hasCustomTextSize = true;
                 } else if (index == 4) {
-                    if (obtainStyledAttributes.getText(R.styleable.IconTextView_bkgText) != null)
-                        this.bkgText = obtainStyledAttributes.getText(R.styleable.IconTextView_bkgText).toString();
+                    if (typedArray.getText(R.styleable.IconTextView_bkgText) != null)
+                        this.bkgText = typedArray.getText(R.styleable.IconTextView_bkgText).toString();
                 } else if (index == 3) {
-                    if (obtainStyledAttributes.getColorStateList(R.styleable.IconTextView_bkgTextColor) != null)
-                        this.bkgTextColor = obtainStyledAttributes.getColorStateList(R.styleable.IconTextView_bkgTextColor).getDefaultColor();
+                    if (typedArray.getColorStateList(R.styleable.IconTextView_bkgTextColor) != null)
+                        this.bkgTextColor = typedArray.getColorStateList(R.styleable.IconTextView_bkgTextColor).getDefaultColor();
                 }
             }
         } else {
-            textSize = applyDimension;
+            textSize = defaultSize;
             text = null;
             textColor = null;
         }
-        this.f3587d = new Matrix();
-        this.f3588e = ImageView.ScaleType.FIT_CENTER;
+        this.matrix = new Matrix();
+        this.scaleType = ImageView.ScaleType.FIT_CENTER;
         this.textPaint = new TextPaint(1);
         this.textPaint.setTextAlign(Paint.Align.CENTER);
         this.textPaint.setTypeface(DisplayUtils.getIconFontTTF());
@@ -184,74 +156,71 @@ public class IconTextView extends View {
         setText(text != null ? text.toString() : null);
     }
 
-    public void setCheckable(boolean z) {
-        this.f3603t = z;
-        setClickable(z);
-        setOnClickListener(z ? this.f3605v : null);
+    public void setCheckable(boolean checkable) {
+        this.checkable = checkable;
+        setClickable(checkable);
+        setOnClickListener(checkable ? this.internalClickListener : null);
     }
 
-    public void setText(String str) {
-        this.selectedText = str;
+    public void setText(String text) {
+        this.selectedText = text;
         this.drawable = null;
-        this.f3592i = null;
+        this.checkedDrawable = null;
         requestLayout();
         invalidate();
     }
 
-    public void setText(int i) {
-        setText(getContext().getString(i));
+    public void setText(int resId) {
+        setText(getContext().getString(resId));
     }
 
-    /* renamed from: a */
-    public void m7209a(String str, String str2) {
-        this.selectedText = str;
-        this.unselectedText = str2;
+    public void setText(String text, String checkedText) {
+        this.selectedText = text;
+        this.unselectedText = checkedText;
         this.drawable = null;
-        this.f3592i = null;
+        this.checkedDrawable = null;
         requestLayout();
         invalidate();
     }
 
-    /* renamed from: a */
-    public void m7217a(int i, int i2) {
+    public void setText(int textResId, int checkedTextResId) {
         Resources resources = getContext().getResources();
-        m7209a(resources.getString(i), resources.getString(i2));
+        setText(resources.getString(textResId), resources.getString(checkedTextResId));
     }
 
-    public void setTextColor(int i) {
-        setTextColor(ColorStateList.valueOf(i));
+    public void setTextColor(int color) {
+        setTextColor(ColorStateList.valueOf(color));
     }
 
     public void setTextColor(ColorStateList colorStateList) {
         if (colorStateList == null) {
             throw new NullPointerException();
         }
-        this.f3597n = colorStateList;
+        this.textColorStateList = colorStateList;
         invalidate();
     }
 
-    /* renamed from: a */
-    public void m7215a(ColorStateList colorStateList, ColorStateList colorStateList2) {
-        if (colorStateList == null) {
-            if (colorStateList2 != null) {
-                setTextColor(colorStateList2);
+    public void setTextColor(ColorStateList normalColor, ColorStateList checkedColor) {
+        if (normalColor == null) {
+            if (checkedColor != null) {
+                setTextColor(checkedColor);
                 return;
             }
             return;
         }
-        this.f3597n = colorStateList;
-        this.f3599p = colorStateList2;
+        this.textColorStateList = normalColor;
+        this.checkedTextColorStateList = checkedColor;
         invalidate();
     }
 
-    public void setBkgTextColor(int i) {
-        this.bkgTextColor = i;
+    public void setBkgTextColor(int color) {
+        this.bkgTextColor = color;
         invalidate();
     }
 
-    public void setImageResource(int i) {
-        if (i != 0) {
-            setImageDrawable(getContext().getResources().getDrawable(i));
+    public void setImageResource(int resId) {
+        if (resId != 0) {
+            setImageDrawable(getContext().getResources().getDrawable(resId));
         } else {
             setImageDrawable(null);
         }
@@ -259,10 +228,10 @@ public class IconTextView extends View {
 
     public void setImageDrawable(Drawable drawable) {
         if (this.drawable != drawable) {
-            int i = this.f3584a;
-            int i2 = this.f3585b;
-            m7213a(drawable);
-            if (i != this.f3584a || i2 != this.f3585b) {
+            int oldWidth = this.drawableWidth;
+            int oldHeight = this.drawableHeight;
+            updateDrawable(drawable);
+            if (oldWidth != this.drawableWidth || oldHeight != this.drawableHeight) {
                 requestLayout();
             }
             invalidate();
@@ -270,8 +239,7 @@ public class IconTextView extends View {
         this.selectedText = null;
     }
 
-    /* renamed from: a */
-    private void m7213a(Drawable drawable) {
+    private void updateDrawable(Drawable drawable) {
         if (this.drawable != null) {
             this.drawable.setCallback(null);
             unscheduleDrawable(this.drawable);
@@ -283,285 +251,274 @@ public class IconTextView extends View {
                 drawable.setState(getDrawableState());
             }
             drawable.setVisible(getVisibility() == View.VISIBLE, true);
-            this.f3584a = drawable.getIntrinsicWidth();
-            this.f3585b = drawable.getIntrinsicHeight();
-            m7204c();
+            this.drawableWidth = drawable.getIntrinsicWidth();
+            this.drawableHeight = drawable.getIntrinsicHeight();
+            configureBounds();
             return;
         }
-        this.f3584a = -1;
-        this.f3585b = -1;
+        this.drawableWidth = -1;
+        this.drawableHeight = -1;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
-        if (m7218a()) {
-            m7205b(canvas);
+        if (isImageMode()) {
+            drawImage(canvas);
         } else {
-            m7214a(canvas);
+            drawIconText(canvas);
         }
     }
 
-    /* renamed from: a */
-    private boolean m7218a() {
+    private boolean isImageMode() {
         return StringUtils.isEmpty(this.selectedText) && StringUtils.isEmpty(this.unselectedText);
     }
 
-    /* renamed from: a */
-    private void m7214a(Canvas canvas) {
+    private void drawIconText(Canvas canvas) {
         int paddingLeft = getPaddingLeft();
         int width = (getWidth() - paddingLeft) - getPaddingRight();
         int height = getHeight() - getPaddingBottom();
-        if (this.f3594k) {
+        if (this.hasCustomTextSize) {
             canvas.save();
             canvas.clipRect(paddingLeft, getPaddingTop(), paddingLeft + width, height);
         }
         if (!StringUtils.isEmpty(this.bkgText)) {
             this.textPaint.setColor(this.bkgTextColor);
-            canvas.drawText(this.bkgText, (width >> 1) + paddingLeft, height - this.f3595l, this.textPaint);
+            canvas.drawText(this.bkgText, (width >> 1) + paddingLeft, height - this.textBaselineOffset, this.textPaint);
         }
-        ColorStateList colorStateList = (this.f3603t && this.f3604u && this.f3599p != null) ? this.f3599p : this.f3597n;
+        ColorStateList colorStateList = (this.checkable && this.checked && this.checkedTextColorStateList != null) ? this.checkedTextColorStateList : this.textColorStateList;
         this.textPaint.setColor(colorStateList.getColorForState(getDrawableState(), colorStateList.getDefaultColor()));
-        String str = (this.f3603t && this.f3604u) ? this.unselectedText : this.selectedText;
-        if (str == null) {
-            str = "";
+        String text = (this.checkable && this.checked) ? this.unselectedText : this.selectedText;
+        if (text == null) {
+            text = "";
         }
-        canvas.drawText(str, paddingLeft + (width >> 1), height - this.f3595l, this.textPaint);
-        if (this.f3594k) {
+        canvas.drawText(text, paddingLeft + (width >> 1), height - this.textBaselineOffset, this.textPaint);
+        if (this.hasCustomTextSize) {
             canvas.restore();
         }
     }
 
-    /* renamed from: b */
-    private void m7205b(Canvas canvas) {
-        Drawable drawable = (this.f3603t && this.f3604u) ? this.f3592i : this.drawable;
-        if (drawable != null && this.f3584a != 0 && this.f3585b != 0) {
+    private void drawImage(Canvas canvas) {
+        Drawable currentDrawable = (this.checkable && this.checked) ? this.checkedDrawable : this.drawable;
+        if (currentDrawable != null && this.drawableWidth != 0 && this.drawableHeight != 0) {
             int paddingTop = getPaddingTop();
             int paddingLeft = getPaddingLeft();
-            if (this.f3586c == null && paddingTop == 0 && paddingLeft == 0) {
-                drawable.draw(canvas);
+            if (this.drawMatrix == null && paddingTop == 0 && paddingLeft == 0) {
+                currentDrawable.draw(canvas);
                 return;
             }
             int saveCount = canvas.getSaveCount();
             canvas.save();
             canvas.translate(paddingLeft, paddingTop);
-            if (this.f3586c != null) {
-                canvas.concat(this.f3586c);
+            if (this.drawMatrix != null) {
+                canvas.concat(this.drawMatrix);
             }
-            drawable.draw(canvas);
+            currentDrawable.draw(canvas);
             canvas.restoreToCount(saveCount);
         }
     }
 
-    @Override // android.view.View
-    protected void onMeasure(int i, int i2) {
-        if (m7218a()) {
-            m7206b(i, i2);
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (isImageMode()) {
+            measureImage(widthMeasureSpec, heightMeasureSpec);
         } else {
-            m7203c(i, i2);
+            measureText(widthMeasureSpec, heightMeasureSpec);
         }
     }
 
-    @Override // android.view.View
-    protected void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i > 0 && i2 > 0) {
-            int paddingLeft = i - (getPaddingLeft() + getPaddingRight());
-            int paddingTop = i2 - (getPaddingTop() + getPaddingBottom());
-            m7204c();
-            if (!this.f3594k) {
-                setTextSize(Math.min(paddingLeft, paddingTop));
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (w > 0 && h > 0) {
+            int contentWidth = w - (getPaddingLeft() + getPaddingRight());
+            int contentHeight = h - (getPaddingTop() + getPaddingBottom());
+            configureBounds();
+            if (!this.hasCustomTextSize) {
+                setTextSize(Math.min(contentWidth, contentHeight));
             }
-            m7207b();
+            updateTextBaselineOffset();
         }
     }
 
-    private void setTextSize(float f) {
-        this.textPaint.setTextSize(f);
+    private void setTextSize(float size) {
+        this.textPaint.setTextSize(size);
     }
 
-    /* renamed from: b */
-    private void m7207b() {
+    private void updateTextBaselineOffset() {
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         Paint.FontMetrics fontMetrics = this.textPaint.getFontMetrics();
-        this.f3595l = (int) (((height - (fontMetrics.bottom - fontMetrics.top)) / 2.0f) + fontMetrics.bottom + 0.5f);
+        this.textBaselineOffset = (int) (((height - (fontMetrics.bottom - fontMetrics.top)) / 2.0f) + fontMetrics.bottom + 0.5f);
     }
 
-    /* renamed from: a */
-    private static Matrix.ScaleToFit m7212a(ImageView.ScaleType scaleType) {
-        return f3583w[scaleType.ordinal() - 1];
+    private static Matrix.ScaleToFit scaleTypeToScaleToFit(ImageView.ScaleType scaleType) {
+        return SCALE_TO_FIT_ARRAY[scaleType.ordinal() - 1];
     }
 
-    /* renamed from: b */
-    private void m7206b(int i, int i2) {
-        int i3;
-        int i4 = 0;
+    private void measureImage(int widthMeasureSpec, int heightMeasureSpec) {
+        int width;
+        int height = 0;
         if (this.drawable == null) {
-            this.f3584a = -1;
-            this.f3585b = -1;
-            i3 = 0;
+            this.drawableWidth = -1;
+            this.drawableHeight = -1;
+            width = 0;
         } else {
-            int i5 = this.f3584a;
-            i4 = this.f3585b;
-            if (i5 <= 0) {
-                i5 = 1;
+            int dWidth = this.drawableWidth;
+            height = this.drawableHeight;
+            if (dWidth <= 0) {
+                dWidth = 1;
             }
-            if (i4 <= 0) {
-                i4 = 1;
-                i3 = i5;
+            if (height <= 0) {
+                height = 1;
+                width = dWidth;
             } else {
-                i3 = i5;
+                width = dWidth;
             }
         }
-        setMeasuredDimension(resolveSize(Math.max(i3 + getPaddingLeft() + getPaddingRight(), getSuggestedMinimumWidth()), i), resolveSize(Math.max(i4 + getPaddingTop() + getPaddingBottom(), getSuggestedMinimumHeight()), i2));
+        setMeasuredDimension(resolveSize(Math.max(width + getPaddingLeft() + getPaddingRight(), getSuggestedMinimumWidth()), widthMeasureSpec), resolveSize(Math.max(height + getPaddingTop() + getPaddingBottom(), getSuggestedMinimumHeight()), heightMeasureSpec));
     }
 
-    /* renamed from: c */
-    private void m7204c() {
-        float min;
-        float f;
-        float f2;
-        float f3 = 0.0f;
+    private void configureBounds() {
+        float scale;
+        float dx;
+        float dy = 0.0f;
         if (this.drawable != null) {
-            int i = this.f3584a;
-            int i2 = this.f3585b;
+            int dWidth = this.drawableWidth;
+            int dHeight = this.drawableHeight;
             int paddingTop = getPaddingTop();
-            int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-            int height = (getHeight() - paddingTop) - getPaddingBottom();
-            boolean z = (i < 0 || width == i) && (i2 < 0 || height == i2);
-            if (i <= 0 || i2 <= 0 || ImageView.ScaleType.FIT_XY == this.f3588e) {
-                this.drawable.setBounds(0, 0, width, height);
-                this.f3586c = null;
+            int vWidth = (getWidth() - getPaddingLeft()) - getPaddingRight();
+            int vHeight = (getHeight() - paddingTop) - getPaddingBottom();
+            boolean fits = (dWidth < 0 || vWidth == dWidth) && (dHeight < 0 || vHeight == dHeight);
+            if (dWidth <= 0 || dHeight <= 0 || ImageView.ScaleType.FIT_XY == this.scaleType) {
+                this.drawable.setBounds(0, 0, vWidth, vHeight);
+                this.drawMatrix = null;
                 return;
             }
-            this.drawable.setBounds(0, 0, i, i2);
-            if (ImageView.ScaleType.MATRIX == this.f3588e) {
-                if (this.f3587d.isIdentity()) {
-                    this.f3586c = null;
+            this.drawable.setBounds(0, 0, dWidth, dHeight);
+            if (ImageView.ScaleType.MATRIX == this.scaleType) {
+                if (this.matrix.isIdentity()) {
+                    this.drawMatrix = null;
                 } else {
-                    this.f3586c = this.f3587d;
+                    this.drawMatrix = this.matrix;
                 }
-            } else if (z) {
-                this.f3586c = null;
-            } else if (ImageView.ScaleType.CENTER == this.f3588e) {
-                this.f3586c = this.f3587d;
-                this.f3586c.setTranslate((int) (((width - i) * 0.5f) + 0.5f), (int) (((height - i2) * 0.5f) + 0.5f));
-            } else if (ImageView.ScaleType.CENTER_CROP == this.f3588e) {
-                this.f3586c = this.f3587d;
-                if (i * height > width * i2) {
-                    f = height / i2;
-                    f2 = (width - (i * f)) * 0.5f;
+            } else if (fits) {
+                this.drawMatrix = null;
+            } else if (ImageView.ScaleType.CENTER == this.scaleType) {
+                this.drawMatrix = this.matrix;
+                this.drawMatrix.setTranslate((int) (((vWidth - dWidth) * 0.5f) + 0.5f), (int) (((vHeight - dHeight) * 0.5f) + 0.5f));
+            } else if (ImageView.ScaleType.CENTER_CROP == this.scaleType) {
+                this.drawMatrix = this.matrix;
+                if (dWidth * vHeight > vWidth * dHeight) {
+                    scale = vHeight / (float) dHeight;
+                    dx = (vWidth - (dWidth * scale)) * 0.5f;
                 } else {
-                    f = width / i;
-                    f2 = 0.0f;
-                    f3 = (height - (i2 * f)) * 0.5f;
+                    scale = vWidth / (float) dWidth;
+                    dx = 0.0f;
+                    dy = (vHeight - (dHeight * scale)) * 0.5f;
                 }
-                this.f3586c.setScale(f, f);
-                this.f3586c.postTranslate((int) (f2 + 0.5f), (int) (f3 + 0.5f));
-            } else if (ImageView.ScaleType.CENTER_INSIDE == this.f3588e) {
-                this.f3586c = this.f3587d;
-                if (i <= width && i2 <= height) {
-                    min = 1.0f;
+                this.drawMatrix.setScale(scale, scale);
+                this.drawMatrix.postTranslate((int) (dx + 0.5f), (int) (dy + 0.5f));
+            } else if (ImageView.ScaleType.CENTER_INSIDE == this.scaleType) {
+                this.drawMatrix = this.matrix;
+                if (dWidth <= vWidth && dHeight <= vHeight) {
+                    scale = 1.0f;
                 } else {
-                    min = Math.min(width / i, height / i2);
+                    scale = Math.min(vWidth / (float) dWidth, vHeight / (float) dHeight);
                 }
-                this.f3586c.setScale(min, min);
-                this.f3586c.postTranslate((int) (((width - (i * min)) * 0.5f) + 0.5f), (int) (((height - (i2 * min)) * 0.5f) + 0.5f));
+                this.drawMatrix.setScale(scale, scale);
+                this.drawMatrix.postTranslate((int) (((vWidth - (dWidth * scale)) * 0.5f) + 0.5f), (int) (((vHeight - (dHeight * scale)) * 0.5f) + 0.5f));
             } else {
-                this.f3589f.set(0.0f, 0.0f, i, i2);
-                this.f3590g.set(0.0f, 0.0f, width, height);
-                this.f3586c = this.f3587d;
-                this.f3586c.setRectToRect(this.f3589f, this.f3590g, m7212a(this.f3588e));
+                this.tempSrcRect.set(0.0f, 0.0f, dWidth, dHeight);
+                this.tempDstRect.set(0.0f, 0.0f, vWidth, vHeight);
+                this.drawMatrix = this.matrix;
+                this.drawMatrix.setRectToRect(this.tempSrcRect, this.tempDstRect, scaleTypeToScaleToFit(this.scaleType));
             }
         }
     }
 
-    /* renamed from: c */
-    private void m7203c(int i, int i2) {
-        int max;
-        int mode = View.MeasureSpec.getMode(i);
-        int mode2 = View.MeasureSpec.getMode(i2);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
+    private void measureText(int widthMeasureSpec, int heightMeasureSpec) {
+        int height;
+        int widthMode = View.MeasureSpec.getMode(widthMeasureSpec);
+        int heightMode = View.MeasureSpec.getMode(heightMeasureSpec);
+        int widthSize = View.MeasureSpec.getSize(widthMeasureSpec);
+        int heightSize = View.MeasureSpec.getSize(heightMeasureSpec);
         int paddingLeft = getPaddingLeft();
         int paddingRight = getPaddingRight();
         int paddingTop = getPaddingTop();
         int paddingBottom = getPaddingBottom();
-        if (mode != 1073741824) {
-            int max2 = Math.max((this.textPaint != null ? (int) (this.textPaint.measureText(this.selectedText) + 0.5f) : 0) + paddingRight + paddingLeft, getSuggestedMinimumWidth());
-            size = mode == Integer.MIN_VALUE ? Math.min(size, max2) : max2;
+        if (widthMode != View.MeasureSpec.EXACTLY) {
+            int measuredWidth = Math.max((this.textPaint != null ? (int) (this.textPaint.measureText(this.selectedText) + 0.5f) : 0) + paddingRight + paddingLeft, getSuggestedMinimumWidth());
+            widthSize = widthMode == View.MeasureSpec.AT_MOST ? Math.min(widthSize, measuredWidth) : measuredWidth;
         }
-        if (mode2 == 1073741824) {
-            max = size2;
+        if (heightMode == View.MeasureSpec.EXACTLY) {
+            height = heightSize;
         } else {
-            max = Math.max(paddingTop + paddingBottom + (this.textPaint != null ? (int) (this.textPaint.getTextSize() + 0.5f) : 0), getSuggestedMinimumHeight());
-            if (mode2 == Integer.MIN_VALUE) {
-                max = Math.min(max, size2);
+            height = Math.max(paddingTop + paddingBottom + (this.textPaint != null ? (int) (this.textPaint.getTextSize() + 0.5f) : 0), getSuggestedMinimumHeight());
+            if (heightMode == View.MeasureSpec.AT_MOST) {
+                height = Math.min(height, heightSize);
             }
         }
-        setMeasuredDimension(size, max);
+        setMeasuredDimension(widthSize, height);
     }
 
-    @Override // android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
-        if (m7218a()) {
+        if (isImageMode()) {
             if (this.drawable != null && this.drawable.isStateful()) {
                 this.drawable.setState(getDrawableState());
                 invalidate();
             }
-            if (this.f3603t && this.f3604u && this.f3592i != null && this.f3592i.isStateful()) {
-                this.f3592i.setState(getDrawableState());
+            if (this.checkable && this.checked && this.checkedDrawable != null && this.checkedDrawable.isStateful()) {
+                this.checkedDrawable.setState(getDrawableState());
                 invalidate();
                 return;
             }
             return;
         }
-        if (this.f3597n != null && this.f3597n.isStateful()) {
+        if (this.textColorStateList != null && this.textColorStateList.isStateful()) {
             invalidate();
         }
-        if (this.f3603t && this.f3604u && this.f3599p != null && this.f3599p.isStateful()) {
+        if (this.checkable && this.checked && this.checkedTextColorStateList != null && this.checkedTextColorStateList.isStateful()) {
             invalidate();
         }
     }
 
-    public void setChecked(boolean z) {
-        m7208a(z, false);
+    public void setChecked(boolean checked) {
+        setChecked(checked, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: a */
-    public void m7208a(boolean z, boolean z2) {
-        if (this.f3604u != z) {
-            this.f3604u = z;
+    private void setChecked(boolean checked, boolean fromUser) {
+        if (this.checked != checked) {
+            this.checked = checked;
             invalidate();
-            if (this.f3602s != null) {
-                this.f3602s.mo7202a(this, this.f3604u, z2);
+            if (this.onCheckedChangeListener != null) {
+                this.onCheckedChangeListener.onCheckedChanged(this, this.checked, fromUser);
             }
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void startAnimation(Animation animation) {
         if (DisplayUtils.getDpi() > 160) {
             super.startAnimation(animation);
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void clearAnimation() {
         if (DisplayUtils.getDpi() > 160) {
             super.clearAnimation();
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setAnimation(Animation animation) {
         if (DisplayUtils.getDpi() > 160) {
             super.setAnimation(animation);
         }
     }
 
-    public void setOnCheckedChangeListener(InterfaceC1067a interfaceC1067a) {
-        this.f3602s = interfaceC1067a;
+    public void setOnCheckedChangeListener(OnCheckedChangeListener listener) {
+        this.onCheckedChangeListener = listener;
     }
 }

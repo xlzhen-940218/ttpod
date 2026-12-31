@@ -4,15 +4,15 @@ package com.sds.android.ttpod.framework.modules.core.p116d.p118b;
 /* loaded from: classes.dex */
 class KmpMatch {
     /* renamed from: a */
-    public static long m4181a(byte[] bArr, int i, byte[] bArr2) {
-        int[] m4182a = m4182a(bArr2);
+    public static long indexOf(byte[] bArr, int i, byte[] bArr2) {
+        int[] computeFailureTable = computeFailureTable(bArr2);
         int i2 = 0;
         if (bArr.length == 0) {
             return -1L;
         }
         while (i < bArr.length) {
             while (i2 > 0 && bArr2[i2] != bArr[i]) {
-                i2 = m4182a[i2 - 1];
+                i2 = computeFailureTable[i2 - 1];
             }
             if (bArr2[i2] == bArr[i]) {
                 i2++;
@@ -27,7 +27,7 @@ class KmpMatch {
     }
 
     /* renamed from: a */
-    private static int[] m4182a(byte[] bArr) {
+    private static int[] computeFailureTable(byte[] bArr) {
         int[] iArr = new int[bArr.length];
         int i = 0;
         for (int i2 = 1; i2 < bArr.length; i2++) {

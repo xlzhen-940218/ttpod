@@ -93,7 +93,7 @@ public class FindSongModule extends BaseModule {
     }
 
     public void getIntroduction(Long l) {
-        ModuleRequestHelper.execute(FindSongAPI.m8906a(l.longValue()), CommandID.UPDATE_POPULAR_SONG_INTRODUCTION, id(), null);
+        ModuleRequestHelper.execute(FindSongAPI.getModuleDetail(l.longValue()), CommandID.UPDATE_POPULAR_SONG_INTRODUCTION, id(), null);
     }
 
     public void getDailyRecommend(Integer num) {
@@ -105,72 +105,72 @@ public class FindSongModule extends BaseModule {
     }
 
     public void getRankMusicList(Integer num, Integer num2, String str) {
-        ModuleRequestHelper.execute(RankAPI.m8832a(num.intValue(), num2.intValue()), CommandID.UPDATE_RANK_MUSIC_LIST, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.1
+        ModuleRequestHelper.execute(RankAPI.getRankSongs(num.intValue(), num2.intValue()), CommandID.UPDATE_RANK_MUSIC_LIST, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.1
             @Override // com.sds.android.ttpod.framework.modules.ResultConvert
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public MediaItemListResult mo4042a(OnlineMediaItemsResult onlineMediaItemsResult) {
-                return FindSongModule.this.m4512a(onlineMediaItemsResult);
+            public MediaItemListResult convertResult(OnlineMediaItemsResult onlineMediaItemsResult) {
+                return FindSongModule.this.toMediaItemListResult(onlineMediaItemsResult);
             }
         }, str);
     }
 
     public void getFindSongCategoryList() {
-        m4511a(FindSongAPI.m8910a(), CommandID.UPDATE_FIND_SONG_CATEGORY_LIST);
+        executeDataListRequest(FindSongAPI.getFindSongCategories(), CommandID.UPDATE_FIND_SONG_CATEGORY_LIST);
     }
 
     public void getSingerCategoryList(Integer num) {
-        ModuleRequestHelper.execute(FindSongAPI.m8909a(num.intValue()), CommandID.UPDATE_SINGER_CATEGORY_LIST, id(), null);
+        ModuleRequestHelper.execute(FindSongAPI.getSingerCategories(num.intValue()), CommandID.UPDATE_SINGER_CATEGORY_LIST, id(), null);
     }
 
     public void getSingerCategoryDetail(Integer num, Integer num2) {
-        ModuleRequestHelper.execute(FindSongAPI.m8902b(num.intValue(), num2.intValue()), CommandID.UPDATE_SINGER_CATEGORY_DETAIL, id(), null);
+        ModuleRequestHelper.execute(FindSongAPI.getSingerList(num.intValue(), num2.intValue()), CommandID.UPDATE_SINGER_CATEGORY_DETAIL, id(), null);
     }
 
     public void getSingerSongList(String str, Integer num) {
-        ModuleRequestHelper.execute(FindSongAPI.m8904a(str, num.intValue()), CommandID.UPDATE_SINGER_SONG_LIST, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.3
+        ModuleRequestHelper.execute(FindSongAPI.searchSingerSongs(str, num.intValue()), CommandID.UPDATE_SINGER_SONG_LIST, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.3
             @Override // com.sds.android.ttpod.framework.modules.ResultConvert
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public MediaItemListResult mo4042a(OnlineMediaItemsResult onlineMediaItemsResult) {
-                return FindSongModule.this.m4512a(onlineMediaItemsResult);
+            public MediaItemListResult convertResult(OnlineMediaItemsResult onlineMediaItemsResult) {
+                return FindSongModule.this.toMediaItemListResult(onlineMediaItemsResult);
             }
         });
     }
 
     public void getSongCategoryInfo(String str) {
-        ModuleRequestHelper.execute(RadioAPI.m8837a(), CommandID.UPDATE_SONG_CATEGORY_INFO, id(), null, str);
+        ModuleRequestHelper.execute(RadioAPI.getChannelList(), CommandID.UPDATE_SONG_CATEGORY_INFO, id(), null, str);
     }
 
     public void getSongCategoryDetail(Integer num, Integer num2, String str) {
-        ModuleRequestHelper.execute(RadioAPI.m8836a(num.intValue(), num2.intValue()), CommandID.UPDATE_SONG_CATEGORY_DETAIL, id(), new ResultConvert<OnlineMediaItemsResult, BaseResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.4
+        ModuleRequestHelper.execute(RadioAPI.getChannelSongs(num.intValue(), num2.intValue()), CommandID.UPDATE_SONG_CATEGORY_DETAIL, id(), new ResultConvert<OnlineMediaItemsResult, BaseResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.4
             @Override // com.sds.android.ttpod.framework.modules.ResultConvert
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public BaseResult mo4042a(OnlineMediaItemsResult onlineMediaItemsResult) {
-                return FindSongModule.this.m4512a(onlineMediaItemsResult);
+            public BaseResult convertResult(OnlineMediaItemsResult onlineMediaItemsResult) {
+                return FindSongModule.this.toMediaItemListResult(onlineMediaItemsResult);
             }
         }, str);
     }
 
     public void getRadioCategoryList() {
         LogUtils.debug("FindSongModule", "RadioModule.getRadioCategoryList----->");
-        ModuleRequestHelper.execute(RadioAPI.m8834b(), CommandID.UPDATE_RADIO_CATEGORY_LIST, id(), null);
+        ModuleRequestHelper.execute(RadioAPI.getRadioList(), CommandID.UPDATE_RADIO_CATEGORY_LIST, id(), null);
     }
 
     public void getRadioChannelMusicList(String str, Integer num) {
-        m4511a(RadioAPI.m8835a(str, num.intValue()), CommandID.UPDATE_RADIO_CHANNEL_MUSIC_LIST);
+        executeDataListRequest(RadioAPI.getRadioSongs(str, num.intValue()), CommandID.UPDATE_RADIO_CHANNEL_MUSIC_LIST);
     }
 
     public void getPopularSongList(Integer num, String str) {
-        ModuleRequestHelper.execute(FindSongAPI.m8907a(num.intValue(), str), CommandID.UPDATE_POPULAR_SONG_LIST, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.5
+        ModuleRequestHelper.execute(FindSongAPI.getPlazaSongs(num.intValue(), str), CommandID.UPDATE_POPULAR_SONG_LIST, id(), new ResultConvert<OnlineMediaItemsResult, MediaItemListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.5
             @Override // com.sds.android.ttpod.framework.modules.ResultConvert
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public MediaItemListResult mo4042a(OnlineMediaItemsResult onlineMediaItemsResult) {
-                return FindSongModule.this.m4512a(onlineMediaItemsResult);
+            public MediaItemListResult convertResult(OnlineMediaItemsResult onlineMediaItemsResult) {
+                return FindSongModule.this.toMediaItemListResult(onlineMediaItemsResult);
             }
         });
     }
 
     public void getMVList(Integer num, Integer num2) {
-        ModuleRequestHelper.execute(FindSongAPI.m8901c(num.intValue(), num2.intValue()), CommandID.UPDATE_MV_LIST, id(), null);
+        ModuleRequestHelper.execute(FindSongAPI.getMVList(num.intValue(), num2.intValue()), CommandID.UPDATE_MV_LIST, id(), null);
     }
 
     /* JADX WARN: Type inference failed for: r0v0, types: [com.sds.android.ttpod.framework.modules.b.a$6] */
@@ -182,50 +182,50 @@ public class FindSongModule extends BaseModule {
                 if (decodeFile == null && SDKVersionUtils.sdkThan8()) {
                     decodeFile = ThumbnailUtils.createVideoThumbnail(str, 3);
                 }
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MV_THUMBNAIL, str, decodeFile), ModuleID.FIND_SONG);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MV_THUMBNAIL, str, decodeFile), ModuleID.FIND_SONG);
             }
         }.start();
     }
 
     /* renamed from: a */
-    protected void m4511a(final Request request, final CommandID commandID) {
-        request.m8544a((RequestCallback) new RequestCallback<DataListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.7
+    protected void executeDataListRequest(final Request request, final CommandID commandID) {
+        request.executeAsync((RequestCallback) new RequestCallback<DataListResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.7
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(DataListResult dataListResult) {
-                FindSongModule.this.m4510a(commandID, dataListResult);
+                FindSongModule.this.dispatchDataListResult(commandID, dataListResult);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(DataListResult dataListResult) {
-                FindSongModule.this.m4510a(commandID, (DataListResult) null);
-                //ErrorStatistic.m5236c(request.m8532e());
+                FindSongModule.this.dispatchDataListResult(commandID, (DataListResult) null);
+                //ErrorStatistic.m5236c(request.getFinalUri());
             }
         });
     }
 
     /* renamed from: a */
-    private void m4509a(CommandID commandID, Object... objArr) {
+    private void notifyDataCreated(CommandID commandID, Object... objArr) {
         LogUtils.debug("FindSongModule", "FindSongModule.notifyDataCreated---> responseId: " + commandID + "  responseData: " + objArr);
-        if (objArr != null && m4504a(objArr[0])) {
-            objArr[0] = m4502a((ArrayList) objArr[0]);
+        if (objArr != null && isNonEmptyArrayList(objArr[0])) {
+            objArr[0] = convertOnlineMediaItems((ArrayList) objArr[0]);
         }
-        CommandCenter.getInstance().m4595b(new Command(commandID, objArr), ModuleID.FIND_SONG);
+        CommandCenter.getInstance().executeOnModule(new Command(commandID, objArr), ModuleID.FIND_SONG);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4510a(CommandID commandID, DataListResult dataListResult) {
+    public void dispatchDataListResult(CommandID commandID, DataListResult dataListResult) {
         ArrayList arrayList = null;
         if (dataListResult != null) {
             arrayList = dataListResult.getDataList();
         }
-        m4509a(commandID, arrayList);
+        notifyDataCreated(commandID, arrayList);
     }
 
     /* renamed from: a */
-    private boolean m4504a(Object obj) {
+    private boolean isNonEmptyArrayList(Object obj) {
         if (obj == null || !(obj instanceof ArrayList)) {
             return false;
         }
@@ -237,7 +237,7 @@ public class FindSongModule extends BaseModule {
     }
 
     /* renamed from: a */
-    private ArrayList m4502a(ArrayList arrayList) {
+    private ArrayList convertOnlineMediaItems(ArrayList arrayList) {
         ArrayList arrayList2 = new ArrayList();
         if (arrayList == null) {
             return arrayList2;
@@ -247,7 +247,7 @@ public class FindSongModule extends BaseModule {
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {
             OnlineMediaItem onlineMediaItem = (OnlineMediaItem) it.next();
-            arrayList2.add(MediaItemUtils.m4716a(onlineMediaItem));
+            arrayList2.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
             if (onlineMediaItem.getAuditionUrls() == null || onlineMediaItem.getAuditionUrls().size() == 0) {
                 linkedList.add(Long.valueOf(onlineMediaItem.getSongId()));
             } else if (onlineMediaItem.getDownloadUrls() == null || onlineMediaItem.getDownloadUrls().size() == 0) {
@@ -267,11 +267,11 @@ public class FindSongModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public MediaItemListResult m4512a(OnlineMediaItemsResult onlineMediaItemsResult) {
+    public MediaItemListResult toMediaItemListResult(OnlineMediaItemsResult onlineMediaItemsResult) {
         MediaItemListResult mediaItemListResult = new MediaItemListResult();
         if (onlineMediaItemsResult != null) {
-            mediaItemListResult.m4515a(m4502a((ArrayList) onlineMediaItemsResult.getDataList()));
-            mediaItemListResult.m4516a(onlineMediaItemsResult.getExtra());
+            mediaItemListResult.setDataList(convertOnlineMediaItems((ArrayList) onlineMediaItemsResult.getDataList()));
+            mediaItemListResult.setExtra(onlineMediaItemsResult.getExtra());
             mediaItemListResult.setCode(onlineMediaItemsResult.getCode());
             mediaItemListResult.setMessage(onlineMediaItemsResult.getMessage());
         }
@@ -279,15 +279,15 @@ public class FindSongModule extends BaseModule {
     }
 
     public void findSongRecommendModule() {
-        ModuleRequestHelper.execute(FindSongHotModuleAPI.m8900a(), CommandID.UPDATE_FIND_SONG_RECOMMEND_MODULE, id(), null);
+        ModuleRequestHelper.execute(FindSongHotModuleAPI.getHotModuleNew(), CommandID.UPDATE_FIND_SONG_RECOMMEND_MODULE, id(), null);
     }
 
     public void getFindSongHotSongs(String str, Integer num, Integer num2) {
-        ModuleRequestHelper.execute(FindSongHotModuleAPI.m8898a(str, num.intValue(), num2.intValue()), CommandID.UPDATE_GET_FIND_SONG_HOT_SONGS, id(), null);
+        ModuleRequestHelper.execute(FindSongHotModuleAPI.getHotSongs(str, num.intValue(), num2.intValue()), CommandID.UPDATE_GET_FIND_SONG_HOT_SONGS, id(), null);
     }
 
     public void getFindSongHotList(String str, Integer num, Integer num2) {
-        ModuleRequestHelper.execute(FindSongHotModuleAPI.m8895b(str, num.intValue(), num2.intValue()), CommandID.UPDATE_GET_FIND_SONG_HOT_LIST, id(), null);
+        ModuleRequestHelper.execute(FindSongHotModuleAPI.getHotList(str, num.intValue(), num2.intValue()), CommandID.UPDATE_GET_FIND_SONG_HOT_LIST, id(), null);
     }
 
     public void getFindSongHotSingers(final String str, final Integer num, final Integer num2, final Boolean bool) {
@@ -299,9 +299,9 @@ public class FindSongModule extends BaseModule {
                 ArrayList arrayList3 = new ArrayList();
                 ArrayList arrayList4 = new ArrayList();
                 if (bool.booleanValue()) {
-                    ArrayList m4513a = FindSongModule.this.m4513a(2, 5);
-                    arrayList = FindSongModule.this.m4501b(m4513a);
-                    arrayList2 = m4513a;
+                    ArrayList getRecommendSongIds = FindSongModule.this.getRecommendSongIds(2, 5);
+                    arrayList = FindSongModule.this.parseLongIdList(getRecommendSongIds);
+                    arrayList2 = getRecommendSongIds;
                 } else {
                     arrayList = arrayList3;
                     arrayList2 = arrayList4;
@@ -320,16 +320,16 @@ public class FindSongModule extends BaseModule {
                     sb.append("]");
                 }
                 LogUtils.debug("FindSongModule", "getFindSongHotSingers localSingerNames=" + arrayList2 + ",localSingerIds=" + arrayList);
-                SingerListResult m8531f = FindSongHotModuleAPI.m8897a(str, num.intValue(), num2.intValue(), sb.toString(), arrayList).execute();
+                SingerListResult m8531f = FindSongHotModuleAPI.getSingerList(str, num.intValue(), num2.intValue(), sb.toString(), arrayList).execute();
                 LogUtils.debug("FindSongModule", "getFindSongHotSingers " + m8531f.getDataList());
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_GET_FIND_SONG_HOT_SINGERS, m8531f), ModuleID.FIND_SONG);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_GET_FIND_SONG_HOT_SINGERS, m8531f), ModuleID.FIND_SONG);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public ArrayList<String> m4513a(int i, int i2) {
+    public ArrayList<String> getRecommendSongIds(int i, int i2) {
         ArrayList<String> arrayList = new ArrayList<>();
         List<GroupItem> queryGroupItems = MediaStorage.queryGroupItems(sContext, GroupType.DEFAULT_ARTIST);
         int min = Math.min(i, queryGroupItems.size());
@@ -352,22 +352,22 @@ public class FindSongModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public ArrayList<Long> m4501b(ArrayList<String> arrayList) {
+    public ArrayList<Long> parseLongIdList(ArrayList<String> arrayList) {
         ArrayList<Long> arrayList2 = new ArrayList<>();
         Iterator<String> it = arrayList.iterator();
         while (it.hasNext()) {
-            arrayList2.add(m4503a(it.next()));
+            arrayList2.add(parseLongId(it.next()));
         }
         return arrayList2;
     }
 
     /* renamed from: a */
-    private Long m4503a(String str) {
+    private Long parseLongId(String str) {
         Long l;
         if (StringUtils.isEmpty(str)) {
             return 0L;
         }
-        OnlineMediaItemsResult m8531f = FindSongAPI.m8903a(str, 1, 1).execute();
+        OnlineMediaItemsResult m8531f = FindSongAPI.searchSingerSongs(str, 1, 1).execute();
         ArrayList<OnlineMediaItem> dataList = m8531f.getDataList();
         if (m8531f.getCode() != 1 || dataList.size() <= 0) {
             l = 0L;
@@ -379,26 +379,26 @@ public class FindSongModule extends BaseModule {
     }
 
     public void getFindSongHandpick() {
-        ModuleRequestHelper.execute(FindSongHotModuleAPI.m8896b(), CommandID.UPDATE_GET_FIND_SONG_HANDPICK, id(), null);
+        ModuleRequestHelper.execute(FindSongHotModuleAPI.getHandpick(), CommandID.UPDATE_GET_FIND_SONG_HANDPICK, id(), null);
     }
 
     public void requestVoiceOfChinaResult() {
-        FindSongHotModuleAPI.m8894c().m8544a(new RequestCallback<OperationZoneResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.2
+        FindSongHotModuleAPI.getOperationZone().executeAsync(new RequestCallback<OperationZoneResult>() { // from class: com.sds.android.ttpod.framework.modules.b.a.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OperationZoneResult operationZoneResult) {
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_OPERATION_ZONE_RESULT, operationZoneResult), ModuleID.FIND_SONG);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_OPERATION_ZONE_RESULT, operationZoneResult), ModuleID.FIND_SONG);
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(OperationZoneResult operationZoneResult) {
-                CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_OPERATION_ZONE_RESULT, operationZoneResult), ModuleID.FIND_SONG);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_OPERATION_ZONE_RESULT, operationZoneResult), ModuleID.FIND_SONG);
             }
         });
     }
 
     public void getRecommendContent(Long l) {
-        ModuleRequestHelper.execute(FindSongHotModuleAPI.m8899a(l.longValue()), CommandID.UPDATE_RECOMMEND_CONTENT, id(), null);
+        ModuleRequestHelper.execute(FindSongHotModuleAPI.getRecommendModules(l.longValue()), CommandID.UPDATE_RECOMMEND_CONTENT, id(), null);
     }
 }

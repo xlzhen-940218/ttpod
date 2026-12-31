@@ -15,7 +15,7 @@ public interface Lyric {
     FormattedLyric getFormatterLyric(int lyricDisplayEnum, int width, OnMeasureTextListener onMeasureTextListener);
 
     /* renamed from: a */
-    boolean mo3673a(boolean z);
+    boolean saveToFile(boolean z);
 
     /* renamed from: b */
     int getLrcLineListSize();

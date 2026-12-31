@@ -21,35 +21,35 @@ import java.util.Locale;
 public final class RingtoneUtils {
 
     /* renamed from: a */
-    private static HashMap<String, String> f2513a = new HashMap<>();
+    private static HashMap<String, String> EXTRA_MIME_TYPES = new HashMap<>();
 
     static {
-        f2513a.put("flac", "audio/flac");
-        f2513a.put("ape", "audio/ape");
-        f2513a.put("ogg", "audio/ogg");
+        EXTRA_MIME_TYPES.put("flac", "audio/flac");
+        EXTRA_MIME_TYPES.put("ape", "audio/ape");
+        EXTRA_MIME_TYPES.put("ogg", "audio/ogg");
     }
 
     /* renamed from: a */
-    private static boolean m8246a(String str) {
+    private static boolean isSupportedMimeType(String str) {
         return str != null && (str.startsWith("audio") || str.startsWith("video/3gpp"));
     }
 
     /* renamed from: a */
-    public static int m8247a(Context context, String str, int i) {
+    public static int setRingtone(Context context, String str, int i) {
         LogUtils.info("RingtoneUtils", "setRingtone mediaPath=%s type=%d", str, Integer.valueOf(i));
         File file = new File(str);
         if (file.exists() && file.isFile()) {
             String absolutePath = file.getAbsolutePath();
             String lowerCase = FileUtils.getSuffix(absolutePath).toLowerCase();
-            String mimeTypeFromExtension = f2513a.get(lowerCase) != null ? f2513a.get(lowerCase) : MimeTypeMap.getSingleton().getMimeTypeFromExtension(lowerCase);
+            String mimeTypeFromExtension = EXTRA_MIME_TYPES.get(lowerCase) != null ? EXTRA_MIME_TYPES.get(lowerCase) : MimeTypeMap.getSingleton().getMimeTypeFromExtension(lowerCase);
             LogUtils.info("RingtoneUtils", "setRingtone absPath=%s mimeType=%s", absolutePath, mimeTypeFromExtension);
-            if (m8246a(mimeTypeFromExtension)) {
-                long m8248a = m8248a(context, str);
-                LogUtils.info("RingtoneUtils", "setRingtone id=%d", Long.valueOf(m8248a));
-                if (m8248a > 0) {
-                    return m8250a(context, i, absolutePath, m8248a);
+            if (isSupportedMimeType(mimeTypeFromExtension)) {
+                long queryMediaId = queryMediaId(context, str);
+                LogUtils.info("RingtoneUtils", "setRingtone id=%d", Long.valueOf(queryMediaId));
+                if (queryMediaId > 0) {
+                    return updateRingtoneMedia(context, i, absolutePath, queryMediaId);
                 }
-                return m8249a(context, file, i);
+                return insertRingtoneMedia(context, file, i);
             }
         }
         LogUtils.info("RingtoneUtils", "setRingtone fail");
@@ -57,10 +57,10 @@ public final class RingtoneUtils {
     }
 
     /* renamed from: a */
-    private static int m8250a(Context context, int i, String str, long j) {
+    private static int updateRingtoneMedia(Context context, int i, String str, long j) {
         Uri contentUriForPath = MediaStore.Audio.Media.getContentUriForPath(str);
         LogUtils.info("RingtoneUtils", "updateMedia uri=%s", contentUriForPath.toString());
-        int update = context.getContentResolver().update(contentUriForPath, m8251a(i, new File(str)), "_data=?", new String[]{str});
+        int update = context.getContentResolver().update(contentUriForPath, buildMediaContentValues(i, new File(str)), "_data=?", new String[]{str});
         Uri withAppendedId = ContentUris.withAppendedId(contentUriForPath, j);
         LogUtils.info("RingtoneUtils", "updateMedia uriWithId=%s updatedRows=%d", withAppendedId.toString(), Integer.valueOf(update));
         RingtoneManager.setActualDefaultRingtoneUri(context, i, withAppendedId);
@@ -73,9 +73,9 @@ public final class RingtoneUtils {
     }
 
     /* renamed from: a */
-    private static int m8249a(Context context, File file, int i) {
+    private static int insertRingtoneMedia(Context context, File file, int i) {
         try {
-            Uri insert = context.getContentResolver().insert(MediaStore.Audio.Media.getContentUriForPath(file.getAbsolutePath()), m8251a(i, file));
+            Uri insert = context.getContentResolver().insert(MediaStore.Audio.Media.getContentUriForPath(file.getAbsolutePath()), buildMediaContentValues(i, file));
             RingtoneManager.setActualDefaultRingtoneUri(context, i, insert);
             Ringtone ringtone = RingtoneManager.getRingtone(context, insert);
             Object[] objArr = new Object[1];
@@ -90,7 +90,7 @@ public final class RingtoneUtils {
     }
 
     /* renamed from: a */
-    private static ContentValues m8251a(int i, File file) {
+    private static ContentValues buildMediaContentValues(int i, File file) {
         ContentValues contentValues = new ContentValues();
         switch (i) {
             case 2:
@@ -120,7 +120,7 @@ public final class RingtoneUtils {
     }
 
     /* renamed from: a */
-    private static long m8248a(Context context, String str) {
+    private static long queryMediaId(Context context, String str) {
         long j;
         Cursor query = context.getContentResolver().query(MediaStore.Audio.Media.getContentUriForPath(str), new String[]{"_id"}, "Upper(_data)=?", new String[]{str.toUpperCase(Locale.US)}, "_id");
         if (query == null) {

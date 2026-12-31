@@ -35,8 +35,8 @@ public class SAnimTransImage extends SImage<View> {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SComponent
     /* renamed from: a */
-    protected SkinLayoutParams mo3772a(KXmlParser kXmlParser, int i) {
-        return new C1980a(kXmlParser, i);
+    protected SkinLayoutParams createLayoutParams(KXmlParser kXmlParser, int i) {
+        return new AnimTransLayoutParams(kXmlParser, i);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SComponent
@@ -54,14 +54,14 @@ public class SAnimTransImage extends SImage<View> {
             AnimTransView animTransView = (AnimTransView) view;
             animTransView.setDefaultImageDrawable(skinCache.getDrawable(context.getResources(), this.icon));
             animTransView.setScaleType(getScaleType(this.scaleType));
-            animTransView.m3514a(this.reflectionMaskStartColor, this.reflectionMaskEndColor);
+            animTransView.setReflectionMaskColors(this.reflectionMaskStartColor, this.reflectionMaskEndColor);
             return;
         }
         LogUtils.debug("Image", "initView TTImageSwitcher");
         TTImageSwitcher tTImageSwitcher = (TTImageSwitcher) view;
         tTImageSwitcher.setDefaultImageDrawable(skinCache.getDrawable(context.getResources(), this.icon));
         tTImageSwitcher.setFactory(tTImageSwitcher);
-        tTImageSwitcher.setAllowStart(Preferences.m3003aD());
+        tTImageSwitcher.setAllowStart(Preferences.isArtistPicPlay());
         if (SDKVersionUtils.sdkThan14()) {
             Animation loadAnimation = AnimationUtils.loadAnimation(context, android.R.anim.fade_in);
             loadAnimation.setDuration(1000L);
@@ -75,7 +75,7 @@ public class SAnimTransImage extends SImage<View> {
     /* compiled from: SAnimTransImage.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.b.d$a */
     /* loaded from: classes.dex */
-    public static class C1980a extends SkinLayoutParams {
+    public static class AnimTransLayoutParams extends SkinLayoutParams {
 
         /* renamed from: a */
         private int reflectionHeight;
@@ -86,7 +86,7 @@ public class SAnimTransImage extends SImage<View> {
         /* renamed from: c */
         private int switchAnimation;
 
-        public C1980a(KXmlParser kXmlParser, int i) {
+        public AnimTransLayoutParams(KXmlParser kXmlParser, int i) {
             super(kXmlParser, i);
             this.reflectionHeight = ValueParser.parseCommon(kXmlParser.getAttributeValue(null, "ReflectionHeight"), 0);
             this.divideHeight = ValueParser.parseCommon(kXmlParser.getAttributeValue(null, "DivideHeight"), 0);

@@ -21,72 +21,61 @@ import java.util.Map;
 import java.util.Random;
 import java.util.TreeMap;
 
-/* renamed from: com.sds.android.sdk.lib.openudid.a */
-/* loaded from: classes.dex */
 public class OpenUDIDManager implements ServiceConnection {
 
-    /* renamed from: f */
     private static String uuid = null;
 
-    /* renamed from: g */
-    private static boolean f2399g = false;
+    private static boolean initialized = false;
 
-    /* renamed from: a */
     private final Context context;
 
-    /* renamed from: b */
     private List<ResolveInfo> resolveInfos;
 
-    /* renamed from: d */
     private final SharedPreferences sharedPreferences;
 
-    /* renamed from: e */
     private final Random random = new Random();
 
-    /* renamed from: c */
-    private Map<String, Integer> f2402c = new HashMap();
+    private Map<String, Integer> receivedOpenUDIDs = new HashMap<>();
 
     private OpenUDIDManager(Context context) {
         this.sharedPreferences = context.getSharedPreferences("openudid_prefs", 0);
         this.context = context;
     }
 
-    @Override // android.content.ServiceConnection
-    public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        String readString;
+    @Override
+    public void onServiceConnected(ComponentName componentName, IBinder binder) {
+        String openUDID;
         try {
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInt(this.random.nextInt());
-            Parcel obtain2 = Parcel.obtain();
-            iBinder.transact(1, Parcel.obtain(), obtain2, 0);
-            if (obtain.readInt() == obtain2.readInt() && (readString = obtain2.readString()) != null) {
-                LogUtils.debug("OpenUDID", "Received " + readString);
-                if (this.f2402c.containsKey(readString)) {
-                    this.f2402c.put(readString, Integer.valueOf(this.f2402c.get(readString).intValue() + 1));
+            Parcel data = Parcel.obtain();
+            data.writeInt(this.random.nextInt());
+            Parcel reply = Parcel.obtain();
+            binder.transact(1, Parcel.obtain(), reply, 0);
+            if (data.readInt() == reply.readInt() && (openUDID = reply.readString()) != null) {
+                LogUtils.debug("OpenUDID", "Received " + openUDID);
+                if (this.receivedOpenUDIDs.containsKey(openUDID)) {
+                    this.receivedOpenUDIDs.put(openUDID, Integer.valueOf(this.receivedOpenUDIDs.get(openUDID).intValue() + 1));
                 } else {
-                    this.f2402c.put(readString, 1);
+                    this.receivedOpenUDIDs.put(openUDID, 1);
                 }
             }
         } catch (RemoteException e) {
             LogUtils.error("OpenUDID", "RemoteException: " + e.getMessage());
         }
         this.context.unbindService(this);
-        m8567d();
+        startService();
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public void onServiceDisconnected(ComponentName componentName) {
     }
 
-    /* renamed from: b */
-    private void m8569b() {
+    private void storeOpenUDID() {
         SharedPreferences.Editor edit = this.sharedPreferences.edit();
         edit.putString("openudid", uuid);
         edit.commit();
     }
 
-    /* renamed from: c */
-    private void m8568c() {
+    private void generateOpenUDID() {
         LogUtils.debug("OpenUDID", "Generating openUDID");
         uuid = Settings.Secure.getString(this.context.getContentResolver(), "android_id");
         if (uuid == null || uuid.equals("9774d56d682e549c") || uuid.length() < 15) {
@@ -94,8 +83,7 @@ public class OpenUDIDManager implements ServiceConnection {
         }
     }
 
-    /* renamed from: d */
-    private void m8567d() {
+    private void startService() {
         if (this.resolveInfos.size() > 0) {
             LogUtils.debug("OpenUDID", "Trying service " + ((Object) this.resolveInfos.get(0).loadLabel(this.context.getPackageManager())));
             ServiceInfo serviceInfo = this.resolveInfos.get(0).serviceInfo;
@@ -106,65 +94,58 @@ public class OpenUDIDManager implements ServiceConnection {
                 this.context.bindService(intent, this, Context.BIND_AUTO_CREATE);
                 return;
             } catch (SecurityException e) {
-                m8567d();
+                startService();
                 return;
             }
         }
-        m8566e();
+        getMostFrequentOpenUDID();
         if (uuid == null) {
-            m8568c();
+            generateOpenUDID();
         }
         LogUtils.debug("OpenUDID", "OpenUDID: " + uuid);
-        m8569b();
-        f2399g = true;
+        storeOpenUDID();
+        initialized = true;
     }
 
-    /* renamed from: e */
-    private void m8566e() {
-        if (!this.f2402c.isEmpty()) {
-            TreeMap treeMap = new TreeMap(new C0599a());
-            treeMap.putAll(this.f2402c);
-            uuid = (String) treeMap.firstKey();
+    private void getMostFrequentOpenUDID() {
+        if (!this.receivedOpenUDIDs.isEmpty()) {
+            TreeMap<String, Integer> sortedUDIDs = new TreeMap<>(new ValueComparator());
+            sortedUDIDs.putAll(this.receivedOpenUDIDs);
+            uuid = sortedUDIDs.firstKey();
         }
     }
 
-    /* renamed from: a */
-    public static String m8572a() {
-        if (!f2399g) {
+    public static String getOpenUDID() {
+        if (!initialized) {
             LogUtils.error("OpenUDID", "Initialisation isn't done");
         }
         return uuid;
     }
 
-    /* renamed from: a */
-    public static void m8571a(Context context) {
+    public static void sync(Context context) {
         OpenUDIDManager openUDIDManager = new OpenUDIDManager(context);
         uuid = openUDIDManager.sharedPreferences.getString("openudid", null);
         if (uuid == null) {
             openUDIDManager.resolveInfos = context.getPackageManager().queryIntentServices(new Intent("org.OpenUDID.GETUDID"), 0);
             LogUtils.debug("OpenUDID", openUDIDManager.resolveInfos.size() + " services matches OpenUDID");
             if (openUDIDManager.resolveInfos != null) {
-                openUDIDManager.m8567d();
+                openUDIDManager.startService();
                 return;
             }
             return;
         }
         LogUtils.debug("OpenUDID", "OpenUDID: " + uuid);
-        f2399g = true;
+        initialized = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: OpenUDIDManager.java */
-    /* renamed from: com.sds.android.sdk.lib.openudid.a$a */
-    /* loaded from: classes.dex */
-    public class C0599a implements Comparator {
-        private C0599a() {
+    private class ValueComparator implements Comparator<String> {
+        private ValueComparator() {
         }
 
-        @Override // java.util.Comparator
-        public int compare(Object obj, Object obj2) {
-            if (((Integer) OpenUDIDManager.this.f2402c.get(obj)).intValue() >= ((Integer) OpenUDIDManager.this.f2402c.get(obj2)).intValue()) {
-                if (OpenUDIDManager.this.f2402c.get(obj) == OpenUDIDManager.this.f2402c.get(obj2)) {
+        @Override
+        public int compare(String key1, String key2) {
+            if (OpenUDIDManager.this.receivedOpenUDIDs.get(key1).intValue() >= OpenUDIDManager.this.receivedOpenUDIDs.get(key2).intValue()) {
+                if (OpenUDIDManager.this.receivedOpenUDIDs.get(key1) == OpenUDIDManager.this.receivedOpenUDIDs.get(key2)) {
                     return 0;
                 }
                 return -1;

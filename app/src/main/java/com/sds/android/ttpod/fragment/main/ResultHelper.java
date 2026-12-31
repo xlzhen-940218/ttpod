@@ -18,8 +18,8 @@ public class ResultHelper {
 
     /* renamed from: a */
     public static <T extends BaseResult> void m5665a(ILoadFinished iLoadFinished, T t, InterfaceC1510a interfaceC1510a) {
-        DebugUtils.m8426a(iLoadFinished, "LoadFinished");
-        DebugUtils.m8426a(interfaceC1510a, "Callback");
+        DebugUtils.assertNotNull(iLoadFinished, "LoadFinished");
+        DebugUtils.assertNotNull(interfaceC1510a, "Callback");
         if (iLoadFinished.isLoadFinished()) {
             interfaceC1510a.mo5564a(t);
         }

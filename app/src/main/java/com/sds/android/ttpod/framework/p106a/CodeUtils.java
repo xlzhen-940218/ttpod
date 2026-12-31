@@ -5,7 +5,7 @@ package com.sds.android.ttpod.framework.p106a;
 /* renamed from: com.sds.android.ttpod.framework.a.d */
 /* loaded from: classes.dex */
 public class CodeUtils {
-    public static String m4763a(byte[] bArr, int i, int i2) {
+    public static String detectEncoding(byte[] bArr, int i, int i2) {
         int i3;
         int i4;
         int i5 = i2 + i;
@@ -44,7 +44,7 @@ public class CodeUtils {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean m4764a(byte[] bArr) {
+    public static boolean isValidUtf8(byte[] bArr) {
         boolean z;
         int i;
         int length = bArr.length;

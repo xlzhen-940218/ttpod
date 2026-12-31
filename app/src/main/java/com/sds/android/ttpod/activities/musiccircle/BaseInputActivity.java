@@ -116,7 +116,7 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
             public void mo5433a(ActionBarController.C1070a c1070a) {
                 if (!BaseInputActivity.this.mIsSending) {
                     String trim = BaseInputActivity.this.mContent.getText().toString().trim();
-                    if (!SensitiveWordUtils.m8243a(BaseInputActivity.this).m8242a(trim)) {
+                    if (!SensitiveWordUtils.getInstance(BaseInputActivity.this).containsSensitiveWord(trim)) {
                         BaseInputActivity.this.mIsSending = true;
                         BaseInputActivity.this.startSendingAnimation();
                         BaseInputActivity.this.onSend(trim);

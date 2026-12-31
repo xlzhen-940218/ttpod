@@ -83,7 +83,7 @@ public final class DownloadMenuHandler {
 
     /* renamed from: a */
     public void m6926a(List<MediaItem> list) {
-        if (ListUtils.m4718a(list)) {
+        if (ListUtils.isEmpty(list)) {
             if (EnvironmentUtils.AppConfig.getTestMode()) {
                 throw new IllegalArgumentException("mediaItem should not be null");
             }
@@ -119,10 +119,10 @@ public final class DownloadMenuHandler {
                 LogUtils.error(f3858a, "cast to onlineMediaItem is null");
                 return;
             }
-            AudioQuality m3058L = Preferences.m3058L();
-            if (m3058L != AudioQuality.UNDEFINED) {
+            AudioQuality getAutoDownloadAudioQuality = Preferences.getAutoDownloadAudioQuality();
+            if (getAutoDownloadAudioQuality != AudioQuality.UNDEFINED) {
                 m6928a(mediaItem, SPage.PAGE_NONE);
-                m6936a(onlineMediaItem, mediaItem, m6937a(onlineMediaItem, m3058L));
+                m6936a(onlineMediaItem, mediaItem, m6937a(onlineMediaItem, getAutoDownloadAudioQuality));
                 return;
             }
             m6928a(mediaItem, SPage.PAGE_DIALOG_DOWNLOAD);
@@ -204,7 +204,7 @@ public final class DownloadMenuHandler {
 
     /* renamed from: b */
     private String m6923b(int i) {
-        return String.format(f3860c[i], Float.valueOf(((float) ((Long) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_TOTAL_DOWNLOAD_FILE_SIZE, this.f3862e, m6940a(i)), Long.class)).longValue()) / 1048576.0f));
+        return String.format(f3860c[i], Float.valueOf(((float) ((Long) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TOTAL_DOWNLOAD_FILE_SIZE, this.f3862e, m6940a(i)), Long.class)).longValue()) / 1048576.0f));
     }
 
     /* renamed from: c */
@@ -219,8 +219,8 @@ public final class DownloadMenuHandler {
         if (i == 0) {
             return onlineMediaItem.getLLUrls() == null || onlineMediaItem.getLLUrls().isEmpty();
         } else if (i == 1) {
-            OnlineMediaItem.Url m4682b = OnlineMediaItemUtils.m4682b(onlineMediaItem, AudioQuality.SUPER);
-            return m4682b == null || m4682b.getBitrate() < AudioQuality.bitrateRange(AudioQuality.SUPER)[0];
+            OnlineMediaItem.Url getDownloadUrl = OnlineMediaItemUtils.getDownloadUrl(onlineMediaItem, AudioQuality.SUPER);
+            return getDownloadUrl == null || getDownloadUrl.getBitrate() < AudioQuality.bitrateRange(AudioQuality.SUPER)[0];
         } else {
             return false;
         }
@@ -235,14 +235,14 @@ public final class DownloadMenuHandler {
             if (!StringUtils.isEmpty(((MediaItem) arrayList.get(size)).getLocalDataSource())) {
                 arrayList.remove(size);
             } else {
-                DownloadTaskInfo m4761a = DownloadUtils.m4761a((MediaItem) arrayList.get(size), audioQuality);
-                if (m4761a != null) {
-                    if (FileUtils.exists(m4761a.getSavePath())) {
-                        MediaItemUtils.m4714a((MediaItem) arrayList.get(size), m4761a.getSavePath());
+                DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo((MediaItem) arrayList.get(size), audioQuality);
+                if (createDownloadTaskInfo != null) {
+                    if (FileUtils.exists(createDownloadTaskInfo.getSavePath())) {
+                        MediaItemUtils.updateLocalPath((MediaItem) arrayList.get(size), createDownloadTaskInfo.getSavePath());
                         MediaStorage.updateMediaItem(this.activity, (MediaItem) arrayList.get(size));
                         arrayList.remove(size);
                     } else {
-                        arrayList2.add(m4761a);
+                        arrayList2.add(createDownloadTaskInfo);
                     }
                 }
             }
@@ -267,7 +267,7 @@ public final class DownloadMenuHandler {
             /* renamed from: a */
             public void mo5409a(ActionItem actionItem, int i) {
                 if (inflate != null && ((CheckBox) inflate.findViewById(R.id.dialog_check_box)).isChecked()) {
-                    Preferences.m2895d(AudioQuality.quality(((OnlineMediaUrlWrapper) actionItem.m7004f()).m7013b().getBitrate()));
+                    Preferences.setAutoDownloadAudioQuality(AudioQuality.quality(((OnlineMediaUrlWrapper) actionItem.m7004f()).m7013b().getBitrate()));
                 }
                 OnlineMediaUrlWrapper onlineMediaUrlWrapper = (OnlineMediaUrlWrapper) actionItem.m7004f();
                 OnlineMediaItem.Url m7013b = onlineMediaUrlWrapper.m7013b();
@@ -286,12 +286,12 @@ public final class DownloadMenuHandler {
             LogUtils.error(f3858a, "downloadSingleSong url is null");
             return;
         }
-        DownloadTaskInfo m4759a = DownloadUtils.m4759a(mediaItem.getGroupID(), url.getUrl(), OnlineMediaItemUtils.m4688a(onlineMediaItem, url), Long.valueOf(onlineMediaItem.getSongId()), onlineMediaItem.getTitle(), DownloadTaskInfo.TYPE_AUDIO, true, this.f3863f);
-        m4759a.setAudioQuality(AudioQuality.quality(url.getBitrate()).toString());
-        m4759a.setTag(mediaItem);
+        DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(mediaItem.getGroupID(), url.getUrl(), OnlineMediaItemUtils.buildDownloadSavePath(onlineMediaItem, url), Long.valueOf(onlineMediaItem.getSongId()), onlineMediaItem.getTitle(), DownloadTaskInfo.TYPE_AUDIO, true, this.f3863f);
+        createDownloadTaskInfo.setAudioQuality(AudioQuality.quality(url.getBitrate()).toString());
+        createDownloadTaskInfo.setTag(mediaItem);
 
-        m4759a.setSongType(m6939a(url));
-        CommandCenter.getInstance().execute(new Command(CommandID.ADD_DOWNLOAD_TASK, m4759a));
+        createDownloadTaskInfo.setSongType(m6939a(url));
+        CommandCenter.getInstance().execute(new Command(CommandID.ADD_DOWNLOAD_TASK, createDownloadTaskInfo));
     }
 
     /* renamed from: a */

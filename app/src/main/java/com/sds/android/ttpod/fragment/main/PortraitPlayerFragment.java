@@ -99,7 +99,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         map.put(CommandID.UPDATE_SLEEP_MODE, ReflectUtils.loadMethod(cls, "updateSleepMode", new Class[0]));
         map.put(CommandID.UPDATE_LYRIC_DELETED, ReflectUtils.loadMethod(cls, "lyricDeleted", MediaItem.class));
         map.put(CommandID.UPDATE_PICTURE_DELETED, ReflectUtils.loadMethod(cls, "pictureDeleted", MediaItem.class));
-        map.put(CommandID.UPDATE_REPORT, ReflectUtils.loadMethod(cls, "updateReport", ReportTask.EnumC2097b.class, MediaItem.class, Boolean.class));
+        map.put(CommandID.UPDATE_REPORT, ReflectUtils.loadMethod(cls, "updateReport", ReportTask.ReportReason.class, MediaItem.class, Boolean.class));
         map.put(CommandID.UPDATE_BACKGROUND, ReflectUtils.loadMethod(cls, "updateBackground", Drawable.class));
         map.put(CommandID.UPDATE_FAVORITE_CHANGED, ReflectUtils.loadMethod(cls, "updateFavoriteChanged", new Class[0]));
     }
@@ -148,7 +148,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         super.onPause();
         if (this.mViewController != null && getUserVisibleHint()) {
             this.mViewController.onPanelDisappear();
-            Preferences.m2897d(this.mViewController.getLastDisplayPanelId());
+            Preferences.setPlayerLastDisplayPanel(this.mViewController.getLastDisplayPanelId());
         }
         stopUpdatePlayPosition();
     }
@@ -220,8 +220,8 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                 this.mSkinCache.clear();
             }
             this.mSkinCache = skinCache;
-            if (!Preferences.m3032Y()) {
-                updateBackground(ThemeUtils.m8182a());
+            if (!Preferences.isFollowSkinBackground()) {
+                updateBackground(ThemeUtils.getBackgroundDrawable());
             }
             if (Build.VERSION.SDK_INT > 10) {
                 addTestParticleScene(skinCache);
@@ -262,10 +262,10 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         if (drawable == null) {
             LogUtils.info(TAG, "PortraitPlayerFragment.updateBackground background is null");
         } else if (this.mViewController != null) {
-            if (Preferences.m3032Y()) {
+            if (Preferences.isFollowSkinBackground()) {
                 SkinCache m3151m = Cache.getInstance().getSkinCache();
                 if (m3151m != null) {
-                    drawable = m3151m.m3589b(BaseApplication.getApplication());
+                    drawable = m3151m.loadBackgroundDrawable(BaseApplication.getApplication());
                     if (drawable == null) {
                         drawable = m3151m.getBackground(BaseApplication.getApplication());
                     }
@@ -281,7 +281,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         if (this.mViewController != null) {
             MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
             if (!m3225N.isNull()) {
-                if (MediaItemUtils.m4715a(m3225N)) {
+                if (MediaItemUtils.isFavorite(m3225N)) {
                     m3225N.setFav(true);
                     this.mViewController.mo6443a(true);
                     return;
@@ -294,7 +294,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     public void updateDownloadTaskState(DownloadTaskInfo downloadTaskInfo) {
         //StatisticUtils.m4910a("360", "click", "install_app");
-        ApkUtils.m8311a(getActivity(), downloadTaskInfo.getSavePath());
+        ApkUtils.installApk(getActivity(), downloadTaskInfo.getSavePath());
     }
 
     public void skinChanged() {
@@ -427,7 +427,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         if (this.mViewController != null) {
             loadLyric();
             loadArtistBitmap();
-            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue(), 0.0f);
+            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), 0.0f);
         }
     }
 
@@ -435,7 +435,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void updatePlayMediaInfo() {
         if (this.mViewController != null) {
             this.mViewController.onMetaChange(Cache.getInstance().getCurrentPlayMediaItem());
-            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).m2464l());
+            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
         }
     }
 
@@ -449,17 +449,17 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     public void updatePlayMode() {
         if (this.mViewController != null) {
-            this.mViewController.onPlayModeChange(Preferences.m2862l());
+            this.mViewController.onPlayModeChange(Preferences.getPlayMode());
         }
     }
 
     public void updateSleepMode() {
         if (this.mViewController != null) {
-            this.mViewController.m6525d(((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
+            this.mViewController.m6525d(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
         }
     }
 
-    public void updateReport(ReportTask.EnumC2097b enumC2097b, MediaItem mediaItem, Boolean bool) {
+    public void updateReport(ReportTask.ReportReason enumC2097b, MediaItem mediaItem, Boolean bool) {
         PopupsUtils.m6760a(bool.booleanValue() ? R.string.report_send_successful : R.string.report_send_failed);
     }
 
@@ -478,12 +478,12 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         updatePlayPosition();
         updatePlayMode();
         updateSleepMode();
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         startupSearchLyricPic();
     }
 
     private void startupSearchLyricPic() {
-        SupportFactory.getInstance(BaseApplication.getApplication()).m2477c(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", "search_lyric_pic_command"));
+        SupportFactory.getInstance(BaseApplication.getApplication()).startServiceCommand(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", "search_lyric_pic_command"));
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
@@ -537,7 +537,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                             FragmentActivity activity = PortraitPlayerFragment.this.getActivity();
                             PortraitPlayerFragment.this.startActivityForResult(new Intent(activity, PlayingListActivity.class), 1002);
                             if (PortraitPlayerFragment.this.mSkinCache != null && PortraitPlayerFragment.this.mSkinCache.serializableSkinNotNull() && (m3842b = PortraitPlayerFragment.this.mSkinCache.getSerializableSkin().getPlayerListViewByTransForm(0)) != null) {
-                                PlayingListActivity.overrideActivityInAnimation(activity, m3842b.m3784f());
+                                PlayingListActivity.overrideActivityInAnimation(activity, m3842b.getHighlightColor());
                             }
                             //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_PLAYING_LIST.getValue(), SPage.PAGE_PORTRAIT_PLAYER.getValue(), SPage.PAGE_NONE.getValue()).post();
                             break;
@@ -636,7 +636,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     /* JADX INFO: Access modifiers changed from: private */
     public void checkOfflineModeToShowDialog(final int i) {
-        OfflineModeUtils.m8255a(getActivity(), new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.6
+        OfflineModeUtils.showOfflineConfirmDialog(getActivity(), new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.6
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i2) {
                 switch (i2) {
@@ -781,7 +781,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MessageDialog messageDialog2) {
-                if (!StringUtils.isEmpty(Cache.getInstance().m3159i())) {
+                if (!StringUtils.isEmpty(Cache.getInstance().getCurrentLyricPath())) {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(Cache.getInstance().getCurrentPlayMediaItem());
                     CommandCenter.getInstance().execute(new Command(CommandID.DELETE_LYRIC, arrayList));
@@ -795,19 +795,19 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     /* JADX INFO: Access modifiers changed from: private */
     public void showLyricErrorReportDialog(final MediaItem mediaItem) {
         final ListDialog listDialog = new ListDialog(getActivity(), new ActionItem[]{new ActionItem(0, 0, (int) R.string.download_error), new ActionItem(1, 0, (int) R.string.not_matched), new ActionItem(2, 0, (int) R.string.not_synced_or_misprint)}, (BaseDialog.OnClickListener<? extends ListDialog>) null, (BaseDialog.OnClickListener<? extends ListDialog>) null);
-        listDialog.m7254b(R.string.cancel, null);
+        listDialog.setMiddleButton(R.string.cancel, null);
         listDialog.setTitle(R.string.report_lyric_error);
         listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.2
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
             public void mo5409a(ActionItem actionItem, int i) {
-                ReportTask.EnumC2096a enumC2096a = ReportTask.EnumC2096a.REPORT_NO_CONTENT_STATE;
+                ReportTask.ReportType enumC2096a = ReportTask.ReportType.REPORT_NO_CONTENT_STATE;
                 if (i == 2) {
-                    enumC2096a = ReportTask.EnumC2096a.REPORT_LOW_QUALITY_STATE;
+                    enumC2096a = ReportTask.ReportType.REPORT_LOW_QUALITY_STATE;
                 } else if (i == 1) {
-                    enumC2096a = ReportTask.EnumC2096a.REPORT_NO_MATCH_STATE;
+                    enumC2096a = ReportTask.ReportType.REPORT_NO_MATCH_STATE;
                 }
-                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REPORT_LYRIC_PICTURE, ReportTask.EnumC2097b.REPORT_TYPE_LYRIC, enumC2096a, mediaItem));
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REPORT_LYRIC_PICTURE, ReportTask.ReportReason.REPORT_TYPE_LYRIC, enumC2096a, mediaItem));
                 PopupsUtils.m6760a((int) R.string.thank_you_for_join);
                 listDialog.dismiss();
             }
@@ -817,19 +817,19 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     private void showPictureErrorReportDialog(final MediaItem mediaItem) {
         final ListDialog listDialog = new ListDialog(getActivity(), new ActionItem[]{new ActionItem(0, 0, (int) R.string.download_error), new ActionItem(1, 0, (int) R.string.not_matched), new ActionItem(2, 0, (int) R.string.low_quality)}, (BaseDialog.OnClickListener<? extends ListDialog>) null, (BaseDialog.OnClickListener<? extends ListDialog>) null);
-        listDialog.m7254b(R.string.cancel, null);
+        listDialog.setMiddleButton(R.string.cancel, null);
         listDialog.setTitle(R.string.report_picture_error);
         listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.3
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
             public void mo5409a(ActionItem actionItem, int i) {
-                ReportTask.EnumC2096a enumC2096a = ReportTask.EnumC2096a.REPORT_NO_CONTENT_STATE;
+                ReportTask.ReportType enumC2096a = ReportTask.ReportType.REPORT_NO_CONTENT_STATE;
                 if (i == 1) {
-                    enumC2096a = ReportTask.EnumC2096a.REPORT_NO_MATCH_STATE;
+                    enumC2096a = ReportTask.ReportType.REPORT_NO_MATCH_STATE;
                 } else if (i == 2) {
-                    enumC2096a = ReportTask.EnumC2096a.REPORT_LOW_QUALITY_STATE;
+                    enumC2096a = ReportTask.ReportType.REPORT_LOW_QUALITY_STATE;
                 }
-                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REPORT_LYRIC_PICTURE, ReportTask.EnumC2097b.REPORT_TYPE_LYRIC, enumC2096a, mediaItem));
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REPORT_LYRIC_PICTURE, ReportTask.ReportReason.REPORT_TYPE_LYRIC, enumC2096a, mediaItem));
                 PopupsUtils.m6760a((int) R.string.thank_you_for_join);
                 listDialog.dismiss();
             }
@@ -851,13 +851,13 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         this.mDropDownMenu = null;
         switch (i) {
             case 1:
-                EntryUtils.m8287h(getActivity());
+                EntryUtils.toggleSleepMode(getActivity());
                 return;
             case 2:
-                EntryUtils.m8292c((Context) getActivity());
+                EntryUtils.launchSettings((Context) getActivity());
                 return;
             case 3:
-                EntryUtils.m8296b();
+                EntryUtils.exitApp();
                 return;
             default:
                 return;

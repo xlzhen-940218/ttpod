@@ -17,7 +17,7 @@ import java.util.Locale;
 /* loaded from: classes.dex */
 public class SkinUtils {
     /* renamed from: a */
-    public static String m4646a(String str, int i) {
+    public static String buildSkinProtocolPath(String str, int i) {
         String str2;
         switch (i) {
             case 1:
@@ -34,7 +34,7 @@ public class SkinUtils {
     }
 
     /* renamed from: a */
-    public static String m4647a(String str) {
+    public static String extractSkinPath(String str) {
         if (str.startsWith("assets://")) {
             return str.substring("assets://".length());
         }
@@ -48,7 +48,7 @@ public class SkinUtils {
     }
 
     /* renamed from: b */
-    public static String m4644b(String str) {
+    public static String extractFilePath(String str) {
         if (str.startsWith("assets://") || !str.startsWith("file://")) {
             return "assets://";
         }
@@ -56,7 +56,7 @@ public class SkinUtils {
     }
 
     /* renamed from: a */
-    public static String m4645a(String str, final String str2) {
+    public static String findSkinFile(String str, final String str2) {
         String str3;
         String[] list = new File(str).list(new FilenameFilter() { // from class: com.sds.android.ttpod.framework.a.r.1
             @Override // java.io.FilenameFilter
@@ -80,7 +80,7 @@ public class SkinUtils {
     }
 
     /* renamed from: a */
-    public static File[] m4650a() {
+    public static File[] listLocalSkinFiles() {
         File file = new File(TTPodConfig.getSkinPath());
         if (!file.exists() || !file.isDirectory()) {
             return null;
@@ -94,20 +94,20 @@ public class SkinUtils {
     }
 
     /* renamed from: a */
-    public static boolean m4649a(OnlineSkinItem onlineSkinItem) {
+    public static boolean isSkinVersionSupported(OnlineSkinItem onlineSkinItem) {
         String m8506e = EnvironmentUtils.AppConfig.getAppVersion();
         String version = onlineSkinItem.getVersion();
         return version == null || version.compareTo(m8506e) <= 0;
     }
 
     /* renamed from: a */
-    public static ArrayList<SkinItem> m4648a(OnlineSkinListResult onlineSkinListResult) {
+    public static ArrayList<SkinItem> convertToSkinItems(OnlineSkinListResult onlineSkinListResult) {
         ArrayList<SkinItem> arrayList = new ArrayList<>();
         if (onlineSkinListResult != null && onlineSkinListResult.getSkinItems() != null) {
             Iterator<OnlineSkinItem> it = onlineSkinListResult.getSkinItems().iterator();
             while (it.hasNext()) {
                 OnlineSkinItem next = it.next();
-                if (m4649a(next)) {
+                if (isSkinVersionSupported(next)) {
                     next.setPictureUrl(onlineSkinListResult.getMainUrl() + next.getRecommendPicUrl());
                     next.setSkinUrl("http://api.skin.ttpod.com/skin/apiSkin/download?id=" + next.getId());
                     SkinItem skinItem = new SkinItem(next);

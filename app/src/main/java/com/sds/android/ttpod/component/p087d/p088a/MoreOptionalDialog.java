@@ -34,7 +34,7 @@ public abstract class MoreOptionalDialog extends BaseDialog {
 
     public MoreOptionalDialog(Context context, int i, OnClickListener<MoreOptionalDialog> onClickListener, int i2, OnClickListener<MoreOptionalDialog> onClickListener2) {
         super(context);
-        m7261a(i, onClickListener, i2, onClickListener2);
+        setOKCancelButton(i, onClickListener, i2, onClickListener2);
         this.f3969f = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.i.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {

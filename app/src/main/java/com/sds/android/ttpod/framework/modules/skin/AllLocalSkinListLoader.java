@@ -32,10 +32,10 @@ public class AllLocalSkinListLoader implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         ArrayList arrayList = new ArrayList();
-        arrayList.addAll(m3870c());
-        arrayList.addAll(m3869d());
-        arrayList.addAll(m3868e());
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_ALL_LOCAL_SKIN_LIST, arrayList), ModuleID.SKIN);
+        arrayList.addAll(loadBuiltInSkins());
+        arrayList.addAll(loadDownloadedSkins());
+        arrayList.addAll(loadInstalledApkSkins());
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ALL_LOCAL_SKIN_LIST, arrayList), ModuleID.SKIN);
     }
 
     /* renamed from: b */
@@ -57,7 +57,7 @@ public class AllLocalSkinListLoader implements Runnable {
     }
 
     /* renamed from: c */
-    private ArrayList<SkinItem> m3870c() {
+    private ArrayList<SkinItem> loadBuiltInSkins() {
         ArrayList<SkinItem> arrayList = new ArrayList<>();
         Iterator<SkinItem> it = skinItems.iterator();
         while (it.hasNext()) {
@@ -70,7 +70,7 @@ public class AllLocalSkinListLoader implements Runnable {
     }
 
     /* renamed from: d */
-    private ArrayList<SkinItem> m3869d() {
+    private ArrayList<SkinItem> loadDownloadedSkins() {
         ArrayList<SkinItem> arrayList = new ArrayList<>();
         List<ApplicationInfo> list = null;
         try {
@@ -89,13 +89,13 @@ public class AllLocalSkinListLoader implements Runnable {
     }
 
     /* renamed from: e */
-    private ArrayList<SkinItem> m3868e() {
+    private ArrayList<SkinItem> loadInstalledApkSkins() {
         ArrayList<SkinItem> arrayList = new ArrayList<>();
-        File[] m4650a = SkinUtils.m4650a();
-        if (m4650a != null && m4650a.length > 0) {
-            for (File file : m4650a) {
+        File[] listLocalSkinFiles = SkinUtils.listLocalSkinFiles();
+        if (listLocalSkinFiles != null && listLocalSkinFiles.length > 0) {
+            for (File file : listLocalSkinFiles) {
                 SkinItem skinItem = new SkinItem(file.getAbsolutePath(), 0);
-                skinItem.setSkinInfo(new SkinInfoLoader(skinItem.getPath()).m3576a());
+                skinItem.setSkinInfo(new SkinInfoLoader(skinItem.getPath()).loadSkinInfo());
                 arrayList.add(skinItem);
             }
         }
@@ -118,9 +118,9 @@ public class AllLocalSkinListLoader implements Runnable {
         /* renamed from: a */
         public SSkinInfo getSSKinInfo() {
             SSkinInfo sSkinInfo = null;
-            if (m3530a(m3533a(1, this.path))) {
+            if (openStream(openResourceStream(1, this.path))) {
                 KXmlParser kXmlParser = new KXmlParser();
-                BufferedReader k = m3524k();
+                BufferedReader k = openXmlReader();
                 if (k != null) {
                     try {
                         kXmlParser.setInput(k);

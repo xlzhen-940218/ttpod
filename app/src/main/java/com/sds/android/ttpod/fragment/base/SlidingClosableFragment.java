@@ -56,10 +56,10 @@ public abstract class SlidingClosableFragment extends ActionBarFragment {
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         if (mIsShowSlidingGuideEnabled == null) {
-            mIsShowSlidingGuideEnabled = Boolean.valueOf(Preferences.m2995aL());
+            mIsShowSlidingGuideEnabled = Boolean.valueOf(Preferences.isShowSlidingGuideEnabled());
             if (mIsShowSlidingGuideEnabled.booleanValue()) {
                 new SlidingGuideFragment().show(getFragmentManager(), "sliding");
-                Preferences.m3045R(false);
+                Preferences.setShowSlidingGuideEnabled(false);
             }
         }
     }
@@ -71,17 +71,17 @@ public abstract class SlidingClosableFragment extends ActionBarFragment {
         map.put(CommandID.UPDATE_BACKGROUND, ReflectUtils.loadMethod(getClass(), "updateBackground", Drawable.class));
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        updateBackground(ThemeUtils.m8182a());
+        updateBackground(ThemeUtils.getBackgroundDrawable());
     }
 
     public void updateBackground(Drawable drawable) {
         if (drawable == null) {
             LogUtils.error("SlidingClosableFragment", "SlidingClosableFragment.updateBackground background is null");
         } else {
-            ThemeManager.m3260b(getRootView(), drawable);
+            ThemeManager.setClippedBackground(getRootView(), drawable);
         }
     }
 

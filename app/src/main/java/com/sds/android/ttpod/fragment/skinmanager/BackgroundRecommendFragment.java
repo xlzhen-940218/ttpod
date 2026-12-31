@@ -50,7 +50,7 @@ public class BackgroundRecommendFragment extends BackgroundBaseFragment implemen
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        ThemeUtils.m8181a(view);
+        ThemeUtils.hideActionBar(view);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment

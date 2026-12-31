@@ -26,12 +26,12 @@ public final class SEvent extends SBase implements Container<SMotion> {
     }
 
     /* renamed from: b */
-    public String[] m3803b() {
+    public String[] getTriggers() {
         return this.f6449c;
     }
 
     /* renamed from: c */
-    public SMotion[] m3802c() {
+    public SMotion[] getMotions() {
         return this.f6450d;
     }
 

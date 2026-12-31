@@ -10,8 +10,7 @@ public class BaseResult implements Serializable {
     public static final int APP_RUN_EXCEPTION = -3;
     public static final int ERROR = 0;
 
-    /* renamed from: OK */
-    public static final int f2406OK = 1;
+    public static final int OK = 1;
     public static final int UNABLE_CONNECT_TO_SERVER = -1;
     public static final int UNABLE_PARSE_DATA = -2;
     @SerializedName(value = "code")

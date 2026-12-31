@@ -70,19 +70,19 @@ public final class MediaPlayerProxy {
     private final byte[] f7056w;
 
     /* renamed from: x */
-    private InterfaceC2044c f7057x;
+    private OnPlayerEventListener f7057x;
 
     /* renamed from: y */
-    private InterfaceC2042a f7058y;
+    private OnTrafficListener f7058y;
 
     /* renamed from: z */
-    private InterfaceC2043b f7059z;
+    private OnDurationChangedListener f7059z;
 
     /* renamed from: a */
     private short[] f7034a = new short[512];
 
     /* renamed from: b */
-    private C2045d f7035b = new C2045d();
+    private VolumeFader f7035b = new VolumeFader();
 
     /* renamed from: c */
     private int f7036c = 0;
@@ -116,37 +116,37 @@ public final class MediaPlayerProxy {
             switch (i) {
                 case 1:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_PREPARE");
-                    MediaPlayerProxy.this.m2668q();
+                    MediaPlayerProxy.this.resetEffects();
                     return;
                 case 2:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_PLAY");
                     MediaPlayerProxy.this.playStatus = PlayStatus.STATUS_PLAYING;
-                    MediaPlayerProxy.this.m2729a(Preferences.m2956ao());
+                    MediaPlayerProxy.this.setChannelBalance(Preferences.getChannelBalance());
                     if (MediaPlayerProxy.this.f7057x != null) {
-                        MediaPlayerProxy.this.f7057x.mo2570b();
+                        MediaPlayerProxy.this.f7057x.onPlayStarted();
                         return;
                     }
                     return;
                 case 3:
-                    MediaPlayerProxy.this.m2669p();
+                    MediaPlayerProxy.this.notifyCompleted();
                     return;
                 case 4:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_PAUSE");
                     return;
                 case 5:
                     if (MediaPlayerProxy.this.f7058y != null) {
-                        MediaPlayerProxy.this.f7058y.mo2577a(i3);
+                        MediaPlayerProxy.this.f7058y.onTrafficUpdated(i3);
                     }
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_CLOSE");
                     return;
                 case 6:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_EXCEPTION");
-                    MediaPlayerProxy.this.m2725a(i2, i3, (MediaPlayerNotificationInfo) obj);
+                    MediaPlayerProxy.this.notifyError(i2, i3, (MediaPlayerNotificationInfo) obj);
                     return;
                 case 7:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_UPDATE_DURATION");
                     if (MediaPlayerProxy.this.f7059z != null) {
-                        MediaPlayerProxy.this.f7059z.mo2561a(MediaPlayerProxy.this.f7052s.duration());
+                        MediaPlayerProxy.this.f7059z.onDurationChanged(MediaPlayerProxy.this.f7052s.duration());
                     }
                     if (MediaPlayerProxy.this.f7049p != null) {
                         //OnlineMediaStatistic.m5023j(MediaPlayerProxy.this.f7049p.longValue(), MediaPlayerProxy.this.f7052s.duration() / 1000);
@@ -167,10 +167,10 @@ public final class MediaPlayerProxy {
                 case 16:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_BUFFERING_START");
                     if (MediaPlayerProxy.this.f7057x != null) {
-                        MediaPlayerProxy.this.f7057x.mo2567e();
+                        MediaPlayerProxy.this.f7057x.onBufferingStart();
                     }
                     if (MediaPlayerProxy.this.f7049p != null) {
-                        //OnlineMediaStatistic.m5051a(MediaPlayerProxy.this.f7049p.longValue(), MediaPlayerProxy.this.m2687g());
+                        //OnlineMediaStatistic.m5051a(MediaPlayerProxy.this.f7049p.longValue(), MediaPlayerProxy.this.getPosition());
                         //new //SSystemEvent("SYS_PLAY", "block_start").append("song_id", MediaPlayerProxy.this.f7049p).append("play_type", MediaPlayerProxy.this.f7046m).post();
                         return;
                     }
@@ -178,7 +178,7 @@ public final class MediaPlayerProxy {
                 case 17:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_BUFFERING_DONE");
                     if (MediaPlayerProxy.this.f7057x != null) {
-                        MediaPlayerProxy.this.f7057x.mo2566f();
+                        MediaPlayerProxy.this.f7057x.onBufferingDone();
                     }
                     if (MediaPlayerProxy.this.f7049p != null) {
                         //new //SSystemEvent("SYS_PLAY", "block_done").append("song_id", MediaPlayerProxy.this.f7049p).append("play_type", MediaPlayerProxy.this.f7046m).post();
@@ -228,7 +228,7 @@ public final class MediaPlayerProxy {
                 case 23:
                     LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_CACHE_COMPLETED");
                     if (MediaPlayerProxy.this.f7057x != null) {
-                        MediaPlayerProxy.this.f7057x.mo2565g();
+                        MediaPlayerProxy.this.f7057x.onSeekCompleted();
                     }
                     if (MediaPlayerProxy.this.f7049p != null) {
                         //OnlineMediaStatistic.m5035c(MediaPlayerProxy.this.f7049p.longValue(), System.nanoTime());
@@ -249,7 +249,7 @@ public final class MediaPlayerProxy {
                 MediaPlayerProxy.this.f7036c = 0;
             }
             if (MediaPlayerProxy.this.f7057x != null) {
-                MediaPlayerProxy.this.f7057x.mo2576a();
+                MediaPlayerProxy.this.f7057x.onPrepared();
             }
         }
     };
@@ -260,7 +260,7 @@ public final class MediaPlayerProxy {
         public void onCompletion(MediaPlayer mediaPlayer) {
             MediaPlayerProxy.this.playStatus = PlayStatus.STATUS_STOPPED;
             if (MediaPlayerProxy.this.f7057x != null) {
-                MediaPlayerProxy.this.f7057x.mo2568d();
+                MediaPlayerProxy.this.f7057x.onCompleted();
             }
         }
     };
@@ -278,7 +278,7 @@ public final class MediaPlayerProxy {
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
             MediaPlayerProxy.this.playStatus = PlayStatus.STATUS_STOPPED;
             if (MediaPlayerProxy.this.f7057x != null) {
-                MediaPlayerProxy.this.f7057x.mo2574a(i, 0, null);
+                MediaPlayerProxy.this.f7057x.onError(i, 0, null);
                 return true;
             }
             return true;
@@ -288,50 +288,50 @@ public final class MediaPlayerProxy {
     /* compiled from: MediaPlayerProxy.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.b$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2042a {
+    public interface OnTrafficListener {
         /* renamed from: a */
-        void mo2577a(long j);
+        void onTrafficUpdated(long j);
     }
 
     /* compiled from: MediaPlayerProxy.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.b$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2043b {
+    public interface OnDurationChangedListener {
         /* renamed from: a */
-        void mo2561a(int i);
+        void onDurationChanged(int i);
     }
 
     /* compiled from: MediaPlayerProxy.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.b$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC2044c {
+    public interface OnPlayerEventListener {
         /* renamed from: a */
-        void mo2576a();
+        void onPrepared();
 
         /* renamed from: a */
-        void mo2574a(int i, int i2, MediaPlayerNotificationInfo mediaPlayerNotificationInfo);
+        void onError(int i, int i2, MediaPlayerNotificationInfo mediaPlayerNotificationInfo);
 
         /* renamed from: b */
-        void mo2570b();
+        void onPlayStarted();
 
         /* renamed from: c */
-        void mo2569c();
+        void onPlayStatusChanged();
 
         /* renamed from: d */
-        void mo2568d();
+        void onCompleted();
 
         /* renamed from: e */
-        void mo2567e();
+        void onBufferingStart();
 
         /* renamed from: f */
-        void mo2566f();
+        void onBufferingDone();
 
         /* renamed from: g */
-        void mo2565g();
+        void onSeekCompleted();
     }
 
     /* renamed from: a */
-    private static byte[] m2724a(Context context) {
+    private static byte[] loadActiveKey(Context context) {
         byte[] bArr;
         Exception e;
         ByteArrayOutputStream byteArrayOutputStream = null;
@@ -363,19 +363,19 @@ public final class MediaPlayerProxy {
         this.f7045l = 1.0f;
         // Default to SystemMediaPlayer & SystemEffectHandle for robust arm64-v8a support
         this.f7037d = true;
-        this.f7056w = m2724a(context);
-        this.f7052s = m2682h(this.f7037d);
-        float m2956ao = Preferences.m2956ao();
-        this.f7044k = 1.0f - m2956ao;
-        this.f7045l = m2956ao + 1.0f;
+        this.f7056w = loadActiveKey(context);
+        this.f7052s = createMediaPlayer(this.f7037d);
+        float getChannelBalance = Preferences.getChannelBalance();
+        this.f7044k = 1.0f - getChannelBalance;
+        this.f7045l = getChannelBalance + 1.0f;
     }
 
     /* renamed from: h */
-    private IMediaPlayer m2682h(boolean z) {
-        m2671n();
+    private IMediaPlayer createMediaPlayer(boolean z) {
+        releaseSystemEffectHandle();
         if (!z) {
             try {
-                this.f7050q = this.f7050q == null ? m2675l() : this.f7050q;
+                this.f7050q = this.f7050q == null ? createTTMediaPlayer() : this.f7050q;
                 this.f7053t = this.f7053t == null ? new TTEffectHandle() : this.f7053t;
                 this.f7055v = this.f7053t;
             } catch (Throwable th) {
@@ -383,7 +383,7 @@ public final class MediaPlayerProxy {
             }
         }
         if (z || this.f7050q == null) {
-            this.f7051r = m2673m();
+            this.f7051r = createSystemMediaPlayer();
             if (this.f7054u == null) {
                 try {
                     this.f7054u = new SystemEffectHandle(this.f7051r.getAudioSessionId());
@@ -399,9 +399,9 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: a */
-    public void m2712a(String str, Long l) throws Exception {
+    public void setDataSource(String str, Long l) throws Exception {
         this.f7036c = 0;
-        this.f7052s = m2682h(this.f7037d);
+        this.f7052s = createMediaPlayer(this.f7037d);
         this.f7052s.setDataSourceAsync(str);
         this.f7048o = str;
         this.f7049p = l;
@@ -413,9 +413,9 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: a */
-    public void m2711a(String str, String str2, Long l) throws Exception {
+    public void setDataSource(String str, String str2, Long l) throws Exception {
         this.f7036c = 0;
-        this.f7052s = m2682h(this.f7037d);
+        this.f7052s = createMediaPlayer(this.f7037d);
         if (this.f7043j) {
             this.f7043j = false;
             this.f7052s.setProxyServerConfig(this.f7039f, this.f7040g, this.f7041h, this.f7042i);
@@ -428,30 +428,30 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: a */
-    public String m2730a() {
+    public String getDataSource() {
         return this.f7048o;
     }
 
     /* renamed from: b */
-    public void m2707b() {
+    public void stop() {
         if (this.f7049p != null) {
             //OnlineMediaStatistic.m5035c(this.f7049p.longValue(), System.nanoTime());
-            //OnlineMediaStatistic.m5040b(this.f7049p.longValue(), m2687g() / 1000);
+            //OnlineMediaStatistic.m5040b(this.f7049p.longValue(), getPosition() / 1000);
             //OnlineMediaStatistic.m5032d(this.f7049p.longValue(), this.f7052s.getBufferSize());
             try {
                 //OnlineMediaStatistic.m5052a(this.f7049p.longValue());
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            //new //SSystemEvent("SYS_PLAY", "stop").append("song_id", this.f7049p).append("buffer_size", Integer.valueOf(this.f7052s.getBufferSize())).append("time_played", Integer.valueOf(m2687g() / 1000)).append("play_type", this.f7046m).post();
+            //new //SSystemEvent("SYS_PLAY", "stop").append("song_id", this.f7049p).append("buffer_size", Integer.valueOf(this.f7052s.getBufferSize())).append("time_played", Integer.valueOf(getPosition() / 1000)).append("play_type", this.f7046m).post();
         } else if (FileUtils.isFile(this.f7048o)) {
-            //LocalMediaStatistic.m5194d(this.f7048o, m2687g() / 1000);
+            //LocalMediaStatistic.m5194d(this.f7048o, getPosition() / 1000);
             try {
                 //LocalMediaStatistic.m5200a(this.f7048o);
             } catch (Exception e2) {
                 e2.printStackTrace();
             }
-            //new //SSystemEvent("SYS_PLAY", "stop").append("song_id", this.f7048o).append("buffer_size", Integer.valueOf(this.f7052s.getBufferSize())).append("time_played", Integer.valueOf(m2687g() / 1000)).append("play_type", this.f7046m).post();
+            //new //SSystemEvent("SYS_PLAY", "stop").append("song_id", this.f7048o).append("buffer_size", Integer.valueOf(this.f7052s.getBufferSize())).append("time_played", Integer.valueOf(getPosition() / 1000)).append("play_type", this.f7046m).post();
         }
         if (PlayStatus.STATUS_PLAYING == this.playStatus || (this.f7052s instanceof TTMediaPlayer)) {
             this.f7052s.stop();
@@ -460,11 +460,11 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: c */
-    public void m2702c() {
+    public void pause() {
         this.f7052s.pause();
         this.playStatus = PlayStatus.STATUS_PAUSED;
         if (this.f7057x != null) {
-            this.f7057x.mo2569c();
+            this.f7057x.onPlayStatusChanged();
         }
         //SSystemEvent //SSystemEvent = //new //SSystemEvent("SYS_PLAY", "pause");
         if (this.f7049p != null) {
@@ -476,28 +476,28 @@ public final class MediaPlayerProxy {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: j */
-    public void m2679j() {
+    public void pauseDirect() {
         this.f7052s.pause();
         if (this.f7052s == this.f7051r && this.f7057x != null) {
             this.playStatus = PlayStatus.STATUS_PAUSED;
-            this.f7057x.mo2569c();
+            this.f7057x.onPlayStatusChanged();
         }
     }
 
     /* renamed from: d */
-    public void m2698d() {
+    public void play() {
         this.f7052s.play();
         if (this.f7052s == this.f7051r) {
             this.playStatus = PlayStatus.STATUS_PLAYING;
             if (this.f7057x != null) {
-                this.f7057x.mo2570b();
+                this.f7057x.onPlayStarted();
             }
         }
     }
 
     /* renamed from: e */
-    public void m2694e() {
-        m2677k();
+    public void resume() {
+        resumeDirect();
         //SSystemEvent //SSystemEvent = //new //SSystemEvent("SYS_PLAY", "resume");
         if (this.f7049p != null) {
             //SSystemEvent.append("song_id", this.f7049p).append("play_type", this.f7046m).post();
@@ -508,11 +508,11 @@ public final class MediaPlayerProxy {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: k */
-    public void m2677k() {
+    public void resumeDirect() {
         this.f7052s.resume();
         if (this.f7052s == this.f7051r && this.f7057x != null) {
             this.playStatus = PlayStatus.STATUS_PLAYING;
-            this.f7057x.mo2570b();
+            this.f7057x.onPlayStarted();
         }
     }
 
@@ -522,7 +522,7 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: g */
-    public int m2687g() {
+    public int getPosition() {
         if (this.f7052s != null) {
             return this.f7052s.getPosition();
         }
@@ -530,7 +530,7 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: h */
-    public float m2684h() {
+    public float getBufferPercent() {
         if (this.playStatus == PlayStatus.STATUS_PLAYING || this.playStatus == PlayStatus.STATUS_PAUSED) {
             return this.f7052s.getBufferPercent();
         }
@@ -538,23 +538,23 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: a */
-    public void m2727a(int i) {
+    public void seekTo(int i) {
         int bufferedPercent = this.f7052s.bufferedPercent();
         if (bufferedPercent <= 0 || (bufferedPercent * this.f7052s.duration()) / 100 >= i) {
             this.f7052s.setPosition(i);
             if (this.playStatus == PlayStatus.STATUS_PLAYING) {
-                this.f7035b.m2665a(Preferences.getAudioFadeSeekLength() / 10, 1);
+                this.f7035b.startFade(Preferences.getAudioFadeSeekLength() / 10, 1);
             }
         }
     }
 
     /* renamed from: a */
-    public void m2726a(int i, int i2) {
+    public void setPlayRange(int i, int i2) {
         this.f7052s.setPlayRange(i, i2);
     }
 
     /* renamed from: a */
-    public void m2713a(String str, int i, String str2, boolean z) {
+    public void setProxyServer(String str, int i, String str2, boolean z) {
         this.f7039f = str;
         this.f7040g = i;
         this.f7041h = str2;
@@ -563,14 +563,14 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: l */
-    private TTMediaPlayer m2675l() {
+    private TTMediaPlayer createTTMediaPlayer() {
         TTMediaPlayer tTMediaPlayer = new TTMediaPlayer(this.f7056w, "/data/data/" + EnvironmentUtils.getAppPackageName() + "/lib");
         tTMediaPlayer.setOnMediaPlayerNotifyEventListener(this.f7029A);
         return tTMediaPlayer;
     }
 
     /* renamed from: m */
-    private SystemMediaPlayer m2673m() {
+    private SystemMediaPlayer createSystemMediaPlayer() {
         SystemMediaPlayer systemMediaPlayer = new SystemMediaPlayer();
         systemMediaPlayer.setOnPreparedListener(this.f7030B);
         systemMediaPlayer.setOnCompletionListener(this.f7031C);
@@ -580,7 +580,7 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: n */
-    private void m2671n() {
+    private void releaseSystemEffectHandle() {
         if (this.f7054u != null) {
             this.f7054u.release();
             this.f7054u = null;
@@ -596,7 +596,7 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: o */
-    private void m2670o() {
+    private void releaseTTEffectHandle() {
         if (this.f7053t != null) {
             this.f7053t.release();
             this.f7053t = null;
@@ -609,30 +609,30 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: a */
-    public void m2721a(InterfaceC2044c interfaceC2044c) {
+    public void setOnPlayerEventListener(OnPlayerEventListener interfaceC2044c) {
         this.f7057x = interfaceC2044c;
     }
 
     /* renamed from: a */
-    public void m2723a(InterfaceC2042a interfaceC2042a) {
+    public void setOnTrafficListener(OnTrafficListener interfaceC2042a) {
         this.f7058y = interfaceC2042a;
     }
 
     /* renamed from: a */
-    public void m2722a(InterfaceC2043b interfaceC2043b) {
+    public void setOnDurationChangedListener(OnDurationChangedListener interfaceC2043b) {
         this.f7059z = interfaceC2043b;
     }
 
     /* renamed from: i */
-    public void m2681i() {
-        m2671n();
-        m2670o();
+    public void release() {
+        releaseSystemEffectHandle();
+        releaseTTEffectHandle();
         this.f7052s = null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: p */
-    public void m2669p() {
+    public void notifyCompleted() {
         LogUtils.debug("statistic_MediaPlayerProxy", "MEDIA_COMPLETE");
         this.playStatus = PlayStatus.STATUS_STOPPED;
         if (this.f7049p != null) {
@@ -643,30 +643,30 @@ public final class MediaPlayerProxy {
             //new //SSystemEvent("SYS_PLAY", "complete").append("song_id", this.f7048o).append("play_type", this.f7046m).post();
         }
         if (this.f7057x != null) {
-            this.f7057x.mo2568d();
+            this.f7057x.onCompleted();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m2725a(int i, int i2, MediaPlayerNotificationInfo mediaPlayerNotificationInfo) {
+    public void notifyError(int i, int i2, MediaPlayerNotificationInfo mediaPlayerNotificationInfo) {
         this.playStatus = PlayStatus.STATUS_STOPPED;
         if (this.f7048o.startsWith("/")) {
             this.f7036c = this.f7052s.getPosition();
-            this.f7052s = m2682h(true);
+            this.f7052s = createMediaPlayer(true);
             try {
                 this.f7052s.setDataSourceAsync(this.f7048o);
             } catch (Exception e) {
                 e.printStackTrace();
                 if (this.f7057x != null) {
-                    this.f7057x.mo2574a(i, i2, mediaPlayerNotificationInfo);
+                    this.f7057x.onError(i, i2, mediaPlayerNotificationInfo);
                 }
             }
             //new //SSystemEvent("SYS_PLAY", "error").append("song_id", this.f7048o).append("error_code", Integer.valueOf(i)).append("play_type", this.f7046m).post();
             return;
         }
         if (this.f7057x != null) {
-            this.f7057x.mo2574a(i, i2, mediaPlayerNotificationInfo);
+            this.f7057x.onError(i, i2, mediaPlayerNotificationInfo);
         }
         String str = "";
         String str2 = "";
@@ -679,12 +679,12 @@ public final class MediaPlayerProxy {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: q */
-    public void m2668q() {
+    public void resetEffects() {
         this.f7055v.reset();
         if (this.f7057x != null) {
-            this.f7057x.mo2576a();
+            this.f7057x.onPrepared();
         }
-        m2728a(0.0f, 0.0f);
+        setVolume(0.0f, 0.0f);
         if (this.f7049p != null) {
             //OnlineMediaStatistic.m5030e(this.f7049p.longValue(), System.nanoTime());
             //OnlineMediaStatistic.m5028f(this.f7049p.longValue(), this.f7052s.getFileSize());
@@ -700,85 +700,85 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: a */
-    public boolean m2709a(int[] iArr, int i) {
+    public boolean getCurrentFreq(int[] iArr, int i) {
         if (iArr.length >= i && this.f7052s.getCurFreq(this.f7034a, 512) == 0) {
             if (this.f7052s == this.f7050q) {
-                return Normalizer.m2648a(iArr, i, this.f7034a, 512) == 0;
+                return Normalizer.normalizeSpectrum(iArr, i, this.f7034a, 512) == 0;
             }
             for (int i2 = 0; i2 < i; i2++) {
                 iArr[i2] = this.f7034a[i2];
             }
-            Normalizer.m2649a(iArr, i);
-            Normalizer.m2649a(iArr, i);
-            Normalizer.m2649a(iArr, i);
-            Normalizer.m2649a(iArr, i);
+            Normalizer.smoothSpectrum(iArr, i);
+            Normalizer.smoothSpectrum(iArr, i);
+            Normalizer.smoothSpectrum(iArr, i);
+            Normalizer.smoothSpectrum(iArr, i);
             return true;
         }
         return false;
     }
 
     /* renamed from: a */
-    public boolean m2708a(short[] sArr, int i) {
+    public boolean getCurrentWave(short[] sArr, int i) {
         return sArr.length >= i && this.f7052s.getCurWave(sArr, i) == 0;
     }
 
     /* renamed from: a */
-    public void m2710a(boolean z) {
+    public void setEqualizerEnabled(boolean z) {
         this.f7055v.setEqualizerEnabled(z);
     }
 
     /* renamed from: a */
-    public void m2714a(TTEqualizer.Settings settings) {
+    public void setEqualizer(TTEqualizer.Settings settings) {
         this.f7055v.setEqualizer(settings);
     }
 
     /* renamed from: b */
-    public void m2703b(boolean z) {
+    public void setBassBoostEnabled(boolean z) {
         this.f7055v.setBassBoostEnabled(z);
     }
 
     /* renamed from: b */
-    public void m2706b(int i) {
+    public void setBassBoost(int i) {
         this.f7055v.setBassBoost(i);
     }
 
     /* renamed from: c */
-    public void m2699c(boolean z) {
+    public void setBoostLimitEnabled(boolean z) {
         this.f7055v.setBoostLimitEnabled(z);
     }
 
     /* renamed from: d */
-    public void m2695d(boolean z) {
+    public void setTrebleBoostEnabled(boolean z) {
         this.f7055v.setTrebleBoostEnabled(z);
     }
 
     /* renamed from: c */
-    public void m2701c(int i) {
+    public void setTrebleBoost(int i) {
         this.f7055v.setTrebleBoost(i);
     }
 
     /* renamed from: e */
-    public void m2691e(boolean z) {
+    public void setVirtualizerEnabled(boolean z) {
         this.f7055v.setVirtualizerEnabled(z);
     }
 
     /* renamed from: d */
-    public void m2697d(int i) {
+    public void setVirtualizer(int i) {
         this.f7055v.setVirtualizer(i);
     }
 
     /* renamed from: f */
-    public void m2688f(boolean z) {
+    public void setReverbEnabled(boolean z) {
         this.f7055v.setReverbEnabled(z);
     }
 
     /* renamed from: e */
-    public void m2693e(int i) {
+    public void setReverb(int i) {
         this.f7055v.setReverb(i);
     }
 
     /* renamed from: a */
-    public void m2729a(float f) {
+    public void setChannelBalance(float f) {
         if (this.playStatus != PlayStatus.STATUS_STOPPED) {
             this.f7052s.setChannelBalance(f);
         }
@@ -787,20 +787,20 @@ public final class MediaPlayerProxy {
     }
 
     /* renamed from: g */
-    public void m2685g(boolean z) {
+    public void setAudioEffectLowDelay(boolean z) {
         this.f7052s.setAudioEffectLowDelay(z);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m2728a(float f, float f2) {
+    public void setVolume(float f, float f2) {
         this.f7052s.setVolume(f, f2);
     }
 
     /* compiled from: MediaPlayerProxy.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.b$d */
     /* loaded from: classes.dex */
-    public class C2045d {
+    public class VolumeFader {
 
         /* renamed from: b */
         private int f7066b;
@@ -823,17 +823,17 @@ public final class MediaPlayerProxy {
         /* renamed from: h */
         private int f7072h;
 
-        public C2045d() {
+        public VolumeFader() {
             this.f7071g = new Handler(Looper.getMainLooper()) { // from class: com.sds.android.ttpod.framework.support.a.b.d.1
                 @Override // android.os.Handler
                 public void handleMessage(Message message) {
-                    C2045d.this.m2664a(message);
+                    VolumeFader.this.handleFadeMessage(message);
                 }
             };
         }
 
         /* renamed from: a */
-        public void m2666a(int i, float f, int i2) {
+        public void startFade(int i, float f, int i2) {
             if (i > 0) {
                 this.f7066b = i;
                 this.f7068d = f;
@@ -842,9 +842,9 @@ public final class MediaPlayerProxy {
                 this.f7070f = 0.0f;
                 MediaPlayerProxy.this.f7044k = 0.0f;
                 MediaPlayerProxy.this.f7045l = 0.0f;
-                m2667a();
+                restoreVolume();
                 if (i2 == 0) {
-                    MediaPlayerProxy.this.m2677k();
+                    MediaPlayerProxy.this.resumeDirect();
                 }
                 if (i2 == 1) {
                     this.f7071g.sendEmptyMessageDelayed(0, 200L);
@@ -853,35 +853,35 @@ public final class MediaPlayerProxy {
                 }
             } else if (i2 == 0) {
                 this.f7070f = 1.0f;
-                float m2956ao = Preferences.m2956ao();
-                MediaPlayerProxy.this.f7044k = 1.0f - m2956ao;
-                MediaPlayerProxy.this.f7045l = m2956ao + 1.0f;
-                m2667a();
-                MediaPlayerProxy.this.m2677k();
+                float getChannelBalance = Preferences.getChannelBalance();
+                MediaPlayerProxy.this.f7044k = 1.0f - getChannelBalance;
+                MediaPlayerProxy.this.f7045l = getChannelBalance + 1.0f;
+                restoreVolume();
+                MediaPlayerProxy.this.resumeDirect();
             }
         }
 
         /* renamed from: a */
-        public void m2665a(int i, int i2) {
-            m2666a(i, 0.1f, i2);
+        public void startFade(int i, int i2) {
+            startFade(i, 0.1f, i2);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m2664a(Message message) {
+        public void handleFadeMessage(Message message) {
             switch (message.what) {
                 case 0:
                     this.f7070f += this.f7068d;
-                    float m2956ao = Preferences.m2956ao();
-                    MediaPlayerProxy.this.f7044k = Math.min(this.f7070f, 1.0f - m2956ao);
-                    MediaPlayerProxy.this.f7045l = Math.min(this.f7070f, 1.0f + m2956ao);
-                    if (MediaPlayerProxy.this.f7044k + 1.0E-5f < 1.0f - m2956ao || MediaPlayerProxy.this.f7045l + 1.0E-5f < 1.0f + m2956ao) {
+                    float getChannelBalance = Preferences.getChannelBalance();
+                    MediaPlayerProxy.this.f7044k = Math.min(this.f7070f, 1.0f - getChannelBalance);
+                    MediaPlayerProxy.this.f7045l = Math.min(this.f7070f, 1.0f + getChannelBalance);
+                    if (MediaPlayerProxy.this.f7044k + 1.0E-5f < 1.0f - getChannelBalance || MediaPlayerProxy.this.f7045l + 1.0E-5f < 1.0f + getChannelBalance) {
                         this.f7071g.sendEmptyMessageDelayed(0, this.f7066b);
                         break;
                     } else {
                         this.f7070f = 1.0f;
-                        MediaPlayerProxy.this.f7044k = 1.0f - m2956ao;
-                        MediaPlayerProxy.this.f7045l = m2956ao + 1.0f;
+                        MediaPlayerProxy.this.f7044k = 1.0f - getChannelBalance;
+                        MediaPlayerProxy.this.f7045l = getChannelBalance + 1.0f;
                         break;
                     }
                 case 1:
@@ -896,18 +896,18 @@ public final class MediaPlayerProxy {
                         MediaPlayerProxy.this.f7044k = 0.0f;
                         MediaPlayerProxy.this.f7045l = 0.0f;
                         if (this.f7072h == 0) {
-                            MediaPlayerProxy.this.m2679j();
+                            MediaPlayerProxy.this.pauseDirect();
                             break;
                         }
                     }
                     break;
             }
-            m2667a();
+            restoreVolume();
         }
 
         /* renamed from: a */
-        private void m2667a() {
-            MediaPlayerProxy.this.m2728a(MediaPlayerProxy.this.f7044k, MediaPlayerProxy.this.f7045l);
+        private void restoreVolume() {
+            MediaPlayerProxy.this.setVolume(MediaPlayerProxy.this.f7044k, MediaPlayerProxy.this.f7045l);
         }
     }
 }

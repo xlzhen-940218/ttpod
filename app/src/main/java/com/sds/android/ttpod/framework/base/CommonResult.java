@@ -5,66 +5,66 @@ package com.sds.android.ttpod.framework.base;
 public class CommonResult<ResultObj, ResultType> {
 
     /* renamed from: a */
-    private ErrCode f5722a;
+    private ErrCode errCode;
 
     /* renamed from: b */
-    private String f5723b;
+    private String message;
 
     /* renamed from: c */
-    private ResultType f5724c;
+    private ResultType resultType;
 
     /* renamed from: d */
-    private ResultObj f5725d;
+    private ResultObj resultObj;
 
     public CommonResult(ErrCode errCode) {
-        this.f5722a = errCode;
+        this.errCode = errCode;
     }
 
     public CommonResult(ErrCode errCode, String str) {
-        this.f5722a = errCode;
-        this.f5723b = str;
+        this.errCode = errCode;
+        this.message = str;
     }
 
     public CommonResult(ErrCode errCode, String str, ResultObj resultobj) {
-        this.f5722a = errCode;
-        this.f5723b = str;
-        this.f5725d = resultobj;
+        this.errCode = errCode;
+        this.message = str;
+        this.resultObj = resultobj;
     }
 
     public CommonResult(ErrCode errCode, String str, ResultObj resultobj, ResultType resulttype) {
-        this.f5722a = errCode;
-        this.f5723b = str;
-        this.f5724c = resulttype;
-        this.f5725d = resultobj;
+        this.errCode = errCode;
+        this.message = str;
+        this.resultType = resulttype;
+        this.resultObj = resultobj;
     }
 
     /* renamed from: a */
-    public ErrCode m4585a() {
-        return this.f5722a;
+    public ErrCode getErrCode() {
+        return this.errCode;
     }
 
     /* renamed from: b */
-    public String m4584b() {
-        return this.f5723b;
+    public String getMessage() {
+        return this.message;
     }
 
     /* renamed from: c */
-    public ResultType m4583c() {
-        if (this.f5724c == null) {
+    public ResultType getResultType() {
+        if (this.resultType == null) {
             return null;
         }
-        return this.f5724c;
+        return this.resultType;
     }
 
     /* renamed from: d */
-    public ResultObj m4582d() {
-        if (this.f5725d == null) {
+    public ResultObj getResultObj() {
+        if (this.resultObj == null) {
             return null;
         }
-        return this.f5725d;
+        return this.resultObj;
     }
 
     public String toString() {
-        return "ErrCode:" + this.f5722a + ", ErrMessage:" + this.f5723b + ", ResultObj:" + this.f5725d + (this.f5725d != null ? "(" + this.f5725d.getClass() + ")" : "");
+        return "ErrCode:" + this.errCode + ", ErrMessage:" + this.message + ", ResultObj:" + this.resultObj + (this.resultObj != null ? "(" + this.resultObj.getClass() + ")" : "");
     }
 }

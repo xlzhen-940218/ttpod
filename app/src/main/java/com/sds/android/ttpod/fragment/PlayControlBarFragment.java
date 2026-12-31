@@ -74,9 +74,9 @@ public class PlayControlBarFragment extends BasePlayerFragment {
                 //LocalStatistic.m5180C();
                 //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PLAYBAR_NEXT.getValue(), SPage.PAGE_PLAY_BAR.getValue(), SPage.PAGE_NONE.getValue()).post();
             } else if (id == R.id.itv_playcontrolbar_play) {
-                if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED) {
+                if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED) {
                     CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
-                } else if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_STOPPED) {
+                } else if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_STOPPED) {
                     CommandCenter.getInstance().execute(new Command(CommandID.START, new Object[0]));
                 }
                 //LocalStatistic.m5182A();
@@ -122,27 +122,27 @@ public class PlayControlBarFragment extends BasePlayerFragment {
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         updatePlayMediaInfo();
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
-        updatePlayPosition(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k());
-        if (!StringUtils.isEmpty(Cache.getInstance().m3164g())) {
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
+        updatePlayPosition(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition());
+        if (!StringUtils.isEmpty(Cache.getInstance().getCurrentArtistBitmapPath())) {
             artistBitmapLoadFinished();
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         LogUtils.debug(TAG, "PlayControlBarFragment onThemeLoaded");
-        ThemeUtils.m8172a(this.mItvPlay, ThemeElement.PLAY_BAR_PLAY_IMAGE, (int) R.string.icon_playbar_play, ThemeElement.PLAY_BAR_TEXT);
-        ThemeUtils.m8172a(this.mItvPause, ThemeElement.PLAY_BAR_PAUSE_IMAGE, (int) R.string.icon_playbar_pause, ThemeElement.PLAY_BAR_TEXT);
-        ThemeUtils.m8172a(this.mItvNext, ThemeElement.PLAY_BAR_NEXT_IMAGE, (int) R.string.icon_playbar_next, ThemeElement.PLAY_BAR_TEXT);
-        ThemeUtils.m8172a(this.mItvMenu, ThemeElement.PLAY_BAR_SIDEBAR_IMAGE, (int) R.string.icon_menu_with_four_point, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconDrawableOrText(this.mItvPlay, ThemeElement.PLAY_BAR_PLAY_IMAGE, (int) R.string.icon_playbar_play, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconDrawableOrText(this.mItvPause, ThemeElement.PLAY_BAR_PAUSE_IMAGE, (int) R.string.icon_playbar_pause, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconDrawableOrText(this.mItvNext, ThemeElement.PLAY_BAR_NEXT_IMAGE, (int) R.string.icon_playbar_next, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconDrawableOrText(this.mItvMenu, ThemeElement.PLAY_BAR_SIDEBAR_IMAGE, (int) R.string.icon_menu_with_four_point, ThemeElement.PLAY_BAR_TEXT);
         setBackgroundHeight(this.mRootView);
-        ThemeManager.m3269a(this.mRootView, ThemeElement.PLAY_BAR_BACKGROUND);
-        ThemeManager.m3269a(this.mSongImage, ThemeElement.PLAY_BAR_DEF_ARTIST_IMAGE);
-        ThemeManager.m3269a(this.mSongName, ThemeElement.PLAY_BAR_TEXT);
-        ThemeManager.m3269a(this.mArtistName, ThemeElement.PLAY_BAR_SUB_TEXT);
-        ThemeUtils.m8177a(this.mSeekBar);
+        ThemeManager.applyTheme(this.mRootView, ThemeElement.PLAY_BAR_BACKGROUND);
+        ThemeManager.applyTheme(this.mSongImage, ThemeElement.PLAY_BAR_DEF_ARTIST_IMAGE);
+        ThemeManager.applyTheme(this.mSongName, ThemeElement.PLAY_BAR_TEXT);
+        ThemeManager.applyTheme(this.mArtistName, ThemeElement.PLAY_BAR_SUB_TEXT);
+        ThemeUtils.applySeekBarTheme(this.mSeekBar);
         this.mThemeArtsDrawable = null;
         Bitmap currentArtistBitmap = getCurrentArtistBitmap();
         if (currentArtistBitmap == null) {
@@ -156,7 +156,7 @@ public class PlayControlBarFragment extends BasePlayerFragment {
     private void setBackgroundHeight(View view) {
         int i;
         int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.playcontrol_bar_height);
-        ThemeFramework.AbstractC2016e m3258b = ThemeManager.m3258b(ThemeElement.PLAY_BAR_BACKGROUND);
+        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.PLAY_BAR_BACKGROUND);
         if (m3258b != null) {
             i = m3258b.getHeight();
             if (i <= dimensionPixelSize) {
@@ -228,7 +228,7 @@ public class PlayControlBarFragment extends BasePlayerFragment {
         if (i >= 20) {
             this.mUpdatePlayPositionCount = 0;
             super.updatePlayPosition();
-            updatePlayPosition(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k());
+            updatePlayPosition(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition());
         }
     }
 
@@ -239,10 +239,10 @@ public class PlayControlBarFragment extends BasePlayerFragment {
             }
             if (!Cache.getInstance().getCurrentPlayMediaItem().isNull()) {
                 if (this.mPlayPosition.getVisibility() == View.VISIBLE) {
-                    this.mPlayPosition.setText(DateUtils.m8430a(num.intValue()) + "-" + DateUtils.m8430a(this.mDuration));
+                    this.mPlayPosition.setText(DateUtils.formatDuration(num.intValue()) + "-" + DateUtils.formatDuration(this.mDuration));
                 }
                 this.mSeekBar.setProgress(num.intValue());
-                this.mSeekBar.setSecondaryProgress(Cache.getInstance().getCurrentPlayMediaItem().isOnline() ? (int) (SupportFactory.getInstance(BaseApplication.getApplication()).m2464l() * this.mSeekBar.getMax()) : 0);
+                this.mSeekBar.setSecondaryProgress(Cache.getInstance().getCurrentPlayMediaItem().isOnline() ? (int) (SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent() * this.mSeekBar.getMax()) : 0);
                 return;
             }
             this.mPlayPosition.setText("");
@@ -289,20 +289,20 @@ public class PlayControlBarFragment extends BasePlayerFragment {
         if (cornerRadius != 0) {
             AnimTransView animTransView = this.mArtistFrameView.getAnimTransView();
             int dimension = ((int) getResources().getDimension(R.dimen.playcontrol_bar_background_height)) - (animTransView.getPaddingRight() + animTransView.getPaddingLeft());
-            return BitmapUtils.m4785a(BitmapUtils.m4784a(BitmapUtils.m4786a(bitmap, dimension, dimension, false), true), cornerRadius, true);
+            return BitmapUtils.scaleBitmapBySize(BitmapUtils.createCircleBitmap(BitmapUtils.scaleBitmap(bitmap, dimension, dimension, false), true), cornerRadius, true);
         }
         return bitmap;
     }
 
     private void loadArtsThemeImage() {
         if (this.mThemeArtsDrawable == null) {
-            this.mThemeArtsDrawable = ThemeManager.m3265a(ThemeElement.PLAY_BAR_DEF_ARTIST_IMAGE);
+            this.mThemeArtsDrawable = ThemeManager.getDrawable(ThemeElement.PLAY_BAR_DEF_ARTIST_IMAGE);
         }
         if (this.mThemeArtsDrawable == null) {
             this.mThemeArtsDrawable = getResources().getDrawable(R.drawable.img_artist_default);
         }
         int dimension = (int) getResources().getDimension(R.dimen.playcontrol_bar_height);
-        this.mSongImage.setImageBitmap(cropRoundedBitmap(BitmapUtils.m4781a(this.mThemeArtsDrawable, dimension, dimension)));
+        this.mSongImage.setImageBitmap(cropRoundedBitmap(BitmapUtils.drawableToBitmap(this.mThemeArtsDrawable, dimension, dimension)));
     }
 
     public void pictureDeleted(MediaItem mediaItem) {

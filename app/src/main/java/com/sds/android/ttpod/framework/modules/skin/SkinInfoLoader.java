@@ -23,15 +23,15 @@ public class SkinInfoLoader extends SkinReader implements Runnable {
 
     @Override // java.lang.Runnable
     public void run() {
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SKIN_INFO, this.f6657a, m3576a()), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SKIN_INFO, this.f6657a, loadSkinInfo()), ModuleID.SKIN);
     }
 
     /* renamed from: a */
-    public SSkinInfo m3576a() {
+    public SSkinInfo loadSkinInfo() {
         SSkinInfo sSkinInfo = null;
-        if (m3526e(this.f6657a)) {
+        if (openSkinFile(this.f6657a)) {
             KXmlParser kXmlParser = new KXmlParser();
-            BufferedReader k = m3524k();
+            BufferedReader k = openXmlReader();
             if (k != null) {
                 try {
                     kXmlParser.setInput(k);

@@ -83,7 +83,7 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
 
             @Override // android.widget.AbsListView.OnScrollListener
             public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-                if (ListViewUtils.m8262b(i, i2, i3) && NoticeFragment.this.mRepostNoticeRequestState != RequestState.REQUESTING) {
+                if (ListViewUtils.isNearBottom(i, i2, i3) && NoticeFragment.this.mRepostNoticeRequestState != RequestState.REQUESTING) {
                     NoticeFragment.this.requestRepostNotices();
                 }
             }
@@ -95,11 +95,11 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
         this.mNewFollowerView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                TTPodUser m2954aq = Preferences.m2954aq();
-                if (m2954aq != null) {
+                TTPodUser getUserInfo = Preferences.getUserInfo();
+                if (getUserInfo != null) {
                     WrapFollowersFragment wrapFollowersFragment = new WrapFollowersFragment();
                     Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", m2954aq.getUserId());
+                    bundle2.putLong("user_id", getUserInfo.getUserId());
                     wrapFollowersFragment.setArguments(bundle2);
                     NoticeFragment.this.launchFragment(wrapFollowersFragment);
                 }
@@ -160,15 +160,15 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
                 this.mRepostNoticeRequestState = RequestState.REQUESTED_SUCCESS;
                 if (this.mIsRefreshing) {
                     this.mRepostNotices.clear();
-                    final Request<BaseResult> m8873a = NoticeAPI.m8873a(Preferences.m2954aq().getAccessToken(), NoticeType.REPOST.value());
-                    m8873a.m8544a(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.6
+                    final Request<BaseResult> clearUnread = NoticeAPI.clearUnread(Preferences.getUserInfo().getAccessToken(), NoticeType.REPOST.value());
+                    clearUnread.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.6
                         @Override // com.sds.android.sdk.lib.request.RequestCallback
                         public void onRequestSuccess(BaseResult baseResult) {
                         }
 
                         @Override // com.sds.android.sdk.lib.request.RequestCallback
                         public void onRequestFailure(BaseResult baseResult) {
-                            //ErrorStatistic.m5232g(m8873a.m8532e());
+                            //ErrorStatistic.m5232g(clearUnread.getFinalUri());
                         }
                     });
                 }
@@ -271,17 +271,17 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mNoticeAdapter.getCount());
-        if (m8266a > -1) {
-            final Notice item = this.mNoticeAdapter.getItem(m8266a);
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mNoticeAdapter.getCount());
+        if (getDataPosition > -1) {
+            final Notice item = this.mNoticeAdapter.getItem(getDataPosition);
             PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(1, 0, "删除")}, "消息", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.8
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
                 public void mo5409a(ActionItem actionItem, int i2) {
-                    TTPodUser m2954aq = Preferences.m2954aq();
-                    if (m2954aq != null) {
-                        final Request<BaseResult> m8870a = NoticeAPI.m8870a(m2954aq.getAccessToken(), item.getNoticeId());
-                        m8870a.m8544a(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.8.1
+                    TTPodUser getUserInfo = Preferences.getUserInfo();
+                    if (getUserInfo != null) {
+                        final Request<BaseResult> deleteNotice = NoticeAPI.deleteNotice(getUserInfo.getAccessToken(), item.getNoticeId());
+                        deleteNotice.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.8.1
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestSuccess(BaseResult baseResult) {
                                 int size = NoticeFragment.this.mRepostNotices.size() - 1;
@@ -300,7 +300,7 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
 
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestFailure(BaseResult baseResult) {
-                                //ErrorStatistic.m5232g(m8870a.m8532e());
+                                //ErrorStatistic.m5232g(deleteNotice.getFinalUri());
                                 PopupsUtils.m6721a("删除失败");
                             }
                         });

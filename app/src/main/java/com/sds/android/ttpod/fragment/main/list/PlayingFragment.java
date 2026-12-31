@@ -22,7 +22,7 @@ public class PlayingFragment extends MediaListFragment {
     @Override // com.sds.android.ttpod.fragment.main.list.MediaListFragment, com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
     protected boolean isAZSideBarEnable() {
         String groupID = getGroupID();
-        return (groupID.equals(MediaStorage.GROUP_ID_ALL_LOCAL) || groupID.startsWith(MediaStorage.GROUP_ID_ARTIST_PREFIX) || groupID.startsWith(MediaStorage.GROUP_ID_FOLDER_PREFIX)) && (Preferences.m2860l(groupID).equals("title_key") || Preferences.m2860l(groupID).equals("artist_key"));
+        return (groupID.equals(MediaStorage.GROUP_ID_ALL_LOCAL) || groupID.startsWith(MediaStorage.GROUP_ID_ARTIST_PREFIX) || groupID.startsWith(MediaStorage.GROUP_ID_FOLDER_PREFIX)) && (Preferences.getSortOrderPrefix(groupID).equals("title_key") || Preferences.getSortOrderPrefix(groupID).equals("artist_key"));
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

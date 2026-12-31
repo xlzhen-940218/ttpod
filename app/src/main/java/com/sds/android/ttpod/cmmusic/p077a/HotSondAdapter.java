@@ -233,7 +233,7 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
             public void run() {
                 ArrayList arrayList = new ArrayList();
                 if (!StringUtils.isEmpty(str)) {
-                    arrayList.add(MediaItemUtils.m4711a(str, str2, str3, 0));
+                    arrayList.add(MediaItemUtils.createStreamMediaItem(str, str2, str3, 0));
                     HotSondAdapter.this.m7373a(arrayList, 0);
                 }
             }

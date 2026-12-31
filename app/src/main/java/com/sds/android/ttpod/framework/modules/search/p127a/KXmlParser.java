@@ -1888,7 +1888,7 @@ public class KXmlParser implements XmlPullParser, Closeable {
         nextContentSource = nextContentSource.next;
     }
 
-    public void m3910a() throws XmlPullParserException, IOException {
+    public void skipSubTree() throws XmlPullParserException, IOException {
         require(2, null, null);
         int i = 1;
         while (i > 0) {

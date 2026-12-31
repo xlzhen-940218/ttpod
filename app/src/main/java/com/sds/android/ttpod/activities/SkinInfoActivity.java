@@ -82,7 +82,7 @@ public class SkinInfoActivity extends ActionBarActivity {
 
     protected void loadSkin() {
         this.mSrcSkinPath = parseSkinPath();
-        CommandCenter.getInstance().execute(new Command(CommandID.LOAD_SKIN_WITH_PATH, SkinUtils.m4646a(this.mSrcSkinPath, 0)));
+        CommandCenter.getInstance().execute(new Command(CommandID.LOAD_SKIN_WITH_PATH, SkinUtils.buildSkinProtocolPath(this.mSrcSkinPath, 0)));
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -93,7 +93,7 @@ public class SkinInfoActivity extends ActionBarActivity {
     }
 
     public void onLoadSkinFinished(SkinCache skinCache) {
-        this.mSkinInfo = skinCache.m3582f();
+        this.mSkinInfo = skinCache.getSkinInfo();
         if (this.mSkinInfo != null) {
             this.mName.setText(this.mSkinInfo.getName());
             this.mAuthor.setText(getLabelText(R.string.author, this.mSkinInfo.getAuthor()));

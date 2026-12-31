@@ -15,14 +15,14 @@ import java.io.File;
 /* loaded from: classes.dex */
 public class FileOpenUtils {
     /* renamed from: a */
-    public static boolean m8281a(Context context, DownloadTaskInfo downloadTaskInfo) {
+    public static boolean openDownloadTask(Context context, DownloadTaskInfo downloadTaskInfo) {
         String savePath = downloadTaskInfo.getSavePath();
         if (FileUtils.isFile(savePath)) {
             Integer type = downloadTaskInfo.getType();
             if (type == DownloadTaskInfo.TYPE_AUDIO) {
                 CommandCenter.getInstance().execute(new Command(CommandID.PLAY, savePath));
             } else if (type == DownloadTaskInfo.TYPE_APP) {
-                return ApkUtils.m8311a(context, savePath);
+                return ApkUtils.installApk(context, savePath);
             } else {
                 if (type != DownloadTaskInfo.TYPE_VIDEO) {
                     return false;

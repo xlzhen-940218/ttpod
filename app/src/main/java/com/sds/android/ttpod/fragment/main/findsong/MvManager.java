@@ -57,7 +57,7 @@ public class MvManager {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
     public static void m5554d(Context context, MvPopupDialogCallBack mvPopupDialogCallBack, int i) {
-        if (1 == i && UnicomFlowUtil.m3946f()) {
+        if (1 == i && UnicomFlowUtil.isUnicomSimCard()) {
             m5562a(context, mvPopupDialogCallBack);
         } else {
             mvPopupDialogCallBack.onSuccess();
@@ -66,14 +66,14 @@ public class MvManager {
 
     /* renamed from: a */
     private static void m5562a(final Context context, final MvPopupDialogCallBack mvPopupDialogCallBack) {
-        if (!Preferences.m2916bm()) {
+        if (!Preferences.isUnicomFlow2g3gMvDialog()) {
             mvPopupDialogCallBack.onSuccess();
         }
     }
 
     /* renamed from: e */
     private static void m5553e(Context context, final MvPopupDialogCallBack mvPopupDialogCallBack, final int i) {
-        if (i == 2 ? !Preferences.m2918bk() : !Preferences.m2919bj()) {
+        if (i == 2 ? !Preferences.isUnicomFlowSongMvDialog() : !Preferences.isUnicomFlowProxyMvDialog()) {
             mvPopupDialogCallBack.onSuccess();
             return;
         }
@@ -90,7 +90,7 @@ public class MvManager {
             PopupsUtils.m6721a(context.getString(R.string.cannot_play_for_network_error));
         } else if (2 == EnvironmentUtils.DeviceConfig.getNetworkType()) {
             mvPopupDialogCallBack.onSuccess();
-        } else if (UnicomFlowUtil.m3946f() && HttpRequest.isProxy()) {
+        } else if (UnicomFlowUtil.isUnicomSimCard() && HttpRequest.isProxy()) {
             if (i == 0) {
                 m5553e(context, mvPopupDialogCallBack, i2);
             } else {
@@ -104,9 +104,9 @@ public class MvManager {
     /* renamed from: a */
     public static void m5559a(MediaItem mediaItem) {
         String m5556b = m5556b(mediaItem);
-        DownloadTaskInfo m4760a = DownloadUtils.m4760a(m5556b, TTPodConfig.getMvPath() + File.separator + (mediaItem.getArtist() + " - " + mediaItem.getTitle()) + ("." + FileUtils.getSuffix(FileUtils.getFilename(m5556b))), 0L, mediaItem.getTitle(), DownloadTaskInfo.TYPE_VIDEO, true, "mv_channel");
-        m4760a.setTag(m5556b);
-        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, m4760a));
+        DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(m5556b, TTPodConfig.getMvPath() + File.separator + (mediaItem.getArtist() + " - " + mediaItem.getTitle()) + ("." + FileUtils.getSuffix(FileUtils.getFilename(m5556b))), 0L, mediaItem.getTitle(), DownloadTaskInfo.TYPE_VIDEO, true, "mv_channel");
+        createDownloadTaskInfo.setTag(m5556b);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, createDownloadTaskInfo));
     }
 
     /* renamed from: b */

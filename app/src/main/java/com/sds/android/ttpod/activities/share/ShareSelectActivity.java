@@ -32,7 +32,7 @@ public class ShareSelectActivity extends BaseActivity {
             ShareInfo shareInfo = (ShareInfo) serializableExtra;
             showShareDialogStatistic(shareInfo);
             this.mShareSelectDialog = new ShareSelectDialog(this, shareInfo);
-            UnicomFlowUtil.m3950b(this);
+            UnicomFlowUtil.stopProxyIfActive(this);
         } else if (serializableExtra instanceof Post) {
             this.mShareSelectDialog = new SharePostSelectDialog(this, (Post) serializableExtra);
         } else {
@@ -45,9 +45,9 @@ public class ShareSelectActivity extends BaseActivity {
         this.mShareSelectDialog.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.sds.android.ttpod.activities.share.ShareSelectActivity.1
             @Override // android.content.DialogInterface.OnDismissListener
             public void onDismiss(DialogInterface dialogInterface) {
-                if (ShareSelectActivity.this.mShareSelectDialog != null && ShareSelectActivity.this.mShareSelectDialog.m2006g() == ShareType.SINA_WEIBO && !Preferences.m2948aw()) {
+                if (ShareSelectActivity.this.mShareSelectDialog != null && ShareSelectActivity.this.mShareSelectDialog.m2006g() == ShareType.SINA_WEIBO && !Preferences.isFollowedTtpodSinaWeibo()) {
                     ShareSelectActivity.this.showFollowTTPodOfficialSinaWeiboDialog((SinaWeiboApi) ShareSelectActivity.this.mShareSelectDialog.m2004h());
-                    Preferences.m3065H(true);
+                    Preferences.setFollowedTtpodSinaWeibo(true);
                     return;
                 }
                 ShareSelectActivity.this.finish();

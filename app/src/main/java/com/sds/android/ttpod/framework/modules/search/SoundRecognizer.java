@@ -54,7 +54,7 @@ public class SoundRecognizer implements MRadarSdkListener {
             switch (message.what) {
                 case 1:
                     LogUtils.debug(SoundRecognizer.f6379a, "MSG_FAILED: " + message.obj);
-                    CommandCenter.getInstance().m4604a(new Command(CommandID.SEARCH_RECOGNIZE_ERROR, (EnumC1975a) message.obj), ModuleID.SEARCH);
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SEARCH_RECOGNIZE_ERROR, (RecognizerStatus) message.obj), ModuleID.SEARCH);
                     return;
                 case 2:
                     DoresoMusicTrack[] doresoMusicTrackArr = (DoresoMusicTrack[]) message.obj;
@@ -64,7 +64,7 @@ public class SoundRecognizer implements MRadarSdkListener {
                     } else {
                         list = Arrays.asList(doresoMusicTrackArr);
                     }
-                    CommandCenter.getInstance().m4604a(new Command(CommandID.SEARCH_RECOGNIZE_SUCCESS, list), ModuleID.SEARCH);
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SEARCH_RECOGNIZE_SUCCESS, list), ModuleID.SEARCH);
                     return;
                 default:
                     return;
@@ -75,14 +75,14 @@ public class SoundRecognizer implements MRadarSdkListener {
     /* compiled from: SoundRecognizer.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.search.b$a */
     /* loaded from: classes.dex */
-    public enum EnumC1975a {
+    public enum RecognizerStatus {
         NOT_CONNECT,
         NO_RESULT,
         TIME_OUT
     }
 
     /* renamed from: b */
-    public static SoundRecognizer m3878b() {
+    public static SoundRecognizer getInstance() {
         synchronized (SoundRecognizer.class) {
             if (f6380h == null) {
                 f6380h = new SoundRecognizer(BaseApplication.getApplication());
@@ -97,7 +97,7 @@ public class SoundRecognizer implements MRadarSdkListener {
     }
 
     /* renamed from: c */
-    public synchronized void m3877c() {
+    public synchronized void startRecognize() {
         if (!this.f6383d) {
             LogUtils.debug(f6379a, "recognize start");
             this.f6386g = System.currentTimeMillis();
@@ -109,7 +109,7 @@ public class SoundRecognizer implements MRadarSdkListener {
     }
 
     /* renamed from: d */
-    public synchronized void m3876d() {
+    public synchronized void stopRecognize() {
         if (this.f6383d) {
             LogUtils.debug(f6379a, "stop()");
             this.f6382c.onRecordEnd();
@@ -117,7 +117,7 @@ public class SoundRecognizer implements MRadarSdkListener {
     }
 
     /* renamed from: e */
-    public synchronized void m3875e() {
+    public synchronized void cancelRecognize() {
         if (!this.f6385f) {
             LogUtils.debug(f6379a, "cancel()");
             this.f6382c.m8996b();
@@ -129,7 +129,7 @@ public class SoundRecognizer implements MRadarSdkListener {
     }
 
     /* renamed from: f */
-    public double m3874f() {
+    public double getCurrentVolume() {
         return this.f6381b;
     }
 
@@ -151,9 +151,9 @@ public class SoundRecognizer implements MRadarSdkListener {
             this.f6383d = false;
         }
         if (this.f6384e) {
-            EnumC1975a enumC1975a = EnumC1975a.NO_RESULT;
+            RecognizerStatus enumC1975a = RecognizerStatus.NO_RESULT;
             if (i == 4001 || i == 4002) {
-                enumC1975a = EnumC1975a.NOT_CONNECT;
+                enumC1975a = RecognizerStatus.NOT_CONNECT;
             }
             this.f6387i.sendMessage(this.f6387i.obtainMessage(1, enumC1975a));
         }

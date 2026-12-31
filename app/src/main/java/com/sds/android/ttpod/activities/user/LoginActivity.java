@@ -220,13 +220,13 @@ public class LoginActivity extends SlidingClosableActivity {
         if (status() == 2) {
             PopupsUtils.m6761a();
         }
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
             finish();
-        } else if (commonResult.m4585a() == ErrCode.ErrNotFound) {
+        } else if (commonResult.getErrCode() == ErrCode.ErrNotFound) {
             PopupsUtils.m6760a((int) R.string.login_username_not_exist);
-        } else if (commonResult.m4585a() == ErrCode.ErrPathNotFound) {
-            PopupsUtils.m6721a(commonResult.m4584b());
-        } else if (((UserResult) commonResult.m4582d()).getCode() == 30301) {
+        } else if (commonResult.getErrCode() == ErrCode.ErrPathNotFound) {
+            PopupsUtils.m6721a(commonResult.getMessage());
+        } else if (((UserResult) commonResult.getResultObj()).getCode() == 30301) {
             PopupsUtils.m6760a((int) R.string.auth_failure_tip);
         } else {
             PopupsUtils.m6760a((int) R.string.login_failure_tip_text);

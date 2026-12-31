@@ -6,7 +6,7 @@ import com.sds.android.ttpod.utils.GroupItemUtils;
 public class DraggableSubMediaListFragment extends SubMediaListFragment {
     @Override // com.sds.android.ttpod.fragment.main.list.SubMediaListFragment
     protected String selectMediaListFragmentClassName() {
-        if (!GroupItemUtils.m8267b(getArguments().getString(AbsMediaListFragment.KEY_GROUP_ID))) {
+        if (!GroupItemUtils.isCustomGroupId(getArguments().getString(AbsMediaListFragment.KEY_GROUP_ID))) {
             throw new IllegalArgumentException("list must be Draggable");
         }
         return DraggableMediaListFragment.class.getName();

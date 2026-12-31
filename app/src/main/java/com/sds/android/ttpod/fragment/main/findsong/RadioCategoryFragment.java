@@ -79,15 +79,15 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
             this.mRadioCategoryChannel = (RadioCategoryChannel) arguments.getSerializable("data");
         }
         this.mActiveChannelTitle = Preferences.getOnlineMediaListGroupName();
-        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.m6909b(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.m6909b(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
             this.mCurrentChannelState = 2;
         }
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (m3225N != null && !m3225N.isNull()) {
-            String m3014a = Preferences.m3014a(m3225N);
-            LogUtils.debug(TAG, "getCurrentArtistBitmapPath = " + m3014a);
-            if (!StringUtils.isEmpty(m3014a)) {
-                this.mArtistBitmap = new BitmapUtils().m8446a(m3014a);
+            String getCurrentArtistBitmapPath = Preferences.getCurrentArtistBitmapPath(m3225N);
+            LogUtils.debug(TAG, "getCurrentArtistBitmapPath = " + getCurrentArtistBitmapPath);
+            if (!StringUtils.isEmpty(getCurrentArtistBitmapPath)) {
+                this.mArtistBitmap = new BitmapUtils().decodeBitmap(getCurrentArtistBitmapPath);
             }
         }
     }
@@ -260,7 +260,7 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PAUSE, new Object[0]));
                 return;
             case 3:
-                CommandCenter.getInstance().postInvokeResult(new Command(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED ? CommandID.RESUME : CommandID.START, new Object[0]));
+                CommandCenter.getInstance().postInvokeResult(new Command(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED ? CommandID.RESUME : CommandID.START, new Object[0]));
                 return;
             default:
                 return;
@@ -315,7 +315,7 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
                 m7596e.setVisibility(View.VISIBLE);
                 m7596e.setAnimationResource(R.drawable.xml_imageview_radio_play_animation);
                 m7596e.startAnim();
-                if (!ThemeManager.m3269a(c0966a.getMask(), ThemeElement.TILE_MASK)) {
+                if (!ThemeManager.applyTheme(c0966a.getMask(), ThemeElement.TILE_MASK)) {
                     c0966a.getMask().setBackgroundResource(R.drawable.color_background_radio_playing);
                 }
                 c0966a.getMask().setVisibility(View.VISIBLE);
@@ -333,7 +333,7 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
             m7595f.setVisibility(View.INVISIBLE);
             m7596e.setVisibility(View.INVISIBLE);
             m7596e.stopAnim();
-            ThemeManager.m3269a(c0966a.getMask(), ThemeElement.TILE_BACKGROUND);
+            ThemeManager.applyTheme(c0966a.getMask(), ThemeElement.TILE_BACKGROUND);
             movementImage.setMoveMentBitmap(null);
             movementImage.m1211b();
             movementImage.setVisibility(View.INVISIBLE);

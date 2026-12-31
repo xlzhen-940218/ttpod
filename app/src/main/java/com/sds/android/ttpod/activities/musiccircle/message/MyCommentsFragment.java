@@ -162,15 +162,15 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
                 this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
                 this.mNotices = dataList;
                 this.mCommentAdapter.setDataList((List) dataList);
-                final Request<BaseResult> m8873a = NoticeAPI.m8873a(Preferences.m2954aq().getAccessToken(), NoticeType.COMMENT.value());
-                m8873a.m8544a(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.5
+                final Request<BaseResult> clearUnread = NoticeAPI.clearUnread(Preferences.getUserInfo().getAccessToken(), NoticeType.COMMENT.value());
+                clearUnread.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.5
                     @Override // com.sds.android.sdk.lib.request.RequestCallback
                     public void onRequestSuccess(BaseResult baseResult) {
                     }
 
                     @Override // com.sds.android.sdk.lib.request.RequestCallback
                     public void onRequestFailure(BaseResult baseResult) {
-                        //ErrorStatistic.m5232g(m8873a.m8532e());
+                        //ErrorStatistic.m5232g(clearUnread.getFinalUri());
                     }
                 });
             }
@@ -186,9 +186,9 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mCommentAdapter.getCount());
-        if (m8266a > -1) {
-            final Notice item = this.mCommentAdapter.getItem(m8266a);
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mCommentAdapter.getCount());
+        if (getDataPosition > -1) {
+            final Notice item = this.mCommentAdapter.getItem(getDataPosition);
             PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(0, 0, "回复"), new ActionItem(1, 0, "查看原内容"), new ActionItem(2, 0, "删除")}, "消息", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.6
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
@@ -214,10 +214,10 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
 
     /* JADX INFO: Access modifiers changed from: private */
     public void deleteComment(final Notice notice) {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            final Request<BaseResult> m8870a = NoticeAPI.m8870a(m2954aq.getAccessToken(), notice.getNoticeId());
-            m8870a.m8544a(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.7
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            final Request<BaseResult> deleteNotice = NoticeAPI.deleteNotice(getUserInfo.getAccessToken(), notice.getNoticeId());
+            deleteNotice.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.7
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 public void onRequestSuccess(BaseResult baseResult) {
                     int size = MyCommentsFragment.this.mNotices.size() - 1;
@@ -237,7 +237,7 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 public void onRequestFailure(BaseResult baseResult) {
                     PopupsUtils.m6721a("删除失败");
-                    //ErrorStatistic.m5232g(m8870a.m8532e());
+                    //ErrorStatistic.m5232g(deleteNotice.getFinalUri());
                 }
             });
         }

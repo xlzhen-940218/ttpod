@@ -17,9 +17,9 @@ public final class MusicCircleChecker extends Checker {
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker
     /* renamed from: e */
     protected void mo7935e() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            PostAPI.m8853a(m2954aq.getAccessToken()).m8544a((RequestCallback<BaseResult>) this);
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            PostAPI.checkUpdate(getUserInfo.getAccessToken()).executeAsync((RequestCallback<BaseResult>) this);
         }
     }
 

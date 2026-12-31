@@ -5,17 +5,17 @@ package com.sds.android.ttpod.framework.base;
 /* loaded from: classes.dex */
 public interface IFragmentHandler {
     /* renamed from: c */
-    void mo4568c(BaseFragment baseFragment);
+    void launchFragment(BaseFragment baseFragment);
 
     /* renamed from: d */
-    void mo4567d(BaseFragment baseFragment);
+    void finishFragment(BaseFragment baseFragment);
 
     /* renamed from: e */
-    void mo4566e(BaseFragment baseFragment);
+    void removeFragment(BaseFragment baseFragment);
 
     /* renamed from: g */
-    void mo4565g();
+    void popBackStack();
 
     /* renamed from: h */
-    void mo4564h();
+    void popToRoot();
 }

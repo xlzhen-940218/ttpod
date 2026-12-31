@@ -57,22 +57,22 @@ public class FeedbackModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.c.a.1
             @Override // java.lang.Runnable
             public void run() {
-                PostFeedbackResult postFeedbackResult = new PostFeedbackResult(FeedbackAPI.m8915a(feedbackItem.getProposalContent(), EnvironmentUtils.DeviceConfig.getIPAddress(), feedbackItem.getContactWay()).m8668b());
+                PostFeedbackResult postFeedbackResult = new PostFeedbackResult(FeedbackAPI.createFeedbackThread(feedbackItem.getProposalContent(), EnvironmentUtils.DeviceConfig.getIPAddress(), feedbackItem.getContactWay()).execute());
                 FeedbackItem feedbackItem2 = null;
                 if (postFeedbackResult.isConnected()) {
-                    String m8681b = postFeedbackResult.m8681b();
-                    String substring = m8681b.substring(m8681b.lastIndexOf(47) + 1);
-                    feedbackItem2 = FeedbackAPI.m8917a(substring);
+                    String getLocation = postFeedbackResult.getLocation();
+                    String substring = getLocation.substring(getLocation.lastIndexOf(47) + 1);
+                    feedbackItem2 = FeedbackAPI.getFeedbackThread(substring);
                     if (feedbackItem2 == null) {
                         feedbackItem2 = feedbackItem;
                         feedbackItem2.setId(substring);
                         feedbackItem2.setLastUpdated(System.currentTimeMillis());
                     }
-                    Map<String, FeedbackItem> m3147q = Cache.getInstance().m3147q();
-                    m3147q.put(substring, feedbackItem2);
-                    Cache.getInstance().m3198a(m3147q);
+                    Map<String, FeedbackItem> getFeedback = Cache.getInstance().getFeedback();
+                    getFeedback.put(substring, feedbackItem2);
+                    Cache.getInstance().setFeedback(getFeedback);
                 }
-                CommandCenter.getInstance().m4595b(new Command(CommandID.PROPOSAL_FEEDBACK_FINISH, postFeedbackResult, feedbackItem2), ModuleID.FEEDBACK);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.PROPOSAL_FEEDBACK_FINISH, postFeedbackResult, feedbackItem2), ModuleID.FEEDBACK);
             }
         });
     }
@@ -83,9 +83,9 @@ public class FeedbackModule extends BaseModule {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.c.a.2
                 @Override // java.lang.Runnable
                 public void run() {
-                    RequestRest m8918a = FeedbackAPI.m8918a(l, null);
+                    RequestRest getFeedbackThreads = FeedbackAPI.getFeedbackThreads(l, null);
                     long currentTimeMillis = System.currentTimeMillis();
-                    GetFeedbackResult getFeedbackResult = new GetFeedbackResult(m8918a.m8668b());
+                    GetFeedbackResult getFeedbackResult = new GetFeedbackResult(getFeedbackThreads.execute());
                     ArrayList arrayList = new ArrayList();
                     if (getFeedbackResult.isConnected() && getFeedbackResult.getContent() != null) {
                         ArrayList<FeedbackItem> mo8674a = getFeedbackResult.getData();
@@ -101,11 +101,11 @@ public class FeedbackModule extends BaseModule {
                                 lastUpdated = currentTimeMillis < next.getLastUpdated() ? next.getLastUpdated() : currentTimeMillis;
                             }
                         }
-                        Preferences.m2890e(currentTimeMillis);
-                        FeedbackModule.this.m4488a((List<FeedbackItem>) mo8674a, false);
-                        arrayList = new ArrayList(Cache.getInstance().m3147q().values());
+                        Preferences.setFeedbackLastUpdateTime(currentTimeMillis);
+                        FeedbackModule.this.saveFeedbackItems((List<FeedbackItem>) mo8674a, false);
+                        arrayList = new ArrayList(Cache.getInstance().getFeedback().values());
                     }
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.REQUEST_FEEDBACK_LIST_FINISH, getFeedbackResult, arrayList, Boolean.valueOf(FeedbackModule.this.f5777b)), ModuleID.FEEDBACK);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.REQUEST_FEEDBACK_LIST_FINISH, getFeedbackResult, arrayList, Boolean.valueOf(FeedbackModule.this.f5777b)), ModuleID.FEEDBACK);
                     FeedbackModule.this.f5776a = false;
                     FeedbackModule.this.f5777b = false;
                 }
@@ -117,7 +117,7 @@ public class FeedbackModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.c.a.3
             @Override // java.lang.Runnable
             public void run() {
-                GetFeedbackMessageResult getFeedbackMessageResult = new GetFeedbackMessageResult(FeedbackAPI.m8916a(str, l, (String) null).m8668b());
+                GetFeedbackMessageResult getFeedbackMessageResult = new GetFeedbackMessageResult(FeedbackAPI.getThreadMessages(str, l, (String) null).execute());
                 ArrayList<FeedbackMessage> arrayList = new ArrayList<>();
                 if (getFeedbackMessageResult.isConnected() && getFeedbackMessageResult.getContent() != null) {
                     arrayList = getFeedbackMessageResult.getData();
@@ -125,11 +125,11 @@ public class FeedbackModule extends BaseModule {
                         @Override // java.util.Comparator
                         /* renamed from: a */
                         public int compare(FeedbackMessage feedbackMessage, FeedbackMessage feedbackMessage2) {
-                            return m4486a(feedbackMessage.getTimestamp(), feedbackMessage2.getTimestamp());
+                            return compareTimestamp(feedbackMessage.getTimestamp(), feedbackMessage2.getTimestamp());
                         }
 
                         /* renamed from: a */
-                        private int m4486a(long j, long j2) {
+                        private int compareTimestamp(long j, long j2) {
                             if (j > j2) {
                                 return 1;
                             }
@@ -146,7 +146,7 @@ public class FeedbackModule extends BaseModule {
                 objArr[0] = getFeedbackMessageResult;
                 objArr[1] = arrayList;
                 objArr[2] = Boolean.valueOf(l != null);
-                m4607a.m4595b(new Command(commandID, objArr), ModuleID.FEEDBACK);
+                m4607a.executeOnModule(new Command(commandID, objArr), ModuleID.FEEDBACK);
             }
         });
     }
@@ -155,13 +155,13 @@ public class FeedbackModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.c.a.4
             @Override // java.lang.Runnable
             public void run() {
-                PostFeedbackMessageResult postFeedbackMessageResult = new PostFeedbackMessageResult(FeedbackAPI.m8911b(feedbackMessage.getThreadId(), feedbackMessage.getType(), feedbackMessage.getContent()).m8668b());
+                PostFeedbackMessageResult postFeedbackMessageResult = new PostFeedbackMessageResult(FeedbackAPI.sendThreadMessage(feedbackMessage.getThreadId(), feedbackMessage.getType(), feedbackMessage.getContent()).execute());
                 feedbackMessage.setMsgSource(0);
                 feedbackMessage.setTimestamp(System.currentTimeMillis());
-                Map<String, FeedbackItem> m3147q = Cache.getInstance().m3147q();
-                m3147q.get(feedbackMessage.getThreadId()).setLastUpdated(feedbackMessage.getTimestamp());
-                Cache.getInstance().m3198a(m3147q);
-                CommandCenter.getInstance().m4595b(new Command(CommandID.SEND_FEEDBACK_MESSAGE_FINISH, postFeedbackMessageResult, feedbackMessage), ModuleID.FEEDBACK);
+                Map<String, FeedbackItem> getFeedback = Cache.getInstance().getFeedback();
+                getFeedback.get(feedbackMessage.getThreadId()).setLastUpdated(feedbackMessage.getTimestamp());
+                Cache.getInstance().setFeedback(getFeedback);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.SEND_FEEDBACK_MESSAGE_FINISH, postFeedbackMessageResult, feedbackMessage), ModuleID.FEEDBACK);
             }
         });
     }
@@ -170,12 +170,12 @@ public class FeedbackModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.c.a.5
             @Override // java.lang.Runnable
             public void run() {
-                GetFeedbackResult getFeedbackResult = new GetFeedbackResult(FeedbackAPI.m8919a(l).m8668b());
+                GetFeedbackResult getFeedbackResult = new GetFeedbackResult(FeedbackAPI.getFeedbackThreadsBySource(l).execute());
                 if (getFeedbackResult.isConnected()) {
                     ArrayList<FeedbackItem> mo8674a = getFeedbackResult.getData();
                     if (mo8674a.size() != 0) {
-                        FeedbackModule.this.m4488a((List<FeedbackItem>) mo8674a, true);
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.NEW_REPLYIED_FEEDBACKS_RECEIVED, mo8674a), ModuleID.FEEDBACK);
+                        FeedbackModule.this.saveFeedbackItems((List<FeedbackItem>) mo8674a, true);
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.NEW_REPLYIED_FEEDBACKS_RECEIVED, mo8674a), ModuleID.FEEDBACK);
                     }
                 }
             }
@@ -184,9 +184,9 @@ public class FeedbackModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4488a(List<FeedbackItem> list, boolean z) {
-        Map<String, FeedbackItem> m3147q = Cache.getInstance().m3147q();
-        HashMap hashMap = m3147q == null ? new HashMap() : (HashMap) m3147q;
+    public void saveFeedbackItems(List<FeedbackItem> list, boolean z) {
+        Map<String, FeedbackItem> getFeedback = Cache.getInstance().getFeedback();
+        HashMap hashMap = getFeedback == null ? new HashMap() : (HashMap) getFeedback;
         for (FeedbackItem feedbackItem : list) {
             FeedbackItem feedbackItem2 = (FeedbackItem) hashMap.get(feedbackItem.getId());
             if (feedbackItem2 == null || feedbackItem.getLastUpdated() > feedbackItem2.getLastUpdated()) {
@@ -197,6 +197,6 @@ public class FeedbackModule extends BaseModule {
             }
             hashMap.put(feedbackItem.getId(), feedbackItem);
         }
-        Cache.getInstance().m3198a(hashMap);
+        Cache.getInstance().setFeedback(hashMap);
     }
 }

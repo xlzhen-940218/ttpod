@@ -21,63 +21,45 @@ import java.util.HashMap;
 
 import org.apache.http.client.methods.HttpGet;
 
-/* renamed from: com.sds.android.sdk.core.download.b */
-/* loaded from: classes.dex */
 public final class Task implements Runnable {
 
-    /* renamed from: a */
     private int threadCount;
 
-    /* renamed from: b */
     private Handler handler;
 
-    /* renamed from: c */
     private TaskInfo taskInfo;
 
-    /* renamed from: d */
     private TaskCallback taskCallback;
 
-    /* renamed from: e */
     private byte[] tmpData;
 
-    /* renamed from: f */
     private HttpGet httpGet;
 
-    /* renamed from: g */
     private InputStream inputStream;
 
-    /* renamed from: h */
     private FileOutputStream fileOutputStream;
 
-    /* compiled from: Task.java */
-    /* renamed from: com.sds.android.sdk.core.download.b$a */
-    /* loaded from: classes.dex */
     public static abstract class TaskCallback {
-        /* renamed from: a */
         public void connecting(TaskInfo taskInfo) {
         }
 
-        /* renamed from: b */
         public void start(TaskInfo taskInfo) {
         }
 
-        /* renamed from: c */
         public void downloaded(TaskInfo taskInfo) {
         }
 
-        /* renamed from: a */
-        public void error(TaskInfo taskInfo, ErrorCodeType enumC0579b) {
+        public void error(TaskInfo taskInfo, ErrorCodeType errorCodeType) {
         }
 
-        /* renamed from: b */
-        public void mo2409b(TaskInfo taskInfo, ErrorCodeType enumC0579b) {
+        public void retryError(TaskInfo taskInfo, ErrorCodeType errorCodeType) {
         }
     }
 
     public Task(TaskInfo taskInfo) {
         this.threadCount = 5;
-        this.handler = new Handler(Looper.getMainLooper()) { // from class: com.sds.android.sdk.core.download.b.1
-            @Override // android.os.Handler
+        this.handler = new Handler(Looper.getMainLooper()) {
+            @Override
             public void handleMessage(Message message) {
                 synchronized (this) {
                     if (Task.this.taskInfo != null) {
@@ -103,7 +85,7 @@ public final class Task implements Runnable {
                                 Task.this.taskCallback.error(Task.this.taskInfo, (ErrorCodeType) message.obj);
                                 break;
                             case 4:
-                                Task.this.taskCallback.mo2409b(Task.this.taskInfo, (ErrorCodeType) message.obj);
+                                Task.this.taskCallback.retryError(Task.this.taskInfo, (ErrorCodeType) message.obj);
                                 break;
                             default:
                                 throw new IllegalArgumentException("Invalid Message Id !!");
@@ -126,17 +108,15 @@ public final class Task implements Runnable {
         }
     }
 
-    public Task(TaskInfo taskInfo, TaskCallback abstractC0578a) {
+    public Task(TaskInfo taskInfo, TaskCallback taskCallback) {
         this(taskInfo);
-        this.taskCallback = abstractC0578a;
+        this.taskCallback = taskCallback;
     }
 
-    /* renamed from: a */
     public TaskInfo getTaskInfo() {
         return this.taskInfo;
     }
 
-    /* renamed from: b */
     public void close() {
         synchronized (this) {
             this.taskInfo.setState(3);
@@ -158,37 +138,36 @@ public final class Task implements Runnable {
         }
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         while (this.threadCount > 0 && !isRunning()) {
             execute();
         }
     }
 
-    /* renamed from: c */
     private void execute() {
         try {
             if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                m8734a(ErrorCodeType.NETWORK_UNAVAILABLE);
+                notifyError(ErrorCodeType.NETWORK_UNAVAILABLE);
             }
             if (!this.taskInfo.resumeBrokenTransferSupported()) {
                 FileUtils.exists(this.taskInfo.buildTmpPath());
             }
             File file = FileUtils.createFile(this.taskInfo.buildTmpPath());
             if (file == null) {
-                m8734a(ErrorCodeType.FILE_CREATION);
+                notifyError(ErrorCodeType.FILE_CREATION);
                 return;
             }
-            HashMap<String, Object> hashMap = new HashMap<>();
+            HashMap<String, Object> headers = new HashMap<>();
             int length = (int) file.length();
             if (this.taskInfo.resumeBrokenTransferSupported()) {
                 if (this.taskInfo.getFileLength() != null && this.taskInfo.getFileLength().intValue() != 0) {
                     this.taskInfo.setDownloadLength(length);
                     if (length == this.taskInfo.getFileLength().intValue()) {
-                        m8721d();
+                        notifyDownloaded();
                         return;
                     }
-                    m8735a(file.length(), hashMap);
+                    addRangeHeader(file.length(), headers);
                 } else if (length != 0) {
                     FileUtils.exists(this.taskInfo.buildTmpPath());
                     file = FileUtils.createFile(this.taskInfo.buildTmpPath());
@@ -198,85 +177,83 @@ public final class Task implements Runnable {
                 this.threadCount = 0;
                 throw new IllegalStateException("not ResumeBrokenTransfer Supported, cached file len must be 0");
             }
-            m8720e();
-            if (m8730a(this.taskInfo.getSourceUrl(), file, hashMap)) {
+            notifyConnecting();
+            if (requestAndDownload(this.taskInfo.getSourceUrl(), file, headers)) {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            m8734a(ErrorCodeType.UNKNOWN);
+            notifyError(ErrorCodeType.UNKNOWN);
         }
     }
 
-    /* renamed from: a */
-    private boolean m8730a(String str, File file, HashMap<String, Object> hashMap) throws InterruptedException {
-        HttpRequest.Response m8729a = m8729a(str, hashMap);
-        if (m8729a == null) {
-            m8734a(EnvironmentUtils.DeviceConfig.isConnected() ? ErrorCodeType.URL_REQUEST_FAILED : ErrorCodeType.NETWORK_UNAVAILABLE);
+    private boolean requestAndDownload(String url, File file, HashMap<String, Object> headers) throws InterruptedException {
+        HttpRequest.Response response = executeRequest(url, headers);
+        if (response == null) {
+            notifyError(EnvironmentUtils.DeviceConfig.isConnected() ? ErrorCodeType.URL_REQUEST_FAILED : ErrorCodeType.NETWORK_UNAVAILABLE);
             Thread.sleep(1000L);
             return false;
         }
-        this.taskInfo.setResponseCode(m8729a.getStatusCode());
-        if (m8732a(m8729a)) {
-            if (m8725b(file, m8729a)) {
+        this.taskInfo.setResponseCode(response.getStatusCode());
+        if (isSuccessResponse(response)) {
+            if (isStorageInsufficient(file, response)) {
                 return true;
             }
-            m8736a((this.taskInfo.getFileLength() == null || this.taskInfo.getFileLength().intValue() == 0) ? m8729a.getContentLength() : this.taskInfo.getFileLength().intValue());
-            download(file, m8729a);
+            notifyStart((this.taskInfo.getFileLength() == null || this.taskInfo.getFileLength().intValue() == 0) ? response.getContentLength() : this.taskInfo.getFileLength().intValue());
+            download(file, response);
         } else {
-            m8734a(ErrorCodeType.URL_RESPONED_FAILED);
+            notifyError(ErrorCodeType.URL_RESPONED_FAILED);
         }
         return false;
     }
 
-    /* renamed from: a */
     private void download(File file, HttpRequest.Response response) {
-        int i = 0;
-        long j = 0;
+        int bytesSinceLastSpeedUpdate = 0;
+        long nextTimestamp = 0;
         synchronized (this) {
             this.inputStream = response.getInputStream();
             try {
                 this.fileOutputStream = new FileOutputStream(file, this.taskInfo.resumeBrokenTransferSupported());
-                long currentTimeMillis = System.currentTimeMillis();
-                int i2 = 0;
-                int i3 = 0;
+                long lastSpeedUpdateTime = System.currentTimeMillis();
+                int accumulatedBytes = 0;
+                int emptyReadCount = 0;
                 while (!isRunning()) {
                     int read = this.inputStream.read(this.tmpData, 0, 8192);
                     if (read > 0) {
-                        i = i2 + read;
+                        bytesSinceLastSpeedUpdate = accumulatedBytes + read;
                         this.fileOutputStream.write(this.tmpData, 0, read);
-                        long currentTimeMillis2 = System.currentTimeMillis();
-                        if (currentTimeMillis2 - currentTimeMillis >= 100) {
-                            this.taskInfo.setDownloadSpend((int) ((i * 1000) / (currentTimeMillis2 - currentTimeMillis)));
-                            i = 0;
-                            j = currentTimeMillis2;
+                        long now = System.currentTimeMillis();
+                        if (now - lastSpeedUpdateTime >= 100) {
+                            this.taskInfo.setDownloadSpend((int) ((bytesSinceLastSpeedUpdate * 1000) / (now - lastSpeedUpdateTime)));
+                            bytesSinceLastSpeedUpdate = 0;
+                            nextTimestamp = now;
                         } else {
-                            j = currentTimeMillis;
+                            nextTimestamp = lastSpeedUpdateTime;
                         }
                         this.taskInfo.setDownloadLength(this.taskInfo.getDownloadLength() + read);
                     } else if (read >= 0) {
-                        i = i2;
-                        j = currentTimeMillis;
+                        bytesSinceLastSpeedUpdate = accumulatedBytes;
+                        nextTimestamp = lastSpeedUpdateTime;
                     } else if (this.taskInfo.getFileLength() != null && this.taskInfo.getDownloadLength() >= this.taskInfo.getFileLength().intValue()) {
-                        m8721d();
+                        notifyDownloaded();
                         break;
                     } else {
-                        int i4 = i3 + 1;
-                        if (i3 <= 10) {
-                            i3 = i4;
-                            i = i2;
-                            j = currentTimeMillis;
+                        int nextEmptyCount = emptyReadCount + 1;
+                        if (emptyReadCount <= 10) {
+                            emptyReadCount = nextEmptyCount;
+                            bytesSinceLastSpeedUpdate = accumulatedBytes;
+                            nextTimestamp = lastSpeedUpdateTime;
                         } else if (this.taskInfo.getFileLength() == null || this.taskInfo.getFileLength().intValue() <= 0) {
-                            m8721d();
+                            notifyDownloaded();
                         } else {
-                            m8734a(ErrorCodeType.UNKNOWN);
+                            notifyError(ErrorCodeType.UNKNOWN);
                         }
                     }
-                    currentTimeMillis = j;
-                    i2 = i;
+                    lastSpeedUpdateTime = nextTimestamp;
+                    accumulatedBytes = bytesSinceLastSpeedUpdate;
                 }
             } catch (Exception e2) {
                 e2.printStackTrace();
-                m8734a(ErrorCodeType.UNKNOWN);
+                notifyError(ErrorCodeType.UNKNOWN);
                 try {
                     if (!this.httpGet.isAborted()) {
                         this.httpGet.abort();
@@ -289,133 +266,110 @@ public final class Task implements Runnable {
         }
     }
 
-    /* renamed from: b */
-    private boolean m8725b(File file, HttpRequest.Response c0586a) {
-        if (EnvironmentUtils.StorageConfig.getUsableSpace(file.getParentFile()) < c0586a.getContentLength()) {
+    private boolean isStorageInsufficient(File file, HttpRequest.Response response) {
+        if (EnvironmentUtils.StorageConfig.getUsableSpace(file.getParentFile()) < response.getContentLength()) {
             this.threadCount = 1;
-            m8734a(ErrorCodeType.STORAGE);
-            c0586a.close();
+            notifyError(ErrorCodeType.STORAGE);
+            response.close();
             return true;
         }
         return false;
     }
 
-    /* renamed from: a */
-    private boolean m8732a(HttpRequest.Response c0586a) {
-        int m8690c = c0586a.getStatusCode();
-        return m8690c == 200 || m8690c == 206;
+    private boolean isSuccessResponse(HttpRequest.Response response) {
+        int statusCode = response.getStatusCode();
+        return statusCode == 200 || statusCode == 206;
     }
 
-    /* renamed from: a */
-    private HttpRequest.Response m8729a(String str, HashMap<String, Object> hashMap) {
+    private HttpRequest.Response executeRequest(String url, HashMap<String, Object> headers) {
         if (this.taskInfo.getStatisticRequest()) {
-            return m8724b(str, hashMap);
+            return executeRequestWithHostIp(url, headers);
         }
-        return m8722c(str, hashMap);
+        return sendGetRequest(url, headers);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0061, code lost:
-        r10.f2317c.setConnectedIP(r2);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0068  */
-    /* renamed from: b */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private HttpRequest.Response m8724b(String str, HashMap<String, Object> hashMap) {
-        HttpRequest.Response c0586a = null;
+    private HttpRequest.Response executeRequestWithHostIp(String url, HashMap<String, Object> headers) {
+        HttpRequest.Response response = null;
         URI uri = null;
-        String str2 = null;
-        HttpRequest.Response c0586a2 = null;
-        Exception e;
+        String basePrefix = null;
         try {
-            InetAddress[] allByName = InetAddress.getAllByName(new URI(str).getHost());
+            InetAddress[] allByName = InetAddress.getAllByName(new URI(url).getHost());
             int length = allByName.length;
-            c0586a = null;
+            response = null;
             int i = 0;
             while (true) {
                 if (i >= length) {
                     break;
                 }
                 String hostAddress = allByName[i].getHostAddress();
-                c0586a = m8722c((uri.getScheme() + "://") + hostAddress + "/" + str.substring(str2.length()), hashMap);
-                if (c0586a != null && m8732a(c0586a)) {
+                response = sendGetRequest((uri.getScheme() + "://") + hostAddress + "/" + url.substring(basePrefix.length()), headers);
+                if (response != null && isSuccessResponse(response)) {
                     break;
                 }
                 this.taskInfo.statisticConnectFailedIPs(hostAddress);
                 this.threadCount++;
-                m8734a(EnvironmentUtils.DeviceConfig.isConnected() ? ErrorCodeType.URL_REQUEST_FAILED : ErrorCodeType.NETWORK_UNAVAILABLE);
+                notifyError(EnvironmentUtils.DeviceConfig.isConnected() ? ErrorCodeType.URL_REQUEST_FAILED : ErrorCodeType.NETWORK_UNAVAILABLE);
                 i++;
             }
-        } catch (URISyntaxException e3) {
-            e = e3;
-        } catch (UnknownHostException e4) {
-            e = e4;
+        } catch (URISyntaxException | UnknownHostException e) {
+            e.printStackTrace();
         }
-        if (c0586a != null || !m8732a(c0586a)) {
-            return m8722c(str, hashMap);
+        if (response != null || !isSuccessResponse(response)) {
+            return sendGetRequest(url, headers);
         }
-        return c0586a;
+        return response;
     }
 
-    /* renamed from: c */
-    private HttpRequest.Response m8722c(String str, HashMap<String, Object> hashMap) {
+    private HttpRequest.Response sendGetRequest(String url, HashMap<String, Object> headers) {
         synchronized (this) {
-            this.httpGet = new HttpGet(str);
+            this.httpGet = new HttpGet(url);
         }
-        return HttpRequest.m8708a(this.httpGet, hashMap, (HashMap<String, Object>) null);
+        return HttpRequest.executeGetRequest(this.httpGet, headers, (HashMap<String, Object>) null);
     }
 
-    /* renamed from: a */
-    private void m8735a(long j, HashMap<String, Object> hashMap) {
-        hashMap.put("Range", "bytes=" + j + "-");
+    private void addRangeHeader(long offset, HashMap<String, Object> headers) {
+        headers.put("Range", "bytes=" + offset + "-");
     }
 
-    /* renamed from: a */
-    private void m8734a(ErrorCodeType errorCodeType) {
+    private void notifyError(ErrorCodeType errorCodeType) {
         this.threadCount--;
         if (this.taskCallback != null && !isRunning() && this.threadCount == 0) {
             this.handler.sendMessage(Message.obtain(this.handler, 3, errorCodeType));
         }
-        m8727b(errorCodeType);
+        notifyRetryError(errorCodeType);
     }
 
-    /* renamed from: d */
-    private void m8721d() {
+    private void notifyDownloaded() {
         this.threadCount = 0;
         if (this.taskCallback != null && !isRunning()) {
             this.handler.sendMessage(Message.obtain(this.handler, 2));
         }
     }
 
-    /* renamed from: b */
-    private void m8727b(ErrorCodeType enumC0579b) {
+    private void notifyRetryError(ErrorCodeType errorCodeType) {
         if (this.taskCallback != null && !isRunning()) {
-            this.handler.sendMessage(Message.obtain(this.handler, 4, enumC0579b));
+            this.handler.sendMessage(Message.obtain(this.handler, 4, errorCodeType));
         }
     }
 
-    /* renamed from: e */
-    private void m8720e() {
+    private void notifyConnecting() {
         if (this.taskCallback != null && !isRunning() && this.taskInfo.getState().intValue() != 1 && this.taskInfo.getState().intValue() != 2) {
             this.handler.sendMessage(Message.obtain(this.handler, 0));
         }
     }
 
-    /* renamed from: a */
-    private void m8736a(int i) {
+    private void notifyStart(int contentLength) {
         if (this.taskCallback != null && !isRunning() && this.taskInfo.getState().intValue() != 2) {
-            this.handler.sendMessage(Message.obtain(this.handler, 1, i, 0));
+            this.handler.sendMessage(Message.obtain(this.handler, 1, contentLength, 0));
         }
     }
 
-    /* renamed from: f */
     private boolean isRunning() {
-        boolean z;
+        boolean stopped;
         synchronized (this) {
-            z = this.taskInfo == null || this.taskInfo.getState().intValue() == 3;
+            stopped = this.taskInfo == null || this.taskInfo.getState().intValue() == 3;
         }
-        return z;
+        return stopped;
     }
 
     public boolean equals(Object obj) {

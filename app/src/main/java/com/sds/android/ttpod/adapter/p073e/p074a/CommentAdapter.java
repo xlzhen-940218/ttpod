@@ -73,7 +73,7 @@ public class CommentAdapter extends BaseListAdapter<Notice> {
                 ImageCacheUtils.displayImage(c0972a.f3255b, user.getAvatarUrl(), c0972a.f3255b.getWidth(), c0972a.f3255b.getHeight(), (int) R.drawable.img_avatar_default);
                 c0972a.f3257d.setText(user.getNickName());
             }
-            c0972a.f3256c.setText(TimeUtils.m8155a(getContext(), comment.getCreateTimeInSecond()));
+            c0972a.f3256c.setText(TimeUtils.formatRelativeTime(getContext(), comment.getCreateTimeInSecond()));
             View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.a.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {

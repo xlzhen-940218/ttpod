@@ -13,7 +13,7 @@ public class GetFeedbackMessageResult extends DataListResultRest<FeedbackMessage
     public GetFeedbackMessageResult(BaseResultRest baseResultRest) {
         setCode(baseResultRest.getCode());
         setContent(baseResultRest.getContent());
-        m8682a(baseResultRest.m8681b());
+        setLocation(baseResultRest.getLocation());
     }
 
     @Override // com.sds.android.sdk.lib.p060b.DataListResultRest

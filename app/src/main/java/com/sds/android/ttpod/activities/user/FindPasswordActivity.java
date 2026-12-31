@@ -96,7 +96,7 @@ public class FindPasswordActivity extends SlidingClosableActivity {
         if (status() == 2) {
             PopupsUtils.m6761a();
         }
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
             startActivity(new Intent(this, FindPasswordCompleteActivity.class));
             finish();
             return;

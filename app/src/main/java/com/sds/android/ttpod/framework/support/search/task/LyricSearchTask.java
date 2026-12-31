@@ -36,19 +36,19 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
-    protected boolean mo2133a(ArrayList<String> arrayList) {
+    protected boolean saveDownloadedFiles(ArrayList<String> arrayList) {
         return true;
     }
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: b */
-    protected String mo2129b(MediaItem mediaItem) {
+    protected String extractEmbeddedMedia(MediaItem mediaItem) {
         return null;
     }
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
-    protected ArrayList<ResultData> mo2140a(KXmlParser kXmlParser) throws Exception {
+    protected ArrayList<ResultData> parseSearchResultXml(KXmlParser kXmlParser) throws Exception {
         int next;
         ArrayList<ResultData> arrayList = new ArrayList<>();
         if (getLyricSearchTaskInfo().getMediaItem() == null) {
@@ -64,15 +64,15 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                         ResultData resultData = new ResultData();
                         resultData.title = kXmlParser.getAttributeValue(null, "title");
                         resultData.artist = kXmlParser.getAttributeValue(null, "artist");
-                        String lyricPath = !getLyricSearchTaskInfo().getMediaItem().isOnline() ? m2143g() : null;
+                        String lyricPath = !getLyricSearchTaskInfo().getMediaItem().isOnline() ? buildDefaultLyricSearchUrl() : null;
                         if (lyricPath == null) {
-                            lyricPath = TTPodConfig.getLyricPath() + File.separator + m2145b(resultData.artist, resultData.title);
+                            lyricPath = TTPodConfig.getLyricPath() + File.separator + buildLyricSearchUrl(resultData.artist, resultData.title);
                         }
                         String attributeValue = kXmlParser.getAttributeValue(null, "lrcID");
                         int parseInt = Integer.parseInt(kXmlParser.getAttributeValue(null, "trc"));
                         ResultData.Item[] itemArr = new ResultData.Item[1];
                         itemArr[0] = new ResultData.Item(parseInt == 0 ? "lrc" : "trc"
-                                , m2147a(resultData.title, resultData.artist, attributeValue)
+                                , buildLyricQueryParams(resultData.title, resultData.artist, attributeValue)
                                 , lyricPath + (parseInt == 0 ? ".lrc" : ".trc")
                                 , Integer.parseInt(attributeValue));
                         resultData.lyricArray = itemArr;
@@ -83,7 +83,7 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                             return arrayList;
                         }
                     } else {
-                        kXmlParser.m3910a();
+                        kXmlParser.skipSubTree();
                         continue;
                     }
             }
@@ -92,20 +92,20 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
     }
 
     /* renamed from: g */
-    private String m2143g() {
-        String m2145b = m2145b((String) null, (String) null);
+    private String buildDefaultLyricSearchUrl() {
+        String buildLyricSearchUrl = buildLyricSearchUrl((String) null, (String) null);
         String[] h = getLyricSearchTaskInfo().getSongInfo();
-        if (m2145b == null) {
-            m2145b = FileUtils.removeWrongCharacter(h[1]);
+        if (buildLyricSearchUrl == null) {
+            buildLyricSearchUrl = FileUtils.removeWrongCharacter(h[1]);
             if (h[3] != null) {
-                m2145b = m2145b + "_" + h[3];
+                buildLyricSearchUrl = buildLyricSearchUrl + "_" + h[3];
             }
         }
-        return TTPodConfig.getLyricPath() + File.separator + m2145b;
+        return TTPodConfig.getLyricPath() + File.separator + buildLyricSearchUrl;
     }
 
     /* renamed from: a */
-    private String m2147a(String str, String str2, String str3) {
+    private String buildLyricQueryParams(String str, String str2, String str3) {
         StringBuilder sb = new StringBuilder();
         try {
             sb.append("http://lrc.ttpod.com/down?");
@@ -128,7 +128,7 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                 @Override
                 public void run() {
                     try {
-                        m2155b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_STARTED);
+                        broadcastSearchStatus(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_STARTED);
                         String id = item.getUrl().substring("netease:".length());
                         String json = requestData("https://music.163.com/api/song/lyric?id=" + id + "&lv=1&kv=1&tv=-1");
                         String lrc = parseNeteaseLyric(json);
@@ -141,18 +141,18 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                             FileUtils.writeStringToFile(lrc, item.getLocalLyricPath());
                             ArrayList<String> list = new ArrayList<>();
                             list.add(item.getLocalLyricPath());
-                            m2154b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FINISHED, null, list, item.getId());
+                            broadcastSearchResult(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FINISHED, null, list, item.getId());
                             if (z) {
-                                m2164a(SearchStatus.SEARCH_ONLINE_FINISHED);
+                                notifySearchStatus(SearchStatus.SEARCH_ONLINE_FINISHED);
                             }
                             return;
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-                    m2154b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FAILURE, null, null, item.getId());
+                    broadcastSearchResult(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FAILURE, null, null, item.getId());
                     if (z) {
-                        m2164a(SearchStatus.SEARCH_ONLINE_FAILURE);
+                        notifySearchStatus(SearchStatus.SEARCH_ONLINE_FAILURE);
                     }
                 }
             });
@@ -161,7 +161,7 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                 @Override
                 public void run() {
                     try {
-                        m2155b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_STARTED);
+                        broadcastSearchStatus(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_STARTED);
                         String id = item.getUrl().substring("lrclib:".length());
                         String json = requestData("https://lrclib.net/api/get/" + id);
                         if (!TextUtils.isEmpty(json)) {
@@ -179,9 +179,9 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                                 FileUtils.writeStringToFile(lrc, item.getLocalLyricPath());
                                 ArrayList<String> list = new ArrayList<>();
                                 list.add(item.getLocalLyricPath());
-                                m2154b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FINISHED, null, list, item.getId());
+                                broadcastSearchResult(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FINISHED, null, list, item.getId());
                                 if (z) {
-                                    m2164a(SearchStatus.SEARCH_ONLINE_FINISHED);
+                                    notifySearchStatus(SearchStatus.SEARCH_ONLINE_FINISHED);
                                 }
                                 return;
                             }
@@ -189,9 +189,9 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-                    m2154b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FAILURE, null, null, item.getId());
+                    broadcastSearchResult(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FAILURE, null, null, item.getId());
                     if (z) {
-                        m2164a(SearchStatus.SEARCH_ONLINE_FAILURE);
+                        notifySearchStatus(SearchStatus.SEARCH_ONLINE_FAILURE);
                     }
                 }
             });
@@ -220,8 +220,8 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
         try {
             sb.append("http://lrc.ttpod.com/search?");
             String title = mediaItem.getTitle();
-            if (this.lyricSearchTaskInfo.isAuto() && !TextUtils.isEmpty(this.lyricSearchTaskInfo.m2197f())) {
-                title = this.lyricSearchTaskInfo.m2197f();
+            if (this.lyricSearchTaskInfo.isAuto() && !TextUtils.isEmpty(this.lyricSearchTaskInfo.getSearchArtist())) {
+                title = this.lyricSearchTaskInfo.getSearchArtist();
             }
             if (!TTTextUtils.isValidateMediaString(title)) {
                 title = "";
@@ -230,8 +230,8 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
             sb.append(URLEncoder.encode(title, "UTF-8"));
             getLyricSearchTaskInfo().setTitle(title);
             String artist = mediaItem.getArtist();
-            if (this.lyricSearchTaskInfo.isAuto() && !TextUtils.isEmpty(this.lyricSearchTaskInfo.m2196g())) {
-                artist = this.lyricSearchTaskInfo.m2196g();
+            if (this.lyricSearchTaskInfo.isAuto() && !TextUtils.isEmpty(this.lyricSearchTaskInfo.getSearchTitle())) {
+                artist = this.lyricSearchTaskInfo.getSearchTitle();
             }
             if (!TTTextUtils.isValidateMediaString(artist)) {
                 artist = "";
@@ -350,7 +350,7 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                 resultData.setArtist(candidate.artist);
                 resultData.setAlbum(candidate.album);
                 String localLyricPath = TTPodConfig.getLyricPath() + File.separator
-                        + m2145b(candidate.artist, candidate.name);
+                        + buildLyricSearchUrl(candidate.artist, candidate.name);
                 ResultData.Item[] items = new ResultData.Item[1];
                 items[0] = new ResultData.Item("lrc", "netease:" + candidate.id,
                         localLyricPath + ".lrc", (int) (candidate.id & 0x7fffffff));
@@ -451,7 +451,7 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
                 if (!TextUtils.isEmpty(lrc) && obj.has("id") && !obj.get("id").isJsonNull()) {
                     int id = obj.get("id").getAsInt();
                     String localLyricPath = TTPodConfig.getLyricPath() + File.separator
-                            + m2145b(resultData.getArtist(), resultData.getTitle());
+                            + buildLyricSearchUrl(resultData.getArtist(), resultData.getTitle());
                     ResultData.Item[] items = new ResultData.Item[1];
                     items[0] = new ResultData.Item("lrc", "lrclib:" + id, localLyricPath + ".lrc", id);
                     resultData.setLyricArray(items);
@@ -524,7 +524,7 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
     }
 
     /* renamed from: b */
-    private String m2145b(String str, String str2) {
+    private String buildLyricSearchUrl(String str, String str2) {
         String str3;
         MediaItem i = this.lyricSearchTaskInfo.getMediaItem();
         String artist = i.getArtist();
@@ -553,9 +553,9 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
-    protected ArrayList<String> mo2135a(String songName, String singer) {
+    protected ArrayList<String> buildSearchUrls(String songName, String singer) {
         String songSingerName;
-        String m2146a;
+        String formatLyricFileName;
         boolean z = true;
         String[] songInfo = this.lyricSearchTaskInfo.getSongInfo();
         MediaItem mediaItem = getLyricSearchTaskInfo().getMediaItem();
@@ -573,32 +573,32 @@ public class LyricSearchTask extends LyrPicBaseSearchTask {
             z = false;
         }
         if (mediaItem.isOnline()) {
-            m2146a = m2146a(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".trc", z);
-            if (m2146a == null) {
-                m2146a = m2146a(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".lrc", z);
+            formatLyricFileName = formatLyricFileName(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".trc", z);
+            if (formatLyricFileName == null) {
+                formatLyricFileName = formatLyricFileName(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".lrc", z);
             }
         } else {
-            m2146a = m2146a(songInfo[0], songSingerName, m8397o, m8397o2, ".trc", z);
-            if (m2146a == null) {
-                m2146a = m2146a(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".trc", z);
+            formatLyricFileName = formatLyricFileName(songInfo[0], songSingerName, m8397o, m8397o2, ".trc", z);
+            if (formatLyricFileName == null) {
+                formatLyricFileName = formatLyricFileName(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".trc", z);
             }
-            if (m2146a == null) {
-                m2146a = m2146a(songInfo[0], songSingerName, m8397o, m8397o2, ".lrc", z);
+            if (formatLyricFileName == null) {
+                formatLyricFileName = formatLyricFileName(songInfo[0], songSingerName, m8397o, m8397o2, ".lrc", z);
             }
-            if (m2146a == null) {
-                m2146a = m2146a(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".lrc", z);
+            if (formatLyricFileName == null) {
+                formatLyricFileName = formatLyricFileName(TTPodConfig.getLyricPath() + File.separator, songSingerName, m8397o, m8397o2, ".lrc", z);
             }
         }
-        if (m2146a != null) {
+        if (formatLyricFileName != null) {
             ArrayList<String> arrayList = new ArrayList<>();
-            arrayList.add(m2146a);
+            arrayList.add(formatLyricFileName);
             return arrayList;
         }
         return null;
     }
 
     /* renamed from: a */
-    private String m2146a(String str, String str2, String str3, String str4, String str5, boolean z) {
+    private String formatLyricFileName(String str, String str2, String str3, String str4, String str5, boolean z) {
         if (str2 != null && !z) {
             String str6 = str + str2 + str5;
             if (new File(str6).exists()) {

@@ -195,7 +195,7 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
     }
 
     private ListDialog showAlbumQualityDialog(Context context) {
-        this.mOriginQuality = Preferences.m3056M();
+        this.mOriginQuality = Preferences.getAlbumDownloadAudioQuality();
         this.mSelectedQuality = this.mOriginQuality;
         SingleChoiceListDialog singleChoiceListDialog = new SingleChoiceListDialog(context, buildAudioQualityActionItems(), (BaseDialog.OnClickListener<SingleChoiceListDialog>) null, (BaseDialog.OnClickListener<SingleChoiceListDialog>) null);
         singleChoiceListDialog.setTitle(R.string.album_download_dialog_title);
@@ -208,21 +208,21 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
                 //SearchStatistic.m4949a(AlbumDownloadSelectActivity.this.mSelectedQuality);
             }
         });
-        singleChoiceListDialog.m7261a(R.string.confirm, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.4
+        singleChoiceListDialog.setOKCancelButton(R.string.confirm, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.4
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a */
             public void onClick(Object obj) {
                 if (!AlbumDownloadSelectActivity.this.mOriginQuality.equals(AlbumDownloadSelectActivity.this.mSelectedQuality)) {
-                    Preferences.m2889e(AlbumDownloadSelectActivity.this.mSelectedQuality);
+                    Preferences.setAlbumDownloadAudioQuality(AlbumDownloadSelectActivity.this.mSelectedQuality);
                 }
-                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ASYN_ADD_DOWNLOAD_TASK_LIST, DownloadUtils.m4758a(AlbumDownloadSelectActivity.this.getSelectItems(), Preferences.m3056M()), Boolean.FALSE), 10);
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ASYN_ADD_DOWNLOAD_TASK_LIST, DownloadUtils.createDownloadTaskInfoList(AlbumDownloadSelectActivity.this.getSelectItems(), Preferences.getAlbumDownloadAudioQuality()), Boolean.FALSE), 10);
                 //SearchStatistic.m4929j();
             }
         }, R.string.cancel, new BaseDialog.OnClickListener() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.5
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a */
             public void onClick(Object obj) {
-                Preferences.m2889e(AlbumDownloadSelectActivity.this.mOriginQuality);
+                Preferences.setAlbumDownloadAudioQuality(AlbumDownloadSelectActivity.this.mOriginQuality);
                 //SearchStatistic.m4930i();
             }
         });
@@ -294,8 +294,8 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
             if (onlineMediaItem == null) {
                 return false;
             }
-            OnlineMediaItem.Url m4682b = OnlineMediaItemUtils.m4682b(onlineMediaItem, Preferences.m3056M());
-            return m4682b != null && FileUtils.isFile(OnlineMediaItemUtils.m4688a(onlineMediaItem, m4682b));
+            OnlineMediaItem.Url getDownloadUrl = OnlineMediaItemUtils.getDownloadUrl(onlineMediaItem, Preferences.getAlbumDownloadAudioQuality());
+            return getDownloadUrl != null && FileUtils.isFile(OnlineMediaItemUtils.buildDownloadSavePath(onlineMediaItem, getDownloadUrl));
         }
     }
 

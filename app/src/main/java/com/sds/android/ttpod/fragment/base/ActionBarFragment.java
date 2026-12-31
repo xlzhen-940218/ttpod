@@ -153,15 +153,15 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
         return null;
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         getActionBarController().onThemeLoaded();
         if (needSearchAction()) {
-            ThemeUtils.m8168a(this.mSearchAction, ThemeElement.TOP_BAR_SEARCH_IMAGE, (int) R.string.icon_search, ThemeElement.TOP_BAR_TEXT);
+            ThemeUtils.bindActionBarItem(this.mSearchAction, ThemeElement.TOP_BAR_SEARCH_IMAGE, (int) R.string.icon_search, ThemeElement.TOP_BAR_TEXT);
         }
         if (needMenuAction()) {
-            ThemeUtils.m8168a(this.mMenuAction, ThemeElement.TOP_BAR_MORE_IMAGE, (int) R.string.icon_more_horizontal, ThemeElement.TOP_BAR_TEXT);
+            ThemeUtils.bindActionBarItem(this.mMenuAction, ThemeElement.TOP_BAR_MORE_IMAGE, (int) R.string.icon_more_horizontal, ThemeElement.TOP_BAR_TEXT);
         }
     }
 
@@ -312,13 +312,13 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
         this.mDropDownMenu = null;
         switch (i) {
             case 1:
-                EntryUtils.m8287h(getActivity());
+                EntryUtils.toggleSleepMode(getActivity());
                 return;
             case 2:
-                EntryUtils.m8292c((Context) getActivity());
+                EntryUtils.launchSettings((Context) getActivity());
                 return;
             case 3:
-                EntryUtils.m8296b();
+                EntryUtils.exitApp();
                 return;
             default:
                 return;

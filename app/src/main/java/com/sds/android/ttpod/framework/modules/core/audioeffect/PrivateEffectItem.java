@@ -48,80 +48,80 @@ public class PrivateEffectItem {
         this.f5896j = 0;
         this.f5897k = 0;
         this.f5898l = 0;
-        this.f5887a = audioEffectCache.m4408b().longValue();
-        this.f5888b = audioEffectCache.m4401d() + " - " + audioEffectCache.m4404c();
-        this.f5889c = audioEffectCache.m4392g();
-        this.f5890d = EqualizerPreset.m4336a(audioEffectCache.m4398e());
+        this.f5887a = audioEffectCache.getSongId().longValue();
+        this.f5888b = audioEffectCache.getSingerName() + " - " + audioEffectCache.getSongName();
+        this.f5889c = audioEffectCache.getNickName();
+        this.f5890d = EqualizerPreset.getPresetNameByIndex(audioEffectCache.getStyle());
         this.f5891e = str;
-        this.f5892f = audioEffectCache.m4380p();
-        this.f5895i = audioEffectCache.m4382n();
-        this.f5896j = audioEffectCache.m4389h();
-        this.f5897k = audioEffectCache.m4387i();
-        this.f5898l = audioEffectCache.m4386j();
+        this.f5892f = audioEffectCache.getFilePath();
+        this.f5895i = audioEffectCache.getEqualizerData();
+        this.f5896j = audioEffectCache.getBass();
+        this.f5897k = audioEffectCache.getTreble();
+        this.f5898l = audioEffectCache.getVirtualizer();
     }
 
     /* renamed from: a */
-    public String m4332a() {
+    public String getEffectId() {
         return this.f5888b;
     }
 
     /* renamed from: b */
-    public String m4329b() {
+    public String getSongName() {
         return this.f5889c;
     }
 
     /* renamed from: c */
-    public String m4328c() {
+    public String getFilePath() {
         return this.f5891e;
     }
 
     /* renamed from: d */
-    public String m4327d() {
+    public String getNickName() {
         return this.f5892f;
     }
 
     /* renamed from: e */
-    public long m4326e() {
+    public long getSongId() {
         return this.f5887a;
     }
 
     /* renamed from: f */
-    public MediaItem m4325f() {
+    public MediaItem getMediaItem() {
         return this.f5893g;
     }
 
     /* renamed from: a */
-    public void m4330a(MediaItem mediaItem) {
+    public void setMediaItem(MediaItem mediaItem) {
         this.f5893g = mediaItem;
     }
 
     /* renamed from: g */
-    public long m4324g() {
+    public long getUpdateTime() {
         return this.f5894h;
     }
 
     /* renamed from: a */
-    public void m4331a(long j) {
+    public void setUpdateTime(long j) {
         this.f5894h = j;
     }
 
     /* renamed from: h */
-    public short[] m4323h() {
+    public short[] getEqualizerData() {
         return this.f5895i;
     }
 
     /* renamed from: i */
-    public int m4322i() {
+    public int getBass() {
         return this.f5896j;
     }
 
     /* renamed from: j */
-    public int m4321j() {
+    public int getVirtualizer() {
         return this.f5897k;
     }
 
     /* renamed from: k */
-    public int m4320k() {
+    public int getReverb() {
         return this.f5898l;
     }
 }

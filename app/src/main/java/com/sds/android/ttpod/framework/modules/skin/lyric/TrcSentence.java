@@ -45,12 +45,12 @@ public class TrcSentence extends LrcSentence {
     }
 
     /* renamed from: h */
-    public ArrayList<TrcTimeRegion> m3609h() {
+    public ArrayList<TrcTimeRegion> getTimeRegions() {
         return this.trcTimeRegionArrayList;
     }
 
     /* renamed from: a */
-    public void m3616a(TrcTimeRegion trcTimeRegion) {
+    public void addTimeRegion(TrcTimeRegion trcTimeRegion) {
         if (this.trcTimeRegionArrayList == null) {
             this.trcTimeRegionArrayList = new ArrayList<>(8);
         }
@@ -58,12 +58,12 @@ public class TrcSentence extends LrcSentence {
     }
 
     /* renamed from: i */
-    public int m3608i() {
-        return this.trcTimeRegionArrayList == null ? this.duration : m3607j();
+    public int getTotalDuration() {
+        return this.trcTimeRegionArrayList == null ? this.duration : calculateRegionsDuration();
     }
 
     /* renamed from: j */
-    private int m3607j() {
+    private int calculateRegionsDuration() {
         int i = 0;
         Iterator<TrcTimeRegion> it = this.trcTimeRegionArrayList.iterator();
         while (true) {
@@ -77,8 +77,8 @@ public class TrcSentence extends LrcSentence {
     }
 
     /* renamed from: a */
-    public void m3619a(int i, int i2) {
-        m3616a(new TrcTimeRegion(i, i2));
+    public void addTimeRegion(int i, int i2) {
+        addTimeRegion(new TrcTimeRegion(i, i2));
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.LrcSentence
@@ -101,12 +101,12 @@ public class TrcSentence extends LrcSentence {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.LrcSentence, com.sds.android.ttpod.framework.modules.skin.p132d.Sentence
     /* renamed from: c */
-    public int mo3611c(int i) {
-        return this.trcTimeRegionArrayList == null ? super.mo3611c(i) : m3610d(i);
+    public int getCharCountAtTime(int i) {
+        return this.trcTimeRegionArrayList == null ? super.getCharCountAtTime(i) : getRegionCharCountAtTime(i);
     }
 
     /* renamed from: d */
-    private int m3610d(int i) {
+    private int getRegionCharCountAtTime(int i) {
         int i2 = 0;
         Iterator<TrcTimeRegion> it = this.trcTimeRegionArrayList.iterator();
         int i3 = 0;
@@ -127,7 +127,7 @@ public class TrcSentence extends LrcSentence {
     }
 
     /* renamed from: a */
-    public int[] m3617a(TrcSentence trcSentence, int i, int i2) {
+    public int[] splitTimeRegions(TrcSentence trcSentence, int i, int i2) {
         int i3;
         int i4;
         int i5 = 0;
@@ -151,7 +151,7 @@ public class TrcSentence extends LrcSentence {
                 if (m3604b > 0) {
                     i4 = (i4 * i2) / m3604b;
                 }
-                trcSentence.m3619a(i2, i4);
+                trcSentence.addTimeRegion(i2, i4);
             } else {
                 if (i >= i10 && i <= i11) {
                     int i12 = (m3604b - i) + i10;
@@ -161,7 +161,7 @@ public class TrcSentence extends LrcSentence {
                         if (i != i10) {
                             i4 = (i4 * i12) / m3604b;
                         }
-                        trcSentence.m3619a(i12, i4);
+                        trcSentence.addTimeRegion(i12, i4);
                         i9 = i4;
                     }
                     i7 = i3;
@@ -170,13 +170,13 @@ public class TrcSentence extends LrcSentence {
                     i7 = i3;
                     i5 = i9;
                 } else if (m3604b == 0) {
-                    trcSentence.m3619a(0, i4);
+                    trcSentence.addTimeRegion(0, i4);
                     i7 = i3;
                     i5 = i9;
                 } else {
                     int i13 = (i8 - i10) + 1;
                     if (i13 >= m3604b) {
-                        trcSentence.m3619a(m3604b, i4);
+                        trcSentence.addTimeRegion(m3604b, i4);
                         i4 += i9;
                         if (i13 == m3604b) {
                             break;
@@ -187,7 +187,7 @@ public class TrcSentence extends LrcSentence {
                         if (m3604b - i13 != 1 || this.lrcText.charAt(i11) != ' ') {
                             i4 = (i4 * i13) / m3604b;
                         }
-                        trcSentence.m3619a(i13, i4);
+                        trcSentence.addTimeRegion(i13, i4);
                         i4 += i9;
                     }
                 }
@@ -198,7 +198,7 @@ public class TrcSentence extends LrcSentence {
     }
 
     /* renamed from: a */
-    public void m3618a(OnMeasureTextListener onMeasureTextListener) {
+    public void measureRegionWidths(OnMeasureTextListener onMeasureTextListener) {
         if (this.trcTimeRegionArrayList != null) {
             Iterator<TrcTimeRegion> it = this.trcTimeRegionArrayList.iterator();
             int i = 0;
@@ -225,7 +225,7 @@ public class TrcSentence extends LrcSentence {
                     i2++;
                     i3 = m3603c;
                 } else {
-                    m3613b(i2, this.duration - i3);
+                    updateRegionOffsets(i2, this.duration - i3);
                     return;
                 }
             }
@@ -233,7 +233,7 @@ public class TrcSentence extends LrcSentence {
     }
 
     /* renamed from: b */
-    private void m3613b(int i, int i2) {
+    private void updateRegionOffsets(int i, int i2) {
         int i3 = 0;
         int i4 = 0;
         for (int size = this.trcTimeRegionArrayList.size() - 1; size >= i; size--) {

@@ -16,7 +16,7 @@ import java.io.IOException;
 
 /* renamed from: com.sds.android.ttpod.framework.modules.core.d.b.e */
 /* loaded from: classes.dex */
-public final class WifiTransmission implements HttpServer.InterfaceC1874a {
+public final class WifiTransmission implements HttpServer.OnTransmissionCompleteListener {
 
     /* renamed from: a */
     private static WifiTransmission f6022a;
@@ -25,45 +25,45 @@ public final class WifiTransmission implements HttpServer.InterfaceC1874a {
     private HttpServer f6023b;
 
     /* renamed from: b */
-    public void m4179b() {
+    public void start() {
         if (this.f6023b == null) {
             String m8376a = NetUtils.getIp(BaseApplication.getApplication());
             if (m8376a != null) {
-                String m4177d = m4177d();
-                if (m4177d != null) {
+                String extractWebAssets = extractWebAssets();
+                if (extractWebAssets != null) {
                     try {
-                        this.f6023b = new HttpServer(m8376a, 8888, m4177d, TTPodConfig.getMyMusicsPath(), this);
-                        this.f6023b.m4218a();
-                        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrNone, "ok", "http://" + m8376a + ":8888")), ModuleID.MEDIA_SCAN);
+                        this.f6023b = new HttpServer(m8376a, 8888, extractWebAssets, TTPodConfig.getMyMusicsPath(), this);
+                        this.f6023b.startServer();
+                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrNone, "ok", "http://" + m8376a + ":8888")), ModuleID.MEDIA_SCAN);
                         return;
                     } catch (IOException e) {
                         e.printStackTrace();
-                        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrPathNotFound, e.getMessage())), ModuleID.MEDIA_SCAN);
+                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrPathNotFound, e.getMessage())), ModuleID.MEDIA_SCAN);
                         return;
                     }
                 }
                 return;
             }
-            CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrNotReady, "getLocalWiFiIPAddress Error")), ModuleID.MEDIA_SCAN);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrNotReady, "getLocalWiFiIPAddress Error")), ModuleID.MEDIA_SCAN);
         }
     }
 
     /* renamed from: c */
-    public void m4178c() {
+    public void stop() {
         if (this.f6023b != null) {
-            this.f6023b.m4205b();
+            this.f6023b.stopServer();
             this.f6023b = null;
         }
         f6022a = null;
     }
 
     /* renamed from: d */
-    private String m4177d() {
+    private String extractWebAssets() {
         File file = new File(BaseApplication.getApplication().getFilesDir() + "/www_700/");
         if (!file.exists()) {
             try {
                 file.mkdirs();
-                ZIPUtils.m8330a(BaseApplication.getApplication().getAssets().open("www.zip"), file.getPath());
+                ZIPUtils.unzip(BaseApplication.getApplication().getAssets().open("www.zip"), file.getPath());
             } catch (Exception e) {
                 e.printStackTrace();
                 file.delete();
@@ -73,9 +73,9 @@ public final class WifiTransmission implements HttpServer.InterfaceC1874a {
         return file.getPath();
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.core.p116d.p118b.HttpServer.InterfaceC1874a
+    @Override // com.sds.android.ttpod.framework.modules.core.p116d.p118b.HttpServer.OnTransmissionCompleteListener
     /* renamed from: a */
-    public void mo4180a() {
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrCompletion, "transmission completion")), ModuleID.MEDIA_SCAN);
+    public void onTransmissionComplete() {
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrCompletion, "transmission completion")), ModuleID.MEDIA_SCAN);
     }
 }

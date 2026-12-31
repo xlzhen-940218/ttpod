@@ -19,9 +19,9 @@ public final class MessageChecker extends Checker {
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker
     /* renamed from: e */
     protected void mo7935e() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        if (m2954aq != null) {
-            NoticeAPI.m8874a(m2954aq.getAccessToken()).m8544a((RequestCallback<NewNoticeCountResult>) this);
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        if (getUserInfo != null) {
+            NoticeAPI.getNoticeTips(getUserInfo.getAccessToken()).executeAsync((RequestCallback<NewNoticeCountResult>) this);
         }
     }
 

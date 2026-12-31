@@ -74,14 +74,14 @@ public abstract class GridViewFragment<D> extends SlidingClosableFragment implem
         this.mGridView.setNumColumns(this.mNumColumns);
         this.mGridView.setAdapter((ListAdapter) this.mGridListAdapter);
         this.mGridView.setOnItemClickListener(this);
-        this.mGridView.setOnScrollListener(new ListViewUtils.C0631a());
+        this.mGridView.setOnScrollListener(new ListViewUtils.ScrollStateListener());
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mLoadView.onThemeLoaded();
-        ThemeManager.m3269a(this.mGridView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mGridView, "BackgroundMaskColor");
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment

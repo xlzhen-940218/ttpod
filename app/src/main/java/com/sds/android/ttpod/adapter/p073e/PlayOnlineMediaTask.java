@@ -50,7 +50,7 @@ public class PlayOnlineMediaTask {
 
     /* renamed from: a */
     public void m7497a(final Post post) {
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<List<Long>, OnlineMediaItemsResult>(PostUtils.m4025c(post)) { // from class: com.sds.android.ttpod.adapter.e.d.1
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<List<Long>, OnlineMediaItemsResult>(PostUtils.extractSongIds(post)) { // from class: com.sds.android.ttpod.adapter.e.d.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -61,7 +61,7 @@ public class PlayOnlineMediaTask {
                         PlayOnlineMediaTask.this.m7498a(PlayOnlineMediaTask.this.f3321b, post, PlayOnlineMediaTask.this.f3322c, PlayOnlineMediaTask.this.f3323d);
                     }
                 });
-                return OnlineMediaItemAPI.m8867a(list).execute();
+                return OnlineMediaItemAPI.getDownloadSongs(list).execute();
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
@@ -72,7 +72,7 @@ public class PlayOnlineMediaTask {
                 PlayOnlineMediaTask.this.f3320a.clear();
                 Iterator<OnlineMediaItem> it = dataList.iterator();
                 while (it.hasNext()) {
-                    PlayOnlineMediaTask.this.f3320a.add(MediaItemUtils.m4716a(it.next()));
+                    PlayOnlineMediaTask.this.f3320a.add(MediaItemUtils.fromOnlineMediaItem(it.next()));
                 }
                 PlayOnlineMediaTask.this.m7493b(post);
             }
@@ -83,7 +83,7 @@ public class PlayOnlineMediaTask {
     /* renamed from: b */
     public void m7493b(Post post) {
         if (!this.f3320a.isEmpty()) {
-            OnlineMediaUtils.m4679a(Cache.getInstance().getCurrentPlayMediaItem().getSongID().longValue(), this.f3320a, OnlinePlayingGroupUtils.m6916a(post));
+            OnlineMediaUtils.playOnlineMediaList(Cache.getInstance().getCurrentPlayMediaItem().getSongID().longValue(), this.f3320a, OnlinePlayingGroupUtils.m6916a(post));
         }
     }
 

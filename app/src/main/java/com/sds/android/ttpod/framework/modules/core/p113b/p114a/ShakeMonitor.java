@@ -10,45 +10,45 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 
 /* renamed from: com.sds.android.ttpod.framework.modules.core.b.a.b */
 /* loaded from: classes.dex */
-public class ShakeMonitor implements ShakeManager.InterfaceC1857a {
+public class ShakeMonitor implements ShakeManager.OnShakeListener {
 
     /* renamed from: a */
     private ShakeManager f5924a;
 
     /* renamed from: a */
-    public void m4304a() {
+    public void start() {
         this.f5924a = new ShakeManager(BaseApplication.getApplication(), false, -2);
-        this.f5924a.m4314a(this);
-        int value = 600 - Preferences.m2815x().value();
-        this.f5924a.m4315a(-value, value);
+        this.f5924a.setOnShakeListener(this);
+        int value = 600 - Preferences.getShakePlaySensitivity().value();
+        this.f5924a.setSensitivityRange(-value, value);
     }
 
     /* renamed from: b */
-    public void m4301b() {
-        this.f5924a.m4319a();
+    public void stop() {
+        this.f5924a.unregister();
     }
 
     /* renamed from: a */
-    public void m4302a(ShakeSensitivityType shakeSensitivityType) {
+    public void setSensitivity(ShakeSensitivityType shakeSensitivityType) {
         int value = 600 - shakeSensitivityType.value();
-        this.f5924a.m4315a(-value, value);
+        this.f5924a.setSensitivityRange(-value, value);
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.InterfaceC1857a
+    @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.OnShakeListener
     /* renamed from: a */
-    public void mo4303a(int i) {
-        if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+    public void onShakeX(int i) {
+        if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
             CommandCenter.getInstance().execute(new Command(CommandID.NEXT, new Object[0]));
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.InterfaceC1857a
+    @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.OnShakeListener
     /* renamed from: b */
-    public void mo4300b(int i) {
+    public void onShakeY(int i) {
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.InterfaceC1857a
+    @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.OnShakeListener
     /* renamed from: c */
-    public void mo4299c(int i) {
+    public void onShakeZ(int i) {
     }
 }

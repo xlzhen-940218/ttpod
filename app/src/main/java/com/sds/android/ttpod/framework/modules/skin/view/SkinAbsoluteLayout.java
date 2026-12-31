@@ -128,7 +128,7 @@ public class SkinAbsoluteLayout extends ViewGroup {
         super.onMeasure(i, i2);
         this.f6870g = this.f6869f;
         if (this.f6869f) {
-            SkinLayoutParams.m3557a((ViewGroup) this, getMeasuredWidth(), getMeasuredHeight());
+            SkinLayoutParams.layoutChildren((ViewGroup) this, getMeasuredWidth(), getMeasuredHeight());
             this.f6869f = false;
         }
         measureChildren(i, i2);
@@ -141,8 +141,8 @@ public class SkinAbsoluteLayout extends ViewGroup {
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
         if (layoutParams instanceof SkinLayoutParams) {
             SkinLayoutParams skinLayoutParams = (SkinLayoutParams) layoutParams;
-            childMeasureSpec = View.MeasureSpec.makeMeasureSpec(skinLayoutParams.m3551d() - skinLayoutParams.m3556b(), 1073741824);
-            childMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(skinLayoutParams.m3549e() - skinLayoutParams.m3553c(), 1073741824);
+            childMeasureSpec = View.MeasureSpec.makeMeasureSpec(skinLayoutParams.getRight() - skinLayoutParams.getLeft(), 1073741824);
+            childMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(skinLayoutParams.getBottom() - skinLayoutParams.getTop(), 1073741824);
         } else {
             childMeasureSpec = getChildMeasureSpec(i, getPaddingLeft() + getPaddingRight(), layoutParams.width);
             childMeasureSpec2 = getChildMeasureSpec(i2, getPaddingTop() + getPaddingBottom(), layoutParams.height);
@@ -171,7 +171,7 @@ public class SkinAbsoluteLayout extends ViewGroup {
             this.f6870g = false;
             layout(z, i, i2, i3, i4);
         } else {
-            m3362b(z, i, i2, i3, i4);
+            layoutAbsoluteChildren(z, i, i2, i3, i4);
         }
         if (z) {
             if (this.f6864a != null) {
@@ -185,7 +185,7 @@ public class SkinAbsoluteLayout extends ViewGroup {
     }
 
     /* renamed from: b */
-    protected void m3362b(boolean z, int i, int i2, int i3, int i4) {
+    protected void layoutAbsoluteChildren(boolean z, int i, int i2, int i3, int i4) {
         int childCount = getChildCount();
         for (int i5 = 0; i5 < childCount; i5++) {
             View childAt = getChildAt(i5);
@@ -206,7 +206,7 @@ public class SkinAbsoluteLayout extends ViewGroup {
 
     /* renamed from: a */
     protected void layout(View view) {
-        if (!SkinLayoutParams.m3554b(view) && view.getVisibility() != View.GONE) {
+        if (!SkinLayoutParams.hasSkinLayoutParams(view) && view.getVisibility() != View.GONE) {
             int paddingLeft = getPaddingLeft();
             int paddingTop = getPaddingTop();
             view.layout(paddingLeft, paddingTop, view.getMeasuredWidth() + paddingLeft, view.getMeasuredHeight() + paddingTop);

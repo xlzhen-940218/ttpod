@@ -2,132 +2,101 @@ package com.sds.android.sdk.lib.p061c.p062a;
 
 import java.lang.reflect.Method;
 
-/* renamed from: com.sds.android.sdk.lib.c.a.b */
-/* loaded from: classes.dex */
 public class FieldDescriptor {
 
-    /* renamed from: a */
-    private Class f2370a = null;
+    private Class fieldType = null;
 
-    /* renamed from: b */
-    private int f2371b = 0;
+    private int order = 0;
 
-    /* renamed from: c */
-    private int f2372c = -1;
+    private int version = -1;
 
-    /* renamed from: d */
-    private boolean f2373d = false;
+    private boolean primaryKey = false;
 
-    /* renamed from: e */
-    private boolean f2374e = false;
+    private boolean autoIncrement = false;
 
-    /* renamed from: f */
-    private boolean f2375f = false;
+    private boolean nullable = false;
 
-    /* renamed from: g */
-    private String f2376g = null;
+    private String defaultValue = null;
 
-    /* renamed from: h */
-    private String f2377h = null;
+    private String comment = null;
 
-    /* renamed from: i */
-    private Method f2378i = null;
+    private Method getter = null;
 
-    /* renamed from: j */
-    private Method f2379j = null;
+    private Method setter = null;
 
-    /* renamed from: a */
-    public Class m8631a() {
-        return this.f2370a;
+    public Class getFieldType() {
+        return this.fieldType;
     }
 
-    /* renamed from: a */
-    public void m8629a(Class cls) {
-        this.f2370a = cls;
+    public void setFieldType(Class cls) {
+        this.fieldType = cls;
     }
 
-    /* renamed from: b */
-    public int m8625b() {
-        return this.f2371b;
+    public int getOrder() {
+        return this.order;
     }
 
-    /* renamed from: a */
-    public void m8630a(int i) {
-        this.f2371b = i;
+    public void setOrder(int order) {
+        this.order = order;
     }
 
-    /* renamed from: c */
-    public int m8620c() {
-        return this.f2372c;
+    public int getVersion() {
+        return this.version;
     }
 
-    /* renamed from: b */
-    public void m8624b(int i) {
-        this.f2372c = i;
+    public void setVersion(int version) {
+        this.version = version;
     }
 
-    /* renamed from: d */
-    public boolean m8618d() {
-        return this.f2373d;
+    public boolean isPrimaryKey() {
+        return this.primaryKey;
     }
 
-    /* renamed from: a */
-    public void m8626a(boolean z) {
-        this.f2373d = z;
+    public void setPrimaryKey(boolean primaryKey) {
+        this.primaryKey = primaryKey;
     }
 
-    /* renamed from: e */
-    public boolean m8617e() {
-        return this.f2374e;
+    public boolean isAutoIncrement() {
+        return this.autoIncrement;
     }
 
-    /* renamed from: b */
-    public void m8621b(boolean z) {
-        this.f2374e = z;
+    public void setAutoIncrement(boolean autoIncrement) {
+        this.autoIncrement = autoIncrement;
     }
 
-    /* renamed from: c */
-    public void m8619c(boolean z) {
-        this.f2375f = z;
+    public void setNullable(boolean nullable) {
+        this.nullable = nullable;
     }
 
-    /* renamed from: f */
-    public String m8616f() {
-        return this.f2376g;
+    public String getDefaultValue() {
+        return this.defaultValue;
     }
 
-    /* renamed from: a */
-    public void m8628a(String str) {
-        this.f2376g = str;
+    public void setDefaultValue(String defaultValue) {
+        this.defaultValue = defaultValue;
     }
 
-    /* renamed from: g */
-    public String m8615g() {
-        return this.f2377h;
+    public String getComment() {
+        return this.comment;
     }
 
-    /* renamed from: b */
-    public void m8623b(String str) {
-        this.f2377h = str;
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
-    /* renamed from: h */
-    public Method m8614h() {
-        return this.f2378i;
+    public Method getGetter() {
+        return this.getter;
     }
 
-    /* renamed from: a */
-    public void m8627a(Method method) {
-        this.f2378i = method;
+    public void setGetter(Method getter) {
+        this.getter = getter;
     }
 
-    /* renamed from: i */
-    public Method m8613i() {
-        return this.f2379j;
+    public Method getSetter() {
+        return this.setter;
     }
 
-    /* renamed from: b */
-    public void m8622b(Method method) {
-        this.f2379j = method;
+    public void setSetter(Method setter) {
+        this.setter = setter;
     }
 }

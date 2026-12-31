@@ -13,13 +13,13 @@ final class MediaPlayerWrapper {
     private MediaPlayer f6276b;
 
     /* renamed from: c */
-    private InterfaceC1953a f6277c;
+    private OnPlaybackCompleteListener f6277c;
 
     /* renamed from: d */
     private MediaPlayer.OnCompletionListener f6278d = new MediaPlayer.OnCompletionListener() { // from class: com.sds.android.ttpod.framework.modules.g.a.1
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            MediaPlayerWrapper.this.m4017b();
+            MediaPlayerWrapper.this.stopAndRelease();
         }
     };
 
@@ -27,7 +27,7 @@ final class MediaPlayerWrapper {
     private MediaPlayer.OnErrorListener f6279e = new MediaPlayer.OnErrorListener() { // from class: com.sds.android.ttpod.framework.modules.g.a.2
         @Override // android.media.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-            MediaPlayerWrapper.this.m4017b();
+            MediaPlayerWrapper.this.stopAndRelease();
             return true;
         }
     };
@@ -44,9 +44,9 @@ final class MediaPlayerWrapper {
     /* compiled from: MediaPlayerWrapper.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.g.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1953a {
+    public interface OnPlaybackCompleteListener {
         /* renamed from: a */
-        void mo3988a();
+        void onPlaybackComplete();
     }
 
     private MediaPlayerWrapper() {
@@ -54,7 +54,7 @@ final class MediaPlayerWrapper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static synchronized MediaPlayerWrapper m4021a() {
+    public static synchronized MediaPlayerWrapper getInstance() {
         MediaPlayerWrapper mediaPlayerWrapper;
         synchronized (MediaPlayerWrapper.class) {
             if (f6275a == null) {
@@ -67,7 +67,7 @@ final class MediaPlayerWrapper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public synchronized void m4018a(String str) {
+    public synchronized void playAudio(String str) {
         if (this.f6276b == null) {
             this.f6276b = new MediaPlayer();
         }
@@ -84,18 +84,18 @@ final class MediaPlayerWrapper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public synchronized void m4017b() {
+    public synchronized void stopAndRelease() {
         if (this.f6276b != null) {
             this.f6276b.stop();
             this.f6276b.release();
             this.f6276b = null;
-            this.f6277c.mo3988a();
+            this.f6277c.onPlaybackComplete();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public synchronized void m4020a(float f, float f2) {
+    public synchronized void setVolume(float f, float f2) {
         if (this.f6276b != null) {
             this.f6276b.setVolume(0.0f, 0.0f);
         }
@@ -103,13 +103,13 @@ final class MediaPlayerWrapper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
-    public boolean m4016c() {
+    public boolean isPlaying() {
         return this.f6276b != null && this.f6276b.isPlaying();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m4019a(InterfaceC1953a interfaceC1953a) {
+    public void setOnPlaybackCompleteListener(OnPlaybackCompleteListener interfaceC1953a) {
         this.f6277c = interfaceC1953a;
     }
 }

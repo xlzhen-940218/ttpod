@@ -77,14 +77,14 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
         super(context, list);
         this.f3328a = new ArrayList();
         this.f3332h = str;
-        this.f3329e = OnlinePlayStatus.from(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        this.f3329e = OnlinePlayStatus.from(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         Long songID = Cache.getInstance().getCurrentPlayMediaItem().getSongID();
         this.f3330f = songID == null ? 0L : songID.longValue();
         this.f3331g = Preferences.getOnlineMediaListGroupName();
-        Preferences.m3023a(context, PreferencesID.ONLINE_MEDIA_LIST_GROUP_NAME, new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.adapter.e.e.1
-            @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+        Preferences.registerPreferenceChangeListener(context, PreferencesID.ONLINE_MEDIA_LIST_GROUP_NAME, new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.adapter.e.e.1
+            @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
             /* renamed from: a */
-            public void mo2553a(PreferencesID preferencesID) {
+            public void onPreferenceChanged(PreferencesID preferencesID) {
                 PostListAdapter.this.f3331g = Preferences.getOnlineMediaListGroupName();
                 PostListAdapter.this.f3330f = Cache.getInstance().getCurrentPlayMediaItem().getSongID().longValue();
             }
@@ -129,14 +129,14 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
     public final void buildDataUI(View view, Post post, int i) {
         PostViewItemHolder postViewItemHolder = (PostViewItemHolder) view.getTag();
         m7475a(postViewItemHolder);
-        m7470a(postViewItemHolder, post, PostUtils.m4029a(post), i);
+        m7470a(postViewItemHolder, post, PostUtils.getOriginPost(post), i);
     }
 
     /* renamed from: a */
     protected void m7470a(PostViewItemHolder postViewItemHolder, Post post, Post post2, int i) {
         m7474a(postViewItemHolder, post.getUser());
         long createTimeInSecond = post.getCreateTimeInSecond();
-        postViewItemHolder.m7454d().setText(createTimeInSecond > 0 ? TimeUtils.m8155a(getContext(), createTimeInSecond) : "");
+        postViewItemHolder.m7454d().setText(createTimeInSecond > 0 ? TimeUtils.formatRelativeTime(getContext(), createTimeInSecond) : "");
         String tweet = post.getTweet();
         if (TextUtils.isEmpty(tweet)) {
             if (postViewItemHolder.m7449i().getVisibility() != View.GONE) {
@@ -169,7 +169,7 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
                 ImageCacheUtils.displayImage(imageView, str, imageView.getWidth(), imageView.getHeight(), (int) R.drawable.img_musiccircle_post_pic_default);
             }
         } else if (post.getType() == MusiccircleContentType.SINGLE_SONG.value()) {
-            ImageCacheUtils.displayImage(imageView, ArtistUtils.m8310a(post.getMediaItem().getArtistId()), imageView.getWidth(), imageView.getHeight(), (int) R.drawable.img_musiccircle_post_pic_default);
+            ImageCacheUtils.displayImage(imageView, ArtistUtils.getSingerPicUrl(post.getMediaItem().getArtistId()), imageView.getWidth(), imageView.getHeight(), (int) R.drawable.img_musiccircle_post_pic_default);
         } else {
             imageView.setImageResource(R.drawable.img_musiccircle_post_pic_default);
         }
@@ -195,21 +195,21 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
 
     /* renamed from: a */
     private void m7475a(PostViewItemHolder postViewItemHolder) {
-        ThemeManager.m3269a(postViewItemHolder.m7452f(), ThemeElement.CARD_CONTROL_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7451g(), ThemeElement.CARD_CONTROL_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7450h(), ThemeElement.CARD_CONTROL_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7454d(), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7453e(), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7456b(), ThemeElement.CARD_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7449i(), ThemeElement.CARD_TEXT);
-        ThemeManager.m3269a(postViewItemHolder.m7442p(), ThemeElement.CARD_CONTROL_BACKGROUND);
-        ThemeManager.m3269a(postViewItemHolder.m7444n(), ThemeElement.CARD_CONTROL_BACKGROUND);
-        ThemeManager.m3269a(postViewItemHolder.m7443o(), ThemeElement.CARD_CONTROL_BACKGROUND);
-        ThemeManager.m3269a(postViewItemHolder.m7441q(), ThemeElement.CARD_CONTROL_BACKGROUND);
-        ThemeManager.m3269a(postViewItemHolder.m7457a(), ThemeElement.COMMON_SUB_BAR);
-        ThemeManager.m3269a(postViewItemHolder.m7440r(), ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(postViewItemHolder.m7439s(), ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(postViewItemHolder.m7438t(), ThemeElement.CARD_BACKGROUND);
+        ThemeManager.applyTheme(postViewItemHolder.m7452f(), ThemeElement.CARD_CONTROL_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7451g(), ThemeElement.CARD_CONTROL_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7450h(), ThemeElement.CARD_CONTROL_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7454d(), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7453e(), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7456b(), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7449i(), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(postViewItemHolder.m7442p(), ThemeElement.CARD_CONTROL_BACKGROUND);
+        ThemeManager.applyTheme(postViewItemHolder.m7444n(), ThemeElement.CARD_CONTROL_BACKGROUND);
+        ThemeManager.applyTheme(postViewItemHolder.m7443o(), ThemeElement.CARD_CONTROL_BACKGROUND);
+        ThemeManager.applyTheme(postViewItemHolder.m7441q(), ThemeElement.CARD_CONTROL_BACKGROUND);
+        ThemeManager.applyTheme(postViewItemHolder.m7457a(), ThemeElement.COMMON_SUB_BAR);
+        ThemeManager.applyTheme(postViewItemHolder.m7440r(), ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(postViewItemHolder.m7439s(), ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(postViewItemHolder.m7438t(), ThemeElement.CARD_BACKGROUND);
     }
 
     /* renamed from: a */
@@ -218,12 +218,12 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
         postViewItemHolder.m7443o().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.e.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (Preferences.m2954aq() != null) {
+                if (Preferences.getUserInfo() != null) {
                     PopupsUtils.m6759a((Activity) PostListAdapter.this.getContext(), post);
                     PostListAdapter.this.mo5436c(post);
                     return;
                 }
-                EntryUtils.m8297a(true);
+                EntryUtils.launchLogin(true);
             }
         });
     }
@@ -238,10 +238,10 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
         View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.e.4
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (Preferences.m2954aq() != null) {
+                if (Preferences.getUserInfo() != null) {
                     PostListAdapter.this.mo5430a((TTPodUser) labeledTTPodUser);
                 } else {
-                    EntryUtils.m8297a(false);
+                    EntryUtils.launchLogin(false);
                 }
             }
         };
@@ -255,7 +255,7 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
     public void m7459g(Post post) {
         if (!this.f3328a.isEmpty()) {
             this.f3331g = OnlinePlayingGroupUtils.m6916a(post);
-            OnlineMediaUtils.m4679a(this.f3330f, this.f3328a, this.f3331g);
+            OnlineMediaUtils.playOnlineMediaList(this.f3330f, this.f3328a, this.f3331g);
         }
     }
 
@@ -281,7 +281,7 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
                     PostListAdapter.this.setData(post);
                     new PlayOnlineMediaTask(PostListAdapter.this.getContext(), postViewItemHolder.m7447k(), PostListAdapter.this, PostListAdapter.this.f3328a, PostListAdapter.this.f3329e).m7497a(post);
                 } else {
-                    PostListAdapter.this.f3328a = PostUtils.m4027b(post);
+                    PostListAdapter.this.f3328a = PostUtils.extractMediaItems(post);
                     PostListAdapter.this.m7459g(post);
                 }
                 PostListAdapter.this.mo5432a(post);
@@ -329,12 +329,12 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
     /* renamed from: b */
     private void m7464b(PostViewItemHolder postViewItemHolder, final Post post) {
         postViewItemHolder.m7452f().setText(post.getFavoriteCount() > 0 ? String.valueOf(post.getFavoriteCount()) : "收藏");
-        final boolean booleanValue = ((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FAVORITE_POST, Long.valueOf(post.getId())), Boolean.class)).booleanValue();
+        final boolean booleanValue = ((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FAVORITE_POST, Long.valueOf(post.getId())), Boolean.class)).booleanValue();
         postViewItemHolder.m7452f().setCompoundDrawablesWithIntrinsicBounds(booleanValue ? R.drawable.img_musiccircle_favorite_mark_yes : R.drawable.img_musiccircle_favorite_mark_no, 0, 0, 0);
         postViewItemHolder.m7442p().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.e.6
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (EnvironmentUtils.DeviceConfig.isConnected() && Preferences.m2954aq() != null) {
+                if (EnvironmentUtils.DeviceConfig.isConnected() && Preferences.getUserInfo() != null) {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(Long.valueOf(post.getId()));
                     if (booleanValue) {
@@ -347,7 +347,7 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
                     PostListAdapter.this.mo5431a(post, booleanValue);
                     return;
                 }
-                EntryUtils.m8297a(true);
+                EntryUtils.launchLogin(true);
             }
         });
     }
@@ -369,9 +369,9 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
     /* renamed from: e */
     public void m7461e(Post post) {
         for (Post post2 : getDataList()) {
-            Post m4029a = PostUtils.m4029a(post2);
-            if (m4029a.getId() == post.getId()) {
-                m4029a.setCommentCount(post.getCommentCount());
+            Post getOriginPost = PostUtils.getOriginPost(post2);
+            if (getOriginPost.getId() == post.getId()) {
+                getOriginPost.setCommentCount(post.getCommentCount());
                 return;
             }
         }
@@ -380,9 +380,9 @@ public abstract class PostListAdapter extends BaseListAdapter<Post> {
     /* renamed from: f */
     public void m7460f(Post post) {
         for (Post post2 : getDataList()) {
-            Post m4029a = PostUtils.m4029a(post2);
-            if (m4029a.getId() == post.getId()) {
-                m4029a.setRepostCount(post.getRepostCount());
+            Post getOriginPost = PostUtils.getOriginPost(post2);
+            if (getOriginPost.getId() == post.getId()) {
+                getOriginPost.setRepostCount(post.getRepostCount());
                 return;
             }
         }

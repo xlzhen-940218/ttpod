@@ -7,27 +7,23 @@ import java.util.HashMap;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* renamed from: com.sds.android.sdk.core.b.a */
-/* loaded from: classes.dex */
 public class ExceptionReportAPI {
-    /* renamed from: a */
-    public static Request<BaseResult> m8753a(HashMap<String, Object> hashMap) {
+    public static Request<BaseResult> createReportRequest(HashMap<String, Object> params) {
         try {
-            return new PostMethodRequest(BaseResult.class, "http://feedback.ttpod.itlily.com/bug", "bug").m8552a("json_bug", m8752b(hashMap).toString());
+            return new PostMethodRequest(BaseResult.class, "http://feedback.ttpod.itlily.com/bug", "bug").putPart("json_bug", toJsonObject(params).toString());
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
     }
 
-    /* renamed from: b */
-    private static JSONObject m8752b(HashMap<String, Object> hashMap) throws JSONException {
-        JSONObject jSONObject = new JSONObject();
-        if (hashMap.size() > 0) {
-            for (String str : hashMap.keySet()) {
-                jSONObject.put(str, hashMap.get(str));
+    private static JSONObject toJsonObject(HashMap<String, Object> params) throws JSONException {
+        JSONObject jsonObject = new JSONObject();
+        if (params.size() > 0) {
+            for (String key : params.keySet()) {
+                jsonObject.put(key, params.get(key));
             }
         }
-        return jSONObject;
+        return jsonObject;
     }
 }

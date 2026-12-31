@@ -192,7 +192,7 @@ public class CropImageView extends View {
 
     /* renamed from: b */
     private Bitmap m1883b(String str) throws Exception {
-        Bitmap m8435b = BitmapUtils.m8435b(str, (int) this.imageSizeRectF.width(), (int) this.imageSizeRectF.height());
+        Bitmap m8435b = BitmapUtils.decodeSampledBitmap(str, (int) this.imageSizeRectF.width(), (int) this.imageSizeRectF.height());
         if (new ExifInterface(str).getAttributeInt("Orientation", 0) == 6) {
             this.matrix.reset();
             this.matrix.postRotate(90.0f);

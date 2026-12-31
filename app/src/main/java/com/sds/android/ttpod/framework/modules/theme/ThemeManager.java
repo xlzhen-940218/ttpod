@@ -29,25 +29,25 @@ import java.lang.reflect.Field;
 public class ThemeManager {
 
     /* renamed from: a */
-    private static ThemeFramework.C2013b f6960a = null;
+    private static ThemeFramework.ThemeData f6960a = null;
 
     /* compiled from: ThemeManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.theme.c$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2019b {
+    public interface OnThemeLoadedListener {
         void onThemeLoaded();
     }
 
     /* renamed from: a */
-    public static ColorDrawable m3273a() {
+    public static ColorDrawable getBackgroundColorDrawable() {
         if (f6960a == null) {
-            m3257c();
+            loadCurrentTheme();
         }
-        return f6960a.m3316b();
+        return f6960a.getBackgroundColorDrawable();
     }
 
     /* renamed from: a */
-    public static boolean m3269a(View view, String str) {
+    public static boolean applyTheme(View view, String str) {
         if (view == null) {
             return false;
         }
@@ -63,36 +63,36 @@ public class ThemeManager {
             return setDivider(view, parsePanelId, parseElementId);
         }
         if ((view instanceof ImageView) && ThemeElement.isImageElementId(parseElementId)) {
-            return m3267a((ImageView) view, parsePanelId, parseElementId);
+            return applyImageViewTheme((ImageView) view, parsePanelId, parseElementId);
         }
         if ((view instanceof ProgressBar) && parseElementId.equals("ProgressBar")) {
-            return m3266a((ProgressBar) view);
+            return applyProgressBarTheme((ProgressBar) view);
         }
-        return m3255c(view, parsePanelId, parseElementId);
+        return applyViewBackground(view, parsePanelId, parseElementId);
     }
 
     /* renamed from: a */
-    public static Drawable m3265a(String str) {
-        Object m3262a = m3262a(str, true, true);
-        if (m3262a instanceof Drawable) {
-            return (Drawable) m3262a;
+    public static Drawable getDrawable(String str) {
+        Object getThemeObject = getThemeObject(str, true, true);
+        if (getThemeObject instanceof Drawable) {
+            return (Drawable) getThemeObject;
         }
         return null;
     }
 
     /* renamed from: b */
-    public static ThemeFramework.AbstractC2016e m3258b(String str) {
+    public static ThemeFramework.AbstractTheme m3258b(String str) {
         return m3264a(ThemeElement.parsePanelId(str), ThemeElement.parseElementId(str), false);
     }
 
     /* renamed from: a */
-    public static boolean m3271a(View view, int i, int i2, String str) {
+    public static boolean applySizedTheme(View view, int i, int i2, String str) {
         if (view == null) {
             return false;
         }
         String parsePanelId = ThemeElement.parsePanelId(str);
         String parseElementId = ThemeElement.parseElementId(str);
-        ThemeFramework.AbstractC2016e m3258b = m3258b(str);
+        ThemeFramework.AbstractTheme m3258b = m3258b(str);
         if (m3258b != null) {
             int m3287e = m3258b.getWidth();
             int m3286f = m3258b.getHeight();
@@ -109,31 +109,31 @@ public class ThemeManager {
             layoutParams.height = i2;
             view.setLayoutParams(layoutParams);
         }
-        return m3255c(view, parsePanelId, parseElementId);
+        return applyViewBackground(view, parsePanelId, parseElementId);
     }
 
     /* renamed from: c */
-    public static ColorStateList m3254c(String str) {
-        Object m3262a = m3262a(str, false, true);
-        if (m3262a instanceof ColorStateList) {
-            return (ColorStateList) m3262a;
+    public static ColorStateList getColorStateList(String str) {
+        Object getThemeObject = getThemeObject(str, false, true);
+        if (getThemeObject instanceof ColorStateList) {
+            return (ColorStateList) getThemeObject;
         }
         return null;
     }
 
     /* renamed from: d */
-    public static int m3253d(String str) {
-        Object m3262a = m3262a(str, false, true);
-        if (m3262a instanceof ColorStateList) {
-            return ((ColorStateList) m3262a).getDefaultColor();
+    public static int getColor(String str) {
+        Object getThemeObject = getThemeObject(str, false, true);
+        if (getThemeObject instanceof ColorStateList) {
+            return ((ColorStateList) getThemeObject).getDefaultColor();
         }
-        if (m3262a instanceof ColorDrawable) {
-            return m3272a((ColorDrawable) m3262a);
+        if (getThemeObject instanceof ColorDrawable) {
+            return getColorFromDrawable((ColorDrawable) getThemeObject);
         }
-        if (m3262a instanceof StateListDrawable) {
-            Drawable current = ((StateListDrawable) m3262a).getCurrent();
+        if (getThemeObject instanceof StateListDrawable) {
+            Drawable current = ((StateListDrawable) getThemeObject).getCurrent();
             if (current instanceof ColorDrawable) {
-                return m3272a((ColorDrawable) current);
+                return getColorFromDrawable((ColorDrawable) current);
             }
         }
         return 0;
@@ -141,7 +141,7 @@ public class ThemeManager {
 
     @TargetApi(11)
     /* renamed from: a */
-    public static int m3272a(ColorDrawable colorDrawable) {
+    public static int getColorFromDrawable(ColorDrawable colorDrawable) {
         if (SDKVersionUtils.sdkThan11()) {
             return colorDrawable.getColor();
         }
@@ -159,29 +159,29 @@ public class ThemeManager {
     }
 
     /* renamed from: a */
-    public static Object m3262a(String str, boolean z, boolean z2) {
-        return m3263a(ThemeElement.parsePanelId(str), ThemeElement.parseElementId(str), z, z2);
+    public static Object getThemeObject(String str, boolean z, boolean z2) {
+        return getThemeObjectByPanel(ThemeElement.parsePanelId(str), ThemeElement.parseElementId(str), z, z2);
     }
 
     /* renamed from: a */
-    private static Object m3263a(String title, String description, boolean z, boolean z2) {
+    private static Object getThemeObjectByPanel(String title, String description, boolean z, boolean z2) {
         if (f6960a == null) {
-            m3257c();
+            loadCurrentTheme();
         }
         Drawable drawable = null;
         if (f6960a != null) {
             if (description.equals("BackgroundMaskColor")) {
-                return f6960a.m3316b();
+                return f6960a.getBackgroundColorDrawable();
             }
             if (z) {
-                drawable = f6960a.m3314b(title, description);
+                drawable = f6960a.getImageDrawable(title, description);
             }
             if (drawable == null) {
-                Object m3311c = f6960a.m3311c(title, description);
-                if (z2 && m3311c == null && !title.equals(ThemeElement.PANEL_COMMON)) {
-                    return f6960a.m3317a(title, description);
+                Object getPanelElementObject = f6960a.getPanelElementObject(title, description);
+                if (z2 && getPanelElementObject == null && !title.equals(ThemeElement.PANEL_COMMON)) {
+                    return f6960a.getCommonThemeObject(title, description);
                 }
-                return m3311c;
+                return getPanelElementObject;
             }
             return drawable;
         }
@@ -190,19 +190,19 @@ public class ThemeManager {
     }
 
     /* renamed from: a */
-    private static ThemeFramework.AbstractC2016e m3264a(String str, String str2, boolean z) {
+    private static ThemeFramework.AbstractTheme m3264a(String str, String str2, boolean z) {
         if (f6960a == null) {
-            m3257c();
+            loadCurrentTheme();
         }
         if (f6960a != null) {
-            return f6960a.m3308d(str, str2);
+            return f6960a.getPanelElementTheme(str, str2);
         }
         LogUtils.error("Theme", "no theme in the system");
         return null;
     }
 
     /* renamed from: a */
-    public static void m3270a(View view, Drawable drawable) {
+    public static void setBackgroundDrawable(View view, Drawable drawable) {
         if (view == null || drawable == null) {
             LogUtils.error("ThemeManager", "ThemeManager.setViewBackground view or background drawable is null");
         } else {
@@ -211,11 +211,11 @@ public class ThemeManager {
     }
 
     /* renamed from: b */
-    public static void m3260b(View view, Drawable drawable) {
+    public static void setClippedBackground(View view, Drawable drawable) {
         if (view != null && drawable != null) {
-            ClipBitmapDrawable m3256c = m3256c(view, drawable);
-            if (m3256c != null) {
-                view.setBackground(m3256c);
+            ClipBitmapDrawable createClipBitmapDrawable = createClipBitmapDrawable(view, drawable);
+            if (createClipBitmapDrawable != null) {
+                view.setBackground(createClipBitmapDrawable);
             } else {
                 view.setBackground(drawable);
             }
@@ -223,36 +223,36 @@ public class ThemeManager {
     }
 
     /* renamed from: c */
-    public static ClipBitmapDrawable m3256c(View view, Drawable drawable) {
+    public static ClipBitmapDrawable createClipBitmapDrawable(View view, Drawable drawable) {
         if (drawable instanceof BitmapDrawable) {
             ClipBitmapDrawable clipBitmapDrawable = new ClipBitmapDrawable(BaseApplication.getApplication().getResources(), ((BitmapDrawable) drawable).getBitmap());
-            clipBitmapDrawable.m3751a(view.getWidth(), view.getHeight());
+            clipBitmapDrawable.setClipScale(view.getWidth(), view.getHeight());
             return clipBitmapDrawable;
         }
         return null;
     }
 
     /* renamed from: b */
-    public static void m3261b() {
+    public static void releaseThemeData() {
         if (f6960a != null) {
-            f6960a.m3320a();
+            f6960a.release();
         }
         f6960a = null;
     }
 
     /* renamed from: c */
-    private static void m3257c() {
-        String m3038V = Preferences.m3038V();
-        if (TextUtils.isEmpty(m3038V)) {
-            m3038V = Preferences.getFirstSkinItemPath();
+    private static void loadCurrentTheme() {
+        String getSkinPath = Preferences.getSkinPath();
+        if (TextUtils.isEmpty(getSkinPath)) {
+            getSkinPath = Preferences.getFirstSkinItemPath();
         }
-        f6960a = ThemeFramework.C2013b.m3319a(new SkinCache(m3038V));
+        f6960a = ThemeFramework.ThemeData.loadThemeData(new SkinCache(getSkinPath));
     }
 
     /* renamed from: a */
     private static boolean setTextColor(View view, String str, String str2) {
         if (view instanceof TextView) {
-            ColorStateList colorStateList = (ColorStateList) m3263a(str, str2, false, true);
+            ColorStateList colorStateList = (ColorStateList) getThemeObjectByPanel(str, str2, false, true);
             if (colorStateList != null) {
                 ((TextView) view).setTextColor(colorStateList);
                 return true;
@@ -265,7 +265,7 @@ public class ThemeManager {
 
     /* renamed from: b */
     private static boolean setDivider(View view, String str, String str2) {
-        Drawable drawable = (Drawable) m3263a(str, str2, false, true);
+        Drawable drawable = (Drawable) getThemeObjectByPanel(str, str2, false, true);
         if (drawable != null) {
             ((ListView) view).setDivider(drawable);
             ((ListView) view).setDividerHeight(1);
@@ -276,8 +276,8 @@ public class ThemeManager {
     }
 
     /* renamed from: a */
-    private static boolean m3267a(ImageView imageView, String str, String str2) {
-        Drawable drawable = (Drawable) m3263a(str, str2, true, true);
+    private static boolean applyImageViewTheme(ImageView imageView, String str, String str2) {
+        Drawable drawable = (Drawable) getThemeObjectByPanel(str, str2, true, true);
         if (drawable == null) {
             return false;
         }
@@ -286,7 +286,7 @@ public class ThemeManager {
     }
 
     /* renamed from: a */
-    private static boolean m3266a(ProgressBar progressBar) {
+    private static boolean applyProgressBarTheme(ProgressBar progressBar) {
         boolean z;
         boolean z2 = false;
         Drawable progressDrawable = progressBar.getProgressDrawable();
@@ -294,11 +294,11 @@ public class ThemeManager {
             return false;
         }
         LayerDrawable layerDrawable = (LayerDrawable) progressDrawable;
-        Drawable m3252e = m3252e("Progress");
-        Drawable m3252e2 = m3252e("SecondProgress");
-        Drawable m3265a = m3265a("ProgressBar");
-        if (m3252e != null) {
-            layerDrawable.setDrawableByLayerId(16908301, m3252e);
+        Drawable getDrawableSafe = getDrawableSafe("Progress");
+        Drawable m3252e2 = getDrawableSafe("SecondProgress");
+        Drawable getDrawable = getDrawable("ProgressBar");
+        if (getDrawableSafe != null) {
+            layerDrawable.setDrawableByLayerId(16908301, getDrawableSafe);
             z2 = true;
         }
         if (m3252e2 != null) {
@@ -307,27 +307,27 @@ public class ThemeManager {
         } else {
             z = z2;
         }
-        if (m3265a != null) {
-            m3270a(progressBar, m3265a);
+        if (getDrawable != null) {
+            setBackgroundDrawable(progressBar, getDrawable);
             return true;
         }
         return z;
     }
 
     /* renamed from: e */
-    private static Drawable m3252e(String str) {
-        Drawable m3265a = m3265a(str);
-        if (m3265a != null) {
-            return new ClipDrawable(m3265a, 3, 1);
+    private static Drawable getDrawableSafe(String str) {
+        Drawable getDrawable = getDrawable(str);
+        if (getDrawable != null) {
+            return new ClipDrawable(getDrawable, 3, 1);
         }
         return null;
     }
 
     /* renamed from: c */
-    private static boolean m3255c(View view, String str, String str2) {
-        Drawable drawable = (Drawable) m3263a(str, str2, true, true);
+    private static boolean applyViewBackground(View view, String str, String str2) {
+        Drawable drawable = (Drawable) getThemeObjectByPanel(str, str2, true, true);
         if (drawable != null) {
-            m3270a(view, drawable);
+            setBackgroundDrawable(view, drawable);
             return true;
         }
         LogUtils.error("Theme", "background is null: " + str + " " + str2);
@@ -337,27 +337,27 @@ public class ThemeManager {
     /* compiled from: ThemeManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.theme.c$a */
     /* loaded from: classes.dex */
-    public static abstract class AbstractC2018a {
+    public static abstract class ThemeObserver {
 
         /* renamed from: a */
         private String f6961a = null;
 
         /* renamed from: a */
-        protected abstract void mo3251a();
+        protected abstract void onThemeLoaded();
 
         /* renamed from: b */
-        private boolean m3249b(String str) {
+        private boolean isThemeChanged(String str) {
             return !StringUtils.equals(this.f6961a, str);
         }
 
         /* renamed from: a */
-        public final void m3250a(String str) {
+        public final void notifyThemeChanged(String str) {
             if (str == null) {
                 throw new NullPointerException("Theme file path can't be null.");
             }
-            if (m3249b(str)) {
+            if (isThemeChanged(str)) {
                 this.f6961a = str;
-                mo3251a();
+                onThemeLoaded();
             }
         }
     }

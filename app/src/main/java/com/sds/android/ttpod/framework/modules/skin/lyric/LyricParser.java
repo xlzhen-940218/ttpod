@@ -18,10 +18,10 @@ public abstract class LyricParser {
     protected abstract Lyric getLyric(String str);
 
     /* renamed from: a */
-    protected abstract void mo3650a(Lyric lyric);
+    protected abstract void finishParse(Lyric lyric);
 
     /* renamed from: a */
-    protected abstract void mo3649a(Lyric lyric, String str) throws Exception;
+    protected abstract void parseLine(Lyric lyric, String str) throws Exception;
 
     static {
         lrcTrcClassMaps.put("lrc", LrcParser.class);
@@ -29,9 +29,9 @@ public abstract class LyricParser {
     }
 
     /* renamed from: b */
-    public static Lyric m3647b(String str) {
+    public static Lyric parseFile(String str) {
         try {
-            return lrcTrcClassMaps.get(getName(str)).newInstance().m3646c(str);
+            return lrcTrcClassMaps.get(getName(str)).newInstance().parseFromPath(str);
         } catch (Exception e) {
             return null;
         }
@@ -51,7 +51,7 @@ public abstract class LyricParser {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    protected final Lyric m3646c(String lyricPath) {
+    protected final Lyric parseFromPath(String lyricPath) {
         BufferedReader bufferedReader;
         Throwable th;
         Exception e;
@@ -70,7 +70,7 @@ public abstract class LyricParser {
         }
         try {
             try {
-                lyric = m3648a(bufferedReader, lyricPath);
+                lyric = parseFromReader(bufferedReader, lyricPath);
                 if (bufferedReader != null) {
                     try {
                         bufferedReader.close();
@@ -105,18 +105,18 @@ public abstract class LyricParser {
     }
 
     /* renamed from: a */
-    public final Lyric m3648a(BufferedReader bufferedReader, String lyricPath) throws Exception {
+    public final Lyric parseFromReader(BufferedReader bufferedReader, String lyricPath) throws Exception {
         Lyric mo3621a = getLyric(lyricPath);
         while (true) {
             String readLine = bufferedReader.readLine();
             if (readLine != null) {
                 String trim = readLine.trim();
                 if (trim.length() > 0) {
-                    mo3649a(mo3621a, trim);
+                    parseLine(mo3621a, trim);
                 }
             } else {
                 Collections.sort(mo3621a.getLrcLineList());
-                mo3650a(mo3621a);
+                finishParse(mo3621a);
                 return mo3621a;
             }
         }

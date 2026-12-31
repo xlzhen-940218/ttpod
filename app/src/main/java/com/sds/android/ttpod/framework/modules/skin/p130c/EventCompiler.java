@@ -7,12 +7,12 @@ import java.util.Iterator;
 /* loaded from: classes.dex */
 public class EventCompiler {
     /* renamed from: a */
-    public static int[] m3742a(String str) {
+    public static int[] compileEvent(String str) {
         if (str != null) {
             if (!str.endsWith(";")) {
                 str = str + ';';
             }
-            int[] iArr = new int[m3738b(str)];
+            int[] iArr = new int[parseEventOpcode(str)];
             TextUtils.SimpleStringSplitter simpleStringSplitter = new TextUtils.SimpleStringSplitter(';');
             simpleStringSplitter.setString(str);
             Iterator<String> it = simpleStringSplitter.iterator();
@@ -22,7 +22,7 @@ public class EventCompiler {
                 simpleStringSplitter2.setString(it.next());
                 Iterator<String> it2 = simpleStringSplitter2.iterator();
                 while (it2.hasNext()) {
-                    i = m3741a(it2.next(), iArr, i);
+                    i = compileActionArg(it2.next(), iArr, i);
                 }
                 iArr[i] = 0;
                 i++;
@@ -34,7 +34,7 @@ public class EventCompiler {
     }
 
     /* renamed from: b */
-    private static int m3738b(String str) {
+    private static int parseEventOpcode(String str) {
         int length = str.length();
         int i = 0;
         int i2 = 1;
@@ -64,7 +64,7 @@ public class EventCompiler {
     }
 
     /* renamed from: a */
-    private static int m3743a(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs1(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 65537;
@@ -86,7 +86,7 @@ public class EventCompiler {
     }
 
     /* renamed from: a */
-    private static int m3740a(int[] iArr, int i) {
+    private static int writeOp1(int[] iArr, int i) {
         int i2 = i + 1;
         iArr[i] = 65538;
         iArr[i2] = 0;
@@ -94,7 +94,7 @@ public class EventCompiler {
     }
 
     /* renamed from: b */
-    private static int m3737b(int[] iArr, int i) {
+    private static int writeOp2(int[] iArr, int i) {
         int i2 = i + 1;
         iArr[i] = 65544;
         iArr[i2] = 0;
@@ -102,7 +102,7 @@ public class EventCompiler {
     }
 
     /* renamed from: c */
-    private static int m3735c(int[] iArr, int i) {
+    private static int writeOp3(int[] iArr, int i) {
         int i2 = i + 1;
         iArr[i] = 65545;
         iArr[i2] = 0;
@@ -110,7 +110,7 @@ public class EventCompiler {
     }
 
     /* renamed from: b */
-    private static int m3739b(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs2(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 65539;
@@ -137,7 +137,7 @@ public class EventCompiler {
     }
 
     /* renamed from: c */
-    private static int m3736c(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs3(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 65543;
@@ -164,7 +164,7 @@ public class EventCompiler {
     }
 
     /* renamed from: d */
-    private static int m3734d(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs4(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 36864;
@@ -191,7 +191,7 @@ public class EventCompiler {
     }
 
     /* renamed from: e */
-    private static int m3733e(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs5(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 65541;
@@ -208,7 +208,7 @@ public class EventCompiler {
     }
 
     /* renamed from: f */
-    private static int m3732f(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs6(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 65542;
@@ -225,7 +225,7 @@ public class EventCompiler {
     }
 
     /* renamed from: g */
-    private static int m3731g(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs7(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 36865;
@@ -257,7 +257,7 @@ public class EventCompiler {
     }
 
     /* renamed from: h */
-    private static int m3730h(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs8(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 36866;
@@ -309,7 +309,7 @@ public class EventCompiler {
     }
 
     /* renamed from: i */
-    private static int m3729i(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs9(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 36867;
@@ -351,7 +351,7 @@ public class EventCompiler {
     }
 
     /* renamed from: j */
-    private static int m3728j(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
+    private static int compileArgs10(TextUtils.SimpleStringSplitter simpleStringSplitter, int[] iArr, int i) {
         int i2;
         int i3 = i + 1;
         iArr[i] = 36868;
@@ -398,7 +398,7 @@ public class EventCompiler {
     }
 
     /* renamed from: a */
-    private static int m3741a(String str, int[] iArr, int i) {
+    private static int compileActionArg(String str, int[] iArr, int i) {
         int lastIndexOf;
         TextUtils.SimpleStringSplitter simpleStringSplitter = new TextUtils.SimpleStringSplitter(',');
         int indexOf = str.indexOf(40);
@@ -407,43 +407,43 @@ public class EventCompiler {
             int i2 = indexOf + 1;
             simpleStringSplitter.setString(i2 < lastIndexOf ? str.substring(i2, lastIndexOf) : "");
             if ("show".equals(substring)) {
-                return i + m3743a(simpleStringSplitter, iArr, i);
+                return i + compileArgs1(simpleStringSplitter, iArr, i);
             }
             if ("hide".equals(substring)) {
-                return i + m3740a(iArr, i);
+                return i + writeOp1(iArr, i);
             }
             if ("move".equals(substring)) {
-                return i + m3739b(simpleStringSplitter, iArr, i);
+                return i + compileArgs2(simpleStringSplitter, iArr, i);
             }
             if ("animation".equals(substring)) {
-                return i + m3734d(simpleStringSplitter, iArr, i);
+                return i + compileArgs4(simpleStringSplitter, iArr, i);
             }
             if ("sleep".equals(substring)) {
-                return i + m3733e(simpleStringSplitter, iArr, i);
+                return i + compileArgs5(simpleStringSplitter, iArr, i);
             }
             if ("wait".equals(substring)) {
-                return i + m3732f(simpleStringSplitter, iArr, i);
+                return i + compileArgs6(simpleStringSplitter, iArr, i);
             }
             if ("alphaAnimation".equals(substring)) {
-                return i + m3731g(simpleStringSplitter, iArr, i);
+                return i + compileArgs7(simpleStringSplitter, iArr, i);
             }
             if ("scaleAnimation".equals(substring)) {
-                return i + m3730h(simpleStringSplitter, iArr, i);
+                return i + compileArgs8(simpleStringSplitter, iArr, i);
             }
             if ("rotateAnimation".equals(substring)) {
-                return i + m3729i(simpleStringSplitter, iArr, i);
+                return i + compileArgs9(simpleStringSplitter, iArr, i);
             }
             if ("rotate3dAnimation".equals(substring)) {
-                return i + m3728j(simpleStringSplitter, iArr, i);
+                return i + compileArgs10(simpleStringSplitter, iArr, i);
             }
             if ("offset".equals(substring)) {
-                return i + m3736c(simpleStringSplitter, iArr, i);
+                return i + compileArgs3(simpleStringSplitter, iArr, i);
             }
             if ("enable".equals(substring)) {
-                return i + m3737b(iArr, i);
+                return i + writeOp2(iArr, i);
             }
             if ("disable".equals(substring)) {
-                return i + m3735c(iArr, i);
+                return i + writeOp3(iArr, i);
             }
             return i;
         }

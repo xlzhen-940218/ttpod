@@ -186,13 +186,13 @@ public final class ImageCache implements ImageLoadTask.LoadImageCallback {
                 }
                 if (decodeFile.getWidth() > width || decodeFile.getHeight() > height) {
                     if (scaleType == ImageView.ScaleType.FIT_XY) {
-                        return BitmapUtils.m8451a(decodeFile, width, height, true);
+                        return BitmapUtils.scaleBitmapFitXY(decodeFile, width, height, true);
                     }
                     if (scaleType == ImageView.ScaleType.FIT_CENTER) {
-                        return BitmapUtils.m8438b(decodeFile, width, height, true);
+                        return BitmapUtils.scaleBitmapFitCenter(decodeFile, width, height, true);
                     }
                     if (scaleType == ImageView.ScaleType.CENTER_CROP) {
-                        return BitmapUtils.m8433c(decodeFile, width, height, true);
+                        return BitmapUtils.scaleBitmapCenterCrop(decodeFile, width, height, true);
                     }
                     return decodeFile;
                 }
@@ -231,35 +231,34 @@ public final class ImageCache implements ImageLoadTask.LoadImageCallback {
         return StringUtils.isEmpty(filename) ? SecurityUtils.MD5Hex.stringToHex(imageUrl) : filename;
     }
 
-    /* renamed from: a */
-    public static String buildCropUrl(String str, int i, int i2, ImageView.ScaleType scaleType) {
-        if (!StringUtils.isEmpty(str) && str.startsWith("http://3p.pic.ttdtweb.com") && i > 0 && i2 > 0 && i <= 4096 && i2 <= 4096) {
-            String m8334a = UrlUtils.m8334a(str);
-            String substring = str.substring(m8334a.length());
-            int m8803b = cropSize(i);
-            int m8803b2 = cropSize(i2);
-            String str2 = "1x." + FileUtils.getSuffix(str).toLowerCase();
-            String str3 = "";
+    public static String buildCropUrl(String url, int width, int height, ImageView.ScaleType scaleType) {
+        if (!StringUtils.isEmpty(url) && url.startsWith("http://3p.pic.ttdtweb.com") && width > 0 && height > 0 && width <= 4096 && height <= 4096) {
+            String baseUrl = UrlUtils.removeQueryString(url);
+            String queryPart = url.substring(baseUrl.length());
+            int croppedWidth = cropSize(width);
+            int croppedHeight = cropSize(height);
+            String extSuffix = "1x." + FileUtils.getSuffix(url).toLowerCase();
+            String cropParam = "";
             switch (scaleType) {
                 case FIT_XY:
                 case FIT_START:
                 case FIT_CENTER:
-                    str3 = "" + m8803b + "w_" + m8803b2 + "h_1c_1e_";
+                    cropParam = "" + croppedWidth + "w_" + croppedHeight + "h_1c_1e_";
                     break;
                 case FIT_END:
-                    str3 = "" + m8803b + "w_" + m8803b2 + "h_1c_0e_";
+                    cropParam = "" + croppedWidth + "w_" + croppedHeight + "h_1c_0e_";
                     break;
                 case CENTER:
-                    str3 = "" + m8803b + "w_" + m8803b2 + "h_1c_1i_";
+                    cropParam = "" + croppedWidth + "w_" + croppedHeight + "h_1c_1i_";
                     break;
             }
-            if (!StringUtils.isEmpty(str3)) {
-                str = m8334a + "@" + str3 + str2;
+            if (!StringUtils.isEmpty(cropParam)) {
+                url = baseUrl + "@" + cropParam + extSuffix;
             }
-            str = str + substring;
+            url = url + queryPart;
         }
-        LogUtils.debug("ImageCache", "buildCropUrl url = " + str);
-        return str;
+        LogUtils.debug("ImageCache", "buildCropUrl url = " + url);
+        return url;
     }
 
     /* renamed from: b */

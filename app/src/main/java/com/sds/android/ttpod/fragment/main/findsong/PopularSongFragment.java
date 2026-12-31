@@ -97,21 +97,21 @@ public class PopularSongFragment extends SceneRecommendFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void updatePopularSongList(MediaItemListResult mediaItemListResult) {
         if (mediaItemListResult != null) {
-            Extra m4514b = mediaItemListResult.m4514b();
-            ArrayList<MediaItem> m4517a = mediaItemListResult.m4517a();
+            Extra getExtra = mediaItemListResult.getExtra();
+            ArrayList<MediaItem> getDataList = mediaItemListResult.getDataList();
             int i = 1;
             String str = null;
-            if (m4514b != null) {
-                i = m4514b.m8556b();
-                Object m8555c = m4514b.m8555c();
-                if (m8555c != null) {
-                    str = m8555c.toString();
+            if (getExtra != null) {
+                i = getExtra.getAllPage();
+                Object getVersion = getExtra.getVersion();
+                if (getVersion != null) {
+                    str = getVersion.toString();
                 }
             }
             if (getDetailHeader() != null) {
                 getDetailHeader().m5484c();
             }
-            updateData(m4517a, Integer.valueOf(i), str);
+            updateData(getDataList, Integer.valueOf(i), str);
             removeSecondLoadView();
         }
     }
@@ -135,7 +135,7 @@ public class PopularSongFragment extends SceneRecommendFragment {
             getDetailHeader().m5486a(introductionData.getDetail(), introductionData.getPicUrl());
             showSecondLoadView();
             this.mOnlineMediaListFragment.onThemeChanged();
-            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         }
     }
 

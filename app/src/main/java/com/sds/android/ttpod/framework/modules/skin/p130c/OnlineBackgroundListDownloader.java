@@ -14,7 +14,7 @@ public class OnlineBackgroundListDownloader extends OnlineListDownloader {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.OnlineListDownloader
     /* renamed from: a */
-    protected String mo3720a(String str) {
+    protected String getSaveDir(String str) {
         return !TextUtils.isEmpty(str) ? FileUtils.getParentPath(str) : TTPodConfig.getBkgs();
     }
 }

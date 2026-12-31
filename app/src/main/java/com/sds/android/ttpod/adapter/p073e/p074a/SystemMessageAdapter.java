@@ -33,7 +33,7 @@ public class SystemMessageAdapter extends BaseListAdapter<SystemNotice> {
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void buildDataUI(View view, SystemNotice systemNotice, int i) {
         C0985a c0985a = (C0985a) view.getTag();
-        c0985a.f3311b.setText(TimeUtils.m8157a(systemNotice.getTimeStamp()));
+        c0985a.f3311b.setText(TimeUtils.formatDateWithWeekday(systemNotice.getTimeStamp()));
         c0985a.f3312c.setText(systemNotice.getTitle());
         c0985a.f3313d.setText(systemNotice.getMessage());
         ImageCacheUtils.displayImage(c0985a.f3314e, systemNotice.getPicture(), c0985a.f3314e.getWidth(), c0985a.f3314e.getHeight(), (int) R.drawable.img_avatar_default);

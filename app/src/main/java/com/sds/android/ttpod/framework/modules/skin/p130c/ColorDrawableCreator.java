@@ -17,7 +17,7 @@ public class ColorDrawableCreator extends DrawableCreator {
 
     public ColorDrawableCreator(int[] iArr, int i) {
         this.f6527a = iArr;
-        m3749a(i);
+        setColor(i);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.DrawableCreator
@@ -27,7 +27,7 @@ public class ColorDrawableCreator extends DrawableCreator {
     }
 
     /* renamed from: a */
-    public void m3749a(int i) {
+    public void setColor(int i) {
         switch (i) {
             case 0:
                 this.f6528b = GradientDrawable.Orientation.LEFT_RIGHT;

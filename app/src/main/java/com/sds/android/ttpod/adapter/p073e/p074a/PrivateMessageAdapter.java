@@ -125,12 +125,12 @@ public class PrivateMessageAdapter extends BaseAdapter {
 
     /* renamed from: a */
     private void m7533a(TextView textView, long j) {
-        textView.setText(TimeUtils.m8157a(j));
+        textView.setText(TimeUtils.formatDateWithWeekday(j));
     }
 
     /* renamed from: b */
     private void m7526b(TextView textView, long j) {
-        textView.setText(TimeUtils.m8154b(j));
+        textView.setText(TimeUtils.formatHourMinute(j));
     }
 
     /* renamed from: a */
@@ -163,8 +163,8 @@ public class PrivateMessageAdapter extends BaseAdapter {
                 /* renamed from: a */
                 public void mo5409a(ActionItem actionItem, int i) {
                     if (actionItem.m7005e() == 1) {
-                        final Request<BaseResult> m8838a = PrivateMessageAPI.m8838a(PrivateMessageAdapter.this.f3280c.getAccessToken(), View$OnClickListenerC09781.this.f3286a.m7509d());
-                        m8838a.m8544a(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.adapter.e.a.d.1.1.1
+                        final Request<BaseResult> deletePrivateMessage = PrivateMessageAPI.deletePrivateMessage(PrivateMessageAdapter.this.f3280c.getAccessToken(), View$OnClickListenerC09781.this.f3286a.m7509d());
+                        deletePrivateMessage.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.adapter.e.a.d.1.1.1
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestSuccess(BaseResult baseResult) {
                                 int size = PrivateMessageAdapter.this.f3284g.size() - 1;
@@ -184,7 +184,7 @@ public class PrivateMessageAdapter extends BaseAdapter {
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestFailure(BaseResult baseResult) {
                                 PopupsUtils.m6721a("删除失败");
-                                //ErrorStatistic.m5232g(m8838a.m8532e());
+                                //ErrorStatistic.m5232g(deletePrivateMessage.getFinalUri());
                             }
                         });
                     }

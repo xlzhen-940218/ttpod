@@ -47,7 +47,7 @@ public class SingerCategoryHotDetailFragment extends ListLoadingFragment<SingerD
     protected void setupListFooter() {
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mListView.setDivider(null);
@@ -144,11 +144,11 @@ public class SingerCategoryHotDetailFragment extends ListLoadingFragment<SingerD
                 c1542b.m5612b().setText(singerData.getName());
                 c1542b.m5614a().setTag(R.id.view_bind_data, singerData);
                 c1542b.m5614a().setOnClickListener(this.f5240e);
-                ThemeManager.m3269a(c1542b.m5612b(), ThemeElement.COMMON_CONTENT_TEXT);
+                ThemeManager.applyTheme(c1542b.m5612b(), ThemeElement.COMMON_CONTENT_TEXT);
                 ImageView m5610c = c1542b.m5610c();
-                if (!ListViewUtils.m8265a(m5610c, (int) R.drawable.img_background_song_publish)) {
+                if (!ListViewUtils.setPlaceholderIfScrolling(m5610c, (int) R.drawable.img_background_song_publish)) {
                     int m7225c = DisplayUtils.getWidth() / 4;
-                    ImageCacheUtils.displayImage(m5610c, ArtistUtils.m8310a(singerData.getId()), m7225c, m7225c, (int) R.drawable.img_background_song_publish, (int) R.anim.fade_in);
+                    ImageCacheUtils.displayImage(m5610c, ArtistUtils.getSingerPicUrl(singerData.getId()), m7225c, m7225c, (int) R.drawable.img_background_song_publish, (int) R.anim.fade_in);
                     return;
                 }
                 return;

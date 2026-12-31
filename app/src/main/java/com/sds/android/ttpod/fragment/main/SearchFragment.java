@@ -124,12 +124,12 @@ public class SearchFragment extends SlidingClosableFragment {
         LogUtils.error(TAG, "setUserVisibleHint:" + z);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (isViewAccessAble() && this.mReloadTheme) {
             this.mReloadTheme = false;
-            ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
+            ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
             this.mHotwordStateView.onThemeLoaded();
         }
     }
@@ -165,7 +165,7 @@ public class SearchFragment extends SlidingClosableFragment {
             generateHotWordItemView.setOnClickListener(onClickListener);
         }
         View generateHotWordItemView2 = generateHotWordItemView(from);
-        ThemeManager.m3270a(generateHotWordItemView2, new ColorDrawable(Color.parseColor("#148bbd")));
+        ThemeManager.setBackgroundDrawable(generateHotWordItemView2, new ColorDrawable(Color.parseColor("#148bbd")));
         final ImageView imageView = (ImageView) generateHotWordItemView2.findViewById(R.id.channel_img);
         generateHotWordItemView2.findViewById(R.id.online_search_item_shadow).setVisibility(View.GONE);
         imageView.setImageResource(R.drawable.img_imageview_hotword_refresh);
@@ -206,7 +206,7 @@ public class SearchFragment extends SlidingClosableFragment {
                 }
                 this.mHotwords = list;
                 this.mHotwordStateView.setState(StateView.EnumC2248b.SUCCESS);
-                Cache.getInstance().m3199a(list);
+                Cache.getInstance().setHotwordsCache(list);
             } else if (this.mHotwords.size() < 8) {
                 this.mHotwordStateView.setState(StateView.EnumC2248b.FAILED);
             }
@@ -237,9 +237,9 @@ public class SearchFragment extends SlidingClosableFragment {
             return;
         }
         LogUtils.debug(TAG, "request hotwords");
-        List<HotWords> m3157j = Cache.getInstance().m3157j();
-        if (m3157j.size() >= 8) {
-            this.mHotwords = m3157j;
+        List<HotWords> getHotwordsCache = Cache.getInstance().getHotwordsCache();
+        if (getHotwordsCache.size() >= 8) {
+            this.mHotwords = getHotwordsCache;
             refreshDisplayHotWord();
             this.mHotwordStateView.setState(StateView.EnumC2248b.SUCCESS);
         } else {

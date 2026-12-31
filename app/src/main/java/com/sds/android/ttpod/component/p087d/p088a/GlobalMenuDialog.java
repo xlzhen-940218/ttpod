@@ -112,7 +112,7 @@ public class GlobalMenuDialog extends Dialog {
     /* renamed from: f */
     public void m6864f() {
         if (this.f3918i != null) {
-            long longValue = ((Long) CommandCenter.getInstance().m4602a(new Command(CommandID.SLEEP_MODE_REMAIN_TIME, new Object[0]), Long.class)).longValue();
+            long longValue = ((Long) CommandCenter.getInstance().syncExecute(new Command(CommandID.SLEEP_MODE_REMAIN_TIME, new Object[0]), Long.class)).longValue();
             long j = longValue / 60;
             this.f3918i.m6847a(getContext().getString(R.string.menu_remain_time, Integer.valueOf((int) j), Integer.valueOf((int) (longValue - (j * 60)))));
         }
@@ -123,7 +123,7 @@ public class GlobalMenuDialog extends Dialog {
         if (this.f3919j == null) {
             return;
         }
-        this.f3919j.m6854a(Preferences.m2862l().ordinal());
+        this.f3919j.m6854a(Preferences.getPlayMode().ordinal());
     }
 
     /* renamed from: a */
@@ -140,7 +140,7 @@ public class GlobalMenuDialog extends Dialog {
     /* renamed from: b */
     public void m6876b() {
         if (this.f3918i != null) {
-            if (((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
+            if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
                 if (!this.f3924q.hasMessages(1)) {
                     this.f3924q.sendEmptyMessageDelayed(1, 1000L);
                 }
@@ -218,7 +218,7 @@ public class GlobalMenuDialog extends Dialog {
         this.f3916g = (GlobalMenuThumbImageView) findViewById(R.id.iv_indicator);
         this.f3910a = (ViewPager) findViewById(R.id.vp_menu);
         this.f3911b = new C1150a(context);
-        this.f3921n = MenuUtils.m8257a();
+        this.f3921n = MenuUtils.getGlobalMenuItems();
         m6878a(this.f3921n);
         m6862g();
         this.f3911b.m6855a(this.f3921n.subList(0, 8), this.f3921n.subList(8, this.f3921n.size()));
@@ -230,14 +230,14 @@ public class GlobalMenuDialog extends Dialog {
     /* renamed from: a */
     private void m6878a(List<GlobalMenuItem> list) {
         this.f3923p = new GlobalMenuItem(12, 0, R.string.unicom_flow_menu_name, ThemeElement.SETTING_TRAFFIC_IMAGE, R.string.icon_unicom_flow);
-        if (EnvironmentUtils.DeviceConfig.getSubscriberId().startsWith("46001") && Cache.getInstance().m3231H() && Cache.getInstance().m3230I()) {
+        if (EnvironmentUtils.DeviceConfig.getSubscriberId().startsWith("46001") && Cache.getInstance().isUnicomFlowEnable() && Cache.getInstance().isUnicomFlowUsable()) {
             list.add(8, this.f3923p);
         }
     }
 
     /* renamed from: g */
     private void m6862g() {
-        if ((Preferences.m2913bp() && Preferences.m2912bq()) && this.f3922o) {
+        if ((Preferences.isAppRecommendMenuVisible() && Preferences.isRecommendEnable()) && this.f3922o) {
             int size = this.f3921n.size() - 2;
             this.f3921n.remove(0);
             this.f3921n.add(3, this.f3921n.get(size));
@@ -249,7 +249,7 @@ public class GlobalMenuDialog extends Dialog {
     @Override // android.app.Dialog
     public void show() {
         super.show();
-        if (((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
+        if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
             this.f3924q.sendEmptyMessage(1);
         }
         this.f3910a.setCurrentItem(0, false);
@@ -278,7 +278,7 @@ public class GlobalMenuDialog extends Dialog {
     private void m6861h() {
         int i;
         int dimensionPixelSize = this.f3915f.getResources().getDimensionPixelSize(R.dimen.global_menu_dialog_height);
-        ThemeFramework.AbstractC2016e m3258b = ThemeManager.m3258b(ThemeElement.SETTING_BACKGROUND);
+        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.SETTING_BACKGROUND);
         if (m3258b != null) {
             i = m3258b.getHeight();
             if (i <= dimensionPixelSize) {
@@ -296,15 +296,15 @@ public class GlobalMenuDialog extends Dialog {
 
     /* renamed from: i */
     private void m6860i() {
-        Drawable m3265a = ThemeManager.m3265a(ThemeElement.SETTING_HORIZONTAL_BACKGROUND_IMAGE);
-        if (m3265a == null) {
-            ThemeFramework.AbstractC2016e m3258b = ThemeManager.m3258b(ThemeElement.SETTING_BACKGROUND);
-            m3265a = m3258b != null ? m3258b.getWildCardDrawable() : null;
-            if (m3265a == null) {
-                m3265a = new ColorDrawable(this.f3915f.getResources().getColor(R.color.slide_menu_background));
+        Drawable getDrawable = ThemeManager.getDrawable(ThemeElement.SETTING_HORIZONTAL_BACKGROUND_IMAGE);
+        if (getDrawable == null) {
+            ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.SETTING_BACKGROUND);
+            getDrawable = m3258b != null ? m3258b.getWildCardDrawable() : null;
+            if (getDrawable == null) {
+                getDrawable = new ColorDrawable(this.f3915f.getResources().getColor(R.color.slide_menu_background));
             }
         }
-        this.f3913d.setBackground(m3265a);
+        this.f3913d.setBackground(getDrawable);
     }
 
     /* renamed from: c */
@@ -342,12 +342,12 @@ public class GlobalMenuDialog extends Dialog {
             this.f3933d = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.d.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    if (!ViewUtils.m4641a()) {
+                    if (!ViewUtils.isFastDoubleClick()) {
                         C1153c c1153c = (C1153c) view.getTag();
                         int m6986b = c1153c.f3940f.m6986b();
                         if (m6986b == 3) {
-                            //new SUserEvent("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_PLAY_MODE.getValue(), SPage.PAGE_GLOBAL_MENU.getValue(), SPage.PAGE_NONE.getValue()).append("play_mode", Integer.valueOf(Preferences.m2862l().ordinal())).post();
-                            EntryUtils.m8303a();
+                            //new SUserEvent("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_PLAY_MODE.getValue(), SPage.PAGE_GLOBAL_MENU.getValue(), SPage.PAGE_NONE.getValue()).append("play_mode", Integer.valueOf(Preferences.getPlayMode().ordinal())).post();
+                            EntryUtils.switchPlayMode();
                             return;
                         }
                         switch (m6986b) {
@@ -412,7 +412,7 @@ public class GlobalMenuDialog extends Dialog {
         /* renamed from: a */
         public void m6859a() {
             if (GlobalMenuDialog.this.f3920k != null) {
-                GlobalMenuDialog.this.f3920k.f3939e.setVisibility(Preferences.m2913bp() && Preferences.m2912bq() ? View.VISIBLE : View.GONE);
+                GlobalMenuDialog.this.f3920k.f3939e.setVisibility(Preferences.isAppRecommendMenuVisible() && Preferences.isRecommendEnable() ? View.VISIBLE : View.GONE);
             }
         }
 
@@ -420,7 +420,7 @@ public class GlobalMenuDialog extends Dialog {
         private void m6856a(C1153c c1153c, GlobalMenuItem globalMenuItem) {
             switch (globalMenuItem.m6986b()) {
                 case 0:
-                    globalMenuItem.m6987a(VersionUpdateModule.hasNewVersion() || Preferences.m2907bv());
+                    globalMenuItem.m6987a(VersionUpdateModule.hasNewVersion() || Preferences.isFeedbackHasUpdate());
                     return;
                 case 1:
                     GlobalMenuDialog.this.f3918i = c1153c;
@@ -442,14 +442,14 @@ public class GlobalMenuDialog extends Dialog {
                     globalMenuItem.m6987a(GlobalMenuDialog.f3909m);
                     return;
                 case 6:
-                    globalMenuItem.m6987a(Preferences.m2992aO());
+                    globalMenuItem.m6987a(Preferences.isShowEffectHighlight());
                     return;
                 case 9:
                     GlobalMenuDialog.this.f3920k = c1153c;
                     m6859a();
                     return;
                 case 12:
-                    globalMenuItem.m6987a(Preferences.m2921bh());
+                    globalMenuItem.m6987a(Preferences.isShowUnicomFlowHighlight());
                     return;
             }
         }
@@ -499,9 +499,9 @@ public class GlobalMenuDialog extends Dialog {
             this.f3940f = globalMenuItem;
             this.f3937c.setText(globalMenuItem.m6984c());
             this.f3938d.setVisibility(globalMenuItem.m6983d() ? View.VISIBLE : View.GONE);
-            ThemeUtils.m8172a(this.f3936b, globalMenuItem.m6982e(), globalMenuItem.m6990a(), ThemeElement.SETTING_TEXT);
-            ThemeManager.m3269a(this.f3937c, ThemeElement.SETTING_TEXT);
-            ThemeManager.m3269a(this.f3939e, ThemeElement.SETTING_ITEM_BACKGROUND);
+            ThemeUtils.applyIconDrawableOrText(this.f3936b, globalMenuItem.m6982e(), globalMenuItem.m6990a(), ThemeElement.SETTING_TEXT);
+            ThemeManager.applyTheme(this.f3937c, ThemeElement.SETTING_TEXT);
+            ThemeManager.applyTheme(this.f3939e, ThemeElement.SETTING_ITEM_BACKGROUND);
         }
 
         /* JADX INFO: Access modifiers changed from: private */

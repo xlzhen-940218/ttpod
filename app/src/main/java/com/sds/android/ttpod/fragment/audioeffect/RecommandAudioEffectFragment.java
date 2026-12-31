@@ -81,15 +81,15 @@ public class RecommandAudioEffectFragment extends BaseFragment {
 
         @Override // android.widget.AbsListView.OnScrollListener
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-            if (ListViewUtils.m8262b(i, i2, i3) && !RecommandAudioEffectFragment.this.mIsLoading) {
-                if (RecommandAudioEffectFragment.this.mPager.m4669a() >= RecommandAudioEffectFragment.this.mPager.m4658g()) {
+            if (ListViewUtils.isNearBottom(i, i2, i3) && !RecommandAudioEffectFragment.this.mIsLoading) {
+                if (RecommandAudioEffectFragment.this.mPager.getCurrentPage() >= RecommandAudioEffectFragment.this.mPager.getLastPage()) {
                     RecommandAudioEffectFragment.this.mFooterView.m1873c();
                     return;
                 }
                 RecommandAudioEffectFragment.this.mIsLoading = true;
                 RecommandAudioEffectFragment.this.mFooterView.m1877a();
-                RecommandAudioEffectFragment.this.requestRecommendsEffect(Integer.valueOf(RecommandAudioEffectFragment.this.mPager.m4662d()));
-                RecommandAudioEffectFragment.this.mPager.m4663c(RecommandAudioEffectFragment.this.mPager.m4662d());
+                RecommandAudioEffectFragment.this.requestRecommendsEffect(Integer.valueOf(RecommandAudioEffectFragment.this.mPager.getNextPage()));
+                RecommandAudioEffectFragment.this.mPager.setCurrentPage(RecommandAudioEffectFragment.this.mPager.getNextPage());
             }
         }
     };
@@ -182,8 +182,8 @@ public class RecommandAudioEffectFragment extends BaseFragment {
                 this.mListView.setVisibility(View.INVISIBLE);
             } else {
                 this.mListView.setVisibility(View.VISIBLE);
-                this.mPager.m4665b(allPage);
-                if (this.mPager.m4669a() > 1) {
+                this.mPager.setTotalPages(allPage);
+                if (this.mPager.getCurrentPage() > 1) {
                     this.mDatas.addAll(effectList);
                     this.mFooterView.m1873c();
                 } else {
@@ -204,7 +204,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
 
     public void updatePickEffect(AudioEffectCommResult audioEffectCommResult, String str) {
         if (audioEffectCommResult.getCode() == 1) {
-            EffectPickUtils.m8305a();
+            EffectPickUtils.showPickAnimation();
             PopupsUtils.m6721a(getString(R.string.string_effect_Liked));
             int i = 0;
             while (true) {
@@ -233,7 +233,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         if (this.mDatas != null) {
             this.mDatas.clear();
             this.mListView.setAdapter((ListAdapter) this.mAdapter);
-            this.mPager.m4663c(1);
+            this.mPager.setCurrentPage(1);
             this.mIsLoading = true;
             ((C1411a) this.mAdapter).m5730a(-1);
             this.mAdapter.notifyDataSetChanged();
@@ -287,7 +287,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_APPLY, SPage.PAGE_AUDIO_CLOUD_EFFECT, SPage.PAGE_NONE);
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
     }
 
@@ -334,8 +334,8 @@ public class RecommandAudioEffectFragment extends BaseFragment {
             c1412b.f4991d.setImageResource(EffectLevelItemHelper.m7148a(audioEffectItem.getTotal()).m7164b());
             c1412b.f4992e.setText(audioEffectItem.getPickCount() + "");
             if (!RecommandAudioEffectFragment.this.mIsItemClicked) {
-                AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-                if (m2457s != null && StringUtils.equals(audioEffectItem.getID(), m2457s.m4419i()) && m2457s.m4420h() != 0 && m2457s.m4420h() != 4) {
+                AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+                if (getAudioEffectParam != null && StringUtils.equals(audioEffectItem.getID(), getAudioEffectParam.getEffectId()) && getAudioEffectParam.getStyle() != 0 && getAudioEffectParam.getStyle() != 4) {
                     this.f4987b = i;
                 } else {
                     this.f4987b = -1;
@@ -360,15 +360,15 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     }
 
     private void performPlayClick(int i, boolean z) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
-        if (m8266a != -1) {
-            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_CLOUD_AUDIO_EFFECT, this.mDatas.get(m8266a), Boolean.valueOf(z)));
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
+        if (getDataPosition != -1) {
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_CLOUD_AUDIO_EFFECT, this.mDatas.get(getDataPosition), Boolean.valueOf(z)));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void performPickClick(int i) {
-        if (Preferences.m2954aq() == null) {
+        if (Preferences.getUserInfo() == null) {
             PopupsUtils.m6721a(getString(R.string.string_effect_unlogin));
             startActivity(new Intent(getActivity(), LoginActivity.class));
             return;
@@ -377,7 +377,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         if (Boolean.TRUE.equals(this.mPickedHashMap.get(audioEffectItem.getID()))) {
             PopupsUtils.m6721a(getString(R.string.string_effect_already_liked));
         } else {
-            EffectPickUtils.m8304a(audioEffectItem.getID());
+            EffectPickUtils.pickEffect(audioEffectItem.getID());
             this.mPickedHashMap.put(audioEffectItem.getID(), true);
         }
         //AudioEffectStatistic.m5270b();
@@ -385,15 +385,15 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     }
 
     private Boolean isPickedEffect(String str) {
-        return (Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_PICKED_EFFECT, str), Boolean.class);
+        return (Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_PICKED_EFFECT, str), Boolean.class);
     }
 
     private void performSaveClick(int i) {
         AudioEffectItem audioEffectItem = this.mDatas.get(i);
         saveCloudAudioEffect(audioEffectItem);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.BIND_EFFECT, audioEffectItem.getID()));
-        if (!Preferences.m2974ad()) {
-            Preferences.m3079A(true);
+        if (!Preferences.isCloudAudioEffectEnabled()) {
+            Preferences.setCloudAudioEffectEnabled(true);
         }
         PopupsUtils.m6721a(getString(R.string.cloud_effect_use_sucess));
     }
@@ -404,28 +404,28 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         String artist = m3225N.getArtist();
         Long songID = m3225N.getSongID();
         AudioEffectCache audioEffectCache = new AudioEffectCache();
-        audioEffectCache.m4411a(audioEffectItem.getID());
-        audioEffectCache.m4412a(songID);
-        audioEffectCache.m4405b(artist);
-        audioEffectCache.m4402c(title);
-        audioEffectCache.m4414a(audioEffectItem.getStyle());
-        audioEffectCache.m4407b(audioEffectItem.getOutput());
-        audioEffectCache.m4399d(audioEffectItem.getDevice());
-        audioEffectCache.m4403c(audioEffectItem.getTotal());
-        audioEffectCache.m4400d(audioEffectItem.getPickCount());
-        audioEffectCache.m4393f(audioEffectItem.getNickName());
-        audioEffectCache.m4396e(audioEffectItem.getPic());
-        audioEffectCache.m4413a(audioEffectItem.getUserId());
-        audioEffectCache.m4397e(audioEffectItem.getDataBass());
-        audioEffectCache.m4394f(audioEffectItem.getDataTreble());
-        audioEffectCache.m4391g(audioEffectItem.getDataVirtualizer());
-        audioEffectCache.m4388h(audioEffectItem.getDataReverb());
-        audioEffectCache.m4415a(audioEffectItem.getDataBalance());
-        audioEffectCache.m4410a(audioEffectItem.getDataIsLimit());
-        audioEffectCache.m4409a(audioEffectItem.getDataEqualizer());
-        audioEffectCache.m4406b(System.currentTimeMillis());
+        audioEffectCache.setEffectId(audioEffectItem.getID());
+        audioEffectCache.setSongId(songID);
+        audioEffectCache.setSongName(artist);
+        audioEffectCache.setSingerName(title);
+        audioEffectCache.setStyle(audioEffectItem.getStyle());
+        audioEffectCache.setOutput(audioEffectItem.getOutput());
+        audioEffectCache.setDevice(audioEffectItem.getDevice());
+        audioEffectCache.setPickCount(audioEffectItem.getTotal());
+        audioEffectCache.setUserId(audioEffectItem.getPickCount());
+        audioEffectCache.setNickName(audioEffectItem.getNickName());
+        audioEffectCache.setUserPic(audioEffectItem.getPic());
+        audioEffectCache.setCreateTime(audioEffectItem.getUserId());
+        audioEffectCache.setBass(audioEffectItem.getDataBass());
+        audioEffectCache.setTreble(audioEffectItem.getDataTreble());
+        audioEffectCache.setVirtualizer(audioEffectItem.getDataVirtualizer());
+        audioEffectCache.setReverb(audioEffectItem.getDataReverb());
+        audioEffectCache.setChannelBalance(audioEffectItem.getDataBalance());
+        audioEffectCache.setBoostLimit(audioEffectItem.getDataIsLimit());
+        audioEffectCache.setEqualizerData(audioEffectItem.getDataEqualizer());
+        audioEffectCache.setUpdateTime(System.currentTimeMillis());
         if (!StringUtils.isEmpty(m3225N.getLocalDataSource())) {
-            audioEffectCache.m4390g(m3225N.getLocalDataSource());
+            audioEffectCache.setFilePath(m3225N.getLocalDataSource());
         }
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SAVE_EFFECT_TO_LOCAL, m3225N, audioEffectCache));
     }

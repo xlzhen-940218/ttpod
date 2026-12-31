@@ -74,61 +74,61 @@ public final class SplashModule extends BaseModule {
                 String str;
                 long j;
                 long j2 = 1500;
-                SplashModule.this.m4004a(num2);
-                SplashDataResult m3185c = Cache.getInstance().m3185c();
-                if (m3185c == null) {
+                SplashModule.this.createHelpFileIfNeeded(num2);
+                SplashDataResult getSplashConfig = Cache.getInstance().getSplashConfig();
+                if (getSplashConfig == null) {
                     bitmap = null;
                     i = 0;
                     str = null;
                     j = 1500;
                 } else {
-                    SplashInfoParser m4014a = SplashInfoParser.m4014a(m3185c);
-                    int m4015a = m4014a.m4015a();
-                    SplashItem m4013b = m4014a.m4013b();
-                    if (m4013b != null) {
-                        String m3991c = SplashModule.this.m3991c(m4013b.getSuitFile(DisplayUtils.getDpi()));
-                        if (!FileUtils.isDir(m3991c)) {
-                            m4015a = 0;
+                    SplashInfoParser parse = SplashInfoParser.parse(getSplashConfig);
+                    int getVersion = parse.getVersion();
+                    SplashItem getActiveSplashItem = parse.getActiveSplashItem();
+                    if (getActiveSplashItem != null) {
+                        String getSplashFilePath = SplashModule.this.getSplashFilePath(getActiveSplashItem.getSuitFile(DisplayUtils.getDpi()));
+                        if (!FileUtils.isDir(getSplashFilePath)) {
+                            getVersion = 0;
                         }
-                        String str2 = m3991c + File.separator + "background.jpg";
-                        String str3 = m3991c + File.separator + "index.html";
-                        Bitmap m3989e = SplashModule.this.m3989e(str2);
+                        String str2 = getSplashFilePath + File.separator + "background.jpg";
+                        String str3 = getSplashFilePath + File.separator + "index.html";
+                        Bitmap decodeSplashFile = SplashModule.this.decodeSplashFile(str2);
                         if (FileUtils.isFile(str3)) {
                             j2 = 4000;
                         }
-                        if (m3989e != null && FileUtils.exists((String) null) && Preferences.m3028a()) {
+                        if (decodeSplashFile != null && FileUtils.exists((String) null) && Preferences.isSplashAudioEnabled()) {
                             SplashModule.this.f6286a = System.currentTimeMillis();
-                            SplashModule.this.m4003a((String) null);
-                            i = m4015a;
-                            bitmap = m3989e;
+                            SplashModule.this.playSplashAudio((String) null);
+                            i = getVersion;
+                            bitmap = decodeSplashFile;
                             str = str3;
                             j = 10000;
                         } else {
                             j = j2;
-                            i = m4015a;
+                            i = getVersion;
                             str = str3;
-                            bitmap = m3989e;
+                            bitmap = decodeSplashFile;
                         }
                     } else {
                         bitmap = null;
                         j = 1500;
                         str = null;
-                        i = m4015a;
+                        i = getVersion;
                     }
                 }
                 if (bitmap == null) {
-                    bitmap = SplashModule.this.m4010a(num.intValue());
+                    bitmap = SplashModule.this.loadSplashBitmap(num.intValue());
                 }
                 Bitmap m4000b = SplashModule.this.loadChannelsBitmap();
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_SPLASH, m4000b, bitmap, str, false), ModuleID.SPLASH);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SPLASH, m4000b, bitmap, str, false), ModuleID.SPLASH);
                 if (bitmap == null) {
                     j = m4000b != null ? 200L : 0L;
                 }
-                CommandCenter.getInstance().m4603a(new Command(CommandID.FINISH_SPLASH, new Object[0]), ModuleID.SPLASH, (int) j);
+                CommandCenter.getInstance().executeDelayed(new Command(CommandID.FINISH_SPLASH, new Object[0]), ModuleID.SPLASH, (int) j);
                 //StartupStatistic.m4919d();
                 try {
                     Thread.sleep(20000L);
-                    SplashModule.this.m3999b(i);
+                    SplashModule.this.requestSplashData(i);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -138,26 +138,26 @@ public final class SplashModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public Bitmap m4010a(int i) {
-        Bitmap m4011a = m4011a();
-        return m4011a != null ? m4011a : m3993c(i);
+    public Bitmap loadSplashBitmap(int i) {
+        Bitmap loadCustomSplashBitmap = loadCustomSplashBitmap();
+        return loadCustomSplashBitmap != null ? loadCustomSplashBitmap : decodeSplashResource(i);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m3999b(int i) {
+    public void requestSplashData(int i) {
         SplashDataResult m8531f;
-        if (EnvironmentUtils.DeviceConfig.getNetworkType() == 2 && (m8531f = SplashAPI.m8824a(i).execute()) != null && 1 == m8531f.getCode()) {
-            List<SplashItem> m4012c = SplashInfoParser.m4014a(m8531f).m4012c();
-            if (m4001a(m4012c)) {
-                Cache.getInstance().m3214a(m8531f);
-                m3994b(m4012c);
+        if (EnvironmentUtils.DeviceConfig.getNetworkType() == 2 && (m8531f = SplashAPI.getSplashes(i).execute()) != null && 1 == m8531f.getCode()) {
+            List<SplashItem> getSplashItems = SplashInfoParser.parse(m8531f).getSplashItems();
+            if (downloadSplashResources(getSplashItems)) {
+                Cache.getInstance().setSplashConfig(m8531f);
+                cleanExpiredSplashFiles(getSplashItems);
             }
         }
     }
 
     /* renamed from: a */
-    private boolean m4001a(List<SplashItem> list) {
+    private boolean downloadSplashResources(List<SplashItem> list) {
         FileInputStream fileInputStream;
         FileInputStream fileInputStream2 = null;
         Exception e;
@@ -166,12 +166,12 @@ public final class SplashModule extends BaseModule {
             int m7220h = DisplayUtils.getDpi();
             for (SplashItem splashItem : list) {
                 String suitFile = splashItem.getSuitFile(m7220h);
-                String m3995b = m3995b(suitFile);
-                if (!m4002a(suitFile, m3995b)) {
+                String getLocalResourcePath = getLocalResourcePath(suitFile);
+                if (!downloadFile(suitFile, getLocalResourcePath)) {
                     return false;
                 }
                 try {
-                    fileInputStream2 = new FileInputStream(m3995b);
+                    fileInputStream2 = new FileInputStream(getLocalResourcePath);
                 } catch (Exception e1) {
                     e = e1;
                     fileInputStream = null;
@@ -180,8 +180,8 @@ public final class SplashModule extends BaseModule {
                     fileInputStream = null;
                 }
                 try {
-                    ZIPUtils.m8330a(fileInputStream2, m3991c(suitFile));
-                    FileUtils.exists(m3995b);
+                    ZIPUtils.unzip(fileInputStream2, getSplashFilePath(suitFile));
+                    FileUtils.exists(getLocalResourcePath);
                     try {
                         fileInputStream2.close();
                     } catch (Exception e2) {
@@ -192,7 +192,7 @@ public final class SplashModule extends BaseModule {
                     fileInputStream = fileInputStream2;
                     try {
                         LogUtils.error("SplashModule", "downloadNewSplashInfo doUnZipFolder exception=%s", e.toString());
-                        FileUtils.exists(m3995b);
+                        FileUtils.exists(getLocalResourcePath);
                         try {
                             fileInputStream.close();
                         } catch (Exception e4) {
@@ -201,7 +201,7 @@ public final class SplashModule extends BaseModule {
                         return false;
                     } catch (Throwable th2) {
                         th = th2;
-                        FileUtils.exists(m3995b);
+                        FileUtils.exists(getLocalResourcePath);
                         try {
                             fileInputStream.close();
                         } catch (Exception e5) {
@@ -212,7 +212,7 @@ public final class SplashModule extends BaseModule {
                 } catch (Throwable th3) {
                     th = th3;
                     fileInputStream = fileInputStream2;
-                    FileUtils.exists(m3995b);
+                    FileUtils.exists(getLocalResourcePath);
                     try {
                         fileInputStream.close();
                     } catch (IOException ex) {
@@ -227,7 +227,7 @@ public final class SplashModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4004a(Integer num) {
+    public void createHelpFileIfNeeded(Integer num) {
         String str = TTPodConfig.getSplashPath() + File.separator + "帮助.txt";
         if (!FileUtils.exists(str)) {
             FileUtils.writeStringToFile(BaseApplication.getApplication().getString(num.intValue()), str);
@@ -235,10 +235,10 @@ public final class SplashModule extends BaseModule {
     }
 
     /* renamed from: a */
-    private boolean m4002a(String str, String str2) {
+    private boolean downloadFile(String str, String str2) {
         if (!StringUtils.isEmpty(str) && !StringUtils.isEmpty(str2)) {
             String str3 = str2 + ".tmp";
-            HttpRequest.Response m8708a = HttpRequest.m8708a(new HttpGet(str), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
+            HttpRequest.Response m8708a = HttpRequest.executeGetRequest(new HttpGet(str), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
             if (m8708a != null && 200 == m8708a.getStatusCode()) {
                 if (FileUtils.writeInputStreamToFile(m8708a.getInputStream(), str3)) {
                     return FileUtils.renameFile(str3, str2);
@@ -250,26 +250,26 @@ public final class SplashModule extends BaseModule {
     }
 
     /* renamed from: b */
-    private void m3994b(List<SplashItem> list) {
+    private void cleanExpiredSplashFiles(List<SplashItem> list) {
         String str = TTPodConfig.getSplashPath() + File.separator;
         String[] list2 = new File(str).list();
         if (list2 != null) {
             HashSet hashSet = new HashSet();
             if (list != null) {
                 for (SplashItem splashItem : list) {
-                    hashSet.add(m3990d(splashItem.getSuitFile(DisplayUtils.getDpi())));
+                    hashSet.add(getResourceFileName(splashItem.getSuitFile(DisplayUtils.getDpi())));
                 }
             }
             hashSet.add("帮助.txt");
             hashSet.add(".nomedia");
-            for (String str2 : SplashConstant.f6284a) {
+            for (String str2 : SplashConstant.SPLASH_FILE_NAMES) {
                 hashSet.add(str2);
             }
             for (String str3 : list2) {
                 String lowerCase = str3.toLowerCase();
                 if (!hashSet.contains(lowerCase)) {
                     String str4 = str + lowerCase;
-                    if (!lowerCase.startsWith(SplashConstant.f6284a[0]) || FileUtils.isDir(str4)) {
+                    if (!lowerCase.startsWith(SplashConstant.SPLASH_FILE_NAMES[0]) || FileUtils.isDir(str4)) {
                         FileUtils.exists(str4);
                     }
                 }
@@ -279,30 +279,30 @@ public final class SplashModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4003a(String str) {
-        MediaPlayerWrapper.m4021a().m4019a(new MediaPlayerWrapper.InterfaceC1953a() { // from class: com.sds.android.ttpod.framework.modules.g.d.2
-            @Override // com.sds.android.ttpod.framework.modules.p125g.MediaPlayerWrapper.InterfaceC1953a
+    public void playSplashAudio(String str) {
+        MediaPlayerWrapper.getInstance().setOnPlaybackCompleteListener(new MediaPlayerWrapper.OnPlaybackCompleteListener() { // from class: com.sds.android.ttpod.framework.modules.g.d.2
+            @Override // com.sds.android.ttpod.framework.modules.p125g.MediaPlayerWrapper.OnPlaybackCompleteListener
             /* renamed from: a */
-            public void mo3988a() {
+            public void onPlaybackComplete() {
                 long currentTimeMillis = System.currentTimeMillis() - SplashModule.this.f6286a;
                 if (currentTimeMillis < 1500) {
-                    CommandCenter.getInstance().m4603a(new Command(CommandID.FINISH_SPLASH, new Object[0]), ModuleID.SPLASH, (int) (1500 - currentTimeMillis));
+                    CommandCenter.getInstance().executeDelayed(new Command(CommandID.FINISH_SPLASH, new Object[0]), ModuleID.SPLASH, (int) (1500 - currentTimeMillis));
                 } else {
                     CommandCenter.getInstance().execute(new Command(CommandID.FINISH_SPLASH, new Object[0]));
                 }
             }
         });
-        MediaPlayerWrapper.m4021a().m4018a(str);
+        MediaPlayerWrapper.getInstance().playAudio(str);
     }
 
     /* renamed from: a */
-    private Bitmap m4011a() {
-        String[] strArr = SplashConstant.f6284a;
-        int length = SplashConstant.f6284a.length;
+    private Bitmap loadCustomSplashBitmap() {
+        String[] strArr = SplashConstant.SPLASH_FILE_NAMES;
+        int length = SplashConstant.SPLASH_FILE_NAMES.length;
         Bitmap bitmap = null;
         for (int i = 0; i < length; i++) {
             String str = TTPodConfig.getSplashPath() + File.separator + strArr[i];
-            if (FileUtils.exists(str) && (bitmap = m3989e(str)) != null) {
+            if (FileUtils.exists(str) && (bitmap = decodeSplashFile(str)) != null) {
                 break;
             }
         }
@@ -310,7 +310,7 @@ public final class SplashModule extends BaseModule {
     }
 
     /* renamed from: b */
-    private String m3995b(String str) {
+    private String getLocalResourcePath(String str) {
         String m8402j = FileUtils.getFilename(str);
         if (StringUtils.isEmpty(m8402j)) {
             return null;
@@ -320,12 +320,12 @@ public final class SplashModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public String m3991c(String str) {
-        return TTPodConfig.getSplashPath() + File.separator + m3990d(str);
+    public String getSplashFilePath(String str) {
+        return TTPodConfig.getSplashPath() + File.separator + getResourceFileName(str);
     }
 
     /* renamed from: d */
-    private String m3990d(String str) {
+    private String getResourceFileName(String str) {
         String m8401k = FileUtils.getFilenameWithoutExtension(str);
         if (StringUtils.isEmpty(m8401k)) {
             return null;
@@ -334,25 +334,25 @@ public final class SplashModule extends BaseModule {
     }
 
     public void setAudioEnabled(Boolean bool) {
-        Preferences.m3007a(bool.booleanValue());
-        if (!bool.booleanValue() && MediaPlayerWrapper.m4021a().m4016c()) {
-            MediaPlayerWrapper.m4021a().m4020a(0.0f, 0.0f);
-            MediaPlayerWrapper.m4021a().m4017b();
+        Preferences.setSplashAudioEnabled(bool.booleanValue());
+        if (!bool.booleanValue() && MediaPlayerWrapper.getInstance().isPlaying()) {
+            MediaPlayerWrapper.getInstance().setVolume(0.0f, 0.0f);
+            MediaPlayerWrapper.getInstance().stopAndRelease();
         }
     }
 
     /* renamed from: c */
-    private Bitmap m3993c(int i) {
+    private Bitmap decodeSplashResource(int i) {
         if (i == 0) {
             return null;
         }
-        return new BitmapUtils().m8454a(BaseApplication.getApplication().getResources(), i, DisplayUtils.getWidth(), DisplayUtils.getHeight());
+        return new BitmapUtils().decodeResource(BaseApplication.getApplication().getResources(), i, DisplayUtils.getWidth(), DisplayUtils.getHeight());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: e */
-    public Bitmap m3989e(String str) {
-        return BitmapUtils.m8435b(str, DisplayUtils.getWidth(), DisplayUtils.getHeight());
+    public Bitmap decodeSplashFile(String str) {
+        return BitmapUtils.decodeSampledBitmap(str, DisplayUtils.getWidth(), DisplayUtils.getHeight());
     }
 
     /* JADX INFO: Access modifiers changed from: private */

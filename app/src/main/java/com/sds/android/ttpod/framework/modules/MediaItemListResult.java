@@ -16,22 +16,22 @@ public class MediaItemListResult extends BaseResult {
     private ArrayList<MediaItem> f5759b;
 
     /* renamed from: a */
-    public void m4516a(Extra extra) {
+    public void setExtra(Extra extra) {
         this.f5758a = extra;
     }
 
     /* renamed from: a */
-    public void m4515a(ArrayList<MediaItem> arrayList) {
+    public void setDataList(ArrayList<MediaItem> arrayList) {
         this.f5759b = arrayList;
     }
 
     /* renamed from: a */
-    public ArrayList<MediaItem> m4517a() {
+    public ArrayList<MediaItem> getDataList() {
         return this.f5759b;
     }
 
     /* renamed from: b */
-    public Extra m4514b() {
+    public Extra getExtra() {
         return this.f5758a;
     }
 }

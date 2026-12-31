@@ -11,7 +11,7 @@ import java.io.File;
 /* loaded from: classes.dex */
 public class AudioEffectUtils {
     /* renamed from: a */
-    public static String m4341a(MediaItem mediaItem) {
+    public static String getEffectCacheFilePath(MediaItem mediaItem) {
         if (mediaItem == null) {
             return null;
         }
@@ -28,15 +28,15 @@ public class AudioEffectUtils {
     }
 
     /* renamed from: b */
-    public static boolean m4339b(MediaItem mediaItem) {
+    public static boolean hasSavedEffect(MediaItem mediaItem) {
         AudioEffectCache audioEffectCache;
-        String m4341a = m4341a(mediaItem);
-        if (FileUtils.isFile(m4341a)) {
+        String getEffectCacheFilePath = getEffectCacheFilePath(mediaItem);
+        if (FileUtils.isFile(getEffectCacheFilePath)) {
             if (mediaItem.getSongID().longValue() != 0 && mediaItem.getLocalDataSource() == null) {
                 return true;
             }
-            String m8403i = FileUtils.readStringFromFile(m4341a);
-            if (m8403i != null && (audioEffectCache = (AudioEffectCache) JSONUtils.fromJson(m8403i, AudioEffectCache.class)) != null && StringUtils.equals(audioEffectCache.m4380p(), mediaItem.getLocalDataSource())) {
+            String m8403i = FileUtils.readStringFromFile(getEffectCacheFilePath);
+            if (m8403i != null && (audioEffectCache = (AudioEffectCache) JSONUtils.fromJson(m8403i, AudioEffectCache.class)) != null && StringUtils.equals(audioEffectCache.getFilePath(), mediaItem.getLocalDataSource())) {
                 return true;
             }
         }
@@ -44,7 +44,7 @@ public class AudioEffectUtils {
     }
 
     /* renamed from: a */
-    public static String m4340a(Long l, String str, String str2) {
+    public static String buildCacheEffectPath(Long l, String str, String str2) {
         StringBuilder sb = new StringBuilder(TTPodConfig.getCacheEffectPath());
         sb.append(File.separator);
         if (l != null) {
@@ -55,7 +55,7 @@ public class AudioEffectUtils {
     }
 
     /* renamed from: b */
-    public static String m4338b(Long l, String str, String str2) {
+    public static String buildEffectPath(Long l, String str, String str2) {
         StringBuilder sb = new StringBuilder(TTPodConfig.getEffectPath());
         sb.append(File.separator).append(l).append(".").append(str).append(".").append(str2).append(".ttce");
         return sb.toString();

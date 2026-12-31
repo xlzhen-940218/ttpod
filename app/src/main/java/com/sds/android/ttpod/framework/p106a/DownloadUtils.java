@@ -22,12 +22,12 @@ public class DownloadUtils {
     }
 
     /* renamed from: a */
-    public static DownloadTaskInfo m4760a(String str, String str2, Long l, String str3, Integer num, Boolean bool, String str4) {
-        return m4759a(MediaStorage.GROUP_ID_DOWNLOAD, str, str2, l, str3, num, bool, str4);
+    public static DownloadTaskInfo createDownloadTaskInfo(String str, String str2, Long l, String str3, Integer num, Boolean bool, String str4) {
+        return createDownloadTaskInfo(MediaStorage.GROUP_ID_DOWNLOAD, str, str2, l, str3, num, bool, str4);
     }
 
     /* renamed from: a */
-    public static DownloadTaskInfo m4759a(String str, String str2, String str3, Long l, String str4, Integer num, Boolean bool, String str5) {
+    public static DownloadTaskInfo createDownloadTaskInfo(String str, String str2, String str3, Long l, String str4, Integer num, Boolean bool, String str5) {
         DownloadTaskInfo downloadTaskInfo = new DownloadTaskInfo(StringUtils.isEmpty(str) ? MediaStorage.GROUP_ID_DOWNLOAD : str, str2, str3, num, bool);
         downloadTaskInfo.setFileId(l);
         downloadTaskInfo.setFileName(str4);
@@ -40,37 +40,37 @@ public class DownloadUtils {
     }
 
     /* renamed from: a */
-    public static DownloadTaskInfo m4761a(MediaItem mediaItem, AudioQuality audioQuality) {
-        OnlineMediaItem.Url m4682b;
+    public static DownloadTaskInfo createDownloadTaskInfo(MediaItem mediaItem, AudioQuality audioQuality) {
+        OnlineMediaItem.Url getDownloadUrl;
         OnlineMediaItem onlineMediaItem = (OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class);
-        if (onlineMediaItem == null || (m4682b = OnlineMediaItemUtils.m4682b(onlineMediaItem, audioQuality)) == null) {
+        if (onlineMediaItem == null || (getDownloadUrl = OnlineMediaItemUtils.getDownloadUrl(onlineMediaItem, audioQuality)) == null) {
             return null;
         }
-        DownloadTaskInfo m4760a = m4760a(m4682b.getUrl(), OnlineMediaItemUtils.m4688a(onlineMediaItem, m4682b), Long.valueOf(onlineMediaItem.getSongId()), onlineMediaItem.getTitle(), DownloadTaskInfo.TYPE_AUDIO, true, "专辑下载");
-        m4760a.setAudioQuality(AudioQuality.quality(m4682b.getBitrate()).toString());
-        m4760a.setTag(mediaItem);
+        DownloadTaskInfo createDownloadTaskInfo = createDownloadTaskInfo(getDownloadUrl.getUrl(), OnlineMediaItemUtils.buildDownloadSavePath(onlineMediaItem, getDownloadUrl), Long.valueOf(onlineMediaItem.getSongId()), onlineMediaItem.getTitle(), DownloadTaskInfo.TYPE_AUDIO, true, "专辑下载");
+        createDownloadTaskInfo.setAudioQuality(AudioQuality.quality(getDownloadUrl.getBitrate()).toString());
+        createDownloadTaskInfo.setTag(mediaItem);
         if (!StringUtils.isEmpty(mediaItem.getGroupID())) {
-            m4760a.setGroupId(mediaItem.getGroupID());
-            return m4760a;
+            createDownloadTaskInfo.setGroupId(mediaItem.getGroupID());
+            return createDownloadTaskInfo;
         }
-        return m4760a;
+        return createDownloadTaskInfo;
     }
 
     /* renamed from: a */
-    public static List<DownloadTaskInfo> m4758a(List<MediaItem> list, AudioQuality audioQuality) {
+    public static List<DownloadTaskInfo> createDownloadTaskInfoList(List<MediaItem> list, AudioQuality audioQuality) {
         ArrayList arrayList = new ArrayList(list.size());
         for (MediaItem mediaItem : list) {
-            DownloadTaskInfo m4761a = m4761a(mediaItem, audioQuality);
-            if (m4761a != null) {
-                m4761a.setGroupId(mediaItem.getGroupID());
-                arrayList.add(m4761a);
+            DownloadTaskInfo createDownloadTaskInfo = createDownloadTaskInfo(mediaItem, audioQuality);
+            if (createDownloadTaskInfo != null) {
+                createDownloadTaskInfo.setGroupId(mediaItem.getGroupID());
+                arrayList.add(createDownloadTaskInfo);
             }
         }
         return arrayList;
     }
 
     /* renamed from: a */
-    public static String m4762a(DownloadTaskInfo downloadTaskInfo) {
+    public static String getDownloadTaskKey(DownloadTaskInfo downloadTaskInfo) {
         if (f5630a || downloadTaskInfo == null) {
             String groupId = downloadTaskInfo.getGroupId();
             if (StringUtils.isEmpty(groupId)) {

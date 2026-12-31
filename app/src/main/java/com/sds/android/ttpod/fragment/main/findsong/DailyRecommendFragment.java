@@ -55,14 +55,14 @@ public class DailyRecommendFragment extends SceneRecommendFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void updateDailyRecommendList(MediaItemListResult mediaItemListResult) {
         if (mediaItemListResult != null) {
-            ArrayList<MediaItem> m4517a = mediaItemListResult.m4517a();
-            Extra m4514b = mediaItemListResult.m4514b();
-            int m8556b = m4514b == null ? 1 : m4514b.m8556b();
+            ArrayList<MediaItem> getDataList = mediaItemListResult.getDataList();
+            Extra getExtra = mediaItemListResult.getExtra();
+            int getAllPage = getExtra == null ? 1 : getExtra.getAllPage();
             this.mOnlineMediaListFragment.clearMediaList();
             if (getDetailHeader() != null) {
                 getDetailHeader().m5484c();
             }
-            updateData(m4517a, Integer.valueOf(m8556b));
+            updateData(getDataList, Integer.valueOf(getAllPage));
             removeSecondLoadView();
             this.mOnlineMediaListFragment.showLastPageFooterText();
         }
@@ -78,7 +78,7 @@ public class DailyRecommendFragment extends SceneRecommendFragment {
             getDetailHeader().m5486a(this.mIntroductionData.getDetail(), this.mIntroductionData.getPicUrl());
             this.mOnlineMediaListFragment.onThemeChanged();
             hideListFootLoadView();
-            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+            updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
             showSecondLoadView();
         }
     }

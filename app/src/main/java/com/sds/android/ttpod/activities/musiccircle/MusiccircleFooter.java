@@ -14,7 +14,7 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 
 /* renamed from: com.sds.android.ttpod.activities.musiccircle.b */
 /* loaded from: classes.dex */
-public class MusiccircleFooter implements ThemeManager.InterfaceC2019b {
+public class MusiccircleFooter implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private View f2773a;
@@ -35,10 +35,10 @@ public class MusiccircleFooter implements ThemeManager.InterfaceC2019b {
         this.f2773a.setOnClickListener(onClickListener);
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.m3269a(this.f2774b, ThemeElement.COMMON_CONTENT_TEXT);
-        ThemeManager.m3269a(this.f2773a.findViewById(R.id.layout_root), "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.f2774b, ThemeElement.COMMON_CONTENT_TEXT);
+        ThemeManager.applyTheme(this.f2773a.findViewById(R.id.layout_root), "BackgroundMaskColor");
     }
 
     /* renamed from: a */

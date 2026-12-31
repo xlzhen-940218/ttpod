@@ -24,17 +24,17 @@ public final class SMotion extends SBase {
         String attributeValue = kXmlParser.getAttributeValue(null, "Component");
         if (attributeValue != null) {
             this.f6466c = attributeValue.split("\\|");
-            this.f6467d = EventCompiler.m3742a(kXmlParser.getAttributeValue(null, "Motion"));
+            this.f6467d = EventCompiler.compileEvent(kXmlParser.getAttributeValue(null, "Motion"));
         }
     }
 
     /* renamed from: b */
-    public String[] m3796b() {
+    public String[] getTargetIds() {
         return this.f6466c;
     }
 
     /* renamed from: c */
-    public int[] m3795c() {
+    public int[] getActions() {
         return this.f6467d;
     }
 }

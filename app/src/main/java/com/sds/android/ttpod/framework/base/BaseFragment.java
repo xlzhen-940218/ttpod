@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public abstract class BaseFragment extends Fragment implements ILoadFinished, ThemeManager.InterfaceC2019b {
+public abstract class BaseFragment extends Fragment implements ILoadFinished, ThemeManager.OnThemeLoadedListener {
     private static final int ANIMATION_END_DELAY = 100;
     public static final String KEY_PAGE = "key_page";
     public static final String KEY_SONG_LIST_ID = "song_list_id";
@@ -54,7 +54,7 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
     @Override // android.support.v4.app.Fragment
     public void onDetach() {
         super.onDetach();
-        AutoDelloc.m7233a((Fragment) this);
+        AutoDelloc.dealloc((Fragment) this);
     }
 
     @Override // android.support.v4.app.Fragment
@@ -62,7 +62,7 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
         super.onCreate(bundle);
         Map<CommandID, Method> requestCommandMap = requestCommandMap();
         assertCommandMap(requestCommandMap);
-        CommandCenter.getInstance().m4597a(this, requestCommandMap);
+        CommandCenter.getInstance().registerReceiver(this, requestCommandMap);
         Bundle arguments = getArguments();
         if (arguments != null && arguments.getString(KEY_PAGE) != null) {
             setPage(arguments.getString(KEY_PAGE));
@@ -155,7 +155,7 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
             BaseFragment baseFragment = (BaseFragment) getParentFragment();
             if (baseFragment == null || baseFragment.isLoadFinished()) {
                 if (getFragmentHandler() != null) {
-                    getFragmentHandler().mo4567d(this);
+                    getFragmentHandler().finishFragment(this);
                 }
                 this.mLoadState = LoadStateEnum.FINISHED;
                 onLoadFinished();
@@ -191,9 +191,9 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
 
     @Override // android.support.v4.app.Fragment
     public void onDestroy() {
-        CommandCenter.getInstance().m4599a(this);
+        CommandCenter.getInstance().unregisterReceiver(this);
         if (this.mChildFragmentBackStackManager != null) {
-            this.mChildFragmentBackStackManager.m4578b();
+            this.mChildFragmentBackStackManager.clearRootFragment();
         }
         super.onDestroy();
     }
@@ -245,14 +245,14 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
 
     protected final void setChildPrimaryFragment(BaseFragment baseFragment) {
         assertChildFragmentBackStackManager();
-        this.mChildFragmentBackStackManager.m4577b(baseFragment);
+        this.mChildFragmentBackStackManager.assignRootFragment(baseFragment);
     }
 
     protected final void setLaunchChildFragmentAttr(int i, int i2, int i3) {
-        if (this.mChildFragmentBackStackManager == null || this.mChildFragmentBackStackManager.m4573f() != getChildFragmentManager()) {
+        if (this.mChildFragmentBackStackManager == null || this.mChildFragmentBackStackManager.getFragmentManager() != getChildFragmentManager()) {
             this.mChildFragmentBackStackManager = new FragmentBackStackManager(getChildFragmentManager());
         }
-        this.mChildFragmentBackStackManager.m4580a(i, i2, i3);
+        this.mChildFragmentBackStackManager.initContainer(i, i2, i3);
     }
 
     private IFragmentHandler getFragmentHandler() {
@@ -277,21 +277,21 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
     public final void launchFragment(BaseFragment baseFragment) {
         if (isAdded()) {
             baseFragment.setFragmentHandler(((BaseActivity) getActivity()).getFragmentHandler());
-            baseFragment.getFragmentHandler().mo4568c(baseFragment);
+            baseFragment.getFragmentHandler().launchFragment(baseFragment);
         }
     }
 
     protected final void launchChildFragment(BaseFragment baseFragment) {
         assertChildFragmentBackStackManager();
         baseFragment.setFragmentHandler(this.mChildFragmentBackStackManager);
-        baseFragment.getFragmentHandler().mo4568c(baseFragment);
+        baseFragment.getFragmentHandler().launchFragment(baseFragment);
     }
 
     public void finish() {
         if (getFragmentHandler() != null) {
-            getFragmentHandler().mo4566e(this);
+            getFragmentHandler().removeFragment(this);
         }
-        CommandCenter.getInstance().m4599a(this);
+        CommandCenter.getInstance().unregisterReceiver(this);
     }
 
     protected void switchSubFragment(BaseFragment baseFragment) {
@@ -304,16 +304,16 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
             onBackPressed();
         } else if (this.mCurrentChildFragment != null && !this.mCurrentChildFragment.isChildFragmentBackStackEmpty()) {
             this.mCurrentChildFragment.processBackPressed();
-        } else if (this.mChildFragmentBackStackManager.m4581a()) {
+        } else if (this.mChildFragmentBackStackManager.isBackStackEmpty()) {
             onBackPressed();
         } else {
-            this.mChildFragmentBackStackManager.m4576c().onBackPressed();
+            this.mChildFragmentBackStackManager.getTopFragment().onBackPressed();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void onBackPressed() {
-        if (this.mChildFragmentBackStackManager == null || this.mChildFragmentBackStackManager.m4581a()) {
+        if (this.mChildFragmentBackStackManager == null || this.mChildFragmentBackStackManager.isBackStackEmpty()) {
             List<Fragment> fragments = getChildFragmentManager().getFragments();
             if (fragments != null) {
                 Iterator<Fragment> it = fragments.iterator();
@@ -324,20 +324,20 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
             finish();
             return;
         }
-        this.mChildFragmentBackStackManager.m4576c().finish();
+        this.mChildFragmentBackStackManager.getTopFragment().finish();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public final void showPreviousFragment() {
         if (getFragmentHandler() != null) {
-            getFragmentHandler().mo4565g();
+            getFragmentHandler().popBackStack();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public final void hidePreviousFragment() {
         if (getFragmentHandler() != null) {
-            getFragmentHandler().mo4564h();
+            getFragmentHandler().popToRoot();
         }
     }
 
@@ -362,7 +362,7 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
         if (this.mCurrentChildFragment != null && !this.mCurrentChildFragment.isChildFragmentBackStackEmpty()) {
             return false;
         }
-        return this.mChildFragmentBackStackManager.m4581a();
+        return this.mChildFragmentBackStackManager.isBackStackEmpty();
     }
 
     private void assertChildFragmentBackStackManager() {

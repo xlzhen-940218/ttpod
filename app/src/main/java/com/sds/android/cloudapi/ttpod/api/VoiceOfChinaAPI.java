@@ -10,12 +10,12 @@ import com.sds.android.sdk.lib.request.Request;
 /* loaded from: classes.dex */
 public class VoiceOfChinaAPI {
     /* renamed from: a */
-    public static Request<VoiceOfChinaListResult> m8937a(int i, int i2, int i3) {
+    public static Request<VoiceOfChinaListResult> getVoiceOfChinaList(int i, int i2, int i3) {
         return new GetMethodRequest(VoiceOfChinaListResult.class, "http://v1.ard.tj.itlily.com/ttpod").putParams("id", Integer.valueOf(i)).putParams("page", Integer.valueOf(i2)).putParams("size", Integer.valueOf(i3));
     }
 
     /* renamed from: b */
-    public static Request<OnlineMediaItemsResult> m8936b(int i, int i2, int i3) {
+    public static Request<OnlineMediaItemsResult> getVoiceOfChinaSongs(int i, int i2, int i3) {
         return new GetMethodRequest(OnlineMediaItemsResult.class, "http://v1.ard.tj.itlily.com/ttpod").putParams("id", Integer.valueOf(i)).putParams("page", Integer.valueOf(i2)).putParams("size", Integer.valueOf(i3));
     }
 }

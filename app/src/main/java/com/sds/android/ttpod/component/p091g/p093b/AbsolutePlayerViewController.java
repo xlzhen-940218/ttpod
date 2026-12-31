@@ -34,9 +34,9 @@ public class AbsolutePlayerViewController extends BasePlayerViewController {
         if (skinCache == null) {
             throw new IllegalArgumentException("illegal SkinCache");
         }
-        skinCache.m3581g();
+        skinCache.isValidSkin();
         if (sComponentView != null) {
-            SkinAbsoluteLayout skinAbsoluteLayout = (SkinAbsoluteLayout) sComponentView.m3811c(context, skinCache);
+            SkinAbsoluteLayout skinAbsoluteLayout = (SkinAbsoluteLayout) sComponentView.buildView(context, skinCache);
             m6552c(sComponentView.getFullScreen());
             for (int childCount = skinAbsoluteLayout.getChildCount() - 1; childCount >= 0; childCount--) {
                 m6529c(skinAbsoluteLayout.getChildAt(childCount));
@@ -45,7 +45,7 @@ public class AbsolutePlayerViewController extends BasePlayerViewController {
             if (m3805d != null) {
                 EventHandler eventHandler = new EventHandler(Looper.myLooper());
                 for (SEvent sEvent : m3805d) {
-                    m6517a(sEvent.m3803b(), eventHandler.m6562a(sEvent));
+                    m6517a(sEvent.getTriggers(), eventHandler.m6562a(sEvent));
                 }
             }
             m6560a((ViewGroup) skinAbsoluteLayout, false);

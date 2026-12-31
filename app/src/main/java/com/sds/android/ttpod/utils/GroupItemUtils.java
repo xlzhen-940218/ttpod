@@ -12,15 +12,15 @@ import java.util.List;
 /* loaded from: classes.dex */
 public class GroupItemUtils {
     /* renamed from: a */
-    public static String m8269a() {
+    public static String generatePlaylistName() {
         boolean z;
         String string = BaseApplication.getApplication().getString(R.string.playlist);
-        List<GroupItem> m3155k = Cache.getInstance().m3155k();
+        List<GroupItem> getCustomGroupItems = Cache.getInstance().getCustomGroupItems();
         int i = 1;
         while (true) {
             int i2 = i + 1;
             String str = string + i;
-            Iterator<GroupItem> it = m3155k.iterator();
+            Iterator<GroupItem> it = getCustomGroupItems.iterator();
             while (true) {
                 if (!it.hasNext()) {
                     z = false;
@@ -38,8 +38,8 @@ public class GroupItemUtils {
     }
 
     /* renamed from: a */
-    public static boolean m8268a(String str) {
-        for (GroupItem groupItem : Cache.getInstance().m3155k()) {
+    public static boolean isPlaylistNameExists(String str) {
+        for (GroupItem groupItem : Cache.getInstance().getCustomGroupItems()) {
             if (groupItem.getName().equals(str)) {
                 return true;
             }
@@ -48,7 +48,7 @@ public class GroupItemUtils {
     }
 
     /* renamed from: b */
-    public static boolean m8267b(String str) {
+    public static boolean isCustomGroupId(String str) {
         return (!str.startsWith(MediaStorage.GROUP_ID_CUSTOM_PREFIX) || MediaStorage.GROUP_ID_RECENTLY_PLAY.equals(str) || MediaStorage.GROUP_ID_RECENTLY_ADD.equals(str)) ? false : true;
     }
 }

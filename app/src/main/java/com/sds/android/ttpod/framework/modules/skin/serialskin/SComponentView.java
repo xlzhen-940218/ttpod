@@ -32,9 +32,9 @@ public abstract class SComponentView extends SBaseView<ViewGroup, SComponent> im
         super.setBackground(context, viewGroup, skinCache);
         if (this.skinViews != null) {
             for (SComponent sComponent : (SComponent[]) this.skinViews) {
-                View m3811c = sComponent.m3811c(context, skinCache);
-                if (m3811c != null) {
-                    int id = m3811c.getId();
+                View buildView = sComponent.buildView(context, skinCache);
+                if (buildView != null) {
+                    int id = buildView.getId();
                     int childCount = viewGroup.getChildCount() - 1;
                     while (childCount >= 0) {
                         viewGroup.getChildAt(childCount);
@@ -43,7 +43,7 @@ public abstract class SComponentView extends SBaseView<ViewGroup, SComponent> im
                         }
                         childCount--;
                     }
-                    viewGroup.addView(m3811c, childCount + 1);
+                    viewGroup.addView(buildView, childCount + 1);
                 }
             }
         }

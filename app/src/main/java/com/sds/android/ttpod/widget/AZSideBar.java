@@ -43,7 +43,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public class AZSideBar extends View implements AbsListView.OnScrollListener, ThemeManager.InterfaceC2019b {
+public class AZSideBar extends View implements AbsListView.OnScrollListener, ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private TextView floatLetterTextView;
@@ -221,7 +221,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         this.themePanelType = themePanelType;
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         String str = ThemeElement.SONG_LIST_ITEM_AZBAR_TEXT;
         String str2 = ThemeElement.SONG_LIST_ITEM_AZBAR_AREA;
@@ -237,7 +237,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         this.pressedBkgColor = m1910a(str2, false, this.pressedBkgColor);
         this.normalTextColor = m1912a(str, str4, true, this.normalTextColor);
         this.pressedTextColor = m1912a(str, str4, false, this.pressedTextColor);
-        ThemeUtils.m8178a(this, str3, str5);
+        ThemeUtils.bindViewWithFallback(this, str3, str5);
         invalidate();
     }
 
@@ -258,19 +258,19 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
 
     /* renamed from: a */
     private int m1911a(String str, boolean z) {
-        Drawable m3265a = ThemeManager.m3265a(str);
-        if (m3265a instanceof ColorDrawable) {
-            return ThemeManager.m3272a((ColorDrawable) m3265a);
+        Drawable getDrawable = ThemeManager.getDrawable(str);
+        if (getDrawable instanceof ColorDrawable) {
+            return ThemeManager.getColorFromDrawable((ColorDrawable) getDrawable);
         }
-        if (m3265a instanceof StateListDrawable) {
-            StateListDrawable stateListDrawable = (StateListDrawable) m3265a;
+        if (getDrawable instanceof StateListDrawable) {
+            StateListDrawable stateListDrawable = (StateListDrawable) getDrawable;
             try {
                 Method m8375a = ReflectUtils.loadMethod(stateListDrawable.getClass(), "getStateDrawableIndex", int[].class);
                 Object[] objArr = new Object[1];
                 objArr[0] = z ? StateSet.WILD_CARD : new int[]{16842919};
                 Object invoke = ReflectUtils.loadMethod(stateListDrawable.getClass(), "getStateDrawable", Integer.TYPE).invoke(stateListDrawable, Integer.valueOf(((Number) m8375a.invoke(stateListDrawable, objArr)).intValue()));
                 if (invoke instanceof ColorDrawable) {
-                    return ThemeManager.m3272a((ColorDrawable) invoke);
+                    return ThemeManager.getColorFromDrawable((ColorDrawable) invoke);
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -281,11 +281,11 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
 
     /* renamed from: b */
     private int m1906b(String str, boolean z) {
-        Drawable m3265a = ThemeManager.m3265a(str);
-        if (m3265a instanceof ColorDrawable) {
-            return ThemeManager.m3272a((ColorDrawable) m3265a);
+        Drawable getDrawable = ThemeManager.getDrawable(str);
+        if (getDrawable instanceof ColorDrawable) {
+            return ThemeManager.getColorFromDrawable((ColorDrawable) getDrawable);
         }
-        ColorStateList colorStateList = ThemeManager.m3254c(str);
+        ColorStateList colorStateList = ThemeManager.getColorStateList(str);
         if (colorStateList != null) {
             if (z) {
                 return colorStateList.getDefaultColor();
@@ -404,7 +404,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
 
     /* renamed from: a */
     private int m1915a(String str) {
-        DebugUtils.m8426a(str, "letter");
+        DebugUtils.assertNotNull(str, "letter");
         char charAt = str.toUpperCase().charAt(0);
         if (charAt < 'A' || charAt > 'Z') {
             return 0;
@@ -431,8 +431,8 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
             layoutParams.windowAnimations = R.anim.fade_out;
             this.floatLetterTextView = (TextView) View.inflate(getContext(), R.layout.list_float_letter, null);
             ((Activity) getContext()).getWindowManager().addView(this.floatLetterTextView, layoutParams);
-            ThemeManager.m3269a(this.floatLetterTextView, ThemeElement.SONG_LIST_POP_TEXT);
-            ThemeManager.m3269a(this.floatLetterTextView, ThemeElement.SONG_LIST_POP_BACKGROUND);
+            ThemeManager.applyTheme(this.floatLetterTextView, ThemeElement.SONG_LIST_POP_TEXT);
+            ThemeManager.applyTheme(this.floatLetterTextView, ThemeElement.SONG_LIST_POP_BACKGROUND);
         }
         this.floatLetterTextView.setText(str);
         if (this.onMatchedPositionChangeListener != null && z) {

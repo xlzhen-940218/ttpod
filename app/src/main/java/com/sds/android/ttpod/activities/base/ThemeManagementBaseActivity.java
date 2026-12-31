@@ -23,7 +23,7 @@ import java.lang.reflect.Method;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity implements EditModeToggle, IThemeEditable.InterfaceC1333a, ThemeManager.InterfaceC2019b {
+public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity implements EditModeToggle, IThemeEditable.InterfaceC1333a, ThemeManager.OnThemeLoadedListener {
     private static final long DELAY_SET_ACTIONBAR = 300;
     private ActionBarController.C1070a mEditAction;
     protected boolean mInEditMode = false;
@@ -109,22 +109,22 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
 
     private void setUnSelectAllAction() {
         this.mSelectActionItem.m7166a((Object) this.mSelectActionItem);
-        ThemeUtils.m8170a(this.mSelectActionItem, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(this.mSelectActionItem, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
     }
 
     private void setSelectAllAction() {
         this.mSelectActionItem.m7166a((Object) null);
-        ThemeUtils.m8170a(this.mSelectActionItem, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(this.mSelectActionItem, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeUtils.m8168a(this.mEditAction, ThemeElement.TOP_BAR_EDIT_IMAGE, (int) R.string.icon_edit, ThemeElement.TOP_BAR_TEXT);
-        ThemeUtils.m8166a(this.mPagerTitle);
-        ThemeManager.m3269a(this.mPagerContent, "BackgroundMaskColor");
+        ThemeUtils.bindActionBarItem(this.mEditAction, ThemeElement.TOP_BAR_EDIT_IMAGE, (int) R.string.icon_edit, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.applySlidingTabHostTheme(this.mPagerTitle);
+        ThemeManager.applyTheme(this.mPagerContent, "BackgroundMaskColor");
         getActionBarController().onThemeLoaded();
-        ThemeManager.m3260b(getRootView(), ThemeUtils.m8182a());
-        ThemeUtils.m8168a(this.mEditAction, ThemeElement.TOP_BAR_EDIT_IMAGE, (int) R.string.icon_edit, ThemeElement.TOP_BAR_TEXT);
+        ThemeManager.setClippedBackground(getRootView(), ThemeUtils.getBackgroundDrawable());
+        ThemeUtils.bindActionBarItem(this.mEditAction, ThemeElement.TOP_BAR_EDIT_IMAGE, (int) R.string.icon_edit, ThemeElement.TOP_BAR_TEXT);
     }
 
     public void updateBackground(Drawable drawable) {

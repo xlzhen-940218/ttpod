@@ -246,33 +246,33 @@ public class HotwordView extends ViewGroup {
     }
 
     private void setTheme(View view) {
-        ThemeManager.m3269a(view, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_TEXT);
         Drawable backgroundDrawable = getBackgroundDrawable();
         if (backgroundDrawable != null) {
             view.setBackground(backgroundDrawable);
         } else {
-            ThemeManager.m3269a(view, ThemeElement.TILE_MASK);
+            ThemeManager.applyTheme(view, ThemeElement.TILE_MASK);
         }
     }
 
     public Drawable getBackgroundDrawable() {
         ShapeDrawable shapeDrawable;
         ShapeDrawable shapeDrawable2;
-        ThemeFramework.AbstractC2016e m3258b = ThemeManager.m3258b(ThemeElement.TILE_MASK);
+        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.TILE_MASK);
         if (m3258b instanceof ThemeFramework.ColorTheme) {
             ColorDrawable colorDrawable = (ColorDrawable) m3258b.getWildCardDrawable();
             ColorDrawable colorDrawable2 = (ColorDrawable) m3258b.getSelectedDrawable();
             float[] fArr = {f7704a, f7704a, f7704a, f7704a, f7704a, f7704a, f7704a, f7704a};
             if (colorDrawable != null) {
                 ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(fArr, null, null));
-                shapeDrawable3.getPaint().setColor(ThemeManager.m3272a(colorDrawable));
+                shapeDrawable3.getPaint().setColor(ThemeManager.getColorFromDrawable(colorDrawable));
                 shapeDrawable = shapeDrawable3;
             } else {
                 shapeDrawable = null;
             }
             if (colorDrawable2 != null) {
                 ShapeDrawable shapeDrawable4 = new ShapeDrawable(new RoundRectShape(fArr, null, null));
-                shapeDrawable4.getPaint().setColor(ThemeManager.m3272a(colorDrawable2));
+                shapeDrawable4.getPaint().setColor(ThemeManager.getColorFromDrawable(colorDrawable2));
                 shapeDrawable2 = shapeDrawable4;
             } else {
                 shapeDrawable2 = null;

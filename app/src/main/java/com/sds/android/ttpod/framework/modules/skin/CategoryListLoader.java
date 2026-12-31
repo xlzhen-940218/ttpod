@@ -67,15 +67,15 @@ public class CategoryListLoader implements Runnable {
 
     @Override // java.lang.Runnable
     public void run() {
-        m3694a();
+        loadCategoryList();
     }
 
     /* renamed from: a */
-    private void m3694a() {
+    private void loadCategoryList() {
         long j;
         ArrayList arrayList = new ArrayList();
-        String m3766a = CachedOnlineListReader.m3766a(this.f6603h, this.f6604i);
-        OnlineCategoryListResult onlineCategoryListResult = TextUtils.isEmpty(m3766a) ? null : (OnlineCategoryListResult) JSONUtils.fromJson(m3766a, OnlineCategoryListResult.class);
+        String readCachedJson = CachedOnlineListReader.readCachedJson(this.f6603h, this.f6604i);
+        OnlineCategoryListResult onlineCategoryListResult = TextUtils.isEmpty(readCachedJson) ? null : (OnlineCategoryListResult) JSONUtils.fromJson(readCachedJson, OnlineCategoryListResult.class);
         if (onlineCategoryListResult == null) {
             j = 0;
         } else {
@@ -91,7 +91,7 @@ public class CategoryListLoader implements Runnable {
             Collections.sort(arrayList);
             j = onlineCategoryListResult.getCTime();
         }
-        CommandCenter.getInstance().m4595b(new Command(this.f6605j, arrayList, Long.valueOf(j)), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(this.f6605j, arrayList, Long.valueOf(j)), ModuleID.SKIN);
     }
 
     /* renamed from: a */

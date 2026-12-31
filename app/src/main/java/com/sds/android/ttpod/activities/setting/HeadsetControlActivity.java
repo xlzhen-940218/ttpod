@@ -30,19 +30,19 @@ public class HeadsetControlActivity extends SlidingClosableActivity {
             }
             switch (actionItem.m7005e()) {
                 case 1:
-                    Preferences.m2867j(z);
+                    Preferences.setHeadsetUnplugAutoStopEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_HEADSET_PAUSE, z);
                     return;
                 case 2:
-                    Preferences.m2863k(z);
+                    Preferences.setHeadsetPlugAutoPlayEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_HEADSET_PALY, z);
                     return;
                 case 3:
-                    Preferences.m2859l(z);
+                    Preferences.setHeadsetControlEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_ALLOW_LINE_CONTROL, z);
                     return;
                 case 4:
-                    Preferences.m2855m(z);
+                    Preferences.setHeadsetExchangeLongClickDoubleClickEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_ALLOW_UP_DOWN, z);
                     return;
                 default:
@@ -65,11 +65,11 @@ public class HeadsetControlActivity extends SlidingClosableActivity {
     }
 
     private Card buildPlugHeadsetCard() {
-        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(1, 0, R.string.headset_extract_to_stop, 0, 0, Preferences.m2834s()), new CheckableSettingItem(2, 0, R.string.headset_insert_to_play, 0, 0, Preferences.m2830t())}, R.string.headset_extract_insert, this.mOnItemClickListener);
+        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(1, 0, R.string.headset_extract_to_stop, 0, 0, Preferences.isHeadsetUnplugAutoStopEnabled()), new CheckableSettingItem(2, 0, R.string.headset_insert_to_play, 0, 0, Preferences.isHeadsetPlugAutoPlayEnabled())}, R.string.headset_extract_insert, this.mOnItemClickListener);
     }
 
     private Card buildHeadSetControlCard() {
-        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(3, 0, R.string.headset_control_enable, 0, 0, Preferences.m2826u()), new CheckableSettingItem(4, 0, R.string.headset_exchange_longclick_doubleclick, 0, 0, Preferences.m2822v())}, R.string.headset_control, this.mOnItemClickListener);
+        return new SettingCard(this, new SettingItem[]{new CheckableSettingItem(3, 0, R.string.headset_control_enable, 0, 0, Preferences.isHeadsetControlEnabled()), new CheckableSettingItem(4, 0, R.string.headset_exchange_longclick_doubleclick, 0, 0, Preferences.isHeadsetExchangeLongClickDoubleClickEnabled())}, R.string.headset_control, this.mOnItemClickListener);
     }
 
     private View buildHeadSetControlDescription() {

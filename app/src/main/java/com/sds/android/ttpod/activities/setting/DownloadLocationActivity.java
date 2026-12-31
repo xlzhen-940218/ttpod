@@ -44,11 +44,11 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
         this.mStoreOtherDirView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.setting.DownloadLocationActivity.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                String m3054N = Preferences.m3054N();
+                String getAudioDownloadFolderPath = Preferences.getAudioDownloadFolderPath();
                 if (SDKVersionUtils.sdkThan19()) {
-                    m3054N = TTPodConfig.getSongPath();
+                    getAudioDownloadFolderPath = TTPodConfig.getSongPath();
                 }
-                DownloadLocationActivity.this.startActivityForResult(new Intent(DownloadLocationActivity.this, FilePickerActivity.class).putExtra(FilePickerActivity.KEY_EXTRA_PATH, m3054N).putExtra(FilePickerActivity.KEY_EXTRA_CHOICE_MODE, 1).putExtra(FilePickerActivity.KEY_EXTRA_NEW_FOLDER, true).putExtra(FilePickerActivity.KEY_EXTRA_SHOW_FILE_TYPE, 2), 0);
+                DownloadLocationActivity.this.startActivityForResult(new Intent(DownloadLocationActivity.this, FilePickerActivity.class).putExtra(FilePickerActivity.KEY_EXTRA_PATH, getAudioDownloadFolderPath).putExtra(FilePickerActivity.KEY_EXTRA_CHOICE_MODE, 1).putExtra(FilePickerActivity.KEY_EXTRA_NEW_FOLDER, true).putExtra(FilePickerActivity.KEY_EXTRA_SHOW_FILE_TYPE, 2), 0);
             }
         });
         SettingUtils.m7778a(this);
@@ -61,7 +61,7 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
             initStandardSDCard(this.mStandardCardPath);
         }
         this.mDownloadPathInfoTextView = (TextView) findViewById(R.id.download_path_info);
-        this.mDownloadPathInfoTextView.setText(String.format(getResources().getString(R.string.download_path_info), Preferences.m3054N()));
+        this.mDownloadPathInfoTextView.setText(String.format(getResources().getString(R.string.download_path_info), Preferences.getAudioDownloadFolderPath()));
     }
 
     private void initSDCardPath() {
@@ -102,13 +102,13 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
             public void onClick(View view) {
                 if (!DownloadLocationActivity.this.mStandardSDCardCheckView.isChecked()) {
                     DownloadLocationActivity.this.setCheckViewById(R.id.standard_sdcard_checkView);
-                    Preferences.m2880g(str2);
+                    Preferences.setAudioDownloadFolderPath(str2);
                     DownloadLocationActivity.this.mDownloadPathInfoTextView.setText(String.format(DownloadLocationActivity.this.getResources().getString(R.string.download_path_info), str2));
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_MUSIC_SAVE_STANDARD_SD, SPage.PAGE_NONE);
                 }
             }
         });
-        if (Preferences.m3054N().equals(str2)) {
+        if (Preferences.getAudioDownloadFolderPath().equals(str2)) {
             setCheckViewById(R.id.standard_sdcard_checkView);
         }
     }
@@ -133,17 +133,17 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
                 if (!DownloadLocationActivity.this.mExtensionSDCardCheckView.isChecked()) {
                     DownloadLocationActivity.this.setCheckViewById(R.id.extension_sdcard_checkView);
                     try {
-                        Preferences.m2880g(str2);
+                        Preferences.setAudioDownloadFolderPath(str2);
                         DownloadLocationActivity.this.mDownloadPathInfoTextView.setText(String.format(DownloadLocationActivity.this.getResources().getString(R.string.download_path_info), str2));
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-                    if (SDKVersionUtils.sdkThan19() && Preferences.m2911br()) {
-                        PopupsUtils.m6747a(DownloadLocationActivity.this, (int) R.string.never_show_again, "通知", DownloadLocationActivity.this.getString(R.string.download_chose_tip_info), (BaseDialog.OnClickListener<OptionalDialog>) null).m7254b(R.string.i_known, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DownloadLocationActivity.3.1
+                    if (SDKVersionUtils.sdkThan19() && Preferences.isDownloadChoseDialogEnable()) {
+                        PopupsUtils.m6747a(DownloadLocationActivity.this, (int) R.string.never_show_again, "通知", DownloadLocationActivity.this.getString(R.string.download_chose_tip_info), (BaseDialog.OnClickListener<OptionalDialog>) null).setMiddleButton(R.string.i_known, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DownloadLocationActivity.3.1
                             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                             /* renamed from: a  reason: avoid collision after fix types in other method */
                             public void onClick(OptionalDialog optionalDialog) {
-                                Preferences.m2963ai(!optionalDialog.m6808b());
+                                Preferences.setDownloadChoseDialogEnable(!optionalDialog.m6808b());
                             }
                         });
                     }
@@ -151,7 +151,7 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
                 }
             }
         });
-        if (Preferences.m3054N().equals(str2)) {
+        if (Preferences.getAudioDownloadFolderPath().equals(str2)) {
             setCheckViewById(R.id.extension_sdcard_checkView);
         }
     }
@@ -246,7 +246,7 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
         } else {
             setCheckViewById(-1);
         }
-        Preferences.m2880g(str);
+        Preferences.setAudioDownloadFolderPath(str);
         this.mDownloadPathInfoTextView.setText(String.format(getResources().getString(R.string.download_path_info), str));
     }
 }

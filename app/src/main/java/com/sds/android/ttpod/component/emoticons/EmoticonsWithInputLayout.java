@@ -137,7 +137,7 @@ public class EmoticonsWithInputLayout extends LinearLayout {
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
                 String trim = EmoticonsWithInputLayout.this.f4098e.getText().toString().trim();
-                if (Preferences.m2954aq() == null) {
+                if (Preferences.getUserInfo() == null) {
                     EmoticonsWithInputLayout.this.m6663b();
                 }
                 String substring = (StringUtils.isEmpty(EmoticonsWithInputLayout.this.getReplyTo()) || StringUtils.isEmpty(trim)) ? trim : trim.substring(EmoticonsWithInputLayout.this.getReplyTo().length());
@@ -146,7 +146,7 @@ public class EmoticonsWithInputLayout extends LinearLayout {
                     PopupsUtils.m6721a("请输入有效评论");
                 } else if (length > 200) {
                     PopupsUtils.m6721a(String.format("评论最多%d字", 200));
-                } else if (SensitiveWordUtils.m8243a(EmoticonsWithInputLayout.this.getContext()).m8242a(substring)) {
+                } else if (SensitiveWordUtils.getInstance(EmoticonsWithInputLayout.this.getContext()).containsSensitiveWord(substring)) {
                     PopupsUtils.m6721a("内容含有敏感词，提交失败");
                 } else {
                     EmoticonsWithInputLayout.this.setSendEnable(false);
@@ -202,7 +202,7 @@ public class EmoticonsWithInputLayout extends LinearLayout {
                 }
             });
         }
-        ThemeManager.m3269a(this.f4102i, ThemeElement.COMMON_BOTTOM_BAR);
+        ThemeManager.applyTheme(this.f4102i, ThemeElement.COMMON_BOTTOM_BAR);
         this.f4096c.setText(R.string.icon_emoji);
     }
 
@@ -285,8 +285,8 @@ public class EmoticonsWithInputLayout extends LinearLayout {
 
     /* renamed from: e */
     public void m6656e() {
-        ThemeManager.m3269a(this, ThemeElement.COMMON_BOTTOM_BAR);
-        ThemeUtils.m8173a(this.f4096c, ThemeElement.PLAY_BAR_TEXT);
-        ThemeUtils.m8173a(this.f4100g, ThemeElement.PLAY_BAR_TEXT);
+        ThemeManager.applyTheme(this, ThemeElement.COMMON_BOTTOM_BAR);
+        ThemeUtils.applyIconTextColor(this.f4096c, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconTextColor(this.f4100g, ThemeElement.PLAY_BAR_TEXT);
     }
 }

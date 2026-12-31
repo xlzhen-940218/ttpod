@@ -114,13 +114,13 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         super.onCreate(bundle);
     }
 
-    @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         getStateView().onThemeLoaded();
-        ThemeManager.m3269a(this.mNodataView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
+        ThemeManager.applyTheme(this.mNodataView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -195,7 +195,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 //SUserUtils.m4958a(i);
-                ListViewUtils.m8264a(OnlineMediaListFragment.this.mListView);
+                ListViewUtils.collapseActionViewDelayed(OnlineMediaListFragment.this.mListView);
                 OnlineMediaListFragment.this.popupCopyrightDialog(mediaItem);
             }
         };
@@ -203,7 +203,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 //SUserUtils.m4958a(i);
-                ListViewUtils.m8264a(OnlineMediaListFragment.this.mListView);
+                ListViewUtils.collapseActionViewDelayed(OnlineMediaListFragment.this.mListView);
                 OnlineMediaListFragment.this.showRightContextMenu(mediaItem);
             }
         };
@@ -243,7 +243,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
     @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        this.mPager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+        this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
         getListView().setOnScrollListener(this.mOnScrollListener);
     }
 
@@ -304,7 +304,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
     public void onMediaItemClicked(MediaItem mediaItem, int i) {
-        ListViewUtils.m8264a(this.mListView);
+        ListViewUtils.collapseActionViewDelayed(this.mListView);
         beforeOnMediaItemClicked(mediaItem);
         LogUtils.debug("ListStatistic", "onMediaItemClicked=" + mediaItem.getSongID() + "," + mediaItem.getTitle());
         if (onListStatistic()) {
@@ -321,11 +321,11 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         //OnlineMediaStatistic.m5045a(getListenOrigin());
         //OnlineMediaStatistic.m5054a();
         if (StringUtils.equals(this.mGroupID, Preferences.getLocalGroupId()) && StringUtils.equals(mediaItem.getID(), Preferences.getMediaId())) {
-            PlayStatus m2463m = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
-            if (m2463m == PlayStatus.STATUS_PAUSED) {
+            PlayStatus getPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
+            if (getPlayStatus == PlayStatus.STATUS_PAUSED) {
                 CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
                 return;
-            } else if (m2463m == PlayStatus.STATUS_PLAYING) {
+            } else if (getPlayStatus == PlayStatus.STATUS_PLAYING) {
                 CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
                 return;
             } else {
@@ -412,7 +412,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
 
     public void clearMediaList() {
         List<MediaItem> mediaItemList = getMediaItemList();
-        if (ListUtils.m4717b(mediaItemList)) {
+        if (ListUtils.isNotEmpty(mediaItemList)) {
             mediaItemList.clear();
             notifyDataSetChanged();
         }
@@ -422,8 +422,8 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         this.mIsLoading = false;
         if (isViewAccessAble() && list != null && list.size() > 0) {
             LogUtils.debug(TAG, getClass().getSimpleName() + ".updateMediaList ");
-            this.mPager.m4665b(num2.intValue());
-            if (this.mPager.m4669a() > 1) {
+            this.mPager.setTotalPages(num2.intValue());
+            if (this.mPager.getCurrentPage() > 1) {
                 getMediaItemList().addAll(list);
                 if (this.mFooterView != null) {
                     this.mFooterView.m1873c();
@@ -432,9 +432,9 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
                 setMediaList(list);
             }
             this.mIsErrorNotFirstPage = false;
-        } else if (this.mPager.m4669a() > 1) {
+        } else if (this.mPager.getCurrentPage() > 1) {
             this.mIsErrorNotFirstPage = true;
-            this.mPager.m4663c(this.mPager.m4669a() - 1);
+            this.mPager.setCurrentPage(this.mPager.getCurrentPage() - 1);
             showNotFirstPageError();
             return;
         } else {
@@ -484,44 +484,44 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
 
     protected void performOnScroll(AbsListView absListView, int i, int i2, int i3) {
         LogUtils.debug(TAG, "performOnScroll firstVisibleItem=" + i + ",visibleItemCount=" + i2 + ",totalItemCount=" + i3);
-        if (ListViewUtils.m8262b(i, i2, i3) && !this.mIsLoading) {
-            LogUtils.debug(TAG, "mPager.getCurrent()=" + this.mPager.m4669a() + ",mPager.end()=" + this.mPager.m4658g());
-            if (this.mPager.m4669a() >= this.mPager.m4658g()) {
+        if (ListViewUtils.isNearBottom(i, i2, i3) && !this.mIsLoading) {
+            LogUtils.debug(TAG, "mPager.getCurrent()=" + this.mPager.getCurrentPage() + ",mPager.end()=" + this.mPager.getLastPage());
+            if (this.mPager.getCurrentPage() >= this.mPager.getLastPage()) {
                 showLastPageFooterText();
             } else {
-                requestData(this.mPager.m4662d());
+                requestData(this.mPager.getNextPage());
             }
         }
     }
 
     public boolean isHomePage() {
-        return this.mPager.m4659f();
+        return this.mPager.isFirstPage();
     }
 
     public void repeatPageRequestData() {
-        int m4662d = this.mPager.m4662d();
-        if (m4662d > this.mPager.m4664c()) {
-            m4662d = this.mPager.m4666b();
+        int getNextPage = this.mPager.getNextPage();
+        if (getNextPage > this.mPager.getTotalPages()) {
+            getNextPage = this.mPager.getStartPage();
         }
-        requestData(m4662d);
+        requestData(getNextPage);
     }
 
     public void requestHomePage() {
-        requestData(this.mPager.m4666b());
+        requestData(this.mPager.getStartPage());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void requestData(int i) {
         if (!this.mIsLoading) {
             LogUtils.debug(TAG, "requestData page = " + i);
-            if (i >= 1 && i >= this.mPager.m4666b() && i <= this.mPager.m4658g()) {
+            if (i >= 1 && i >= this.mPager.getStartPage() && i <= this.mPager.getLastPage()) {
                 this.mIsLoading = true;
                 if (this.mFooterView != null && this.mNeedShowFootAnimation) {
                     this.mFooterView.m1877a();
                     this.mFooterView.setOnClickListener(null);
                 }
                 onRequestPage(i);
-                this.mPager.m4663c(i);
+                this.mPager.setCurrentPage(i);
                 if (this.mOnNextPageListener != null) {
                     this.mOnNextPageListener.mo5452a(i);
                 }
@@ -546,7 +546,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.8
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    OnlineMediaListFragment.this.requestData(OnlineMediaListFragment.this.mPager.m4662d());
+                    OnlineMediaListFragment.this.requestData(OnlineMediaListFragment.this.mPager.getNextPage());
                 }
             });
         }
@@ -556,12 +556,12 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
     }
 
     public void setTotal(int i) {
-        this.mPager.m4665b(i);
+        this.mPager.setTotalPages(i);
     }
 
     public void clearPage() {
         this.mPager = new Pager();
-        this.mPager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+        this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
     }
 
     public void setOnNextPageListener(InterfaceC1668c interfaceC1668c) {

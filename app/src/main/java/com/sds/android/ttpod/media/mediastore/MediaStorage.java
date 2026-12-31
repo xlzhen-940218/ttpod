@@ -92,9 +92,9 @@ public final class MediaStorage {
     }
 
     public static void insertGroup(Context context, String str, String str2, GroupType groupType) {
-        DebugUtils.m8426a(str, "groupName");
-        DebugUtils.m8426a(str2, "groupID");
-        DebugUtils.m8426a(groupType, "groupType");
+        DebugUtils.assertNotNull(str, "groupName");
+        DebugUtils.assertNotNull(str2, "groupID");
+        DebugUtils.assertNotNull(groupType, "groupType");
         assertGroupIDValid(str2);
         assertCustomGroupType(groupType);
         MediaStorageImp.insertGroup(context, groupType, str, str2);
@@ -105,35 +105,35 @@ public final class MediaStorage {
     }
 
     public static void insertMediaItem(Context context, String str, MediaItem mediaItem) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a(mediaItem, "mediaItem");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull(mediaItem, "mediaItem");
         assertInsertAble(str);
         MediaStorageImp.insertMediaItem(context, str, mediaItem);
     }
 
     public static void insertMediaItems(Context context, String str, Collection<MediaItem> collection) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a((Object) collection, "mediaItems");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull((Object) collection, "mediaItems");
         assertInsertAble(str);
-        DebugUtils.m8424a((Collection) collection, "mediaItems");
+        DebugUtils.assertNotEmpty((Collection) collection, "mediaItems");
         MediaStorageImp.insertMediaItems(context, str, collection);
     }
 
     public static void deleteGroup(Context context, String str) {
-        DebugUtils.m8426a(str, "groupID");
+        DebugUtils.assertNotNull(str, "groupID");
         assertNotDefault(str);
         MediaStorageImp.deleteGroup(context, str);
     }
 
     public static void clearGroup(Context context, String str) {
-        DebugUtils.m8426a(str, "groupID");
+        DebugUtils.assertNotNull(str, "groupID");
         assertClearAble(str);
         MediaStorageImp.clearGroup(context, str);
     }
 
     public static void deleteMediaItem(Context context, String str, String str2) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a(str2, "mediaID");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull(str2, "mediaID");
         assertDeleteAble(str);
         if (!str.startsWith(GROUP_ID_CUSTOM_PREFIX)) {
             str = GROUP_ID_ALL_LOCAL;
@@ -142,8 +142,8 @@ public final class MediaStorage {
     }
 
     public static void deleteMediaItemList(Context context, String str, Collection<String> collection) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8424a((Collection) collection, "mediaIDs");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotEmpty((Collection) collection, "mediaIDs");
         assertDeleteAble(str);
         if (!str.startsWith(GROUP_ID_CUSTOM_PREFIX)) {
             str = GROUP_ID_ALL_LOCAL;
@@ -152,35 +152,35 @@ public final class MediaStorage {
     }
 
     public static void updateGroupItem(Context context, GroupItem groupItem) {
-        DebugUtils.m8426a(groupItem, "groupItem");
-        DebugUtils.m8426a(groupItem.getGroupID(), "groupID");
+        DebugUtils.assertNotNull(groupItem, "groupItem");
+        DebugUtils.assertNotNull(groupItem.getGroupID(), "groupID");
         assertNotDefault(groupItem.getGroupID());
         MediaStorageImp.updateGroupItem(context, groupItem);
     }
 
     public static void updateMediaItem(Context context, MediaItem mediaItem) {
-        DebugUtils.m8426a(mediaItem, "mediaItem");
-        DebugUtils.m8426a(mediaItem.getID(), "mediaID");
-        DebugUtils.m8426a(mediaItem.getGroupID(), "groupID");
+        DebugUtils.assertNotNull(mediaItem, "mediaItem");
+        DebugUtils.assertNotNull(mediaItem.getID(), "mediaID");
+        DebugUtils.assertNotNull(mediaItem.getGroupID(), "groupID");
         MediaStorageImp.updateMediaItem(context, mediaItem);
     }
 
     public static void exchangeMediaItemOrder(Context context, String str, List<ExchangeOrderEntity> list) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8424a((Collection) list, "exchangeOrderEntities");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotEmpty((Collection) list, "exchangeOrderEntities");
         assertExchangeOrderAble(str);
         assertExchangeOrderValid(str, list);
         MediaStorageImp.exchangeSortOrder(context, str, list);
     }
 
     public static List<GroupItem> queryGroupItems(Context context, GroupType groupType) {
-        DebugUtils.m8426a(groupType, "groupType");
+        DebugUtils.assertNotNull(groupType, "groupType");
         return MediaStorageImp.queryGroupItems(context, groupType);
     }
 
     public static GroupItem queryGroupItem(Context context, String str) {
         GroupType groupType = null;
-        DebugUtils.m8426a(str, "groupID");
+        DebugUtils.assertNotNull(str, "groupID");
         if (str.startsWith(GROUP_ID_CUSTOM_PREFIX)) {
             groupType = GroupType.CUSTOM_ALL;
         } else if (str.startsWith(GROUP_ID_ALBUM_PREFIX)) {
@@ -213,42 +213,42 @@ public final class MediaStorage {
     }
 
     public static List<String> queryMediaIDs(Context context, String str, String str2) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a(str2, "orderBy");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull(str2, "orderBy");
         assertOrderBy(str2);
         return MediaStorageImp.queryMediaIDs(context, str, str2);
     }
 
     public static int queryMediaCount(Context context, String str, String str2) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a(str2, "orderBy");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull(str2, "orderBy");
         assertOrderBy(str2);
         return MediaStorageImp.queryMediaCount(context, str, str2);
     }
 
     public static List<String> queryMediaIDsUnderFolder(Context context, String str, String str2) {
-        DebugUtils.m8426a(str, "folder");
-        DebugUtils.m8426a(str2, "orderBy");
+        DebugUtils.assertNotNull(str, "folder");
+        DebugUtils.assertNotNull(str2, "orderBy");
         assertOrderBy(str2);
         return MediaStorageImp.queryMediaIDsUnderFolder(context, str, str2);
     }
 
     public static List<MediaItem> queryMediaItemList(Context context, String str, String str2) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a(str2, "orderBy");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull(str2, "orderBy");
         assertOrderBy(str2);
         return MediaStorageImp.queryMediaItemList(context, str, str2);
     }
 
     public static AsyncLoadMediaItemList queryAsyncLoadMediaItemList(Context context, String str, String str2) {
-        DebugUtils.m8426a(str, "groupID");
-        DebugUtils.m8426a(str2, "orderBy");
+        DebugUtils.assertNotNull(str, "groupID");
+        DebugUtils.assertNotNull(str2, "orderBy");
         assertOrderBy(str2);
         return MediaStorageImp.queryAsyncLoadMediaItemList(context, str, str2);
     }
 
     public static boolean isGroupExisted(Context context, String str) {
-        DebugUtils.m8426a(str, "groupID");
+        DebugUtils.assertNotNull(str, "groupID");
         if (str.equals(GROUP_ID_ALL_LOCAL) || str.equals(GROUP_ID_RECENTLY_PLAY_OLD) || str.equals(GROUP_ID_RECENTLY_ADD_OLD) || str.equals(GROUP_ID_FAV_LOCAL) || str.equals(GROUP_ID_FAV) || str.equals(GROUP_ID_ONLINE_TEMPORARY) || str.startsWith(GROUP_ID_ARTIST_PREFIX) || str.startsWith(GROUP_ID_FOLDER_PREFIX) || str.startsWith(GROUP_ID_ALBUM_PREFIX) || str.startsWith(GROUP_ID_GENRE_PREFIX)) {
             return true;
         }

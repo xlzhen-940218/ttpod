@@ -135,26 +135,26 @@ public class LineVisualization extends View {
     public void setLineDrawable(Drawable drawable) {
         if (this.lineDrawable != drawable) {
             this.lineDrawable = drawable;
-            m3351d();
+            recycleBitmap();
         }
     }
 
     public void setDotDrawable(Drawable drawable) {
         if (this.dotDrawable != drawable) {
             this.dotDrawable = drawable;
-            m3351d();
+            recycleBitmap();
         }
     }
 
     public void setReflectionHeight(int i) {
         if (i != this.reflectionHeight) {
             this.reflectionHeight = i;
-            m3351d();
+            recycleBitmap();
         }
     }
 
     /* renamed from: a */
-    private void m3356a() {
+    private void resetSpectrum() {
         if (this.f6899t != null) {
             int height = this.f6899t.getHeight();
             this.f6901v.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
@@ -165,7 +165,7 @@ public class LineVisualization extends View {
     public void setDivideHeight(int i) {
         if (this.divideHeight != i) {
             this.divideHeight = i;
-            m3353b();
+            recalculateBars();
         }
     }
 
@@ -174,12 +174,12 @@ public class LineVisualization extends View {
         if (this.reflectionMaskStartColor != reflectionMaskStartColor || this.reflectionMaskEndColor != reflectionMaskEndColor) {
             this.reflectionMaskStartColor = reflectionMaskStartColor;
             this.reflectionMaskEndColor = reflectionMaskEndColor;
-            m3356a();
+            resetSpectrum();
         }
     }
 
     /* renamed from: a */
-    public void m3354a(int[] iArr) {
+    public void updateSpectrumData(int[] iArr) {
         int[] iArr2;
         long[] jArr;
         int i;
@@ -307,7 +307,7 @@ public class LineVisualization extends View {
         if (i > 0 && this.lineWidth != i) {
             this.lineWidth = i;
             setNumberOfLine((this.width + this.lineDivideWidth) / (this.lineWidth + this.lineDivideWidth));
-            m3353b();
+            recalculateBars();
         }
     }
 
@@ -325,7 +325,7 @@ public class LineVisualization extends View {
     }
 
     /* renamed from: b */
-    private void m3353b() {
+    private void recalculateBars() {
         int i = this.lineWidth;
         int i2 = this.height - (this.reflectionHeight > 0 ? this.divideHeight + this.reflectionHeight : 0);
         if (this.f6898s == null || this.f6898s.getWidth() != i || this.f6898s.getHeight() != i2) {
@@ -344,8 +344,8 @@ public class LineVisualization extends View {
                         this.f6900u = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_4444);
                     }
                 }
-                m3351d();
-                m3356a();
+                recycleBitmap();
+                resetSpectrum();
             }
         }
     }
@@ -369,8 +369,8 @@ public class LineVisualization extends View {
     @Override // android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        m3353b();
-        m3351d();
+        recalculateBars();
+        recycleBitmap();
     }
 
     @Override // android.view.View
@@ -380,7 +380,7 @@ public class LineVisualization extends View {
     }
 
     /* renamed from: d */
-    private void m3351d() {
+    private void recycleBitmap() {
         if (this.f6898s != null) {
             int width = this.f6898s.getWidth();
             int height = this.f6898s.getHeight();
@@ -426,7 +426,7 @@ public class LineVisualization extends View {
             }
             if (paddingTop != this.height) {
                 this.height = measuredHeight;
-                m3353b();
+                recalculateBars();
             }
             invalidate();
         }

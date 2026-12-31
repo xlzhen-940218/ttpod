@@ -111,17 +111,17 @@ public class CloudAudioEffectFragment extends BaseFragment {
     }
 
     private void initViews() {
-        boolean m2974ad = Preferences.m2974ad();
+        boolean isCloudAudioEffectEnabled = Preferences.isCloudAudioEffectEnabled();
         this.mAutorTextView = (TextView) this.mRootView.findViewById(R.id.textview_effect_equalizer_content);
         this.mAutorTextView.setText(getResources().getString(R.string.effect_match_successex));
         this.mAutorTextView.setSelected(true);
-        if (!m2974ad) {
+        if (!isCloudAudioEffectEnabled) {
             this.mAutorTextView.setText(getResources().getString(R.string.effect_match_no));
         }
         this.mOpenCloudEffectToggleButton = (ToggleButton) this.mRootView.findViewById(R.id.togglebutton_effect_equalizer_cloud);
-        this.mOpenCloudEffectToggleButton.setChecked(m2974ad);
+        this.mOpenCloudEffectToggleButton.setChecked(isCloudAudioEffectEnabled);
         this.mOpenCloudEffectToggleButton.setOnCheckedChangeListener(this.mOnCheckedChangeListener);
-        initDefaultAudioEffectViews(m2974ad);
+        initDefaultAudioEffectViews(isCloudAudioEffectEnabled);
         this.mMediaTextView = (TextView) this.mRootView.findViewById(R.id.textview_effect_equalizer_media);
         this.mAudioStopLayout = (RelativeLayout) this.mRootView.findViewById(R.id.audio_stop);
         this.mAudioWifiTipLayout = (LinearLayout) this.mRootView.findViewById(R.id.audio_wifi_tip);
@@ -129,8 +129,8 @@ public class CloudAudioEffectFragment extends BaseFragment {
         this.mOfflineContinueBt.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.audioeffect.CloudAudioEffectFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                Preferences.m2814x(false);
-                Preferences.m3077B(true);
+                Preferences.setOnlyUseWifi(false);
+                Preferences.setForceRequestAudioEffect(true);
                 CommandCenter.getInstance().execute(new Command(CommandID.SET_LOCAL_AUDIO_EFFECT, false));
                 CloudAudioEffectFragment.this.requestAudioEffect();
             }
@@ -146,10 +146,10 @@ public class CloudAudioEffectFragment extends BaseFragment {
         this.mTitleLayer.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.audioeffect.CloudAudioEffectFragment.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                PlayStatus m2463m = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
-                if (m2463m == PlayStatus.STATUS_PAUSED) {
+                PlayStatus getPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
+                if (getPlayStatus == PlayStatus.STATUS_PAUSED) {
                     CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
-                } else if (m2463m == PlayStatus.STATUS_PLAYING) {
+                } else if (getPlayStatus == PlayStatus.STATUS_PLAYING) {
                     CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
                 } else {
                     CommandCenter.getInstance().execute(new Command(CommandID.START, new Object[0]));
@@ -200,27 +200,27 @@ public class CloudAudioEffectFragment extends BaseFragment {
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_AUDIO_EFFECT_RESET, new Object[0]));
         String title = this.mCurrentMediaItem.getTitle();
         String artist = this.mCurrentMediaItem.getArtist();
-        TTPodUser m2954aq = Preferences.m2954aq();
+        TTPodUser getUserInfo = Preferences.getUserInfo();
         short[] sArr = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-        String m4379a = new AudioEffectID(m2954aq == null ? 0L : m2954aq.getUserId(), title, artist, sArr, 0, 0, 0, 0, 0.0f, true).m4379a();
+        String toEffectIdString = new AudioEffectID(getUserInfo == null ? 0L : getUserInfo.getUserId(), title, artist, sArr, 0, 0, 0, 0, 0.0f, true).toEffectIdString();
         AudioEffectCache audioEffectCache = new AudioEffectCache();
-        audioEffectCache.m4411a(m4379a);
-        audioEffectCache.m4412a(this.mCurrentMediaItem.getSongID());
-        audioEffectCache.m4405b(artist);
-        audioEffectCache.m4402c(title);
-        audioEffectCache.m4414a(0);
-        audioEffectCache.m4407b(0);
-        audioEffectCache.m4399d(Build.MODEL);
-        audioEffectCache.m4393f(getResources().getString(R.string.me));
-        audioEffectCache.m4397e(0);
-        audioEffectCache.m4394f(0);
-        audioEffectCache.m4391g(0);
-        audioEffectCache.m4388h(0);
-        audioEffectCache.m4415a(0.0f);
-        audioEffectCache.m4410a(true);
-        audioEffectCache.m4409a(sArr);
-        audioEffectCache.m4406b(System.currentTimeMillis());
-        audioEffectCache.m4390g(this.mCurrentMediaItem.getLocalDataSource());
+        audioEffectCache.setEffectId(toEffectIdString);
+        audioEffectCache.setSongId(this.mCurrentMediaItem.getSongID());
+        audioEffectCache.setSongName(artist);
+        audioEffectCache.setSingerName(title);
+        audioEffectCache.setStyle(0);
+        audioEffectCache.setOutput(0);
+        audioEffectCache.setDevice(Build.MODEL);
+        audioEffectCache.setNickName(getResources().getString(R.string.me));
+        audioEffectCache.setBass(0);
+        audioEffectCache.setTreble(0);
+        audioEffectCache.setVirtualizer(0);
+        audioEffectCache.setReverb(0);
+        audioEffectCache.setChannelBalance(0.0f);
+        audioEffectCache.setBoostLimit(true);
+        audioEffectCache.setEqualizerData(sArr);
+        audioEffectCache.setUpdateTime(System.currentTimeMillis());
+        audioEffectCache.setFilePath(this.mCurrentMediaItem.getLocalDataSource());
         LogUtils.debug("CloudAudioEffectFragment", "saveToLocal " + audioEffectCache);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SAVE_EFFECT, this.mCurrentMediaItem, audioEffectCache, false));
     }
@@ -242,7 +242,7 @@ public class CloudAudioEffectFragment extends BaseFragment {
         }
         this.mMediaTextView.setText(title);
         this.mAauthor.setText(artist);
-        if (Preferences.m2974ad()) {
+        if (Preferences.isCloudAudioEffectEnabled()) {
             this.mAudioStopLayout.setVisibility(View.GONE);
             this.mFrameLayout.setVisibility(View.VISIBLE);
             startRecommandAudioEffectFragment();
@@ -321,7 +321,7 @@ public class CloudAudioEffectFragment extends BaseFragment {
     public void onResume() {
         super.onResume();
         updateAudioEffectInfo();
-        this.mOpenCloudEffectToggleButton.setChecked(Preferences.m2974ad());
+        this.mOpenCloudEffectToggleButton.setChecked(Preferences.isCloudAudioEffectEnabled());
     }
 
     private void updateAuthorText() {
@@ -339,7 +339,7 @@ public class CloudAudioEffectFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void startRecommandAudioEffectFragment() {
-        if (OfflineModeUtils.m8256a()) {
+        if (OfflineModeUtils.isOfflineMode()) {
             this.mAudioWifiTipLayout.setVisibility(View.VISIBLE);
         } else {
             requestAudioEffect();
@@ -374,18 +374,18 @@ public class CloudAudioEffectFragment extends BaseFragment {
     }
 
     private boolean isDefaultAudioEffect(AudioEffectParam audioEffectParam) {
-        short[] bandLevels = new TTEqualizer.Settings(audioEffectParam.m4421g()).getBandLevels();
-        float m4426e = audioEffectParam.m4426e();
-        int m4448a = audioEffectParam.m4448a();
-        int m4439b = audioEffectParam.m4439b();
-        int m4433c = audioEffectParam.m4433c();
-        int m4429d = audioEffectParam.m4429d();
+        short[] bandLevels = new TTEqualizer.Settings(audioEffectParam.getEqualizerText()).getBandLevels();
+        float getChannelBalance = audioEffectParam.getChannelBalance();
+        int getBass = audioEffectParam.getBass();
+        int getTreble = audioEffectParam.getTreble();
+        int getVirtualizer = audioEffectParam.getVirtualizer();
+        int getReverb = audioEffectParam.getReverb();
         for (int length = bandLevels.length - 1; length >= 0; length--) {
             if (bandLevels[length] != 0) {
                 return false;
             }
         }
-        return m4448a == 0 && m4439b == 0 && m4426e == 0.0f && m4433c == 0 && m4429d == 0;
+        return getBass == 0 && getTreble == 0 && getChannelBalance == 0.0f && getVirtualizer == 0 && getReverb == 0;
     }
 
     @Override // android.support.v4.app.Fragment
@@ -409,20 +409,20 @@ public class CloudAudioEffectFragment extends BaseFragment {
     public void updateAudioEffectInfo() {
         Boolean bool;
         if (this.mAttach && getActivity() != null) {
-            if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+            if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
                 this.mHeadPlaystatusView.setBackgroundResource(R.drawable.myeffect_item_hit);
             } else {
                 this.mHeadPlaystatusView.setBackgroundResource(R.drawable.myeffect_pause);
             }
-            boolean m2974ad = Preferences.m2974ad();
+            boolean isCloudAudioEffectEnabled = Preferences.isCloudAudioEffectEnabled();
             if (this.mCurrentMediaItem.isNull()) {
                 showNoMatch(false);
                 return;
             }
-            AudioEffectParam m2457s = SupportFactory.getInstance(BaseApplication.getApplication()).m2457s();
-            if (m2457s != null) {
+            AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
+            if (getAudioEffectParam != null) {
                 Boolean.valueOf(false);
-                switch (m2457s.m4420h()) {
+                switch (getAudioEffectParam.getStyle()) {
                     case 1:
                     case 2:
                     case 3:
@@ -433,9 +433,9 @@ public class CloudAudioEffectFragment extends BaseFragment {
                         bool = false;
                         break;
                 }
-                if (bool.booleanValue() && m2974ad && (m2457s.m4420h() != 3 || !StringUtils.isEmpty(m2457s.m4419i()))) {
-                    if (isDefaultAudioEffect(m2457s)) {
-                        showNoMatch(m2974ad);
+                if (bool.booleanValue() && isCloudAudioEffectEnabled && (getAudioEffectParam.getStyle() != 3 || !StringUtils.isEmpty(getAudioEffectParam.getEffectId()))) {
+                    if (isDefaultAudioEffect(getAudioEffectParam)) {
+                        showNoMatch(isCloudAudioEffectEnabled);
                         return;
                     } else {
                         showMatch();
@@ -443,7 +443,7 @@ public class CloudAudioEffectFragment extends BaseFragment {
                     }
                 }
             }
-            showNoMatch(m2974ad);
+            showNoMatch(isCloudAudioEffectEnabled);
         }
     }
 

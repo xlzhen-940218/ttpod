@@ -14,6 +14,6 @@ public class KtvApi {
 
     /* renamed from: a */
     public static Request<KtvResult> m8123a(String str, Map<String, Object> map) {
-        return new GetMethodRequest(KtvResult.class, str, "bind").m8540a(map);
+        return new GetMethodRequest(KtvResult.class, str, "bind").putParams(map);
     }
 }

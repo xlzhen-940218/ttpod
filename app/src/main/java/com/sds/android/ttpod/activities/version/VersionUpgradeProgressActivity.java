@@ -64,13 +64,13 @@ public class VersionUpgradeProgressActivity extends BaseActivity {
                 case 1:
                 case 2:
                     this.mTotalFileSize = downloadTaskInfo.getFileLength().intValue();
-                    downloadTaskInfo.setDownloadLength(((Integer) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_TASK_DOWNLOADED_LENGTH, downloadTaskInfo), Integer.class)).intValue());
+                    downloadTaskInfo.setDownloadLength(((Integer) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TASK_DOWNLOADED_LENGTH, downloadTaskInfo), Integer.class)).intValue());
                     this.mDownloadedSize = downloadTaskInfo.getDownloadLength();
                     this.mDownloadingProgress.setText(String.format(this.mDownloadInfo, TTTextUtils.readableByte(this.mDownloadedSize), TTTextUtils.readableByte(this.mTotalFileSize)));
                     this.mProgressBar.setProgress(downloadTaskInfo.getDownloadProgress().intValue());
                     return;
                 case 4:
-                    ApkUtils.m8311a(BaseApplication.getApplication(), downloadTaskInfo.getSavePath());
+                    ApkUtils.installApk(BaseApplication.getApplication(), downloadTaskInfo.getSavePath());
                     break;
             }
             finish();

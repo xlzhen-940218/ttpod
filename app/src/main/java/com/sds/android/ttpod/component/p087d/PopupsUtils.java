@@ -286,17 +286,17 @@ public class PopupsUtils {
         }
         final ListDialog listDialog = new ListDialog(context, new ActionItem[]{new ActionItem(0, 0, (int) R.string.ringtone_phone), new ActionItem(1, 0, (int) R.string.ringtone_notice), new ActionItem(2, 0, (int) R.string.ringtone_all)}, (BaseDialog.OnClickListener<? extends ListDialog>) null, (BaseDialog.OnClickListener<? extends ListDialog>) null);
         listDialog.setTitle(context.getString(R.string.set_ringtone_title));
-        listDialog.m7254b(R.string.cancel, null);
+        listDialog.setMiddleButton(R.string.cancel, null);
         listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.component.d.d.16
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
             public void mo5409a(final ActionItem actionItem, int i) {
-                TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<Object, Integer>(null) { // from class: com.sds.android.ttpod.component.d.d.16.1
+                TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Object, Integer>(null) { // from class: com.sds.android.ttpod.component.d.d.16.1
                     /* JADX INFO: Access modifiers changed from: protected */
                     @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                     /* renamed from: c */
                     public Integer inBackground(Object obj) {
-                        int m8247a;
+                        int setRingtone;
                         String localDataSource = mediaItem.getLocalDataSource();
                         if (localDataSource == null) {
                             return 2;
@@ -304,20 +304,20 @@ public class PopupsUtils {
                         switch (actionItem.m7005e()) {
                             case 0:
                                 //LocalStatistic.m5140aN();
-                                m8247a = RingtoneUtils.m8247a(context, localDataSource, 1);
+                                setRingtone = RingtoneUtils.setRingtone(context, localDataSource, 1);
                                 break;
                             case 1:
                                 //LocalStatistic.m5139aO();
-                                m8247a = RingtoneUtils.m8247a(context, localDataSource, 2);
+                                setRingtone = RingtoneUtils.setRingtone(context, localDataSource, 2);
                                 break;
                             default:
                                 //LocalStatistic.m5138aP();
-                                m8247a = RingtoneUtils.m8247a(context, localDataSource, 1);
-                                RingtoneUtils.m8247a(context, localDataSource, 2);
-                                RingtoneUtils.m8247a(context, localDataSource, 4);
+                                setRingtone = RingtoneUtils.setRingtone(context, localDataSource, 1);
+                                RingtoneUtils.setRingtone(context, localDataSource, 2);
+                                RingtoneUtils.setRingtone(context, localDataSource, 4);
                                 break;
                         }
-                        return Integer.valueOf(m8247a);
+                        return Integer.valueOf(setRingtone);
                     }
 
                     /* JADX INFO: Access modifiers changed from: protected */
@@ -431,7 +431,7 @@ public class PopupsUtils {
         if (context != null) {
             EditTextDialog.C1144a[] c1144aArr = new EditTextDialog.C1144a[1];
             if (StringUtils.isEmpty(str)) {
-                str = GroupItemUtils.m8269a();
+                str = GroupItemUtils.generatePlaylistName();
             }
             c1144aArr[0] = new EditTextDialog.C1144a(0, "", str, context.getString(R.string.input_playlist_name_hint));
             EditTextDialog editTextDialog = new EditTextDialog(context, c1144aArr, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.component.d.d.19
@@ -439,11 +439,11 @@ public class PopupsUtils {
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog2) {
                     try {
-                        if (GroupItemUtils.m8268a(editTextDialog2.m6902c(0).m6896d().toString())) {
-                            editTextDialog2.m7242f(false);
+                        if (GroupItemUtils.isPlaylistNameExists(editTextDialog2.m6902c(0).m6896d().toString())) {
+                            editTextDialog2.setAutoDismiss(false);
                             PopupsUtils.m6760a((int) R.string.playlist_name_existed);
                         } else {
-                            editTextDialog2.m7242f(true);
+                            editTextDialog2.setAutoDismiss(true);
                            onClickListener.onClick(editTextDialog2);
                         }
                     } catch (Exception e) {
@@ -467,7 +467,7 @@ public class PopupsUtils {
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_CLEAR_CACHE_CLEAR, SPage.PAGE_NONE);
                     //LocalStatistic.m5089q();
                     PopupsUtils.m6744a(context, (int) R.string.cleaning_cache, false, false);
-                    TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<List<CheckableActionItem>, Boolean>(m6813e) { // from class: com.sds.android.ttpod.component.d.d.20.1
+                    TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<List<CheckableActionItem>, Boolean>(m6813e) { // from class: com.sds.android.ttpod.component.d.d.20.1
                         /* JADX INFO: Access modifiers changed from: protected */
                         @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                         /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -524,7 +524,7 @@ public class PopupsUtils {
     /* renamed from: a */
     public static void shareMediaItem(Activity activity, MediaItem mediaItem) {
         if (activity != null) {
-            m6752a(activity, (Serializable) ShareInfoConvertUtils.m8236a(mediaItem, ""));
+            m6752a(activity, (Serializable) ShareInfoConvertUtils.fromMediaItem(mediaItem, ""));
         }
     }
 
@@ -553,7 +553,7 @@ public class PopupsUtils {
     /* renamed from: a */
     public static void m6754a(Activity activity, MediaItem mediaItem, Bitmap bitmap) {
         if (activity != null) {
-            m6752a(activity, (Serializable) ShareInfoConvertUtils.m8237a(mediaItem, bitmap));
+            m6752a(activity, (Serializable) ShareInfoConvertUtils.fromMediaItem(mediaItem, bitmap));
         }
     }
 
@@ -570,18 +570,18 @@ public class PopupsUtils {
     /* renamed from: b */
     public static void m6713b(final Context context, final BaseDialog.OnClickListener<EditTextDialog> onClickListener) {
         if (context != null) {
-            EditTextDialog editTextDialog = new EditTextDialog(context, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, "", "" + Preferences.m2846p(), context.getString(R.string.input_wait_sleep_time), 2, 17, 4)}, R.string.start, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.component.d.d.21
+            EditTextDialog editTextDialog = new EditTextDialog(context, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, "", "" + Preferences.getSleepDelayTime(), context.getString(R.string.input_wait_sleep_time), 2, 17, 4)}, R.string.start, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.component.d.d.21
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog2) {
                     try {
                         String obj = editTextDialog2.m6902c(1).m6896d().toString();
                         Integer valueOf = Integer.valueOf(StringUtils.isEmpty(obj) ? 0 : Integer.parseInt(obj));
-                        editTextDialog2.m7242f(true);
+                        editTextDialog2.setAutoDismiss(true);
                         if (valueOf.intValue() <= 0) {
                             PopupsUtils.m6721a(context.getString(R.string.input_invalid_args));
-                            editTextDialog2.m7242f(false);
-                        } else if (ErrCode.ErrNone != ((ErrCode) CommandCenter.getInstance().m4602a(new Command(CommandID.START_SLEEP_MODE, valueOf), ErrCode.class))) {
+                            editTextDialog2.setAutoDismiss(false);
+                        } else if (ErrCode.ErrNone != ((ErrCode) CommandCenter.getInstance().syncExecute(new Command(CommandID.START_SLEEP_MODE, valueOf), ErrCode.class))) {
                             PopupsUtils.m6721a(context.getString(R.string.input_invalid_args));
                         } else {
                             //LocalStatistic.m5155a(valueOf.intValue());
@@ -638,7 +638,7 @@ public class PopupsUtils {
                         case 3:
                             //LocalStatistic.m5142aL();
                             //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_MENU_MORE_SEND.getValue(), SPage.PAGE_PLAYER_MENU_MORE.getValue(), SPage.PAGE_NONE.getValue()).post();
-                            BlueToothUtils.m8308a(activity, new File[]{new File(mediaItem.getLocalDataSource())});
+                            BlueToothUtils.sendFiles(activity, new File[]{new File(mediaItem.getLocalDataSource())});
                             return;
                         case 4:
                             //LocalStatistic.m5137aQ();
@@ -652,7 +652,7 @@ public class PopupsUtils {
             };
             listDialog.setTitle(R.string.more);
             listDialog.m6844a(interfaceC1135b3);
-            listDialog.m7254b(R.string.cancel, new BaseDialog.OnClickListener<ListDialog>() { // from class: com.sds.android.ttpod.component.d.d.3
+            listDialog.setMiddleButton(R.string.cancel, new BaseDialog.OnClickListener<ListDialog>() { // from class: com.sds.android.ttpod.component.d.d.3
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(ListDialog listDialog2) {
@@ -709,7 +709,7 @@ public class PopupsUtils {
                     }
                 }
             };
-            listDialog.m7251b(true);
+            listDialog.setFooterVisible(true);
             listDialog.setTitle(R.string.more);
             //LocalStatistic.m5147aG();
             listDialog.m6844a(interfaceC1135b);
@@ -740,7 +740,7 @@ public class PopupsUtils {
                 int intValue = ((Number) actionItem.m7004f()).intValue();
                 if (intValue <= 0) {
                     PopupsUtils.m6713b(context, (BaseDialog.OnClickListener<EditTextDialog>) null);
-                } else if (ErrCode.ErrNone != ((ErrCode) CommandCenter.getInstance().m4602a(new Command(CommandID.START_SLEEP_MODE, Integer.valueOf(intValue)), ErrCode.class))) {
+                } else if (ErrCode.ErrNone != ((ErrCode) CommandCenter.getInstance().syncExecute(new Command(CommandID.START_SLEEP_MODE, Integer.valueOf(intValue)), ErrCode.class))) {
                     PopupsUtils.m6721a(context.getString(R.string.input_invalid_args));
                 } else {
                     //LocalStatistic.m5155a(intValue);
@@ -749,7 +749,7 @@ public class PopupsUtils {
                 }
             }
         });
-        listDialog.m7254b(R.string.cancel, null);
+        listDialog.setMiddleButton(R.string.cancel, null);
         listDialog.show();
     }
 
@@ -816,7 +816,7 @@ public class PopupsUtils {
                     break;
                 case 1:
                     //LocalStatistic.m5142aL();
-                    BlueToothUtils.m8308a(this.activity, new File[]{new File(this.mediaItem.getLocalDataSource())});
+                    BlueToothUtils.sendFiles(this.activity, new File[]{new File(this.mediaItem.getLocalDataSource())});
 
                     break;
                 case 2:
@@ -826,7 +826,7 @@ public class PopupsUtils {
                     break;
                 case 3:
                     this.mediaItem.setFav(false);
-                    FavoriteUtils.m8282b(this.mediaItem, false);
+                    FavoriteUtils.removeFavorite(this.mediaItem, false);
                     break;
                 case 4:
                     if (this.fragment != null && (this.fragment instanceof FavoriteSubMediaListFragment.FavoriteSongFragment)) {
@@ -835,7 +835,7 @@ public class PopupsUtils {
                     }
                     break;
                 case 5:
-                    PopupsUtils.m6729a(this.activity, Cache.getInstance().m3155k(), this.mediaItem, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
+                    PopupsUtils.m6729a(this.activity, Cache.getInstance().getCustomGroupItems(), this.mediaItem, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
                     break;
                 case 6:
                     PopupsUtils.m6740a((Context) this.activity, this.mediaItem);
@@ -889,8 +889,8 @@ public class PopupsUtils {
         if (!mediaItem.isOnline()) {
             arrayList.add(mediaItem);
         } else if (mediaItem.getLocalDataSource() != null) {
-            MediaItem m4712a = MediaItemUtils.m4712a(mediaItem.getLocalDataSource());
-            if (m4712a != null && (queryMediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, m4712a.getID())) != null) {
+            MediaItem fromLocalFile = MediaItemUtils.fromLocalFile(mediaItem.getLocalDataSource());
+            if (fromLocalFile != null && (queryMediaItem = MediaStorage.queryMediaItem(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, fromLocalFile.getID())) != null) {
                 arrayList.add(queryMediaItem);
             } else {
                 return;
@@ -915,7 +915,7 @@ public class PopupsUtils {
             }
             final ListDialog listDialog = new ListDialog(context, actionItemArr, (int) R.string.cancel, (BaseDialog.OnClickListener<? extends ListDialog>) null);
             listDialog.setTitle(R.string.dialog_add_to_group_title);
-            listDialog.m7262a(R.string.create_playlist_add, new BaseDialog.OnClickListener<ListDialog>() { // from class: com.sds.android.ttpod.component.d.d.7
+            listDialog.setHeaderButton(R.string.create_playlist_add, new BaseDialog.OnClickListener<ListDialog>() { // from class: com.sds.android.ttpod.component.d.d.7
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(ListDialog listDialog2) {
@@ -925,7 +925,7 @@ public class PopupsUtils {
                         /* renamed from: a  reason: avoid collision after fix types in other method */
                         public void onClick(EditTextDialog editTextDialog) {
                             String obj = editTextDialog.m6902c(0).m6896d().toString();
-                            CommandCenter.getInstance().execute(new Command(CommandID.ADD_MEDIA_ITEM_LIST, (String) CommandCenter.getInstance().m4602a(new Command(CommandID.ADD_GROUP, obj), String.class), collection));
+                            CommandCenter.getInstance().execute(new Command(CommandID.ADD_MEDIA_ITEM_LIST, (String) CommandCenter.getInstance().syncExecute(new Command(CommandID.ADD_GROUP, obj), String.class), collection));
                             PopupsUtils.m6721a(context.getString(R.string.add_to_group_success, obj));
                             if (onClickListener != null) {
                                 onClickListener.onClick(editTextDialog);
@@ -996,8 +996,8 @@ public class PopupsUtils {
     public static void m6730a(Context context, final Collection<MediaItem> collection, final String str, final BaseDialog.OnClickListener<MoreOptionalDialog> onClickListener) {
         String string;
         if (context != null) {
-            DebugUtils.m8424a((Collection) collection, "mediaItems");
-            DebugUtils.m8426a(str, "groupID");
+            DebugUtils.assertNotEmpty((Collection) collection, "mediaItems");
+            DebugUtils.assertNotNull(str, "groupID");
             MediaItem next = collection.iterator().next();
             if (TTTextUtils.isValidateMediaString(next.getArtist())) {
                 string = context.getString(R.string.media_delete_multi_with_artist, next.getArtist(), next.getTitle(), Integer.valueOf(collection.size()));
@@ -1041,7 +1041,7 @@ public class PopupsUtils {
     /* renamed from: a */
     public static void m6750a(Activity activity, final String str, final ActionItem.InterfaceC1135b interfaceC1135b) {
         if (activity != null) {
-            m6735a(activity, activity.getString(R.string.media_order_title), new CheckableActionItem[]{new CheckableActionItem(7, R.string.order_as_title), new CheckableActionItem(8, R.string.order_as_artist), new CheckableActionItem(9, R.string.order_as_album), new CheckableActionItem(13, R.string.order_as_genre), new CheckableActionItem(11, R.string.order_as_file_name), new CheckableActionItem(MediaStorage.GROUP_ID_EFFECT_LOCAL.equals(str) || str.startsWith(MediaStorage.GROUP_ID_EFFECT_ONLINE) || MediaStorage.GROUP_ID_FAV.equals(str) ? 14 : 10, R.string.order_as_add_time)}, f4021e.get(Preferences.m2860l(str).hashCode()), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.component.d.d.11
+            m6735a(activity, activity.getString(R.string.media_order_title), new CheckableActionItem[]{new CheckableActionItem(7, R.string.order_as_title), new CheckableActionItem(8, R.string.order_as_artist), new CheckableActionItem(9, R.string.order_as_album), new CheckableActionItem(13, R.string.order_as_genre), new CheckableActionItem(11, R.string.order_as_file_name), new CheckableActionItem(MediaStorage.GROUP_ID_EFFECT_LOCAL.equals(str) || str.startsWith(MediaStorage.GROUP_ID_EFFECT_ONLINE) || MediaStorage.GROUP_ID_FAV.equals(str) ? 14 : 10, R.string.order_as_add_time)}, f4021e.get(Preferences.getSortOrderPrefix(str).hashCode()), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.component.d.d.11
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
                 public void mo5409a(ActionItem actionItem, int i) {
@@ -1056,7 +1056,7 @@ public class PopupsUtils {
 
     /* renamed from: a */
     public static void m6720a(String str, int i) {
-        Preferences.m2860l(str);
+        Preferences.getSortOrderPrefix(str);
         String str2 = null;
         switch (i) {
             case 7:
@@ -1081,14 +1081,14 @@ public class PopupsUtils {
                 str2 = MediaStorage.MEDIA_ORDER_BY_ADD_CUSTOM_GROUP_TIME_DESC;
                 break;
         }
-        Preferences.m3010a(str, str2);
+        Preferences.setSortOrderPrefix(str, str2);
     }
 
     /* renamed from: a */
     public static void m6742a(Context context, View view, final IEditAble.EditRequestListener editRequestListener) {
         if (context != null && view != null) {
-            DebugUtils.m8422b(popupWindow, "mEditPanel");
-            DebugUtils.m8426a(editRequestListener, "editRequestListener");
+            DebugUtils.assertNull(popupWindow, "mEditPanel");
+            DebugUtils.assertNotNull(editRequestListener, "editRequestListener");
             View listMediaEditFooterView = View.inflate(context, R.layout.list_media_edit_footer, null);
             listMediaEditFooterView.setClickable(true);
             View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.d.13
@@ -1128,9 +1128,9 @@ public class PopupsUtils {
                     interfaceC1333a.onRemoveRequested();
                 }
             });
-            ThemeManager.m3269a(listThemeEditFooterView, ThemeElement.SUB_BAR_BACKGROUND);
-            ThemeManager.m3269a(listThemeEditFooterView.findViewById(R.id.delete_textView), ThemeElement.SUB_BAR_TEXT);
-            ThemeUtils.m8173a((IconTextView) listThemeEditFooterView.findViewById(R.id.delete_iconTextView), ThemeElement.SUB_BAR_TEXT);
+            ThemeManager.applyTheme(listThemeEditFooterView, ThemeElement.SUB_BAR_BACKGROUND);
+            ThemeManager.applyTheme(listThemeEditFooterView.findViewById(R.id.delete_textView), ThemeElement.SUB_BAR_TEXT);
+            ThemeUtils.applyIconTextColor((IconTextView) listThemeEditFooterView.findViewById(R.id.delete_iconTextView), ThemeElement.SUB_BAR_TEXT);
             popupWindow = new PopupWindow(listThemeEditFooterView, view.getWidth(), context.getResources().getDimensionPixelSize(R.dimen.playcontrol_bar_height), false);
             popupWindow.update();
             popupWindow.showAtLocation(view, 80, 0, 0);

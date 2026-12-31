@@ -95,17 +95,17 @@ public abstract class FindSongGridSectionListAdapter<D> extends SectionListAdapt
     protected View getSubConvertView(ViewGroup viewGroup) {
         View inflate = this.layoutInflater.inflate(R.layout.findsong_grid_section_subitem_view, viewGroup, false);
         GridListAdapter.GridViewHolder c0966a = new GridListAdapter.GridViewHolder(inflate.findViewById(R.id.song_item1));
-        ThemeUtils.m8178a(c0966a.getMask(), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
+        ThemeUtils.bindViewWithFallback(c0966a.getMask(), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
         GridListAdapter.GridViewHolder c0966a2 = new GridListAdapter.GridViewHolder(inflate.findViewById(R.id.song_item2));
         inflate.setTag(new GridListAdapter.GridViewHolder[]{c0966a, c0966a2});
-        ThemeUtils.m8178a(c0966a2.getMask(), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
+        ThemeUtils.bindViewWithFallback(c0966a2.getMask(), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
         return inflate;
     }
 
     /* renamed from: a */
     private void m7625a(GridListAdapter.GridViewHolder c0966a) {
-        ThemeUtils.m8178a(c0966a.getName(), ThemeElement.TILE_TEXT, ThemeElement.HOME_TEXT);
-        ThemeUtils.m8178a(c0966a.getNumber(), ThemeElement.TILE_SUB_TEXT, ThemeElement.HOME_SUB_TEXT);
+        ThemeUtils.bindViewWithFallback(c0966a.getName(), ThemeElement.TILE_TEXT, ThemeElement.HOME_TEXT);
+        ThemeUtils.bindViewWithFallback(c0966a.getNumber(), ThemeElement.TILE_SUB_TEXT, ThemeElement.HOME_SUB_TEXT);
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
@@ -114,8 +114,8 @@ public abstract class FindSongGridSectionListAdapter<D> extends SectionListAdapt
         C0963a mo5517c = mo5517c(i);
         TextView textView = (TextView) view.findViewById(R.id.find_song_section_title);
         textView.setText(mo5517c.m7617c());
-        ThemeManager.m3269a(textView, ThemeElement.SUB_BAR_TEXT);
-        ThemeManager.m3269a(textView, ThemeElement.TILE_MASK);
+        ThemeManager.applyTheme(textView, ThemeElement.SUB_BAR_TEXT);
+        ThemeManager.applyTheme(textView, ThemeElement.TILE_MASK);
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter

@@ -74,7 +74,7 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
         public void handleMessage(Message message) {
             if (message.what == 1) {
                 if (SoundSearchResultActivity.this.mLyricView != null) {
-                    SoundSearchResultActivity.this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+                    SoundSearchResultActivity.this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
                     if (message.arg1 == 1) {
                         SoundSearchResultActivity.this.refreshLyric(1);
                     }
@@ -92,15 +92,15 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
                 new DownloadMenuHandler(SoundSearchResultActivity.this).m6927a(SoundSearchResultActivity.this.mMediaItem, "search");
             } else if (id == R.id.imageview_soundsearch_play) {
                 if (Cache.getInstance().getCurrentPlayMediaItem().getID().equals(SoundSearchResultActivity.this.mMediaItem.getID())) {
-                    if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED) {
+                    if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED) {
                         CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
-                    } else if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+                    } else if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
                         CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
                     }
                 } else {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(SoundSearchResultActivity.this.mMediaItem);
-                    Preferences.m3063I(false);
+                    Preferences.setNeedResumePlayStatusFromSoundSeach(false);
                     CommandCenter.getInstance().execute(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP, arrayList));
                     CommandCenter.getInstance().execute(new Command(CommandID.PLAY_GROUP, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, SoundSearchResultActivity.this.mMediaItem));
                 }
@@ -109,18 +109,18 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
                 PopupsUtils.shareMediaItem((Activity) SoundSearchResultActivity.this, SoundSearchResultActivity.this.mMediaItem);
             } else if (id == R.id.imageview_soundsearch_favorite) {
                 Boolean valueOf = Boolean.valueOf(!((Boolean) SoundSearchResultActivity.this.mImageViewAddFavor.getTag()).booleanValue());
-                if (Preferences.m2954aq() == null) {
+                if (Preferences.getUserInfo() == null) {
                     SoundSearchResultActivity.this.mImageViewAddFavor.setTag(false);
-                    EntryUtils.m8297a(true);
+                    EntryUtils.launchLogin(true);
                     return;
                 }
                 SoundSearchResultActivity.this.mMediaItem.setFav(valueOf.booleanValue());
                 SoundSearchResultActivity.this.mImageViewAddFavor.setTag(valueOf);
                 SoundSearchResultActivity.this.mImageViewAddFavor.setImageResource(valueOf.booleanValue() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
                 if (valueOf.booleanValue()) {
-                    FavoriteUtils.m8283a(SoundSearchResultActivity.this.mMediaItem, true);
+                    FavoriteUtils.addFavorite(SoundSearchResultActivity.this.mMediaItem, true);
                 } else {
-                    FavoriteUtils.m8282b(SoundSearchResultActivity.this.mMediaItem, false);
+                    FavoriteUtils.removeFavorite(SoundSearchResultActivity.this.mMediaItem, false);
                 }
             }
         }
@@ -156,7 +156,7 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
         super.onDestroy();
-        Cache.getInstance().m3149o();
+        Cache.getInstance().removeArtistBitmapPath();
         this.mHandler.removeCallbacksAndMessages(null);
     }
 
@@ -216,7 +216,7 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
     }
 
     private void initFav() {
-        this.mMediaItem.setFav(MediaItemUtils.m4715a(this.mMediaItem));
+        this.mMediaItem.setFav(MediaItemUtils.isFavorite(this.mMediaItem));
         this.mImageViewAddFavor.setTag(Boolean.valueOf(this.mMediaItem.getFav()));
         this.mImageViewAddFavor.setImageResource(this.mMediaItem.getFav() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
     }

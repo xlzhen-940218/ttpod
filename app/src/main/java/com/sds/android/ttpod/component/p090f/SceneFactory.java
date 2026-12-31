@@ -18,7 +18,7 @@ public class SceneFactory {
     public static GLSurfaceView.Renderer m6632a(Context context, SkinCache skinCache) {
         SnowSceneRenderer snowSceneRenderer = null;
         if (skinCache != null) {
-            skinCache.m3581g();
+            skinCache.isValidSkin();
             try {
                 byte[] sceneData = skinCache.loadTskResource("/scene.xml");
                 if (sceneData != null && sceneData.length > 0) {

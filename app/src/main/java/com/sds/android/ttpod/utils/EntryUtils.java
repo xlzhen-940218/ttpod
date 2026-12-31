@@ -42,13 +42,13 @@ import com.sds.android.ttpod.media.audiofx.EffectDetect;
 /* loaded from: classes.dex */
 public final class EntryUtils {
     /* renamed from: a */
-    public static void m8298a(BaseActivity baseActivity) {
+    public static void launchRecommendWeb(BaseActivity baseActivity) {
         baseActivity.launchFragment(new RecommendWebFragment());
         //LocalStatistic.m5110aw();
     }
 
     /* renamed from: a */
-    public static void m8300a(Context context) {
+    public static void launchTTPodFm(Context context) {
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_FM.getValue(), SPage.PAGE_GLOBAL_MENU.getValue(), SPage.PAGE_TTPOD_FM.getValue()).append("url", "http://fm.ttpod.com/mindex.html").post();
         Intent intent = new Intent(context, WebActivity.class);
         intent.setData(Uri.parse("http://fm.ttpod.com/mindex.html"));
@@ -59,24 +59,24 @@ public final class EntryUtils {
     }
 
     /* renamed from: b */
-    public static void m8294b(Context context) {
+    public static void launchKtv(Context context) {
         context.startActivity(new Intent(context, KtvActivity.class));
     }
 
     /* renamed from: c */
-    public static void m8292c(Context context) {
+    public static void launchSettings(Context context) {
         context.startActivity(new Intent(context, SettingEntryActivity.class));
         //LocalStatistic.m5169N();
     }
 
     /* renamed from: d */
-    public static void m8291d(Context context) {
+    public static void launchSoundSearch(Context context) {
         //SearchStatistic.m4925n();
         context.startActivity(new Intent(context, SoundSearchActivity.class));
     }
 
     /* renamed from: e */
-    public static void m8290e(Context context) {
+    public static void launchThemeManagement(Context context) {
         context.startActivity(new Intent(context, ThemeManagementActivity.class));
         //ThemeStatistic.m4886g("setting");
         //LocalStatistic.m5172K();
@@ -84,11 +84,11 @@ public final class EntryUtils {
     }
 
     /* renamed from: a */
-    public static void m8302a(Activity activity) {
-        Preferences.m3037V(false);
+    public static void launchAudioEffect(Activity activity) {
+        Preferences.setShowEffectHighlight(false);
         if (EffectDetect.usingAudioPlus()) {
             try {
-                activity.startActivityForResult(new Intent("android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL").putExtra("android.media.extra.AUDIO_SESSION", Preferences.m2981aZ()).addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION), 1);
+                activity.startActivityForResult(new Intent("android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL").putExtra("android.media.extra.AUDIO_SESSION", Preferences.getAudioSessionId()).addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION), 1);
             } catch (Exception e) {
                 activity.startActivity(new Intent(activity, AudioEffectFragmentActivity.class));
                 e.printStackTrace();
@@ -100,18 +100,18 @@ public final class EntryUtils {
     }
 
     /* renamed from: a */
-    public static void m8303a() {
+    public static void switchPlayMode() {
         CommandCenter.getInstance().execute(new Command(CommandID.SWITCH_PLAY_MODE, new Object[0]));
         //LocalStatistic.m5174I();
     }
 
     /* renamed from: a */
-    public static void m8301a(Activity activity, int i) {
+    public static void launchWifiMediaScan(Activity activity, int i) {
         activity.startActivityForResult(new Intent(activity, MediaScanWifiActivity.class), i);
     }
 
     /* renamed from: a */
-    public static void m8299a(Context context, String str) {
+    public static void launchApShare(Context context, String str) {
         Intent intent = new Intent(context, ApShareEntryActivity.class);
         if (!StringUtils.isEmpty(str)) {
             intent.putExtra("key_media_id", str);
@@ -121,26 +121,26 @@ public final class EntryUtils {
     }
 
     /* renamed from: f */
-    public static void m8289f(Context context) {
+    public static void launchMediaScan(Context context) {
         context.startActivity(new Intent(context, MediaScanActivity.class));
     }
 
     /* renamed from: g */
-    public static void m8288g(Context context) {
+    public static void launchUserInfo(Context context) {
         context.startActivity(new Intent(context, UserInfoActivity.class));
     }
 
     /* renamed from: b */
-    public static void m8295b(Activity activity) {
+    public static void launchUnicomFlowDetail(Activity activity) {
         Class cls = null;
-        Preferences.m2977ab(false);
-        int m3138z = Cache.getInstance().m3138z();
-        int m3139y = Cache.getInstance().m3139y();
-        if (UnicomFlowStatus.UNSUBSCRIBE.ordinal() == m3138z) {
+        Preferences.setShowUnicomFlowHighlight(false);
+        int getUnicomFlowOpen = Cache.getInstance().getUnicomFlowOpen();
+        int getUnicomFlowTrial = Cache.getInstance().getUnicomFlowTrial();
+        if (UnicomFlowStatus.UNSUBSCRIBE.ordinal() == getUnicomFlowOpen) {
             //cls = UnsubscribeDetailActivity.class;
-        } else if (UnicomFlowStatus.OPEN.ordinal() == m3138z) {
+        } else if (UnicomFlowStatus.OPEN.ordinal() == getUnicomFlowOpen) {
             //cls = OpenDetailActivity.class;
-        } else if (FlowTrialStatus.TRIAL.ordinal() == m3139y) {
+        } else if (FlowTrialStatus.TRIAL.ordinal() == getUnicomFlowTrial) {
             //cls = TrialDetailActivity.class;
         } else {
             //cls = OrderFlowDetailActivity.class;
@@ -149,9 +149,9 @@ public final class EntryUtils {
     }
 
     /* renamed from: c */
-    public static void m8293c(Activity activity) {
-        if (UnicomFlowUtil.m3946f()) {
-            m8295b(activity);
+    public static void launchUnicomFlow(Activity activity) {
+        if (UnicomFlowUtil.isUnicomSimCard()) {
+            launchUnicomFlowDetail(activity);
             //new SUserEvent("PAGE_CLICK", 1137, 700).post();
             return;
         }
@@ -160,8 +160,8 @@ public final class EntryUtils {
     }
 
     /* renamed from: h */
-    public static void m8287h(Context context) {
-        if (((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
+    public static void toggleSleepMode(Context context) {
+        if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
             CommandCenter.getInstance().execute(new Command(CommandID.STOP_SLEEP_MODE, new Object[0]));
             //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_CANCEL_SLEEP, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_NONE);
             PopupsUtils.m6721a(context.getString(R.string.cancel_sleep_mode));
@@ -171,26 +171,26 @@ public final class EntryUtils {
     }
 
     /* renamed from: b */
-    public static void m8296b() {
+    public static void exitApp() {
         //LocalStatistic.m5167P();
         ActivityManager.getInstance().stopAllActivity();
         CommandCenter.getInstance().execute(new Command(CommandID.EXIT, new Object[0]));
     }
 
     /* renamed from: i */
-    public static void m8286i(Context context) {
+    public static void launchBackgroundManagement(Context context) {
         context.startActivity(new Intent(context, BackgroundManagementActivity.class));
         //ThemeStatistic.m4885h();
     }
 
     /* renamed from: j */
-    public static void m8285j(Context context) {
+    public static void launchBackgroundManagementForSkin(Context context) {
         context.startActivity(new Intent(context, BackgroundManagementActivity.class));
         //ThemeStatistic.m4885h();
     }
 
     /* renamed from: a */
-    public static void m8297a(boolean z) {
+    public static void launchLogin(boolean z) {
         if (z) {
             PopupsUtils.m6760a((int) R.string.retry_after_login_tip);
         }

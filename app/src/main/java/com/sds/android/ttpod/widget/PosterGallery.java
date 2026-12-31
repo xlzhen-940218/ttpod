@@ -20,7 +20,7 @@ import com.sds.android.ttpod.utils.FindSongConfig;
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */
-public class PosterGallery extends RelativeLayout implements ThemeManager.InterfaceC2019b {
+public class PosterGallery extends RelativeLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private ScrollableViewGroup f7850a;
@@ -119,7 +119,7 @@ public class PosterGallery extends RelativeLayout implements ThemeManager.Interf
         layoutParams.setMargins(0, 0, 0, DisplayUtils.dp2px(12));
         imageView.setLayoutParams(layoutParams);
         try {
-            imageView.setBackgroundResource(FindSongConfig.C0628c.m8272a(recommendData.getTag()));
+            imageView.setBackgroundResource(FindSongConfig.TagDrawableConfig.getTagDrawableResId(recommendData.getTag()));
         } catch (OutOfMemoryError e) {
             e.printStackTrace();
         }
@@ -136,7 +136,7 @@ public class PosterGallery extends RelativeLayout implements ThemeManager.Interf
         this.f7852c = interfaceC2222a;
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
     }
 }

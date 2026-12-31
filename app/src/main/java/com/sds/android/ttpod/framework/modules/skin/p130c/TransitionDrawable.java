@@ -93,7 +93,7 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
 
     /* renamed from: a */
     public void setDrawable(Drawable drawable) {
-        if (!m3706c()) {
+        if (!hasNextDrawable()) {
             setDrawableByLayerId(1, drawable);
             startTransition(1000);
         }
@@ -104,20 +104,20 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
     }
 
     /* renamed from: b */
-    public void m3707b(Drawable drawable) {
+    public void setNextDrawable(Drawable drawable) {
         resetTransition();
-        m3712a();
+        clearNextDrawable();
         setDrawableByLayerId(0, drawable);
         setDrawableByLayerId(1, drawable);
     }
 
     /* renamed from: a */
-    public void m3712a() {
+    public void clearNextDrawable() {
         this.f6556k = null;
     }
 
     /* renamed from: c */
-    private boolean m3706c() {
+    private boolean hasNextDrawable() {
         return this.f6556k != null;
     }
 
@@ -164,7 +164,7 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
                 drawable = drawable2;
             }
             drawable.draw(canvas);
-            if (m3706c()) {
+            if (hasNextDrawable()) {
                 if (drawable != this.f6556k) {
                     Drawable drawable4 = this.f6556k;
                     this.f6556k = null;

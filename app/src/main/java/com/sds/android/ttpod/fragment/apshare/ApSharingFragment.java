@@ -164,7 +164,7 @@ public class ApSharingFragment extends ApShareBaseFragment implements ApSharingA
                 ApSharingFragment.this.finishConnections((ClientModel) actionItem2.m7004f());
             }
         }, null, null);
-        actionListDialog.m7254b(R.string.cancel, null);
+        actionListDialog.setMiddleButton(R.string.cancel, null);
         actionListDialog.setTitle(R.string.share_dlg_connected_device);
         actionListDialog.show();
     }

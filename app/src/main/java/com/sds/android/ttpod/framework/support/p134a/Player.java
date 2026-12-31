@@ -42,7 +42,7 @@ import java.io.File;
 
 /* renamed from: com.sds.android.ttpod.framework.support.a.f */
 /* loaded from: classes.dex */
-public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScreenMonitor.InterfaceC2082a, CallMonitor.InterfaceC2086a {
+public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, LockScreenMonitor.OnLockScreenListener, CallMonitor.OnCallStateListener {
 
     /* renamed from: e */
     private static final String CACHE_MEDIA_PATH = TTPodConfig.getCacheMediaPath();
@@ -51,13 +51,13 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     private static Player instance = null;
 
     /* renamed from: a */
-    private InterfaceC2055b f7088a;
+    private OnMediaItemChangedListener mediaItemChangedListener;
 
     /* renamed from: b */
-    private InterfaceC2056c f7089b;
+    private OnPlayStatusChangedListener playStatusChangedListener;
 
     /* renamed from: c */
-    private InterfaceC2054a f7090c;
+    private OnPlayerTrafficListener trafficListener;
 
     /* renamed from: d */
     private long currentTimeMillis;
@@ -87,57 +87,57 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     private AudioEffectLoader audioEffectLoader;
 
     /* renamed from: q */
-    private int f7103q;
+    private int retryCount;
 
     /* renamed from: r */
-    private int f7104r;
+    private int audioSessionId;
 
     /* renamed from: f */
-    private String f7092f = null;
+    private String onlineMediaUrl = null;
 
     /* renamed from: g */
-    private String f7093g = null;
+    private String cacheDirPath = null;
 
     /* renamed from: h */
     private String cacheMediaPath = "";
 
     /* renamed from: t */
-    private boolean f7105t = false;
+    private boolean hasAudioFocus = false;
 
     /* renamed from: u */
-    private boolean f7106u = false;
+    private boolean isPausedByCall = false;
 
     /* renamed from: v */
     private Context context = null;
 
     /* renamed from: w */
-    private MediaPlayerProxy.InterfaceC2042a f7108w = new MediaPlayerProxy.InterfaceC2042a() { // from class: com.sds.android.ttpod.framework.support.a.f.2
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2042a
+    private MediaPlayerProxy.OnTrafficListener f7108w = new MediaPlayerProxy.OnTrafficListener() { // from class: com.sds.android.ttpod.framework.support.a.f.2
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnTrafficListener
         /* renamed from: a */
-        public void mo2577a(long j) {
-            if (Player.this.f7090c != null) {
-                Player.this.f7090c.mo2560a(j);
+        public void onTrafficUpdated(long j) {
+            if (Player.this.trafficListener != null) {
+                Player.this.trafficListener.onPlayerTrafficUpdated(j);
             }
         }
     };
 
     /* renamed from: x */
-    private MediaPlayerProxy.InterfaceC2044c f7109x = new MediaPlayerProxy.InterfaceC2044c() { // from class: com.sds.android.ttpod.framework.support.a.f.3
+    private MediaPlayerProxy.OnPlayerEventListener f7109x = new MediaPlayerProxy.OnPlayerEventListener() { // from class: com.sds.android.ttpod.framework.support.a.f.3
 
         /* renamed from: b */
-        private RequestCallback<OnlineMediaItemsResult> f7115b = new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.framework.support.a.f.3.1
+        private RequestCallback<OnlineMediaItemsResult> retryRequestCallback = new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.framework.support.a.f.3.1
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
                 if (onlineMediaItemsResult.getDataList().size() > 0) {
                     OnlineMediaItem onlineMediaItem = onlineMediaItemsResult.getDataList().get(0);
-                    MediaItem m4716a = MediaItemUtils.m4716a(onlineMediaItem);
-                    m2571a(m4716a.getExtra());
-                    OnlineMediaItem.Url m4689a = OnlineMediaItemUtils.m4689a(onlineMediaItem, EnvironmentUtils.DeviceConfig.getNetworkType());
-                    if (m4689a != null) {
+                    MediaItem fromOnlineMediaItem = MediaItemUtils.fromOnlineMediaItem(onlineMediaItem);
+                    playDataSource(fromOnlineMediaItem.getExtra());
+                    OnlineMediaItem.Url getAuditionUrlByNetwork = OnlineMediaItemUtils.getAuditionUrlByNetwork(onlineMediaItem, EnvironmentUtils.DeviceConfig.getNetworkType());
+                    if (getAuditionUrlByNetwork != null) {
                         try {
-                            Player.this.mediaPlayerProxy.m2707b();
-                            Player.this.mediaPlayerProxy.m2711a(m4689a.getUrl(), TTPodConfig.getAudioTmp(), m4716a.getSongID());
+                            Player.this.mediaPlayerProxy.stop();
+                            Player.this.mediaPlayerProxy.setDataSource(getAuditionUrlByNetwork.getUrl(), TTPodConfig.getAudioTmp(), fromOnlineMediaItem.getSongID());
                         } catch (Exception e) {
                             Player.this.processPlayError(-100);
                         }
@@ -152,79 +152,79 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
             }
         };
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: a */
-        public void mo2576a() {
-            Player.this.f7103q = 0;
+        public void onPrepared() {
+            Player.this.retryCount = 0;
             MediaItem m2606g = Player.this.getMediaItem();
             if (m2606g != null && m2606g.getStartTime().intValue() != 0) {
-                Player.this.mediaPlayerProxy.m2726a(m2606g.getStartTime().intValue(), m2606g.getStartTime().intValue() + m2606g.getDuration().intValue());
+                Player.this.mediaPlayerProxy.setPlayRange(m2606g.getStartTime().intValue(), m2606g.getStartTime().intValue() + m2606g.getDuration().intValue());
             }
             int m2640H = Player.this.getMediaItemId();
             if (m2640H != 0) {
-                Player.this.mediaPlayerProxy.m2727a(m2640H);
+                Player.this.mediaPlayerProxy.seekTo(m2640H);
             }
             if (!EffectDetect.usingAudioPlus()) {
-                boolean m2743c = Player.this.audioEffectLoader.m2743c();
-                Player.this.audioEffectLoader.m2751a(false);
-                Player.this.audioEffectLoader.m2754a((Boolean) false);
-                Player.this.audioEffectLoader.m2746b((Boolean) false);
-                Player.this.audioEffectLoader.m2755a(m2606g, 0);
-                Player.this.audioEffectLoader.m2754a(Boolean.valueOf(m2743c));
+                boolean isAudioEffectEnabled = Player.this.audioEffectLoader.isAudioEffectEnabled();
+                Player.this.audioEffectLoader.setBoostLimitEnabled(false);
+                Player.this.audioEffectLoader.setAudioEffectEnabled((Boolean) false);
+                Player.this.audioEffectLoader.setUseCloudEffect((Boolean) false);
+                Player.this.audioEffectLoader.loadAudioEffect(m2606g, 0);
+                Player.this.audioEffectLoader.setAudioEffectEnabled(Boolean.valueOf(isAudioEffectEnabled));
             } else {
                 int audioSessionId = TTAudioTrack.audioSessionId();
-                Preferences.m2829t(audioSessionId);
+                Preferences.setAudioSessionId(audioSessionId);
                 Intent intent = new Intent("android.media.action.OPEN_AUDIO_EFFECT_CONTROL_SESSION");
                 intent.putExtra("android.media.extra.AUDIO_SESSION", audioSessionId);
                 intent.putExtra("android.media.extra.PACKAGE_NAME", Player.this.context.getPackageName());
                 Player.this.context.sendBroadcast(intent);
             }
-            if (Player.this.callMonitor.m2239a(Player.this.context)) {
-                Player.this.mediaPlayerProxy.m2698d();
+            if (Player.this.callMonitor.isCalling(Player.this.context)) {
+                Player.this.mediaPlayerProxy.play();
                 return;
             }
             Player.this.playStatus = PlayStatus.STATUS_PLAYING;
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: b */
-        public void mo2570b() {
+        public void onPlayStarted() {
             Preferences.getPositionInfo("");
-            Player.this.m2637K();
-            Player.this.m2583u();
+            Player.this.notifyPlayStatusChanged();
+            Player.this.acquireWakeLock();
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: c */
-        public void mo2569c() {
-            Player.this.m2637K();
-            Player.this.m2582v();
-            Player.this.m2639I();
+        public void onPlayStatusChanged() {
+            Player.this.notifyPlayStatusChanged();
+            Player.this.releaseWakeLock();
+            Player.this.savePlayPosition();
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: d */
-        public void mo2568d() {
+        public void onCompleted() {
             //new //SSystemEvent("SYS_PLAY", "next").append("type", "system").post();
-            Player.this.m2637K();
-            Player.this.mediaSelector.m2652e();
-            Player.this.m2638J();
-            Player.this.m2592n();
+            Player.this.notifyPlayStatusChanged();
+            Player.this.mediaSelector.selectAutoNext();
+            Player.this.notifyMediaItemChanged();
+            Player.this.startPlayCurrentMedia();
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: a */
-        public void mo2574a(int i, int i2, MediaPlayerNotificationInfo mediaPlayerNotificationInfo) {
+        public void onError(int i, int i2, MediaPlayerNotificationInfo mediaPlayerNotificationInfo) {
             LogUtils.error("Player", "onError:" + i);
             MediaItem m2606g = Player.this.getMediaItem();
-            DebugUtils.m8426a(m2606g, "playingMediaItem");
+            DebugUtils.assertNotNull(m2606g, "playingMediaItem");
             if (m2606g != null) {
                 if (!m2606g.isOnline() || !StringUtils.isEmpty(m2606g.getLocalDataSource())) {
                     Player.this.processPlayError(i);
                     //ErrorStatistic.m5244a(i);
                 } else if (EnvironmentUtils.DeviceConfig.getNetworkType() == -1) {
                     Player.this.processPlayError(-34);
-                } else if (!m2575a(i) || Player.this.f7104r >= 5) {
+                } else if (!isRecoverableNetworkError(i) || Player.this.audioSessionId >= 5) {
                     String str = "";
                     String str2 = "";
                     if (mediaPlayerNotificationInfo != null) {
@@ -234,8 +234,8 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
                     if (-12 == i) {
                         Player.this.processPlayError(i);
                         long m8469a = EnvironmentUtils.StorageConfig.getUsableSpace(new File(Player.CACHE_MEDIA_PATH));
-                        //ErrorStatistic.m5240a(str, m8469a, m2564h());
-                        //new //SSystemEvent("SYS_PLAY", "error").append("uri", str).append("storage_state", m2564h()).append("usable_space", Long.valueOf(m8469a)).append("error_code", Integer.valueOf(i)).post();
+                        //ErrorStatistic.m5240a(str, m8469a, getStorageErrorMessage());
+                        //new //SSystemEvent("SYS_PLAY", "error").append("uri", str).append("storage_state", getStorageErrorMessage()).append("usable_space", Long.valueOf(m8469a)).append("error_code", Integer.valueOf(i)).post();
                         return;
                     }
                     if (-34 != i) {
@@ -244,13 +244,13 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
                     Player.this.processPlayError(i2);
                     //ErrorStatistic.m5241a(str, i2, str2);
                 } else {
-                    m2572a(m2606g.getSongID());
+                    retryOnlineMediaUrl(m2606g.getSongID());
                 }
             }
         }
 
         /* renamed from: h */
-        private String m2564h() {
+        private String getStorageErrorMessage() {
             if (!EnvironmentUtils.StorageConfig.isExternalStorageMounted() && !EnvironmentUtils.StorageConfig.isPathWritable(EnvironmentUtils.StorageConfig.getSdcardPath())) {
                 return "storage does not exist";
             }
@@ -267,24 +267,24 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
         }
 
         /* renamed from: a */
-        private void m2572a(Long l) {
+        private void retryOnlineMediaUrl(Long l) {
             Player.m2591n(Player.this);
-            LogUtils.error("Player", "onError: request Url:" + Player.this.f7104r + " songId:" + l);
-            if (Player.this.f7104r < 4) {
-                OnlineMediaItemAPI.m8868a(l).m8544a(this.f7115b);
+            LogUtils.error("Player", "onError: request Url:" + Player.this.audioSessionId + " songId:" + l);
+            if (Player.this.audioSessionId < 4) {
+                OnlineMediaItemAPI.getSong(l).executeAsync(this.retryRequestCallback);
             } else {
-                OnlineMediaItemAPI.m8865b(l).m8544a(this.f7115b);
+                OnlineMediaItemAPI.getSongByIp(l).executeAsync(this.retryRequestCallback);
             }
         }
 
         /* renamed from: a */
-        private boolean m2575a(int i) {
+        private boolean isRecoverableNetworkError(int i) {
             return i == -34 || i == -21 || i == -6 || i == -15 || i == -36 || i == -57 || i == -54 || i == -18;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m2571a(String str) {
+        public void playDataSource(String str) {
             try {
                 MediaItem m2655b = Player.this.mediaSelector.getMediaItem();
                 if (m2655b != null && !StringUtils.equals(str, m2655b.getExtra())) {
@@ -296,24 +296,24 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
             }
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: e */
-        public void mo2567e() {
+        public void onBufferingStart() {
             if (System.currentTimeMillis() - Player.this.currentTimeMillis > 4000) {
                 Player.this.currentTimeMillis = System.currentTimeMillis();
                 ReceiverUtils.sendBroadcast(Player.this.context, new Intent(Action.PLAY_BUFFERING_STARTED));
             }
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: f */
-        public void mo2566f() {
+        public void onBufferingDone() {
             ReceiverUtils.sendBroadcast(Player.this.context, new Intent(Action.PLAY_BUFFERING_DONE));
         }
 
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2044c
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnPlayerEventListener
         /* renamed from: g */
-        public void mo2565g() {
+        public void onSeekCompleted() {
             MediaItem m2606g;
             String m5310C = TTPodConfig.getAudioTmp();
             if (FileUtils.exists(m5310C) && (m2606g = Player.this.getMediaItem()) != null && m2606g.isOnline()) {
@@ -323,13 +323,13 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     };
 
     /* renamed from: y */
-    private MediaPlayerProxy.InterfaceC2043b f7110y = new MediaPlayerProxy.InterfaceC2043b() { // from class: com.sds.android.ttpod.framework.support.a.f.4
-        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.InterfaceC2043b
+    private MediaPlayerProxy.OnDurationChangedListener f7110y = new MediaPlayerProxy.OnDurationChangedListener() { // from class: com.sds.android.ttpod.framework.support.a.f.4
+        @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnDurationChangedListener
         /* renamed from: a */
-        public void mo2561a(int i) {
+        public void onDurationChanged(int i) {
             MediaItem m2606g = Player.this.getMediaItem();
             if (m2606g != null && m2606g.getStartTime() != null && m2606g.getStartTime().intValue() == 0) {
-                Player.this.m2610e(i);
+                Player.this.updateMediaDuration(i);
             }
         }
     };
@@ -337,57 +337,57 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     /* compiled from: Player.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.f$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2054a {
+    public interface OnPlayerTrafficListener {
         /* renamed from: a */
-        void mo2560a(long j);
+        void onPlayerTrafficUpdated(long j);
     }
 
     /* compiled from: Player.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.f$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2055b {
+    public interface OnMediaItemChangedListener {
         /* renamed from: a */
-        void mo2559a(MediaItem mediaItem);
+        void onMediaItemChanged(MediaItem mediaItem);
     }
 
     /* compiled from: Player.java */
     /* renamed from: com.sds.android.ttpod.framework.support.a.f$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC2056c {
+    public interface OnPlayStatusChangedListener {
         /* renamed from: a */
-        void mo2558a();
+        void onPlayStatusChanged();
     }
 
     /* renamed from: n */
     static /* synthetic */ int m2591n(Player player) {
-        int i = player.f7104r;
-        player.f7104r = i + 1;
+        int i = player.audioSessionId;
+        player.audioSessionId = i + 1;
         return i;
     }
 
     /* renamed from: a */
-    public void m2632a(InterfaceC2056c interfaceC2056c) {
-        this.f7089b = interfaceC2056c;
+    public void setOnPlayStatusChangedListener(OnPlayStatusChangedListener interfaceC2056c) {
+        this.playStatusChangedListener = interfaceC2056c;
     }
 
     /* renamed from: a */
-    public void m2633a(InterfaceC2055b interfaceC2055b) {
-        this.f7088a = interfaceC2055b;
+    public void setOnMediaItemChangedListener(OnMediaItemChangedListener interfaceC2055b) {
+        this.mediaItemChangedListener = interfaceC2055b;
     }
 
     /* renamed from: a */
-    public void m2634a(InterfaceC2054a interfaceC2054a) {
-        this.f7090c = interfaceC2054a;
+    public void setOnPlayerTrafficListener(OnPlayerTrafficListener interfaceC2054a) {
+        this.trafficListener = interfaceC2054a;
     }
 
     /* renamed from: a */
-    public void m2625a(String str, int i, String str2, boolean z) {
+    public void setProxyServerParameter(String str, int i, String str2, boolean z) {
         LogUtils.debug("Player", "unicom flow setProxyServerParameter ip:" + str + " port:" + i + " authenkey:" + str2 + " useProxy:" + z);
-        this.mediaPlayerProxy.m2713a(str, i, str2, z);
+        this.mediaPlayerProxy.setProxyServer(str, i, str2, z);
     }
 
     /* renamed from: a */
-    public boolean m2635a(Intent intent) {
+    public boolean handleIntent(Intent intent) {
         if (intent == null) {
             throw new NullPointerException("intent should not be null!");
         }
@@ -398,100 +398,100 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
                 if (m2655b.isOnline()) {
                     //OnlineMediaStatistic.m5041b(m2655b.getSongID().longValue(), 1);
                 }
-                m2638J();
-                m2592n();
+                notifyMediaItemChanged();
+                startPlayCurrentMedia();
             } else {
-                m2642F();
+                playNext();
             }
-            this.audioEffectLoader.m2755a(this.mediaSelector.getMediaItem(), 0);
+            this.audioEffectLoader.loadAudioEffect(this.mediaSelector.getMediaItem(), 0);
         } else if ("previous_command".equals(stringExtra)) {
             if (m2655b != null && m2655b.isOnline()) {
                 //OnlineMediaStatistic.m5041b(m2655b.getSongID().longValue(), 1);
             }
-            m2643E();
+            playPrevious();
         } else if ("next_command".equals(stringExtra)) {
             if (m2655b != null && m2655b.isOnline()) {
                 //OnlineMediaStatistic.m5041b(m2655b.getSongID().longValue(), 1);
             }
-            m2642F();
+            playNext();
         } else if ("pause_command".equals(stringExtra)) {
-            m2646B();
+            requestAudioFocusIfNeeded();
         } else if ("resume_command".equals(stringExtra)) {
-            m2644D();
+            pause();
         } else if ("play_command".equals(stringExtra)) {
-            this.f7103q = 0;
+            this.retryCount = 0;
             MediaItem mediaItem = (MediaItem) intent.getExtras().get("mediaItem");
             if (mediaItem != null) {
-                m2641G();
-                this.mediaSelector.m2659a(mediaItem);
-                m2638J();
+                playSelectedMedia();
+                this.mediaSelector.setCurrentMediaItem(mediaItem);
+                notifyMediaItemChanged();
             }
             if (!StringUtils.isEmpty(intent.getStringExtra("group")) || !StringUtils.isEmpty(intent.getStringExtra("media_source"))) {
-                this.mediaSelector.m2657a(intent.getStringExtra("group"), intent.getStringExtra("media_source"));
+                this.mediaSelector.selectMedia(intent.getStringExtra("group"), intent.getStringExtra("media_source"));
             }
-            m2592n();
+            startPlayCurrentMedia();
         } else if ("sync_command".equals(stringExtra)) {
             String stringExtra2 = intent.getStringExtra("group");
             String stringExtra3 = intent.getStringExtra("media_source");
             if (StringUtils.equals(stringExtra2, MediaStorage.GROUP_ID_FAV) || stringExtra2.startsWith(MediaStorage.GROUP_ID_ONLINE_FAV_PREFIX)) {
-                TTPodUser m2954aq = Preferences.m2954aq();
-                EnvironmentUtils.UUIDConfig.setTid(m2954aq != null ? m2954aq.getUserId() : 0L);
+                TTPodUser getUserInfo = Preferences.getUserInfo();
+                EnvironmentUtils.UUIDConfig.setTid(getUserInfo != null ? getUserInfo.getUserId() : 0L);
             }
             MediaItem mediaItem2 = (MediaItem) intent.getExtras().get("mediaItem");
             if ((mediaItem2 != null && !mediaItem2.equals(this.mediaSelector.getMediaItem())) || !StringUtils.equals(Preferences.getLocalGroupId(), stringExtra2)) {
-                this.mediaSelector.m2659a(mediaItem2);
-                m2638J();
+                this.mediaSelector.setCurrentMediaItem(mediaItem2);
+                notifyMediaItemChanged();
             }
-            this.mediaSelector.m2657a(stringExtra2, stringExtra3 == null ? Preferences.getMediaId() : stringExtra3);
+            this.mediaSelector.selectMedia(stringExtra2, stringExtra3 == null ? Preferences.getMediaId() : stringExtra3);
         } else if ("play_pause_command".equals(stringExtra)) {
-            m2645C();
+            togglePlayPause();
         } else if ("stop_command".equals(stringExtra)) {
-            m2594m();
+            stop();
         } else if ("reload_all_audioeffect_command".equals(stringExtra)) {
-            m2581w();
+            reloadAllAudioEffects();
         } else if ("reload_audioeffect_command".equals(stringExtra)) {
-            m2616c(intent.getIntExtra("effect_type", 0));
+            reloadAudioEffect(intent.getIntExtra("effect_type", 0));
         } else if (!"reset_audioeffect_command".equals(stringExtra)) {
             return false;
         } else {
-            m2580x();
+            resetAudioEffect();
         }
         return true;
     }
 
     /* renamed from: a */
-    public void m2624a(String str, String str2) {
+    public void playMedia(String str, String str2) {
         if (StringUtils.equals(str, MediaStorage.GROUP_ID_FAV) || str.startsWith(MediaStorage.GROUP_ID_ONLINE_FAV_PREFIX)) {
-            TTPodUser m2954aq = Preferences.m2954aq();
-            EnvironmentUtils.UUIDConfig.setTid(m2954aq != null ? m2954aq.getUserId() : 0L);
+            TTPodUser getUserInfo = Preferences.getUserInfo();
+            EnvironmentUtils.UUIDConfig.setTid(getUserInfo != null ? getUserInfo.getUserId() : 0L);
         }
         if (!StringUtils.equals(Preferences.getLocalGroupId(), str)) {
-            m2638J();
+            notifyMediaItemChanged();
         }
         MediaSelector mediaSelector = this.mediaSelector;
         if (str2 == null) {
             str2 = Preferences.getMediaId();
         }
-        mediaSelector.m2657a(str, str2);
+        mediaSelector.selectMedia(str, str2);
     }
 
     /* renamed from: s */
-    private void m2585s() {
+    private void registerMonitors() {
         this.headsetPlugMonitor = new HeadsetPlugMonitor();
-        this.headsetPlugMonitor.m2260a(this);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this.context, this.headsetPlugMonitor, HeadsetPlugMonitor.m2261a());
+        this.headsetPlugMonitor.setOnHeadsetPlugListener(this);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this.context, this.headsetPlugMonitor, HeadsetPlugMonitor.createIntentFilter());
         this.callMonitor = new CallMonitor();
-        this.callMonitor.m2238a(this.context, this);
+        this.callMonitor.register(this.context, this);
         this.lockScreenMonitor = new LockScreenMonitor(this);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this.context, this.lockScreenMonitor, LockScreenMonitor.m2256a());
-        MediaButtonReceiver.m2252b();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(this.context, this.lockScreenMonitor, LockScreenMonitor.createIntentFilter());
+        MediaButtonReceiver.registerMediaButtonEvent();
     }
 
     /* renamed from: t */
-    private void m2584t() {
-        this.headsetPlugMonitor.m2260a((HeadsetPlugMonitor.InterfaceC2081a) null);
+    private void unregisterMonitors() {
+        this.headsetPlugMonitor.setOnHeadsetPlugListener((HeadsetPlugMonitor.OnHeadsetPlugListener) null);
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this.context, this.headsetPlugMonitor);
-        this.callMonitor.m2238a(this.context, (CallMonitor.InterfaceC2086a) null);
+        this.callMonitor.register(this.context, (CallMonitor.OnCallStateListener) null);
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(this.context, this.lockScreenMonitor);
     }
 
@@ -506,36 +506,36 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     }
 
     /* renamed from: a */
-    public void m2636a(Context context) {
+    public void init(Context context) {
         this.context = context;
         this.mediaPlayerProxy = new MediaPlayerProxy(context);
-        this.mediaPlayerProxy.m2721a(this.f7109x);
-        this.mediaPlayerProxy.m2723a(this.f7108w);
-        this.mediaPlayerProxy.m2722a(this.f7110y);
+        this.mediaPlayerProxy.setOnPlayerEventListener(this.f7109x);
+        this.mediaPlayerProxy.setOnTrafficListener(this.f7108w);
+        this.mediaPlayerProxy.setOnDurationChangedListener(this.f7110y);
         this.mediaSelector = new MediaSelector(context);
         this.audioEffectLoader = new AudioEffectLoader(context, this.mediaPlayerProxy);
-        this.audioEffectLoader.m2755a(getMediaItem(), 0);
-        m2585s();
+        this.audioEffectLoader.loadAudioEffect(getMediaItem(), 0);
+        registerMonitors();
     }
 
     /* renamed from: f */
-    public void m2608f() {
-        this.mediaPlayerProxy.m2721a((MediaPlayerProxy.InterfaceC2044c) null);
-        this.mediaPlayerProxy.m2723a((MediaPlayerProxy.InterfaceC2042a) null);
-        this.mediaPlayerProxy.m2722a((MediaPlayerProxy.InterfaceC2043b) null);
-        this.mediaPlayerProxy.m2681i();
+    public void release() {
+        this.mediaPlayerProxy.setOnPlayerEventListener((MediaPlayerProxy.OnPlayerEventListener) null);
+        this.mediaPlayerProxy.setOnTrafficListener((MediaPlayerProxy.OnTrafficListener) null);
+        this.mediaPlayerProxy.setOnDurationChangedListener((MediaPlayerProxy.OnDurationChangedListener) null);
+        this.mediaPlayerProxy.release();
         if (EffectDetect.usingAudioPlus()) {
             Intent intent = new Intent("android.media.action.CLOSE_AUDIO_EFFECT_CONTROL_SESSION");
             intent.putExtra("android.media.extra.AUDIO_SESSION", TTAudioTrack.audioSessionId());
             intent.putExtra("android.media.extra.PACKAGE_NAME", this.context.getPackageName());
             this.context.sendBroadcast(intent);
         }
-        m2584t();
+        unregisterMonitors();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: u */
-    public void m2583u() {
+    public void acquireWakeLock() {
         if (this.wakeLock == null) {
             this.wakeLock = ((PowerManager) this.context.getSystemService(Context.POWER_SERVICE)).newWakeLock(1, getClass().getName());
             this.wakeLock.acquire();
@@ -544,7 +544,7 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: v */
-    public void m2582v() {
+    public void releaseWakeLock() {
         if (this.wakeLock != null) {
             this.wakeLock.release();
             this.wakeLock = null;
@@ -557,94 +557,94 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     }
 
     /* renamed from: h */
-    public PlayStatus m2604h() {
+    public PlayStatus getPlayStatus() {
         return this.mediaPlayerProxy.getPlayStatus();
     }
 
     /* renamed from: i */
-    public int m2602i() {
-        return this.mediaPlayerProxy.getPlayStatus() == PlayStatus.STATUS_STOPPED ? getMediaItemId() : this.mediaPlayerProxy.m2687g();
+    public int getPlayPosition() {
+        return this.mediaPlayerProxy.getPlayStatus() == PlayStatus.STATUS_STOPPED ? getMediaItemId() : this.mediaPlayerProxy.getPosition();
     }
 
     /* renamed from: j */
-    public float m2600j() {
-        return this.mediaPlayerProxy.m2684h();
+    public float getBufferPercent() {
+        return this.mediaPlayerProxy.getBufferPercent();
     }
 
     /* renamed from: b */
-    public void m2620b(int i) {
+    public void seekTo(int i) {
         if (this.mediaPlayerProxy.getPlayStatus() == PlayStatus.STATUS_STOPPED && getMediaItem() != null) {
             Preferences.getPositionInfo(Preferences.getMediaId() + File.pathSeparator + i);
         } else {
-            this.mediaPlayerProxy.m2727a(i);
+            this.mediaPlayerProxy.seekTo(i);
         }
     }
 
     /* renamed from: k */
-    public int m2598k() {
-        return this.mediaSelector.m2662a();
+    public int getCurrentIndex() {
+        return this.mediaSelector.getCurrentIndex();
     }
 
     /* renamed from: a */
-    public boolean m2622a(int[] iArr, int i) {
-        return this.mediaPlayerProxy.m2709a(iArr, i);
+    public boolean getCurrentFreq(int[] iArr, int i) {
+        return this.mediaPlayerProxy.getCurrentFreq(iArr, i);
     }
 
     /* renamed from: a */
-    public boolean m2621a(short[] sArr, int i) {
-        return this.mediaPlayerProxy.m2708a(sArr, i);
+    public boolean getCurrentWave(short[] sArr, int i) {
+        return this.mediaPlayerProxy.getCurrentWave(sArr, i);
     }
 
     /* renamed from: l */
-    public String m2596l() {
-        return this.audioEffectLoader.m2740d();
+    public String getEqualizerName() {
+        return this.audioEffectLoader.getEqualizerName();
     }
 
     /* renamed from: w */
-    private void m2581w() {
+    private void reloadAllAudioEffects() {
         this.mediaSelector.getMediaItem();
-        this.audioEffectLoader.m2755a((MediaItem) null, 8);
+        this.audioEffectLoader.loadAudioEffect((MediaItem) null, 8);
     }
 
     /* renamed from: x */
-    private void m2580x() {
+    private void resetAudioEffect() {
         this.mediaSelector.getMediaItem();
-        this.audioEffectLoader.m2738e();
+        this.audioEffectLoader.resetAudioEffect();
     }
 
     /* renamed from: c */
-    private void m2616c(int i) {
+    private void reloadAudioEffect(int i) {
         this.mediaSelector.getMediaItem();
-        this.audioEffectLoader.m2755a((MediaItem) null, i);
+        this.audioEffectLoader.loadAudioEffect((MediaItem) null, i);
     }
 
     /* renamed from: m */
-    public void m2594m() {
-        m2639I();
-        this.mediaPlayerProxy.m2707b();
-        m2637K();
+    public void stop() {
+        savePlayPosition();
+        this.mediaPlayerProxy.stop();
+        notifyPlayStatusChanged();
     }
 
     /* renamed from: y */
-    private boolean m2579y() {
+    private boolean isLowStorageSpace() {
         return EnvironmentUtils.StorageConfig.getUsableSpace(new File(EnvironmentUtils.StorageConfig.getSdcardPath())) < 3145728;
     }
 
     /* renamed from: z */
-    private void m2578z() {
-        if (this.f7093g == null) {
-            this.f7093g = this.f7092f + File.separator + CACHE_MEDIA_PATH.substring(CACHE_MEDIA_PATH.indexOf("ttpod"));
-            FileUtils.createFolder(this.f7093g);
+    private void ensureCacheDir() {
+        if (this.cacheDirPath == null) {
+            this.cacheDirPath = this.onlineMediaUrl + File.separator + CACHE_MEDIA_PATH.substring(CACHE_MEDIA_PATH.indexOf("ttpod"));
+            FileUtils.createFolder(this.cacheDirPath);
         }
     }
 
     /* renamed from: n */
-    public void m2592n() {
+    public void startPlayCurrentMedia() {
         MediaItem queryMediaItemBySongID;
-        MediaButtonReceiver.m2254a();
-        this.f7104r = 0;
+        MediaButtonReceiver.reloadMediaButtonMonitorDelay();
+        this.audioSessionId = 0;
         try {
-            this.mediaPlayerProxy.m2707b();
+            this.mediaPlayerProxy.stop();
             MediaItem m2606g = getMediaItem();
             if (m2606g != null) {
                 String localDataSource = m2606g.getLocalDataSource();
@@ -652,18 +652,18 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
                     localDataSource = queryMediaItemBySongID.getLocalDataSource();
                 }
                 if (FileUtils.isFile(localDataSource)) {
-                    this.mediaPlayerProxy.m2712a(localDataSource, (Long) null);
+                    this.mediaPlayerProxy.setDataSource(localDataSource, (Long) null);
                     //LocalMediaStatistic.m5199a(localDataSource, System.nanoTime());
                     //new //SSystemEvent("SYS_PLAY", "start").append("play_type", "local").append("song_id", localDataSource).post();
                 } else {
                     if (m2606g.isOnline()) {
-                        m2627a(m2606g);
+                        playMediaItem(m2606g);
                     } else if (m2606g.getID().equals(SecurityUtils.MD5Hex.stringToMD5Hex(m2606g.getExtra()))) {
-                        this.mediaPlayerProxy.m2711a(m2606g.getExtra(), TTPodConfig.getAudioTmp(), (Long) null);
+                        this.mediaPlayerProxy.setDataSource(m2606g.getExtra(), TTPodConfig.getAudioTmp(), (Long) null);
                     } else {
                         processPlayError(-99);
                     }
-                    final String m2730a = this.mediaPlayerProxy.m2730a();
+                    final String getDataSource = this.mediaPlayerProxy.getDataSource();
                     TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.support.a.f.1
                         @Override // java.lang.Runnable
                         public void run() {
@@ -675,17 +675,17 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
                                 if (j2 <= 209715200) {
                                     j2 = 209715200;
                                 }
-                                FileUtils.limitFolderSize(str, j2, new String[]{TTPodConfig.getAudioTmp(), m2730a});
+                                FileUtils.limitFolderSize(str, j2, new String[]{TTPodConfig.getAudioTmp(), getDataSource});
                             }
                         }
                     });
                 }
             } else {
-                m2582v();
+                releaseWakeLock();
                 LogUtils.debug("Player", "PLAYLIST_IS_EMPTY");
                 ReceiverUtils.sendBroadcast(this.context, new Intent(Action.PLAYLIST_IS_EMPTY));
             }
-            this.f7105t = true;
+            this.hasAudioFocus = true;
         } catch (Exception e) {
             LogUtils.error("Player", "processPlayError above MAX_ERROR_COUNT");
             e.printStackTrace();
@@ -693,10 +693,10 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     }
 
     /* renamed from: a */
-    private void m2627a(MediaItem mediaItem) {
+    private void playMediaItem(MediaItem mediaItem) {
         String str;
         long longValue = mediaItem.getSongID().longValue();
-        int m2598k = m2598k() + 1;
+        int getCurrentIndex = getCurrentIndex() + 1;
         //SSystemEvent //SSystemEvent = //new //SSystemEvent("SYS_PLAY", "start");
         //SSystemEvent.append("song_id", Long.valueOf(longValue));
         String m2926bc = Preferences.getOnlineMediaListGroupName();
@@ -704,14 +704,14 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
             //SSystemEvent.append(BaseFragment.KEY_SONG_LIST_ID, m2926bc.substring("音乐圈_".length()));
         }
         //OnlineMediaStatistic.m5050a(longValue, System.nanoTime());
-        //OnlineMediaStatistic.m5036c(longValue, m2598k);
+        //OnlineMediaStatistic.m5036c(longValue, getCurrentIndex);
         String str2 = Preferences.getCacheMediaFolderPath() + File.separator + mediaItem.getSongID();
         if (FileUtils.isFile(str2)) {
             new File(str2).setLastModified(System.currentTimeMillis());
             //OnlineMediaStatistic.m5039b(longValue, true);
             //SSystemEvent.append("play_type", "cache").post();
             try {
-                this.mediaPlayerProxy.m2712a(str2, mediaItem.getSongID());
+                this.mediaPlayerProxy.setDataSource(str2, mediaItem.getSongID());
                 return;
             } catch (Exception e) {
                 LogUtils.error("Player", "processPlayError above MAX_ERROR_COUNT");
@@ -719,17 +719,17 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
                 return;
             }
         }
-        if (m2579y()) {
-            this.f7092f = EnvironmentUtils.StorageConfig.getSecondarySdcardPath(this.context);
+        if (isLowStorageSpace()) {
+            this.onlineMediaUrl = EnvironmentUtils.StorageConfig.getSecondarySdcardPath(this.context);
             if (SDKVersionUtils.sdkThan19()) {
-                this.f7092f = EnvironmentUtils.StorageConfig.getDataPath(this.context, EnvironmentUtils.StorageConfig.SdcardType.SECOND_SD_CARD);
+                this.onlineMediaUrl = EnvironmentUtils.StorageConfig.getDataPath(this.context, EnvironmentUtils.StorageConfig.SdcardType.SECOND_SD_CARD);
             }
-            if (StringUtils.isEmpty(this.f7092f)) {
+            if (StringUtils.isEmpty(this.onlineMediaUrl)) {
                 ReceiverUtils.sendBroadcast(this.context, new Intent(Action.PLAY_STATUS_CHANGED).putExtra("play_status", PlayStatus.STATUS_ERROR.ordinal()).putExtra("play_error_code", -5000));
                 return;
             } else {
-                m2578z();
-                str = this.f7093g;
+                ensureCacheDir();
+                str = this.cacheDirPath;
             }
         } else {
             str = CACHE_MEDIA_PATH;
@@ -740,22 +740,22 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
         }
         //OnlineMediaStatistic.m5039b(longValue, false);
         //SSystemEvent.append("play_type", "online").post();
-        OnlineMediaItem.Url m4689a = OnlineMediaItemUtils.m4689a((OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class), EnvironmentUtils.DeviceConfig.getNetworkType());
-        if (m4689a != null) {
+        OnlineMediaItem.Url getAuditionUrlByNetwork = OnlineMediaItemUtils.getAuditionUrlByNetwork((OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class), EnvironmentUtils.DeviceConfig.getNetworkType());
+        if (getAuditionUrlByNetwork != null) {
             try {
-                this.mediaPlayerProxy.m2711a(m4689a.getUrl(), TTPodConfig.getAudioTmp(), mediaItem.getSongID());
+                this.mediaPlayerProxy.setDataSource(getAuditionUrlByNetwork.getUrl(), TTPodConfig.getAudioTmp(), mediaItem.getSongID());
             } catch (Exception e2) {
                 LogUtils.error("Player", "processPlayError above MAX_ERROR_COUNT");
                 e2.printStackTrace();
             }
-            m2610e((int) DateTimeUtils.m3746a(m4689a.getDuration()));
+            updateMediaDuration((int) DateTimeUtils.parseDateTimeMillis(getAuditionUrlByNetwork.getDuration()));
             return;
         }
         processPlayError(-100);
     }
 
     /* renamed from: A */
-    private void m2647A() {
+    private void prepareAndPlay() {
         try {
             MediaItem m2655b = this.mediaSelector.getMediaItem();
             if (!m2655b.isOnline()) {
@@ -771,64 +771,64 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
     /* renamed from: d */
     public void processPlayError(int i) {
         LogUtils.error("Player", "processPlayError");
-        if (this.f7103q < 5) {
-            this.f7103q++;
+        if (this.retryCount < 5) {
+            this.retryCount++;
             //new //SSystemEvent("SYS_PLAY", "next").append("type", "system").post();
             this.context.startService(new Intent(this.context, SupportService.class).putExtra("command", "next_command"));
         } else {
-            m2582v();
+            releaseWakeLock();
             LogUtils.error("Player", "processPlayError above MAX_ERROR_COUNT");
         }
         Preferences.getPositionInfo("");
-        m2647A();
+        prepareAndPlay();
         ReceiverUtils.sendBroadcast(this.context, new Intent(Action.PLAY_STATUS_CHANGED).putExtra("play_status", PlayStatus.STATUS_ERROR.ordinal()).putExtra("play_error_code", i));
     }
 
     /* renamed from: B */
-    private void m2646B() {
-        if (this.f7105t) {
-            this.mediaPlayerProxy.m2702c();
+    private void requestAudioFocusIfNeeded() {
+        if (this.hasAudioFocus) {
+            this.mediaPlayerProxy.pause();
         }
     }
 
     /* renamed from: C */
-    private void m2645C() {
+    private void togglePlayPause() {
         PlayStatus m2690f = this.mediaPlayerProxy.getPlayStatus();
         if (m2690f == PlayStatus.STATUS_PLAYING) {
-            m2646B();
+            requestAudioFocusIfNeeded();
         } else if (m2690f == PlayStatus.STATUS_PAUSED) {
-            m2644D();
+            pause();
         } else if (getMediaItem() == null) {
-            m2642F();
+            playNext();
         } else {
-            m2592n();
+            startPlayCurrentMedia();
         }
     }
 
     /* renamed from: D */
-    private void m2644D() {
-        this.f7106u = false;
-        this.mediaPlayerProxy.m2694e();
+    private void pause() {
+        this.isPausedByCall = false;
+        this.mediaPlayerProxy.resume();
     }
 
     /* renamed from: E */
-    private void m2643E() {
-        m2641G();
-        this.mediaSelector.m2654c();
-        m2638J();
-        m2592n();
+    private void playPrevious() {
+        playSelectedMedia();
+        this.mediaSelector.selectPrevious();
+        notifyMediaItemChanged();
+        startPlayCurrentMedia();
     }
 
     /* renamed from: F */
-    private void m2642F() {
-        m2641G();
-        this.mediaSelector.m2653d();
-        m2638J();
-        m2592n();
+    private void playNext() {
+        playSelectedMedia();
+        this.mediaSelector.selectNext();
+        notifyMediaItemChanged();
+        startPlayCurrentMedia();
     }
 
     /* renamed from: G */
-    private void m2641G() {
+    private void playSelectedMedia() {
         if (this.mediaSelector.getMediaItem() != null) {
             Preferences.getPositionInfo("");
         }
@@ -854,15 +854,15 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: I */
-    public void m2639I() {
+    public void savePlayPosition() {
         if (getMediaItem() != null) {
-            Preferences.getPositionInfo(getMediaItem().getID() + File.pathSeparator + m2602i());
+            Preferences.getPositionInfo(getMediaItem().getID() + File.pathSeparator + getPlayPosition());
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: e */
-    public void m2610e(int i) {
+    public void updateMediaDuration(int i) {
         getMediaItem().setDuration(Integer.valueOf(i));
         Intent intent = new Intent(Action.UPDATE_MEDIA_DURATION);
         intent.putExtra("media_id", getMediaItem().getID());
@@ -870,112 +870,112 @@ public final class Player implements HeadsetPlugMonitor.InterfaceC2081a, LockScr
         ReceiverUtils.sendBroadcast(this.context, intent);
     }
 
-    @Override // com.sds.android.ttpod.framework.support.monitor.HeadsetPlugMonitor.InterfaceC2081a
+    @Override // com.sds.android.ttpod.framework.support.monitor.HeadsetPlugMonitor.OnHeadsetPlugListener
     /* renamed from: c */
-    public void mo2258c() {
+    public void onHeadsetUnplugged() {
         //StatisticUtils.m4909a("startup", "headset", "unplugged", 1L);
-        if (Preferences.m2834s()) {
-            this.f7106u = true;
-            m2646B();
+        if (Preferences.isHeadsetUnplugAutoStopEnabled()) {
+            this.isPausedByCall = true;
+            requestAudioFocusIfNeeded();
         }
         ReceiverUtils.sendBroadcast(this.context, new Intent(Action.PLAY_HEADSET_UNPLUG));
-        MediaButtonReceiver.m2254a();
+        MediaButtonReceiver.reloadMediaButtonMonitorDelay();
     }
 
-    @Override // com.sds.android.ttpod.framework.support.monitor.HeadsetPlugMonitor.InterfaceC2081a
+    @Override // com.sds.android.ttpod.framework.support.monitor.HeadsetPlugMonitor.OnHeadsetPlugListener
     /* renamed from: d */
-    public void mo2257d() {
-        this.f7106u = false;
+    public void onHeadsetPlugged() {
+        this.isPausedByCall = false;
         //StatisticUtils.m4909a("startup", "headset", "plugged", 1L);
-        if (this.callMonitor.m2239a(this.context)) {
-            if (Preferences.m2830t()) {
+        if (this.callMonitor.isCalling(this.context)) {
+            if (Preferences.isHeadsetPlugAutoPlayEnabled()) {
                 PlayStatus m2690f = this.mediaPlayerProxy.getPlayStatus();
                 if (m2690f == PlayStatus.STATUS_PAUSED) {
-                    m2644D();
+                    pause();
                 } else if (m2690f != PlayStatus.STATUS_PLAYING) {
-                    m2592n();
+                    startPlayCurrentMedia();
                 }
             }
             ReceiverUtils.sendBroadcast(this.context, new Intent(Action.PLAY_HEADSET_PLUG));
         }
-        MediaButtonReceiver.m2254a();
+        MediaButtonReceiver.reloadMediaButtonMonitorDelay();
     }
 
-    @Override // com.sds.android.ttpod.framework.support.monitor.CallMonitor.InterfaceC2086a
+    @Override // com.sds.android.ttpod.framework.support.monitor.CallMonitor.OnCallStateListener
     /* renamed from: a */
-    public void mo2234a() {
-        if (this.playStatus == PlayStatus.STATUS_PLAYING && !this.f7106u) {
-            m2644D();
+    public void onCallActive() {
+        if (this.playStatus == PlayStatus.STATUS_PLAYING && !this.isPausedByCall) {
+            pause();
         }
         this.playStatus = null;
     }
 
-    @Override // com.sds.android.ttpod.framework.support.monitor.CallMonitor.InterfaceC2086a
+    @Override // com.sds.android.ttpod.framework.support.monitor.CallMonitor.OnCallStateListener
     /* renamed from: b */
-    public void mo2233b() {
+    public void onCallIdle() {
         if (this.playStatus == null) {
             this.playStatus = this.mediaPlayerProxy.getPlayStatus();
             if (this.playStatus == PlayStatus.STATUS_PLAYING) {
-                m2646B();
+                requestAudioFocusIfNeeded();
             }
         }
     }
 
     /* renamed from: o */
-    public String m2590o() {
-        return this.audioEffectLoader.m2763a();
+    public String getAudioEffectParamJson() {
+        return this.audioEffectLoader.getAudioEffectParamJson();
     }
 
     /* renamed from: p */
-    public void m2588p() {
-        this.audioEffectLoader.m2755a(getMediaItem(), 0);
+    public void loadAudioEffect() {
+        this.audioEffectLoader.loadAudioEffect(getMediaItem(), 0);
     }
 
     /* renamed from: q */
-    public void m2587q() {
-        this.audioEffectLoader.m2750b();
+    public void reloadAudioEffectNow() {
+        this.audioEffectLoader.reloadAudioEffect();
     }
 
     /* renamed from: a */
-    public void m2626a(Boolean bool) {
-        this.audioEffectLoader.m2754a(bool);
+    public void setAudioEffectEnabled(Boolean bool) {
+        this.audioEffectLoader.setAudioEffectEnabled(bool);
     }
 
     /* renamed from: a */
-    public void m2623a(String str, boolean z) {
+    public void applyAudioEffectItem(String str, boolean z) {
         AudioEffectItem audioEffectItem = (AudioEffectItem) JSONUtils.fromJson(str, AudioEffectItem.class);
         if (audioEffectItem != null) {
-            this.audioEffectLoader.m2759a(audioEffectItem, z);
+            this.audioEffectLoader.applyAudioEffectItem(audioEffectItem, z);
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.support.monitor.LockScreenMonitor.InterfaceC2082a
+    @Override // com.sds.android.ttpod.framework.support.monitor.LockScreenMonitor.OnLockScreenListener
     /* renamed from: a */
-    public void mo2255a(int i) {
-        this.mediaPlayerProxy.m2685g(i == 1);
+    public void onScreenStateChanged(int i) {
+        this.mediaPlayerProxy.setAudioEffectLowDelay(i == 1);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: J */
-    public void m2638J() {
+    public void notifyMediaItemChanged() {
         MediaItem m2606g = getMediaItem();
-        if (this.f7088a != null) {
-            this.f7088a.mo2559a(m2606g);
+        if (this.mediaItemChangedListener != null) {
+            this.mediaItemChangedListener.onMediaItemChanged(m2606g);
         }
-        m2617b(m2606g);
+        updateRemoteControlMetadata(m2606g);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: K */
-    public void m2637K() {
-        if (this.f7089b != null) {
-            this.f7089b.mo2558a();
+    public void notifyPlayStatusChanged() {
+        if (this.playStatusChangedListener != null) {
+            this.playStatusChangedListener.onPlayStatusChanged();
         }
-        m2617b(getMediaItem());
+        updateRemoteControlMetadata(getMediaItem());
     }
 
     /* renamed from: b */
-    private void m2617b(MediaItem mediaItem) {
+    private void updateRemoteControlMetadata(MediaItem mediaItem) {
         if (SDKVersionUtils.sdkThan11() && mediaItem != null) {
             this.context.sendStickyBroadcast(new Intent("com.android.music.metachanged").putExtra("id", mediaItem.getID()).putExtra("artist", mediaItem.getArtist()).putExtra("album", mediaItem.getAlbum()).putExtra("track", mediaItem.getTitle()).putExtra("playing", this.mediaPlayerProxy.getPlayStatus() == PlayStatus.STATUS_PLAYING).putExtra("isfavorite", mediaItem.getFav()));
         }

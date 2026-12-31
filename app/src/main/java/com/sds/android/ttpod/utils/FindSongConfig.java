@@ -18,29 +18,29 @@ public class FindSongConfig {
     /* compiled from: FindSongConfig.java */
     /* renamed from: com.sds.android.ttpod.a.j$a */
     /* loaded from: classes.dex */
-    public static class C0626a {
+    public static class GridConfig {
 
         /* renamed from: a */
-        public static final SparseArray<String> f2499a = new SparseArray<>();
+        public static final SparseArray<String> WEEK_DAY_NAMES = new SparseArray<>();
 
         /* renamed from: a */
-        public static int m8278a(int i) {
-            return (int) (m8276b(i) / m8274d(i));
+        public static int getMaxTitleChars(int i) {
+            return (int) (getColumnWidth(i) / getTitleTextSize(i));
         }
 
         /* renamed from: b */
-        public static int m8276b(int i) {
+        public static int getColumnWidth(int i) {
             return ((DisplayUtils.getWidth() - ((i - 1) * DisplayUtils.dp2px(8))) - (DisplayUtils.dp2px(8) * 2)) / i;
         }
 
         /* renamed from: a */
-        public static int m8277a(int i, int i2, String str, ArrayList<RecommendData> arrayList) {
+        public static int calculateGridHeight(int i, int i2, String str, ArrayList<RecommendData> arrayList) {
             int m7229a;
             if (arrayList == null) {
                 return 0;
             }
-            int m8276b = m8276b(i2);
-            int i3 = i2 == 1 ? m8276b / 2 : m8276b;
+            int getColumnWidth = getColumnWidth(i2);
+            int i3 = i2 == 1 ? getColumnWidth / 2 : getColumnWidth;
             int ceil = (int) Math.ceil(i / i2);
             if (!str.equals("song_list")) {
                 m7229a = (i3 * ceil) + (DisplayUtils.dp2px(0) * (ceil - 1)) + DisplayUtils.dp2px(8);
@@ -52,7 +52,7 @@ public class FindSongConfig {
                     while (true) {
                         if (i6 < i4 + i2 && i6 < arrayList.size()) {
                             RecommendData recommendData = arrayList.get(i6);
-                            if (recommendData == null || recommendData.getName() == null || arrayList.get(i6).getName().length() <= m8278a(i2)) {
+                            if (recommendData == null || recommendData.getName() == null || arrayList.get(i6).getName().length() <= getMaxTitleChars(i2)) {
                                 i6++;
                             } else {
                                 i5++;
@@ -68,7 +68,7 @@ public class FindSongConfig {
         }
 
         /* renamed from: c */
-        public static int m8275c(int i) {
+        public static int getColumnCount(int i) {
             if (i == 3) {
                 return 1;
             }
@@ -82,27 +82,27 @@ public class FindSongConfig {
         }
 
         /* renamed from: d */
-        public static float m8274d(int i) {
+        public static float getTitleTextSize(int i) {
             return DisplayUtils.dp2px(15) - (i * 1.5f);
         }
 
         static {
-            f2499a.put(2, "星期一");
-            f2499a.put(3, "星期二");
-            f2499a.put(4, "星期三");
-            f2499a.put(5, "星期四");
-            f2499a.put(6, "星期五");
-            f2499a.put(7, "星期六");
-            f2499a.put(1, "星期日");
+            WEEK_DAY_NAMES.put(2, "星期一");
+            WEEK_DAY_NAMES.put(3, "星期二");
+            WEEK_DAY_NAMES.put(4, "星期三");
+            WEEK_DAY_NAMES.put(5, "星期四");
+            WEEK_DAY_NAMES.put(6, "星期五");
+            WEEK_DAY_NAMES.put(7, "星期六");
+            WEEK_DAY_NAMES.put(1, "星期日");
         }
     }
 
     /* compiled from: FindSongConfig.java */
     /* renamed from: com.sds.android.ttpod.a.j$b */
     /* loaded from: classes.dex */
-    public static class C0627b {
+    public static class ListConfig {
         /* renamed from: a */
-        public static int m8273a(int i) {
+        public static int calculateListHeight(int i) {
             return ((DisplayUtils.dp2px(75) + 1 + 8) * i) + 1;
         }
     }
@@ -110,9 +110,9 @@ public class FindSongConfig {
     /* compiled from: FindSongConfig.java */
     /* renamed from: com.sds.android.ttpod.a.j$c */
     /* loaded from: classes.dex */
-    public static class C0628c {
+    public static class TagDrawableConfig {
         /* renamed from: a */
-        public static int m8272a(int i) {
+        public static int getTagDrawableResId(int i) {
             if (i == 0) {
                 return R.drawable.img_tag_exclusive_plan;
             }
@@ -138,9 +138,9 @@ public class FindSongConfig {
     /* compiled from: FindSongConfig.java */
     /* renamed from: com.sds.android.ttpod.a.j$d */
     /* loaded from: classes.dex */
-    public static class C0629d {
+    public static class ResultTypeConfig {
         /* renamed from: a */
-        public static String m8271a(StyleDataListResult styleDataListResult) {
+        public static String getResultType(StyleDataListResult styleDataListResult) {
             if (styleDataListResult instanceof CirclePosterListResult) {
                 return "circle_poster";
             }

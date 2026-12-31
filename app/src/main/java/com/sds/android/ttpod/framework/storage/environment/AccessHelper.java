@@ -22,7 +22,7 @@ import java.util.Set;
 public final class AccessHelper {
 
     /* renamed from: a */
-    private static C2030a f6986a;
+    private static PreferenceContentObserver contentObserver;
 
     /* renamed from: b */
     private static Context context = null;
@@ -31,22 +31,22 @@ public final class AccessHelper {
     /* compiled from: AccessHelper.java */
     /* renamed from: com.sds.android.ttpod.framework.storage.environment.a$a */
     /* loaded from: classes.dex */
-    public static class C2030a extends BroadcastReceiver {
+    public static class PreferenceContentObserver extends BroadcastReceiver {
 
         /* renamed from: a */
-        private List<Pair<PreferencesID, Preferences.InterfaceC2031a>> f6988a = new ArrayList();
+        private List<Pair<PreferencesID, Preferences.OnPreferenceChangeListener>> f6988a = new ArrayList();
 
-        C2030a() {
+        PreferenceContentObserver() {
         }
 
         /* renamed from: a */
-        void m3083a(PreferencesID preferencesID, Preferences.InterfaceC2031a interfaceC2031a) {
+        void m3083a(PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
             this.f6988a.add(new Pair<>(preferencesID, interfaceC2031a));
         }
 
         /* renamed from: b */
-        void m3081b(PreferencesID preferencesID, Preferences.InterfaceC2031a interfaceC2031a) {
-            for (Pair<PreferencesID, Preferences.InterfaceC2031a> pair : this.f6988a) {
+        void m3081b(PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
+            for (Pair<PreferencesID, Preferences.OnPreferenceChangeListener> pair : this.f6988a) {
                 if (pair.first == preferencesID && pair.second == interfaceC2031a) {
                     this.f6988a.remove(pair);
                     return;
@@ -63,9 +63,9 @@ public final class AccessHelper {
         public void onReceive(Context context, Intent intent) {
             try {
                 PreferencesID valueOf = PreferencesID.valueOf(intent.getStringExtra("preferences_id"));
-                for (Pair<PreferencesID, Preferences.InterfaceC2031a> pair : this.f6988a) {
+                for (Pair<PreferencesID, Preferences.OnPreferenceChangeListener> pair : this.f6988a) {
                     if (pair.first == valueOf) {
-                        ((Preferences.InterfaceC2031a) pair.second).mo2553a(valueOf);
+                        ((Preferences.OnPreferenceChangeListener) pair.second).onPreferenceChanged(valueOf);
                     }
                 }
             } catch (Exception e) {
@@ -104,7 +104,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static boolean m3096a(String str, String str2, Boolean bool) {
+    public static boolean getBoolean(String str, String str2, Boolean bool) {
         try {
             Cursor query = context.getContentResolver().query(parse(str, str2)
                     , null, getStringName(), null, null);
@@ -122,7 +122,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public static void m3087b(String str, String str2, Boolean bool) {
+    public static void putBoolean(String str, String str2, Boolean bool) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(str2, bool.toString());
         try {
@@ -151,7 +151,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public static void m3086b(String str, String str2, String str3) {
+    public static void putString(String str, String str2, String str3) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(str2, str3);
         try {
@@ -181,7 +181,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static void m3094a(String str, String str2, Integer num) {
+    public static void putInt(String str, String str2, Integer num) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(str2, num.toString());
         try {
@@ -193,7 +193,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static long m3097a(String str, String str2, long j) {
+    public static long getLong(String str, String str2, long j) {
         try {
             Cursor query = context.getContentResolver().query(parse(str, str2), null, getStringName(), null, null);
             if (query != null) {
@@ -210,7 +210,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static void m3093a(String str, String str2, Long l) {
+    public static void putLong(String str, String str2, Long l) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(str2, l.toString());
         try {
@@ -222,7 +222,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static void m3095a(String str, String str2, Float f) {
+    public static void putFloat(String str, String str2, Float f) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(str2, f.toString());
         try {
@@ -234,7 +234,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static float m3099a(String str, String str2, float f) {
+    public static float getFloat(String str, String str2, float f) {
         try {
             Cursor query = context.getContentResolver().query(parse(str, str2), null, getStringName(), null, null);
             if (query != null) {
@@ -251,7 +251,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static Set<String> m3091a(String str, String str2, Set<String> set) {
+    public static Set<String> getStringSet(String str, String str2, Set<String> set) {
         Exception e;
         try {
             Cursor query = context.getContentResolver().query(parse(str, str2), null, getSetName(), null, null);
@@ -281,7 +281,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public static void m3085b(String str, String str2, Set<String> set) {
+    public static void putStringSet(String str, String str2, Set<String> set) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(str2, m3090a(set));
         try {
@@ -306,7 +306,7 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static Set<String> m3101a(String str) {
+    public static Set<String> parseStringSet(String str) {
         HashSet hashSet = new HashSet();
         if (str != null && !StringUtils.isEmpty(str)) {
             for (String str2 : str.split("=_=")) {
@@ -318,25 +318,25 @@ public final class AccessHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public static synchronized void m3102a(Context context, PreferencesID preferencesID, Preferences.InterfaceC2031a interfaceC2031a) {
+    public static synchronized void registerPreferenceListener(Context context, PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
         synchronized (AccessHelper.class) {
-            if (f6986a == null) {
-                f6986a = new C2030a();
-                com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, f6986a, C2030a.m3082b());
+            if (contentObserver == null) {
+                contentObserver = new PreferenceContentObserver();
+                com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, contentObserver, PreferenceContentObserver.m3082b());
             }
-            f6986a.m3083a(preferencesID, interfaceC2031a);
+            contentObserver.m3083a(preferencesID, interfaceC2031a);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public static synchronized void m3088b(Context context, PreferencesID preferencesID, Preferences.InterfaceC2031a interfaceC2031a) {
+    public static synchronized void unregisterPreferenceListener(Context context, PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
         synchronized (AccessHelper.class) {
-            if (f6986a != null) {
-                f6986a.m3081b(preferencesID, interfaceC2031a);
-                if (f6986a.m3084a()) {
-                    com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(context, f6986a);
-                    f6986a = null;
+            if (contentObserver != null) {
+                contentObserver.m3081b(preferencesID, interfaceC2031a);
+                if (contentObserver.m3084a()) {
+                    com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(context, contentObserver);
+                    contentObserver = null;
                 }
             }
         }

@@ -53,7 +53,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     private View.OnClickListener mHeaderButtonClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.musiccircle.UserPostListFragment.4
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (!ViewUtils.m4641a()) {
+            if (!ViewUtils.isFastDoubleClick()) {
                 int id = view.getId();
                 if (id == R.id.image_avatar || id == R.id.text_profile_nick_name) {
                     UserPostListFragment.this.showUserInfo();
@@ -124,7 +124,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     }
 
     private void bindFollowButton() {
-        boolean booleanValue = ((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FOLLOWED, Long.valueOf(getUser().getUserId())), Boolean.class)).booleanValue();
+        boolean booleanValue = ((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FOLLOWED, Long.valueOf(getUser().getUserId())), Boolean.class)).booleanValue();
         if (this.mToggleFollowView != null) {
             this.mToggleFollowView.setText(booleanValue ? R.string.remove_follow : R.string.add_follow);
         }
@@ -161,7 +161,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     private void startRefreshAnimation() {
         if (this.mRefreshAction != null) {
             this.mRefreshAction.m7155c(true);
-            this.mRefreshAction.m7169a(ThemeManager.m3265a(ThemeElement.TOP_BAR_REFRESH_IMAGE));
+            this.mRefreshAction.m7169a(ThemeManager.getDrawable(ThemeElement.TOP_BAR_REFRESH_IMAGE));
             this.mRefreshAction.m7152e();
         }
     }
@@ -348,12 +348,12 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
         onLoadFinished();
     }
 
-    @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(getRootView(), "BackgroundMaskColor");
-        ThemeUtils.m8168a(this.mRefreshAction, ThemeElement.TOP_BAR_REFRESH_IMAGE, (int) R.string.icon_refresh_with_two_arrow, ThemeElement.TOP_BAR_TEXT);
-        ThemeUtils.m8168a(this.mEditAction, ThemeElement.TOP_BAR_EDIT_IMAGE, (int) R.string.icon_edit, ThemeElement.TOP_BAR_TEXT);
+        ThemeManager.applyTheme(getRootView(), "BackgroundMaskColor");
+        ThemeUtils.bindActionBarItem(this.mRefreshAction, ThemeElement.TOP_BAR_REFRESH_IMAGE, (int) R.string.icon_refresh_with_two_arrow, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItem(this.mEditAction, ThemeElement.TOP_BAR_EDIT_IMAGE, (int) R.string.icon_edit, ThemeElement.TOP_BAR_TEXT);
         getActionBarController().onThemeLoaded();
     }
 
@@ -389,7 +389,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
             this.mToggleFollowView.setText(R.string.is_processing);
             TTPodUser user = getUser();
             long userId = user.getUserId();
-            if (((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_FOLLOWED, Long.valueOf(user.getUserId())), Boolean.class)).booleanValue()) {
+            if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_FOLLOWED, Long.valueOf(user.getUserId())), Boolean.class)).booleanValue()) {
                 CommandCenter.getInstance().execute(new Command(CommandID.UNFOLLOW_FRIEND, Long.valueOf(userId), ""));
             } else {
                 CommandCenter.getInstance().execute(new Command(CommandID.FOLLOW_FRIEND, Long.valueOf(userId), ""));

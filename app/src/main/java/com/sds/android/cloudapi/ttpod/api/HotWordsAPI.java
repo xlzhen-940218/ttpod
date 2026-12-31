@@ -8,7 +8,7 @@ import com.sds.android.sdk.lib.request.Request;
 /* loaded from: classes.dex */
 public class HotWordsAPI {
     /* renamed from: a */
-    public static Request<HotwordsResult> m8884a() {
-        return new GetMethodRequest(HotwordsResult.class, "http://ayyc.ttpod.com").m8542a("search_words");
+    public static Request<HotwordsResult> getHotWords() {
+        return new GetMethodRequest(HotwordsResult.class, "http://ayyc.ttpod.com").addPathSegment("search_words");
     }
 }

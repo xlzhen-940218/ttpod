@@ -221,7 +221,7 @@ public class AnimTransView extends android.widget.ImageView {
                 canvas.save();
                 canvas.translate(0.0f, this.height - this.paddingTop);
                 canvas.scale(1.0f, -1.0f);
-                m3512a(canvas, drawable);
+                drawScaledDrawable(canvas, drawable);
                 canvas.restore();
                 if (this.reflectionPaint != null) {
                     canvas.drawRect(0.0f, 0.0f, this.width - this.paddingLeft, this.reflectionHeight, this.reflectionPaint);
@@ -295,7 +295,7 @@ public class AnimTransView extends android.widget.ImageView {
     private void setScaledDrawable(Drawable drawable) {
         Drawable clipBitmapDrawable = (!(drawable instanceof BitmapDrawable) || (drawable instanceof ClipBitmapDrawable)) ? drawable : new ClipBitmapDrawable(getResources(), ((BitmapDrawable) drawable).getBitmap());
         if (clipBitmapDrawable instanceof ClipBitmapDrawable) {
-            ((ClipBitmapDrawable) clipBitmapDrawable).m3751a(this.width - this.paddingLeft, this.height - this.paddingTop);
+            ((ClipBitmapDrawable) clipBitmapDrawable).setClipScale(this.width - this.paddingLeft, this.height - this.paddingTop);
         }
         super.setImageDrawable(clipBitmapDrawable);
     }
@@ -341,7 +341,7 @@ public class AnimTransView extends android.widget.ImageView {
         if (drawable != null) {
             canvas.save();
             canvas.translate(this.paddingLeft, this.paddingTop);
-            m3512a(canvas, drawable);
+            drawScaledDrawable(canvas, drawable);
             if (this.reflectionHeight > 0 && this.reflectionBitmap != null && PlatformUtils.sdkThan14()) {
                 canvas.translate(0.0f, (this.height - this.paddingTop) + this.divideHieght);
                 canvas.drawBitmap(this.reflectionBitmap, 0.0f, 0.0f, (Paint) null);
@@ -351,7 +351,7 @@ public class AnimTransView extends android.widget.ImageView {
     }
 
     /* renamed from: a */
-    private void m3512a(Canvas canvas, Drawable drawable) {
+    private void drawScaledDrawable(Canvas canvas, Drawable drawable) {
         drawable.setBounds(0, 0, this.width - this.paddingLeft, this.height - this.paddingTop);
         drawable.draw(canvas);
     }
@@ -407,7 +407,7 @@ public class AnimTransView extends android.widget.ImageView {
     }
 
     /* renamed from: a */
-    public void m3514a(int reflectionMaskStartColor, int reflectionMaskEndColor) {
+    public void setReflectionMaskColors(int reflectionMaskStartColor, int reflectionMaskEndColor) {
         this.reflectionMaskStartColor = reflectionMaskStartColor;
         this.reflectionMaskEndColor = reflectionMaskEndColor;
         drawReflection();

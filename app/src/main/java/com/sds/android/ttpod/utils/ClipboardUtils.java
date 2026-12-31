@@ -11,7 +11,7 @@ import com.sds.android.sdk.lib.util.SDKVersionUtils;
 public final class ClipboardUtils {
     @SuppressLint({"NewApi"})
     /* renamed from: a */
-    public static void m8306a(Context context, CharSequence charSequence) {
+    public static void copyToClipboard(Context context, CharSequence charSequence) {
         if (SDKVersionUtils.sdkThan11()) {
             ((ClipboardManager) context.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("ttpodImei", charSequence));
         } else {

@@ -94,139 +94,49 @@ public final class ImageLoadTask {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x008e A[Catch: Exception -> 0x009c, TryCatch #4 {Exception -> 0x009c, blocks: (B:43:0x0085, B:45:0x008e, B:47:0x0093, B:49:0x0098), top: B:69:0x0085 }] */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0093 A[Catch: Exception -> 0x009c, TryCatch #4 {Exception -> 0x009c, blocks: (B:43:0x0085, B:45:0x008e, B:47:0x0093, B:49:0x0098), top: B:69:0x0085 }] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0098 A[Catch: Exception -> 0x009c, TRY_LEAVE, TryCatch #4 {Exception -> 0x009c, blocks: (B:43:0x0085, B:45:0x008e, B:47:0x0093, B:49:0x0098), top: B:69:0x0085 }] */
-    /* renamed from: a */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private static boolean download(String str, String str2) {
-        FileOutputStream fileOutputStream;
-        BufferedInputStream bufferedInputStream;
-        BufferedOutputStream bufferedOutputStream;
-        boolean z = false;
-        BufferedOutputStream bufferedOutputStream2 = null;
-        bufferedOutputStream2 = null;
-        //r3 = null;
-        bufferedOutputStream2 = null;
-        Throwable th;
-        Exception e;
-        BufferedInputStream bufferedInputStream2 = null;
-        HttpRequest.Response m8708a = HttpRequest.m8708a(new HttpGet(str), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
-        if (m8708a != null && m8708a.getStatusCode() == 200) {
+    private static boolean download(String url, String savePath) {
+        FileOutputStream fileOutputStream = null;
+        BufferedInputStream bufferedInputStream = null;
+        BufferedOutputStream bufferedOutputStream = null;
+        boolean success = false;
+        HttpRequest.Response response = HttpRequest.executeGetRequest(new HttpGet(url), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
+        if (response != null && response.getStatusCode() == 200) {
             try {
-                fileOutputStream = new FileOutputStream(str2);
-                try {
-                    bufferedInputStream = new BufferedInputStream(m8708a.getInputStream(), 8192);
-                    try {
-                        BufferedOutputStream bufferedOutputStream3 = new BufferedOutputStream(fileOutputStream, 8192);
-                        int i = 0;
-                        while (true) {
-                            try {
-                                int read = bufferedInputStream.read(TEMP_DATA);
-                                if (read < 0) {
-                                    if (i >= 10) {
-                                        break;
-                                    }
-                                    i++;
-                                } else {
-                                    bufferedOutputStream3.write(TEMP_DATA, 0, read);
-                                }
-                            } catch (Exception e1) {
-                                e = e1;
-                                bufferedInputStream2 = bufferedInputStream;
-                                bufferedOutputStream = bufferedOutputStream3;
-                                try {
-                                    e.printStackTrace();
-                                    try {
-                                        m8708a.getInputStream().close();
-                                        if (bufferedInputStream2 != null) {
-                                            bufferedInputStream2.close();
-                                        }
-                                        if (bufferedOutputStream != null) {
-                                            bufferedOutputStream.close();
-                                        }
-                                        if (fileOutputStream != null) {
-                                            fileOutputStream.close();
-                                        }
-                                    } catch (Exception e2) {
-                                        e2.printStackTrace();
-                                    }
-                                    return z;
-                                } catch (Throwable th1) {
-                                    th = th1;
-                                    BufferedInputStream bufferedInputStream3 = bufferedInputStream2;
-                                    bufferedOutputStream2 = bufferedOutputStream;
-                                    bufferedInputStream = bufferedInputStream3;
-                                    try {
-                                        m8708a.getInputStream().close();
-                                        if (bufferedInputStream != null) {
-                                            bufferedInputStream.close();
-                                        }
-                                        if (bufferedOutputStream2 != null) {
-                                            bufferedOutputStream2.close();
-                                        }
-                                        if (fileOutputStream != null) {
-                                            fileOutputStream.close();
-                                        }
-                                    } catch (Exception e3) {
-                                        e3.printStackTrace();
-                                    }
-                                    throw th;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                bufferedOutputStream2 = bufferedOutputStream3;
-                                m8708a.getInputStream().close();
-                                if (bufferedInputStream != null) {
-                                }
-                                if (bufferedOutputStream2 != null) {
-                                }
-                                if (fileOutputStream != null) {
-                                }
-                                throw th;
-                            }
+                fileOutputStream = new FileOutputStream(savePath);
+                bufferedInputStream = new BufferedInputStream(response.getInputStream(), 8192);
+                bufferedOutputStream = new BufferedOutputStream(fileOutputStream, 8192);
+                int emptyReadCount = 0;
+                while (true) {
+                    int read = bufferedInputStream.read(TEMP_DATA);
+                    if (read < 0) {
+                        if (emptyReadCount >= 10) {
+                            break;
                         }
-                        z = true;
-                        try {
-                            m8708a.getInputStream().close();
-                            if (bufferedInputStream != null) {
-                                bufferedInputStream.close();
-                            }
-                            if (bufferedOutputStream3 != null) {
-                                bufferedOutputStream3.close();
-                            }
-                            if (fileOutputStream != null) {
-                                fileOutputStream.close();
-                            }
-                        } catch (Exception e4) {
-                            e4.printStackTrace();
-                        }
-                    } catch (Exception e5) {
-                        e = e5;
-                        bufferedOutputStream = null;
-                        bufferedInputStream2 = bufferedInputStream;
-                    } catch (Throwable th3) {
-                        th = th3;
+                        emptyReadCount++;
+                    } else {
+                        bufferedOutputStream.write(TEMP_DATA, 0, read);
                     }
-                } catch (Exception e6) {
-                    e = e6;
-                    bufferedOutputStream = null;
-                } catch (Throwable th4) {
-                    th = th4;
-                    bufferedInputStream = null;
                 }
-            } catch (Exception e7) {
-                e = e7;
-                fileOutputStream = null;
-                bufferedOutputStream = null;
-            } catch (Throwable th5) {
-                th = th5;
-                fileOutputStream = null;
-                bufferedInputStream = null;
+                success = true;
+            } catch (Exception e) {
+                e.printStackTrace();
+            } finally {
+                try {
+                    response.getInputStream().close();
+                    if (bufferedInputStream != null) {
+                        bufferedInputStream.close();
+                    }
+                    if (bufferedOutputStream != null) {
+                        bufferedOutputStream.close();
+                    }
+                    if (fileOutputStream != null) {
+                        fileOutputStream.close();
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
         }
-        return z;
+        return success;
     }
 }

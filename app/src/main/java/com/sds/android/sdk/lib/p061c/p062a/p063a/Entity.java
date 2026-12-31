@@ -7,15 +7,10 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-/* renamed from: com.sds.android.sdk.lib.c.a.a.a */
-/* loaded from: classes.dex */
 public @interface Entity {
-    /* renamed from: a */
-    String m8646a() default "";
+    String tableName() default "";
 
-    /* renamed from: b */
-    PrimaryKey m8645b() default @PrimaryKey;
+    PrimaryKey primaryKey() default @PrimaryKey;
 
-    /* renamed from: c */
-    Index[] m8644c() default {};
+    Index[] indices() default {};
 }

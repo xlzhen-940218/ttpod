@@ -317,9 +317,9 @@ public class ViewController {
             this.sampleRateView = textView;
         } else if (textView instanceof AutoScrollableTextView) {
             AutoScrollableTextView autoScrollableTextView = (AutoScrollableTextView) textView;
-            if (autoScrollableTextView.m3491a("Title")
-                    || autoScrollableTextView.m3491a("Artist")
-                    || autoScrollableTextView.m3491a("Album")) {
+            if (autoScrollableTextView.hasTextKey("Title")
+                    || autoScrollableTextView.hasTextKey("Artist")
+                    || autoScrollableTextView.hasTextKey("Album")) {
                 this.autoScrollableTextViews.add(autoScrollableTextView);
             }
         }
@@ -602,7 +602,7 @@ public class ViewController {
     /* renamed from: a_ */
     public void mo6442a_(int i) {
         if (this.lyricShowView != null) {
-            this.lyricShowView.m3431g();
+            this.lyricShowView.reformatLyric();
         }
     }
 
@@ -641,10 +641,10 @@ public class ViewController {
         m6534b(mediaItem.getDuration().intValue());
         mo6443a(mediaItem.getFav());
         if (z && this.lyricShowView != null) {
-            String m3193b = Cache.getInstance().m3193b(mediaItem);
-            boolean m3453b = this.lyricShowView.m3453b(m3193b);
-            LogUtils.debug("ViewController", "looklyricloading updateView %s want setState equalLyricFile=%b cachePath=%s", getClass().getSimpleName(), Boolean.valueOf(m3453b), m3193b);
-            if (!m3453b) {
+            String getCurrentLyricPath = Cache.getInstance().getCurrentLyricPath(mediaItem);
+            boolean isSameLyricPath = this.lyricShowView.isSameLyricPath(getCurrentLyricPath);
+            LogUtils.debug("ViewController", "looklyricloading updateView %s want setState equalLyricFile=%b cachePath=%s", getClass().getSimpleName(), Boolean.valueOf(isSameLyricPath), getCurrentLyricPath);
+            if (!isSameLyricPath) {
                 this.lyricShowView.setState(1);
             }
         }
@@ -675,7 +675,7 @@ public class ViewController {
             this.albumView.setText(album);
         }
         for (AutoScrollableTextView autoScrollableTextView : this.autoScrollableTextViews) {
-            autoScrollableTextView.m3490a("Title", title, "Artist", artist, "Album", album);
+            autoScrollableTextView.setScrollTexts("Title", title, "Artist", artist, "Album", album);
         }
     }
 
@@ -699,7 +699,7 @@ public class ViewController {
     public void mo6447a(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
         m6537a(mediaItem, true);
         if (this.lyricShowView != null) {
-            this.lyricShowView.setFadeColor(Preferences.m3042T());
+            this.lyricShowView.setFadeColor(Preferences.isLyricFade());
             this.lyricShowView.setKalaOK(Preferences.kalaOkEnabled());
             this.lyricShowView.setMtvPositionDown(true);
             if (this.lyricShowView.getDisplayMode() != LyricView.LyricDisplayEnum.MTV || !this.lyricShowView.getColorBySkin()) {
@@ -728,8 +728,8 @@ public class ViewController {
     /* renamed from: h */
     public void m6523h(int i) {
         if (this.lyricShowView != null) {
-            this.lyricShowView.m3459b(0, this.lyricShowView.getDefaultFontSizeHighlight() + i);
-            this.lyricShowView.m3482a(0, this.lyricShowView.getDefaultFontSizeNormal() + i);
+            this.lyricShowView.setHighlightTextSize(0, this.lyricShowView.getDefaultFontSizeHighlight() + i);
+            this.lyricShowView.setNormalTextSize(0, this.lyricShowView.getDefaultFontSizeNormal() + i);
         }
     }
 
@@ -793,7 +793,7 @@ public class ViewController {
         this.f4211W = lyric;
         if (this.lyricShowView != null) {
             this.lyricShowView.setLyric(lyric);
-            this.lyricShowView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+            this.lyricShowView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
         }
     }
 

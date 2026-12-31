@@ -12,203 +12,164 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* renamed from: com.sds.android.sdk.lib.request.m */
-/* loaded from: classes.dex */
 public abstract class Request<R extends BaseResult> {
 
-    /* renamed from: a */
     private Class<R> resultModel;
 
-    /* renamed from: b */
-    private Class<?> f2421b;
+    private Class<?> resultHookClass;
 
-    /* renamed from: c */
     private R result;
 
-    /* renamed from: d */
     private long requestTime;
 
-    /* renamed from: e */
     private HashMap<String, Object> paramsMaps = new HashMap<>();
 
-    /* renamed from: f */
-    private HashMap<String, Object> f2425f = new HashMap<>();
+    private HashMap<String, Object> jsonFields = new HashMap<>();
 
-    /* renamed from: g */
-    private HashMap<String, Object> f2426g = new HashMap<>();
+    private HashMap<String, Object> headers = new HashMap<>();
 
-    /* renamed from: h */
-    private ArrayList<Object> f2427h = new ArrayList<>();
+    private ArrayList<Object> pathSegments = new ArrayList<>();
 
-    /* renamed from: i */
     private String url;
 
-    /* renamed from: j */
     private AsyncRequestTask asyncRequestTask;
 
-    /* renamed from: k */
-    private InterfaceC0601a f2430k;
+    private ResponsePreprocessor responsePreprocessor;
 
-    /* renamed from: l */
     private String uri;
 
-    /* compiled from: Request.java */
-    /* renamed from: com.sds.android.sdk.lib.request.m$a */
-    /* loaded from: classes.dex */
-    public interface InterfaceC0601a {
-        /* renamed from: a */
-        String mo8527a(String str);
+    public interface ResponsePreprocessor {
+        String preprocess(String responseBody);
     }
 
-    /* renamed from: a */
-    protected abstract HttpRequest.Response doHttpRequest(String str, HashMap<String, Object> hashMap, HashMap<String, Object> hashMap2, HashMap<String, Object> hashMap3);
+    protected abstract HttpRequest.Response doHttpRequest(String url, HashMap<String, Object> headers, HashMap<String, Object> params, HashMap<String, Object> jsonFields);
 
-    /* renamed from: a */
-    public Request<R> m8543a(Class<?> cls) {
-        this.f2421b = cls;
+    public Request<R> setResultHookClass(Class<?> cls) {
+        this.resultHookClass = cls;
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: d */
-    public Class<?> m8534d() {
-        return this.f2421b;
+    protected Class<?> getResultHookClass() {
+        return this.resultHookClass;
     }
 
-    public Request(Class<R> cls, String url) {
-        if (!BaseResult.class.isAssignableFrom(cls)) {
+    public Request(Class<R> resultClass, String url) {
+        if (!BaseResult.class.isAssignableFrom(resultClass)) {
             throw new IllegalArgumentException("resultClass must be subClass of BaseResult!");
         }
-        this.resultModel = cls;
+        this.resultModel = resultClass;
         this.asyncRequestTask = new AsyncRequestTask();
         this.url = url;
         clear();
     }
 
-    /* renamed from: a */
-    public void m8545a(InterfaceC0601a interfaceC0601a) {
-        this.f2430k = interfaceC0601a;
+    public void setResponsePreprocessor(ResponsePreprocessor preprocessor) {
+        this.responsePreprocessor = preprocessor;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: a */
-    public String getUrl() {
+    protected String getUrl() {
         return this.url;
     }
 
-    /* renamed from: a */
-    public Request<R> m8540a(Map<String, Object> map) {
+    public Request<R> putParams(Map<String, Object> map) {
         for (Map.Entry<String, Object> entry : map.entrySet()) {
             putParams(entry.getKey(), entry.getValue());
         }
         return this;
     }
 
-    /* renamed from: b */
-    public Request<R> putParams(String str, Object obj) {
-        if (!isNull(obj)) {
-            this.paramsMaps.put(str, obj.toString());
+    public Request<R> putParams(String key, Object value) {
+        if (!isNull(value)) {
+            this.paramsMaps.put(key, value.toString());
             clear();
         }
         return this;
     }
 
-    /* renamed from: c */
-    public Request<R> m8535c(String str, Object obj) {
-        this.f2425f.put(str, obj);
+    public Request<R> putJsonField(String key, Object value) {
+        this.jsonFields.put(key, value);
         return this;
     }
 
-    /* renamed from: a */
-    public Request<R> m8542a(Object obj) {
-        if (!isNull(obj)) {
-            if (obj.getClass().isArray() || (obj instanceof Collection)) {
-                obj = StringUtils.spliceStringAndArray("_", obj);
+    public Request<R> addPathSegment(Object segment) {
+        if (!isNull(segment)) {
+            if (segment.getClass().isArray() || (segment instanceof Collection)) {
+                segment = StringUtils.spliceStringAndArray("_", segment);
             }
-            this.f2427h.add(obj);
+            this.pathSegments.add(segment);
             clear();
         }
         return this;
     }
 
-    /* renamed from: b */
     private boolean isNull(Object obj) {
         return obj == null || StringUtils.isEmpty(obj.toString());
     }
 
-    /* renamed from: d */
-    public Request<R> m8533d(String str, Object obj) {
-        if (!isNull(obj)) {
-            this.f2426g.put(str, String.valueOf(obj));
+    public Request<R> putHeader(String key, Object value) {
+        if (!isNull(value)) {
+            this.headers.put(key, String.valueOf(value));
             clear();
         }
         return this;
     }
 
-    /* renamed from: e */
-    public String m8532e() {
+    public String getFinalUri() {
         return this.uri;
     }
 
-    /* renamed from: f */
     public R execute() {
         LogUtils.info("Request", "in execute lookNetProblem");
         if (checkResultAndRequestTime()) {
             return this.result;
         }
-        this.uri = mo8536c();
+        this.uri = buildUrl();
         LogUtils.info("Request", "in execute lookNetProblem url=%s", this.uri);
-        return m8539b(doHttpRequest(this.uri + (this.uri.indexOf("?") == -1 ? "?" : "&") + "utdid=" + EnvironmentUtils.UUIDConfig.getUtdid(), this.f2426g, this.paramsMaps, this.f2425f));
+        return parseResponse(doHttpRequest(this.uri + (this.uri.indexOf("?") == -1 ? "?" : "&") + "utdid=" + EnvironmentUtils.UUIDConfig.getUtdid(), this.headers, this.paramsMaps, this.jsonFields));
     }
 
-    /* renamed from: a */
-    public void m8544a(RequestCallback<R> requestCallback) {
-        this.asyncRequestTask.m8562a(this, requestCallback, new Object[0]);
+    public void executeAsync(RequestCallback<R> requestCallback) {
+        this.asyncRequestTask.execute(this, requestCallback, new Object[0]);
     }
 
-    /* renamed from: g */
     protected boolean checkResultAndRequestTime() {
         return this.result != null && System.currentTimeMillis() < this.requestTime;
     }
 
-    /* renamed from: h */
     public void clear() {
         this.result = null;
         this.requestTime = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: c */
-    public String mo8536c() {
-        String url = getUrl();
-        String m8343a = StringUtils.arrayToString("/", this.f2427h);
-        if (!StringUtils.isEmpty(m8343a)) {
-            url = StringUtils.spliceStringAndArray("/", url, m8343a);
+    public String buildUrl() {
+        String baseUrl = getUrl();
+        String path = StringUtils.arrayToString("/", this.pathSegments);
+        if (!StringUtils.isEmpty(path)) {
+            baseUrl = StringUtils.spliceStringAndArray("/", baseUrl, path);
         }
-        LogUtils.debug("Request", url);
-        return url;
+        LogUtils.debug("Request", baseUrl);
+        return baseUrl;
     }
 
-    /* renamed from: a */
-    protected R getResult(HttpRequest.Response c0586a) {
-        if (c0586a == null) {
+    protected R getResult(HttpRequest.Response response) {
+        if (response == null) {
             LogUtils.error("Request", "Http request result is null, stop parse.");
             return null;
         }
         try {
             try {
-                String m8347a = StringUtils.streamToString(c0586a.getInputStream());
-                LogUtils.debug("Request", "TEST: jsonString %s", m8347a);
-                if (this.f2430k != null) {
-                    m8347a = this.f2430k.mo8527a(m8347a);
+                String jsonString = StringUtils.streamToString(response.getInputStream());
+                LogUtils.debug("Request", "TEST: jsonString %s", jsonString);
+                if (this.responsePreprocessor != null) {
+                    jsonString = this.responsePreprocessor.preprocess(jsonString);
                 }
-                R r = (R) JSONUtils.fromJson(m8347a,  this.resultModel);
+                R parsed = (R) JSONUtils.fromJson(jsonString, this.resultModel);
                 try {
-                    c0586a.getInputStream().close();
-                    return r;
+                    response.getInputStream().close();
+                    return parsed;
                 } catch (Exception e) {
                     e.printStackTrace();
-                    return r;
+                    return parsed;
                 }
             } catch (Exception e2) {
                 e2.printStackTrace();
@@ -216,95 +177,80 @@ public abstract class Request<R extends BaseResult> {
             }
         } finally {
             try {
-                c0586a.getInputStream().close();
+                response.getInputStream().close();
             } catch (Exception e3) {
                 e3.printStackTrace();
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: i */
-    public R m8528i() {
-        R r;
+    public R newResultInstance() {
+        R instance;
         try {
-            r = this.resultModel.newInstance();
-        } catch (IllegalAccessException e) {
+            instance = this.resultModel.newInstance();
+        } catch (IllegalAccessException | InstantiationException e) {
             e.printStackTrace();
-            r = null;
-        } catch (InstantiationException e2) {
-            e2.printStackTrace();
-            r = null;
+            instance = null;
         }
-        if (r == null) {
+        if (instance == null) {
             LogUtils.error("Request", "return null, this should not happen.");
         }
-        return r;
+        return instance;
     }
 
-    /* renamed from: b */
-    private R m8539b(HttpRequest.Response c0586a) {
-        R result = getResult(c0586a);
-        if (result != null) {
-            this.requestTime = (result.getTTL() - HttpRequest.Response.getAge()) + System.currentTimeMillis();
+    private R parseResponse(HttpRequest.Response response) {
+        R parsedResult = getResult(response);
+        if (parsedResult != null) {
+            this.requestTime = (parsedResult.getTTL() - HttpRequest.Response.getAge()) + System.currentTimeMillis();
         } else {
-            result = m8528i();
-            if (c0586a == null) {
-                result.setCode(-1);
-                result.setMessage("无法连接到服务器");
+            parsedResult = newResultInstance();
+            if (response == null) {
+                parsedResult.setCode(-1);
+                parsedResult.setMessage("无法连接到服务器");
             } else {
-                result.setCode(-2);
-                result.setMessage(String.format("无法解析数据，HTTP返回代码%d", Integer.valueOf(c0586a.getStatusCode())));
+                parsedResult.setCode(-2);
+                parsedResult.setMessage(String.format("无法解析数据，HTTP返回代码%d", Integer.valueOf(response.getStatusCode())));
             }
         }
-        this.result = result;
-        return result;
+        this.result = parsedResult;
+        return parsedResult;
     }
 
     public String toString() {
-        String str;
-        String str2;
-        String str3;
+        String headerStr;
+        String paramStr;
+        String jsonFieldStr;
         String next = null;
         String next2 = null;
         String next3 = null;
-        String str4 = "";
-        Iterator<String> it = this.f2426g.keySet().iterator();
-        while (true) {
-            str = str4;
-            if (!it.hasNext()) {
-                break;
-            }
-            str4 = str + it.next() + ":" + this.f2426g.get(next3) + " ";
+        StringBuilder sb = new StringBuilder();
+        Iterator<String> it = this.headers.keySet().iterator();
+        while (it.hasNext()) {
+            sb.append(it.next()).append(":").append(this.headers.get(next3)).append(" ");
         }
-        String str5 = "";
+        headerStr = sb.toString();
+        StringBuilder sb2 = new StringBuilder();
         Iterator<String> it2 = this.paramsMaps.keySet().iterator();
-        while (true) {
-            str2 = str5;
-            if (!it2.hasNext()) {
-                break;
-            }
-            str5 = str2 + it2.next() + ":" + this.paramsMaps.get(next2) + " ";
+        while (it2.hasNext()) {
+            sb2.append(it2.next()).append(":").append(this.paramsMaps.get(next2)).append(" ");
         }
-        String str6 = "";
-        Iterator<String> it3 = this.f2425f.keySet().iterator();
-        while (true) {
-            str3 = str6;
-            if (!it3.hasNext()) {
-                break;
-            }
-            str6 = str3 + it3.next() + ":" + this.f2425f.get(next) + " ";
+        paramStr = sb2.toString();
+        StringBuilder sb3 = new StringBuilder();
+        Iterator<String> it3 = this.jsonFields.keySet().iterator();
+        while (it3.hasNext()) {
+            sb3.append(it3.next()).append(":").append(this.jsonFields.get(next)).append(" ");
         }
-        String str7 = "url: " + mo8536c();
-        if (!StringUtils.isEmpty(str)) {
-            str7 = str7 + " " + str;
+        jsonFieldStr = sb3.toString();
+        String resultStr = "url: " + buildUrl();
+        if (!StringUtils.isEmpty(headerStr)) {
+            resultStr = resultStr + " " + headerStr;
         }
-        if (!StringUtils.isEmpty(str2)) {
-            str7 = str7 + " " + str2;
+        if (!StringUtils.isEmpty(paramStr)) {
+            resultStr = resultStr + " " + paramStr;
         }
-        if (!StringUtils.isEmpty(str3)) {
-            return str7 + " " + str3;
+        if (!StringUtils.isEmpty(jsonFieldStr)) {
+            return resultStr + " " + jsonFieldStr;
         }
-        return str7;
+        return resultStr;
     }
 }

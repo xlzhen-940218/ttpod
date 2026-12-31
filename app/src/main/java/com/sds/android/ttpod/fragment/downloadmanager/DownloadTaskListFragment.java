@@ -76,11 +76,11 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mTaskListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mTaskListView, ThemeElement.COMMON_SEPARATOR);
         this.mStateView.onThemeLoaded();
         this.mTaskAdapter.notifyDataSetChanged();
     }
@@ -115,7 +115,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         this.mTaskListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view2, int i, long j) {
-                DownloadTaskInfo downloadTaskInfo = DownloadTaskListFragment.this.mTasks.get(ListViewUtils.m8266a(DownloadTaskListFragment.this.mTaskListView.getHeaderViewsCount(), i, DownloadTaskListFragment.this.mTasks.size()));
+                DownloadTaskInfo downloadTaskInfo = DownloadTaskListFragment.this.mTasks.get(ListViewUtils.getDataPosition(DownloadTaskListFragment.this.mTaskListView.getHeaderViewsCount(), i, DownloadTaskListFragment.this.mTasks.size()));
                 switch (downloadTaskInfo.getState().intValue()) {
                     case 0:
                     case 1:
@@ -328,7 +328,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
                 }
             });
             m5709a(downloadTaskInfo, c1435a);
-            c1435a.m3250a(ThemeUtils.m8163b());
+            c1435a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         }
 
         /* renamed from: a */
@@ -356,7 +356,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
             switch (downloadTaskInfo.getState().intValue()) {
                 case 1:
                 case 2:
-                    int intValue = ((Integer) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_TASK_DOWNLOADED_LENGTH, downloadTaskInfo), Integer.class)).intValue();
+                    int intValue = ((Integer) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TASK_DOWNLOADED_LENGTH, downloadTaskInfo), Integer.class)).intValue();
                     downloadTaskInfo.setDownloadLength(intValue);
                     i = 0;
                     i2 = intValue;
@@ -395,7 +395,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         /* JADX INFO: Access modifiers changed from: package-private */
         /* renamed from: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment$a$a */
         /* loaded from: classes.dex */
-        public final class C1435a extends ThemeManager.AbstractC2018a {
+        public final class C1435a extends ThemeManager.ThemeObserver {
 
             /* renamed from: b */
             private View f5029b;
@@ -428,15 +428,15 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
                 this.f5035h = (IconTextView) viewGroup.findViewById(R.id.download_delete);
             }
 
-            @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.AbstractC2018a
+            @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
             /* renamed from: a */
-            protected void mo3251a() {
-                ThemeManager.m3269a(this.f5029b, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-                ThemeManager.m3269a(this.f5031d, ThemeElement.COMMON_PROGRESS_BAR);
-                ThemeManager.m3269a(this.f5030c, ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.m3269a(this.f5032e, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeManager.m3269a(this.f5033f, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeUtils.m8173a(this.f5035h, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            protected void onThemeLoaded() {
+                ThemeManager.applyTheme(this.f5029b, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+                ThemeManager.applyTheme(this.f5031d, ThemeElement.COMMON_PROGRESS_BAR);
+                ThemeManager.applyTheme(this.f5030c, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(this.f5032e, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(this.f5033f, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeUtils.applyIconTextColor(this.f5035h, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
             }
         }
     }

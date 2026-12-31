@@ -40,7 +40,7 @@ public class LrcMtvFormattedLyric implements FormattedLyric {
     }
 
     /* renamed from: c */
-    public FormattedLyric m3683c() {
+    public FormattedLyric formatForMtv() {
         long j;
         int i;
         if (this.lrcLyric == null) {
@@ -54,7 +54,7 @@ public class LrcMtvFormattedLyric implements FormattedLyric {
         while (i2 < mo3672b) {
             LrcSentence lrcLine = this.lrcLyric.getLrcLine(i2);
             if (i2 == mo3672b - 1 || lrcLine.getCurrentLrcText().length() > 0) {
-                m3684a(lrcLine);
+                splitMtvSentence(lrcLine);
                 int i4 = i3;
                 j = startTime;
                 i = i4;
@@ -84,7 +84,7 @@ public class LrcMtvFormattedLyric implements FormattedLyric {
     }
 
     /* renamed from: a */
-    private void m3684a(LrcSentence lrcSentence) {
+    private void splitMtvSentence(LrcSentence lrcSentence) {
         LrcSentence lrcSentence2 = new LrcSentence(lrcSentence);
         this.lrcLineList.add(lrcSentence2);
         lrcSentence2.setLrcTextWidth(this.onMeasureTextListener.measureLrcTextWidth(lrcSentence.getCurrentLrcText()));

@@ -146,8 +146,8 @@ public class SelectDeleteEffectActivity extends SlidingClosableActivity {
             }
             C0697a c0697a = (C0697a) view.getTag();
             PrivateEffectItem privateEffectItem = this.mMyEffectItemList.get(i);
-            c0697a.m8134a().setText(privateEffectItem.m4332a());
-            c0697a.m8133b().setText(getString(R.string.effect_provide_by, privateEffectItem.m4329b()));
+            c0697a.m8134a().setText(privateEffectItem.getEffectId());
+            c0697a.m8133b().setText(getString(R.string.effect_provide_by, privateEffectItem.getSongName()));
             c0697a.m8131d().setVisibility(View.GONE);
             c0697a.m8132c().setVisibility(View.VISIBLE);
             c0697a.m8132c().setChecked(this.mSelectedArray.get(i));

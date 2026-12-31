@@ -74,11 +74,11 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
                 LogUtils.debug("TTImageSwitcher", "handleMessage lookLyricPic what=%d", Integer.valueOf(i));
                 if (i == RESET_SWITCH) {
                     TTImageSwitcher.this.resetSwitch = true;
-                    TTImageSwitcher.this.m3344b();
-                    TTImageSwitcher.this.m3341c();
+                    TTImageSwitcher.this.showNextImage();
+                    TTImageSwitcher.this.scheduleNextSwitch();
                 } else if (i == 2) {
-                    TTImageSwitcher.this.m3344b();
-                    TTImageSwitcher.this.m3341c();
+                    TTImageSwitcher.this.showNextImage();
+                    TTImageSwitcher.this.scheduleNextSwitch();
                 } else if (i == 3) {
                     Bitmap bitmap = (Bitmap) message.obj;
                     LogUtils.debug("TTImageSwitcher", "handleMessage lookLyricPic USE_SINGLE_BITMAP bitmap width=%d height=%d", Integer.valueOf(bitmap != null ? bitmap.getWidth() : -1), Integer.valueOf(bitmap != null ? bitmap.getHeight() : -1));
@@ -98,10 +98,10 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
                 String action = intent.getAction();
                 if ("android.intent.action.SCREEN_OFF".equals(action)) {
                     TTImageSwitcher.this.userPresent = false;
-                    TTImageSwitcher.this.m3347a();
+                    TTImageSwitcher.this.startSwitchIfReady();
                 } else if ("android.intent.action.USER_PRESENT".equals(action)) {
                     TTImageSwitcher.this.userPresent = true;
-                    TTImageSwitcher.this.m3347a();
+                    TTImageSwitcher.this.startSwitchIfReady();
                 } else if (Action.ACTION_AUTO_PLAY_ARTIST_IMAGE.equals(action)) {
                     TTImageSwitcher.this.setAllowStart(intent.getBooleanExtra("state", true));
                 }
@@ -118,17 +118,17 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
             }
             this.handler.removeCallbacksAndMessages(null);
             this.index = -1;
-            m3344b();
+            showNextImage();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m3347a() {
+    public void startSwitchIfReady() {
         boolean z = this.visible && this.userPresent && this.resetSwitch && this.allowStart;
         if (z != this.f6914a) {
             if (z) {
-                m3341c();
+                scheduleNextSwitch();
             } else {
                 this.handler.removeMessages(2);
             }
@@ -138,7 +138,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m3344b() {
+    public void showNextImage() {
         this.index++;
         int size = this.bitmapArrayList.size();
         if (this.index >= size) {
@@ -155,7 +155,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m3341c() {
+    public void scheduleNextSwitch() {
         if ((this.visible && this.userPresent && this.resetSwitch && this.allowStart) && this.bitmapArrayList.size() > 1) {
             this.handler.sendMessageDelayed(this.handler.obtainMessage(2), 15000L);
         }
@@ -190,7 +190,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
             super.onDetachedFromWindow();
             this.visible = false;
             com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(getContext(), this.broadcastReceiver);
-            m3347a();
+            startSwitchIfReady();
             Iterator<Bitmap> it = this.bitmapArrayList.iterator();
             while (it.hasNext()) {
                 Bitmap next = it.next();
@@ -215,14 +215,14 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
         intentFilter.addAction("android.intent.action.USER_PRESENT");
         intentFilter.addAction(Action.ACTION_AUTO_PLAY_ARTIST_IMAGE);
         com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(getContext(), this.broadcastReceiver, intentFilter);
-        m3347a();
+        startSwitchIfReady();
     }
 
     @Override // android.view.View
     protected void onWindowVisibilityChanged(int visibility) {
         super.onWindowVisibilityChanged(visibility);
         this.visible = visibility == VISIBLE;
-        m3347a();
+        startSwitchIfReady();
     }
 
     public void setDefaultImageDrawable(Drawable drawable) {

@@ -116,17 +116,17 @@ public class BaseApplication extends MultiDexApplication {
     /* renamed from: a */
     public void initMain() {
         try {
-            m4622p();
-            Preferences.m3033X(true);
+            updateUserAgentInfo();
+            Preferences.setBackgroundState(true);
             ModuleManager.getInstance().init(this);
-            m4626l();
+            initExtraComponents();
             //StartupStatistic.m4923a(f5694b);
             //AppRuntimeStatistic.m5273a();
             //StartupStatistic.m4920c();
             //AppRuntimeStatistic.m5272a(//AppRuntimeStatistic.EnumC1767a.STARTUP_STATE);
             //StartupStatistic.m4921b("com.sds.android.ttpod.main");
             //AudioEffectStatistic.m5271a();
-            //new //SSystemEvent("SYS_SETTING", "audio_effect").append("status", Boolean.valueOf(Preferences.m2974ad())).post();
+            //new //SSystemEvent("SYS_SETTING", "audio_effect").append("status", Boolean.valueOf(Preferences.isCloudAudioEffectEnabled())).post();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -139,18 +139,18 @@ public class BaseApplication extends MultiDexApplication {
     }
 
     /* renamed from: l */
-    private void m4626l() {
+    private void initExtraComponents() {
 
     }
 
     /* renamed from: d */
     protected void initSupport() {
-        m4622p();
-        SearchSqliteDb.m3133a(this);
+        updateUserAgentInfo();
+        SearchSqliteDb.init(this);
         //AppRuntimeStatistic.m5273a();
         //AppRuntimeStatistic.m5272a(//AppRuntimeStatistic.EnumC1767a.STARTUP_STATE);
         //StartupStatistic.m4921b("com.sds.android.ttpod.support");
-        m4626l();
+        initExtraComponents();
         //StartupStatistic.m4923a(f5694b);
         new Handler().postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.base.BaseApplication.1
             @Override // java.lang.Runnable
@@ -176,7 +176,7 @@ public class BaseApplication extends MultiDexApplication {
     }
 
     /* renamed from: b */
-    public void mo4636b() {
+    public void initOnMainProcess() {
         if (isMainPid()) {
             ModuleManager.getInstance().onAllPreDestroy();
             com.sds.android.ttpod.framework.base.ActivityManager.getInstance().stopAllActivity();
@@ -241,24 +241,24 @@ public class BaseApplication extends MultiDexApplication {
     }
 
     /* renamed from: k */
-    public boolean m4627k() {
-        return m4624n() || m4623o();
+    public boolean isAppInForeground() {
+        return isTopActivityInApp() || isMiniLyricShowing();
     }
 
     /* renamed from: n */
-    private boolean m4624n() {
+    private boolean isTopActivityInApp() {
         List<ActivityManager.RunningTaskInfo> runningTasks = ((ActivityManager) getSystemService(Context.ACTIVITY_SERVICE)).getRunningTasks(1);
         return (runningTasks == null || runningTasks.size() <= 0 || getApplicationInfo().packageName.equals(runningTasks.get(0).topActivity.getPackageName())) ? false : true;
     }
 
     /* renamed from: o */
-    private boolean m4623o() {
-        return Preferences.m2990aQ();
+    private boolean isMiniLyricShowing() {
+        return Preferences.isBackgroundState();
     }
 
     /* renamed from: p */
-    private void m4622p() {
-        TTPodUser m2954aq = Preferences.m2954aq();
-        EnvironmentUtils.UUIDConfig.setTid(m2954aq != null ? m2954aq.getUserId() : 0L);
+    private void updateUserAgentInfo() {
+        TTPodUser getUserInfo = Preferences.getUserInfo();
+        EnvironmentUtils.UUIDConfig.setTid(getUserInfo != null ? getUserInfo.getUserId() : 0L);
     }
 }

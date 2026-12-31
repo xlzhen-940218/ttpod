@@ -141,7 +141,7 @@ public final class CheckerManager implements Checker.InterfaceC0796a, Runnable {
 
     @Override // java.lang.Runnable
     public void run() {
-        if (Preferences.m2954aq() != null) {
+        if (Preferences.getUserInfo() != null) {
             int i = this.f2771f + 1;
             this.f2771f = i;
             if (i < this.f2769d.size()) {

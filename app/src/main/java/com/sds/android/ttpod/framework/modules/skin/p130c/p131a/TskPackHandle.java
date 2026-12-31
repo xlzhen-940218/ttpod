@@ -119,28 +119,28 @@ public class TskPackHandle extends PackHandle {
         }
         byte[] bArr = new byte[16784];
         if (inputStream.read(bArr) > 4 && bArr[0] == 84 && bArr[1] == 80 && bArr[2] == 65 && bArr[3] == 75) {
-            m3758a(bArr, 4);
-            m3758a(bArr, 8);
-            m3758a(bArr, 12);
-            int m3758a = m3758a(bArr, 16);
-            this.title = CodeUtils.m4763a(bArr, 24, m3758a(bArr, 20));
-            int i = m3758a + 20;
-            int[] iArr = new int[m3758a(bArr, i) >> 2];
+            readLittleEndianInt(bArr, 4);
+            readLittleEndianInt(bArr, 8);
+            readLittleEndianInt(bArr, 12);
+            int readLittleEndianInt = readLittleEndianInt(bArr, 16);
+            this.title = CodeUtils.detectEncoding(bArr, 24, readLittleEndianInt(bArr, 20));
+            int i = readLittleEndianInt + 20;
+            int[] iArr = new int[readLittleEndianInt(bArr, i) >> 2];
             int i2 = i + 4;
             for (int i3 = 0; i3 < iArr.length; i3++) {
-                iArr[i3] = m3758a(bArr, i2);
+                iArr[i3] = readLittleEndianInt(bArr, i2);
                 i2 += 4;
             }
             this.skinResourceMaps = new HashMap<>();
             for (int i4 = 0; i4 < iArr.length - 2; i4 += 2) {
                 int i5 = iArr[i4 + 2] - iArr[i4];
                 int[] iArr2 = {iArr[i4 + 1], iArr[i4 + 3] - iArr[i4 + 1]};
-                int m3758a2 = m3758a(bArr, i2);
+                int m3758a2 = readLittleEndianInt(bArr, i2);
                 if (m3758a2 <= 256 && m3758a2 >= 0) {
-                    String m4763a = CodeUtils.m4763a(bArr, i2 + 4, m3758a2);
+                    String detectEncoding = CodeUtils.detectEncoding(bArr, i2 + 4, m3758a2);
                     i2 += i5;
-                    if (m4763a != null) {
-                        this.skinResourceMaps.put(m4763a.toLowerCase(Locale.US), iArr2);
+                    if (detectEncoding != null) {
+                        this.skinResourceMaps.put(detectEncoding.toLowerCase(Locale.US), iArr2);
                     }
                 }
             }
@@ -151,7 +151,7 @@ public class TskPackHandle extends PackHandle {
     }
 
     /* renamed from: a */
-    private int m3758a(byte[] bArr, int i) {
+    private int readLittleEndianInt(byte[] bArr, int i) {
         return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
     }
 }

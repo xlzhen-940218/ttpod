@@ -135,9 +135,9 @@ public class AppWidget91Layout4x4 extends AppWidget91Base {
     protected void onMetaChanged(String str, String str2, String str3) {
         this.mTextViewTitle.setText(str3);
         this.mTextViewArtist.setText(TTTextUtils.validateString(getContext(), str));
-        MediaItem m2454v = this.mSupport.m2454v();
-        if (m2454v != null && !m2454v.isNull()) {
-            this.mSongDuration = m2454v.getDuration().intValue();
+        MediaItem getCurrentMediaItem = this.mSupport.getCurrentMediaItem();
+        if (getCurrentMediaItem != null && !getCurrentMediaItem.isNull()) {
+            this.mSongDuration = getCurrentMediaItem.getDuration().intValue();
         }
         this.mTextViewTime.setText("00:00/" + getFormatTime(this.mSongDuration));
     }
@@ -185,14 +185,14 @@ public class AppWidget91Layout4x4 extends AppWidget91Base {
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void registerPreferenceListener() {
-        Preferences.m3023a(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
-        Preferences.m3023a(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void unRegisterPreferenceListener() {
-        Preferences.m2940b(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
-        Preferences.m2940b(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -205,8 +205,8 @@ public class AppWidget91Layout4x4 extends AppWidget91Base {
                 if ("0".equals(stringExtra.substring(stringExtra.indexOf("Themes") + 7)) && !this.mDefaultTheme91) {
                     this.mDefaultTheme91 = true;
                     setDefaultTheme();
-                    setPlayModeBackground(Preferences.m2862l());
-                    setPlayStateBackground(this.mSupport.m2463m());
+                    setPlayModeBackground(Preferences.getPlayMode());
+                    setPlayStateBackground(this.mSupport.getPlayStatus());
                     return;
                 }
                 if (new File(this.mTheme91Path).exists()) {
@@ -216,15 +216,15 @@ public class AppWidget91Layout4x4 extends AppWidget91Base {
                     this.mDefaultTheme91 = true;
                     setDefaultTheme();
                 }
-                setPlayModeBackground(Preferences.m2862l());
-                setPlayStateBackground(this.mSupport.m2463m());
+                setPlayModeBackground(Preferences.getPlayMode());
+                setPlayStateBackground(this.mSupport.getPlayStatus());
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void updatePlayTime() {
-        this.mTextViewTime.setText(getFormatTime(this.mSupport.m2465k().intValue()) + "/" + getFormatTime(this.mSongDuration));
+        this.mTextViewTime.setText(getFormatTime(this.mSupport.getPlayPosition().intValue()) + "/" + getFormatTime(this.mSongDuration));
     }
 
     private void set91THEME() {

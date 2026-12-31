@@ -127,36 +127,36 @@ public class MediaAccessModule extends BaseModule {
     public void downloadStateChanged(DownloadTaskInfo downloadTaskInfo, Task.ErrorCodeType enumC0579b) {
         if (4 == downloadTaskInfo.getState().intValue()) {
             if ((DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) || DownloadTaskInfo.TYPE_FAVORITE_SONG.equals(downloadTaskInfo.getType()) || DownloadTaskInfo.TYPE_FAVORITE_SONG_LIST.equals(downloadTaskInfo.getType())) && MediaStorage.queryMediaItemBySongID(sContext, MediaStorage.GROUP_ID_ALL_LOCAL, downloadTaskInfo.getFileId()) != null) {
-                m4269f();
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, MediaStorage.GROUP_ID_ALL_LOCAL), ModuleID.MEDIA_ACCESS);
+                clearAsyncLists();
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, MediaStorage.GROUP_ID_ALL_LOCAL), ModuleID.MEDIA_ACCESS);
             }
         }
     }
 
     public void queryGroupItemList(GroupType groupType) {
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_GROUP_LIST, groupType, m4285a(groupType)), ModuleID.MEDIA_ACCESS);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_GROUP_LIST, groupType, getCachedGroupList(groupType)), ModuleID.MEDIA_ACCESS);
     }
 
     public void queryGroupItemList() {
-        List<GroupItem> m4285a = m4285a(GroupType.CUSTOM_LOCAL);
-        m4285a.addAll(m4285a(GroupType.CUSTOM_ONLINE));
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_LOCAL_AND_ONLINE_GROUP_LIST, m4285a), ModuleID.MEDIA_ACCESS);
+        List<GroupItem> getCachedGroupList = getCachedGroupList(GroupType.CUSTOM_LOCAL);
+        getCachedGroupList.addAll(getCachedGroupList(GroupType.CUSTOM_ONLINE));
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_LOCAL_AND_ONLINE_GROUP_LIST, getCachedGroupList), ModuleID.MEDIA_ACCESS);
     }
 
     public void queryGroupItemListByAmountOrder(GroupType groupType) {
-        List<GroupItem> m4285a = m4285a(groupType);
-        Collections.sort(m4285a, new Comparator<GroupItem>() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.1
+        List<GroupItem> getCachedGroupList = getCachedGroupList(groupType);
+        Collections.sort(getCachedGroupList, new Comparator<GroupItem>() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.1
             @Override // java.util.Comparator
             /* renamed from: a */
             public int compare(GroupItem groupItem, GroupItem groupItem2) {
                 return groupItem2.getCount().intValue() - groupItem.getCount().intValue();
             }
         });
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_GROUP_LIST, groupType, m4285a), ModuleID.MEDIA_ACCESS);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_GROUP_LIST, groupType, getCachedGroupList), ModuleID.MEDIA_ACCESS);
     }
 
     /* renamed from: a */
-    private List<GroupItem> m4285a(GroupType groupType) {
+    private List<GroupItem> getCachedGroupList(GroupType groupType) {
         List<GroupItem> list = this.f5935d.get(groupType);
         if (list == null) {
             List<GroupItem> queryGroupItems = MediaStorage.queryGroupItems(sContext, groupType);
@@ -170,7 +170,7 @@ public class MediaAccessModule extends BaseModule {
                         }
                     }
                 }
-                Cache.getInstance().m3187b(queryGroupItems);
+                Cache.getInstance().setCustomGroupItems(queryGroupItems);
             } else if (groupType == GroupType.CUSTOM_ONLINE) {
                 Iterator<GroupItem> it2 = queryGroupItems.iterator();
                 String buildMusicCircleFavGroupIDPrefix = MediaStorage.buildMusicCircleFavGroupIDPrefix();
@@ -181,32 +181,32 @@ public class MediaAccessModule extends BaseModule {
                     }
                 }
             }
-            List<GroupItem> m4284a = groupType == GroupType.CUSTOM_LOCAL ? m4284a(groupType, queryGroupItems) : queryGroupItems;
+            List<GroupItem> sortGroupItems = groupType == GroupType.CUSTOM_LOCAL ? sortGroupItems(groupType, queryGroupItems) : queryGroupItems;
             if (groupType == GroupType.DEFAULT_ARTIST || groupType == GroupType.DEFAULT_ALBUM || groupType == GroupType.DEFAULT_FOLDER || groupType == GroupType.DEFAULT_GENRE) {
-                Collections.sort(m4284a, new Comparator<GroupItem>() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.3
+                Collections.sort(sortGroupItems, new Comparator<GroupItem>() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.3
                     @Override // java.util.Comparator
                     /* renamed from: a */
                     public int compare(GroupItem groupItem, GroupItem groupItem2) {
                         return groupItem.getNameIndexKey() - groupItem2.getNameIndexKey();
                     }
                 });
-                this.f5935d.put(groupType, m4284a);
-                return m4284a;
+                this.f5935d.put(groupType, sortGroupItems);
+                return sortGroupItems;
             }
-            return m4284a;
+            return sortGroupItems;
         }
         return new ArrayList(list);
     }
 
     /* renamed from: a */
-    private List<GroupItem> m4284a(GroupType groupType, List<GroupItem> list) {
-        List<String> m3211a = Cache.getInstance().m3211a(groupType);
-        if (m3211a != null) {
+    private List<GroupItem> sortGroupItems(GroupType groupType, List<GroupItem> list) {
+        List<String> getGroupTypeOrderPrefix = Cache.getInstance().getGroupTypeOrderPrefix(groupType);
+        if (getGroupTypeOrderPrefix != null) {
             ArrayList arrayList = new ArrayList();
-            for (String str : m3211a) {
-                GroupItem m4278a = m4278a(list, str);
-                if (m4278a != null) {
-                    arrayList.add(m4278a);
+            for (String str : getGroupTypeOrderPrefix) {
+                GroupItem findGroupById = findGroupById(list, str);
+                if (findGroupById != null) {
+                    arrayList.add(findGroupById);
                 }
             }
             int i = 0;
@@ -220,12 +220,12 @@ public class MediaAccessModule extends BaseModule {
         for (GroupItem groupItem2 : list) {
             arrayList2.add(groupItem2.getGroupID());
         }
-        Cache.getInstance().m3210a(groupType, arrayList2);
+        Cache.getInstance().setGroupTypeOrderPrefix(groupType, arrayList2);
         return list;
     }
 
     /* renamed from: a */
-    private GroupItem m4278a(List<GroupItem> list, String str) {
+    private GroupItem findGroupById(List<GroupItem> list, String str) {
         for (GroupItem groupItem : list) {
             if (str.equals(groupItem.getGroupID())) {
                 list.remove(groupItem);
@@ -242,17 +242,17 @@ public class MediaAccessModule extends BaseModule {
         this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.4
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIST, str, MediaStorage.queryMediaItemList(MediaAccessModule.sContext, str, str2)), ModuleID.MEDIA_ACCESS);
-                if (!str2.equals(Preferences.m2860l(str))) {
-                    Preferences.m3010a(str, str2);
-                    MediaAccessModule.this.m4276b(str);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIST, str, MediaStorage.queryMediaItemList(MediaAccessModule.sContext, str, str2)), ModuleID.MEDIA_ACCESS);
+                if (!str2.equals(Preferences.getSortOrderPrefix(str))) {
+                    Preferences.setSortOrderPrefix(str, str2);
+                    MediaAccessModule.this.syncCurrentGroupIfNeeded(str);
                 }
             }
         });
     }
 
     public Integer queryMediaCount(String str) {
-        return Integer.valueOf(MediaStorage.queryMediaCount(sContext, str, Preferences.m2860l(str)));
+        return Integer.valueOf(MediaStorage.queryMediaCount(sContext, str, Preferences.getSortOrderPrefix(str)));
     }
 
     public MediaItem queryMediaItem(String str, String str2) {
@@ -260,31 +260,31 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void preLoadAsyncLoadMediaItemList(String str, String str2) {
-        m4281a(str, str2).preLoad();
+        loadMediaItemList(str, str2).preLoad();
     }
 
     public void queryAsyncLoadMediaItemList(String str, String str2) {
-        CommandCenter.getInstance().m4604a(new Command(CommandID.UPDATE_ASYNCLOAD_MEDIA_ITEM_LIST, str, m4281a(str, str2)), ModuleID.MEDIA_ACCESS);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_ASYNCLOAD_MEDIA_ITEM_LIST, str, loadMediaItemList(str, str2)), ModuleID.MEDIA_ACCESS);
     }
 
     /* renamed from: a */
-    private AsyncLoadMediaItemList m4281a(String str, String str2) {
-        AsyncLoadMediaItemList m4275b = m4275b(str, str2);
-        if (m4275b == null) {
-            m4275b = MediaStorage.queryAsyncLoadMediaItemList(sContext, str, str2);
-            if (!str2.equals(Preferences.m2860l(str))) {
-                Preferences.m3010a(str, str2);
-                m4276b(str);
+    private AsyncLoadMediaItemList loadMediaItemList(String str, String str2) {
+        AsyncLoadMediaItemList getOrCreateAsyncList = getOrCreateAsyncList(str, str2);
+        if (getOrCreateAsyncList == null) {
+            getOrCreateAsyncList = MediaStorage.queryAsyncLoadMediaItemList(sContext, str, str2);
+            if (!str2.equals(Preferences.getSortOrderPrefix(str))) {
+                Preferences.setSortOrderPrefix(str, str2);
+                syncCurrentGroupIfNeeded(str);
             }
-            if (m4275b.size() <= 400 && !StringUtils.equals(MediaStorage.GROUP_ID_RECENTLY_PLAY, str) && !StringUtils.equals(MediaStorage.GROUP_ID_FAV, str) && !StringUtils.equals(MediaStorage.GROUP_ID_FAV_LOCAL, str) && !str.startsWith(MediaStorage.GROUP_ID_ONLINE_FAV_PREFIX)) {
-                this.f5934c.put(str, m4275b);
+            if (getOrCreateAsyncList.size() <= 400 && !StringUtils.equals(MediaStorage.GROUP_ID_RECENTLY_PLAY, str) && !StringUtils.equals(MediaStorage.GROUP_ID_FAV, str) && !StringUtils.equals(MediaStorage.GROUP_ID_FAV_LOCAL, str) && !str.startsWith(MediaStorage.GROUP_ID_ONLINE_FAV_PREFIX)) {
+                this.f5934c.put(str, getOrCreateAsyncList);
             }
         }
-        return m4275b;
+        return getOrCreateAsyncList;
     }
 
     /* renamed from: b */
-    private AsyncLoadMediaItemList m4275b(String str, String str2) {
+    private AsyncLoadMediaItemList getOrCreateAsyncList(String str, String str2) {
         AsyncLoadMediaItemList asyncLoadMediaItemList = this.f5934c.get(str);
         if (asyncLoadMediaItemList != null && !StringUtils.equals(asyncLoadMediaItemList.getOrderBy(), str2)) {
             this.f5934c.remove(str);
@@ -296,7 +296,7 @@ public class MediaAccessModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: f */
-    public void m4269f() {
+    public void clearAsyncLists() {
         for (AsyncLoadMediaItemList asyncLoadMediaItemList : this.f5934c.values()) {
             asyncLoadMediaItemList.clear();
         }
@@ -305,7 +305,7 @@ public class MediaAccessModule extends BaseModule {
     }
 
     /* renamed from: a */
-    private void m4282a(String str) {
+    private void notifyGroupListChanged(String str) {
         AsyncLoadMediaItemList asyncLoadMediaItemList = this.f5934c.get(str);
         if (asyncLoadMediaItemList != null) {
             asyncLoadMediaItemList.clear();
@@ -325,27 +325,27 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void deleteGroup(String str) {
-        m4269f();
+        clearAsyncLists();
         MediaStorage.deleteGroup(sContext, str);
         if (StringUtils.equals(str, Preferences.getLocalGroupId())) {
-            m4268g();
+            stopPlayback();
         }
         queryGroupItemList(str.startsWith(MediaStorage.GROUP_ID_MUSICCIRCLE_PREFIX) ? GroupType.CUSTOM_ONLINE : GroupType.CUSTOM_LOCAL);
     }
 
     public void addMediaItem(String str, MediaItem mediaItem) {
         MediaStorage.insertMediaItem(sContext, str, mediaItem);
-        m4276b(str);
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, m4272c(str)), ModuleID.MEDIA_ACCESS);
-        m4269f();
+        syncCurrentGroupIfNeeded(str);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, normalizeGroupId(str)), ModuleID.MEDIA_ACCESS);
+        clearAsyncLists();
     }
 
     public void deleteMediaItem(String str, MediaItem mediaItem, Boolean bool) {
-        DebugUtils.m8426a(mediaItem, "mediaItem");
-        DebugUtils.m8426a(bool, "deleteFile");
+        DebugUtils.assertNotNull(mediaItem, "mediaItem");
+        DebugUtils.assertNotNull(bool, "deleteFile");
         ArrayList arrayList = new ArrayList();
         arrayList.add(mediaItem);
-        m4280a(str, arrayList, bool);
+        deleteMediaItems(str, arrayList, bool);
     }
 
     public void addMediaItemList(final String str, Collection<MediaItem> collection) {
@@ -354,7 +354,7 @@ public class MediaAccessModule extends BaseModule {
             @Override // java.lang.Runnable
             public void run() {
                 ArrayList arrayList2 = new ArrayList();
-                List<String> queryMediaIDs = MediaStorage.queryMediaIDs(MediaAccessModule.sContext, str, Preferences.m2860l(str));
+                List<String> queryMediaIDs = MediaStorage.queryMediaIDs(MediaAccessModule.sContext, str, Preferences.getSortOrderPrefix(str));
                 for (MediaItem mediaItem : arrayList) {
                     if (!queryMediaIDs.contains(mediaItem.getID())) {
                         LogUtils.error("Favorite", "title" + mediaItem.getTitle());
@@ -364,21 +364,21 @@ public class MediaAccessModule extends BaseModule {
                 if (!arrayList2.isEmpty()) {
                     MediaStorage.insertMediaItems(MediaAccessModule.sContext, str, arrayList2);
                 }
-                MediaAccessModule.this.m4269f();
-                CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, str), ModuleID.MEDIA_ACCESS);
-                MediaAccessModule.this.m4276b(str);
+                MediaAccessModule.this.clearAsyncLists();
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, str), ModuleID.MEDIA_ACCESS);
+                MediaAccessModule.this.syncCurrentGroupIfNeeded(str);
             }
         });
     }
 
     public void deleteMediaItemList(final String str, Collection<MediaItem> collection, final Boolean bool) {
-        DebugUtils.m8426a((Object) collection, "mediaItems");
-        DebugUtils.m8426a(bool, "deleteFile");
+        DebugUtils.assertNotNull((Object) collection, "mediaItems");
+        DebugUtils.assertNotNull(bool, "deleteFile");
         final ArrayList arrayList = new ArrayList(collection);
         this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.6
             @Override // java.lang.Runnable
             public void run() {
-                MediaAccessModule.this.m4280a(str, arrayList, bool);
+                MediaAccessModule.this.deleteMediaItems(str, arrayList, bool);
             }
         });
     }
@@ -393,8 +393,8 @@ public class MediaAccessModule extends BaseModule {
                         MediaStorage.exchangeMediaItemOrder(MediaAccessModule.sContext, str, arrayList);
                         arrayList.clear();
                     }
-                    Preferences.m3010a(str, MediaStorage.MEDIA_ORDER_BY_CUSTOM);
-                    MediaAccessModule.this.m4276b(str);
+                    Preferences.setSortOrderPrefix(str, MediaStorage.MEDIA_ORDER_BY_CUSTOM);
+                    MediaAccessModule.this.syncCurrentGroupIfNeeded(str);
                 }
             });
         }
@@ -402,7 +402,7 @@ public class MediaAccessModule extends BaseModule {
 
     public void addGroupItemExchangeOrderEvent(GroupType groupType, String str, String str2) {
         if (this.f5932a == null) {
-            this.f5932a = Cache.getInstance().m3211a(groupType);
+            this.f5932a = Cache.getInstance().getGroupTypeOrderPrefix(groupType);
         }
         int indexOf = this.f5932a.indexOf(str);
         int indexOf2 = this.f5932a.indexOf(str2);
@@ -414,7 +414,7 @@ public class MediaAccessModule extends BaseModule {
 
     public void commitGroupItemExchangeOrder(GroupType groupType) {
         if (this.f5932a != null && this.f5932a.size() > 0) {
-            Cache.getInstance().m3210a(groupType, this.f5932a);
+            Cache.getInstance().setGroupTypeOrderPrefix(groupType, this.f5932a);
             this.f5932a = null;
         }
     }
@@ -425,15 +425,15 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void updateMediaItem(final MediaItem mediaItem) {
-        m4269f();
+        clearAsyncLists();
         MediaStorage.updateMediaItem(sContext, mediaItem);
         final boolean equals = mediaItem.equals(Cache.getInstance().getCurrentPlayMediaItem());
-        final PlayStatus m2463m = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
+        final PlayStatus getPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
         if (equals) {
-            Cache.getInstance().m3182c(mediaItem);
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_ITEM_STARTED, mediaItem), ModuleID.MEDIA_ACCESS);
+            Cache.getInstance().setCurrentPlayingMediaitem(mediaItem);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_ITEM_STARTED, mediaItem), ModuleID.MEDIA_ACCESS);
             CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
-            Preferences.getPositionInfo(Preferences.getMediaId() + File.pathSeparator + SupportFactory.getInstance(sContext).m2465k());
+            Preferences.getPositionInfo(Preferences.getMediaId() + File.pathSeparator + SupportFactory.getInstance(sContext).getPlayPosition());
         }
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.8
             @Override // java.lang.Runnable
@@ -449,9 +449,9 @@ public class MediaAccessModule extends BaseModule {
                     createMediaTag.setYear(mediaItem.getYear().intValue());
                     createMediaTag.save();
                     createMediaTag.close();
-                    CommandCenter.getInstance().m4603a(new Command(CommandID.UPDATE_MEDIA_ITEM_FINISHED, mediaItem), ModuleID.MEDIA_ACCESS, 500);
-                    CommandCenter.getInstance().m4603a(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, mediaItem.getGroupID()), ModuleID.MEDIA_ACCESS, 500);
-                    if (equals && m2463m == PlayStatus.STATUS_PLAYING) {
+                    CommandCenter.getInstance().executeDelayed(new Command(CommandID.UPDATE_MEDIA_ITEM_FINISHED, mediaItem), ModuleID.MEDIA_ACCESS, 500);
+                    CommandCenter.getInstance().executeDelayed(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, mediaItem.getGroupID()), ModuleID.MEDIA_ACCESS, 500);
+                    if (equals && getPlayStatus == PlayStatus.STATUS_PLAYING) {
                         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START, new Object[0]), 1000);
                     }
                 }
@@ -463,9 +463,9 @@ public class MediaAccessModule extends BaseModule {
     }
 
     /* renamed from: a */
-    private boolean m4279a(List<MediaItem> list) {
+    private boolean isSameOnlineList(List<MediaItem> list) {
         if (this.f5936e.isEmpty()) {
-            m4274b(list);
+            updateCachedOnlineIds(list);
             return true;
         }
         int size = this.f5936e.size();
@@ -481,7 +481,7 @@ public class MediaAccessModule extends BaseModule {
     }
 
     /* renamed from: b */
-    private void m4274b(List<MediaItem> list) {
+    private void updateCachedOnlineIds(List<MediaItem> list) {
         this.f5936e.clear();
         this.f5937f.clear();
         for (MediaItem mediaItem : list) {
@@ -491,15 +491,15 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void syncNetTemporaryGroup(List<MediaItem> list) {
-        if (m4279a(list)) {
+        if (isSameOnlineList(list)) {
             syncNetTemporaryGroupWithName(list, "");
-            m4274b(list);
+            updateCachedOnlineIds(list);
         }
     }
 
     public void syncNetTemporaryGroupWithName(List<MediaItem> list, String str) {
         ArrayList arrayList = new ArrayList(list);
-        m4282a(MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
+        notifyGroupListChanged(MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
         MediaStorage.clearGroup(sContext, MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
         int size = arrayList.size();
         Preferences.setOnlineMediaListGroupName(str);
@@ -509,9 +509,9 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void appendNetTemporaryMediaItems(List<MediaItem> list) {
-        m4282a(MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
+        notifyGroupListChanged(MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
         MediaStorage.insertMediaItems(sContext, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, list);
-        m4276b(MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
+        syncCurrentGroupIfNeeded(MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
     }
 
     public void deletePicture(final Collection<MediaItem> collection) {
@@ -521,10 +521,10 @@ public class MediaAccessModule extends BaseModule {
                 MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
                 for (MediaItem mediaItem : collection) {
                     if (m3225N.equals(mediaItem)) {
-                        Cache.getInstance().m3167f();
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_PICTURE_DELETED, mediaItem), ModuleID.MEDIA_ACCESS);
+                        Cache.getInstance().removeCurrentArtistBitmapPath();
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PICTURE_DELETED, mediaItem), ModuleID.MEDIA_ACCESS);
                     }
-                    MediaAccessModule.this.m4283a(mediaItem, "picture_type");
+                    MediaAccessModule.this.removeLyricOrPicture(mediaItem, "picture_type");
                 }
             }
         });
@@ -537,11 +537,11 @@ public class MediaAccessModule extends BaseModule {
                 MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
                 for (MediaItem mediaItem : collection) {
                     if (!m3225N.equals(mediaItem)) {
-                        MediaAccessModule.this.m4283a(mediaItem, "lyric_type");
+                        MediaAccessModule.this.removeLyricOrPicture(mediaItem, "lyric_type");
                     } else {
-                        FileUtils.exists(Cache.getInstance().m3159i());
-                        Cache.getInstance().m3161h();
-                        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_LYRIC_DELETED, mediaItem), ModuleID.MEDIA_ACCESS);
+                        FileUtils.exists(Cache.getInstance().getCurrentLyricPath());
+                        Cache.getInstance().removeCurrentLyricPath();
+                        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_LYRIC_DELETED, mediaItem), ModuleID.MEDIA_ACCESS);
                     }
                 }
             }
@@ -550,26 +550,26 @@ public class MediaAccessModule extends BaseModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4283a(MediaItem mediaItem, String str) {
+    public void removeLyricOrPicture(MediaItem mediaItem, String str) {
         sContext.startService(new Intent(sContext, SupportService.class).putExtra("command", "remove_lyric_pic_command").putExtra("media", (Parcelable) mediaItem).putExtra("type", str));
     }
 
     public void doVersionCompactFinished() {
-        queryAsyncLoadMediaItemList(MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.m2860l(MediaStorage.GROUP_ID_ALL_LOCAL));
+        queryAsyncLoadMediaItemList(MediaStorage.GROUP_ID_ALL_LOCAL, Preferences.getSortOrderPrefix(MediaStorage.GROUP_ID_ALL_LOCAL));
         queryGroupItemList(GroupType.CUSTOM_LOCAL);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m4276b(String str) {
-        if (StringUtils.equals(m4272c(str), Preferences.getLocalGroupId())) {
+    public void syncCurrentGroupIfNeeded(String str) {
+        if (StringUtils.equals(normalizeGroupId(str), Preferences.getLocalGroupId())) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_PLAYING_GROUP, new Object[0]));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m4280a(String str, final Collection<MediaItem> collection, final Boolean bool) {
+    public void deleteMediaItems(String str, final Collection<MediaItem> collection, final Boolean bool) {
         List<String> queryMediaIDs;
         int size;
         final ArrayList arrayList = new ArrayList(collection.size());
@@ -581,9 +581,9 @@ public class MediaAccessModule extends BaseModule {
         String m2858m = Preferences.getLocalGroupId();
         String m2854n = Preferences.getMediaId();
         String str2 = null;
-        if (arrayList.contains(m2854n) && (size = (queryMediaIDs = MediaStorage.queryMediaIDs(sContext, m2858m, Preferences.m2860l(m2858m))).size()) > 0) {
-            if (m4272c(str).equals(m2858m) && size == arrayList.size()) {
-                m4268g();
+        if (arrayList.contains(m2854n) && (size = (queryMediaIDs = MediaStorage.queryMediaIDs(sContext, m2858m, Preferences.getSortOrderPrefix(m2858m))).size()) > 0) {
+            if (normalizeGroupId(str).equals(m2858m) && size == arrayList.size()) {
+                stopPlayback();
             } else if (str.equals(m2858m) || ((MediaStorage.GROUP_ID_FAV.equals(m2858m) && (str.startsWith(MediaStorage.GROUP_ID_ONLINE_FAV_PREFIX) || str.equals(MediaStorage.GROUP_ID_FAV_LOCAL))) || bool.booleanValue() || !str.startsWith(MediaStorage.GROUP_ID_CUSTOM_PREFIX) || str.equals(MediaStorage.GROUP_ID_ALL_LOCAL))) {
                 int indexOf = queryMediaIDs.indexOf(m2854n);
                 int i = 0;
@@ -605,20 +605,20 @@ public class MediaAccessModule extends BaseModule {
         MediaStorage.deleteMediaItemList(sContext, str, arrayList);
         if (str2 != null) {
             MediaItem queryMediaItem = MediaStorage.queryMediaItem(sContext, m2858m, str2);
-            if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING) {
+            if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.PLAY_GROUP, m2858m, queryMediaItem));
             } else {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.STOP, new Object[0]));
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_GROUP, m2858m, queryMediaItem));
             }
         }
-        m4276b(str);
-        CommandCenter.getInstance().m4595b(new Command(CommandID.DELETE_MEDIA_ITEMS_FINISHED, str), ModuleID.MEDIA_ACCESS);
-        m4269f();
+        syncCurrentGroupIfNeeded(str);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.DELETE_MEDIA_ITEMS_FINISHED, str), ModuleID.MEDIA_ACCESS);
+        clearAsyncLists();
         if (bool.booleanValue() || !str.startsWith(MediaStorage.GROUP_ID_CUSTOM_PREFIX)) {
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, m4272c(str)), ModuleID.MEDIA_ACCESS);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, normalizeGroupId(str)), ModuleID.MEDIA_ACCESS);
         } else {
-            CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, m4272c(str)), ModuleID.MEDIA_ACCESS);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, normalizeGroupId(str)), ModuleID.MEDIA_ACCESS);
         }
         this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.2
             @Override // java.lang.Runnable
@@ -636,39 +636,39 @@ public class MediaAccessModule extends BaseModule {
     }
 
     /* renamed from: g */
-    private void m4268g() {
+    private void stopPlayback() {
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.STOP, new Object[0]));
-        Preferences.m2894d(MediaStorage.GROUP_ID_ALL_LOCAL);
+        Preferences.setPlayingGroupid(MediaStorage.GROUP_ID_ALL_LOCAL);
         Preferences.getMediaId("");
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_PLAYING_GROUP, new Object[0]));
     }
 
     public void logoutFinished() {
-        m4276b(MediaStorage.GROUP_ID_FAV);
+        syncCurrentGroupIfNeeded(MediaStorage.GROUP_ID_FAV);
         if (StringUtils.equals(Preferences.getLocalGroupId(), MediaStorage.GROUP_ID_FAV) && Cache.getInstance().getCurrentPlayMediaItem().isOnline()) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.NEXT, new Object[0]));
         }
-        m4269f();
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, m4272c(MediaStorage.GROUP_ID_FAV)), ModuleID.MEDIA_ACCESS);
+        clearAsyncLists();
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, normalizeGroupId(MediaStorage.GROUP_ID_FAV)), ModuleID.MEDIA_ACCESS);
     }
 
     public void loginFinished(CommonResult commonResult) {
-        m4269f();
-        m4276b(MediaStorage.GROUP_ID_FAV);
+        clearAsyncLists();
+        syncCurrentGroupIfNeeded(MediaStorage.GROUP_ID_FAV);
     }
 
     public void pullFavoriteOnlineMediaListComplete() {
-        m4269f();
-        m4276b(MediaStorage.GROUP_ID_FAV);
+        clearAsyncLists();
+        syncCurrentGroupIfNeeded(MediaStorage.GROUP_ID_FAV);
     }
 
     public void scanFinished(Integer num) {
-        m4269f();
-        CommandCenter.getInstance().m4595b(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, m4272c(MediaStorage.GROUP_ID_ALL_LOCAL)), ModuleID.MEDIA_ACCESS);
+        clearAsyncLists();
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, normalizeGroupId(MediaStorage.GROUP_ID_ALL_LOCAL)), ModuleID.MEDIA_ACCESS);
     }
 
     /* renamed from: c */
-    private String m4272c(String str) {
+    private String normalizeGroupId(String str) {
         if (StringUtils.isEmpty(str)) {
             return str;
         }

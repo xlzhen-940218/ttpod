@@ -36,15 +36,15 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
     private AdapterView.OnItemClickListener mOnItemClickListener = new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.1
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-            int m8266a = ListViewUtils.m8266a(SoundSearchMediaListActivity.this.mRecognizeResultListView.getHeaderViewsCount(), i, SoundSearchMediaListActivity.this.mAdapter.getCount());
-            if (m8266a >= 0) {
+            int getDataPosition = ListViewUtils.getDataPosition(SoundSearchMediaListActivity.this.mRecognizeResultListView.getHeaderViewsCount(), i, SoundSearchMediaListActivity.this.mAdapter.getCount());
+            if (getDataPosition >= 0) {
                 ArrayList arrayList = new ArrayList();
                 for (SoundSearchInfo soundSearchInfo : SoundSearchMediaListActivity.this.mAdapter.f3027b) {
                     arrayList.add(soundSearchInfo.m5823f());
                 }
-                Preferences.m3063I(false);
+                Preferences.setNeedResumePlayStatusFromSoundSeach(false);
                 CommandCenter.getInstance().execute(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP, arrayList));
-                CommandCenter.getInstance().execute(new Command(CommandID.PLAY_GROUP, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, arrayList.get(m8266a)));
+                CommandCenter.getInstance().execute(new Command(CommandID.PLAY_GROUP, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, arrayList.get(getDataPosition)));
             }
         }
     };
@@ -226,18 +226,18 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
                         Boolean valueOf = Boolean.valueOf(!((Boolean) C0897a.this.f3031d.getTag()).booleanValue());
-                        if (Preferences.m2954aq() == null) {
+                        if (Preferences.getUserInfo() == null) {
                             C0897a.this.f3031d.setTag(false);
-                            EntryUtils.m8297a(true);
+                            EntryUtils.launchLogin(true);
                             return;
                         }
                         m5823f.setFav(valueOf.booleanValue());
                         C0897a.this.f3031d.setTag(valueOf);
                         C0897a.this.f3031d.setImageResource(valueOf.booleanValue() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
                         if (valueOf.booleanValue()) {
-                            FavoriteUtils.m8283a(m5823f, true);
+                            FavoriteUtils.addFavorite(m5823f, true);
                         } else {
-                            FavoriteUtils.m8282b(m5823f, false);
+                            FavoriteUtils.removeFavorite(m5823f, false);
                         }
                     }
                 });

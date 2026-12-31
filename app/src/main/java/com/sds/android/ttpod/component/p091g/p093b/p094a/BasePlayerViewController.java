@@ -194,10 +194,10 @@ public abstract class BasePlayerViewController extends ViewEventController {
                     if (BasePlayerViewController.this.f4183ac == null || BasePlayerViewController.this.f4183ac.length != numberOfLine) {
                         BasePlayerViewController.this.f4183ac = new int[numberOfLine];
                     }
-                    if (BasePlayerViewController.this.f4209U != PlayStatus.STATUS_PLAYING || !SupportFactory.getInstance(BaseApplication.getApplication()).m2486a(BasePlayerViewController.this.f4183ac, numberOfLine)) {
-                        BasePlayerViewController.this.f4185c.m3354a(BasePlayerViewController.f4178ab);
+                    if (BasePlayerViewController.this.f4209U != PlayStatus.STATUS_PLAYING || !SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentFreq(BasePlayerViewController.this.f4183ac, numberOfLine)) {
+                        BasePlayerViewController.this.f4185c.updateSpectrumData(BasePlayerViewController.f4178ab);
                     } else {
-                        BasePlayerViewController.this.f4185c.m3354a(BasePlayerViewController.this.f4183ac);
+                        BasePlayerViewController.this.f4185c.updateSpectrumData(BasePlayerViewController.this.f4183ac);
                     }
                     try {
                         Thread.sleep(Math.max(50 - (System.currentTimeMillis() - currentTimeMillis), 20L));

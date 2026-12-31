@@ -130,12 +130,12 @@ public class EqualizerPreset {
     }
 
     /* renamed from: a */
-    public static List<String> m4337a() {
+    public static List<String> getPresetNames() {
         return f5886b;
     }
 
     /* renamed from: a */
-    public static String m4336a(int i) {
+    public static String getPresetNameByIndex(int i) {
         if (i >= 1000) {
             return EqualizerHandpickFragment.KEY_CUSTOM;
         }
@@ -147,8 +147,8 @@ public class EqualizerPreset {
     }
 
     /* renamed from: a */
-    public static int m4335a(String str) {
-        int indexOf = m4337a().indexOf(str);
+    public static int getPresetIndex(String str) {
+        int indexOf = getPresetNames().indexOf(str);
         if (indexOf == -1) {
             return 1000;
         }
@@ -156,12 +156,12 @@ public class EqualizerPreset {
     }
 
     /* renamed from: b */
-    public static short[] m4333b(String str) {
+    public static short[] getPresetLevels(String str) {
         return f5885a.get(str);
     }
 
     /* renamed from: b */
-    public static String m4334b() {
+    public static String getDefaultPresetName() {
         return "普通/Normal";
     }
 }

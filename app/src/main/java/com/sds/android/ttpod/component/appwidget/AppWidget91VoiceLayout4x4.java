@@ -223,7 +223,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
     public void m7135b() {
-        VoiceOfChinaAPI.m8937a(1213, 1, 1).m8544a(new RequestCallback<VoiceOfChinaListResult>() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.2
+        VoiceOfChinaAPI.getVoiceOfChinaList(1213, 1, 1).executeAsync(new RequestCallback<VoiceOfChinaListResult>() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(VoiceOfChinaListResult voiceOfChinaListResult) {
@@ -276,7 +276,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
     public void m7134b(int i) {
-        VoiceOfChinaAPI.m8936b(i, 1, 100).m8544a(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.3
+        VoiceOfChinaAPI.getVoiceOfChinaSongs(i, 1, 100).executeAsync(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.3
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
@@ -285,7 +285,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
                     AppWidget91VoiceLayout4x4.this.f3689w.clear();
                     Iterator<OnlineMediaItem> it = dataList.iterator();
                     while (it.hasNext()) {
-                        AppWidget91VoiceLayout4x4.this.f3689w.add(MediaItemUtils.m4716a(it.next()));
+                        AppWidget91VoiceLayout4x4.this.f3689w.add(MediaItemUtils.fromOnlineMediaItem(it.next()));
                     }
                     AppWidget91VoiceLayout4x4.this.m7140a(0, dataList);
                     AppWidget91VoiceLayout4x4.this.m7140a(1, dataList);
@@ -316,11 +316,11 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
         this.f3670d.setText(str3);
         this.f3669c.setText(TTTextUtils.validateString(getContext(), str));
         this.f3671e.setText(TTTextUtils.validateString(getContext(), str2));
-        MediaItem m2454v = this.mSupport.m2454v();
-        if (m2454v != null && !m2454v.isNull()) {
-            this.mSongDuration = m2454v.getDuration().intValue();
+        MediaItem getCurrentMediaItem = this.mSupport.getCurrentMediaItem();
+        if (getCurrentMediaItem != null && !getCurrentMediaItem.isNull()) {
+            this.mSongDuration = getCurrentMediaItem.getDuration().intValue();
         }
-        m7141a(0, this.mSongDuration, this.mSupport.m2464l());
+        m7141a(0, this.mSongDuration, this.mSupport.getBufferPercent());
         this.f3672f.setText(getFormatTime(0));
         this.f3673g.setText(getFormatTime(this.mSongDuration));
     }
@@ -363,23 +363,23 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void registerPreferenceListener() {
-        Preferences.m3023a(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
-        Preferences.m3023a(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
-        Preferences.m3023a(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void unRegisterPreferenceListener() {
-        Preferences.m2940b(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
-        Preferences.m2940b(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
-        Preferences.m2940b(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.PLAY_MODE, this.mOnPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(getContext(), PreferencesID.CURRENT_ARTIST_BITMAP_PATH, this.mOnPreferencesChangeListener);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void updatePlayTime() {
-        this.f3672f.setText(getFormatTime(this.mSupport.m2465k().intValue()));
+        this.f3672f.setText(getFormatTime(this.mSupport.getPlayPosition().intValue()));
         this.f3673g.setText(getFormatTime(this.mSongDuration));
-        m7141a(this.mSupport.m2465k().intValue(), this.mSongDuration, this.mSupport.m2464l());
+        m7141a(this.mSupport.getPlayPosition().intValue(), this.mSongDuration, this.mSupport.getBufferPercent());
     }
 
     @Override // android.view.View.OnClickListener

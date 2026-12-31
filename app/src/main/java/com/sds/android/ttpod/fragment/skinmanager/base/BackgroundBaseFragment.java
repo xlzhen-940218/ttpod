@@ -101,7 +101,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     }
 
     protected C1752a initAdapter() {
-        return new C1752a(getActivity().getLayoutInflater(), Preferences.m3034X());
+        return new C1752a(getActivity().getLayoutInflater(), Preferences.getBackgroundPath());
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
@@ -127,16 +127,16 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         getActionBarController().m7189b(R.string.change_background);
         this.mStateView = (StateView) view.findViewById(R.id.background_loadingview);
         this.mBackgroundListView = (ListView) view.findViewById(R.id.background_list);
-        this.mBackgroundListView.setOnScrollListener(new ListViewUtils.C0631a());
+        this.mBackgroundListView.setOnScrollListener(new ListViewUtils.ScrollStateListener());
         initListViewHeader();
         initListViewFooter();
         this.mBackgroundListView.setAdapter((ListAdapter) this.mBackgroundAdapter);
         if (isShowOfflineModeView()) {
-            this.mOfflineModeView = OfflineModeUtils.m8253a(this.mStateView, new OfflineModeUtils.InterfaceC0635a() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment.2
-                @Override // com.sds.android.ttpod.p067a.OfflineModeUtils.InterfaceC0635a
+            this.mOfflineModeView = OfflineModeUtils.showOfflineOverlay(this.mStateView, new OfflineModeUtils.OnOfflineContinueListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment.2
+                @Override // com.sds.android.ttpod.p067a.OfflineModeUtils.OnOfflineContinueListener
                 /* renamed from: a */
-                public void mo5379a() {
-                    Preferences.m2814x(false);
+                public void onContinue() {
+                    Preferences.setOnlyUseWifi(false);
                     BackgroundBaseFragment.this.mOfflineModeView.setVisibility(View.GONE);
                 }
             });
@@ -152,7 +152,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         }
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mStateView.onThemeLoaded();
@@ -174,7 +174,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     }
 
     public void backgroundThumbnailCreated(BackgroundItem backgroundItem) {
-        if (this.mBackgroundAdapter != null && backgroundItem.m3326g() != null) {
+        if (this.mBackgroundAdapter != null && backgroundItem.getBlurBitmap() != null) {
             this.mBackgroundAdapter.notifyDataSetChanged();
         }
     }
@@ -206,7 +206,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     }
 
     protected List<DownloadTaskInfo> getBackgroundTaskList() {
-        return (List) CommandCenter.getInstance().m4602a(new Command(CommandID.GET_TASK_LIST_WITH_TYPE, DownloadTaskInfo.TYPE_BACKGROUND), List.class);
+        return (List) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TASK_LIST_WITH_TYPE, DownloadTaskInfo.TYPE_BACKGROUND), List.class);
     }
 
     private String getStatisticOrigin() {
@@ -221,16 +221,16 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
             } else if (FileUtils.isFile(backgroundItem.getImagePath())) {
                 PopupsUtils.m6760a((int) R.string.skin_file_already_existed);
             } else {
-                DownloadTaskInfo m4760a = DownloadUtils.m4760a(m3330c.getSkinUrl(), backgroundItem.getImagePath(), 0L, backgroundItem.getImageName(), DownloadTaskInfo.TYPE_BACKGROUND, false, getStatisticOrigin());
+                DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(m3330c.getSkinUrl(), backgroundItem.getImagePath(), 0L, backgroundItem.getImageName(), DownloadTaskInfo.TYPE_BACKGROUND, false, getStatisticOrigin());
                 List<DownloadTaskInfo> backgroundTaskList = getBackgroundTaskList();
-                if (backgroundTaskList != null && backgroundTaskList.contains(m4760a)) {
+                if (backgroundTaskList != null && backgroundTaskList.contains(createDownloadTaskInfo)) {
                     PopupsUtils.m6760a((int) R.string.downloading_already);
                     return;
                 }
-                m4760a.setTag(backgroundItem);
-                CommandCenter.getInstance().execute(new Command(CommandID.DELETE_DOWNLOAD_TASK, m4760a, Boolean.FALSE));
-                CommandCenter.getInstance().execute(new Command(CommandID.ADD_DOWNLOAD_TASK, m4760a));
-                backgroundItem.setTaskInfo(m4760a);
+                createDownloadTaskInfo.setTag(backgroundItem);
+                CommandCenter.getInstance().execute(new Command(CommandID.DELETE_DOWNLOAD_TASK, createDownloadTaskInfo, Boolean.FALSE));
+                CommandCenter.getInstance().execute(new Command(CommandID.ADD_DOWNLOAD_TASK, createDownloadTaskInfo));
+                backgroundItem.setTaskInfo(createDownloadTaskInfo);
                 sLastRequestItem = backgroundItem;
                 this.mRefreshHandler.sendEmptyMessage(0);
             }
@@ -287,7 +287,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     }
 
     private boolean isShowOfflineModeView() {
-        return isSupportOfflineMode() && OfflineModeUtils.m8256a();
+        return isSupportOfflineMode() && OfflineModeUtils.isOfflineMode();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
@@ -415,15 +415,15 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
             if (BackgroundItem.ResourceTypeEnum.ONLINE_BACKGROUND != backgroundItem.getResourceTypeEnum()) {
                 imageView.setVisibility(View.GONE);
             } else {
-                ViewUtils.m4640a(backgroundItem.getDateCreated(), imageView);
+                ViewUtils.updateNewBadgeVisibility(backgroundItem.getDateCreated(), imageView);
             }
         }
 
         /* renamed from: c */
         private void m5360c(BackgroundItem backgroundItem, ImageView imageView) {
-            if (backgroundItem.m3326g() != null && !backgroundItem.m3326g().isRecycled()) {
+            if (backgroundItem.getBlurBitmap() != null && !backgroundItem.getBlurBitmap().isRecycled()) {
                 imageView.setTag("localBackground");
-                imageView.setImageBitmap(backgroundItem.m3326g());
+                imageView.setImageBitmap(backgroundItem.getBlurBitmap());
             } else if (BackgroundItem.ResourceTypeEnum.ONLINE_BACKGROUND == backgroundItem.getResourceTypeEnum() || backgroundItem.getOnlineSkinItem() != null) {
                 ImageCacheUtils.displayImage(imageView, backgroundItem.getOnlineSkinItem().getPictureUrl(), SkinThumbnailCreator.f6693a, SkinThumbnailCreator.f6694c, (int) R.drawable.img_skin_default_thumbnail);
             } else {
@@ -499,10 +499,10 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
 
         /* renamed from: d */
         public void m5358d(BackgroundItem backgroundItem) {
-            Bitmap m3326g = backgroundItem.m3326g();
-            if (m3326g != null && !m3326g.isRecycled()) {
-                m3326g.recycle();
-                backgroundItem.m3335a((Drawable) null);
+            Bitmap getBlurBitmap = backgroundItem.getBlurBitmap();
+            if (getBlurBitmap != null && !getBlurBitmap.isRecycled()) {
+                getBlurBitmap.recycle();
+                backgroundItem.setDrawable((Drawable) null);
             }
             this.f5534b.remove(backgroundItem);
             notifyDataSetChanged();
@@ -521,7 +521,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         /* renamed from: d */
         public boolean m5359d() {
             String str = this.f5533a;
-            this.f5533a = Preferences.m3034X();
+            this.f5533a = Preferences.getBackgroundPath();
             return !this.f5533a.equals(str);
         }
 

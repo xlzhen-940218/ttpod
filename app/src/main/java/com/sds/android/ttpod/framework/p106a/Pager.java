@@ -8,90 +8,90 @@ import java.util.List;
 public class Pager {
 
     /* renamed from: a */
-    private int f5682a = 1;
+    private int startPage = 1;
 
     /* renamed from: b */
-    private int f5683b = this.f5682a;
+    private int currentPage = this.startPage;
 
     /* renamed from: c */
-    private int f5684c = 1;
+    private int totalPages = 1;
 
     /* renamed from: d */
-    private boolean f5685d = true;
+    private boolean isFirstLoad = true;
 
     /* renamed from: a */
-    public void m4668a(int i) {
+    public void setStartPage(int i) {
         if (i < 0) {
             throw new IllegalArgumentException("startIndex must >= 0");
         }
-        this.f5682a = i;
+        this.startPage = i;
     }
 
     /* renamed from: b */
-    public void m4665b(int i) {
+    public void setTotalPages(int i) {
         if (i < 1) {
             throw new IllegalArgumentException("total must >= 1");
         }
-        this.f5684c = i;
+        this.totalPages = i;
     }
 
     /* renamed from: c */
-    public void m4663c(int i) {
-        if (i < this.f5682a || i > m4658g()) {
+    public void setCurrentPage(int i) {
+        if (i < this.startPage || i > getLastPage()) {
             throw new IllegalArgumentException("currentIndex must be >= PageStart and <= pageEnd");
         }
-        this.f5683b = i;
+        this.currentPage = i;
     }
 
     /* renamed from: a */
-    public int m4669a() {
-        return this.f5683b;
+    public int getCurrentPage() {
+        return this.currentPage;
     }
 
     /* renamed from: b */
-    public int m4666b() {
-        return this.f5682a;
+    public int getStartPage() {
+        return this.startPage;
     }
 
     /* renamed from: c */
-    public int m4664c() {
-        return this.f5684c;
+    public int getTotalPages() {
+        return this.totalPages;
     }
 
     /* renamed from: d */
-    public int m4662d() {
-        this.f5685d = false;
-        return this.f5683b + 1;
+    public int getNextPage() {
+        this.isFirstLoad = false;
+        return this.currentPage + 1;
     }
 
     /* renamed from: e */
-    public void m4660e() {
-        this.f5683b++;
-        this.f5685d = false;
+    public void incrementPage() {
+        this.currentPage++;
+        this.isFirstLoad = false;
     }
 
     /* renamed from: d */
-    public boolean m4661d(int i) {
-        return i > m4658g();
+    public boolean isBeyondLastPage(int i) {
+        return i > getLastPage();
     }
 
     /* renamed from: f */
-    public boolean m4659f() {
-        return this.f5685d && this.f5683b == this.f5682a;
+    public boolean isFirstPage() {
+        return this.isFirstLoad && this.currentPage == this.startPage;
     }
 
     /* renamed from: g */
-    public int m4658g() {
-        return (this.f5682a + this.f5684c) - 1;
+    public int getLastPage() {
+        return (this.startPage + this.totalPages) - 1;
     }
 
     /* renamed from: h */
-    public boolean m4657h() {
-        return this.f5683b < this.f5684c;
+    public boolean hasMorePages() {
+        return this.currentPage < this.totalPages;
     }
 
     /* renamed from: a */
-    public static <Data> List<List<Data>> m4667a(List<Data> list, int i) {
+    public static <Data> List<List<Data>> partitionList(List<Data> list, int i) {
         if (list == null || list.isEmpty()) {
             throw new IllegalArgumentException("invalid datas");
         }

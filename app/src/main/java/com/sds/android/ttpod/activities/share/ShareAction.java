@@ -34,7 +34,7 @@ public class ShareAction implements IShareAction {
     public void mo2117a(ShareType shareType, ShareInfo shareInfo) {
         int m7776a;
      if ((ShareType.QQ_WEIBO == shareType || ShareType.SINA_WEIBO == shareType || ShareType.OTHER == shareType) && StringUtils.isEmpty(shareInfo.m1964c())) {
-            ScreenShotUtils.m8244a(f3019b, f3018a);
+            ScreenShotUtils.captureActivity(f3019b, f3018a);
             shareInfo.m1966b(f3018a);
         }
     }

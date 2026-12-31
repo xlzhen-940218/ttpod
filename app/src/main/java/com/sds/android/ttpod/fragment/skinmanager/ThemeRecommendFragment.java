@@ -33,7 +33,7 @@ public class ThemeRecommendFragment extends OnlineThemeFragment {
         setHeadToggle(inflate.findViewById(R.id.button_toggle_background_manager), R.drawable.img_beautiful_background, new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.ThemeRecommendFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                EntryUtils.m8285j(ThemeRecommendFragment.this.getActivity());
+                EntryUtils.launchBackgroundManagementForSkin(ThemeRecommendFragment.this.getActivity());
             }
         });
         setHeadToggle(inflate.findViewById(R.id.button_toggle_theme_rank), R.drawable.img_theme_rank, new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.ThemeRecommendFragment.2
@@ -94,12 +94,12 @@ public class ThemeRecommendFragment extends OnlineThemeFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         super.onPause();
-        Cache.getInstance().m3203a(getThemeDataList());
+        Cache.getInstance().setRecommendSkinItems(getThemeDataList());
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     protected ArrayList<SkinItem> loadDataFromCache() {
-        return Cache.getInstance().m3145s();
+        return Cache.getInstance().getRecommendSkinItems();
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment

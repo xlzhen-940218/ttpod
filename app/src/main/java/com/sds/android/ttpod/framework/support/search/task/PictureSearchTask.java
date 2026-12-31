@@ -44,19 +44,19 @@ import java.util.Set;
 public class PictureSearchTask extends LyrPicBaseSearchTask {
 
     /* renamed from: c */
-    private static final Set<String> f7307c = new HashSet();
+    private static final Set<String> runningTasks = new HashSet();
 
     /* renamed from: a */
-    private PictureSearchTaskInfo f7308a;
+    private PictureSearchTaskInfo pictureSearchTaskInfo;
 
     /* renamed from: b */
-    private String f7309b;
+    private String artistPath;
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
     protected void startDownloadLyric(List<ResultData> list) {
         if (list == null || list.isEmpty()) {
-            m2164a(SearchManager.SEARCH_ONLINE_FAILURE);
+            notifySearchStatus(SearchManager.SEARCH_ONLINE_FAILURE);
             return;
         }
         ResultData.Item[] m2179c = list.get(0).getLyricArray();
@@ -65,28 +65,28 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
             length = 0;
         }
         int m8476d = EnvironmentUtils.DeviceConfig.getNetworkType();
-        int m3005aB = Preferences.m3005aB();
-        int m3004aC = Preferences.m3004aC();
+        int getImageDownAmountWifi = Preferences.getImageDownAmountWifi();
+        int getImageDownAmount2g = Preferences.getImageDownAmount2g();
         if (m8476d != 2) {
-            m3005aB = m3004aC;
+            getImageDownAmountWifi = getImageDownAmount2g;
         }
-        ArrayList<Integer> m2128b = m2128b(TTPodConfig.getArtistPath() + File.separator + FileUtils.removeWrongCharacter(getLyricSearchTaskInfo().getMediaItem().getArtist()) + File.separator);
+        ArrayList<Integer> loadDownloadedPictureIds = loadDownloadedPictureIds(TTPodConfig.getArtistPath() + File.separator + FileUtils.removeWrongCharacter(getLyricSearchTaskInfo().getMediaItem().getArtist()) + File.separator);
         int i = 0;
         int i2 = 0;
         boolean z = false;
-        while (i2 < length && i < m3005aB) {
+        while (i2 < length && i < getImageDownAmountWifi) {
             ResultData.Item item = m2179c[i2];
             i2++;
             i++;
-            if (m2128b == null || !m2128b.contains(Integer.valueOf(item.getId()))) {
+            if (loadDownloadedPictureIds == null || !loadDownloadedPictureIds.contains(Integer.valueOf(item.getId()))) {
                 if (!FileUtils.isFile(item.getLocalLyricPath())) {
-                    z = i2 >= length || i >= m3005aB;
+                    z = i2 >= length || i >= getImageDownAmountWifi;
                     downloadLyric(item, z);
                 }
             }
         }
         if (!z) {
-            m2164a(SearchManager.SEARCH_ONLINE_FINISHED);
+            notifySearchStatus(SearchManager.SEARCH_ONLINE_FINISHED);
         }
     }
 
@@ -106,7 +106,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    protected boolean mo2133a(ArrayList<String> arrayList) {
+    protected boolean saveDownloadedFiles(ArrayList<String> arrayList) {
         int i;
         int i2;
         Throwable th;
@@ -141,7 +141,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                     }
                     try {
                         kXmlParser.setInput(byteArrayInputStream, "UTF-8");
-                        arrayList2 = m2139a(kXmlParser, i3, getLyricSearchTaskInfo().m2185l(), this.f7309b);
+                        arrayList2 = parsePictureXml(kXmlParser, i3, getLyricSearchTaskInfo().getSearchType(), this.artistPath);
                         m8346a = byteArrayInputStream;
                         if (byteArrayInputStream != null) {
                             try {
@@ -186,14 +186,14 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                         if (i != 0 || m8476d22 == -1) {
                             return true;
                         }
-                        int m3005aB = m8476d22 == 2 ? Preferences.m3005aB() : Preferences.m3004aC();
+                        int getImageDownAmountWifi = m8476d22 == 2 ? Preferences.getImageDownAmountWifi() : Preferences.getImageDownAmount2g();
                         int size = arrayList != null ? arrayList.size() : 0;
-                        boolean z = size >= m3005aB || size >= i;
+                        boolean z = size >= getImageDownAmountWifi || size >= i;
                         if (!z) {
                             String str = TTPodConfig.getArtistPath() + File.separator + FileUtils.removeWrongCharacter(i3.getArtist()) + File.separator;
-                            ArrayList<Integer> m2128b = m2128b(str);
-                            if (m2128b != null) {
-                                Iterator<Integer> it = m2128b.iterator();
+                            ArrayList<Integer> loadDownloadedPictureIds = loadDownloadedPictureIds(str);
+                            if (loadDownloadedPictureIds != null) {
+                                Iterator<Integer> it = loadDownloadedPictureIds.iterator();
                                 while (true) {
                                     i2 = size;
                                     if (!it.hasNext()) {
@@ -201,7 +201,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                                     }
                                     size = !FileUtils.isFile(new StringBuilder().append(str).append((long) it.next().intValue()).toString()) ? i2 + 1 : i2;
                                 }
-                                return i2 >= m3005aB || i2 >= i;
+                                return i2 >= getImageDownAmountWifi || i2 >= i;
                             }
                         }
                         return z;
@@ -219,7 +219,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     }
 
     /* renamed from: b */
-    public static ArrayList<Integer> m2128b(String str) {
+    public static ArrayList<Integer> loadDownloadedPictureIds(String str) {
         ObjectInputStream objectInputStream;
         Throwable th;
         try {
@@ -270,7 +270,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     }
 
     /* renamed from: a */
-    public static void m2134a(String str, ArrayList<Integer> arrayList) {
+    public static void saveDownloadedPictureIds(String str, ArrayList<Integer> arrayList) {
         ObjectOutputStream objectOutputStream;
         Throwable th;
         try {
@@ -316,48 +316,48 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
     protected String getMediaItem(MediaItem mediaItem) {
-        String m2124d = m2124d(mediaItem.getID());
-        if (StringUtils.isEmpty(m2124d)) {
-            m2124d = FileUtils.removeWrongCharacter(mediaItem.getArtist());
+        String getCachedArtistPath = getCachedArtistPath(mediaItem.getID());
+        if (StringUtils.isEmpty(getCachedArtistPath)) {
+            getCachedArtistPath = FileUtils.removeWrongCharacter(mediaItem.getArtist());
         }
-        if (!TTTextUtils.isValidateMediaString(m2124d)) {
-            m2124d = null;
+        if (!TTTextUtils.isValidateMediaString(getCachedArtistPath)) {
+            getCachedArtistPath = null;
         }
-        if (StringUtils.isEmpty(m2124d)) {
+        if (StringUtils.isEmpty(getCachedArtistPath)) {
             return null;
         }
-        return TTPodConfig.getArtistPath() + File.separator + m2124d + File.separator + "result.xml";
+        return TTPodConfig.getArtistPath() + File.separator + getCachedArtistPath + File.separator + "result.xml";
     }
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
-    protected ArrayList<ResultData> mo2140a(KXmlParser kXmlParser) throws Exception {
+    protected ArrayList<ResultData> parseSearchResultXml(KXmlParser kXmlParser) throws Exception {
         MediaItem i = getLyricSearchTaskInfo().getMediaItem();
-        ArrayList<ResultData> m2139a = m2139a(kXmlParser, i, getLyricSearchTaskInfo().m2185l(), this.f7309b);
-        if (StringUtils.isEmpty(this.f7309b) && m2139a != null && !m2139a.isEmpty() && !TTTextUtils.isValidateMediaString(i.getArtist())) {
-            this.f7309b = m2139a.get(0).getArtist();
-            m2127b(i.getID(), this.f7309b);
+        ArrayList<ResultData> parsePictureXml = parsePictureXml(kXmlParser, i, getLyricSearchTaskInfo().getSearchType(), this.artistPath);
+        if (StringUtils.isEmpty(this.artistPath) && parsePictureXml != null && !parsePictureXml.isEmpty() && !TTTextUtils.isValidateMediaString(i.getArtist())) {
+            this.artistPath = parsePictureXml.get(0).getArtist();
+            updateArtistPictureLink(i.getID(), this.artistPath);
         }
-        return m2139a;
+        return parsePictureXml;
     }
 
     /* renamed from: b */
-    public static void m2127b(String str, String str2) {
-        SearchMediaLinkInfo m3135a = SearchSqliteDb.m3135a(BaseApplication.getApplication().getContentResolver(), str);
-        if (m3135a != null) {
-            m3135a.setArtist(str2);
-            SearchSqliteDb.m3136a(BaseApplication.getApplication().getContentResolver(), m3135a, str);
+    public static void updateArtistPictureLink(String str, String str2) {
+        SearchMediaLinkInfo queryViaProvider = SearchSqliteDb.queryViaProvider(BaseApplication.getApplication().getContentResolver(), str);
+        if (queryViaProvider != null) {
+            queryViaProvider.setArtist(str2);
+            SearchSqliteDb.updateViaProvider(BaseApplication.getApplication().getContentResolver(), queryViaProvider, str);
             return;
         }
         SearchMediaLinkInfo searchMediaLinkInfo = new SearchMediaLinkInfo();
         searchMediaLinkInfo.setMediaId(str);
         searchMediaLinkInfo.setArtist(str2);
-        SearchSqliteDb.m3137a(BaseApplication.getApplication().getContentResolver(), searchMediaLinkInfo);
+        SearchSqliteDb.insertViaProvider(BaseApplication.getApplication().getContentResolver(), searchMediaLinkInfo);
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* renamed from: a */
-    public static ArrayList<ResultData> m2139a(KXmlParser kXmlParser, MediaItem mediaItem, int i, String str) {
+    public static ArrayList<ResultData> parsePictureXml(KXmlParser kXmlParser, MediaItem mediaItem, int i, String str) {
         String m8397o;
         String str2;
         String str3;
@@ -411,7 +411,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                             break;
                         } else if (User.KEY_AVATAR.equals(kXmlParser.getName())) {
                             String attributeValue2 = kXmlParser.getAttributeValue(null, "type");
-                            if (m2136a(attributeValue2, i)) {
+                            if (isPictureTypeMatched(attributeValue2, i)) {
                                 String str9 = null;
                                 try {
                                     str9 = attributeValue + '/' + TTTextUtils.decryptPictureKey((int) Long.parseLong(kXmlParser.getAttributeValue(null, "uid0"), 16), (int) Long.parseLong(kXmlParser.getAttributeValue(null, "uid1"), 16), (int) Long.parseLong(kXmlParser.getAttributeValue(null, "uid2"), 16), kXmlParser.getAttributeValue(null, "uid3")) + ".jpg";
@@ -440,7 +440,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                             resultData2 = resultData;
                             break;
                         } else {
-                            kXmlParser.m3910a();
+                            kXmlParser.skipSubTree();
                             str4 = str2;
                             str5 = str3;
                             resultData2 = resultData;
@@ -482,28 +482,28 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     }
 
     /* renamed from: a */
-    private static boolean m2136a(String str, int i) {
-        return 6 == (i & 6) || m2141a(i) || (m2130b(i) && "artist".equals(str)) || (m2126c(i) && "album".equals(str));
+    private static boolean isPictureTypeMatched(String str, int i) {
+        return 6 == (i & 6) || isAllPictureType(i) || (isArtistPictureType(i) && "artist".equals(str)) || (isAlbumPictureType(i) && "album".equals(str));
     }
 
     /* renamed from: a */
-    private static boolean m2141a(int i) {
+    private static boolean isAllPictureType(int i) {
         return 1 == (i & 1);
     }
 
     /* renamed from: b */
-    private static boolean m2130b(int i) {
+    private static boolean isArtistPictureType(int i) {
         return 2 == (i & 2);
     }
 
     /* renamed from: c */
-    private static boolean m2126c(int i) {
+    private static boolean isAlbumPictureType(int i) {
         return 4 == (i & 4);
     }
 
     @Override
     protected String buildUrl() {
-        return m2138a(getLyricSearchTaskInfo());
+        return buildPictureSearchUrl(getLyricSearchTaskInfo());
     }
 
     @Override
@@ -629,7 +629,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                 }
                 String name = stringValue(song, "name");
                 String songArtist = joinArtists(song);
-                // 目录以当前歌曲自身歌手为准，保证 mo2135a 能按同一目录找回封面
+                // 目录以当前歌曲自身歌手为准，保证 buildSearchUrls 能按同一目录找回封面
                 String folder = FileUtils.removeWrongCharacter(!TextUtils.isEmpty(artist) ? artist : songArtist);
                 if (StringUtils.isEmpty(folder)) {
                     folder = "unknown";
@@ -709,7 +709,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
             @Override
             public void run() {
                 try {
-                    m2155b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_STARTED);
+                    broadcastSearchStatus(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_STARTED);
                     byte[] data = requestBytes(item.getUrl());
                     if (data != null && data.length > 0
                             && BitmapFactory.decodeByteArray(data, 0, data.length) != null) {
@@ -730,33 +730,33 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                         }
                         ArrayList<String> list = new ArrayList<>();
                         list.add(item.getLocalLyricPath());
-                        m2154b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FINISHED, null, list, item.getId());
+                        broadcastSearchResult(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FINISHED, null, list, item.getId());
                         if (z) {
-                            m2164a(SearchStatus.SEARCH_ONLINE_FINISHED);
+                            notifySearchStatus(SearchStatus.SEARCH_ONLINE_FINISHED);
                         }
                         return;
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-                m2154b(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FAILURE, null, null, item.getId());
+                broadcastSearchResult(getLyricSearchTaskInfo(), SearchStatus.SEARCH_DOWNLOAD_FAILURE, null, null, item.getId());
                 if (z) {
-                    m2164a(SearchStatus.SEARCH_ONLINE_FAILURE);
+                    notifySearchStatus(SearchStatus.SEARCH_ONLINE_FAILURE);
                 }
             }
         });
     }
 
     /* renamed from: a */
-    public static String m2138a(PictureSearchTaskInfo pictureSearchTaskInfo) {
+    public static String buildPictureSearchUrl(PictureSearchTaskInfo pictureSearchTaskInfo) {
         StringBuilder sb = new StringBuilder();
         try {
             MediaItem i = pictureSearchTaskInfo.getMediaItem();
             boolean e = pictureSearchTaskInfo.isAuto();
             sb.append("https://music.163.com/api/search/get/web?");
             String artist = i.getArtist();
-            if (e && !TextUtils.isEmpty(pictureSearchTaskInfo.m2196g())) {
-                artist = pictureSearchTaskInfo.m2196g();
+            if (e && !TextUtils.isEmpty(pictureSearchTaskInfo.getSearchTitle())) {
+                artist = pictureSearchTaskInfo.getSearchTitle();
             }
             if (!TTTextUtils.isValidateMediaString(artist)) {
                 artist = "";
@@ -800,40 +800,40 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     }
 
     static {
-        f7307c.add("result.xml");
-        f7307c.add("result.json");
-        f7307c.add("info.json");
-        f7307c.add("userpic.json");
-        f7307c.add("uopicid");
+        runningTasks.add("result.xml");
+        runningTasks.add("result.json");
+        runningTasks.add("info.json");
+        runningTasks.add("userpic.json");
+        runningTasks.add("uopicid");
     }
 
     /* renamed from: d */
-    private String m2124d(String str) {
-        SearchMediaLinkInfo m3135a;
-        if (StringUtils.isEmpty(this.f7309b) && (m3135a = SearchSqliteDb.m3135a(BaseApplication.getApplication().getContentResolver(), str)) != null && !StringUtils.isEmpty(m3135a.getArtist())) {
-            this.f7309b = m3135a.getArtist();
+    private String getCachedArtistPath(String str) {
+        SearchMediaLinkInfo queryViaProvider;
+        if (StringUtils.isEmpty(this.artistPath) && (queryViaProvider = SearchSqliteDb.queryViaProvider(BaseApplication.getApplication().getContentResolver(), str)) != null && !StringUtils.isEmpty(queryViaProvider.getArtist())) {
+            this.artistPath = queryViaProvider.getArtist();
         }
-        return this.f7309b;
+        return this.artistPath;
     }
 
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: a */
-    protected ArrayList<String> mo2135a(String str, String str2) {
+    protected ArrayList<String> buildSearchUrls(String str, String str2) {
         MediaItem i = getLyricSearchTaskInfo().getMediaItem();
         if (i == null || StringUtils.isEmpty(i.getID())) {
             return null;
         }
-        String m2124d = m2124d(i.getID());
-        if (StringUtils.isEmpty(m2124d)) {
-            m2124d = FileUtils.removeWrongCharacter(i.getArtist());
-            if (!TTTextUtils.isValidateMediaString(m2124d)) {
+        String getCachedArtistPath = getCachedArtistPath(i.getID());
+        if (StringUtils.isEmpty(getCachedArtistPath)) {
+            getCachedArtistPath = FileUtils.removeWrongCharacter(i.getArtist());
+            if (!TTTextUtils.isValidateMediaString(getCachedArtistPath)) {
                 return null;
             }
         }
         // 只认属于当前歌曲的文件（文件名以媒体 ID 的哈希为前缀），
         // 避免把同歌手目录下其他歌曲的封面误当成本曲封面从而跳过联网搜索。
         String prefix = Integer.toHexString(i.getID().hashCode()) + "_";
-        File dir = new File(TTPodConfig.getArtistPath() + File.separator + m2124d);
+        File dir = new File(TTPodConfig.getArtistPath() + File.separator + getCachedArtistPath);
         File[] files = dir.listFiles();
         if (files == null || files.length == 0) {
             return null;
@@ -851,7 +851,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                     || lowerCase.endsWith(".png") || lowerCase.endsWith(".webp"))) {
                 continue;
             }
-            if (m2125c(file.getAbsolutePath())) {
+            if (isValidPicturePath(file.getAbsolutePath())) {
                 validFiles.add(file);
             }
         }
@@ -872,14 +872,14 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     }
 
     public PictureSearchTask(PictureSearchTaskInfo pictureSearchTaskInfo) {
-        this.f7308a = pictureSearchTaskInfo;
+        this.pictureSearchTaskInfo = pictureSearchTaskInfo;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.framework.support.search.task.LyrPicBaseSearchTask
     /* renamed from: f */
     public PictureSearchTaskInfo getLyricSearchTaskInfo() {
-        return this.f7308a;
+        return this.pictureSearchTaskInfo;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:45:0x0092  */
@@ -890,7 +890,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    protected String mo2129b(MediaItem mediaItem) {
+    protected String extractEmbeddedMedia(MediaItem mediaItem) {
         MediaTag createMediaTag;
         Exception e;
         FileOutputStream fileOutputStream;
@@ -899,8 +899,8 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
         if (StringUtils.isEmpty(localDataSource)) {
             return null;
         }
-        String str = TTPodConfig.getCacheEmbedPath() + File.separator + LyrPicFileNameUtils.m3889a(localDataSource);
-        if (!m2125c(str)) {
+        String str = TTPodConfig.getCacheEmbedPath() + File.separator + LyrPicFileNameUtils.sanitizeFileName(localDataSource);
+        if (!isValidPicturePath(str)) {
             File file = new File(str);
             if ((!file.exists() || file.delete()) && (createMediaTag = MediaTag.createMediaTag(localDataSource, true)) != null) {
                 byte[] cover = createMediaTag.cover();
@@ -950,14 +950,14 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
                             }
                         }
                         createMediaTag.close();
-                        if (m2125c(str)) {
+                        if (isValidPicturePath(str)) {
                         }
                     }
                 }
                 createMediaTag.close();
             }
         }
-        if (m2125c(str)) {
+        if (isValidPicturePath(str)) {
             return str;
         }
         return findFolderArtwork(localDataSource);
@@ -1011,7 +1011,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
             if (!nameMatched && baseLower != null && baseLower.equals(stem)) {
                 nameMatched = true;
             }
-            if (nameMatched && m2125c(file.getAbsolutePath())) {
+            if (nameMatched && isValidPicturePath(file.getAbsolutePath())) {
                 return file.getAbsolutePath();
             }
         }
@@ -1019,7 +1019,7 @@ public class PictureSearchTask extends LyrPicBaseSearchTask {
     }
 
     /* renamed from: c */
-    protected boolean m2125c(String str) {
+    protected boolean isValidPicturePath(String str) {
         boolean z = !StringUtils.isEmpty(str);
         if (z) {
             BitmapFactory.Options options = new BitmapFactory.Options();

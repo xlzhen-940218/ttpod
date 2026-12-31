@@ -10,13 +10,13 @@ import java.util.concurrent.TimeUnit;
 public final class ViewUtils {
 
     /* renamed from: a */
-    private static long f5691a;
+    private static long lastClickTime;
 
     /* renamed from: b */
-    private static final long f5692b = TimeUnit.MILLISECONDS.toNanos(500);
+    private static final long CLICK_INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(500);
 
     /* renamed from: a */
-    public static void m4638a(View view, boolean z) {
+    public static void setParentDisallowIntercept(View view, boolean z) {
         ViewParent parent = view != null ? view.getParent() : null;
         if (parent != null) {
             parent.requestDisallowInterceptTouchEvent(z);
@@ -24,17 +24,17 @@ public final class ViewUtils {
     }
 
     /* renamed from: a */
-    public static boolean m4641a() {
+    public static boolean isFastDoubleClick() {
         long nanoTime = System.nanoTime();
-        if (nanoTime - f5691a < f5692b) {
+        if (nanoTime - lastClickTime < CLICK_INTERVAL_NANOS) {
             return true;
         }
-        f5691a = nanoTime;
+        lastClickTime = nanoTime;
         return false;
     }
 
     /* renamed from: a */
-    public static void m4640a(long j, View view) {
+    public static void updateNewBadgeVisibility(long j, View view) {
         if (259200000 + j >= System.currentTimeMillis()) {
             view.setVisibility(View.VISIBLE);
         } else {
@@ -43,7 +43,7 @@ public final class ViewUtils {
     }
 
     /* renamed from: a */
-    public static void m4639a(View view) {
+    public static void clearBackgroundCallback(View view) {
         if (view != null && view.getBackground() != null && !SDKVersionUtils.sdkThan14()) {
             view.getBackground().setCallback(null);
         }

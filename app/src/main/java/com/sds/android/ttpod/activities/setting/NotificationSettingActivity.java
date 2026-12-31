@@ -41,21 +41,21 @@ public class NotificationSettingActivity extends SlidingClosableActivity {
                     if (!f2990a && !(actionItem instanceof CheckableSettingItem)) {
                         throw new AssertionError();
                     }
-                    Preferences.m3031Y(((CheckableSettingItem) actionItem).isChecked());
+                    Preferences.setShowPreviousInNotificationEnabled(((CheckableSettingItem) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_PREVIOUS_BUTTON, ((CheckableSettingItem) actionItem).isChecked());
                     return;
                 case 3:
                     if (!f2990a && !(actionItem instanceof CheckableSettingItem)) {
                         throw new AssertionError();
                     }
-                    Preferences.m3029Z(((CheckableSettingItem) actionItem).isChecked());
+                    Preferences.setShowCloseInNotificationEnabled(((CheckableSettingItem) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_CLOSE_BUTTON, ((CheckableSettingItem) actionItem).isChecked());
                     return;
                 case 4:
                     if (!f2990a && !(actionItem instanceof CheckableSettingItem)) {
                         throw new AssertionError();
                     }
-                    Preferences.m2979aa(!((CheckableSettingItem) actionItem).isChecked());
+                    Preferences.setShowNotificationWhilePausedEnabled(!((CheckableSettingItem) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_PAUSE_AUTO_HIDE, ((CheckableSettingItem) actionItem).isChecked());
                     return;
                 default:
@@ -81,22 +81,22 @@ public class NotificationSettingActivity extends SlidingClosableActivity {
     }
 
     private SettingItem[] buildSettingItems() {
-        SettingItem settingItem = new SettingItem(1, 0, (int) R.string.setting_notification_priority, this.mPriorityResArray.get(Preferences.m2989aR()), 0, true);
-        CheckableSettingItem checkableSettingItem = new CheckableSettingItem(2, 0, R.string.setting_notification_prev, 0, 0, Preferences.m2988aS());
-        CheckableSettingItem checkableSettingItem2 = new CheckableSettingItem(3, 0, R.string.setting_notification_close, 0, 0, Preferences.m2988aS());
-        CheckableSettingItem checkableSettingItem3 = new CheckableSettingItem(4, 0, R.string.setting_notification_hide_while_pausing, 0, 0, !Preferences.m2986aU());
+        SettingItem settingItem = new SettingItem(1, 0, (int) R.string.setting_notification_priority, this.mPriorityResArray.get(Preferences.getNotificationPriority()), 0, true);
+        CheckableSettingItem checkableSettingItem = new CheckableSettingItem(2, 0, R.string.setting_notification_prev, 0, 0, Preferences.isShowPreviousInNotificationEnabled());
+        CheckableSettingItem checkableSettingItem2 = new CheckableSettingItem(3, 0, R.string.setting_notification_close, 0, 0, Preferences.isShowPreviousInNotificationEnabled());
+        CheckableSettingItem checkableSettingItem3 = new CheckableSettingItem(4, 0, R.string.setting_notification_hide_while_pausing, 0, 0, !Preferences.isShowNotificationWhilePausedEnabled());
         return SDKVersionUtils.sdkThan16() ? new SettingItem[]{settingItem, checkableSettingItem, checkableSettingItem2, checkableSettingItem3} : SDKVersionUtils.sdkThan14() ? new SettingItem[]{checkableSettingItem, checkableSettingItem2, checkableSettingItem3} : new SettingItem[]{checkableSettingItem3};
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showPrioritySetting(final ActionItem actionItem, final int i) {
-        PopupsUtils.m6735a(this, getString(R.string.notification_priority_title), new CheckableActionItem[]{new CheckableActionItem(2, R.string.notification_priority_max), new CheckableActionItem(1, R.string.notification_priority_high), new CheckableActionItem(0, R.string.notification_priority_default), new CheckableActionItem(-1, R.string.notification_priority_low), new CheckableActionItem(-2, R.string.notification_priority_min)}, Preferences.m2989aR(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.NotificationSettingActivity.2
+        PopupsUtils.m6735a(this, getString(R.string.notification_priority_title), new CheckableActionItem[]{new CheckableActionItem(2, R.string.notification_priority_max), new CheckableActionItem(1, R.string.notification_priority_high), new CheckableActionItem(0, R.string.notification_priority_default), new CheckableActionItem(-1, R.string.notification_priority_low), new CheckableActionItem(-2, R.string.notification_priority_min)}, Preferences.getNotificationPriority(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.NotificationSettingActivity.2
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
             public void mo5409a(ActionItem actionItem2, int i2) {
                 actionItem.m7010a(actionItem2.m7006d());
                 NotificationSettingActivity.this.mSettingCard.m7799a((SettingItem) actionItem, i);
-                Preferences.m2845p(actionItem2.m7005e());
+                Preferences.setNotificationPriority(actionItem2.m7005e());
 
             }
         }, (BaseDialog.OnClickListener<SingleChoiceListDialog>) null);

@@ -114,7 +114,7 @@ public class TaskInfo implements Parcelable {
         this.mTag = obj;
     }
 
-    @Field(m8643a = 0, m8642b = 16777216, m8641c = true)
+    @Field(order = 0, version = 16777216, primaryKey = true)
     public final String getSavePath() {
         return this.mSavePath;
     }
@@ -124,7 +124,7 @@ public class TaskInfo implements Parcelable {
         loadDownloadLength();
     }
 
-    @Field(m8643a = 1, m8642b = 16777216)
+    @Field(order = 1, version = 16777216)
     public final String getSourceUrl() {
         return this.mSourceUrl;
     }
@@ -133,7 +133,7 @@ public class TaskInfo implements Parcelable {
         this.mSourceUrl = str;
     }
 
-    @Field(m8643a = 2, m8642b = 16777216)
+    @Field(order = 2, version = 16777216)
     public Integer getFileLength() {
         return this.mFileLength;
     }
@@ -142,7 +142,7 @@ public class TaskInfo implements Parcelable {
         this.mFileLength = num;
     }
 
-    @Field(m8643a = 3, m8642b = 16777216)
+    @Field(order = 3, version = 16777216)
     public Integer getState() {
         return this.mState;
     }
@@ -151,7 +151,7 @@ public class TaskInfo implements Parcelable {
         this.mState = num;
     }
 
-    @Field(m8643a = 4, m8642b = 16777216)
+    @Field(order = 4, version = 16777216)
     public Boolean getIsResumeBrokenTransferSupported() {
         return this.mIsResumeBrokenTransferSupported;
     }

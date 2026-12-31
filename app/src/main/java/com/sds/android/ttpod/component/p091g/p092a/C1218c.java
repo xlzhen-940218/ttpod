@@ -48,8 +48,8 @@ public class C1218c {
     /* JADX INFO: Access modifiers changed from: package-private */
     public C1218c(SMotion sMotion, EventHandler eventHandler) {
         this.f4170j = eventHandler;
-        this.f4161a = sMotion.m3796b();
-        this.f4162b = new Directives(sMotion.m3795c());
+        this.f4161a = sMotion.getTargetIds();
+        this.f4162b = new Directives(sMotion.getActions());
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

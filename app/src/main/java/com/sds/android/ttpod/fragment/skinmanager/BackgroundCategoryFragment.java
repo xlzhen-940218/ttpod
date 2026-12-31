@@ -40,11 +40,11 @@ public class BackgroundCategoryFragment extends BaseCategoryFragment {
         ((ViewGroup.MarginLayoutParams) this.mGridView.getLayoutParams()).bottomMargin = getResources().getDimensionPixelSize(R.dimen.tab_label_height);
     }
 
-    @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseCategoryFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseCategoryFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mTextView, ThemeElement.SUB_BAR_TEXT);
-        ThemeManager.m3269a(this.mTextView, ThemeElement.SUB_BAR_BACKGROUND);
+        ThemeManager.applyTheme(this.mTextView, ThemeElement.SUB_BAR_TEXT);
+        ThemeManager.applyTheme(this.mTextView, ThemeElement.SUB_BAR_BACKGROUND);
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseCategoryFragment

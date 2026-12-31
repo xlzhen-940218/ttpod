@@ -35,7 +35,7 @@ public abstract class PostListByIdFragment extends PostListFragment {
         if (this.mPostIds.isEmpty()) {
             onRequestPostIds();
         } else {
-            requestPosts(this.mPostIds.get(this.mPager.m4669a()));
+            requestPosts(this.mPostIds.get(this.mPager.getCurrentPage()));
         }
     }
 
@@ -71,12 +71,12 @@ public abstract class PostListByIdFragment extends PostListFragment {
             return;
         }
         this.mPostIds.clear();
-        this.mPostIds.addAll(Pager.m4667a(list, 20));
-        this.mPager.m4665b(this.mPostIds.size());
-        this.mPager.m4668a(0);
-        this.mPager.m4663c(0);
+        this.mPostIds.addAll(Pager.partitionList(list, 20));
+        this.mPager.setTotalPages(this.mPostIds.size());
+        this.mPager.setStartPage(0);
+        this.mPager.setCurrentPage(0);
         if (z) {
-            requestPosts(this.mPostIds.get(this.mPager.m4669a()));
+            requestPosts(this.mPostIds.get(this.mPager.getCurrentPage()));
         }
     }
 
@@ -88,8 +88,8 @@ public abstract class PostListByIdFragment extends PostListFragment {
 
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment
     protected void onRequestNextPage() {
-        if (this.mPager.m4664c() != 1) {
-            requestPosts(this.mPostIds.get(this.mPager.m4669a()));
+        if (this.mPager.getTotalPages() != 1) {
+            requestPosts(this.mPostIds.get(this.mPager.getCurrentPage()));
         }
     }
 
@@ -108,8 +108,8 @@ public abstract class PostListByIdFragment extends PostListFragment {
                 this.mOnRequestDataListener.onRequestDataFinished();
             }
             if (postResult.isSuccess()) {
-                if (!this.mPager.m4661d(this.mPager.m4662d())) {
-                    this.mPager.m4663c(this.mPager.m4662d());
+                if (!this.mPager.isBeyondLastPage(this.mPager.getNextPage())) {
+                    this.mPager.setCurrentPage(this.mPager.getNextPage());
                 } else {
                     getListView().setOnScrollListener(null);
                 }

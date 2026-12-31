@@ -24,7 +24,7 @@ import java.util.ArrayList;
 
 /* renamed from: com.sds.android.ttpod.component.b.g */
 /* loaded from: classes.dex */
-public class MediaItemViewHolder extends ThemeManager.AbstractC2018a {
+public class MediaItemViewHolder extends ThemeManager.ThemeObserver {
 
     /* renamed from: a */
     private View convertView;
@@ -157,11 +157,11 @@ public class MediaItemViewHolder extends ThemeManager.AbstractC2018a {
     /* renamed from: c */
     public void m6962c(MediaItem mediaItem) {
         ArrayList<OnlineMediaItem.OutListItem> outList = mediaItem.getOutList();
-        OnlineMediaItem.OutListItem outListItem = !ListUtils.m4718a(outList) ? outList.get(0) : null;
+        OnlineMediaItem.OutListItem outListItem = !ListUtils.isEmpty(outList) ? outList.get(0) : null;
         if (mediaItem.hasOutList() && (outListItem == null || StringUtils.isEmpty(outListItem.getUrl()))) {
-            ThemeManager.m3269a(this.titleView, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(this.titleView, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
         } else {
-            ThemeManager.m3269a(this.titleView, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.titleView, ThemeElement.SONG_LIST_ITEM_TEXT);
         }
     }
 
@@ -211,7 +211,7 @@ public class MediaItemViewHolder extends ThemeManager.AbstractC2018a {
         updateFlagQuality(mediaItem);
         if (mediaItem.hasOutList()) {
             ArrayList<OnlineMediaItem.OutListItem> outList = mediaItem.getOutList();
-            OnlineMediaItem.OutListItem outListItem = !ListUtils.m4718a(outList) ? outList.get(0) : null;
+            OnlineMediaItem.OutListItem outListItem = !ListUtils.isEmpty(outList) ? outList.get(0) : null;
             IconTextView iconTextView = this.thirdPartyView;
             if (outListItem == null || StringUtils.isEmpty(outListItem.getUrl())) {
                 i2 = 8;
@@ -220,10 +220,10 @@ public class MediaItemViewHolder extends ThemeManager.AbstractC2018a {
         } else {
             this.thirdPartyView.setVisibility(View.GONE);
             if (!z) {
-                mediaItem.setFav(MediaItemUtils.m4715a(mediaItem));
+                mediaItem.setFav(MediaItemUtils.isFavorite(mediaItem));
             }
         }
-        m3250a(ThemeUtils.m8163b());
+        notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         if (actionExpandableListView != null) {
             this.menuView.setText(actionExpandableListView.mo1260e() == i ? R.string.icon_arrow_top : R.string.icon_arrow_down);
         }
@@ -274,9 +274,9 @@ public class MediaItemViewHolder extends ThemeManager.AbstractC2018a {
         this.f3853q = z;
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.AbstractC2018a
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
     /* renamed from: a */
-    public void mo3251a() {
+    public void onThemeLoaded() {
         if (this.f3853q) {
             m6950o();
         } else {
@@ -287,28 +287,28 @@ public class MediaItemViewHolder extends ThemeManager.AbstractC2018a {
     /* renamed from: n */
     private void m6951n() {
         if (this.checkView != null) {
-            ThemeUtils.m8176a(this.checkView, R.string.icon_unchecked, R.string.icon_checked, "", "", ThemeElement.SONG_LIST_ITEM_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeUtils.bindCheckableIconTextView(this.checkView, R.string.icon_unchecked, R.string.icon_checked, "", "", ThemeElement.SONG_LIST_ITEM_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_TEXT);
         }
-        ThemeUtils.m8175a(this.menuView, (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.m3269a(this.convertView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.numberTv, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.m3269a(this.titleView, ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(this.mediaItemSingerTv, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.m3269a(this.mediaItemFavCountTv, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.m3269a(this.viewPlayState, ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeUtils.applyIconText(this.menuView, (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(this.convertView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.numberTv, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(this.titleView, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(this.mediaItemSingerTv, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(this.mediaItemFavCountTv, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(this.viewPlayState, ThemeElement.SONG_LIST_ITEM_INDICATOR);
     }
 
     /* renamed from: o */
     private void m6950o() {
         if (this.checkView != null) {
-            ThemeUtils.m8176a(this.checkView, R.string.icon_unchecked, R.string.icon_checked, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.PLAYER_MUSIC_LIST_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeUtils.bindCheckableIconTextView(this.checkView, R.string.icon_unchecked, R.string.icon_checked, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.PLAYER_MUSIC_LIST_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_TEXT);
         }
-        ThemeUtils.m8174a(this.menuView, (int) R.string.icon_arrow_down, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeUtils.m8178a(this.convertView, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeUtils.m8178a(this.numberTv, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeUtils.m8178a(this.titleView, ThemeElement.PLAYER_MUSIC_LIST_TEXT, ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeUtils.m8178a(this.mediaItemSingerTv, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeUtils.m8178a(this.mediaItemFavCountTv, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeUtils.m8178a(this.viewPlayState, ThemeElement.PLAYER_MUSIC_LIST_INDICATOR, ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeUtils.applyIconTextWithFallback(this.menuView, (int) R.string.icon_arrow_down, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeUtils.bindViewWithFallback(this.convertView, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeUtils.bindViewWithFallback(this.numberTv, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeUtils.bindViewWithFallback(this.titleView, ThemeElement.PLAYER_MUSIC_LIST_TEXT, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeUtils.bindViewWithFallback(this.mediaItemSingerTv, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeUtils.bindViewWithFallback(this.mediaItemFavCountTv, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeUtils.bindViewWithFallback(this.viewPlayState, ThemeElement.PLAYER_MUSIC_LIST_INDICATOR, ThemeElement.SONG_LIST_ITEM_INDICATOR);
     }
 }

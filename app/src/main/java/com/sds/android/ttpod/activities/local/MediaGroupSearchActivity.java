@@ -141,7 +141,7 @@ public class MediaGroupSearchActivity extends BaseSearchActivity {
             c0969a.m7574e().setVisibility(View.GONE);
             c0969a.m7576c().setText(c0735a.m8071b());
             c0969a.m7575d().setText(this.f3228b.getString(R.string.count_of_media, new Object[]{c0735a.m8072a().getCount()}));
-            c0969a.m3250a(ThemeUtils.m8163b());
+            c0969a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         }
 
         /* renamed from: com.sds.android.ttpod.activities.local.MediaGroupSearchActivity$a$a */

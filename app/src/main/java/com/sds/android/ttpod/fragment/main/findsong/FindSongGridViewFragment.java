@@ -68,16 +68,16 @@ public class FindSongGridViewFragment extends FindSongBaseViewFragment {
 
     private GridView createGridView() {
         GridView gridView = new GridView(getActivity());
-        int m8275c = FindSongConfig.C0626a.m8275c(getModuleData().getStyle());
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, FindSongConfig.C0626a.m8277a(getModuleData().getDataList().size(), m8275c, getModuleDataType(), getModuleData().getDataList()));
-        gridView.setNumColumns(m8275c);
+        int getColumnCount = FindSongConfig.GridConfig.getColumnCount(getModuleData().getStyle());
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, FindSongConfig.GridConfig.calculateGridHeight(getModuleData().getDataList().size(), getColumnCount, getModuleDataType(), getModuleData().getDataList()));
+        gridView.setNumColumns(getColumnCount);
         gridView.setSelector(new ColorDrawable(0));
         gridView.setVerticalSpacing(DisplayUtils.dp2px(0));
         gridView.setHorizontalSpacing(DisplayUtils.dp2px(8));
         gridView.setStretchMode(2);
         gridView.setLayoutParams(layoutParams);
         gridView.setGravity(17);
-        this.mFindSongGridAdapter = new C1516a(getActivity(), getModuleData().getDataList(), m8275c);
+        this.mFindSongGridAdapter = new C1516a(getActivity(), getModuleData().getDataList(), getColumnCount);
         gridView.setAdapter((ListAdapter) this.mFindSongGridAdapter);
         return gridView;
     }
@@ -118,7 +118,7 @@ public class FindSongGridViewFragment extends FindSongBaseViewFragment {
                 m5660c(i, inflate);
                 m5658e(i, inflate);
                 m5659d(i, inflate);
-                ThemeManager.m3269a(inflate.findViewById(R.id.id_grid_view_item_name), ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(inflate.findViewById(R.id.id_grid_view_item_name), ThemeElement.SONG_LIST_ITEM_TEXT);
                 return inflate;
             }
             return view;
@@ -168,9 +168,9 @@ public class FindSongGridViewFragment extends FindSongBaseViewFragment {
                 } else {
                     textView.setText("");
                 }
-                textView.setTextSize(0, FindSongConfig.C0626a.m8274d(this.f5144c));
+                textView.setTextSize(0, FindSongConfig.GridConfig.getTitleTextSize(this.f5144c));
                 if (FindSongGridViewFragment.this.getItemData(i).getName() != null) {
-                    i2 = FindSongGridViewFragment.this.getItemData(i).getName().length() > FindSongConfig.C0626a.m8278a(this.f5144c) ? 2 : 1;
+                    i2 = FindSongGridViewFragment.this.getItemData(i).getName().length() > FindSongConfig.GridConfig.getMaxTitleChars(this.f5144c) ? 2 : 1;
                 } else {
                     i2 = 1;
                 }
@@ -198,23 +198,23 @@ public class FindSongGridViewFragment extends FindSongBaseViewFragment {
         private void m5658e(int i, View view) {
             if (FindSongGridViewFragment.this.getItemData(i).getForwardAction().getType() == 13) {
                 FoldableListLayout foldableListLayout = (FoldableListLayout) view.findViewById(R.id.id_grid_view_image_layout);
-                int m8276b = FindSongConfig.C0626a.m8276b(this.f5144c);
+                int getColumnWidth = FindSongConfig.GridConfig.getColumnWidth(this.f5144c);
                 ViewGroup.LayoutParams layoutParams = foldableListLayout.getLayoutParams();
-                layoutParams.height = this.f5144c == 1 ? m8276b / 2 : m8276b;
-                layoutParams.width = m8276b;
+                layoutParams.height = this.f5144c == 1 ? getColumnWidth / 2 : getColumnWidth;
+                layoutParams.width = getColumnWidth;
                 foldableListLayout.setLayoutParams(layoutParams);
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(FindSongGridViewFragment.this.getItemData(i));
                 Calendar calendar = Calendar.getInstance();
-                if (Preferences.m2906bw() != calendar.get(5)) {
+                if (Preferences.getLastOpenRecommendPageTime() != calendar.get(5)) {
                     arrayList.add(FindSongGridViewFragment.this.getItemData(i));
-                    Preferences.m2817w(calendar.get(5));
+                    Preferences.setLastOpenRecommendPageTime(calendar.get(5));
                 }
                 foldableListLayout.setAdapter(new C1517b(FindSongGridViewFragment.this.getActivity(), arrayList, this.f5144c));
                 return;
             }
             ImageView imageView = (ImageView) view.findViewById(R.id.id_grid_view_no_fold_image);
-            int m8276b2 = FindSongConfig.C0626a.m8276b(this.f5144c);
+            int m8276b2 = FindSongConfig.GridConfig.getColumnWidth(this.f5144c);
             ViewGroup.LayoutParams layoutParams2 = imageView.getLayoutParams();
             layoutParams2.height = this.f5144c == 1 ? m8276b2 / 2 : m8276b2;
             layoutParams2.width = m8276b2;
@@ -286,24 +286,24 @@ public class FindSongGridViewFragment extends FindSongBaseViewFragment {
 
         /* renamed from: a */
         private void m5655a(RecommendData recommendData, C1518a c1518a, int i) {
-            int m8276b = FindSongConfig.C0626a.m8276b(this.f5146b);
+            int getColumnWidth = FindSongConfig.GridConfig.getColumnWidth(this.f5146b);
             ViewGroup.LayoutParams layoutParams = c1518a.f5148b.getLayoutParams();
-            layoutParams.height = this.f5146b == 1 ? m8276b / 2 : m8276b;
-            layoutParams.width = m8276b;
+            layoutParams.height = this.f5146b == 1 ? getColumnWidth / 2 : getColumnWidth;
+            layoutParams.width = getColumnWidth;
             c1518a.f5148b.setLayoutParams(layoutParams);
-            ImageCacheUtils.displayImage(c1518a.f5148b, recommendData.getPicUrl(), m8276b, this.f5146b == 1 ? m8276b / 2 : m8276b, (int) R.drawable.img_music_default_icon);
+            ImageCacheUtils.displayImage(c1518a.f5148b, recommendData.getPicUrl(), getColumnWidth, this.f5146b == 1 ? getColumnWidth / 2 : getColumnWidth, (int) R.drawable.img_music_default_icon);
             if (recommendData.getForwardAction().getType() == 13) {
                 Calendar calendar = Calendar.getInstance();
                 calendar.add(5, (i + 1) - getDataList().size());
                 c1518a.f5150d.setText("" + calendar.get(5));
                 c1518a.f5150d.setVisibility(View.VISIBLE);
-                c1518a.f5149c.setText(FindSongConfig.C0626a.f2499a.get(calendar.get(7)));
+                c1518a.f5149c.setText(FindSongConfig.GridConfig.WEEK_DAY_NAMES.get(calendar.get(7)));
                 c1518a.f5149c.setVisibility(View.VISIBLE);
             }
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (isViewAccessAble() && this.mThemeReload) {

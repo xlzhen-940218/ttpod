@@ -28,16 +28,16 @@ public class AlbumIntroduceFragment extends SlidingClosableFragment {
         return this.mRootView;
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeManager.m3269a(this.mRootView, "BackgroundMaskColor");
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.album_name), ThemeElement.CARD_TEXT);
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.album_artist), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.title_area), ThemeElement.CARD_BACKGROUND);
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.album_lang), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.album_publish_time), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.m3269a(this.mRootView.findViewById(R.id.album_introduce), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(this.mRootView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.album_name), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.album_artist), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.title_area), ThemeElement.CARD_BACKGROUND);
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.album_lang), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.album_publish_time), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.mRootView.findViewById(R.id.album_introduce), ThemeElement.CARD_TEXT);
     }
 
     private void initView() {

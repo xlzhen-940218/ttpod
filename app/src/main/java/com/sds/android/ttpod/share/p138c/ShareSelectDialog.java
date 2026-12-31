@@ -501,7 +501,7 @@ public class ShareSelectDialog extends BaseDialog {
     /* renamed from: a */
     private void m2024a(final ShareLoadListener<ShareInfo> shareLoadListener) {
         m1990v();
-        OnlineMediaItemAPI.m8866a(this.f7408l.m1952h()).m8544a(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.share.c.c.12
+        OnlineMediaItemAPI.getDownloadSongs(this.f7408l.m1952h()).executeAsync(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.share.c.c.12
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
@@ -571,7 +571,7 @@ public class ShareSelectDialog extends BaseDialog {
     /* renamed from: a */
     private void m2023a(final ShareLoadListener<String> shareLoadListener, final String str, String str2) {
         m1990v();
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<String, String>(str2) { // from class: com.sds.android.ttpod.share.c.c.2
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<String, String>(str2) { // from class: com.sds.android.ttpod.share.c.c.2
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -638,7 +638,7 @@ public class ShareSelectDialog extends BaseDialog {
     private void m1990v() {
         if (this.f7405i == null && this.f7403g != null && !this.f7403g.isFinishing()) {
             this.f7405i = new ShareWaitingDialog(this.f7403g);
-            this.f7405i.m7236a((CharSequence) this.f7403g.getString(R.string.share_message));
+            this.f7405i.setMessage((CharSequence) this.f7403g.getString(R.string.share_message));
             this.f7405i.show();
         }
     }

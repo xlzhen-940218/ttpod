@@ -2,30 +2,22 @@ package com.sds.android.sdk.lib.util;
 
 import java.util.Collection;
 
-/* renamed from: com.sds.android.sdk.lib.util.c */
-/* loaded from: classes.dex */
 public class DebugUtils {
-    /* renamed from: a */
-    public static void m8426a(Object obj, String str) {
+    public static void assertNotNull(Object obj, String name) {
     }
 
-    /* renamed from: b */
-    public static void m8422b(Object obj, String str) {
+    public static void assertNull(Object obj, String name) {
     }
 
-    /* renamed from: a */
-    public static void m8425a(Object obj, String str, Object obj2, String str2) {
+    public static void assertPair(Object obj1, String name1, Object obj2, String name2) {
     }
 
-    /* renamed from: a */
-    public static <E> void m8424a(Collection<E> collection, String str) {
+    public static <E> void assertNotEmpty(Collection<E> collection, String name) {
     }
 
-    /* renamed from: a */
-    public static <E> void m8423a(E[] eArr, String str) {
+    public static <E> void assertNotEmpty(E[] array, String name) {
     }
 
-    /* renamed from: a */
-    public static void m8427a() {
+    public static void assertDebug() {
     }
 }

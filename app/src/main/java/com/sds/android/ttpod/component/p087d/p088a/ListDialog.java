@@ -31,7 +31,7 @@ public class ListDialog<M extends ActionItem> extends BaseDialog {
 
     public ListDialog(Context context, List<M> list, int i, OnClickListener<? extends ListDialog> onClickListener, int i2, OnClickListener<? extends ListDialog> onClickListener2) {
         super(context);
-        m7261a(i, onClickListener, i2, onClickListener2);
+        setOKCancelButton(i, onClickListener, i2, onClickListener2);
         this.f3942b = mo6782a(context, list);
         m6839e();
         this.f3943c.setAdapter((ListAdapter) this.f3942b);
@@ -51,7 +51,7 @@ public class ListDialog<M extends ActionItem> extends BaseDialog {
 
     public ListDialog(Context context, M[] mArr, int i, OnClickListener<? extends ListDialog> onClickListener) {
         super(context);
-        m7254b(i, onClickListener);
+        setMiddleButton(i, onClickListener);
         this.f3942b = mo6782a(context, new ArrayList(Arrays.asList(mArr)));
         m6839e();
         this.f3943c.setAdapter((ListAdapter) this.f3942b);

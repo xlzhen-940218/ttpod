@@ -63,7 +63,7 @@ public abstract class RecommendPostListAdapter extends BaseListAdapter<Recommend
     /* renamed from: a */
     private void m5507a(TextView textView, RecommendPost recommendPost) {
         long time = recommendPost.getTime();
-        textView.setText(time > 0 ? TimeUtils.m8155a(getContext(), time) : "");
+        textView.setText(time > 0 ? TimeUtils.formatRelativeTime(getContext(), time) : "");
     }
 
     /* renamed from: a */
@@ -87,10 +87,10 @@ public abstract class RecommendPostListAdapter extends BaseListAdapter<Recommend
 
     /* renamed from: a */
     public void m5503a(RecommendPostViewHolder recommendPostViewHolder) {
-        ThemeManager.m3269a(recommendPostViewHolder.m5492i(), ThemeElement.CARD_BACKGROUND);
-        ThemeManager.m3269a(recommendPostViewHolder.m5491j(), ThemeElement.CARD_CONTROL_BACKGROUND);
-        ThemeManager.m3269a(recommendPostViewHolder.m5497d(), ThemeElement.CARD_TEXT);
-        ThemeManager.m3269a(recommendPostViewHolder.m5495f(), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(recommendPostViewHolder.m5492i(), ThemeElement.CARD_BACKGROUND);
+        ThemeManager.applyTheme(recommendPostViewHolder.m5491j(), ThemeElement.CARD_CONTROL_BACKGROUND);
+        ThemeManager.applyTheme(recommendPostViewHolder.m5497d(), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(recommendPostViewHolder.m5495f(), ThemeElement.CARD_SUB_TEXT);
     }
 
     /* renamed from: a */

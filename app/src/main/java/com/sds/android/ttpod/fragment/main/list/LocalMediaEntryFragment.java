@@ -287,17 +287,17 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
         }
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        ThemeUtils.m8166a(this.mSlidingTabHost);
-        ThemeManager.m3269a(this.mLayoutOuterMatcher, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeUtils.applySlidingTabHostTheme(this.mSlidingTabHost);
+        ThemeManager.applyTheme(this.mLayoutOuterMatcher, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onResume() {
         super.onResume();
-        getView().setKeepScreenOn(Preferences.m2813y());
+        getView().setKeepScreenOn(Preferences.isBacklightListEnabled());
         //OnlineMediaStatistic.m5045a("local");
         //OnlineMediaStatistic.m5054a();
     }
@@ -358,7 +358,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
                 break;
         }
         ActionPage actionPage = ACTION_PAGE_MAP.get(i);
-        //SUserUtils.m4956a(actionPage.m5275a(), actionPage.m5274b());
+        //SUserUtils.m4956a(actionPage.getAction(), actionPage.getPage());
     }
 
     protected void resetActionBar(int i) {
@@ -447,12 +447,12 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
 
     private void setUnSelectAllAction() {
         this.mSelectAction.m7166a((Object) this.mSelectAction);
-        ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
     }
 
     private void setSelectAllAction() {
         this.mSelectAction.m7166a((Object) null);
-        ThemeUtils.m8170a(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
+        ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
     }
 
     private void search() {
@@ -583,14 +583,14 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     /* JADX INFO: Access modifiers changed from: private */
     public void hideMatchBanner() {
         this.mLayoutMatcher.setVisibility(View.GONE);
-        Preferences.m2929b(false);
+        Preferences.setLyricPicMatchBanner(false);
     }
 
     private void prepareMatchPicLrcView(View view) {
         View inflate = ((ViewStub) view.findViewById(R.id.vs_match_pic_lrc)).inflate();
         this.mLayoutOuterMatcher = inflate.findViewById(R.id.layout_outer_matcher);
         this.mLayoutMatcher = inflate.findViewById(R.id.layout_matcher);
-        this.mLayoutMatcher.setVisibility(Preferences.m2886f() ? View.VISIBLE : View.GONE);
+        this.mLayoutMatcher.setVisibility(Preferences.isLyricPicMatchBanner() ? View.VISIBLE : View.GONE);
         this.mLayoutMatcher.setOnClickListener(this.mOnClickListener);
         this.mProgressBar = (ProgressBar) this.mLayoutMatcher.findViewById(R.id.progress_bar);
         this.mIvAction = (ImageView) this.mLayoutMatcher.findViewById(R.id.iv_action);
@@ -632,7 +632,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
                 com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(getActivity(), this.mBroadcastReceiver, new IntentFilter(Action.LYRIC_PIC_BATCH_OPERATE_RESULT));
                 this.mRegisteredBroadcast = true;
             }
-            Preferences.m2929b(true);
+            Preferences.setLyricPicMatchBanner(true);
             doBatchLyricPicOperate("search");
             this.mMatching = true;
             this.mSuccessCount = 0;

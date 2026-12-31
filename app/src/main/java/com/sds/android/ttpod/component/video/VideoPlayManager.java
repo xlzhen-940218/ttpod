@@ -78,8 +78,8 @@ public class VideoPlayManager {
                     if ("com.storm.smart".equals(schemeSpecificPart)) {
                         //MVStatistic.m5071c(true);
                     }
-                    if (StringUtils.equals(Cache.getInstance().m3146r(), "waiting_intall")) {
-                        Cache.getInstance().m3181c(schemeSpecificPart);
+                    if (StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "waiting_intall")) {
+                        Cache.getInstance().setMvPluginInstalledName(schemeSpecificPart);
                     }
                 }
             }
@@ -90,7 +90,7 @@ public class VideoPlayManager {
     private static MediaPlayer.OnErrorListener f4868j = new MediaPlayer.OnErrorListener() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.7
         @Override // android.media.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-            Preferences.m2821v(2);
+            Preferences.setMvCheckType(2);
             if (VideoPlayManager.f4865g != null) {
                 VideoPlayManager.f4865g.mo5789a(false);
             }
@@ -107,7 +107,7 @@ public class VideoPlayManager {
     private static MediaPlayer.OnCompletionListener f4869k = new MediaPlayer.OnCompletionListener() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.8
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            Preferences.m2821v(1);
+            Preferences.setMvCheckType(1);
             if (VideoPlayManager.f4865g != null) {
                 VideoPlayManager.f4865g.mo5789a(true);
             }
@@ -130,7 +130,7 @@ public class VideoPlayManager {
     public static MessageDialog m5818a(final Context context, int i, final String str, final String str2, final boolean z, final DialogInterface.OnClickListener onClickListener) {
         //MVStatistic.m5077a();
         MessageDialog messageDialog = new MessageDialog(context, i, (BaseDialog.OnClickListener<MessageDialog>) null, (BaseDialog.OnClickListener<MessageDialog>) null);
-        messageDialog.m7261a(R.string.download_experience, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.1
+        messageDialog.setOKCancelButton(R.string.download_experience, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MessageDialog messageDialog2) {
@@ -139,7 +139,7 @@ public class VideoPlayManager {
                     onClickListener.onClick(messageDialog2, -1);
                 }
                 if (VideoPlayManager.f4861c != null) {
-                    Cache.getInstance().m3181c("waiting_intall");
+                    Cache.getInstance().setMvPluginInstalledName("waiting_intall");
                     WeakReference unused = VideoPlayManager.f4863e = new WeakReference(context);
                     VideoPlayManager.m5806b(context);
                     VideoPlayManager.f4861c.mo5783a();
@@ -218,7 +218,7 @@ public class VideoPlayManager {
         } else if (f4866h) {
             f4866h = false;
             m5798e(context, str, str2);
-        } else if (StringUtils.equals(Cache.getInstance().m3146r(), "tv.pps.mobile") || StringUtils.equals(Cache.getInstance().m3146r(), "com.pplive.androidphone") || StringUtils.equals(Cache.getInstance().m3146r(), "com.storm.smart")) {
+        } else if (StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "tv.pps.mobile") || StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "com.pplive.androidphone") || StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "com.storm.smart")) {
             m5802c(context, str, str2);
         } else {
             m5798e(context, str, str2);
@@ -250,13 +250,13 @@ public class VideoPlayManager {
 
     /* renamed from: a */
     public static void m5813a(final Context context, final String str, final String str2, final boolean z) {
-        String m3146r = Cache.getInstance().m3146r();
-        if ("tv.pps.mobile".equals(m3146r)) {
-            f4861c = m5815a(context, m3146r) ? new PPSPlayer() : new SystemVideoPlayer();
-        } else if ("com.pplive.androidphone".equals(m3146r)) {
-            f4861c = m5815a(context, m3146r) ? new PPTVPlayer() : new SystemVideoPlayer();
-        } else if ("com.storm.smart".equals(m3146r)) {
-            f4861c = m5815a(context, m3146r) ? new StormPlayer() : new SystemVideoPlayer();
+        String getMvPluginInstalledName = Cache.getInstance().getMvPluginInstalledName();
+        if ("tv.pps.mobile".equals(getMvPluginInstalledName)) {
+            f4861c = m5815a(context, getMvPluginInstalledName) ? new PPSPlayer() : new SystemVideoPlayer();
+        } else if ("com.pplive.androidphone".equals(getMvPluginInstalledName)) {
+            f4861c = m5815a(context, getMvPluginInstalledName) ? new PPTVPlayer() : new SystemVideoPlayer();
+        } else if ("com.storm.smart".equals(getMvPluginInstalledName)) {
+            f4861c = m5815a(context, getMvPluginInstalledName) ? new StormPlayer() : new SystemVideoPlayer();
         } else {
             m5817a(context, new InterfaceC1344a() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.4
                 @Override // com.sds.android.ttpod.component.video.VideoPlayManager.InterfaceC1344a
@@ -279,7 +279,7 @@ public class VideoPlayManager {
                             objArr[2] = EnvironmentUtils.AppConfig.getAppVersion();
                             objArr[3] = Integer.valueOf(z2 ? 1 : 0);
                             String format = String.format("http://api.busdh.com/market-api/splash/app?f=%s&net=%s&v=%s&type=2&local_play=%d", objArr);
-                            HttpRequest.Response m8708a = HttpRequest.m8708a(new HttpGet(format), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
+                            HttpRequest.Response m8708a = HttpRequest.executeGetRequest(new HttpGet(format), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
                             JSONObject m8393a = m8708a == null ? null : JSONUtils.create(m8708a.getInputStream());
                             if (m8393a != null) {
                                 JSONObject unused2 = VideoPlayManager.f4862d = m8393a;
@@ -352,21 +352,21 @@ public class VideoPlayManager {
 
     /* renamed from: a */
     private static boolean m5817a(Context context, InterfaceC1344a interfaceC1344a) {
-        int m2914bo = 0;
+        int getMvCheckType = 0;
         try {
-            m2914bo = Preferences.m2914bo();
+            getMvCheckType = Preferences.getMvCheckType();
         } catch (Exception e) {
             e.printStackTrace();
             interfaceC1344a.mo5789a(false);
         }
-        if (m2914bo == 2) {
+        if (getMvCheckType == 2) {
             interfaceC1344a.mo5789a(false);
             return false;
-        } else if (m2914bo == 1) {
+        } else if (getMvCheckType == 1) {
             interfaceC1344a.mo5789a(true);
             return true;
         } else {
-            if (m2914bo == 0) {
+            if (getMvCheckType == 0) {
                 f4864f = new MediaPlayer();
                 f4864f.setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -393,7 +393,7 @@ public class VideoPlayManager {
                 }
                 if (f4864f.getVideoWidth() <= 0) {
                     interfaceC1344a.mo5789a(false);
-                    Preferences.m2821v(2);
+                    Preferences.setMvCheckType(2);
                     return false;
                 }
                 f4864f.start();
@@ -404,7 +404,7 @@ public class VideoPlayManager {
 
     /* renamed from: g */
     private static void m5796g() {
-        f4859a = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PLAYING;
+        f4859a = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING;
         if (f4859a) {
             CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
         }

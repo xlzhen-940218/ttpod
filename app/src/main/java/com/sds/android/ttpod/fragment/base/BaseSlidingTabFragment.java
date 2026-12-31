@@ -93,13 +93,13 @@ public abstract class BaseSlidingTabFragment extends SlidingClosableFragment imp
     protected void onConfigHeader(ViewGroup viewGroup) {
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mSlidingTabHost != null) {
-            ThemeManager.m3269a(this.mSlidingTabHost, ThemeElement.SUB_BAR_BACKGROUND);
-            this.mSlidingTabHost.setTextColor(ThemeManager.m3254c(ThemeElement.SUB_BAR_TEXT));
-            this.mSlidingTabHost.setIndicatorDrawable(ThemeManager.m3265a(ThemeElement.SUB_BAR_INDICATOR));
+            ThemeManager.applyTheme(this.mSlidingTabHost, ThemeElement.SUB_BAR_BACKGROUND);
+            this.mSlidingTabHost.setTextColor(ThemeManager.getColorStateList(ThemeElement.SUB_BAR_TEXT));
+            this.mSlidingTabHost.setIndicatorDrawable(ThemeManager.getDrawable(ThemeElement.SUB_BAR_INDICATOR));
         }
     }
 

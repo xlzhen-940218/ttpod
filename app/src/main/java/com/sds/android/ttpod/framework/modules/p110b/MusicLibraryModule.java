@@ -26,10 +26,10 @@ public class MusicLibraryModule extends BaseModule {
     }
 
     public void getMusicCategory(Integer num, Integer num2) {
-        ModuleRequestHelper.execute(FindSongAPI.m8908a(num.intValue(), num2.intValue()), CommandID.UPDATE_MUSIC_CATEGORY, id(), null);
+        ModuleRequestHelper.execute(FindSongAPI.getOnlineMusicCategories(num.intValue(), num2.intValue()), CommandID.UPDATE_MUSIC_CATEGORY, id(), null);
     }
 
     public void getSubMusicCategory(Long l, Integer num, Integer num2) {
-        ModuleRequestHelper.execute(FindSongAPI.m8905a(l.longValue(), num.intValue(), num2.intValue()), CommandID.UPDATE_MUSIC_SUB_CATEGORY, id(), null);
+        ModuleRequestHelper.execute(FindSongAPI.getOnlineMusicSubCategories(l.longValue(), num.intValue(), num2.intValue()), CommandID.UPDATE_MUSIC_SUB_CATEGORY, id(), null);
     }
 }

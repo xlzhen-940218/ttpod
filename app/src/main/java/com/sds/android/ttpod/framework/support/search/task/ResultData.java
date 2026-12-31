@@ -18,7 +18,7 @@ public class ResultData implements Parcelable {
             resultData.allname = parcel.readString();
             if (parcel.readByte() != 0) {
                 Parcelable[] readParcelableArray = parcel.readParcelableArray(Item.class.getClassLoader());
-                resultData.lyricArray = (Item[]) ResultData.m2180b(readParcelableArray, readParcelableArray.length, Item[].class);
+                resultData.lyricArray = (Item[]) ResultData.copyArray(readParcelableArray, readParcelableArray.length, Item[].class);
             }
             return resultData;
         }
@@ -125,15 +125,15 @@ public class ResultData implements Parcelable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static <T, U> T[] m2180b(U[] uArr, int i, Class<? extends T[]> cls) {
+    public static <T, U> T[] copyArray(U[] uArr, int i, Class<? extends T[]> cls) {
         if (i < 0) {
             throw new NegativeArraySizeException(Integer.toString(i));
         }
-        return (T[]) m2183a(uArr, 0, i, cls);
+        return (T[]) copyArrayRange(uArr, 0, i, cls);
     }
 
     /* renamed from: a */
-    private static <T, U> T[] m2183a(U[] uArr, int i, int i2, Class<? extends T[]> cls) {
+    private static <T, U> T[] copyArrayRange(U[] uArr, int i, int i2, Class<? extends T[]> cls) {
         if (i > i2) {
             throw new IllegalArgumentException();
         }

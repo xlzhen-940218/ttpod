@@ -36,55 +36,55 @@ public final class FavoritePostManager {
     /* compiled from: FavoritePostManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.f.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1900a {
+    public interface OnSyncFavoritePostListener {
         /* renamed from: a */
-        void mo4040a();
+        void onSyncFavoritePostFinished();
     }
 
     private FavoritePostManager() {
     }
 
     /* renamed from: a */
-    public static FavoritePostManager m4070a() {
+    public static FavoritePostManager getInstance() {
         return f6120a;
     }
 
     /* renamed from: a */
-    public BaseResult m4067a(List<Long> list, String str) {
+    public BaseResult addFavoritePosts(List<Long> list, String str) {
         if (str == null) {
             throw new IllegalArgumentException("accesstoken should not be null");
         }
-        m4068a((InterfaceC1900a) null, str);
-        BaseResult m4056a = MusicCircleModule.m4056a(MessageCollectAPI.m8882a(str, list));
-        if (1 == m4056a.getCode()) {
+        syncFavoritePosts((OnSyncFavoritePostListener) null, str);
+        BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(MessageCollectAPI.addCollectMessages(str, list));
+        if (1 == executeSyncRequest.getCode()) {
             synchronized (this.f6125f) {
                 for (Long l : list) {
                     this.f6121b.put(l.longValue(), l);
                 }
             }
         }
-        return m4056a;
+        return executeSyncRequest;
     }
 
     /* renamed from: b */
-    public BaseResult m4065b(List<Long> list, String str) {
+    public BaseResult cancelFavoritePosts(List<Long> list, String str) {
         if (str == null) {
             throw new IllegalArgumentException("accesstoken should not be null");
         }
-        m4068a((InterfaceC1900a) null, str);
-        BaseResult m4056a = MusicCircleModule.m4056a(MessageCollectAPI.m8881b(str, list));
-        if (1 == m4056a.getCode()) {
+        syncFavoritePosts((OnSyncFavoritePostListener) null, str);
+        BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(MessageCollectAPI.cancelCollectMessages(str, list));
+        if (1 == executeSyncRequest.getCode()) {
             synchronized (this.f6125f) {
                 for (Long l : list) {
                     this.f6121b.remove(l.longValue());
                 }
             }
         }
-        return m4056a;
+        return executeSyncRequest;
     }
 
     /* renamed from: a */
-    public void m4069a(long j) {
+    public void setCurrentUserId(long j) {
         if (j <= 0) {
             throw new IllegalArgumentException("loginUid should be > 0");
         }
@@ -92,12 +92,12 @@ public final class FavoritePostManager {
     }
 
     /* renamed from: b */
-    public boolean m4066b(long j) {
+    public boolean isPostFavorited(long j) {
         return this.f6121b.get(j) != null;
     }
 
     /* renamed from: a */
-    public void m4068a(InterfaceC1900a interfaceC1900a, String str) {
+    public void syncFavoritePosts(OnSyncFavoritePostListener interfaceC1900a, String str) {
         if (str == null) {
             throw new IllegalArgumentException("accesstoken should not be null");
         }
@@ -110,7 +110,7 @@ public final class FavoritePostManager {
             synchronized (this.f6125f) {
                 if (!this.f6124e) {
                     this.f6126g = System.currentTimeMillis();
-                    MessageCollectListResult messageCollectListResult = (MessageCollectListResult) MusicCircleModule.m4056a(MessageCollectAPI.m8883a(str));
+                    MessageCollectListResult messageCollectListResult = (MessageCollectListResult) MusicCircleModule.executeSyncRequest(MessageCollectAPI.getCollectMessageIds(str));
                     if (messageCollectListResult.isSuccess()) {
                         this.f6124e = true;
                         Iterator<MessageCollectItem> it = messageCollectListResult.getDataList().iterator();
@@ -119,7 +119,7 @@ public final class FavoritePostManager {
                             this.f6121b.put(next.getId(), Long.valueOf(next.getId()));
                         }
                         if (interfaceC1900a != null) {
-                            interfaceC1900a.mo4040a();
+                            interfaceC1900a.onSyncFavoritePostFinished();
                         }
                     }
                 }

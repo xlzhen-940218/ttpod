@@ -9,12 +9,12 @@ import com.sds.android.sdk.lib.util.StringUtils;
 /* loaded from: classes.dex */
 public class UnicomFlowAPI {
     /* renamed from: a */
-    public static Request<UnicomFlowResult> m8823a() {
+    public static Request<UnicomFlowResult> getConfig() {
         return new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/config");
     }
 
     /* renamed from: a */
-    public static Request<UnicomFlowResult> m8820a(String str, String str2) {
+    public static Request<UnicomFlowResult> openTrial(String str, String str2) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/trial");
         getMethodRequest.putParams("phone", str);
         getMethodRequest.putParams("verify_code", str2);
@@ -22,7 +22,7 @@ public class UnicomFlowAPI {
     }
 
     /* renamed from: a */
-    public static Request<UnicomFlowResult> m8819a(String str, String str2, String str3, String str4) {
+    public static Request<UnicomFlowResult> openFlow(String str, String str2, String str3, String str4) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/open");
         getMethodRequest.putParams("phone", str);
         getMethodRequest.putParams("imsi", str4);
@@ -36,7 +36,7 @@ public class UnicomFlowAPI {
     }
 
     /* renamed from: a */
-    public static Request<UnicomFlowResult> m8822a(String str, int i) {
+    public static Request<UnicomFlowResult> sendVerifyCode(String str, int i) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/sendcode");
         getMethodRequest.putParams("phone", str);
         getMethodRequest.putParams("type", Integer.valueOf(i));
@@ -44,7 +44,7 @@ public class UnicomFlowAPI {
     }
 
     /* renamed from: b */
-    public static Request<UnicomFlowResult> m8818b(String str, String str2) {
+    public static Request<UnicomFlowResult> checkStatus(String str, String str2) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/check");
         getMethodRequest.putParams("phone", str);
         getMethodRequest.putParams("imsi", str2);
@@ -52,7 +52,7 @@ public class UnicomFlowAPI {
     }
 
     /* renamed from: a */
-    public static Request<UnicomFlowResult> m8821a(String str, int i, String str2, String str3) {
+    public static Request<UnicomFlowResult> unsubscribe(String str, int i, String str2, String str3) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/unsubscribe");
         getMethodRequest.putParams("phone", str);
         getMethodRequest.putParams("feedback_msg", str2);
@@ -62,7 +62,7 @@ public class UnicomFlowAPI {
     }
 
     /* renamed from: c */
-    public static Request<UnicomFlowResult> m8817c(String str, String str2) {
+    public static Request<UnicomFlowResult> getAuthToken(String str, String str2) {
         GetMethodRequest getMethodRequest = new GetMethodRequest(UnicomFlowResult.class, "http://api.busdh.com/market-api/unicom/flow/auth/token");
         getMethodRequest.putParams("unikey", str);
         if (!StringUtils.isEmpty(str2)) {

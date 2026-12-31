@@ -27,32 +27,32 @@ public class OnlineMediaUtils {
     /* compiled from: OnlineMediaUtils.java */
     /* renamed from: com.sds.android.ttpod.framework.a.m$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1790a<D> {
+    public interface OnLoadMediaItemsListener<D> {
         /* renamed from: a */
-        void mo4039a(D d);
+        void onLoaded(D d);
     }
 
     /* renamed from: a */
-    public static void m4675a(List<Long> list, InterfaceC1790a<List<MediaItem>> interfaceC1790a) {
-        m4674a(list, interfaceC1790a, false);
+    public static void loadMediaItemsByIds(List<Long> list, OnLoadMediaItemsListener<List<MediaItem>> interfaceC1790a) {
+        loadMediaItemsInternal(list, interfaceC1790a, false);
     }
 
     /* renamed from: b */
-    public static void m4672b(List<Long> list, InterfaceC1790a<List<MediaItem>> interfaceC1790a) {
-        m4674a(list, interfaceC1790a, Preferences.m2997aJ());
+    public static void loadMediaItemsWithWifiCheck(List<Long> list, OnLoadMediaItemsListener<List<MediaItem>> interfaceC1790a) {
+        loadMediaItemsInternal(list, interfaceC1790a, Preferences.isSearchRestricted());
     }
 
     /* renamed from: a */
-    private static void m4674a(List<Long> list, final InterfaceC1790a<List<MediaItem>> interfaceC1790a, final boolean z) {
+    private static void loadMediaItemsInternal(List<Long> list, final OnLoadMediaItemsListener<List<MediaItem>> interfaceC1790a, final boolean z) {
         if (list == null) {
             throw new IllegalArgumentException("ids should not be null");
         }
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<List<Long>, OnlineMediaItemsResult>(list) { // from class: com.sds.android.ttpod.framework.a.m.1
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<List<Long>, OnlineMediaItemsResult>(list) { // from class: com.sds.android.ttpod.framework.a.m.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public OnlineMediaItemsResult inBackground(List<Long> list2) {
-                return z ? OnlineMediaItemAPI.m8864b(list2).execute() : OnlineMediaItemAPI.m8867a(list2).execute();
+                return z ? OnlineMediaItemAPI.getDownWhiteSongs(list2).execute() : OnlineMediaItemAPI.getDownloadSongs(list2).execute();
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
@@ -63,23 +63,23 @@ public class OnlineMediaUtils {
                 ArrayList arrayList = new ArrayList();
                 for (OnlineMediaItem onlineMediaItem : dataList) {
                     if (onlineMediaItem != null) {
-                        arrayList.add(MediaItemUtils.m4716a(onlineMediaItem));
+                        arrayList.add(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
                     }
                 }
                 if (interfaceC1790a != null) {
-                    interfaceC1790a.mo4039a(arrayList);
+                    interfaceC1790a.onLoaded(arrayList);
                 }
             }
         });
     }
 
     /* renamed from: a */
-    public static void m4679a(long j, List<MediaItem> list, String str) {
-        m4678a(j, list, str, 0L);
+    public static void playOnlineMediaList(long j, List<MediaItem> list, String str) {
+        playOnlineMediaList(j, list, str, 0L);
     }
 
     /* renamed from: a */
-    public static void m4678a(long j, List<MediaItem> list, String str, long j2) {
+    public static void playOnlineMediaList(long j, List<MediaItem> list, String str, long j2) {
         MediaItem mediaItem;
         if (list == null || list.isEmpty()) {
             throw new IllegalArgumentException("mediaItems should not be null and not be empty");
@@ -97,8 +97,8 @@ public class OnlineMediaUtils {
                 break;
             }
         }
-        if (StringUtils.equals(mediaItem.getID(), Preferences.getMediaId()) && PlayStatus.STATUS_STOPPED != SupportFactory.getInstance(BaseApplication.getApplication()).m2463m()) {
-            if (PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).m2463m()) {
+        if (StringUtils.equals(mediaItem.getID(), Preferences.getMediaId()) && PlayStatus.STATUS_STOPPED != SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus()) {
+            if (PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus()) {
                 CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
                 return;
             }
@@ -112,7 +112,7 @@ public class OnlineMediaUtils {
     }
 
     /* renamed from: a */
-    public static void m4673a(List<MediaItem> list, String str, long j) {
+    public static void playMediaListWithTargetSong(List<MediaItem> list, String str, long j) {
         if (list == null || list.isEmpty()) {
             throw new IllegalArgumentException("mediaItems should not be null and not be empty");
         }
@@ -122,7 +122,7 @@ public class OnlineMediaUtils {
     }
 
     /* renamed from: a */
-    public static List<Long> m4676a(List<MediaItem> list) {
+    public static List<Long> extractSongIds(List<MediaItem> list) {
         if (list == null) {
             throw new IllegalArgumentException("mediaItems should not be null");
         }
@@ -134,7 +134,7 @@ public class OnlineMediaUtils {
     }
 
     /* renamed from: a */
-    public static void m4677a(AlbumItem albumItem, RequestCallback<OnlineMediaItemsResult> requestCallback) {
+    public static void loadAlbumSongs(AlbumItem albumItem, RequestCallback<OnlineMediaItemsResult> requestCallback) {
         if (requestCallback != null) {
             if (albumItem == null) {
                 requestCallback.onRequestFailure(new OnlineMediaItemsResult());
@@ -143,10 +143,10 @@ public class OnlineMediaUtils {
             List<Long> songIds = albumItem.getSongIds();
             if (songIds.size() == 0) {
                 requestCallback.onRequestFailure(new OnlineMediaItemsResult());
-            } else if (Preferences.m2997aJ()) {
-                OnlineMediaItemAPI.m8864b(songIds).m8544a(requestCallback);
+            } else if (Preferences.isSearchRestricted()) {
+                OnlineMediaItemAPI.getDownWhiteSongs(songIds).executeAsync(requestCallback);
             } else {
-                OnlineMediaItemAPI.m8867a(songIds).m8544a(requestCallback);
+                OnlineMediaItemAPI.getDownloadSongs(songIds).executeAsync(requestCallback);
             }
         }
     }

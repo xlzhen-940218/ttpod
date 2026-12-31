@@ -54,7 +54,7 @@ public class MediaInfoEditDialog extends ScrollableDialog {
         super(context);
         m6831a(mediaItem);
         setTitle(R.string.media_info);
-        m7261a(R.string.save, new OnClickListener<MediaInfoEditDialog>() { // from class: com.sds.android.ttpod.component.d.a.g.1
+        setOKCancelButton(R.string.save, new OnClickListener<MediaInfoEditDialog>() { // from class: com.sds.android.ttpod.component.d.a.g.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MediaInfoEditDialog mediaInfoEditDialog) {
@@ -123,7 +123,7 @@ public class MediaInfoEditDialog extends ScrollableDialog {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
     public void m6827c(MediaItem mediaItem) {
-        String m4341a = AudioEffectUtils.m4341a(mediaItem);
+        String getEffectCacheFilePath = AudioEffectUtils.getEffectCacheFilePath(mediaItem);
         mediaItem.setTitle(this.f3951b.getText().toString());
         mediaItem.setArtist(m6826c(this.f3952c.getText().toString()));
         mediaItem.setAlbum(m6826c(this.f3953d.getText().toString()));
@@ -139,7 +139,7 @@ public class MediaInfoEditDialog extends ScrollableDialog {
         } catch (Exception e2) {
             e2.printStackTrace();
         }
-        FileUtils.renameFile(m4341a, AudioEffectUtils.m4341a(mediaItem));
+        FileUtils.renameFile(getEffectCacheFilePath, AudioEffectUtils.getEffectCacheFilePath(mediaItem));
         m6825d(mediaItem);
         CommandCenter.getInstance().execute(new Command(CommandID.UPDATE_MEDIA_ITEM, mediaItem));
     }
@@ -152,7 +152,7 @@ public class MediaInfoEditDialog extends ScrollableDialog {
     */
     private void m6825d(MediaItem mediaItem) {
         AudioEffectCache audioEffectCache;
-        String m8403i = FileUtils.readStringFromFile(AudioEffectUtils.m4341a(mediaItem));
+        String m8403i = FileUtils.readStringFromFile(AudioEffectUtils.getEffectCacheFilePath(mediaItem));
         try {
         } catch (Exception e) {
             e.printStackTrace();
@@ -160,8 +160,8 @@ public class MediaInfoEditDialog extends ScrollableDialog {
         if (!StringUtils.isEmpty(m8403i)) {
             audioEffectCache = (AudioEffectCache) JSONUtils.fromJson(m8403i, AudioEffectCache.class);
             if (audioEffectCache == null) {
-                audioEffectCache.m4405b(mediaItem.getArtist());
-                audioEffectCache.m4402c(mediaItem.getTitle());
+                audioEffectCache.setSongName(mediaItem.getArtist());
+                audioEffectCache.setSingerName(mediaItem.getTitle());
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SAVE_EFFECT, mediaItem, audioEffectCache, false));
                 return;
             }

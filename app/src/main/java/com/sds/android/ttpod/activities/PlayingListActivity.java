@@ -41,7 +41,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class PlayingListActivity extends SlidingClosableActivity implements ThemeManager.InterfaceC2019b {
+public class PlayingListActivity extends SlidingClosableActivity implements ThemeManager.OnThemeLoadedListener {
     private static final String TAG = "PlayingListActivity";
     private View mCloseView;
     private ImageView mImageViewPlayMode;
@@ -95,7 +95,7 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
         }
         updatePlayMode();
         updateSleepMode();
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
     }
 
     @SuppressLint("ResourceType")
@@ -204,7 +204,7 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
         super.finish();
         SkinCache m3151m = Cache.getInstance().getSkinCache();
         if (m3151m != null && m3151m.serializableSkinNotNull() && (m3842b = m3151m.getSerializableSkin().getPlayerListViewByTransForm(0)) != null) {
-            overrideActivityOutAnimation(this, m3842b.m3785e());
+            overrideActivityOutAnimation(this, m3842b.getTextColor());
         }
     }
 
@@ -232,12 +232,12 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (this.mPlayingListTitleArea != null) {
-            ThemeManager.m3269a(this.mPlayingListTitleArea, ThemeElement.SUB_BAR_BACKGROUND);
+            ThemeManager.applyTheme(this.mPlayingListTitleArea, ThemeElement.SUB_BAR_BACKGROUND);
             if (this.mPlayingListTitle != null) {
-                ThemeManager.m3269a(this.mPlayingListTitle, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(this.mPlayingListTitle, ThemeElement.SONG_LIST_ITEM_TEXT);
             }
         }
     }
@@ -253,23 +253,23 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
     }
 
     public void updatePlayMode() {
-        PlayMode m2862l = Preferences.m2862l();
-        updatePlayMode(m2862l);
+        PlayMode getPlayMode = Preferences.getPlayMode();
+        updatePlayMode(getPlayMode);
         if (this.mViewController != null) {
-            this.mViewController.onPlayModeChange(m2862l);
+            this.mViewController.onPlayModeChange(getPlayMode);
         }
     }
 
     public void updateSleepMode() {
         if (this.mViewController != null) {
-            this.mViewController.m6525d(((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
+            this.mViewController.m6525d(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
         }
     }
 
     public void updatePlayMediaInfo() {
         if (this.mViewController != null) {
             this.mViewController.onMetaChange(Cache.getInstance().getCurrentPlayMediaItem());
-            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).m2464l());
+            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
         }
     }
 
@@ -306,16 +306,16 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
             View mediaItemView = super.getMediaItemView(mediaItem, view, viewGroup, i);
             MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) mediaItemView.getTag();
             mediaItemViewHolder.m6964b(true);
-            mediaItemViewHolder.mo3251a();
+            mediaItemViewHolder.onThemeLoaded();
             return mediaItemView;
         }
 
-        @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+        @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
         public void onThemeLoaded() {
             super.onThemeLoaded();
-            ThemeUtils.m8178a(this.mListView, ThemeElement.PLAYER_MUSIC_LIST_SEPARATOR, ThemeElement.COMMON_SEPARATOR);
-            ThemeUtils.m8178a(this.mListFooterView, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SUB_BAR_TEXT);
-            ThemeUtils.m8178a(this.mListFooterView, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+            ThemeUtils.bindViewWithFallback(this.mListView, ThemeElement.PLAYER_MUSIC_LIST_SEPARATOR, ThemeElement.COMMON_SEPARATOR);
+            ThemeUtils.bindViewWithFallback(this.mListFooterView, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT, ThemeElement.SUB_BAR_TEXT);
+            ThemeUtils.bindViewWithFallback(this.mListFooterView, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         }
     }
 

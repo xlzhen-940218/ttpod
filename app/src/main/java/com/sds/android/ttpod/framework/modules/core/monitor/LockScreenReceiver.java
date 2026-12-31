@@ -18,7 +18,7 @@ class LockScreenReceiver extends BroadcastReceiver {
     }
 
     /* renamed from: a */
-    public static IntentFilter m4121a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.SCREEN_OFF");
         intentFilter.addAction("android.intent.action.SCREEN_ON");

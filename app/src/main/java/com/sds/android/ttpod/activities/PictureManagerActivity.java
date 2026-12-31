@@ -76,9 +76,9 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
         this.mAdapter = new PictureManagerAdapter(this, this.mLoadView);
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         String artist = m3225N.getArtist();
-        SearchMediaLinkInfo m3135a = SearchSqliteDb.m3135a(getContentResolver(), m3225N.getID());
-        if (m3135a != null && !StringUtils.isEmpty(m3135a.getArtist())) {
-            artist = m3135a.getArtist();
+        SearchMediaLinkInfo queryViaProvider = SearchSqliteDb.queryViaProvider(getContentResolver(), m3225N.getID());
+        if (queryViaProvider != null && !StringUtils.isEmpty(queryViaProvider.getArtist())) {
+            artist = queryViaProvider.getArtist();
         }
         String m8397o = FileUtils.removeWrongCharacter(artist);
         this.mArtistEditText.setText(m8397o);
@@ -163,7 +163,7 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
             return;
         }
         this.mInputMgr.hideSoftInputFromWindow(this.mArtistEditText.getWindowToken(), 0);
-        OfflineModeUtils.m8255a(this, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.activities.PictureManagerActivity.5
+        OfflineModeUtils.showOfflineConfirmDialog(this, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.activities.PictureManagerActivity.5
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {
                 if (i == -1) {

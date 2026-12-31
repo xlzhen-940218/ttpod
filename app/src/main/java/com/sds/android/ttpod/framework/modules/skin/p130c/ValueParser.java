@@ -71,19 +71,19 @@ public final class ValueParser {
 
     /* renamed from: a */
     public static int getSize(int i, int i2) {
-        int m3705a = m3705a(i);
+        int toShort = toShort(i);
         switch (((-65536) & i) >> 16) {
             case 1:
-                return DisplayUtils.dp2px(m3705a);
+                return DisplayUtils.dp2px(toShort);
             case 2:
-                return (int) (m3705a * (i2 / 100.0f));
+                return (int) (toShort * (i2 / 100.0f));
             default:
-                return m3705a;
+                return toShort;
         }
     }
 
     /* renamed from: a */
-    public static int m3705a(int i) {
+    public static int toShort(int i) {
         return (short) (65535 & i);
     }
 

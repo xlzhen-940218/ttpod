@@ -18,7 +18,7 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeElement;
 import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 
 /* loaded from: classes.dex */
-public class NetworkLoadView extends FrameLayout implements ThemeManager.InterfaceC2019b {
+public class NetworkLoadView extends FrameLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
     private View f7744a;
@@ -157,17 +157,17 @@ public class NetworkLoadView extends FrameLayout implements ThemeManager.Interfa
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ColorStateList m3254c = ThemeManager.m3254c(ThemeElement.COMMON_CONTENT_TEXT);
-        if (m3254c != null && this.f7748e != null && this.f7747d != null) {
-            this.f7748e.setTextColor(m3254c);
-            this.f7747d.setTextColor(m3254c);
+        ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
+        if (getColorStateList != null && this.f7748e != null && this.f7747d != null) {
+            this.f7748e.setTextColor(getColorStateList);
+            this.f7747d.setTextColor(getColorStateList);
         }
-        Drawable m3265a = ThemeManager.m3265a("BackgroundMaskColor");
-        ThemeManager.m3270a(this, m3265a);
-        ThemeManager.m3270a(this.f7744a, m3265a);
-        ThemeManager.m3270a(this.f7745b, m3265a);
+        Drawable getDrawable = ThemeManager.getDrawable("BackgroundMaskColor");
+        ThemeManager.setBackgroundDrawable(this, getDrawable);
+        ThemeManager.setBackgroundDrawable(this.f7744a, getDrawable);
+        ThemeManager.setBackgroundDrawable(this.f7745b, getDrawable);
     }
 
     @Override // android.view.View

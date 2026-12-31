@@ -107,7 +107,7 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
 
         public void updateDownloadState(DownloadTaskInfo downloadTaskInfo) {
             LogUtils.error(FavoriteSubMediaListFragment.TAG, "updateDownloadState = " + downloadTaskInfo.getState());
-            if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (downloadTaskInfo.getTag() instanceof MediaItem) && Preferences.m2954aq() != null && getMediaItemList() != null && (getMediaItemList() instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) getMediaItemList()).isLoadFinished()) {
+            if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (downloadTaskInfo.getTag() instanceof MediaItem) && Preferences.getUserInfo() != null && getMediaItemList() != null && (getMediaItemList() instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) getMediaItemList()).isLoadFinished()) {
                 notifyDataSetChanged();
             }
         }
@@ -125,19 +125,19 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
         public void updateMediaList(List<MediaItem> list) {
-            this.mDownloadMediaItemTaskInfoMap = (Map) CommandCenter.getInstance().m4602a(new Command(CommandID.QUERY_DOWNLOADING_INFO_BY_GROUP, getGroupID()), Map.class);
+            this.mDownloadMediaItemTaskInfoMap = (Map) CommandCenter.getInstance().syncExecute(new Command(CommandID.QUERY_DOWNLOADING_INFO_BY_GROUP, getGroupID()), Map.class);
             super.updateMediaList(list);
         }
 
         public void updateDownloadTaskInfoList(List<DownloadTaskInfo> list) {
-            this.mDownloadMediaItemTaskInfoMap = (Map) CommandCenter.getInstance().m4602a(new Command(CommandID.QUERY_DOWNLOADING_INFO_BY_GROUP, getGroupID()), Map.class);
+            this.mDownloadMediaItemTaskInfoMap = (Map) CommandCenter.getInstance().syncExecute(new Command(CommandID.QUERY_DOWNLOADING_INFO_BY_GROUP, getGroupID()), Map.class);
             notifyDataSetChanged();
         }
 
         public void updateFavoriteOnlineDownloadState(DownloadTaskInfo downloadTaskInfo) {
             LogUtils.error(FavoriteSubMediaListFragment.TAG, "updateFavoriteOnlineDownloadState");
             if (this.mListView != null && getMediaItemList() != null && downloadTaskInfo != null && downloadTaskInfo.getGroupId().equals(getGroupID())) {
-                this.mDownloadMediaItemTaskInfoMap = (Map) CommandCenter.getInstance().m4602a(new Command(CommandID.QUERY_DOWNLOADING_INFO_BY_GROUP, downloadTaskInfo.getGroupId()), Map.class);
+                this.mDownloadMediaItemTaskInfoMap = (Map) CommandCenter.getInstance().syncExecute(new Command(CommandID.QUERY_DOWNLOADING_INFO_BY_GROUP, downloadTaskInfo.getGroupId()), Map.class);
                 if (downloadTaskInfo.getState() != null && 4 == downloadTaskInfo.getState().intValue() && (getMediaItemList() instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) getMediaItemList()).isLoadFinished()) {
                     int indexOf = getMediaItemList().indexOf(downloadTaskInfo.getTag());
                     if (indexOf >= 0) {
@@ -166,7 +166,7 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
         }
 
         public void updateAddDownloadTaskDatabase(DownloadTaskInfo downloadTaskInfo) {
-            if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (downloadTaskInfo.getTag() instanceof MediaItem) && Preferences.m2954aq() != null && getMediaItemList() != null && (getMediaItemList() instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) getMediaItemList()).isLoadFinished()) {
+            if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (downloadTaskInfo.getTag() instanceof MediaItem) && Preferences.getUserInfo() != null && getMediaItemList() != null && (getMediaItemList() instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) getMediaItemList()).isLoadFinished()) {
                 if (this.mDownloadMediaItemTaskInfoMap == null) {
                     this.mDownloadMediaItemTaskInfoMap = new ArrayMap();
                 }
@@ -185,12 +185,12 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
             return onCreateView;
         }
 
-        @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+        @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
         public void onThemeLoaded() {
             super.onThemeLoaded();
-            ThemeManager.m3269a(this.mHeaderView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-            ThemeManager.m3269a(this.mHeaderView.findViewById(R.id.textview_online_favorite_all_download), ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeUtils.m8173a((IconTextView) this.mHeaderView.findViewById(R.id.itv_download), ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.mHeaderView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+            ThemeManager.applyTheme(this.mHeaderView.findViewById(R.id.textview_online_favorite_all_download), ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeUtils.applyIconTextColor((IconTextView) this.mHeaderView.findViewById(R.id.itv_download), ThemeElement.SONG_LIST_ITEM_TEXT);
         }
 
         @Override // com.sds.android.ttpod.fragment.main.list.MediaListFragment

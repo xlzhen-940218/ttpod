@@ -123,8 +123,8 @@ public class UserInfoActivity extends SlidingClosableActivity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         this.mPickImageHelper = new PickImageHelper(this);
-        this.mOriginUser = Preferences.m2954aq();
-        this.mUser = Preferences.m2954aq();
+        this.mOriginUser = Preferences.getUserInfo();
+        this.mUser = Preferences.getUserInfo();
         if (this.mOriginUser == null || this.mUser == null) {
             finish();
             return;
@@ -240,14 +240,14 @@ public class UserInfoActivity extends SlidingClosableActivity {
         if (status() == 2) {
             PopupsUtils.m6761a();
         }
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
-            this.mUser.setNickName(commonResult.m4584b());
-            this.mTextNickName.setText(commonResult.m4584b());
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
+            this.mUser.setNickName(commonResult.getMessage());
+            this.mTextNickName.setText(commonResult.getMessage());
             return;
         }
-        BaseResult baseResult = (BaseResult) commonResult.m4582d();
+        BaseResult baseResult = (BaseResult) commonResult.getResultObj();
         if (baseResult.getCode() == 30307) {
-            PopupsUtils.m6721a(getString(R.string.userinfo_nickname_has_been_used, new Object[]{commonResult.m4584b()}));
+            PopupsUtils.m6721a(getString(R.string.userinfo_nickname_has_been_used, new Object[]{commonResult.getMessage()}));
         } else if (!ResultUtils.m7706a(this, baseResult)) {
             PopupsUtils.m6721a(baseResult.getMessage());
         }
@@ -257,16 +257,16 @@ public class UserInfoActivity extends SlidingClosableActivity {
         if (status() == 2) {
             PopupsUtils.m6761a();
         }
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
-            this.mUser.setUserName(commonResult.m4584b());
-            this.mTextEmail.setText(commonResult.m4584b());
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
+            this.mUser.setUserName(commonResult.getMessage());
+            this.mTextEmail.setText(commonResult.getMessage());
             this.mUser.setIsLocalBind("1");
             return;
         }
-        BaseResult baseResult = (BaseResult) commonResult.m4582d();
+        BaseResult baseResult = (BaseResult) commonResult.getResultObj();
         int code = baseResult.getCode();
         if (30307 == code || 30308 == code) {
-            PopupsUtils.m6721a(getString(R.string.userinfo_email_has_been_used, new Object[]{commonResult.m4584b()}));
+            PopupsUtils.m6721a(getString(R.string.userinfo_email_has_been_used, new Object[]{commonResult.getMessage()}));
         } else if (30302 == code) {
             PopupsUtils.m6760a((int) R.string.userinfo_password_error);
         } else if (30310 == code) {
@@ -280,7 +280,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
         if (status() == 2) {
             PopupsUtils.m6761a();
         }
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
             PopupsUtils.m6721a("修改密码成功");
         } else {
             PopupsUtils.m6760a((int) R.string.userinfo_password_mismatch);
@@ -289,24 +289,24 @@ public class UserInfoActivity extends SlidingClosableActivity {
 
     public void modifyCoverFinished(CommonResult commonResult) {
         setCover();
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
             PopupsUtils.m6721a(getString(R.string.userinfo_modify_cover_ok));
         } else {
-            PopupsUtils.m6721a(getString(R.string.userinfo_modify_cover_failed) + ((BaseResult) commonResult.m4582d()).getMessage());
+            PopupsUtils.m6721a(getString(R.string.userinfo_modify_cover_failed) + ((BaseResult) commonResult.getResultObj()).getMessage());
         }
     }
 
     public void modifyAvatarFinished(CommonResult commonResult) {
         setAvatar();
-        if (commonResult.m4585a() == ErrCode.ErrNone) {
+        if (commonResult.getErrCode() == ErrCode.ErrNone) {
             PopupsUtils.m6721a(getString(R.string.userinfo_modify_avatar_ok));
         } else {
-            PopupsUtils.m6721a(getString(R.string.userinfo_modify_avatar_failed) + ((BaseResult) commonResult.m4582d()).getMessage());
+            PopupsUtils.m6721a(getString(R.string.userinfo_modify_avatar_failed) + ((BaseResult) commonResult.getResultObj()).getMessage());
         }
     }
 
     public void refreshInformationFinished() {
-        this.mUser = Preferences.m2954aq();
+        this.mUser = Preferences.getUserInfo();
         if (this.mUser == null) {
             finish();
         } else {
@@ -351,11 +351,11 @@ public class UserInfoActivity extends SlidingClosableActivity {
     }
 
     private void setAvatar() {
-        ImageCacheUtils.m4750a(this.mImageAvatar, this.mUser.getAvatarUrl(), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), this.mLocalAvatarImagePath);
+        ImageCacheUtils.displayImage(this.mImageAvatar, this.mUser.getAvatarUrl(), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), this.mLocalAvatarImagePath);
     }
 
     private void setCover() {
-        ImageCacheUtils.m4750a(this.mImageProfileCover, this.mUser.getProfileCoverUrl(), DisplayUtils.getWidth(), (int) getResources().getDimension(R.dimen.cover_height), this.mLocalCoverImagePath);
+        ImageCacheUtils.displayImage(this.mImageProfileCover, this.mUser.getProfileCoverUrl(), DisplayUtils.getWidth(), (int) getResources().getDimension(R.dimen.cover_height), this.mLocalCoverImagePath);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -492,7 +492,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
             public void onClick(EditTextDialog editTextDialog2) {
                 String obj = editTextDialog2.m6902c(0).m6896d().toString();
                 if (!obj.equals(UserInfoActivity.this.mUser.getNickName()) && ValidateUtil.m7704a(obj, R.string.nickname_hint_text, R.string.nick_name_restriction, null, 0, ValidateUtil.f3113c)) {
-                    if (SensitiveWordUtils.m8243a(UserInfoActivity.this).m8242a(obj)) {
+                    if (SensitiveWordUtils.getInstance(UserInfoActivity.this).containsSensitiveWord(obj)) {
                         PopupsUtils.m6721a("内容含有敏感词，请重新输入");
                         return;
                     }

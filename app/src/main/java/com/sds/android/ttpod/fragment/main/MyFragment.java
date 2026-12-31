@@ -100,7 +100,7 @@ public class MyFragment extends BaseFragment {
                                 MyFragment.this.mUnicomLayout.setVisibility(View.GONE);
                                 //UnicomFlowStatistic.m4815l();
                                 //new SUserEvent("PAGE_CLICK", 1121, 0).post();
-                                Cache.getInstance().m3162g(false);
+                                Cache.getInstance().setShowMyFragmentUnicom(false);
                                 return;
                             }
                             Object tag = view.getTag();
@@ -112,7 +112,7 @@ public class MyFragment extends BaseFragment {
                         }
                         //UnicomFlowStatistic.m4816k();
                         //new SUserEvent("PAGE_CLICK", 1122, 0).post();
-                        EntryUtils.m8295b((Activity) MyFragment.this.getActivity());
+                        EntryUtils.launchUnicomFlowDetail((Activity) MyFragment.this.getActivity());
                         return;
                     }
                     //LocalStatistic.m5131ab();
@@ -131,10 +131,10 @@ public class MyFragment extends BaseFragment {
             //SUserUtils.m4956a(SAction.ACTION_RANDOM_PLAY, SPage.PAGE_NONE);
         }
     };
-    private Preferences.InterfaceC2031a mPreferencesChangeListener = new Preferences.InterfaceC2031a() { // from class: com.sds.android.ttpod.fragment.main.MyFragment.2
-        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.InterfaceC2031a
+    private Preferences.OnPreferenceChangeListener mPreferencesChangeListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.fragment.main.MyFragment.2
+        @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
         /* renamed from: a */
-        public void mo2553a(PreferencesID preferencesID) {
+        public void onPreferenceChanged(PreferencesID preferencesID) {
             if (preferencesID != PreferencesID.IS_SHOW_DOWNLOAD_HIGHLIGHT) {
                 return;
             }
@@ -146,7 +146,7 @@ public class MyFragment extends BaseFragment {
         public void onDropDownMenuClicked(int i, ActionItem actionItem) {
             switch (i) {
                 case 7:
-                    EntryUtils.m8289f(MyFragment.this.getActivity());
+                    EntryUtils.launchMediaScan(MyFragment.this.getActivity());
                     //LocalStatistic.m5130ac();
                     //SUserUtils.m4956a(SAction.ACTION_MY_DROP_MENU_SCAN_MUSIC, SPage.PAGE_SCAN_MUSIC);
                     return;
@@ -202,13 +202,13 @@ public class MyFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void loadCustomizedHomepage() {
-        String m2922bg = Preferences.m2922bg();
-        if (StringUtils.isEmpty(m2922bg)) {
+        String getHomepageElementSetting = Preferences.getHomepageElementSetting();
+        if (StringUtils.isEmpty(getHomepageElementSetting)) {
             initHomepageSetting();
             return;
         }
         for (int i = 0; i < this.mItems.length; i++) {
-            this.mItems[i].setChecked(m2922bg.contains(HOME_ELEMENT_ID[i]));
+            this.mItems[i].setChecked(getHomepageElementSetting.contains(HOME_ELEMENT_ID[i]));
         }
     }
 
@@ -222,7 +222,7 @@ public class MyFragment extends BaseFragment {
             }
         }
 
-        Preferences.m2824u(sb.toString());
+        Preferences.setHomepageElementSetting(sb.toString());
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
@@ -259,19 +259,19 @@ public class MyFragment extends BaseFragment {
     }
 
     public void userAddedFavoriteMedia(MediaItem mediaItem) {
-        Preferences.m3035W(true);
+        Preferences.setShowFavoriteHighlight(true);
         this.mMyEntryManager.m5684a(this.mItems);
     }
 
     public void updateAddDownloadTaskDatabase(DownloadTaskInfo downloadTaskInfo) {
-        if (!Preferences.m2994aM() && downloadTaskInfo.getType() == DownloadTaskInfo.TYPE_AUDIO) {
-            Preferences.m3043S(true);
+        if (!Preferences.isShowDownloadHighlight() && downloadTaskInfo.getType() == DownloadTaskInfo.TYPE_AUDIO) {
+            Preferences.setShowDownloadHighlight(true);
         }
     }
 
     public void updateAddDownloadTaskListDatabase(List<DownloadTaskInfo> list) {
-        if (!Preferences.m2994aM() && !list.isEmpty() && list.get(0).getType() == DownloadTaskInfo.TYPE_AUDIO) {
-            Preferences.m3043S(true);
+        if (!Preferences.isShowDownloadHighlight() && !list.isEmpty() && list.get(0).getType() == DownloadTaskInfo.TYPE_AUDIO) {
+            Preferences.setShowDownloadHighlight(true);
         }
     }
 
@@ -321,13 +321,13 @@ public class MyFragment extends BaseFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDestroyView() {
         super.onDestroyView();
-        Preferences.m2938b(PreferencesID.IS_ONLY_USE_WIFI, this.mPreferencesChangeListener);
-        Preferences.m2938b(PreferencesID.IS_SHOW_DOWNLOAD_HIGHLIGHT, this.mPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_ONLY_USE_WIFI, this.mPreferencesChangeListener);
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.IS_SHOW_DOWNLOAD_HIGHLIGHT, this.mPreferencesChangeListener);
         setClickListener(null);
     }
 
     private boolean isShowUnicomLayout() {
-        return UnicomFlowUtil.m3951b() && Cache.getInstance().m3226M();
+        return UnicomFlowUtil.isUnicomFlowNotOpened() && Cache.getInstance().isShowMyFragmentUnicom();
     }
 
     private void initHomeUnicomLayout() {
@@ -343,8 +343,8 @@ public class MyFragment extends BaseFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        Preferences.m3019a(PreferencesID.IS_ONLY_USE_WIFI, this.mPreferencesChangeListener);
-        Preferences.m3019a(PreferencesID.IS_SHOW_DOWNLOAD_HIGHLIGHT, this.mPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_ONLY_USE_WIFI, this.mPreferencesChangeListener);
+        Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_DOWNLOAD_HIGHLIGHT, this.mPreferencesChangeListener);
     }
 
     @Override // androidx.fragment.app.Fragment, android.content.ComponentCallbacks
@@ -358,26 +358,26 @@ public class MyFragment extends BaseFragment {
         }
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (isViewAccessAble() && this.mReloadTheme) {
             this.mReloadTheme = false;
             setActionItemIcon(this.mItems[0], ThemeElement.HOME_FAVORITE_IMAGE);
             setActionItemIcon(this.mItems[1], ThemeElement.HOME_DOWNLOAD_IMAGE);
             setActionItemIcon(this.mItems[3], ThemeElement.HOME_RECENT_PLAY_IMAGE);
-            ThemeManager.m3269a(this.mLayoutLocalMusic, ThemeElement.HOME_BACKGROUND);
-            ThemeManager.m3269a(this.mTvLocalMusicTitle, ThemeElement.HOME_TEXT);
-            ThemeManager.m3269a(this.mTvLocalMusicCount, ThemeElement.HOME_TEXT);
-            ThemeUtils.m8172a(this.mItvMenu, ThemeElement.HOME_MENU_IMAGE, (int) R.string.icon_my_music_menu, ThemeElement.HOME_TEXT);
-            ThemeUtils.m8172a(this.mItvPlay, ThemeElement.HOME_RANDOM_PLAY_IMAGE, (int) R.string.icon_my_luck_play, ThemeElement.HOME_TEXT);
-            ThemeUtils.m8172a(this.mItvLocalMusic, ThemeElement.HOME_MUSIC_IMAGE, (int) R.string.icon_my_music, ThemeElement.HOME_TEXT);
+            ThemeManager.applyTheme(this.mLayoutLocalMusic, ThemeElement.HOME_BACKGROUND);
+            ThemeManager.applyTheme(this.mTvLocalMusicTitle, ThemeElement.HOME_TEXT);
+            ThemeManager.applyTheme(this.mTvLocalMusicCount, ThemeElement.HOME_TEXT);
+            ThemeUtils.applyIconDrawableOrText(this.mItvMenu, ThemeElement.HOME_MENU_IMAGE, (int) R.string.icon_my_music_menu, ThemeElement.HOME_TEXT);
+            ThemeUtils.applyIconDrawableOrText(this.mItvPlay, ThemeElement.HOME_RANDOM_PLAY_IMAGE, (int) R.string.icon_my_luck_play, ThemeElement.HOME_TEXT);
+            ThemeUtils.applyIconDrawableOrText(this.mItvLocalMusic, ThemeElement.HOME_MUSIC_IMAGE, (int) R.string.icon_my_music, ThemeElement.HOME_TEXT);
         }
     }
 
     private void setActionItemIcon(ActionItem actionItem, String str) {
-        Drawable m3265a = ThemeManager.m3265a(str);
-        if (m3265a != null) {
-            actionItem.m7007b(m3265a);
+        Drawable getDrawable = ThemeManager.getDrawable(str);
+        if (getDrawable != null) {
+            actionItem.m7007b(getDrawable);
         }
     }
 
@@ -412,11 +412,11 @@ public class MyFragment extends BaseFragment {
                     @Override // java.lang.Runnable
                     public void run() {
                         String string;
-                        if (!(z ? ((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.PLAY_LOCAL_RANDOM, new Object[0]), Boolean.class)).booleanValue() : false)) {
+                        if (!(z ? ((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.PLAY_LOCAL_RANDOM, new Object[0]), Boolean.class)).booleanValue() : false)) {
                             PopupsUtils.m6721a("没有歌曲，臣妾做不到啊");
                             return;
                         }
-                        MediaItem mediaItem = (MediaItem) CommandCenter.getInstance().m4602a(new Command(CommandID.QUERY_MEDIA_ITEM, Preferences.getLocalGroupId(), Preferences.getMediaId()), MediaItem.class);
+                        MediaItem mediaItem = (MediaItem) CommandCenter.getInstance().syncExecute(new Command(CommandID.QUERY_MEDIA_ITEM, Preferences.getLocalGroupId(), Preferences.getMediaId()), MediaItem.class);
                         if (mediaItem != null && TTTextUtils.isValidateMediaString(mediaItem.getArtist())) {
                             string = MyFragment.this.getString(R.string.random_song_info, mediaItem.getArtist());
                         } else {
@@ -446,7 +446,7 @@ public class MyFragment extends BaseFragment {
         int m7005e = actionItem.m7005e();
         if (m7005e == 0) {
             launchSubMediaListFragment(MediaStorage.GROUP_ID_FAV, getString(R.string.mine_my_favorite));
-            Preferences.m3035W(false);
+            Preferences.setShowFavoriteHighlight(false);
             this.mMyEntryManager.m5684a(this.mItems);
             //LocalStatistic.m5177F();
             //SUserUtils.m4956a(SAction.ACTION_MY_FAVORITE, SPage.PAGE_MY_FAVORITE);
@@ -479,7 +479,7 @@ public class MyFragment extends BaseFragment {
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog) {
-                    CommandCenter.getInstance().m4602a(new Command(CommandID.ADD_GROUP, editTextDialog.m6902c(0).m6896d().toString()), String.class);
+                    CommandCenter.getInstance().syncExecute(new Command(CommandID.ADD_GROUP, editTextDialog.m6902c(0).m6896d().toString()), String.class);
                 }
             });
         }
@@ -493,17 +493,17 @@ public class MyFragment extends BaseFragment {
     }
 
     public static void displayHighlightFlag(View view, ActionItem actionItem) {
-        boolean m2994aM;
+        boolean isShowDownloadHighlight;
         if (actionItem.m7005e() == 0) {
-            m2994aM = Preferences.m2991aP();
+            isShowDownloadHighlight = Preferences.isShowFavoriteHighlight();
         } else {
-            m2994aM = actionItem.m7005e() == 1 ? Preferences.m2994aM() : false;
+            isShowDownloadHighlight = actionItem.m7005e() == 1 ? Preferences.isShowDownloadHighlight() : false;
         }
-        view.setVisibility(m2994aM ? View.VISIBLE : View.INVISIBLE);
+        view.setVisibility(isShowDownloadHighlight ? View.VISIBLE : View.INVISIBLE);
     }
 
     public static int getMediaCount(String str) {
-        return ((Integer) CommandCenter.getInstance().m4602a(new Command(CommandID.QUERY_MEDIA_COUNT, str), Integer.class)).intValue();
+        return ((Integer) CommandCenter.getInstance().syncExecute(new Command(CommandID.QUERY_MEDIA_COUNT, str), Integer.class)).intValue();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -566,10 +566,10 @@ public class MyFragment extends BaseFragment {
             textView.setText(actionItem.m7006d());
             IconTextView iconTextView = (IconTextView) view.findViewById(R.id.new_flag);
             MyFragment.displayHighlightFlag(iconTextView, actionItem);
-            ThemeUtils.m8172a((IconTextView) view.findViewById(R.id.itv_icon), MyFragment.THEME_ID_RESOURCE_MAP[actionItem.m7005e()], actionItem.m7001i(), ThemeElement.HOME_TEXT);
-            ThemeUtils.m8172a(iconTextView, ThemeElement.HOME_NEW_IMAGE, (int) R.string.icon_dot, ThemeElement.HOME_TEXT);
-            //ThemeManager.m3269a(view, ThemeElement.HOME_BACKGROUND);
-            ThemeManager.m3269a(textView, ThemeElement.HOME_TEXT);
+            ThemeUtils.applyIconDrawableOrText((IconTextView) view.findViewById(R.id.itv_icon), MyFragment.THEME_ID_RESOURCE_MAP[actionItem.m7005e()], actionItem.m7001i(), ThemeElement.HOME_TEXT);
+            ThemeUtils.applyIconDrawableOrText(iconTextView, ThemeElement.HOME_NEW_IMAGE, (int) R.string.icon_dot, ThemeElement.HOME_TEXT);
+            //ThemeManager.applyTheme(view, ThemeElement.HOME_BACKGROUND);
+            ThemeManager.applyTheme(textView, ThemeElement.HOME_TEXT);
         }
     }
 }

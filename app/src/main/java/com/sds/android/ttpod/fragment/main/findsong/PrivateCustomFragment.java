@@ -50,7 +50,7 @@ public class PrivateCustomFragment extends RecommendPostListFragment {
     }
 
     private void requestPostListResultStatistic(List<RecommendPost> list) {
-        if (!ListUtils.m4718a(list)) {
+        if (!ListUtils.isEmpty(list)) {
             StringBuffer stringBuffer = new StringBuffer();
             int i = 0;
             while (true) {

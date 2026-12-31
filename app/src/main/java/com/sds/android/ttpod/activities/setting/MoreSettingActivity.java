@@ -47,7 +47,7 @@ public class MoreSettingActivity extends SlidingClosableActivity {
             }
             switch (actionItem.m7005e()) {
                 case 1:
-                    Preferences.m2883f(z);
+                    Preferences.setAutoOrientateEnabled(z);
                     //LocalStatistic.m5105b(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_LANDSCAPE, z);
                     return;
@@ -62,14 +62,14 @@ public class MoreSettingActivity extends SlidingClosableActivity {
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_BACKLIGHT, SPage.PAGE_SETTING_BACKLIGHT);
                     return;
                 case 4:
-                    Preferences.m2831s(z);
+                    Preferences.setPlayWhileStartingEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_APPLICATION_AUTO_PLAY, z);
                     return;
                 case 5:
-                    Preferences.m2827t(z);
+                    Preferences.setAirplaneWhileSleepingEnabled(z);
                     return;
                 case 6:
-                    Preferences.m2816w(z);
+                    Preferences.setReceivePushMessageEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_RECEIVE_PUSH_MESSAGE, z);
                     try {
                         if (z) {
@@ -84,7 +84,7 @@ public class MoreSettingActivity extends SlidingClosableActivity {
                         return;
                     }
                 case 7:
-                    Preferences.m2967ag(z);
+                    Preferences.setAppRecommendMenuVisible(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_APP_RECOMMAND, z);
                     return;
                 case 8:
@@ -92,12 +92,12 @@ public class MoreSettingActivity extends SlidingClosableActivity {
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_CREATE_DESKTOP_ICON, SPage.PAGE_NONE);
                     return;
                 case 9:
-                    LogcatUtils.m8261a();
-                    PopupsUtils.m6721a(MoreSettingActivity.this.getResources().getString(R.string.setting_logcat_msg) + LogcatUtils.m8260b());
+                    LogcatUtils.startLogcat();
+                    PopupsUtils.m6721a(MoreSettingActivity.this.getResources().getString(R.string.setting_logcat_msg) + LogcatUtils.getLogFilePath());
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_SAVE_LOG, SPage.PAGE_NONE);
                     return;
                 case 10:
-                    LogcatUtils.m8259c();
+                    LogcatUtils.clearLogs();
                     PopupsUtils.m6721a(MoreSettingActivity.this.getResources().getString(R.string.setting_log_clear));
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_DELETE_LOG, SPage.PAGE_NONE);
                     return;
@@ -119,13 +119,13 @@ public class MoreSettingActivity extends SlidingClosableActivity {
     }
 
     private SettingCard buildMoreCard() {
-        CheckableSettingItem checkableSettingItem = new CheckableSettingItem(1, 0, R.string.setting_auto_orientate, 0, 0, Preferences.m2842q());
+        CheckableSettingItem checkableSettingItem = new CheckableSettingItem(1, 0, R.string.setting_auto_orientate, 0, 0, Preferences.isAutoOrientateEnabled());
         SettingItem settingItem = new SettingItem(2, 0, (int) R.string.setting_notification, 0, (int) R.string.icon_arrow_right, true);
         SettingItem settingItem2 = new SettingItem(3, 0, (int) R.string.setting_backlight, 0, (int) R.string.icon_arrow_right, true);
-        CheckableSettingItem checkableSettingItem2 = new CheckableSettingItem(4, 0, R.string.play_while_starting, 0, 0, Preferences.m3076C());
-        CheckableSettingItem checkableSettingItem3 = new CheckableSettingItem(5, 0, R.string.airplane_while_sleeping, 0, 0, Preferences.m3074D());
-        CheckableSettingItem checkableSettingItem4 = new CheckableSettingItem(6, 0, R.string.recevie_push_message, 0, 0, Preferences.m3068G());
-        CheckableSettingItem checkableSettingItem5 = new CheckableSettingItem(7, 0, R.string.show_app_recommend_menu, 0, 0, Preferences.m2913bp());
+        CheckableSettingItem checkableSettingItem2 = new CheckableSettingItem(4, 0, R.string.play_while_starting, 0, 0, Preferences.isPlayWhileStartingEnabled());
+        CheckableSettingItem checkableSettingItem3 = new CheckableSettingItem(5, 0, R.string.airplane_while_sleeping, 0, 0, Preferences.isAirplaneWhileSleepingEnabled());
+        CheckableSettingItem checkableSettingItem4 = new CheckableSettingItem(6, 0, R.string.recevie_push_message, 0, 0, Preferences.isReceivePushMessageEnabled());
+        CheckableSettingItem checkableSettingItem5 = new CheckableSettingItem(7, 0, R.string.show_app_recommend_menu, 0, 0, Preferences.isAppRecommendMenuVisible());
         SettingItem settingItem3 = new SettingItem(8, 0, (int) R.string.create_desktop_icon, 0, (int) R.string.icon_arrow_right, true);
         ArrayList arrayList = new ArrayList();
         arrayList.add(checkableSettingItem);
@@ -136,7 +136,7 @@ public class MoreSettingActivity extends SlidingClosableActivity {
             arrayList.add(checkableSettingItem3);
         }
         arrayList.add(checkableSettingItem4);
-        if (Preferences.m2912bq()) {
+        if (Preferences.isRecommendEnable()) {
             arrayList.add(checkableSettingItem5);
         }
         arrayList.add(settingItem3);
@@ -159,9 +159,9 @@ public class MoreSettingActivity extends SlidingClosableActivity {
                 for (CheckableActionItem checkableActionItem : m6813e) {
                     int e = checkableActionItem.m7005e();
                     if (1 == e) {
-                        ShortcutUtil.m8234a(MoreSettingActivity.this, EntryActivity.class, R.drawable.img_ttpod, R.string.ttpod);
+                        ShortcutUtil.installShortcut(MoreSettingActivity.this, EntryActivity.class, R.drawable.img_ttpod, R.string.ttpod);
                     } else if (2 == e) {
-                        ShortcutUtil.m8234a(MoreSettingActivity.this, SoundSearchActivity.class, R.drawable.img_recognizer_song, R.string.search_sound_search);
+                        ShortcutUtil.installShortcut(MoreSettingActivity.this, SoundSearchActivity.class, R.drawable.img_recognizer_song, R.string.search_sound_search);
                     }
                     sb.append(e);
                     sb.append(',');

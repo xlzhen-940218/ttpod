@@ -99,7 +99,7 @@ public class SettingEntryFragment extends BaseFragment {
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_MORE, SPage.PAGE_SETTING_MORE);
                     return;
                 case 5:
-                    Preferences.m2814x(z);
+                    Preferences.setOnlyUseWifi(z);
                     //LocalStatistic.m5154a(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_ONLY_WIFI, z);
                     return;
@@ -164,7 +164,7 @@ public class SettingEntryFragment extends BaseFragment {
     }
 
     private Card buildDownloadSettingCard() {
-        return new SettingCard(getActivity(), new SettingItem[]{new CheckableSettingItem(5, 0, R.string.wifi_only, 0, 0, Preferences.m3066H()), new SettingItem(6, 0, (int) R.string.setting_listen_and_download_quality, 0, (int) R.string.icon_arrow_right, true), new SettingItem(7, 0, (int) R.string.setting_audio_auto_download_dir, 0, (int) R.string.icon_arrow_right, true), new SettingItem(8, 0, (int) R.string.setting_lyric_and_pic, 0, (int) R.string.icon_arrow_right, true), new SettingItem(9, 0, (int) R.string.setting_cache_clean, 0, (int) R.string.icon_arrow_right, true)}, R.string.network_download, this.mOnItemClickListener);
+        return new SettingCard(getActivity(), new SettingItem[]{new CheckableSettingItem(5, 0, R.string.wifi_only, 0, 0, Preferences.isOnlyUseWifi()), new SettingItem(6, 0, (int) R.string.setting_listen_and_download_quality, 0, (int) R.string.icon_arrow_right, true), new SettingItem(7, 0, (int) R.string.setting_audio_auto_download_dir, 0, (int) R.string.icon_arrow_right, true), new SettingItem(8, 0, (int) R.string.setting_lyric_and_pic, 0, (int) R.string.icon_arrow_right, true), new SettingItem(9, 0, (int) R.string.setting_cache_clean, 0, (int) R.string.icon_arrow_right, true)}, R.string.network_download, this.mOnItemClickListener);
     }
 
     private Card buildAboutSettingCard() {
@@ -189,15 +189,15 @@ public class SettingEntryFragment extends BaseFragment {
                 if (i2 == 0) {
                     actionItem.m7010a(actionItem2.m7006d());
                     SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
-                    Preferences.m2875h(false);
+                    Preferences.setShowLockScreenEnabled(false);
                 } else {
-                    Preferences.m2875h(true);
+                    Preferences.setShowLockScreenEnabled(true);
                     actionItem.m7010a(actionItem2.m7006d());
                     SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
                     if (i2 == 1) {
-                        Preferences.m2819v(false);
+                        Preferences.setHideNoticeBarWhileLockscreenEnabled(false);
                     } else {
-                        Preferences.m2819v(true);
+                        Preferences.setHideNoticeBarWhileLockscreenEnabled(true);
                     }
                 }
 
@@ -211,10 +211,10 @@ public class SettingEntryFragment extends BaseFragment {
     }
 
     private int getLockScreenLyricCheckedId() {
-        if (!Preferences.m2871i(LockScreenModule.isAllowDefaultLockScreen())) {
+        if (!Preferences.isShowLockScreenEnabled(LockScreenModule.isAllowDefaultLockScreen())) {
             return 0;
         }
-        if (!Preferences.m3070F()) {
+        if (!Preferences.isHideNoticeBarWhileLockscreenEnabled()) {
             return 1;
         }
         return 2;
@@ -239,11 +239,11 @@ public class SettingEntryFragment extends BaseFragment {
                 if (i2 == 0) {
                     actionItem.m7010a(actionItem2.m7006d());
                     SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
-                    Preferences.m2851n(false);
+                    Preferences.setShakeSwitchSongEnabled(false);
                     CommandCenter.getInstance().execute(new Command(CommandID.SET_SHAKE_SWITCH_SONG_ENABLED, false));
                 } else {
-                    if (!Preferences.m2818w()) {
-                        Preferences.m2851n(true);
+                    if (!Preferences.isShakeSwitchSongEnabled()) {
+                        Preferences.setShakeSwitchSongEnabled(true);
                         CommandCenter.getInstance().execute(new Command(CommandID.SET_SHAKE_SWITCH_SONG_ENABLED, true));
                     }
                     ShakeSensitivityType shakeSensitivityType = ShakeSensitivityType.values()[actionItem2.m7005e() - 1];
@@ -262,20 +262,20 @@ public class SettingEntryFragment extends BaseFragment {
     }
 
     private int getSensitivitySettingCheckedId() {
-        if (Preferences.m2818w()) {
-            return Preferences.m2815x().ordinal() + 1;
+        if (Preferences.isShakeSwitchSongEnabled()) {
+            return Preferences.getShakePlaySensitivity().ordinal() + 1;
         }
         return 0;
     }
 
     private int getSensitivitySettingText() {
-        return getSensitivitySettingCheckedId() == 0 ? R.string.setting_close : this.mSensitivityTextResIdMap.get(Preferences.m2815x()).intValue();
+        return getSensitivitySettingCheckedId() == 0 ? R.string.setting_close : this.mSensitivityTextResIdMap.get(Preferences.getShakePlaySensitivity()).intValue();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void cleanCache() {
         PopupsUtils.m6744a((Context) getActivity(), (int) R.string.cache_size_calculating, false, false);
-        TaskScheduler.m8582a(new TaskScheduler.SchedulerAsyncTask<Void, String[]>(null) { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.6
+        TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Void, String[]>(null) { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.6
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */

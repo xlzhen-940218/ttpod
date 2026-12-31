@@ -19,23 +19,23 @@ import java.io.InputStreamReader;
 /* loaded from: classes.dex */
 public class CachedOnlineListReader {
     /* renamed from: a */
-    public static String m3765a(String str, String str2, String str3) {
-        if (TextUtils.isEmpty(str2) || m3764b(str2)) {
-            str2 = m3763b(str3, str);
+    public static String readCachedJsonOrDefault(String str, String str2, String str3) {
+        if (TextUtils.isEmpty(str2) || isCacheFileEmpty(str2)) {
+            str2 = readStreamToString(str3, str);
         }
-        return m3767a(str2);
+        return readJsonFile(str2);
     }
 
     /* renamed from: a */
-    public static String m3766a(String str, String str2) {
-        if (TextUtils.isEmpty(str) || m3764b(str)) {
-            m3762c(str2, str);
+    public static String readCachedJson(String str, String str2) {
+        if (TextUtils.isEmpty(str) || isCacheFileEmpty(str)) {
+            copyAssetToFile(str2, str);
         }
-        return m3767a(str);
+        return readJsonFile(str);
     }
 
     /* renamed from: b */
-    private static boolean m3764b(String str) {
+    private static boolean isCacheFileEmpty(String str) {
         if (TextUtils.isEmpty(str)) {
             return true;
         }
@@ -47,12 +47,12 @@ public class CachedOnlineListReader {
     }
 
     /* renamed from: a */
-    public static String m3767a(String str) {
+    public static String readJsonFile(String str) {
         Throwable th;
         BufferedReader bufferedReader;
         String str2 = null;
         Exception e;
-        if (!TextUtils.isEmpty(str) && !m3764b(str)) {
+        if (!TextUtils.isEmpty(str) && !isCacheFileEmpty(str)) {
             try {
                 try {
                     bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(new File(str))));
@@ -61,7 +61,7 @@ public class CachedOnlineListReader {
                     bufferedReader = null;
                 } catch (Throwable th2) {
                     th = th2;
-                    m3768a((Closeable) null);
+                    closeQuietly((Closeable) null);
                     throw th;
                 }
                 try {
@@ -74,26 +74,26 @@ public class CachedOnlineListReader {
                         sb.append(readLine);
                     }
                     str2 = sb.toString();
-                    m3768a(bufferedReader);
+                    closeQuietly(bufferedReader);
                 } catch (FileNotFoundException e4) {
                     e = e4;
                     e.printStackTrace();
-                    m3768a(bufferedReader);
+                    closeQuietly(bufferedReader);
                     return str2;
                 } catch (IOException e5) {
                     e = e5;
                     e.printStackTrace();
-                    m3768a(bufferedReader);
+                    closeQuietly(bufferedReader);
                     return str2;
                 } catch (Exception e6) {
                     e = e6;
                     e.printStackTrace();
-                    m3768a(bufferedReader);
+                    closeQuietly(bufferedReader);
                     return str2;
                 }
             } catch (Throwable th3) {
                 th = th3;
-                m3768a((Closeable) null);
+                closeQuietly((Closeable) null);
                 //throw th;
             }
         }
@@ -101,7 +101,7 @@ public class CachedOnlineListReader {
     }
 
     /* renamed from: b */
-    private static String m3763b(String str, String str2) {
+    private static String readStreamToString(String str, String str2) {
         BufferedInputStream bufferedInputStream;
         BufferedOutputStream bufferedOutputStream = null;
         String[] list = new String[0];
@@ -120,8 +120,8 @@ public class CachedOnlineListReader {
             bufferedInputStream = null;
         }
         if (list == null || list.length <= 0) {
-            m3768a((Closeable) null);
-            m3768a((Closeable) null);
+            closeQuietly((Closeable) null);
+            closeQuietly((Closeable) null);
             return null;
         }
         String str3 = str2 + File.separator + FileUtils.getFilename(list[0]);
@@ -139,8 +139,8 @@ public class CachedOnlineListReader {
             bufferedOutputStream = null;
         } catch (Throwable th2) {
             th = th2;
-            m3768a(bufferedInputStream);
-            m3768a(bufferedOutputStream2);
+            closeQuietly(bufferedInputStream);
+            closeQuietly(bufferedOutputStream2);
             //throw th;
         }
         try {
@@ -148,8 +148,8 @@ public class CachedOnlineListReader {
             while (true) {
                 int read = bufferedInputStream.read(bArr);
                 if (read == -1) {
-                    m3768a(bufferedInputStream);
-                    m3768a(bufferedOutputStream);
+                    closeQuietly(bufferedInputStream);
+                    closeQuietly(bufferedOutputStream);
                     return str3;
                 }
                 bufferedOutputStream.write(bArr, 0, read);
@@ -157,8 +157,8 @@ public class CachedOnlineListReader {
         } catch (Throwable th3) {
             th = th3;
             bufferedOutputStream2 = bufferedOutputStream;
-            m3768a(bufferedInputStream);
-            m3768a(bufferedOutputStream2);
+            closeQuietly(bufferedInputStream);
+            closeQuietly(bufferedOutputStream2);
             //throw th;
         }
         return str3;
@@ -166,7 +166,7 @@ public class CachedOnlineListReader {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* renamed from: c */
-    private static void m3762c(String str, String str2) {
+    private static void copyAssetToFile(String str, String str2) {
         Closeable bufferedInputStream = null;
         Closeable bufferedInputStream2 = null;
         BufferedOutputStream bufferedOutputStream = null;
@@ -198,8 +198,8 @@ public class CachedOnlineListReader {
             while (true) {
                 int read = ((BufferedInputStream)bufferedInputStream).read(bArr);
                 if (read == -1) {
-                    m3768a(bufferedInputStream);
-                    m3768a(bufferedOutputStream);
+                    closeQuietly(bufferedInputStream);
+                    closeQuietly(bufferedOutputStream);
                     return;
                 }
                 bufferedOutputStream.write(bArr, 0, read);
@@ -210,27 +210,27 @@ public class CachedOnlineListReader {
             bufferedInputStream2 = bufferedOutputStream;
             try {
                 e.printStackTrace();
-                m3768a(bufferedInputStream3);
-                m3768a(bufferedInputStream2);
+                closeQuietly(bufferedInputStream3);
+                closeQuietly(bufferedInputStream2);
             } catch (Throwable th3) {
                 th = th3;
                 bufferedInputStream = bufferedInputStream3;
                 bufferedInputStream3 = bufferedInputStream2;
-                m3768a(bufferedInputStream);
-                m3768a(bufferedInputStream3);
+                closeQuietly(bufferedInputStream);
+                closeQuietly(bufferedInputStream3);
                 //throw th;
             }
         } catch (Throwable th4) {
             th = th4;
             bufferedInputStream3 = bufferedOutputStream;
-            m3768a(bufferedInputStream);
-            m3768a(bufferedInputStream3);
+            closeQuietly(bufferedInputStream);
+            closeQuietly(bufferedInputStream3);
             //throw th;
         }
     }
 
     /* renamed from: a */
-    private static void m3768a(Closeable closeable) {
+    private static void closeQuietly(Closeable closeable) {
         if (closeable != null) {
             try {
                 closeable.close();

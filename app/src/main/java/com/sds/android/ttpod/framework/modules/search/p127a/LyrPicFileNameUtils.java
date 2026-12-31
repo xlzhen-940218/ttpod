@@ -6,7 +6,7 @@ import java.io.File;
 /* loaded from: classes.dex */
 public class LyrPicFileNameUtils {
     /* renamed from: a */
-    public static String m3889a(String str) {
+    public static String sanitizeFileName(String str) {
         if (str != null) {
             File file = new File(str);
             return Integer.toHexString(file.getName().hashCode()) + Integer.toHexString((int) file.length());

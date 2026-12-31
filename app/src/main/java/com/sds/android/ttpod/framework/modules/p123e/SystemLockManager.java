@@ -21,13 +21,13 @@ public class SystemLockManager {
     /* compiled from: SystemLockManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.e.b$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1899a {
+    public interface OnUnlockListener {
         /* renamed from: a */
-        void mo4071a();
+        void onUnlocked();
     }
 
     /* renamed from: f */
-    private static synchronized void m4073f() {
+    private static synchronized void ensureKeyguardManager() {
         synchronized (SystemLockManager.class) {
             if (f6117b == null) {
                 f6117b = (KeyguardManager) BaseApplication.getApplication().getSystemService("keyguard");
@@ -36,9 +36,9 @@ public class SystemLockManager {
     }
 
     /* renamed from: a */
-    public static synchronized void m4079a() {
+    public static synchronized void disableKeyguard() {
         synchronized (SystemLockManager.class) {
-            m4073f();
+            ensureKeyguardManager();
             if (f6117b.inKeyguardRestrictedInputMode()) {
                 f6118c = f6117b.newKeyguardLock(f6116a);
                 f6118c.disableKeyguard();
@@ -50,7 +50,7 @@ public class SystemLockManager {
     }
 
     /* renamed from: b */
-    public static synchronized void m4077b() {
+    public static synchronized void reenableKeyguard() {
         synchronized (SystemLockManager.class) {
             if (f6117b != null && f6118c != null) {
                 f6118c.reenableKeyguard();
@@ -60,7 +60,7 @@ public class SystemLockManager {
     }
 
     /* renamed from: c */
-    public static synchronized boolean m4076c() {
+    public static synchronized boolean isKeyguardLocked() {
         boolean inKeyguardRestrictedInputMode;
         synchronized (SystemLockManager.class) {
             inKeyguardRestrictedInputMode = f6117b != null ? f6117b.inKeyguardRestrictedInputMode() : false;
@@ -69,33 +69,33 @@ public class SystemLockManager {
     }
 
     /* renamed from: a */
-    public static synchronized void m4078a(final InterfaceC1899a interfaceC1899a) {
+    public static synchronized void requestUnlock(final OnUnlockListener interfaceC1899a) {
         synchronized (SystemLockManager.class) {
-            if (m4076c()) {
+            if (isKeyguardLocked()) {
                 f6117b.exitKeyguardSecurely(new KeyguardManager.OnKeyguardExitResult() { // from class: com.sds.android.ttpod.framework.modules.e.b.1
                     @Override // android.app.KeyguardManager.OnKeyguardExitResult
                     public void onKeyguardExitResult(boolean z) {
-                        SystemLockManager.m4072g();
+                        SystemLockManager.exitKeyguardSecurely();
                         if (z) {
                             LogUtils.debug(SystemLockManager.f6116a, "--Keyguard exited success");
-                            interfaceC1899a.mo4071a();
+                            interfaceC1899a.onUnlocked();
                             return;
                         }
                         LogUtils.debug(SystemLockManager.f6116a, "--Keyguard exited failed");
                     }
                 });
             } else {
-                interfaceC1899a.mo4071a();
+                interfaceC1899a.onUnlocked();
             }
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: g */
-    public static void m4072g() {
-        if (!RomRecognizer.m4655a()) {
+    public static void exitKeyguardSecurely() {
+        if (!RomRecognizer.isXiaomiRom()) {
             LogUtils.debug(f6116a, "reenable keyguard... ");
-            m4077b();
+            reenableKeyguard();
         }
     }
 }

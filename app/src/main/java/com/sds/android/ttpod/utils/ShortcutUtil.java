@@ -7,7 +7,7 @@ import android.content.Intent;
 /* loaded from: classes.dex */
 public class ShortcutUtil {
     /* renamed from: a */
-    public static void m8234a(Context context, Class cls, int i, int i2) {
+    public static void installShortcut(Context context, Class cls, int i, int i2) {
         Intent intent = new Intent("com.android.launcher.action.INSTALL_SHORTCUT");
         intent.putExtra("duplicate", false);
         intent.putExtra("android.intent.extra.shortcut.NAME", context.getString(i2));

@@ -1,59 +1,46 @@
 package com.sds.android.sdk.lib.request;
 
-
 import com.google.gson.annotations.SerializedName;
 
 import java.io.Serializable;
 
-/* renamed from: com.sds.android.sdk.lib.request.d */
-/* loaded from: classes.dex */
 public class Extra implements Serializable {
     @SerializedName(value = "version")
+    private Object version;
 
-    /* renamed from: a */
-    private Object f2411a;
     @SerializedName(value = "all_page")
+    private int allPage;
 
-    /* renamed from: b */
-    private int f2412b;
     @SerializedName(value = "curr_page")
+    private int currPage;
 
-    /* renamed from: c */
-    private int f2413c;
     @SerializedName(value = "size")
+    private int size;
 
-    /* renamed from: d */
-    private int f2414d;
     @SerializedName(value = "is_update")
+    private String isUpdate = "";
 
-    /* renamed from: e */
-    private String f2415e = "";
     @SerializedName(value = "all_count")
-
-    /* renamed from: f */
-    private int f2416f;
+    private int allCount;
 
     public Extra() {
     }
 
-    public Extra(int i, int i2) {
-        this.f2412b = i;
-        this.f2416f = i2;
+    public Extra(int allPage, int allCount) {
+        this.allPage = allPage;
+        this.allCount = allCount;
     }
 
-    /* renamed from: a */
-    public String m8557a() {
-        return this.f2415e;
+    public String getIsUpdate() {
+        return this.isUpdate;
     }
 
-    /* renamed from: b */
-    public int m8556b() {
-        return this.f2412b;
+    public int getAllPage() {
+        return this.allPage;
     }
 
-    /* renamed from: c */
-    public Object m8555c() {
-        return this.f2411a;
+    public Object getVersion() {
+        return this.version;
     }
 
     public boolean equals(Object obj) {
@@ -64,10 +51,10 @@ public class Extra implements Serializable {
             return false;
         }
         Extra extra = (Extra) obj;
-        return this.f2412b == extra.f2412b && this.f2413c == extra.f2413c && this.f2414d == extra.f2414d;
+        return this.allPage == extra.allPage && this.currPage == extra.currPage && this.size == extra.size;
     }
 
     public int hashCode() {
-        return (((this.f2412b * 31) + this.f2413c) * 31) + this.f2414d;
+        return (((this.allPage * 31) + this.currPage) * 31) + this.size;
     }
 }

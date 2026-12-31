@@ -52,14 +52,14 @@ public class SAnimation extends SImage<AnimationImageView> {
             AnimationDrawable animationDrawable = new AnimationDrawable();
             int i = (int) (1000.0f / this.frameRate);
             if (this.frameNum > 1 && m3594a != null && (m3594a instanceof BitmapDrawableCreator)) {
-                Bitmap m3761a = ((BitmapDrawableCreator) m3594a).m3761a();
-                if (m3761a != null) {
-                    int width = m3761a.getWidth() / this.frameNum;
-                    int height = m3761a.getHeight();
+                Bitmap getBitmap = ((BitmapDrawableCreator) m3594a).getBitmap();
+                if (getBitmap != null) {
+                    int width = getBitmap.getWidth() / this.frameNum;
+                    int height = getBitmap.getHeight();
                     int i2 = 0;
                     for (int i3 = 0; i3 < this.frameNum; i3++) {
                         int i4 = i2 + width;
-                        animationDrawable.addFrame(new ClipBitmapDrawable(resources, m3761a, i2, 0, i4, height), i);
+                        animationDrawable.addFrame(new ClipBitmapDrawable(resources, getBitmap, i2, 0, i4, height), i);
                         i2 = i4;
                     }
                     animationDrawable.setOneShot(this.repeat ? false : true);

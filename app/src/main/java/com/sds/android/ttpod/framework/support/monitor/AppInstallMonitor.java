@@ -16,7 +16,7 @@ public class AppInstallMonitor extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (intent != null && "android.intent.action.PACKAGE_ADDED".equals(intent.getAction()) && intent.getData() != null) {
             String schemeSpecificPart = intent.getData().getSchemeSpecificPart();
-            if (!m2263a(schemeSpecificPart)) {
+            if (!isTrackedPackage(schemeSpecificPart)) {
                 if (VersionUpdateConst.PACKAGENAME_360.equals(schemeSpecificPart)) {
                    // UpdateStatistic.m4796d();
                 } else if (VersionUpdateConst.PACKAGENAME_WANDOUJIA.equals(schemeSpecificPart)) {
@@ -31,13 +31,13 @@ public class AppInstallMonitor extends BroadcastReceiver {
     }
 
     /* renamed from: a */
-    private boolean m2263a(String str) {
-        String m2999aH = Preferences.m2999aH();
-        if (StringUtils.isEmpty(m2999aH)) {
+    private boolean isTrackedPackage(String str) {
+        String getInstallInfo = Preferences.getInstallInfo();
+        if (StringUtils.isEmpty(getInstallInfo)) {
             return false;
         }
-        ThirdPartyApp thirdPartyApp = (ThirdPartyApp) JSONUtils.fromJson(m2999aH, ThirdPartyApp.class);
-        if (thirdPartyApp != null && m2262a(thirdPartyApp.m8326a(), str) && m2264a(thirdPartyApp.m8321f()) && thirdPartyApp.m8320g()) {
+        ThirdPartyApp thirdPartyApp = (ThirdPartyApp) JSONUtils.fromJson(getInstallInfo, ThirdPartyApp.class);
+        if (thirdPartyApp != null && matchesPackage(thirdPartyApp.m8326a(), str) && isWithinTrackWindow(thirdPartyApp.m8321f()) && thirdPartyApp.m8320g()) {
             //StatisticUtils.m4908a(thirdPartyApp.m8325b(), thirdPartyApp.m8324c(), thirdPartyApp.m8323d(), 1L, thirdPartyApp.m8319h());
             return true;
         }
@@ -45,7 +45,7 @@ public class AppInstallMonitor extends BroadcastReceiver {
     }
 
     /* renamed from: a */
-    public boolean m2262a(String str, String str2) {
+    public boolean matchesPackage(String str, String str2) {
         if (StringUtils.isEmpty(str)) {
             return false;
         }
@@ -58,12 +58,12 @@ public class AppInstallMonitor extends BroadcastReceiver {
     }
 
     /* renamed from: a */
-    private boolean m2264a(long j) {
+    private boolean isWithinTrackWindow(long j) {
         return ((double) (System.currentTimeMillis() - j)) < 300000.0d;
     }
 
     /* renamed from: a */
-    public static IntentFilter m2265a() {
+    public static IntentFilter createIntentFilter() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.PACKAGE_ADDED");
         intentFilter.addDataScheme("package");

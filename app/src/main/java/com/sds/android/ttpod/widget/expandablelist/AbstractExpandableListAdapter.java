@@ -238,7 +238,7 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
         } else {
             m1272d(view2, i);
         }
-        if (!(view instanceof IconTextView) || !((CustomClickIconTextView) view).m7219a()) {
+        if (!(view instanceof IconTextView) || !((CustomClickIconTextView) view).isOnClickEventCustomized()) {
             view.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter.3
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view3) {

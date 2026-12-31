@@ -94,7 +94,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
                     removeMessages(0);
                     if (LockScreenActivity.this.mLyricView != null && LockScreenActivity.this.mLyricView.getLyric() != null) {
                         if (LockScreenActivity.this.mPowerManager == null || LockScreenActivity.this.mPowerManager.isScreenOn()) {
-                            LockScreenActivity.this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue());
+                            LockScreenActivity.this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
                             sendEmptyMessageDelayed(0, 100L);
                             break;
                         } else {
@@ -128,7 +128,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
             window.addFlags(4194304);
         }
         window.addFlags(AccessibilityEventCompat.TYPE_GESTURE_DETECTION_END);
-        WindowCompatUtils.setFullScreen(this, Preferences.m3070F());
+        WindowCompatUtils.setFullScreen(this, Preferences.isHideNoticeBarWhileLockscreenEnabled());
         try {
             bindView();
             initView();
@@ -146,7 +146,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onResume() {
         super.onResume();
-        WindowCompatUtils.setFullScreen(this, Preferences.m3070F());
+        WindowCompatUtils.setFullScreen(this, Preferences.isHideNoticeBarWhileLockscreenEnabled());
         updateTime();
         if (!this.mIsReceiverRegistered) {
             this.mIsReceiverRegistered = true;
@@ -193,7 +193,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
         this.mPowerManager = null;
         super.onDestroy();
         this.mRefreshHandler.removeCallbacksAndMessages(null);
-        ViewUtils.m4639a(this.mLockScreenLayout);
+        ViewUtils.clearBackgroundCallback(this.mLockScreenLayout);
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingClosableActivity
@@ -259,7 +259,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
         if (id == R.id.imageview_pre) {
             CommandCenter.getInstance().execute(new Command(CommandID.PREVIOUS, new Object[0]));
         } else if (id == R.id.imageview_play) {
-            if (PlayStatus.STATUS_PAUSED == SupportFactory.getInstance(BaseApplication.getApplication()).m2463m()) {
+            if (PlayStatus.STATUS_PAUSED == SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus()) {
                 CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
             } else {
                 CommandCenter.getInstance().execute(new Command(CommandID.START, new Object[0]));
@@ -288,7 +288,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
 
     private void initView() {
         hideActionBar();
-        this.mLockScreenLayout.setKeepScreenOn(Preferences.m3080A());
+        this.mLockScreenLayout.setKeepScreenOn(Preferences.isBacklightLockscreenEnabled());
         try {
             Drawable drawable = WallpaperManager.getInstance(this).getDrawable();
             if (SDKVersionUtils.sdkThan16()) {
@@ -317,7 +317,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
         this.mImgViewPause.setOnClickListener(this);
         this.mImgViewPlay.setOnClickListener(this);
         this.mImgViewNext.setOnClickListener(this);
-        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m());
+        updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
         initLyricView();
     }
 
@@ -328,20 +328,20 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
         this.mLyricView.setColorHighlight(-1);
         this.mLyricView.setFadeEdgeLength(DisplayUtils.dp2px(22));
         int m3048Q = Preferences.getLyricFontSize();
-        this.mLyricView.m3459b(0, this.mLyricView.getDefaultFontSizeHighlight() + m3048Q);
-        this.mLyricView.m3482a(0, (m3048Q + this.mLyricView.getDefaultFontSizeNormal()) - 3.0f);
+        this.mLyricView.setHighlightTextSize(0, this.mLyricView.getDefaultFontSizeHighlight() + m3048Q);
+        this.mLyricView.setNormalTextSize(0, (m3048Q + this.mLyricView.getDefaultFontSizeNormal()) - 3.0f);
     }
 
     private void showCachedLyricAndPic() {
         if (this.mLyricView.getLyric() == null) {
-            String m3159i = Cache.getInstance().m3159i();
-            setLyric(m3159i == null ? null : LyricParser.m3647b(m3159i));
+            String getCurrentLyricPath = Cache.getInstance().getCurrentLyricPath();
+            setLyric(getCurrentLyricPath == null ? null : LyricParser.parseFile(getCurrentLyricPath));
         } else {
             this.mRefreshHandler.sendEmptyMessage(0);
         }
         if (this.mSongImageView.getDrawable() == null) {
-            String m3164g = Cache.getInstance().m3164g();
-            this.mSongImageView.setImageBitmap(m3164g != null ? BitmapUtils.m8435b(m3164g, DisplayUtils.getWidth(), DisplayUtils.getHeight()) : null);
+            String getCurrentArtistBitmapPath = Cache.getInstance().getCurrentArtistBitmapPath();
+            this.mSongImageView.setImageBitmap(getCurrentArtistBitmapPath != null ? BitmapUtils.decodeSampledBitmap(getCurrentArtistBitmapPath, DisplayUtils.getWidth(), DisplayUtils.getHeight()) : null);
         }
     }
 

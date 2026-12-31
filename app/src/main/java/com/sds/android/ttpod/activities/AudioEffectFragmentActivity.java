@@ -153,7 +153,7 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
             } else if (i == 2) {
                 //AudioEffectStatistic.m5259m();
             }
-            //SUserUtils.m4956a(SLIST.get(i).m5275a(), SLIST.get(i).m5274b());
+            //SUserUtils.m4956a(SLIST.get(i).getAction(), SLIST.get(i).getPage());
         }
     }
 

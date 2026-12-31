@@ -45,11 +45,11 @@ public final class SkinModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        String m3038V = Preferences.m3038V();
-        if (StringUtils.isEmpty(m3038V)) {
-            m3038V = Preferences.getFirstSkinItemPath();
+        String getSkinPath = Preferences.getSkinPath();
+        if (StringUtils.isEmpty(getSkinPath)) {
+            getSkinPath = Preferences.getFirstSkinItemPath();
         }
-        this.f6680b = m3038V;
+        this.f6680b = getSkinPath;
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -90,11 +90,11 @@ public final class SkinModule extends BaseModule {
     }
 
     public void setSkin(String str, Integer num) {
-        setSkinProtocolPath(SkinUtils.m4646a(str, num.intValue()));
-        Cache.getInstance().m3153l();
-        ThemeManager.m3261b();
-        CommandCenter.getInstance().m4604a(new Command(CommandID.SKIN_CHANGED, new Object[0]), ModuleID.SKIN);
-        CommandCenter.getInstance().m4604a(new Command(CommandID.APP_THEME_CHANGED, new Object[0]), ModuleID.THEME);
+        setSkinProtocolPath(SkinUtils.buildSkinProtocolPath(str, num.intValue()));
+        Cache.getInstance().removeSkinCache();
+        ThemeManager.releaseThemeData();
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SKIN_CHANGED, new Object[0]), ModuleID.SKIN);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.APP_THEME_CHANGED, new Object[0]), ModuleID.THEME);
     }
 
     public String getSkinProtocolPath() {
@@ -102,27 +102,27 @@ public final class SkinModule extends BaseModule {
     }
 
     public void setSkinProtocolPath(String str) {
-        DebugUtils.m8426a(str, "SKinProtocolPath");
+        DebugUtils.assertNotNull(str, "SKinProtocolPath");
         this.f6680b = str;
-        Preferences.m2876h(str);
+        Preferences.setSkinPath(str);
     }
 
     public Boolean deleteSkin(String str, Integer num) {
         boolean z = false;
         switch (num.intValue()) {
             case 0:
-                z = m3542a(str);
-                String str2 = TTPodConfig.getCacheTmpPath() + File.separator + SecurityUtils.MD5Hex.stringToMD5Hex(SkinUtils.m4646a(str, num.intValue()));
+                z = deleteSkinFile(str);
+                String str2 = TTPodConfig.getCacheTmpPath() + File.separator + SecurityUtils.MD5Hex.stringToMD5Hex(SkinUtils.buildSkinProtocolPath(str, num.intValue()));
                 if (FileUtils.exists(str2)) {
                     new File(str2).delete();
                     break;
                 }
                 break;
             case 2:
-                z = m3541b(str);
+                z = uninstallSkinPackage(str);
                 break;
             case 3:
-                z = m3540c(str);
+                z = isSkinInstalled(str);
                 break;
         }
         return Boolean.valueOf(z);
@@ -145,45 +145,45 @@ public final class SkinModule extends BaseModule {
     }
 
     public void updateRecommendSkinList() {
-        SkinAPI.m8830a().m8544a(new RequestCallback<SkinListCheckResult>() { // from class: com.sds.android.ttpod.framework.modules.skin.o.1
+        SkinAPI.checkRecommendSkinTimestamp().executeAsync(new RequestCallback<SkinListCheckResult>() { // from class: com.sds.android.ttpod.framework.modules.skin.o.1
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(SkinListCheckResult skinListCheckResult) {
                 Long data = skinListCheckResult.getData();
-                String m4645a = SkinUtils.m4645a(TTPodConfig.getSkinPath(), "list_");
-                if (SkinModule.this.m3543a(data, m4645a)) {
-                    SkinModule.this.f6679a.execute((Runnable) new OnlineListDownloader(data, "http://api.skin.ttpod.com/skin/recommend_skin/list_", m4645a, CommandID.FINISH_UPDATE_RECOMMEND_SKIN_LIST));
+                String findSkinFile = SkinUtils.findSkinFile(TTPodConfig.getSkinPath(), "list_");
+                if (SkinModule.this.isSkinDownloaded(data, findSkinFile)) {
+                    SkinModule.this.f6679a.execute((Runnable) new OnlineListDownloader(data, "http://api.skin.ttpod.com/skin/recommend_skin/list_", findSkinFile, CommandID.FINISH_UPDATE_RECOMMEND_SKIN_LIST));
                 } else {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.FINISH_UPDATE_RECOMMEND_SKIN_LIST, false), ModuleID.SKIN);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.FINISH_UPDATE_RECOMMEND_SKIN_LIST, false), ModuleID.SKIN);
                 }
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(SkinListCheckResult skinListCheckResult) {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.FINISH_UPDATE_RECOMMEND_SKIN_LIST, false), ModuleID.SKIN);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.FINISH_UPDATE_RECOMMEND_SKIN_LIST, false), ModuleID.SKIN);
             }
         });
     }
 
     public void updateSkinRankList() {
-        SkinAPI.m8828b().m8544a(new RequestCallback<SkinListCheckResult>() { // from class: com.sds.android.ttpod.framework.modules.skin.o.2
+        SkinAPI.checkHotSkinTimestamp().executeAsync(new RequestCallback<SkinListCheckResult>() { // from class: com.sds.android.ttpod.framework.modules.skin.o.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(SkinListCheckResult skinListCheckResult) {
                 Long data = skinListCheckResult.getData();
-                String m4645a = SkinUtils.m4645a(TTPodConfig.getSkinPath(), "rank_");
-                if (SkinModule.this.m3543a(data, m4645a)) {
-                    SkinModule.this.f6679a.execute((Runnable) new OnlineSkinRankListDownloader(data, "http://api.skin.ttpod.com/skin/hot_skin/list_", m4645a, CommandID.FINISH_UPDATE_SKIN_RANK_LIST));
+                String findSkinFile = SkinUtils.findSkinFile(TTPodConfig.getSkinPath(), "rank_");
+                if (SkinModule.this.isSkinDownloaded(data, findSkinFile)) {
+                    SkinModule.this.f6679a.execute((Runnable) new OnlineSkinRankListDownloader(data, "http://api.skin.ttpod.com/skin/hot_skin/list_", findSkinFile, CommandID.FINISH_UPDATE_SKIN_RANK_LIST));
                 } else {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.FINISH_UPDATE_SKIN_RANK_LIST, false), ModuleID.SKIN);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.FINISH_UPDATE_SKIN_RANK_LIST, false), ModuleID.SKIN);
                 }
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(SkinListCheckResult skinListCheckResult) {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.FINISH_UPDATE_SKIN_RANK_LIST, false), ModuleID.SKIN);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.FINISH_UPDATE_SKIN_RANK_LIST, false), ModuleID.SKIN);
             }
         });
     }
@@ -197,23 +197,23 @@ public final class SkinModule extends BaseModule {
     }
 
     public void updateRecommendBackgroundList() {
-        SkinAPI.m8826c().m8544a(new RequestCallback<BackgroundCheckResult>() { // from class: com.sds.android.ttpod.framework.modules.skin.o.3
+        SkinAPI.checkRecommendBackgroundTimestamp().executeAsync(new RequestCallback<BackgroundCheckResult>() { // from class: com.sds.android.ttpod.framework.modules.skin.o.3
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(BackgroundCheckResult backgroundCheckResult) {
                 Long data = backgroundCheckResult.getData();
-                String m4645a = SkinUtils.m4645a(TTPodConfig.getBkgs(), "list_");
-                if (SkinModule.this.m3543a(data, m4645a)) {
-                    SkinModule.this.f6679a.execute((Runnable) new OnlineBackgroundListDownloader(data, "http://api.skin.ttpod.com/skin/recommend_background/list_", m4645a, CommandID.FINISH_UPDATE_RECOMMEND_BACKGROUND_LIST));
+                String findSkinFile = SkinUtils.findSkinFile(TTPodConfig.getBkgs(), "list_");
+                if (SkinModule.this.isSkinDownloaded(data, findSkinFile)) {
+                    SkinModule.this.f6679a.execute((Runnable) new OnlineBackgroundListDownloader(data, "http://api.skin.ttpod.com/skin/recommend_background/list_", findSkinFile, CommandID.FINISH_UPDATE_RECOMMEND_BACKGROUND_LIST));
                 } else {
-                    CommandCenter.getInstance().m4595b(new Command(CommandID.FINISH_UPDATE_RECOMMEND_BACKGROUND_LIST, false), ModuleID.SKIN);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.FINISH_UPDATE_RECOMMEND_BACKGROUND_LIST, false), ModuleID.SKIN);
                 }
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(BackgroundCheckResult backgroundCheckResult) {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.FINISH_UPDATE_RECOMMEND_BACKGROUND_LIST, false), ModuleID.SKIN);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.FINISH_UPDATE_RECOMMEND_BACKGROUND_LIST, false), ModuleID.SKIN);
             }
         });
     }
@@ -227,12 +227,12 @@ public final class SkinModule extends BaseModule {
     }
 
     /* renamed from: a */
-    private boolean m3542a(String str) {
+    private boolean deleteSkinFile(String str) {
         return new File(str).delete();
     }
 
     /* renamed from: b */
-    private boolean m3541b(String str) {
+    private boolean uninstallSkinPackage(String str) {
         Intent intent = new Intent("android.intent.action.DELETE", Uri.fromParts("package", str, null));
         intent.addFlags(268435456);
         sContext.startActivity(intent);
@@ -240,13 +240,13 @@ public final class SkinModule extends BaseModule {
     }
 
     /* renamed from: c */
-    private boolean m3540c(String str) {
+    private boolean isSkinInstalled(String str) {
         return false;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public boolean m3543a(Long l, String str) {
+    public boolean isSkinDownloaded(Long l, String str) {
         String m8401k = FileUtils.getFilenameWithoutExtension(str);
         if (TextUtils.isEmpty(m8401k)) {
             return true;
@@ -276,7 +276,7 @@ public final class SkinModule extends BaseModule {
         this.f6679a.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.skin.o.4
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.REQUEST_PAGED_SKIN_LIST_FINISHED, SkinAPI.m8829a(num.intValue(), num2.intValue(), num3.intValue()).execute()), ModuleID.SKIN);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.REQUEST_PAGED_SKIN_LIST_FINISHED, SkinAPI.getSkinList(num.intValue(), num2.intValue(), num3.intValue()).execute()), ModuleID.SKIN);
             }
         });
     }
@@ -289,12 +289,12 @@ public final class SkinModule extends BaseModule {
         this.f6679a.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.skin.o.5
             @Override // java.lang.Runnable
             public void run() {
-                CommandCenter.getInstance().m4595b(new Command(CommandID.REQUEST_PAGED_BKG_LIST_FINISHED, SkinAPI.m8827b(num.intValue(), num2.intValue(), num3.intValue()).execute()), ModuleID.SKIN);
+                CommandCenter.getInstance().executeOnModule(new Command(CommandID.REQUEST_PAGED_BKG_LIST_FINISHED, SkinAPI.getTopitSkinList(num.intValue(), num2.intValue(), num3.intValue()).execute()), ModuleID.SKIN);
             }
         });
     }
 
     public void notifyPlayingPanelOnShow() {
-        CommandCenter.getInstance().m4604a(new Command(CommandID.ON_PLAYING_PANEL_SHOW, new Object[0]), ModuleID.SKIN);
+        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ON_PLAYING_PANEL_SHOW, new Object[0]), ModuleID.SKIN);
     }
 }

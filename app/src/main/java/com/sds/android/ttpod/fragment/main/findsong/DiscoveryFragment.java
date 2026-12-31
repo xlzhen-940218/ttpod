@@ -116,7 +116,7 @@ public class DiscoveryFragment extends RecommendPostListFragment {
             String nickName = post.getUser().getNickName();
             String tweet = post.getTweet();
             int type = post.getType();
-            RecommendPost recommendPost = new RecommendPost(Long.valueOf(post.getId()).longValue(), 0, tweet, "", nickName, post.getSongListName(), tweet, PostUtils.m4023d(post), type);
+            RecommendPost recommendPost = new RecommendPost(Long.valueOf(post.getId()).longValue(), 0, tweet, "", nickName, post.getSongListName(), tweet, PostUtils.getPostCoverUrl(post), type);
             recommendPost.setTime(post.getCreateTimeInSecond());
             recommendPost.setMediaItem(post.getMediaItem());
             recommendPost.setSongList(post.getSongList());

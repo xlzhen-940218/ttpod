@@ -67,7 +67,7 @@ public class AudioEffectParam implements Parcelable, Serializable {
     @SerializedName(value = "equalizer")
 
     /* renamed from: h */
-    private String f5822h = new TTEqualizer.Settings(EqualizerPreset.m4334b(), (short) 10, EqualizerPreset.m4333b(EqualizerPreset.m4334b())).toString();
+    private String f5822h = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName())).toString();
     @SerializedName(value = "isedit")
 
     /* renamed from: i */
@@ -86,107 +86,107 @@ public class AudioEffectParam implements Parcelable, Serializable {
     private int f5826l = 0;
 
     /* renamed from: a */
-    public void m4441a(String str) {
+    public void setDevice(String str) {
         this.f5824j = str;
     }
 
     /* renamed from: a */
-    public void m4446a(int i) {
+    public void setOutput(int i) {
         this.f5825k = i;
     }
 
     /* renamed from: b */
-    public void m4438b(int i) {
+    public void setBass(int i) {
         this.f5816b = i;
     }
 
     /* renamed from: c */
-    public void m4432c(int i) {
+    public void setTreble(int i) {
         this.f5817c = i;
     }
 
     /* renamed from: d */
-    public void m4428d(int i) {
+    public void setVirtualizer(int i) {
         this.f5818d = i;
     }
 
     /* renamed from: e */
-    public void m4425e(int i) {
+    public void setReverb(int i) {
         this.f5819e = i;
     }
 
     /* renamed from: a */
-    public void m4447a(float f) {
+    public void setChannelBalance(float f) {
         this.f5820f = f;
     }
 
     /* renamed from: a */
-    public void m4440a(boolean z) {
+    public void setBoostLimit(boolean z) {
         this.f5821g = z;
     }
 
     /* renamed from: b */
-    public void m4435b(String str) {
+    public void setEqualizerText(String str) {
         this.f5822h = str;
     }
 
     /* renamed from: a */
-    public int m4448a() {
+    public int getBass() {
         return this.f5816b;
     }
 
     /* renamed from: b */
-    public int m4439b() {
+    public int getTreble() {
         return this.f5817c;
     }
 
     /* renamed from: c */
-    public int m4433c() {
+    public int getVirtualizer() {
         return this.f5818d;
     }
 
     /* renamed from: d */
-    public int m4429d() {
+    public int getReverb() {
         return this.f5819e;
     }
 
     /* renamed from: e */
-    public float m4426e() {
+    public float getChannelBalance() {
         return this.f5820f;
     }
 
     /* renamed from: f */
-    public boolean m4423f() {
+    public boolean isBoostLimit() {
         return this.f5821g;
     }
 
     /* renamed from: g */
-    public String m4421g() {
+    public String getEqualizerText() {
         return this.f5822h;
     }
 
     /* renamed from: b */
-    public void m4434b(boolean z) {
+    public void setIsCloudEffect(boolean z) {
         this.f5823i = z;
     }
 
     /* renamed from: f */
-    public void m4422f(int i) {
+    public void setStyle(int i) {
         this.f5826l = i;
     }
 
     /* renamed from: h */
-    public int m4420h() {
+    public int getStyle() {
         return this.f5826l;
     }
 
     /* renamed from: i */
-    public String m4419i() {
+    public String getEffectId() {
         return this.f5815a;
     }
 
     /* renamed from: c */
-    public void m4430c(String str) {
+    public void setEffectId(String str) {
         this.f5815a = str;
     }
 

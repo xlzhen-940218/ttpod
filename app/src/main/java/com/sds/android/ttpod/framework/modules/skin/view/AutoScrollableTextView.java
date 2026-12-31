@@ -62,7 +62,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
         this.spanMaps = new ArrayList<>();
         this.spanHashCodeLengthArray = new SparseIntArray();
         this.formatDataArray = new SparseArrayCompat<>();
-        m3492a(context, attributeSet);
+        initAttrs(context, attributeSet);
     }
 
     public AutoScrollableTextView(Context context, AttributeSet attributeSet, int i) {
@@ -74,18 +74,18 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
         this.spanMaps = new ArrayList<>();
         this.spanHashCodeLengthArray = new SparseIntArray();
         this.formatDataArray = new SparseArrayCompat<>();
-        m3492a(context, attributeSet);
+        initAttrs(context, attributeSet);
     }
 
     /* renamed from: a */
-    private void m3492a(Context context, AttributeSet attributeSet) {
+    private void initAttrs(Context context, AttributeSet attributeSet) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.AutoScrollableTextView);
         this.autoScrollEnable = obtainStyledAttributes.getBoolean(R.styleable.AutoScrollableTextView_autoScrollEnable, this.autoScrollEnable);
         obtainStyledAttributes.recycle();
     }
 
     /* renamed from: a */
-    public void m3490a(CharSequence... charSequenceArr) {
+    public void setScrollTexts(CharSequence... charSequenceArr) {
         if (charSequenceArr != null && charSequenceArr.length != 0) {
             int i = 0;
             while (i < charSequenceArr.length - 1) {
@@ -114,7 +114,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
     }
 
     /* renamed from: a */
-    public boolean m3491a(String str) {
+    public boolean hasTextKey(String str) {
         return this.f6726d.containsKey(str);
     }
 
@@ -184,13 +184,13 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
                     i2 = i3;
                 }
             }
-            m3493a();
+            updateScrollText();
             setText(this.spannableStringBuilder);
         }
     }
 
     /* renamed from: a */
-    private void m3493a() {
+    private void updateScrollText() {
         Object obj;
         this.spannableStringBuilder.clearSpans();
         SparseIntArray sparseIntArray = new SparseIntArray();

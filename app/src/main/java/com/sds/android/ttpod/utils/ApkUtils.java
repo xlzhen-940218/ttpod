@@ -10,7 +10,7 @@ import java.io.File;
 /* loaded from: classes.dex */
 public final class ApkUtils {
     /* renamed from: a */
-    public static boolean m8311a(Context context, String str) {
+    public static boolean installApk(Context context, String str) {
         if (FileUtils.isFile(str)) {
             Intent intent = new Intent("android.intent.action.VIEW");
             intent.addFlags(268435456);

@@ -68,9 +68,9 @@ public abstract class BaseStarCategoryFragment extends BaseFragment implements A
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
-        if (m8266a > -1) {
-            StarCategory item = this.mAdapter.getItem(m8266a);
+        int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
+        if (getDataPosition > -1) {
+            StarCategory item = this.mAdapter.getItem(getDataPosition);
             Bundle bundle = new Bundle();
             bundle.putInt("category_type", loadCategoryType());
             bundle.putInt("category_id", item.getId());

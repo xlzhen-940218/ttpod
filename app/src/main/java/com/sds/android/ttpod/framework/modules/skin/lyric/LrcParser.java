@@ -22,7 +22,7 @@ public class LrcParser extends LyricParser {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.LyricParser
     /* renamed from: a */
-    protected void mo3649a(Lyric lyric, String lyricLine) {
+    protected void parseLine(Lyric lyric, String lyricLine) {
         LrcLyric lrcLyric = (LrcLyric) lyric;
         int i = 0;
         ArrayList<Long> arrayList = new ArrayList<>();
@@ -32,26 +32,26 @@ public class LrcParser extends LyricParser {
             if (!arrayList.isEmpty()) {
                 String trim = lyricLine.substring(i, matcher.start()).trim();
                 if (trim.length() > 0) {
-                    m3681a(lrcLineList, arrayList, trim);
+                    addLrcSentences(lrcLineList, arrayList, trim);
                     arrayList.clear();
                 }
             }
             String group = matcher.group(1);
-            if (!m3682a(lrcLyric.getLyricInfo(), group)) {
-                long m3746a = DateTimeUtils.m3746a(group);
-                if (m3746a != Long.MIN_VALUE) {
-                    arrayList.add(Long.valueOf(m3746a));
+            if (!parseTagHeader(lrcLyric.getLyricInfo(), group)) {
+                long parseDateTimeMillis = DateTimeUtils.parseDateTimeMillis(group);
+                if (parseDateTimeMillis != Long.MIN_VALUE) {
+                    arrayList.add(Long.valueOf(parseDateTimeMillis));
                 }
             }
             i = matcher.end();
         }
         if (!arrayList.isEmpty()) {
-            m3681a(lrcLineList, arrayList, lyricLine.substring(i).trim());
+            addLrcSentences(lrcLineList, arrayList, lyricLine.substring(i).trim());
         }
     }
 
     /* renamed from: a */
-    private boolean m3682a(LyricInfo lyricInfo, String str) {
+    private boolean parseTagHeader(LyricInfo lyricInfo, String str) {
         int indexOf = str.indexOf(":");
         if (indexOf <= 0) {
             return true;
@@ -94,15 +94,15 @@ public class LrcParser extends LyricParser {
     }
 
     /* renamed from: a */
-    private void m3681a(ArrayList<LrcSentence> arrayList, ArrayList<Long> arrayList2, String str) {
+    private void addLrcSentences(ArrayList<LrcSentence> arrayList, ArrayList<Long> arrayList2, String str) {
         Iterator<Long> it = arrayList2.iterator();
         while (it.hasNext()) {
-            arrayList.add(mo3623a(it.next().longValue(), str));
+            arrayList.add(createSentence(it.next().longValue(), str));
         }
     }
 
     /* renamed from: a */
-    protected LrcSentence mo3623a(long j, String str) {
+    protected LrcSentence createSentence(long j, String str) {
         LrcSentence lrcSentence = new LrcSentence();
         lrcSentence.setStartTime(j);
         lrcSentence.setLrcText(str);
@@ -111,8 +111,8 @@ public class LrcParser extends LyricParser {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p132d.LyricParser
     /* renamed from: a */
-    protected void mo3650a(Lyric lyric) {
-        long mo3622a;
+    protected void finishParse(Lyric lyric) {
+        long computeSentenceDuration;
         LrcLyric lrcLyric = (LrcLyric) lyric;
         ArrayList<LrcSentence> mo3667h = lrcLyric.getLrcLineList();
         int size = mo3667h.size() - 1;
@@ -121,17 +121,17 @@ public class LrcParser extends LyricParser {
             LrcSentence lrcSentence = mo3667h.get(i);
             long m3676d = lrcSentence.getTimeStamp();
             if (i < size) {
-                mo3622a = mo3667h.get(i + 1).getTimeStamp() - m3676d;
+                computeSentenceDuration = mo3667h.get(i + 1).getTimeStamp() - m3676d;
             } else {
-                mo3622a = mo3622a(lrcSentence, lyric.getLrcLastTime());
+                computeSentenceDuration = computeSentenceDuration(lrcSentence, lyric.getLrcLastTime());
             }
-            lrcSentence.setDuration(mo3622a > 0 ? (int) mo3622a : 1);
+            lrcSentence.setDuration(computeSentenceDuration > 0 ? (int) computeSentenceDuration : 1);
             lrcSentence.setLyricInfo(mo3668g);
         }
     }
 
     /* renamed from: a */
-    protected long mo3622a(LrcSentence lrcSentence, long j) {
+    protected long computeSentenceDuration(LrcSentence lrcSentence, long j) {
         long m3676d = lrcSentence.getTimeStamp();
         if (m3676d > j) {
             return 5000L;

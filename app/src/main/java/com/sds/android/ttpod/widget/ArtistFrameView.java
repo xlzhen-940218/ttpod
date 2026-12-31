@@ -41,10 +41,10 @@ public class ArtistFrameView extends RelativeLayout {
 
     /* renamed from: a */
     public void m1904a() {
-        ThemeFramework.AbstractC2016e m3258b = ThemeManager.m3258b(ThemeElement.PLAY_BAR_ARTIST);
-        ThemeUtils.m8179a(this.f7475a, m3258b);
+        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.PLAY_BAR_ARTIST);
+        ThemeUtils.applyThemePadding(this.f7475a, m3258b);
         this.f7477c = m3258b != null ? m3258b.getCornerRadius() : 0;
-        ThemeUtils.m8180a(this.f7476b, ThemeManager.m3265a(ThemeElement.PLAY_BAR_ARTIS_MASK_IMAGE));
+        ThemeUtils.setBackground(this.f7476b, ThemeManager.getDrawable(ThemeElement.PLAY_BAR_ARTIS_MASK_IMAGE));
     }
 
     public int getCornerRadius() {

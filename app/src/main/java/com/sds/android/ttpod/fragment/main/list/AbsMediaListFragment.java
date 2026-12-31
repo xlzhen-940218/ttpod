@@ -93,7 +93,7 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
             LogUtils.debug(TAG, "onCreate lookStatisticId groupid=%s", this.mGroupID);
         }
         this.mMediaListAdapter = new MediaListAdapter();
-        this.mPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).m2463m();
+        this.mPlayStatus = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -158,20 +158,20 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
         this.mListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.2
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view2, int i, long j) {
-                int m8266a;
-                if (AbsMediaListFragment.this.mMediaListAdapter != null && AbsMediaListFragment.this.mListView != null && (m8266a = ListViewUtils.m8266a(AbsMediaListFragment.this.mListView.getHeaderViewsCount(), i, AbsMediaListFragment.this.mMediaListAdapter.getCount())) > -1) {
-                    //OnlineMediaStatistic.m5053a(m8266a + 1);
-                    AbsMediaListFragment.this.onMediaItemClicked(AbsMediaListFragment.this.mMediaItemList.get(m8266a), m8266a);
+                int getDataPosition;
+                if (AbsMediaListFragment.this.mMediaListAdapter != null && AbsMediaListFragment.this.mListView != null && (getDataPosition = ListViewUtils.getDataPosition(AbsMediaListFragment.this.mListView.getHeaderViewsCount(), i, AbsMediaListFragment.this.mMediaListAdapter.getCount())) > -1) {
+                    //OnlineMediaStatistic.m5053a(getDataPosition + 1);
+                    AbsMediaListFragment.this.onMediaItemClicked(AbsMediaListFragment.this.mMediaItemList.get(getDataPosition), getDataPosition);
                 }
             }
         });
         this.mListView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.3
             @Override // android.widget.AdapterView.OnItemLongClickListener
             public boolean onItemLongClick(AdapterView<?> adapterView, View view2, int i, long j) {
-                int m8266a = ListViewUtils.m8266a(AbsMediaListFragment.this.mListView.getHeaderViewsCount(), i, AbsMediaListFragment.this.mMediaListAdapter.getCount());
-                if (m8266a > -1) {
-                    //OnlineMediaStatistic.m5053a(m8266a + 1);
-                    AbsMediaListFragment.this.onMediaItemLongClicked(AbsMediaListFragment.this.mMediaItemList.get(m8266a));
+                int getDataPosition = ListViewUtils.getDataPosition(AbsMediaListFragment.this.mListView.getHeaderViewsCount(), i, AbsMediaListFragment.this.mMediaListAdapter.getCount());
+                if (getDataPosition > -1) {
+                    //OnlineMediaStatistic.m5053a(getDataPosition + 1);
+                    AbsMediaListFragment.this.onMediaItemLongClicked(AbsMediaListFragment.this.mMediaItemList.get(getDataPosition));
                     return true;
                 }
                 return true;
@@ -202,13 +202,13 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
     public void onMediaItemLongClicked(MediaItem mediaItem) {
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         this.mStateView.onThemeLoaded();
         this.mAZSideBar.onThemeLoaded();
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.mListFooterView, ThemeElement.SUB_BAR_TEXT);
-        ThemeManager.m3269a(this.mListFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mListFooterView, ThemeElement.SUB_BAR_TEXT);
+        ThemeManager.applyTheme(this.mListFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         refreshListViewTheme();
     }
 
@@ -276,7 +276,7 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
         if (this.mMediaItemList != null) {
             if (!(this.mMediaItemList instanceof AsyncLoadMediaItemList) || ((AsyncLoadMediaItemList) this.mMediaItemList).isLoadFinished()) {
                 for (MediaItem mediaItem : this.mMediaItemList) {
-                    mediaItem.setFav(MediaItemUtils.m4715a(mediaItem));
+                    mediaItem.setFav(MediaItemUtils.isFavorite(mediaItem));
                 }
             }
         }
@@ -453,7 +453,7 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void updateAZKeys(List<String> list) {
-        DebugUtils.m8426a((Object) list, "AZKeys");
+        DebugUtils.assertNotNull((Object) list, "AZKeys");
         if (isViewAccessAble()) {
             LogUtils.debug(TAG, "lookLoadData updateAZKeys groupId=%s", this.mGroupID);
             this.mAZSideBar.setAZKeys(list);

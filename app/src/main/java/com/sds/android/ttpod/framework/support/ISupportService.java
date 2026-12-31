@@ -16,101 +16,101 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public interface ISupportService extends IInterface {
     /* renamed from: a */
-    List<DownloadTaskInfo> mo2385a(int[] iArr) throws RemoteException;
+    List<DownloadTaskInfo> getDownloadTaskListByTypes(int[] iArr) throws RemoteException;
 
     /* renamed from: a */
-    void mo2395a() throws RemoteException;
+    void stopPlay() throws RemoteException;
 
     /* renamed from: a */
-    void mo2394a(int i) throws RemoteException;
+    void seekTo(int i) throws RemoteException;
 
     /* renamed from: a */
-    void mo2393a(long j) throws RemoteException;
+    void setNetworkTraffic(long j) throws RemoteException;
 
     /* renamed from: a */
 
     /* renamed from: a */
-    void mo2391a(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
+    void addDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
 
     /* renamed from: a */
-    void mo2390a(String str) throws RemoteException;
+    void pauseDownloadGroup(String str) throws RemoteException;
 
     /* renamed from: a */
-    void mo2389a(String str, int i, int i2, String str2, String str3, boolean z) throws RemoteException;
+    void bindProxyServer(String str, int i, int i2, String str2, String str3, boolean z) throws RemoteException;
 
     /* renamed from: a */
-    void mo2388a(String str, boolean z) throws RemoteException;
+    void applyAudioEffectItem(String str, boolean z) throws RemoteException;
 
     /* renamed from: a */
-    void mo2387a(Map map) throws RemoteException;
+    void setOnlineMediaOrigin(Map map) throws RemoteException;
 
     /* renamed from: a */
-    void mo2386a(boolean z) throws RemoteException;
+    void setAudioEffectEnabled(boolean z) throws RemoteException;
 
     /* renamed from: a */
-    boolean mo2384a(int[] iArr, int i) throws RemoteException;
+    boolean getCurrentFreq(int[] iArr, int i) throws RemoteException;
 
     /* renamed from: b */
-    int mo2383b() throws RemoteException;
+    int getPlayStatusOrdinal() throws RemoteException;
 
     /* renamed from: b */
-    DownloadTaskInfo mo2381b(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
+    DownloadTaskInfo cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
 
     /* renamed from: b */
-    void mo2382b(long j) throws RemoteException;
+    void startSleepMode(long j) throws RemoteException;
 
     /* renamed from: b */
-    void mo2380b(String str) throws RemoteException;
+    void resumeDownloadGroup(String str) throws RemoteException;
 
     /* renamed from: b */
-    boolean mo2379b(int[] iArr, int i) throws RemoteException;
+    boolean getCurrentWave(int[] iArr, int i) throws RemoteException;
 
     /* renamed from: c */
-    int mo2378c() throws RemoteException;
+    int getPlayPosition() throws RemoteException;
 
     /* renamed from: c */
-    DownloadTaskInfo mo2377c(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
+    DownloadTaskInfo removeDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
 
     /* renamed from: d */
-    float mo2376d() throws RemoteException;
+    float getBufferPercent() throws RemoteException;
 
     /* renamed from: d */
-    int mo2375d(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
+    int getDownloadTaskProgress(DownloadTaskInfo downloadTaskInfo) throws RemoteException;
 
     /* renamed from: e */
-    int mo2374e() throws RemoteException;
+    int getCurrentIndex() throws RemoteException;
 
     /* renamed from: f */
-    MediaItem mo2373f() throws RemoteException;
+    MediaItem getCurrentMediaItem() throws RemoteException;
 
     /* renamed from: g */
-    void mo2372g() throws RemoteException;
+    void loadAudioEffect() throws RemoteException;
 
     /* renamed from: h */
-    void mo2371h() throws RemoteException;
+    void reloadAudioEffect() throws RemoteException;
 
     /* renamed from: i */
-    String mo2370i() throws RemoteException;
+    String getEqualizerName() throws RemoteException;
 
     /* renamed from: j */
-    String mo2369j() throws RemoteException;
+    String getAudioEffectParamJson() throws RemoteException;
 
     /* renamed from: k */
-    long mo2368k() throws RemoteException;
+    long getNetworkTraffic() throws RemoteException;
 
     /* renamed from: l */
-    void mo2367l() throws RemoteException;
+    void stopSleepMode() throws RemoteException;
 
     /* compiled from: ISupportService.java */
     /* renamed from: com.sds.android.ttpod.framework.support.b$a */
     /* loaded from: classes.dex */
-    public static abstract class AbstractBinderC2061a extends Binder implements ISupportService {
-        public AbstractBinderC2061a() {
+    public static abstract class Stub extends Binder implements ISupportService {
+        public Stub() {
             attachInterface(this, "com.sds.android.ttpod.framework.support.ISupportService");
         }
 
         /* renamed from: a */
-        public static ISupportService m2509a(IBinder iBinder) {
+        public static ISupportService asInterface(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
@@ -118,7 +118,7 @@ public interface ISupportService extends IInterface {
             if (queryLocalInterface != null && (queryLocalInterface instanceof ISupportService)) {
                 return (ISupportService) queryLocalInterface;
             }
-            return new C2062a(iBinder);
+            return new Proxy(iBinder);
         }
 
         @Override // android.os.IInterface
@@ -131,35 +131,35 @@ public interface ISupportService extends IInterface {
             switch (i) {
                 case 1:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2395a();
+                    stopPlay();
                     parcel2.writeNoException();
                     return true;
                 case 2:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    int b = mo2383b();
+                    int b = getPlayStatusOrdinal();
                     parcel2.writeNoException();
                     parcel2.writeInt(b);
                     return true;
                 case 3:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    int c = mo2378c();
+                    int c = getPlayPosition();
                     parcel2.writeNoException();
                     parcel2.writeInt(c);
                     return true;
                 case 4:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2394a(parcel.readInt());
+                    seekTo(parcel.readInt());
                     parcel2.writeNoException();
                     return true;
                 case 5:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    float d = mo2376d();
+                    float d = getBufferPercent();
                     parcel2.writeNoException();
                     parcel2.writeFloat(d);
                     return true;
                 case 6:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    int e = mo2374e();
+                    int e = getCurrentIndex();
                     parcel2.writeNoException();
                     parcel2.writeInt(e);
                     return true;
@@ -167,7 +167,7 @@ public interface ISupportService extends IInterface {
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
                     int readInt = parcel.readInt();
                     int[] iArr = readInt >= 0 ? new int[readInt] : null;
-                    boolean a = mo2384a(iArr, parcel.readInt());
+                    boolean a = getCurrentFreq(iArr, parcel.readInt());
                     parcel2.writeNoException();
                     parcel2.writeInt(a ? 1 : 0);
                     parcel2.writeIntArray(iArr);
@@ -176,14 +176,14 @@ public interface ISupportService extends IInterface {
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
                     int readInt2 = parcel.readInt();
                     int[] iArr2 = readInt2 >= 0 ? new int[readInt2] : null;
-                    boolean b2 = mo2379b(iArr2, parcel.readInt());
+                    boolean b2 = getCurrentWave(iArr2, parcel.readInt());
                     parcel2.writeNoException();
                     parcel2.writeInt(b2 ? 1 : 0);
                     parcel2.writeIntArray(iArr2);
                     return true;
                 case 9:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    MediaItem f = mo2373f();
+                    MediaItem f = getCurrentMediaItem();
                     parcel2.writeNoException();
                     if (f != null) {
                         parcel2.writeInt(1);
@@ -194,28 +194,28 @@ public interface ISupportService extends IInterface {
                     return true;
                 case 10:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2372g();
+                    loadAudioEffect();
                     parcel2.writeNoException();
                     return true;
                 case 11:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2371h();
+                    reloadAudioEffect();
                     parcel2.writeNoException();
                     return true;
                 case 12:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2388a(parcel.readString(), parcel.readInt() != 0);
+                    applyAudioEffectItem(parcel.readString(), parcel.readInt() != 0);
                     parcel2.writeNoException();
                     return true;
                 case 13:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    String i3 = mo2370i();
+                    String i3 = getEqualizerName();
                     parcel2.writeNoException();
                     parcel2.writeString(i3);
                     return true;
                 case 14:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    String j = mo2369j();
+                    String j = getAudioEffectParamJson();
                     parcel2.writeNoException();
                     parcel2.writeString(j);
                     return true;
@@ -226,22 +226,22 @@ public interface ISupportService extends IInterface {
                     return true;
                 case 16:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2387a(parcel.readHashMap(getClass().getClassLoader()));
+                    setOnlineMediaOrigin(parcel.readHashMap(getClass().getClassLoader()));
                     parcel2.writeNoException();
                     return true;
                 case 17:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2386a(parcel.readInt() != 0);
+                    setAudioEffectEnabled(parcel.readInt() != 0);
                     parcel2.writeNoException();
                     return true;
                 case 18:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2391a(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
+                    addDownloadTask(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
                     parcel2.writeNoException();
                     return true;
                 case 19:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    DownloadTaskInfo b3 = mo2381b(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
+                    DownloadTaskInfo b3 = cancelDownloadTask(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
                     parcel2.writeNoException();
                     if (b3 != null) {
                         parcel2.writeInt(1);
@@ -252,7 +252,7 @@ public interface ISupportService extends IInterface {
                     return true;
                 case 20:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    DownloadTaskInfo c2 = mo2377c(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
+                    DownloadTaskInfo c2 = removeDownloadTask(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
                     parcel2.writeNoException();
                     if (c2 != null) {
                         parcel2.writeInt(1);
@@ -263,50 +263,50 @@ public interface ISupportService extends IInterface {
                     return true;
                 case 21:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2390a(parcel.readString());
+                    pauseDownloadGroup(parcel.readString());
                     parcel2.writeNoException();
                     return true;
                 case 22:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2380b(parcel.readString());
+                    resumeDownloadGroup(parcel.readString());
                     parcel2.writeNoException();
                     return true;
                 case 23:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    int d2 = mo2375d(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
+                    int d2 = getDownloadTaskProgress(parcel.readInt() != 0 ? DownloadTaskInfo.CREATOR.createFromParcel(parcel) : null);
                     parcel2.writeNoException();
                     parcel2.writeInt(d2);
                     return true;
                 case 24:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2389a(parcel.readString(), parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readInt() != 0);
+                    bindProxyServer(parcel.readString(), parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readInt() != 0);
                     parcel2.writeNoException();
                     return true;
                 case 25:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    long k = mo2368k();
+                    long k = getNetworkTraffic();
                     parcel2.writeNoException();
                     parcel2.writeLong(k);
                     return true;
                 case 26:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2393a(parcel.readLong());
+                    setNetworkTraffic(parcel.readLong());
                     parcel2.writeNoException();
                     return true;
                 case 27:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    List<DownloadTaskInfo> a2 = mo2385a(parcel.createIntArray());
+                    List<DownloadTaskInfo> a2 = getDownloadTaskListByTypes(parcel.createIntArray());
                     parcel2.writeNoException();
                     parcel2.writeTypedList(a2);
                     return true;
                 case 28:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2382b(parcel.readLong());
+                    startSleepMode(parcel.readLong());
                     parcel2.writeNoException();
                     return true;
                 case 29:
                     parcel.enforceInterface("com.sds.android.ttpod.framework.support.ISupportService");
-                    mo2367l();
+                    stopSleepMode();
                     parcel2.writeNoException();
                     return true;
                 case 1598968902:
@@ -321,28 +321,28 @@ public interface ISupportService extends IInterface {
         /* compiled from: ISupportService.java */
         /* renamed from: com.sds.android.ttpod.framework.support.b$a$a */
         /* loaded from: classes.dex */
-        public static class C2062a implements ISupportService {
+        public static class Proxy implements ISupportService {
 
             /* renamed from: a */
-            private IBinder f7132a;
+            private IBinder remoteBinder;
 
-            C2062a(IBinder iBinder) {
-                this.f7132a = iBinder;
+            Proxy(IBinder iBinder) {
+                this.remoteBinder = iBinder;
             }
 
             @Override // android.os.IInterface
             public IBinder asBinder() {
-                return this.f7132a;
+                return this.remoteBinder;
             }
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2395a() throws RemoteException {
+            public void stopPlay() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(1, obtain, obtain2, 0);
+                    this.remoteBinder.transact(1, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -352,12 +352,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: b */
-            public int mo2383b() throws RemoteException {
+            public int getPlayStatusOrdinal() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(2, obtain, obtain2, 0);
+                    this.remoteBinder.transact(2, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readInt();
                 } finally {
@@ -368,12 +368,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: c */
-            public int mo2378c() throws RemoteException {
+            public int getPlayPosition() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(3, obtain, obtain2, 0);
+                    this.remoteBinder.transact(3, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readInt();
                 } finally {
@@ -384,13 +384,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2394a(int i) throws RemoteException {
+            public void seekTo(int i) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeInt(i);
-                    this.f7132a.transact(4, obtain, obtain2, 0);
+                    this.remoteBinder.transact(4, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -400,12 +400,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: d */
-            public float mo2376d() throws RemoteException {
+            public float getBufferPercent() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(5, obtain, obtain2, 0);
+                    this.remoteBinder.transact(5, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readFloat();
                 } finally {
@@ -416,12 +416,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: e */
-            public int mo2374e() throws RemoteException {
+            public int getCurrentIndex() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(6, obtain, obtain2, 0);
+                    this.remoteBinder.transact(6, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readInt();
                 } finally {
@@ -432,7 +432,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public boolean mo2384a(int[] iArr, int i) throws RemoteException {
+            public boolean getCurrentFreq(int[] iArr, int i) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
@@ -443,7 +443,7 @@ public interface ISupportService extends IInterface {
                         obtain.writeInt(iArr.length);
                     }
                     obtain.writeInt(i);
-                    this.f7132a.transact(7, obtain, obtain2, 0);
+                    this.remoteBinder.transact(7, obtain, obtain2, 0);
                     obtain2.readException();
                     boolean z = obtain2.readInt() != 0;
                     obtain2.readIntArray(iArr);
@@ -456,7 +456,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: b */
-            public boolean mo2379b(int[] iArr, int i) throws RemoteException {
+            public boolean getCurrentWave(int[] iArr, int i) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
@@ -467,7 +467,7 @@ public interface ISupportService extends IInterface {
                         obtain.writeInt(iArr.length);
                     }
                     obtain.writeInt(i);
-                    this.f7132a.transact(8, obtain, obtain2, 0);
+                    this.remoteBinder.transact(8, obtain, obtain2, 0);
                     obtain2.readException();
                     boolean z = obtain2.readInt() != 0;
                     obtain2.readIntArray(iArr);
@@ -480,13 +480,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: f */
-            public MediaItem mo2373f() throws RemoteException {
+            public MediaItem getCurrentMediaItem() throws RemoteException {
                 MediaItem mediaItem;
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(9, obtain, obtain2, 0);
+                    this.remoteBinder.transact(9, obtain, obtain2, 0);
                     obtain2.readException();
                     if (obtain2.readInt() != 0) {
                         mediaItem = MediaItem.CREATOR.createFromParcel(obtain2);
@@ -502,12 +502,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: g */
-            public void mo2372g() throws RemoteException {
+            public void loadAudioEffect() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(10, obtain, obtain2, 0);
+                    this.remoteBinder.transact(10, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -517,12 +517,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: h */
-            public void mo2371h() throws RemoteException {
+            public void reloadAudioEffect() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(11, obtain, obtain2, 0);
+                    this.remoteBinder.transact(11, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -532,14 +532,14 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2388a(String str, boolean z) throws RemoteException {
+            public void applyAudioEffectItem(String str, boolean z) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeString(str);
                     obtain.writeInt(z ? 1 : 0);
-                    this.f7132a.transact(12, obtain, obtain2, 0);
+                    this.remoteBinder.transact(12, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -549,12 +549,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: i */
-            public String mo2370i() throws RemoteException {
+            public String getEqualizerName() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(13, obtain, obtain2, 0);
+                    this.remoteBinder.transact(13, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readString();
                 } finally {
@@ -565,12 +565,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: j */
-            public String mo2369j() throws RemoteException {
+            public String getAudioEffectParamJson() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(14, obtain, obtain2, 0);
+                    this.remoteBinder.transact(14, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readString();
                 } finally {
@@ -581,13 +581,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2387a(Map map) throws RemoteException {
+            public void setOnlineMediaOrigin(Map map) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeMap(map);
-                    this.f7132a.transact(16, obtain, obtain2, 0);
+                    this.remoteBinder.transact(16, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -597,13 +597,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2386a(boolean z) throws RemoteException {
+            public void setAudioEffectEnabled(boolean z) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeInt(z ? 1 : 0);
-                    this.f7132a.transact(17, obtain, obtain2, 0);
+                    this.remoteBinder.transact(17, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -613,7 +613,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2391a(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+            public void addDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
@@ -624,7 +624,7 @@ public interface ISupportService extends IInterface {
                     } else {
                         obtain.writeInt(0);
                     }
-                    this.f7132a.transact(18, obtain, obtain2, 0);
+                    this.remoteBinder.transact(18, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -634,7 +634,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: b */
-            public DownloadTaskInfo mo2381b(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+            public DownloadTaskInfo cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
                 DownloadTaskInfo downloadTaskInfo2;
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
@@ -646,7 +646,7 @@ public interface ISupportService extends IInterface {
                     } else {
                         obtain.writeInt(0);
                     }
-                    this.f7132a.transact(19, obtain, obtain2, 0);
+                    this.remoteBinder.transact(19, obtain, obtain2, 0);
                     obtain2.readException();
                     if (obtain2.readInt() != 0) {
                         downloadTaskInfo2 = DownloadTaskInfo.CREATOR.createFromParcel(obtain2);
@@ -662,7 +662,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: c */
-            public DownloadTaskInfo mo2377c(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+            public DownloadTaskInfo removeDownloadTask(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
                 DownloadTaskInfo downloadTaskInfo2;
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
@@ -674,7 +674,7 @@ public interface ISupportService extends IInterface {
                     } else {
                         obtain.writeInt(0);
                     }
-                    this.f7132a.transact(20, obtain, obtain2, 0);
+                    this.remoteBinder.transact(20, obtain, obtain2, 0);
                     obtain2.readException();
                     if (obtain2.readInt() != 0) {
                         downloadTaskInfo2 = DownloadTaskInfo.CREATOR.createFromParcel(obtain2);
@@ -690,13 +690,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2390a(String str) throws RemoteException {
+            public void pauseDownloadGroup(String str) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeString(str);
-                    this.f7132a.transact(21, obtain, obtain2, 0);
+                    this.remoteBinder.transact(21, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -706,13 +706,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: b */
-            public void mo2380b(String str) throws RemoteException {
+            public void resumeDownloadGroup(String str) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeString(str);
-                    this.f7132a.transact(22, obtain, obtain2, 0);
+                    this.remoteBinder.transact(22, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -722,7 +722,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: d */
-            public int mo2375d(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
+            public int getDownloadTaskProgress(DownloadTaskInfo downloadTaskInfo) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
@@ -733,7 +733,7 @@ public interface ISupportService extends IInterface {
                     } else {
                         obtain.writeInt(0);
                     }
-                    this.f7132a.transact(23, obtain, obtain2, 0);
+                    this.remoteBinder.transact(23, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readInt();
                 } finally {
@@ -744,7 +744,7 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2389a(String str, int i, int i2, String str2, String str3, boolean z) throws RemoteException {
+            public void bindProxyServer(String str, int i, int i2, String str2, String str3, boolean z) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
@@ -755,7 +755,7 @@ public interface ISupportService extends IInterface {
                     obtain.writeString(str2);
                     obtain.writeString(str3);
                     obtain.writeInt(z ? 1 : 0);
-                    this.f7132a.transact(24, obtain, obtain2, 0);
+                    this.remoteBinder.transact(24, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -765,12 +765,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: k */
-            public long mo2368k() throws RemoteException {
+            public long getNetworkTraffic() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(25, obtain, obtain2, 0);
+                    this.remoteBinder.transact(25, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readLong();
                 } finally {
@@ -781,13 +781,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public void mo2393a(long j) throws RemoteException {
+            public void setNetworkTraffic(long j) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeLong(j);
-                    this.f7132a.transact(26, obtain, obtain2, 0);
+                    this.remoteBinder.transact(26, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -797,13 +797,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: a */
-            public List<DownloadTaskInfo> mo2385a(int[] iArr) throws RemoteException {
+            public List<DownloadTaskInfo> getDownloadTaskListByTypes(int[] iArr) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeIntArray(iArr);
-                    this.f7132a.transact(27, obtain, obtain2, 0);
+                    this.remoteBinder.transact(27, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.createTypedArrayList(DownloadTaskInfo.CREATOR);
                 } finally {
@@ -814,13 +814,13 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: b */
-            public void mo2382b(long j) throws RemoteException {
+            public void startSleepMode(long j) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
                     obtain.writeLong(j);
-                    this.f7132a.transact(28, obtain, obtain2, 0);
+                    this.remoteBinder.transact(28, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();
@@ -830,12 +830,12 @@ public interface ISupportService extends IInterface {
 
             @Override // com.sds.android.ttpod.framework.support.ISupportService
             /* renamed from: l */
-            public void mo2367l() throws RemoteException {
+            public void stopSleepMode() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sds.android.ttpod.framework.support.ISupportService");
-                    this.f7132a.transact(29, obtain, obtain2, 0);
+                    this.remoteBinder.transact(29, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
                     obtain2.recycle();

@@ -12,7 +12,7 @@ public class OnlineSkinRankListDownloader extends OnlineListDownloader {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.OnlineListDownloader
     /* renamed from: a */
-    protected String mo3599a(Long l) {
+    protected String getCacheFileName(Long l) {
         return "rank_" + l + ".json";
     }
 }

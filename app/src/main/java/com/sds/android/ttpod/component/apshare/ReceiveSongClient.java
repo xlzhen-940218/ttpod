@@ -164,9 +164,9 @@ public class ReceiveSongClient {
                                         ReceiveSongClient.this.f3720b.mo7106e(transmittableMediaItem2);
                                     }
                                 });
-                                MediaItem m4712a = MediaItemUtils.m4712a(m7119a.getLocalDataSource());
-                                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, m4712a));
-                                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, m4712a));
+                                MediaItem fromLocalFile = MediaItemUtils.fromLocalFile(m7119a.getLocalDataSource());
+                                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, fromLocalFile));
+                                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, fromLocalFile));
                             } else if (this.f3720b != null) {
                                 LogUtils.info("ReceiveSongClient", "[apshare]-transfer canceled");
                                 if (this.f3720b != null) {
@@ -200,7 +200,7 @@ public class ReceiveSongClient {
                                         ReceiveSongClient.this.f3720b.mo7106e(transmittableMediaItem2);
                                     }
                                 });
-                                MediaItem m4712a2 = MediaItemUtils.m4712a(m7119a.getLocalDataSource());
+                                MediaItem m4712a2 = MediaItemUtils.fromLocalFile(m7119a.getLocalDataSource());
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, m4712a2));
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, m4712a2));
                             } else if (this.f3720b != null) {
@@ -246,7 +246,7 @@ public class ReceiveSongClient {
                             ReceiveSongClient.this.f3720b.mo7106e(transmittableMediaItem2);
                         }
                     });
-                    MediaItem m4712a3 = MediaItemUtils.m4712a(m7119a.getLocalDataSource());
+                    MediaItem m4712a3 = MediaItemUtils.fromLocalFile(m7119a.getLocalDataSource());
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, m4712a3));
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, m4712a3));
                 } else if (this.f3720b != null) {

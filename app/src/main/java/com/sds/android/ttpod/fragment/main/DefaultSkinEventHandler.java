@@ -88,7 +88,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                 this.f5127a = null;
                 break;
             case 5:
-                if (((Boolean) CommandCenter.getInstance().m4602a(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
+                if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
                     CommandCenter.getInstance().execute(new Command(CommandID.STOP_SLEEP_MODE, new Object[0]));
                     PopupsUtils.m6721a(this.activity.getString(R.string.cancel_sleep_mode));
                     break;
@@ -109,15 +109,15 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
             case 11:
                 if (!currentPlayMediaItem.isNull()) {
                     if (!currentPlayMediaItem.isThirdParty()) {
-                        if (currentPlayMediaItem.isOnline() && Preferences.m2954aq() == null) {
+                        if (currentPlayMediaItem.isOnline() && Preferences.getUserInfo() == null) {
                             this.activity.startActivity(new Intent(this.activity, LoginActivity.class));
                             break;
                         } else {
                             boolean z = !currentPlayMediaItem.getFav();
                             if (z) {
-                                FavoriteUtils.m8283a(currentPlayMediaItem, true);
+                                FavoriteUtils.addFavorite(currentPlayMediaItem, true);
                             } else {
-                                FavoriteUtils.m8282b(currentPlayMediaItem, false);
+                                FavoriteUtils.removeFavorite(currentPlayMediaItem, false);
                             }
                             //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_ADD_FAVORITE.getValue(), SPage.PAGE_PORTRAIT_PLAYER.getValue(), SPage.PAGE_NONE.getValue()).append("status", Integer.valueOf(z ? 1 : 0)).post();
                             break;
@@ -134,17 +134,17 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                     throw new IllegalArgumentException("actionData must be Integer");
                 }
                 if (actionId == 15) {
-                    this.f5127a = Integer.valueOf((this.f5127a == null ? SupportFactory.getInstance(BaseApplication.getApplication()).m2465k() : this.f5127a).intValue() + ((Number) obj).intValue());
+                    this.f5127a = Integer.valueOf((this.f5127a == null ? SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition() : this.f5127a).intValue() + ((Number) obj).intValue());
                     this.f5127a = Integer.valueOf(Math.min(Math.max(0, this.f5127a.intValue()), Cache.getInstance().getCurrentPlayMediaItem().getDuration().intValue()));
                 } else {
                     this.f5127a = Integer.valueOf(((Number) obj).intValue());
                 }
-                this.viewController.mo6459a(this.f5127a.intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).m2464l());
+                this.viewController.mo6459a(this.f5127a.intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
                 break;
             case 18:
-                if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_PAUSED) {
+                if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED) {
                     CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
-                } else if (SupportFactory.getInstance(BaseApplication.getApplication()).m2463m() == PlayStatus.STATUS_STOPPED) {
+                } else if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_STOPPED) {
                     CommandCenter.getInstance().execute(new Command(CommandID.START, new Object[0]));
                 }
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_PLAY, SPage.PAGE_PORTRAIT_PLAYER, SPage.PAGE_NONE);
@@ -175,7 +175,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                     PopupsUtils.m6721a("网络歌曲不能添加到自定义列表");
                     break;
                 } else {
-                    PopupsUtils.m6729a(this.activity, Cache.getInstance().m3155k(), Cache.getInstance().getCurrentPlayMediaItem(), (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
+                    PopupsUtils.m6729a(this.activity, Cache.getInstance().getCustomGroupItems(), Cache.getInstance().getCurrentPlayMediaItem(), (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
                     break;
                 }
             case 25:
@@ -216,7 +216,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
     /* renamed from: f */
     private void m5668f() {
         int[] iArr = {R.string.repeat_play, R.string.repeat_one_play, R.string.sequence_play, R.string.shuffle_play};
-        int ordinal = Preferences.m2862l().ordinal();
+        int ordinal = Preferences.getPlayMode().ordinal();
         PopupsUtils.m6760a(iArr[ordinal]);
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_PLAY_MODE.getValue(), SPage.PAGE_PORTRAIT_PLAYER.getValue(), SPage.PAGE_NONE.getValue()).append("status", Integer.valueOf(ordinal + 1)).post();
     }
@@ -255,7 +255,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                     /* renamed from: a */
                     public void mo5409a(ActionItem actionItem, int i) {
                         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_MENU_MORE_ADD_TO_LIST.getValue(), SPage.PAGE_PLAYER_MENU_MORE.getValue(), SPage.PAGE_NONE.getValue()).post();
-                        PopupsUtils.m6729a(DefaultSkinEventHandler.this.activity, Cache.getInstance().m3155k(), m3225N, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
+                        PopupsUtils.m6729a(DefaultSkinEventHandler.this.activity, Cache.getInstance().getCustomGroupItems(), m3225N, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
                     }
                 });
             } else if (m3225N.isOnline()) {
@@ -267,7 +267,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
     /* renamed from: c */
     public void m5671c() {
         if (this.viewController != null && this.f5127a == null) {
-            this.viewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).m2465k().intValue(), Cache.getInstance().getCurrentPlayMediaItem().isOnline() ? SupportFactory.getInstance(BaseApplication.getApplication()).m2464l() : 0.0f);
+            this.viewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), Cache.getInstance().getCurrentPlayMediaItem().isOnline() ? SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent() : 0.0f);
         }
     }
 
@@ -276,7 +276,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull() && FileUtils.isFile(m3225N.getLocalDataSource())) {
             try {
-                BlueToothUtils.m8308a(this.activity, new File[]{new File(m3225N.getLocalDataSource())});
+                BlueToothUtils.sendFiles(this.activity, new File[]{new File(m3225N.getLocalDataSource())});
             } catch (Exception e) {
                 e.printStackTrace();
             }

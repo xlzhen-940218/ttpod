@@ -57,8 +57,8 @@ public class CloudAudioEffectActivity extends SlidingPagerActivity {
     }
 
     private void initFirstInto() {
-        if (Preferences.m2955ap()) {
-            Preferences.m3071E(false);
+        if (Preferences.isFirstUseAudioEffect()) {
+            Preferences.setFirstUseAudioEffect(false);
             final View inflate = View.inflate(this, R.layout.audio_effect_guide, null);
             addContentView(inflate, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             this.mKnownView = inflate.findViewById(R.id.id_button_known);
@@ -95,7 +95,7 @@ public class CloudAudioEffectActivity extends SlidingPagerActivity {
     public void onPageSelected(int i) {
         super.onPageSelected(i);
         this.mCurrentPage = i;
-        //SUserUtils.m4956a(SLIST.get(i).m5275a(), SLIST.get(i).m5274b());
+        //SUserUtils.m4956a(SLIST.get(i).getAction(), SLIST.get(i).getPage());
         if (i == 0) {
             this.mDeleteAction.m7155c(false);
         } else if (i == 1) {

@@ -8,7 +8,7 @@ import com.sds.android.sdk.core.download.TaskInfo;
 /* loaded from: classes.dex */
 public class ManagerWrapper {
     /* renamed from: a */
-    public void m2399a(String str, TaskInfo taskInfo, Task.TaskCallback abstractC0578a) {
+    public void startTask(String str, TaskInfo taskInfo, Task.TaskCallback abstractC0578a) {
         Manager.getInstance().start(str, taskInfo, abstractC0578a);
     }
 }

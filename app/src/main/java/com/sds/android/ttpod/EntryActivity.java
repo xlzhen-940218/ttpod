@@ -40,11 +40,11 @@ public class EntryActivity extends BaseActivity {
     private View.OnClickListener mOnClickAudioEnableListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.EntryActivity.1
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            view.setBackgroundResource(!Preferences.m3028a() ? R.drawable.xml_background_button_splash_audio_disabled : R.drawable.xml_background_button_splash_audio_enabled);
+            view.setBackgroundResource(!Preferences.isSplashAudioEnabled() ? R.drawable.xml_background_button_splash_audio_disabled : R.drawable.xml_background_button_splash_audio_enabled);
             CommandCenter m4607a = CommandCenter.getInstance();
             CommandID commandID = CommandID.SET_AUDIO_ENABLED;
             Object[] objArr = new Object[1];
-            objArr[0] = Boolean.valueOf(!Preferences.m3028a());
+            objArr[0] = Boolean.valueOf(!Preferences.isSplashAudioEnabled());
             m4607a.execute(new Command(commandID, objArr));
         }
     };
@@ -110,11 +110,11 @@ public class EntryActivity extends BaseActivity {
         if (bitmap2 != null) {
             ImageView imageView2 = (ImageView) findViewById(R.id.imageview_splash);
             imageView2.setImageBitmap(bitmap2);
-            BitmapUtils.m8447a(imageView2);
+            BitmapUtils.amendMatrixForCenterCrop(imageView2);
             if (bool.booleanValue()) {
                 View findViewById = findViewById(R.id.button_voice);
                 findViewById.setVisibility(View.VISIBLE);
-                findViewById.setBackgroundResource(Preferences.m3028a() ? R.drawable.xml_background_button_splash_audio_enabled : R.drawable.xml_background_button_splash_audio_disabled);
+                findViewById.setBackgroundResource(Preferences.isSplashAudioEnabled() ? R.drawable.xml_background_button_splash_audio_enabled : R.drawable.xml_background_button_splash_audio_disabled);
                 findViewById.setOnClickListener(this.mOnClickAudioEnableListener);
             }
         }
@@ -144,13 +144,13 @@ public class EntryActivity extends BaseActivity {
     }
 
     private void startMainActivity() {
-        if (Preferences.m3000aG()) {
-            String m3038V = Preferences.m3038V();
-            if (!StringUtils.isEmpty(m3038V) && "assets://".equals(SkinUtils.m4644b(m3038V)) && FileUtils.getFilename(m3038V).startsWith("1")) {
-                Preferences.m2876h("");
+        if (Preferences.isAppVersionChanged()) {
+            String getSkinPath = Preferences.getSkinPath();
+            if (!StringUtils.isEmpty(getSkinPath) && "assets://".equals(SkinUtils.extractFilePath(getSkinPath)) && FileUtils.getFilename(getSkinPath).startsWith("1")) {
+                Preferences.setSkinPath("");
             }
-            Preferences.m2844p(EnvironmentUtils.AppConfig.getAppVersion());
-            Cache.getInstance().m3142v();
+            Preferences.setAppVersion(EnvironmentUtils.AppConfig.getAppVersion());
+            Cache.getInstance().removeLocalSkinItems();
         }
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.LOAD_BACKGROUND, new Object[0]));
         new Handler().postDelayed(new Runnable() { // from class: com.sds.android.ttpod.EntryActivity.3
@@ -179,7 +179,7 @@ public class EntryActivity extends BaseActivity {
 
         @Override // java.lang.Runnable
         public void run() {
-            Preferences.m2844p(EnvironmentUtils.AppConfig.getAppVersion());
+            Preferences.setAppVersion(EnvironmentUtils.AppConfig.getAppVersion());
             EntryActivity.this.startActivity(new Intent(EntryActivity.this, GuideActivity.class));
             EntryActivity.this.finish();
         }

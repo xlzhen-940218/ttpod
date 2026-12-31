@@ -32,7 +32,7 @@ public class DraggableMediaListFragment extends MediaListFragment {
             startActivity(new Intent(getActivity(), MediaPickerActivity.class).putExtra(AbsMediaListFragment.KEY_GROUP_ID, getGroupID()));
             return;
         }
-        if (GroupItemUtils.m8267b(getArguments().getString(AbsMediaListFragment.KEY_GROUP_ID))) {
+        if (GroupItemUtils.isCustomGroupId(getArguments().getString(AbsMediaListFragment.KEY_GROUP_ID))) {
             //LocalStatistic.m5117ap();
         }
         startActivityForResult(new Intent(getActivity(), FilePickerActivity.class).putExtra(AbsMediaListFragment.KEY_GROUP_ID, getGroupID()), 1);
@@ -119,7 +119,7 @@ public class DraggableMediaListFragment extends MediaListFragment {
         View mediaItemView = super.getMediaItemView(mediaItem, view, viewGroup, i);
         MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) mediaItemView.getTag();
         mediaItemViewHolder.m6952m().setVisibility(isEditing() ? View.INVISIBLE : View.VISIBLE);
-        ThemeUtils.m8175a(mediaItemViewHolder.m6952m(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeUtils.applyIconText(mediaItemViewHolder.m6952m(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
         return mediaItemView;
     }
 

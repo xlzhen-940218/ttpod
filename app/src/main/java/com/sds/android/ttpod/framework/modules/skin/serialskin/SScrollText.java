@@ -36,10 +36,10 @@ public class SScrollText extends SText<AutoScrollableTextView> {
     /* renamed from: a */
     public void setBackground(Context context, AutoScrollableTextView autoScrollableTextView, SkinCache skinCache) {
         autoScrollableTextView.setAutoScrollable(this.autoScroll);
-        m3770a(autoScrollableTextView, skinCache);
+        applyTypeface(autoScrollableTextView, skinCache);
         autoScrollableTextView.setFocusable(true);
         autoScrollableTextView.setFormatString(this.textContent);
-        autoScrollableTextView.m3490a(new CharSequence[0]);
+        autoScrollableTextView.setScrollTexts(new CharSequence[0]);
         if (this.autoScroll) {
             autoScrollableTextView.setMarqueeRepeatLimit(-1);
             autoScrollableTextView.setEllipsize(TextUtils.TruncateAt.MARQUEE);

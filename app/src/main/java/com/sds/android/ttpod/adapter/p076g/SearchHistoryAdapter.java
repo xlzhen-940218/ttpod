@@ -38,7 +38,7 @@ public class SearchHistoryAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     public int getCount() {
         if (this.f3414a != null) {
-            return this.f3414a.m4089c();
+            return this.f3414a.getHistoryCount();
         }
         return 0;
     }
@@ -46,7 +46,7 @@ public class SearchHistoryAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     /* renamed from: a */
     public String getItem(int i) {
-        return this.f3414a.m4093b().get(i);
+        return this.f3414a.getHistoryList().get(i);
     }
 
     @Override // android.widget.Adapter
@@ -75,11 +75,11 @@ public class SearchHistoryAdapter extends BaseAdapter {
                 }
             }
         });
-        searchHistoryViewHolder.clear.setTag(this.f3414a.m4093b().get(i));
-        searchHistoryViewHolder.title.setText(this.f3414a.m4093b().get(i));
-        ThemeManager.m3269a(searchHistoryViewHolder.title, ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeUtils.m8173a(searchHistoryViewHolder.clearIc, ThemeElement.SONG_LIST_ITEM_TEXT);
+        searchHistoryViewHolder.clear.setTag(this.f3414a.getHistoryList().get(i));
+        searchHistoryViewHolder.title.setText(this.f3414a.getHistoryList().get(i));
+        ThemeManager.applyTheme(searchHistoryViewHolder.title, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeUtils.applyIconTextColor(searchHistoryViewHolder.clearIc, ThemeElement.SONG_LIST_ITEM_TEXT);
         return view;
     }
 

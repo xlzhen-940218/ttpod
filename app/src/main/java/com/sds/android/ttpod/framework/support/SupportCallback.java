@@ -7,30 +7,30 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 /* loaded from: classes.dex */
 public class SupportCallback {
     /* renamed from: a */
-    public void mo2448a() {
+    public void onServiceConnected() {
     }
 
     /* renamed from: c */
-    public void m2442c() {
+    public void onServiceDisconnected() {
     }
 
     /* renamed from: a */
-    public void mo2446a(MediaItem mediaItem) {
+    public void onMediaItemChanged(MediaItem mediaItem) {
     }
 
     /* renamed from: a */
-    public void mo2445a(PlayStatus playStatus) {
+    public void onPlayStatusChanged(PlayStatus playStatus) {
     }
 
     /* renamed from: b */
-    public void mo2443b() {
+    public void onBufferingDone() {
     }
 
     /* renamed from: a */
-    public void mo2444a(String str, int i) {
+    public void onPlayError(String str, int i) {
     }
 
     /* renamed from: a */
-    public void mo2447a(int i) {
+    public void onPlaySecondChanged(int i) {
     }
 }

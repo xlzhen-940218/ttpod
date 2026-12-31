@@ -6,12 +6,12 @@ import com.sds.android.sdk.lib.util.EnvironmentUtils;
 /* loaded from: classes.dex */
 public class RomRecognizer {
     /* renamed from: a */
-    public static boolean m4655a() {
-        return m4654a("xiaomi");
+    public static boolean isXiaomiRom() {
+        return isRomContains("xiaomi");
     }
 
     /* renamed from: a */
-    private static boolean m4654a(String str) {
+    private static boolean isRomContains(String str) {
         return ((String) EnvironmentUtils.UUIDConfig.getUuidMaps().get("rom")).toLowerCase().contains(str);
     }
 }

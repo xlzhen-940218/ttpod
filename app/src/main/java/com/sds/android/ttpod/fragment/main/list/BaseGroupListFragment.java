@@ -93,18 +93,18 @@ public abstract class BaseGroupListFragment extends BaseFragment {
         this.mGroupHeaderListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view2, int i, long j) {
-                int m8266a = ListViewUtils.m8266a(BaseGroupListFragment.this.mGroupHeaderListView.getHeaderViewsCount(), i, BaseGroupListFragment.this.mGroupListAdapter.getCount());
-                if (m8266a > -1) {
-                    BaseGroupListFragment.this.onGroupItemClicked((GroupItem) BaseGroupListFragment.this.mGroupItemList.get(m8266a));
+                int getDataPosition = ListViewUtils.getDataPosition(BaseGroupListFragment.this.mGroupHeaderListView.getHeaderViewsCount(), i, BaseGroupListFragment.this.mGroupListAdapter.getCount());
+                if (getDataPosition > -1) {
+                    BaseGroupListFragment.this.onGroupItemClicked((GroupItem) BaseGroupListFragment.this.mGroupItemList.get(getDataPosition));
                 }
             }
         });
         this.mGroupHeaderListView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment.2
             @Override // android.widget.AdapterView.OnItemLongClickListener
             public boolean onItemLongClick(AdapterView<?> adapterView, View view2, int i, long j) {
-                int m8266a = ListViewUtils.m8266a(BaseGroupListFragment.this.mGroupHeaderListView.getHeaderViewsCount(), i, BaseGroupListFragment.this.mGroupListAdapter.getCount());
-                if (m8266a > -1) {
-                    BaseGroupListFragment.this.onGroupItemLongClicked((GroupItem) BaseGroupListFragment.this.mGroupItemList.get(m8266a));
+                int getDataPosition = ListViewUtils.getDataPosition(BaseGroupListFragment.this.mGroupHeaderListView.getHeaderViewsCount(), i, BaseGroupListFragment.this.mGroupListAdapter.getCount());
+                if (getDataPosition > -1) {
+                    BaseGroupListFragment.this.onGroupItemLongClicked((GroupItem) BaseGroupListFragment.this.mGroupItemList.get(getDataPosition));
                     return true;
                 }
                 return true;
@@ -123,13 +123,13 @@ public abstract class BaseGroupListFragment extends BaseFragment {
         updateAZSideBar();
     }
 
-    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         this.mStateView.onThemeLoaded();
         this.mAZSideBar.onThemeLoaded();
-        ThemeManager.m3269a(this.mGroupHeaderListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mGroupHeaderListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         notifyDataSetChanged();
     }
 
@@ -192,7 +192,7 @@ public abstract class BaseGroupListFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void updateAZKeys(List<String> list) {
-        DebugUtils.m8426a((Object) list, "rawAZKeys");
+        DebugUtils.assertNotNull((Object) list, "rawAZKeys");
         if (isViewAccessAble()) {
             this.mAZSideBar.setAZKeys(list);
         }
@@ -261,12 +261,12 @@ public abstract class BaseGroupListFragment extends BaseFragment {
         c1631b.m5464c().setText(context.getString(R.string.count_of_media, groupItem.getCount()) + (startsWith ? "  " + groupItem.getName() : ""));
         c1631b.m5466a().setVisibility(StringUtils.equals(groupItem.getGroupID(), this.mPlayingGroupID) ? View.VISIBLE : View.GONE);
         view.setEnabled(StringUtils.equals(groupItem.getGroupID(), this.mPlayingGroupID) ? false : true);
-        ThemeManager.m3269a(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(c1631b.m5465b(), ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.m3269a(c1631b.m5464c(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.m3269a(c1631b.m5466a(), ThemeElement.SONG_LIST_ITEM_INDICATOR);
-        ThemeUtils.m8175a(c1631b.m5463d(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeUtils.m8175a(c1631b.m5462e(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(c1631b.m5465b(), ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(c1631b.m5464c(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(c1631b.m5466a(), ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeUtils.applyIconText(c1631b.m5463d(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeUtils.applyIconText(c1631b.m5462e(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
         return view;
     }
 

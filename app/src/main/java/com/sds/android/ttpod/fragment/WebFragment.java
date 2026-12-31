@@ -126,7 +126,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
             ((TextView) viewGroup2.findViewById(R.id.hint_2)).setText(getString(R.string.online_search_hint_source, string));
             viewGroup2.findViewById(R.id.hint_banner).setVisibility(arguments.getBoolean(EXTRA_HINT_BANNER_SHOW, false) ? View.VISIBLE : View.GONE);
             //UnicomFlowManager.m7760a((Context) getActivity());
-            UnicomFlowUtil.m3950b(getActivity());
+            UnicomFlowUtil.stopProxyIfActive(getActivity());
             return viewGroup2;
         }
         throw new IllegalStateException("Url CAN NOT be null");
@@ -147,7 +147,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
     }
 
     public void playMediaChanged() {
-        callJsPlayStatusChange(SupportFactory.getInstance(BaseApplication.getApplication()).m2463m().toString());
+        callJsPlayStatusChange(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus().toString());
     }
 
     public void updatePlayStatus(PlayStatus playStatus) {
@@ -194,7 +194,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
             str2 = TTPodConfig.getSkinPath() + File.separator + m8402j;
             num = DownloadTaskInfo.TYPE_SKIN;
         } else if (mimeTypeFromExtension.startsWith("audio/")) {
-            str2 = Preferences.m3054N() + File.separator + m8402j;
+            str2 = Preferences.getAudioDownloadFolderPath() + File.separator + m8402j;
             num = DownloadTaskInfo.TYPE_AUDIO;
         } else if (mimeTypeFromExtension.startsWith("application/")) {
             str2 = TTPodConfig.getAppPath() + File.separator + m8402j;
@@ -209,7 +209,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
         if (StringUtils.isEmpty(str2) || num.intValue() < 0) {
             return null;
         }
-        return DownloadUtils.m4760a(str, str2, 0L, m8402j, num, true, "skin");
+        return DownloadUtils.createDownloadTaskInfo(str, str2, 0L, m8402j, num, true, "skin");
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
@@ -320,7 +320,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
             bundle.putString("uri", str);
             bundle.putString("name", str2);
             bundle.putInt("type", i);
-            this.mStartAction.m8228a(bundle);
+            this.mStartAction.handleBundle(bundle);
         }
     }
 

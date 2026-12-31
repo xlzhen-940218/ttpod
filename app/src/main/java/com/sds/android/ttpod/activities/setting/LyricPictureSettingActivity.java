@@ -44,25 +44,25 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_AUTO_DOWNLOAD_LYRIC, ((Checkable) actionItem).isChecked());
                     return;
                 case 2:
-                    LyricPictureSettingActivity.this.setDownloadPicAmount(actionItem, i, Preferences.m3005aB(), true);
+                    LyricPictureSettingActivity.this.setDownloadPicAmount(actionItem, i, Preferences.getImageDownAmountWifi(), true);
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_WIFI_NUMBER, SPage.PAGE_NONE);
                     return;
                 case 3:
-                    LyricPictureSettingActivity.this.setDownloadPicAmount(actionItem, i, Preferences.m3004aC(), false);
+                    LyricPictureSettingActivity.this.setDownloadPicAmount(actionItem, i, Preferences.getImageDownAmount2g(), false);
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_2G_3G_NUMBER, SPage.PAGE_NONE);
                     return;
                 case 4:
                     if (!f2986a && !(actionItem instanceof Checkable)) {
                         throw new AssertionError();
                     }
-                    Preferences.m3057L(((Checkable) actionItem).isChecked());
+                    Preferences.setArtistPicPlay(((Checkable) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_PIC_AUTO, ((Checkable) actionItem).isChecked());
                     return;
                 case 5:
                     if (!f2986a && !(actionItem instanceof Checkable)) {
                         throw new AssertionError();
                     }
-                    Preferences.m2823u(((Checkable) actionItem).isChecked());
+                    Preferences.setShowInnerPictureEnabled(((Checkable) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_MUSIC_PIC, ((Checkable) actionItem).isChecked());
                     return;
                 default:
@@ -94,12 +94,12 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
 
     private SettingCard buildPicSettingCard() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new SettingItem(3, 0, (int) R.string.image_down_amount_2g, (CharSequence) Integer.toString(Preferences.m3004aC()), (int) R.string.icon_arrow_right, true));
-        arrayList.add(new SettingItem(2, 0, (int) R.string.image_down_amount_wifi, (CharSequence) Integer.toString(Preferences.m3005aB()), (int) R.string.icon_arrow_right, true));
+        arrayList.add(new SettingItem(3, 0, (int) R.string.image_down_amount_2g, (CharSequence) Integer.toString(Preferences.getImageDownAmount2g()), (int) R.string.icon_arrow_right, true));
+        arrayList.add(new SettingItem(2, 0, (int) R.string.image_down_amount_wifi, (CharSequence) Integer.toString(Preferences.getImageDownAmountWifi()), (int) R.string.icon_arrow_right, true));
         if (PlatformUtils.sdkThan14()) {
-            arrayList.add(new CheckableSettingItem(4, 0, R.string.image_artist_play, 0, 0, Preferences.m3003aD()));
+            arrayList.add(new CheckableSettingItem(4, 0, R.string.image_artist_play, 0, 0, Preferences.isArtistPicPlay()));
         }
-        arrayList.add(new CheckableSettingItem(5, 0, R.string.show_inner_picture, 0, 0, Preferences.m3072E()));
+        arrayList.add(new CheckableSettingItem(5, 0, R.string.show_inner_picture, 0, 0, Preferences.isShowInnerPictureEnabled()));
         return new SettingCard(this, (SettingItem[]) arrayList.toArray(new SettingItem[arrayList.size()]), R.string.setting_pic, this.mOnItemClickListener);
     }
 
@@ -113,9 +113,9 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
                 actionItem.m7010a((CharSequence) (m6789b + ""));
                 LyricPictureSettingActivity.this.mPicSettingCard.m7799a((SettingItem) actionItem, i);
                 if (z) {
-                    Preferences.m2853n(m6789b);
+                    Preferences.setImageDownAmountWifi(m6789b);
                 } else {
-                    Preferences.m2849o(m6789b);
+                    Preferences.setImageDownAmount2g(m6789b);
                 }
             }
         });
@@ -125,7 +125,7 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setLyricDownloadNetwork(boolean z) {
-        Preferences.m2939b(z ? AutoDownloadNetworkType.ALL : AutoDownloadNetworkType.DISABLE);
+        Preferences.setAutoDownloadLyricNetwork(z ? AutoDownloadNetworkType.ALL : AutoDownloadNetworkType.DISABLE);
     }
 
     private boolean isLyricDownloadChecked() {

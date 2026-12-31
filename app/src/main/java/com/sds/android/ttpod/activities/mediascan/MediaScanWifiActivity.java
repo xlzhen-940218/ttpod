@@ -64,15 +64,15 @@ public class MediaScanWifiActivity extends SlidingClosableActivity {
 
     public void updateWifiTransmissionState(CommonResult commonResult) {
         LogUtils.error(TAG, "updateWifiTransmissionState: " + commonResult.toString());
-        ErrCode m4585a = commonResult.m4585a();
-        if (ErrCode.ErrNone == m4585a) {
+        ErrCode getErrCode = commonResult.getErrCode();
+        if (ErrCode.ErrNone == getErrCode) {
             this.mTitleTextView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, getResources().getDrawable(R.drawable.img_textview_mediascan_wifi_on), (Drawable) null, (Drawable) null);
             this.mTitleTextView.setText(getText(R.string.mediascan_wifi_title));
             this.mTipsTextView.setText(getText(R.string.mediascan_wifi_tips));
             this.mInputIpTextView.setVisibility(View.VISIBLE);
             this.mIpAddressTextView.setVisibility(View.VISIBLE);
-            this.mIpAddressTextView.setText(commonResult.m4582d().toString());
-        } else if (ErrCode.ErrCompletion == m4585a) {
+            this.mIpAddressTextView.setText(commonResult.getResultObj().toString());
+        } else if (ErrCode.ErrCompletion == getErrCode) {
             this.mHasMediaFileUploaded = true;
         } else {
             this.mTitleTextView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, getResources().getDrawable(R.drawable.img_textview_mediascan_wifi_off), (Drawable) null, (Drawable) null);

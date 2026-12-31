@@ -151,7 +151,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         requestData(1);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mStateView != null) {
@@ -160,14 +160,14 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         if (this.mSingerHeader != null) {
             this.mSingerHeader.m5468d();
         }
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.m3269a(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
-        ThemeManager.m3269a(this.mListView, ThemeElement.COMMON_SEPARATOR);
-        ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
+        ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
+        ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
         if (this.mSlidingTabHost != null) {
-            ThemeManager.m3269a(this.mSlidingTabHost, ThemeElement.TILE_MASK);
-            this.mSlidingTabHost.setTextColor(ThemeManager.m3254c(ThemeElement.SUB_BAR_TEXT));
-            this.mSlidingTabHost.setIndicatorDrawable(ThemeManager.m3265a(ThemeElement.SUB_BAR_INDICATOR));
+            ThemeManager.applyTheme(this.mSlidingTabHost, ThemeElement.TILE_MASK);
+            this.mSlidingTabHost.setTextColor(ThemeManager.getColorStateList(ThemeElement.SUB_BAR_TEXT));
+            this.mSlidingTabHost.setIndicatorDrawable(ThemeManager.getDrawable(ThemeElement.SUB_BAR_INDICATOR));
         }
     }
 
@@ -193,7 +193,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         this.mPagerArray = new SparseArray<>(this.mTabCount);
         for (int i = 0; i < this.mTabCount; i++) {
             Pager pager = new Pager();
-            pager.m4665b(VIPPolicy.Entry.MAX_LIMIT);
+            pager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
             this.mPagerArray.put(i, pager);
         }
     }
@@ -221,19 +221,19 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         if (this.mAdapter != null) {
             Pager pager = getPager(i);
             if (this.mAdapter.getCount() == 0) {
-                requestData(pager.m4669a());
+                requestData(pager.getCurrentPage());
                 this.mListView.removeFooterView(this.mFooterView);
                 this.mStateView.setVisibility(View.VISIBLE);
                 this.mStateView.setState(StateView.EnumC2248b.LOADING);
             } else {
                 this.mListView.removeFooterView(this.mFooterView);
                 if (this.mLoadingStateArray.get(i)) {
-                    if (pager.m4669a() > 1) {
+                    if (pager.getCurrentPage() > 1) {
                         this.mListView.addFooterView(this.mFooterView);
                         showFooterLoading();
                     }
                 } else {
-                    if (pager.m4669a() == pager.m4658g()) {
+                    if (pager.getCurrentPage() == pager.getLastPage()) {
                         this.mListView.addFooterView(this.mFooterView);
                         showLastPageFooterText();
                     }
@@ -303,19 +303,19 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a;
-        if (this.mAdapter != null && this.mListView != null && (m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount())) > -1) {
-            onItemClick(this.mTab, adapterView, view, m8266a, j);
+        int getDataPosition;
+        if (this.mAdapter != null && this.mListView != null && (getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount())) > -1) {
+            onItemClick(this.mTab, adapterView, view, getDataPosition, j);
         }
     }
 
     @Override // android.widget.AdapterView.OnItemLongClickListener
     public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
-        int m8266a;
-        if (this.mAdapter == null || this.mListView == null || (m8266a = ListViewUtils.m8266a(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount())) <= -1) {
+        int getDataPosition;
+        if (this.mAdapter == null || this.mListView == null || (getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount())) <= -1) {
             return false;
         }
-        return onItemLongClick(this.mTab, adapterView, view, m8266a, j);
+        return onItemLongClick(this.mTab, adapterView, view, getDataPosition, j);
     }
 
     @Override // android.widget.AbsListView.OnScrollListener
@@ -325,14 +325,14 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     @Override // android.widget.AbsListView.OnScrollListener
     public void onScroll(AbsListView absListView, int i, int i2, int i3) {
         LogUtils.debug(TAG, "performOnScroll firstVisibleItem=" + i + ",visibleItemCount=" + i2 + ",totalItemCount=" + i3);
-        if (ListViewUtils.m8262b(i, i2, i3) && !this.mLoadingStateArray.get(this.mTab) && this.mStateView.getVisibility() != View.VISIBLE) {
+        if (ListViewUtils.isNearBottom(i, i2, i3) && !this.mLoadingStateArray.get(this.mTab) && this.mStateView.getVisibility() != View.VISIBLE) {
             LogUtils.debug(TAG, "onScroll mTab=" + this.mTab + ",mLoadingStateArray.get(mTab)=" + this.mLoadingStateArray.get(this.mTab));
             Pager pager = getPager(this.mTab);
-            LogUtils.debug(TAG, "onScroll mPager.getCurrent()=" + pager.m4669a() + ",mPager.end()=" + pager.m4658g());
-            if (pager.m4669a() == pager.m4658g()) {
+            LogUtils.debug(TAG, "onScroll mPager.getCurrent()=" + pager.getCurrentPage() + ",mPager.end()=" + pager.getLastPage());
+            if (pager.getCurrentPage() == pager.getLastPage()) {
                 showLastPageFooterText();
             } else {
-                requestData(pager.m4662d());
+                requestData(pager.getNextPage());
             }
         }
     }
@@ -358,7 +358,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment.5
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    SingerTabFragment.this.requestData(SingerTabFragment.this.getPager(SingerTabFragment.this.mTab).m4662d());
+                    SingerTabFragment.this.requestData(SingerTabFragment.this.getPager(SingerTabFragment.this.mTab).getNextPage());
                 }
             });
         }
@@ -377,7 +377,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
                 this.mStateView.setVisibility(View.VISIBLE);
                 this.mStateView.setState(StateView.EnumC2248b.LOADING);
             }
-            getPager(this.mTab).m4663c(i);
+            getPager(this.mTab).setCurrentPage(i);
             onRequestData(this.mTab, i);
         }
     }
@@ -396,23 +396,23 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
             StateView.EnumC2248b state = getState(i2, arrayList);
             Pager pager = getPager(i);
             if (state == StateView.EnumC2248b.SUCCESS && i3 >= 1) {
-                pager.m4665b(i3);
+                pager.setTotalPages(i3);
             }
             if (this.mTab == i) {
                 this.mIsErrorNotFirstPage.put(this.mTab, false);
-                if (pager.m4669a() > 1) {
+                if (pager.getCurrentPage() > 1) {
                     switch (state) {
                         case SUCCESS:
                             this.mFooterView.m1873c();
                             this.mListView.removeFooterView(this.mFooterView);
-                            if (pager.m4669a() == pager.m4658g()) {
+                            if (pager.getCurrentPage() == pager.getLastPage()) {
                                 this.mListView.addFooterView(this.mFooterView);
                                 return;
                             }
                             return;
                         case FAILED:
                         case NO_DATA:
-                            pager.m4663c(pager.m4669a() - 1);
+                            pager.setCurrentPage(pager.getCurrentPage() - 1);
                             this.mIsErrorNotFirstPage.put(this.mTab, true);
                             showNotFirstPageError();
                             return;
@@ -423,7 +423,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
                 this.mListView.removeFooterView(this.mFooterView);
                 switch (state) {
                     case SUCCESS:
-                        if (pager.m4669a() == pager.m4658g()) {
+                        if (pager.getCurrentPage() == pager.getLastPage()) {
                             this.mListView.addFooterView(this.mFooterView);
                         }
                         this.mStateView.setVisibility(View.GONE);
@@ -447,7 +447,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         if (i != 1) {
             return StateView.EnumC2248b.FAILED;
         }
-        return ListUtils.m4718a(arrayList) ? StateView.EnumC2248b.NO_DATA : StateView.EnumC2248b.SUCCESS;
+        return ListUtils.isEmpty(arrayList) ? StateView.EnumC2248b.NO_DATA : StateView.EnumC2248b.SUCCESS;
     }
 
     public void setTabText(int i, String str) {

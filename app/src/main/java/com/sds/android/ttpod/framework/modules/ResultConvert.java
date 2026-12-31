@@ -6,5 +6,5 @@ import com.sds.android.sdk.lib.request.BaseResult;
 /* loaded from: classes.dex */
 public interface ResultConvert<Result extends BaseResult, TargetResult extends BaseResult> {
     /* renamed from: a */
-    TargetResult mo4042a(Result result);
+    TargetResult convertResult(Result result);
 }

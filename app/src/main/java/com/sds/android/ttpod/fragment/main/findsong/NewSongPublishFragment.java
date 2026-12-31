@@ -84,7 +84,7 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
         this.mFooter = new MusiccircleFooter(layoutInflater, new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewSongPublishFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                NewSongPublishFragment.this.requestDataList(NewSongPublishFragment.this.mPager.m4669a());
+                NewSongPublishFragment.this.requestDataList(NewSongPublishFragment.this.mPager.getCurrentPage());
             }
         });
         this.mFooter.onThemeLoaded();
@@ -100,7 +100,7 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
         this.mListHeader = new NewSongPublishHeaderView(getActivity());
         this.mAdapter = new C1540a();
         this.mAdapter.m5619a(getActivity());
-        this.mListView.setOnScrollListener(new ListViewUtils.C0631a());
+        this.mListView.setOnScrollListener(new ListViewUtils.ScrollStateListener());
         this.mLoadingView.setOnStartLoadingListener(this.mOnLoadingViewStartLoadingListener);
         this.mListHeader.setOnSectionViewItemClickListener(this.mOnSectionViewItemClickListener);
         this.mListView.addHeaderView(this.mListHeader);
@@ -113,8 +113,8 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
 
             @Override // android.widget.AbsListView.OnScrollListener
             public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-                if (ListViewUtils.m8262b(i, i2, i3) && NewSongPublishFragment.this.mRequestState != RequestState.REQUESTING) {
-                    NewSongPublishFragment.this.requestDataList(NewSongPublishFragment.this.mPager.m4669a());
+                if (ListViewUtils.isNearBottom(i, i2, i3) && NewSongPublishFragment.this.mRequestState != RequestState.REQUESTING) {
+                    NewSongPublishFragment.this.requestDataList(NewSongPublishFragment.this.mPager.getCurrentPage());
                 }
             }
         });
@@ -127,13 +127,13 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
         updatePublishData(this.mResult);
     }
 
-    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.InterfaceC2019b
+    @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         this.mListHeader.onThemeLoaded();
         this.mAdapter.notifyDataSetChanged();
         this.mLoadingView.onThemeLoaded();
-        ThemeManager.m3269a(this.mListView, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.mListView, "BackgroundMaskColor");
     }
 
     protected void requestDataList(int i) {
@@ -158,7 +158,7 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
     public void updatePublishData(FirstPublishNewSongMoreResult firstPublishNewSongMoreResult) {
         if (firstPublishNewSongMoreResult != null) {
             if (!firstPublishNewSongMoreResult.isSuccess()) {
-                if (this.mPager.m4664c() == 1) {
+                if (this.mPager.getTotalPages() == 1) {
                     this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
                 } else {
                     this.mFooter.m7932a(true, 8, getString(R.string.load_comment_fail));
@@ -166,11 +166,11 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
                 this.mRequestState = RequestState.REQUESTED_FAIL;
                 return;
             }
-            if (this.mPager.m4664c() == 1) {
+            if (this.mPager.getTotalPages() == 1) {
                 this.mListView.addFooterView(this.mFooter.m7934a());
-                this.mPager.m4668a(1);
-                this.mPager.m4665b(firstPublishNewSongMoreResult.getPageCount());
-                this.mPager.m4663c(1);
+                this.mPager.setStartPage(1);
+                this.mPager.setTotalPages(firstPublishNewSongMoreResult.getPageCount());
+                this.mPager.setCurrentPage(1);
                 this.mHeaderDataList = firstPublishNewSongMoreResult.getSingleList();
                 this.mListHeader.mo1543a(this.mHeaderDataList, 3);
             }
@@ -179,8 +179,8 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
                 this.mAlbumList = new ArrayList<>();
             }
             this.mAlbumList.addAll(firstPublishNewSongMoreResult.getDataList());
-            if (!this.mPager.m4661d(this.mPager.m4662d())) {
-                this.mPager.m4663c(this.mPager.m4662d());
+            if (!this.mPager.isBeyondLastPage(this.mPager.getNextPage())) {
+                this.mPager.setCurrentPage(this.mPager.getNextPage());
             } else {
                 this.mListView.removeFooterView(this.mFooter.m7934a());
                 this.mListView.setOnScrollListener(null);
@@ -290,8 +290,8 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
                 TextView textView = (TextView) view.findViewById(R.id.new_song_publish_section_year);
                 ((TextView) view.findViewById(R.id.new_song_publish_section_week)).setVisibility(View.GONE);
                 textView.setVisibility(View.GONE);
-                ThemeManager.m3269a(findViewById, ThemeElement.COMMON_SEPARATOR);
-                ThemeManager.m3269a(textView, ThemeElement.TILE_TEXT);
+                ThemeManager.applyTheme(findViewById, ThemeElement.COMMON_SEPARATOR);
+                ThemeManager.applyTheme(textView, ThemeElement.TILE_TEXT);
             }
         }
 
@@ -318,7 +318,7 @@ public class NewSongPublishFragment extends SlidingClosableFragment implements A
                 c1542b.f5199b.setText(albumData.getTitle());
                 c1542b.f5198a.setTag(R.id.view_bind_data, albumData);
                 c1542b.f5198a.setOnClickListener(this.f5196g);
-                ThemeManager.m3269a(c1542b.f5199b, ThemeElement.COMMON_CONTENT_TEXT);
+                ThemeManager.applyTheme(c1542b.f5199b, ThemeElement.COMMON_CONTENT_TEXT);
                 ImageView imageView = c1542b.f5200c;
                 int m7225c = DisplayUtils.getWidth() / 4;
                 ImageCacheUtils.displayImage(imageView, albumData.getPicUrl(), m7225c, m7225c, (int) R.drawable.img_background_song_publish);

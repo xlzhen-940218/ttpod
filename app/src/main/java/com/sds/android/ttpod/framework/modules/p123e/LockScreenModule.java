@@ -42,8 +42,8 @@ public class LockScreenModule extends BaseModule {
     }
 
     public void startLockScreen() {
-        if (Preferences.m2871i(isAllowDefaultLockScreen())) {
-            if (PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).m2463m()) {
+        if (Preferences.isShowLockScreenEnabled(isAllowDefaultLockScreen())) {
+            if (PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus()) {
                 sContext.startActivity(new Intent(Action.LOCK_SCREEN_ACTIVITY_ENTRY).setFlags(268697600));
                 this.f6114b = true;
             }
@@ -62,11 +62,11 @@ public class LockScreenModule extends BaseModule {
     public void stopSystemLock() {
         try {
             if (!SDKVersionUtils.sdkThan13()) {
-                SystemLockManager.m4079a();
-                SystemLockManager.m4078a(new SystemLockManager.InterfaceC1899a() { // from class: com.sds.android.ttpod.framework.modules.e.a.1
-                    @Override // com.sds.android.ttpod.framework.modules.p123e.SystemLockManager.InterfaceC1899a
+                SystemLockManager.disableKeyguard();
+                SystemLockManager.requestUnlock(new SystemLockManager.OnUnlockListener() { // from class: com.sds.android.ttpod.framework.modules.e.a.1
+                    @Override // com.sds.android.ttpod.framework.modules.p123e.SystemLockManager.OnUnlockListener
                     /* renamed from: a */
-                    public void mo4071a() {
+                    public void onUnlocked() {
                         LogUtils.error(LockScreenModule.f6113a, "onReceive unlock success!");
                     }
                 });
