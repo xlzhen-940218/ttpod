@@ -3,6 +3,9 @@
 ## 项目简介
 本项目是经典音乐播放器 **天天动听 (TTPod) 7.6.1 版本** 的重新编译与修复版。旨在让这款曾经的经典应用能在现代 Android 开发环境（Android Studio）中重新焕发生命力，并修复已失效的在线服务。
 
+## 下载
+最新签名版 APK：[Releases](https://github.com/xlzhen-940218/ttpod/releases/latest)
+
 ## 核心进展
 - **代码修复**：将 JADX 反编译出的伪代码重构为可运行的 Java 源代码，修复了大量反编译导致的逻辑错误。
 - **环境适配**：全面支持最新版 Android Studio 编译，升级了 Gradle 插件及依赖库。
@@ -21,6 +24,20 @@
 ## 预览截图
 ![排行页](rank_page.jpg)
 ![播放页歌词](play_page_lrc.jpg)
+
+## 自动构建与发布
+仓库内置 GitHub Actions 工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml)，签名打包在 GitHub 上完成，无需本地出包。
+
+- **触发方式**
+    - 推送 `v*` 标签（如 `v7.6.1`），或在 Actions 页面手动运行并填写 tag：构建签名 APK 并创建 Release，产物为 `app-release.apk`。
+    - 推送 `main`：只构建并上传 workflow artifact，不创建 Release。
+- **签名**：密钥文件不入库，由仓库 Actions secrets 还原后签名。
+    - `KEYSTORE_BASE64`：JKS 文件的 base64 内容
+    - `KEYSTORE_PASSWORD` / `KEY_PASSWORD`：密钥库与私钥口令
+    - `KEY_ALIAS`：密钥别名
+- **构建环境**：JetBrains JDK 21（`gradle/gradle-daemon-jvm.properties` 指定）、`platforms;android-37.0`、`build-tools` 36/37；构建完成后用 `apksigner` 校验签名。
+- **本地构建（可选）**：`app/build.gradle` 从环境变量 `KEYSTORE_FILE`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD` 读取签名信息，未设置时产出未签名 APK。
+- **密钥备份**：签名密钥请在仓库之外另行备份，丢失后无法用新包覆盖升级已安装的旧版本。
 
 ## 待办事项 (To-Do)
 - [ ] **主题系统**：进一步修复皮肤/主题的加载问题（已完成部分）。
