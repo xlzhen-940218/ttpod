@@ -33,7 +33,9 @@
 仓库内置 GitHub Actions 工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml)，签名打包在 GitHub 上完成，无需本地出包。
 
 - **触发方式**
-    - 仅在推送 `v*` 版本标签（如 `v7.6.2`），或在 Actions 页面手动运行并填写 tag 时触发构建签名 APK 并创建 Release，产物为 `app-release.apk`（普通推送到 `main` 分支不再触发打包）。
+    - 仅在推送 `v*` 版本标签（如 `v7.6.2`），或在 Actions 页面手动运行并填写 tag 时触发构建签名 APK 并创建 Release，同时产出两个版本（普通推送到 `main` 分支不再触发打包）：
+        - `ttpod-full-release.apk`：完整版，内置 `assets/skin` 全套皮肤主题。
+        - `ttpod-noskin-release.apk`：精简无皮肤版，不含 `assets/skin`，体积大幅缩小。
 - **签名**：密钥文件不入库，由仓库 Actions secrets 还原后签名。
     - `KEYSTORE_BASE64`：JKS 文件的 base64 内容
     - `KEYSTORE_PASSWORD` / `KEY_PASSWORD`：密钥库与私钥口令

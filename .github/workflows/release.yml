@@ -52,7 +52,7 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           ls -l "$RUNNER_TEMP/release.jks"
 
-      - name: 构建 release APK
+      - name: 构建全量版与无皮肤精简版 release APK
         env:
           KEYSTORE_FILE: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -61,20 +61,32 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x ./gradlew
+          mkdir -p release-apks
+
+          # 1. 全量版（含 assets/skin 全套主题）
           ./gradlew :app:assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk release-apks/ttpod-full-release.apk
+
+          # 2. 无皮肤精简版（移除 assets/skin）
+          rm -rf app/src/main/assets/skin
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk release-apks/ttpod-noskin-release.apk
+
+          ls -lh release-apks/
 
       - name: 校验 APK 签名
         run: |
           set -euo pipefail
-          APK="$(ls app/build/outputs/apk/release/*.apk | head -n 1)"
-          echo "APK: $APK"
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs -v "$APK"
+          for APK in release-apks/*.apk; do
+            echo "Verifying $APK"
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs -v "$APK"
+          done
 
       - name: 上传构建产物
         uses: actions/upload-artifact@v7
         with:
-          name: ttpod-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: ttpod-release-apks
+          path: release-apks/*.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -84,6 +96,6 @@ jobs:
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           name: ${{ github.event.inputs.tag || github.ref_name }}
-          files: app/build/outputs/apk/release/*.apk
+          files: release-apks/*.apk
           generate_release_notes: true
           token: ${{ secrets.GITHUB_TOKEN }}
