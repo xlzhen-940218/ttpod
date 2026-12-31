@@ -33,8 +33,7 @@
 仓库内置 GitHub Actions 工作流 [`.github/workflows/release.yml`](.github/workflows/release.yml)，签名打包在 GitHub 上完成，无需本地出包。
 
 - **触发方式**
-    - 推送 `v*` 标签（如 `v7.6.2`），或在 Actions 页面手动运行并填写 tag：构建签名 APK 并创建 Release，产物为 `app-release.apk`。
-    - 推送 `main`：只构建并上传 workflow artifact，不创建 Release。
+    - 仅在推送 `v*` 版本标签（如 `v7.6.2`），或在 Actions 页面手动运行并填写 tag 时触发构建签名 APK 并创建 Release，产物为 `app-release.apk`（普通推送到 `main` 分支不再触发打包）。
 - **签名**：密钥文件不入库，由仓库 Actions secrets 还原后签名。
     - `KEYSTORE_BASE64`：JKS 文件的 base64 内容
     - `KEYSTORE_PASSWORD` / `KEY_PASSWORD`：密钥库与私钥口令
