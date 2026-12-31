@@ -12,36 +12,36 @@ import com.sds.android.sdk.lib.util.LogUtils;
 public class SimpleGridView extends ViewGroup {
 
     /* renamed from: a */
-    private int f7922a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f7923b;
+    private int stateValue2;
 
     public SimpleGridView(Context context) {
         super(context);
-        this.f7923b = 3;
-        m1548a();
+        this.stateValue2 = 3;
+        performAction();
     }
 
     public SimpleGridView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7923b = 3;
-        m1548a();
+        this.stateValue2 = 3;
+        performAction();
     }
 
     public SimpleGridView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7923b = 3;
-        m1548a();
+        this.stateValue2 = 3;
+        performAction();
     }
 
     public void setChildMargin(int i) {
-        this.f7922a = i;
+        this.stateValue = i;
     }
 
     /* renamed from: a */
-    private void m1548a() {
-        this.f7922a = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8.0f, getContext().getResources().getDisplayMetrics());
+    private void performAction() {
+        this.stateValue = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8.0f, getContext().getResources().getDisplayMetrics());
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -57,15 +57,15 @@ public class SimpleGridView extends ViewGroup {
             View childAt = getChildAt(i6);
             int measuredWidth = childAt.getMeasuredWidth();
             int measuredHeight = childAt.getMeasuredHeight();
-            if (i5 == this.f7923b) {
-                i7 = this.f7922a + measuredHeight + i7;
+            if (i5 == this.stateValue2) {
+                i7 = this.stateValue + measuredHeight + i7;
                 i8 = 0;
                 i5 = 0;
             }
             childAt.layout(i8, i7, i8 + measuredWidth, measuredHeight + i7);
             i5++;
             i6++;
-            i8 = this.f7922a + measuredWidth + i8;
+            i8 = this.stateValue + measuredWidth + i8;
         }
     }
 
@@ -81,7 +81,7 @@ public class SimpleGridView extends ViewGroup {
         if (mode != 1073741824 && size <= 0) {
             throw new IllegalStateException("Width must have an exact value or width size greate than 0 : " + Integer.toHexString(mode) + " width=" + size);
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - ((this.f7923b - 1) * this.f7922a)) / this.f7923b, MeasureSpec.EXACTLY);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - ((this.stateValue2 - 1) * this.stateValue)) / this.stateValue2, MeasureSpec.EXACTLY);
         int childCount = getChildCount();
         int i6 = 0;
         int i7 = 0;
@@ -103,8 +103,8 @@ public class SimpleGridView extends ViewGroup {
             i7 = Math.max(childAt.getMeasuredHeight(), i7);
         }
         if (childCount > 0) {
-            int i9 = ((childCount - 1) / this.f7923b) + 1;
-            i5 = ((i9 * this.f7922a) + (i7 * i9)) - this.f7922a;
+            int i9 = ((childCount - 1) / this.stateValue2) + 1;
+            i5 = ((i9 * this.stateValue) + (i7 * i9)) - this.stateValue;
         }
         setMeasuredDimension(size, i5);
     }
@@ -113,6 +113,6 @@ public class SimpleGridView extends ViewGroup {
         if (i < 1) {
             throw new IllegalArgumentException("列数不能小于1");
         }
-        this.f7923b = i;
+        this.stateValue2 = i;
     }
 }

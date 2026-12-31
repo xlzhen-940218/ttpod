@@ -58,7 +58,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     private MultiScreenLayout multiScreenLayout;
 
     /* renamed from: ac */
-    private boolean f4296ac;
+    private boolean isEnabled;
 
     /* renamed from: ad */
     private LyricToolMenu lyricToolMenu;
@@ -78,8 +78,8 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
         this.controllerNameArray = new SparseIntArray(4);
         this.icons = new ArrayList<>(4);
         this.lastDisplayPanelId = 0;
-        this.f4296ac = true;
-        m6458a(context, skinCache);
+        this.isEnabled = true;
+        handleContext(context, skinCache);
         setPlayLastDisplayPanelId(Preferences.getPlayLastDisplayPanelId());
         this.lyricToolMenu = new LyricToolMenu(context, applyDimension(60), -1);
         this.lyricToolMenu.setCallback(this);
@@ -87,29 +87,29 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
             @Override // android.widget.PopupWindow.OnDismissListener
             public void onDismiss() {
                 if (PlayerPortraitViewController.this.getCurrentLyricView() != null) {
-                    PlayerPortraitViewController.this.m6465L();
+                    PlayerPortraitViewController.this.performAction6();
                 }
             }
         });
         int m6418k = this.context.getResources().getDisplayMetrics().widthPixels - applyDimension(60);
         this.lyricColorPanel = new LyricColorPanel(context, m6418k, -2);
-        this.lyricColorPanel.m6508a(this);
+        this.lyricColorPanel.setLyricColorCallback(this);
         this.lyricFontPanel = new LyricFontPanel(context, m6418k, applyDimension(72));
-        this.lyricFontPanel.m6494a(this);
+        this.lyricFontPanel.setLyricFontPanelCallback(this);
     }
 
     /* renamed from: j */
-    private void m6420j(int i) {
-        PopupsUtils.m6721a(this.context.getString(i > 0 ? R.string.lyric_delay : R.string.lyric_forward) + Math.abs(i / 1000.0f) + this.context.getString(R.string.second));
+    private void showActionPopup(int i) {
+        PopupsUtils.showPopup2(this.context.getString(i > 0 ? R.string.lyric_delay : R.string.lyric_forward) + Math.abs(i / 1000.0f) + this.context.getString(R.string.second));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: L */
-    public void m6465L() {
+    public void performAction6() {
         int getTimeOffset;
         LyricView currentLyricView = getCurrentLyricView();
         if (currentLyricView != null && (getTimeOffset = currentLyricView.getTimeOffset()) != 0) {
-            mo6442a_(getTimeOffset);
+            updateContent12(getTimeOffset);
             currentLyricView.saveLyricFile(true);
         }
     }
@@ -127,7 +127,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     }
 
     /* renamed from: a */
-    private void m6458a(Context context, SkinCache skinCache) {
+    private void handleContext(Context context, SkinCache skinCache) {
         ViewEventController mainPanelViewController;
         if (skinCache == null || skinCache.getSerializableSkin() == null) {
             throw new IllegalArgumentException("illegal SkinCache");
@@ -139,7 +139,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
         if (m3852a != null) {
             MultiScreenLayout multiScreenLayout = (MultiScreenLayout) m3852a.buildView(context, skinCache);
             multiScreenLayout.setDrawingCacheBackgroundColor(0xff000000);
-            m6552c(m3852a.getFullScreen());
+            setIsEnabled2(m3852a.getFullScreen());
             SPanel[] c = m3852a.getSkinViews();
             if (c != null) {
                 ViewEventController[] viewEventControllerArr = new ViewEventController[4];
@@ -172,7 +172,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
                             for (SComponent sComponent : getComponents) {
                                 View buildView = sComponent.buildView(context, skinCache);
                                 if (buildView != null) {
-                                    mainPanelViewController.m6529c(buildView);
+                                    mainPanelViewController.handleView4(buildView);
                                 }
                             }
                         }
@@ -180,17 +180,17 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
                         if (getEvents != null) {
                             EventHandler eventHandler = new EventHandler(Looper.myLooper());
                             for (SEvent sEvent : getEvents) {
-                                mainPanelViewController.m6517a(sEvent.getTriggers(), eventHandler.m6562a(sEvent));
+                                mainPanelViewController.handleStringArray(sEvent.getTriggers(), eventHandler.getEventExecutor(sEvent));
                             }
                         }
                     }
                 }
                 for (ViewEventController viewEventController : viewEventControllerArr) {
                     if (viewEventController != null) {
-                        m6454a(viewEventController);
+                        handleViewEventController(viewEventController);
                     }
                 }
-                m6450a(multiScreenLayout, false);
+                handleMultiScreenLayout(multiScreenLayout, false);
                 LogUtils.debug("PlayerPortraitViewController", "player views created. cost : " + (System.currentTimeMillis() - currentTimeMillis) + " ms");
             }
         }
@@ -199,22 +199,22 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6452a(SkinEventHandler skinEventHandler) {
-        super.mo6452a(skinEventHandler);
+    public void handleSkinEventHandler(SkinEventHandler skinEventHandler) {
+        super.handleSkinEventHandler(skinEventHandler);
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6452a(skinEventHandler);
+            it.next().handleSkinEventHandler(skinEventHandler);
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a_ */
-    public void mo6442a_(int i) {
+    public void updateContent12(int i) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6442a_(i);
+            it.next().updateContent12(i);
         }
-        super.mo6442a_(i);
+        super.updateContent12(i);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
@@ -242,8 +242,8 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.BasePlayerViewController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b */
-    public void mo6441b() {
-        super.mo6441b();
+    public void savePreferenceValue() {
+        super.savePreferenceValue();
         if (this.multiScreenLayout != null) {
             Preferences.setPlayerLastDisplayPanel(getLastDisplayPanelId());
             this.multiScreenLayout.setScreenChangeListener(null);
@@ -252,7 +252,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
         }
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6441b();
+            it.next().savePreferenceValue();
         }
         this.viewEventControllers.clear();
         this.controllerNameArray.clear();
@@ -264,19 +264,19 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.BasePlayerViewController
     /* renamed from: c */
-    public void mo6432c() {
-        PopupsUtils.m6723a(this.lyricToolMenu);
-        PopupsUtils.m6723a(this.lyricColorPanel);
-        PopupsUtils.m6723a(this.lyricFontPanel);
+    public void showActionPopup2() {
+        PopupsUtils.dismissPopup2(this.lyricToolMenu);
+        PopupsUtils.dismissPopup2(this.lyricColorPanel);
+        PopupsUtils.dismissPopup2(this.lyricFontPanel);
     }
 
     /* renamed from: a */
-    public void m6454a(ViewEventController viewEventController) {
-        m6460a(this.viewEventControllers.size(), viewEventController);
+    public void handleViewEventController(ViewEventController viewEventController) {
+        updateContent2(this.viewEventControllers.size(), viewEventController);
     }
 
     /* renamed from: a */
-    public void m6460a(int i, ViewEventController viewEventController) {
+    public void updateContent2(int i, ViewEventController viewEventController) {
         this.viewEventControllers.add(i, viewEventController);
         String E = viewEventController == null ? null : viewEventController.getControllerName();
         if (E != null) {
@@ -286,24 +286,24 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public View mo6445a(String str) {
+    public View getViewValue(String str) {
         if (!TextUtils.isEmpty(str)) {
             int lastIndexOf = str.lastIndexOf(46);
             if (lastIndexOf > 0) {
                 String substring = str.substring(0, lastIndexOf);
                 String substring2 = str.substring(lastIndexOf + 1);
                 if (ThemeElement.PANEL_COMMON.equals(substring)) {
-                    return super.mo6445a(substring2);
+                    return super.getViewValue(substring2);
                 }
                 Iterator<ViewEventController> it = this.viewEventControllers.iterator();
                 while (it.hasNext()) {
                     ViewEventController next = it.next();
                     if (substring.equals(next.getControllerName())) {
-                        return next.mo6445a(substring2);
+                        return next.getViewValue(substring2);
                     }
                 }
             } else {
-                return super.mo6445a(str);
+                return super.getViewValue(str);
             }
         }
         return null;
@@ -311,32 +311,32 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController
     /* renamed from: b */
-    public void mo6434b(String str) {
+    public void updateContent10(String str) {
         if (!TextUtils.isEmpty(str) && this.viewEventControllers != null) {
             int lastIndexOf = str.lastIndexOf(46);
             if (lastIndexOf > 0) {
                 String substring = str.substring(0, lastIndexOf);
                 String substring2 = str.substring(lastIndexOf + 1);
                 if (ThemeElement.PANEL_COMMON.equals(substring)) {
-                    super.mo6434b(substring2);
+                    super.updateContent10(substring2);
                     return;
                 }
                 Iterator<ViewEventController> it = this.viewEventControllers.iterator();
                 while (it.hasNext()) {
                     ViewEventController next = it.next();
                     if (substring.equals(next.getControllerName())) {
-                        next.mo6434b(substring2);
+                        next.updateContent10(substring2);
                         return;
                     }
                 }
                 return;
             }
-            super.mo6434b(str);
+            super.updateContent10(str);
         }
     }
 
     /* renamed from: d */
-    public void m6429d() {
+    public void performAction3() {
     }
 
     /* renamed from: g */
@@ -356,12 +356,12 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     private void setLastDisplayPanelId(int id) {
         this.lastDisplayPanelId = id;
         this.currentViewEventController = getCurrentViewEventController(id);
-        m6462O();
-        m6463N();
+        performAction4();
+        performAction5();
     }
 
     /* renamed from: N */
-    private void m6463N() {
+    private void performAction5() {
         String E = this.currentViewEventController == null ? null : this.currentViewEventController.getControllerName();
         if ("Visual".equals(E)) {
             //LocalStatistic.m5134aT();
@@ -371,7 +371,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     }
 
     /* renamed from: O */
-    private void m6462O() {
+    private void performAction4() {
         String E = this.currentViewEventController == null ? null : this.currentViewEventController.getControllerName();
         Iterator<Icon> it = this.icons.iterator();
         while (it.hasNext()) {
@@ -385,7 +385,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     /* renamed from: c */
     public ViewEventController getCurrentViewEventController(int i) {
         int size = this.viewEventControllers.size();
-        if (this.f4296ac) {
+        if (this.isEnabled) {
             if (i < 0) {
                 i = size - 1;
             } else if (i >= size) {
@@ -400,14 +400,14 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6459a(long playingTime, float progress) {
+    public void updateContent14(long playingTime, float progress) {
         if (this.viewEventControllers != null) {
             Iterator<ViewEventController> it = this.viewEventControllers.iterator();
             while (it.hasNext()) {
-                it.next().mo6459a(playingTime, progress);
+                it.next().updateContent14(playingTime, progress);
             }
         }
-        super.mo6459a(playingTime, progress);
+        super.updateContent14(playingTime, progress);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
@@ -431,138 +431,138 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6447a(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
+    public void savePreferenceValue2(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6447a(mediaItem, bitmap, lyric);
+            it.next().savePreferenceValue2(mediaItem, bitmap, lyric);
         }
-        super.mo6447a(mediaItem, bitmap, lyric);
+        super.savePreferenceValue2(mediaItem, bitmap, lyric);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: d */
-    public void mo6428d(int i) {
+    public void updateContent9(int i) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6428d(i);
+            it.next().updateContent9(i);
         }
-        super.mo6428d(i);
+        super.updateContent9(i);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6446a(PlayStatus playStatus) {
+    public void handlePlayStatus2(PlayStatus playStatus) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6446a(playStatus);
+            it.next().handlePlayStatus2(playStatus);
         }
-        super.mo6446a(playStatus);
+        super.handlePlayStatus2(playStatus);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6443a(boolean z) {
-        super.mo6443a(z);
+    public void updateContent13(boolean z) {
+        super.updateContent13(z);
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6443a(z);
+            it.next().updateContent13(z);
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: h */
-    public void mo6423h() {
+    public void performAction22() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6423h();
+            it.next().performAction22();
         }
-        super.mo6423h();
+        super.performAction22();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: i */
-    public void mo6422i() {
+    public void performAction21() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6422i();
+            it.next().performAction21();
         }
-        super.mo6422i();
+        super.performAction21();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: j */
-    public void mo6421j() {
+    public void performAction20() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6421j();
+            it.next().performAction20();
         }
-        super.mo6421j();
+        super.performAction20();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: k */
-    public void mo6419k() {
+    public void performAction19() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6419k();
+            it.next().performAction19();
         }
-        super.mo6419k();
+        super.performAction19();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: l */
-    public void mo6417l() {
+    public void performAction18() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6417l();
+            it.next().performAction18();
         }
-        super.mo6417l();
+        super.performAction18();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: m */
-    public void mo6415m() {
+    public void performAction17() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6415m();
+            it.next().performAction17();
         }
-        super.mo6415m();
+        super.performAction17();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6451a(Lyric lyric) {
+    public void handleLyric2(Lyric lyric) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6451a(lyric);
+            it.next().handleLyric2(lyric);
         }
-        super.mo6451a(lyric);
+        super.handleLyric2(lyric);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6457a(Bitmap bitmap) {
+    public void handleBitmap4(Bitmap bitmap) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6457a(bitmap);
+            it.next().handleBitmap4(bitmap);
         }
-        super.mo6457a(bitmap);
-        m6430c(bitmap);
+        super.handleBitmap4(bitmap);
+        handleBitmap(bitmap);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b */
-    public void mo6438b(Bitmap bitmap) {
+    public void handleBitmap3(Bitmap bitmap) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6438b(bitmap);
+            it.next().handleBitmap3(bitmap);
         }
-        super.mo6438b(bitmap);
-        m6430c(bitmap);
+        super.handleBitmap3(bitmap);
+        handleBitmap(bitmap);
     }
 
     /* renamed from: c */
-    private void m6430c(Bitmap bitmap) {
+    private void handleBitmap(Bitmap bitmap) {
         if (this.multiScreenLayout != null) {
             this.multiScreenLayout.setSecondBackgroundBitmap(bitmap);
         }
@@ -570,60 +570,60 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: n */
-    public void mo6413n() {
+    public void performAction16() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6413n();
+            it.next().performAction16();
         }
-        super.mo6413n();
+        super.performAction16();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: o */
-    public void mo6412o() {
+    public void performAction15() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6412o();
+            it.next().performAction15();
         }
-        super.mo6412o();
+        super.performAction15();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: p */
-    public void mo6411p() {
+    public void performAction14() {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6411p();
+            it.next().performAction14();
         }
-        super.mo6411p();
+        super.performAction14();
     }
 
     /* renamed from: a */
-    private void m6450a(MultiScreenLayout multiScreenLayout, boolean z) {
+    private void handleMultiScreenLayout(MultiScreenLayout multiScreenLayout, boolean z) {
         if (multiScreenLayout != null) {
             if (multiScreenLayout != this.multiScreenLayout || z) {
-                m6444a(getViews(), multiScreenLayout, -1);
+                handleViewList(getViews(), multiScreenLayout, -1);
                 multiScreenLayout.setMaxScreen(this.viewEventControllers.size());
                 Iterator<ViewEventController> it = this.viewEventControllers.iterator();
                 int i = 0;
                 while (it.hasNext()) {
                     ViewEventController next = it.next();
-                    next.m6545H();
+                    next.performAction8();
                     int i2 = i + 1;
-                    m6444a(next.getViews(), multiScreenLayout, i);
-                    next.mo6403b_();
+                    handleViewList(next.getViews(), multiScreenLayout, i);
+                    next.performAction13();
                     if (next instanceof PanelViewController) {
-                        ((PanelViewController) next).m6470a(this);
+                        ((PanelViewController) next).setPlayerPortraitViewController(this);
                         if (next instanceof VisualizerPanelViewController) {
-                            this.f4185c = next.m6542K();
+                            this.lineVisualization = next.getVisualizationView();
                         }
                     }
                     i = i2;
                 }
                 this.multiScreenLayout = multiScreenLayout;
                 setRepeatListener((View) this.multiScreenLayout, true);
-                m6545H();
-                mo6403b_();
+                performAction8();
+                performAction13();
                 this.multiScreenLayout.setScreenChangeListener(this);
                 this.multiScreenLayout.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             }
@@ -632,16 +632,16 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6456a(View view) {
+    public void handleView6(View view) {
         Object tag;
         int i;
         if ("NavigationIcon".equals(view.getTag()) && (tag = view.getTag(R.id.tag_event_on_click)) != null
                 && (i = this.controllerNameArray.get(tag.hashCode(), -1)) >= 0) {
             setPlayLastDisplayPanelId(i);
         } else if ((view == this.multiScreenLayout || view == this.albumCoverAnimTransView) && this.currentViewEventController != null) {
-            this.currentViewEventController.mo6456a(view);
+            this.currentViewEventController.handleView6(view);
         } else {
-            super.mo6456a(view);
+            super.handleView6(view);
         }
     }
 
@@ -652,7 +652,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     }
 
     /* renamed from: a */
-    private void m6444a(Collection<View> collection, MultiScreenLayout multiScreenLayout, int i) {
+    private void handleViewList(Collection<View> collection, MultiScreenLayout multiScreenLayout, int i) {
         if (collection != null) {
             for (View view : collection) {
                 SkinLayoutParams getSkinLayoutParams = SkinLayoutParams.getSkinLayoutParams(view);
@@ -681,7 +681,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
             int size = this.viewEventControllers.size();
             int width = this.multiScreenLayout.getWidth();
             for (int i3 = 0; i3 < size; i3++) {
-                this.viewEventControllers.get(i3).m6512i((i3 - i) * width);
+                this.viewEventControllers.get(i3).setStateValue2((i3 - i) * width);
             }
             setLastDisplayPanelId(i);
             if (i2 >= 0 && i2 < size) {
@@ -691,8 +691,8 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
                 this.currentViewEventController.onPanelShow();
             }
         }
-        if (m6557C()) {
-            m6558B();
+        if (checkCondition()) {
+            performAction11();
         }
     }
 
@@ -708,11 +708,11 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b */
-    public void mo6439b(int i, int i2) {
-        super.mo6439b(i, i2);
+    public void updateContent11(int i, int i2) {
+        super.updateContent11(i, i2);
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().mo6439b(i, i2);
+            it.next().updateContent11(i, i2);
         }
     }
 
@@ -728,7 +728,7 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     public void onPanelShow() {
         super.onPanelShow();
         getMultiScreenLayout().setKeepScreenOn(Preferences.isBacklightPlayerEnabled());
-        m6463N();
+        performAction5();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricFontPanel.InterfaceC1229a
@@ -736,28 +736,28 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     public void onDismiss(int i) {
         Iterator<ViewEventController> it = this.viewEventControllers.iterator();
         while (it.hasNext()) {
-            it.next().m6523h(i);
+            it.next().updateContent4(i);
         }
-        super.m6523h(i);
+        super.updateContent4(i);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricToolMenu.InterfaceC1231a
     /* renamed from: s */
     public void slowUp() {
-        m6414m(-500);
+        updateContent(-500);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricToolMenu.InterfaceC1231a
     /* renamed from: t */
     public void slowDown() {
-        m6414m(500);
+        updateContent(500);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricToolMenu.InterfaceC1231a
     /* renamed from: u */
     public void reset() {
-        m6414m(0);
-        PopupsUtils.m6760a((int) R.string.lyric_reset);
+        updateContent(0);
+        PopupsUtils.updateContent((int) R.string.lyric_reset);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricToolMenu.InterfaceC1231a
@@ -784,26 +784,26 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricToolMenu.InterfaceC1231a
     /* renamed from: v */
     public void deleteLyric() {
-        this.skinEventHandler.mo3717a(32, null);
+        this.skinEventHandler.requestSetPosition(32, null);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricColorPanel.InterfaceC1226b
     /* renamed from: f */
     public void onItemClick(int i) {
         Preferences.setLyricHighlightColor(i);
-        mo6428d(i);
+        updateContent9(i);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p095b.LyricFontPanel.InterfaceC1229a
     /* renamed from: g */
     public void onTouch(int i) {
         if (this.currentViewEventController != null) {
-            this.currentViewEventController.m6523h(i);
+            this.currentViewEventController.updateContent4(i);
         }
     }
 
     /* renamed from: w */
-    public void m6405w() {
+    public void performAction2() {
         if (this.multiScreenLayout != null) {
             if (this.currentViewEventController instanceof LyricPanelViewController) {
                 this.lyricToolMenu.setVisibility(0);
@@ -815,13 +815,13 @@ public class PlayerPortraitViewController extends BasePlayerViewController imple
     }
 
     /* renamed from: m */
-    private void m6414m(int i) {
+    private void updateContent(int i) {
         LyricView m6464M = getCurrentLyricView();
         if (m6464M != null) {
             if (i == 0) {
                 m6464M.resetTimeOffset();
             } else {
-                m6420j(m6464M.adjustTimeOffset(i));
+                showActionPopup(m6464M.adjustTimeOffset(i));
             }
         }
     }

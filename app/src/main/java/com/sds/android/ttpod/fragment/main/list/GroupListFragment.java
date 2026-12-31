@@ -37,7 +37,7 @@ import java.util.Map;
 
 /* loaded from: classes.dex */
 public class GroupListFragment extends BaseGroupListFragment implements IOrderAble, ISearchAble {
-    private static final SparseArray<C1641a> CLICK_ACTION_MAP = new SparseArray<>();
+    private static final SparseArray<ItemHolder11> CLICK_ACTION_MAP = new SparseArray<>();
     private static final long DELAY_LAUNCH = 200;
     public static final String KEY_GROUP_TYPE = "group_type";
     private static final SparseArray<SAction> ORDERID_ACTION_MAP;
@@ -58,19 +58,19 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
         if (this.mGroupType != GroupType.CUSTOM_LOCAL && this.mGroupType != GroupType.CUSTOM_ALL && this.mGroupType != GroupType.DEFAULT_ALBUM && this.mGroupType != GroupType.DEFAULT_ARTIST && this.mGroupType != GroupType.DEFAULT_FOLDER && this.mGroupType != GroupType.DEFAULT_GENRE) {
             throw new IllegalArgumentException("GroupType must be GroupType.CUSTOM_LOCAL, GroupType.DEFAULT_ARTIST, GroupType.DEFAULT_ALBUM, GroupType.DEFAULT_FOLDER or GroupType.DEFAULT_GENRE");
         }
-        C1641a c1641a = CLICK_ACTION_MAP.get(this.mGroupType.ordinal());
+        ItemHolder11 c1641a = CLICK_ACTION_MAP.get(this.mGroupType.ordinal());
         if (c1641a == null) {
             return;
         }
-        setPage(c1641a.f5371b);
+        setPage(c1641a.sPage);
     }
 
     static {
-        CLICK_ACTION_MAP.append(GroupType.DEFAULT_ARTIST.ordinal(), new C1641a(SAction.ACTION_LOCAL_ARTIST_CLICK, SPage.PAGE_LOCAL_ARTIST, SPage.PAGE_LOCAL_ARTIST_DETAIL));
-        CLICK_ACTION_MAP.append(GroupType.DEFAULT_ALBUM.ordinal(), new C1641a(SAction.ACTION_LOCAL_ALBUM_CLICK, SPage.PAGE_LOCAL_ALBUM, SPage.PAGE_LOCAL_ALBUM_DETAIL));
-        CLICK_ACTION_MAP.append(GroupType.DEFAULT_FOLDER.ordinal(), new C1641a(SAction.ACTION_LOCAL_FOLDER_CLICK, SPage.PAGE_LOCAL_FOLDER, SPage.PAGE_LOCAL_FOLDER_DETAIL));
-        CLICK_ACTION_MAP.append(GroupType.CUSTOM_LOCAL.ordinal(), new C1641a(SAction.ACTION_NONE, SPage.PAGE_MY_SONGLIST, SPage.PAGE_NONE));
-        CLICK_ACTION_MAP.append(GroupType.CUSTOM_ALL.ordinal(), new C1641a(SAction.ACTION_NONE, SPage.PAGE_MY_SONGLIST, SPage.PAGE_NONE));
+        CLICK_ACTION_MAP.append(GroupType.DEFAULT_ARTIST.ordinal(), new ItemHolder11(SAction.ACTION_LOCAL_ARTIST_CLICK, SPage.PAGE_LOCAL_ARTIST, SPage.PAGE_LOCAL_ARTIST_DETAIL));
+        CLICK_ACTION_MAP.append(GroupType.DEFAULT_ALBUM.ordinal(), new ItemHolder11(SAction.ACTION_LOCAL_ALBUM_CLICK, SPage.PAGE_LOCAL_ALBUM, SPage.PAGE_LOCAL_ALBUM_DETAIL));
+        CLICK_ACTION_MAP.append(GroupType.DEFAULT_FOLDER.ordinal(), new ItemHolder11(SAction.ACTION_LOCAL_FOLDER_CLICK, SPage.PAGE_LOCAL_FOLDER, SPage.PAGE_LOCAL_FOLDER_DETAIL));
+        CLICK_ACTION_MAP.append(GroupType.CUSTOM_LOCAL.ordinal(), new ItemHolder11(SAction.ACTION_NONE, SPage.PAGE_MY_SONGLIST, SPage.PAGE_NONE));
+        CLICK_ACTION_MAP.append(GroupType.CUSTOM_ALL.ordinal(), new ItemHolder11(SAction.ACTION_NONE, SPage.PAGE_MY_SONGLIST, SPage.PAGE_NONE));
         ORDERID_ACTION_MAP = new SparseArray<>();
         ORDERID_ACTION_MAP.append(7, SAction.ACTION_MENU_ORDER_BY_TITLE);
         ORDERID_ACTION_MAP.append(10, SAction.ACTION_MENU_ORDER_BY_ADDED_TIME);
@@ -83,21 +83,21 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.list.GroupListFragment$a */
     /* loaded from: classes.dex */
-    public static final class C1641a {
+    public static final class ItemHolder11 {
 
         /* renamed from: a */
-        private SAction f5370a;
+        private SAction sAction;
 
         /* renamed from: b */
-        private SPage f5371b;
+        private SPage sPage;
 
         /* renamed from: c */
-        private SPage f5372c;
+        private SPage sPage2;
 
-        private C1641a(SAction sAction, SPage sPage, SPage sPage2) {
-            this.f5370a = sAction;
-            this.f5371b = sPage;
-            this.f5372c = sPage2;
+        private ItemHolder11(SAction sAction, SPage sPage, SPage sPage2) {
+            this.sAction = sAction;
+            this.sPage = sPage;
+            this.sPage2 = sPage2;
         }
     }
 
@@ -199,7 +199,7 @@ public class GroupListFragment extends BaseGroupListFragment implements IOrderAb
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment
     public void onGroupItemClicked(GroupItem groupItem) {
-        C1641a c1641a;
+        ItemHolder11 c1641a;
         if (isLocalGroup() && (c1641a = CLICK_ACTION_MAP.get(this.mGroupType.ordinal())) != null) {
             //SUserUtils.m4956a(c1641a.f5370a, c1641a.f5372c);
         }

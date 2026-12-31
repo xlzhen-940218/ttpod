@@ -10,23 +10,23 @@ import android.widget.AbsListView;
 public class DragSortItemView extends ViewGroup {
 
     /* renamed from: a */
-    private int f8087a;
+    private int stateValue;
 
     public DragSortItemView(Context context) {
         super(context);
-        this.f8087a = 48;
+        this.stateValue = 48;
         setLayoutParams(new AbsListView.LayoutParams(-1, -2));
     }
 
     public void setGravity(int i) {
-        this.f8087a = i;
+        this.stateValue = i;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         View childAt = getChildAt(0);
         if (childAt != null) {
-            if (this.f8087a == 48) {
+            if (this.stateValue == 48) {
                 childAt.layout(0, 0, getMeasuredWidth(), childAt.getMeasuredHeight());
             } else {
                 childAt.layout(0, getMeasuredHeight() - childAt.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());

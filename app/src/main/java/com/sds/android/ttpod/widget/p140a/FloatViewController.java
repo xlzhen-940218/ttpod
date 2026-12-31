@@ -7,11 +7,11 @@ import android.view.View;
 /* loaded from: classes.dex */
 public interface FloatViewController {
     /* renamed from: a */
-    void mo1422a(View view);
+    void handleView2(View view);
 
     /* renamed from: a */
-    void mo1421a(View view, Point point, Point point2);
+    void handleView(View view, Point point, Point point2);
 
     /* renamed from: c */
-    View mo1420c(int i);
+    View getViewValue(int i);
 }

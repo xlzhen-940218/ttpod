@@ -23,42 +23,42 @@ import java.util.List;
 public class SoundRecognizer implements MRadarSdkListener {
 
     /* renamed from: a */
-    private static final String f6379a = SoundRecognizer.class.getSimpleName();
+    private static final String TAG = SoundRecognizer.class.getSimpleName();
 
     /* renamed from: h */
-    private static SoundRecognizer f6380h;
+    private static SoundRecognizer soundRecognizer;
 
     /* renamed from: b */
-    private double f6381b;
+    private double amount;
 
     /* renamed from: c */
-    private DoresoManager f6382c;
+    private DoresoManager doresoManager;
 
     /* renamed from: d */
-    private boolean f6383d;
+    private boolean isEnabled;
 
     /* renamed from: f */
-    private boolean f6385f;
+    private boolean isEnabled2;
 
     /* renamed from: g */
-    private long f6386g;
+    private long timeMs;
 
     /* renamed from: e */
-    private boolean f6384e = true;
+    private boolean isEnabled3 = true;
 
     /* renamed from: i */
-    private Handler f6387i = new Handler() { // from class: com.sds.android.ttpod.framework.modules.search.b.1
+    private Handler handler = new Handler() { // from class: com.sds.android.ttpod.framework.modules.search.b.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             List list;
             switch (message.what) {
                 case 1:
-                    LogUtils.debug(SoundRecognizer.f6379a, "MSG_FAILED: " + message.obj);
+                    LogUtils.debug(SoundRecognizer.TAG, "MSG_FAILED: " + message.obj);
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SEARCH_RECOGNIZE_ERROR, (RecognizerStatus) message.obj), ModuleID.SEARCH);
                     return;
                 case 2:
                     DoresoMusicTrack[] doresoMusicTrackArr = (DoresoMusicTrack[]) message.obj;
-                    LogUtils.debug(SoundRecognizer.f6379a, "MSG_RESULT_OK: " + (doresoMusicTrackArr == null ? "null" : "length" + doresoMusicTrackArr.length));
+                    LogUtils.debug(SoundRecognizer.TAG, "MSG_RESULT_OK: " + (doresoMusicTrackArr == null ? "null" : "length" + doresoMusicTrackArr.length));
                     if (doresoMusicTrackArr == null || doresoMusicTrackArr.length <= 0) {
                         list = null;
                     } else {
@@ -84,98 +84,98 @@ public class SoundRecognizer implements MRadarSdkListener {
     /* renamed from: b */
     public static SoundRecognizer getInstance() {
         synchronized (SoundRecognizer.class) {
-            if (f6380h == null) {
-                f6380h = new SoundRecognizer(BaseApplication.getApplication());
+            if (soundRecognizer == null) {
+                soundRecognizer = new SoundRecognizer(BaseApplication.getApplication());
             }
         }
-        return f6380h;
+        return soundRecognizer;
     }
 
     public SoundRecognizer(Context context) {
-        this.f6382c = new DoresoManager(context, "0D5C1E6FF3701743C34A02BE7CF3A96E");
-        this.f6382c.setmRadarSdkListener(this);
+        this.doresoManager = new DoresoManager(context, "0D5C1E6FF3701743C34A02BE7CF3A96E");
+        this.doresoManager.setmRadarSdkListener(this);
     }
 
     /* renamed from: c */
     public synchronized void startRecognize() {
-        if (!this.f6383d) {
-            LogUtils.debug(f6379a, "recognize start");
-            this.f6386g = System.currentTimeMillis();
-            this.f6382c.m8997a((File) null);
-            this.f6383d = true;
-            this.f6384e = true;
-            this.f6385f = false;
+        if (!this.isEnabled) {
+            LogUtils.debug(TAG, "recognize start");
+            this.timeMs = System.currentTimeMillis();
+            this.doresoManager.handleFile((File) null);
+            this.isEnabled = true;
+            this.isEnabled3 = true;
+            this.isEnabled2 = false;
         }
     }
 
     /* renamed from: d */
     public synchronized void stopRecognize() {
-        if (this.f6383d) {
-            LogUtils.debug(f6379a, "stop()");
-            this.f6382c.onRecordEnd();
+        if (this.isEnabled) {
+            LogUtils.debug(TAG, "stop()");
+            this.doresoManager.onRecordEnd();
         }
     }
 
     /* renamed from: e */
     public synchronized void cancelRecognize() {
-        if (!this.f6385f) {
-            LogUtils.debug(f6379a, "cancel()");
-            this.f6382c.m8996b();
-            this.f6383d = false;
-            this.f6384e = false;
-            this.f6385f = true;
-            f6380h = null;
+        if (!this.isEnabled2) {
+            LogUtils.debug(TAG, "cancel()");
+            this.doresoManager.performAction();
+            this.isEnabled = false;
+            this.isEnabled3 = false;
+            this.isEnabled2 = true;
+            soundRecognizer = null;
         }
     }
 
     /* renamed from: f */
     public double getCurrentVolume() {
-        return this.f6381b;
+        return this.amount;
     }
 
     @Override // com.mradar.sdk.record.DoresoListener
     /* renamed from: a */
     public void onVolumeChanged(double d) {
-        this.f6381b = d;
+        this.amount = d;
     }
 
     @Override // com.mradar.sdk.record.DoresoListener
     /* renamed from: a */
     public void onError(int i, String str) {
-        LogUtils.debug(f6379a, "onError errorcode=" + i + ":" + str);
-        LogUtils.debug(f6379a, "recognize onError cost time: " + (System.currentTimeMillis() - this.f6386g) + "ms");
-        if (!this.f6385f) {
-            LogUtils.debug(f6379a, "cancel");
-            this.f6382c.m8996b();
-            this.f6385f = true;
-            this.f6383d = false;
+        LogUtils.debug(TAG, "onError errorcode=" + i + ":" + str);
+        LogUtils.debug(TAG, "recognize onError cost time: " + (System.currentTimeMillis() - this.timeMs) + "ms");
+        if (!this.isEnabled2) {
+            LogUtils.debug(TAG, "cancel");
+            this.doresoManager.performAction();
+            this.isEnabled2 = true;
+            this.isEnabled = false;
         }
-        if (this.f6384e) {
+        if (this.isEnabled3) {
             RecognizerStatus enumC1975a = RecognizerStatus.NO_RESULT;
             if (i == 4001 || i == 4002) {
                 enumC1975a = RecognizerStatus.NOT_CONNECT;
             }
-            this.f6387i.sendMessage(this.f6387i.obtainMessage(1, enumC1975a));
+            this.handler.sendMessage(this.handler.obtainMessage(1, enumC1975a));
         }
     }
 
     @Override // com.mradar.sdk.record.DoresoListener
     /* renamed from: a */
     public void onRecordEnd() {
-        LogUtils.debug(f6379a, "onRecordEnd");
-        this.f6382c.onRecordEnd();
-        this.f6383d = false;
+        LogUtils.debug(TAG, "onRecordEnd");
+        this.doresoManager.onRecordEnd();
+        this.isEnabled = false;
     }
 
     @Override // com.mradar.sdk.record.DoresoListener
     /* renamed from: a */
     public void onFinish(DoresoMusicTrack[] doresoMusicTrackArr,String str) {
-        LogUtils.debug(f6379a, "onFinish");
-        LogUtils.debug(f6379a, "recognize onFinish cost time: " + (System.currentTimeMillis() - this.f6386g) + "ms");
-        this.f6382c.onRecordEnd();
-        this.f6383d = false;
-        if (this.f6384e) {
-            this.f6387i.sendMessage(this.f6387i.obtainMessage(2, doresoMusicTrackArr));
+        LogUtils.debug(TAG, "onFinish");
+        LogUtils.debug(TAG, "recognize onFinish cost time: " + (System.currentTimeMillis() - this.timeMs) + "ms");
+        this.doresoManager.onRecordEnd();
+        this.isEnabled = false;
+        if (this.isEnabled3) {
+            this.handler.sendMessage(this.handler.obtainMessage(2, doresoMusicTrackArr));
         }
     }
 }

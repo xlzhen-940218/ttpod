@@ -49,8 +49,8 @@ public class ApShareEntryFragment extends SlidingClosableFragment {
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         super.onCreateContentView(layoutInflater, viewGroup, bundle);
         ActionBarController actionBarController = getActionBarController();
-        ActionBarUtils.m8129b(actionBarController);
-        actionBarController.m7189b(R.string.share_fast_send);
+        ActionBarUtils.handleActionBarController(actionBarController);
+        actionBarController.updateContent18(R.string.share_fast_send);
         View inflate = layoutInflater.inflate(R.layout.activity_apshare_entry, (ViewGroup) null);
         this.mShare = (TextView) inflate.findViewById(R.id.tv_share);
         this.mShare.setOnClickListener(this.mOnClickListener);

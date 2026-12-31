@@ -32,17 +32,17 @@ public abstract class BaseStarCategoryFragment extends BaseFragment implements A
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.musiccircle_user_list_layout, (ViewGroup) null, false);
         this.mStateView = (StateView) inflate.findViewById(R.id.user_loadingview);
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
         this.mReloadView = this.mStateView.findViewById(R.id.loadingview_failed);
         this.mReloadView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.musiccircle.BaseStarCategoryFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    BaseStarCategoryFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    BaseStarCategoryFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     BaseStarCategoryFragment.this.onRequestData();
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
         this.mListView = (ListView) this.mStateView.findViewById(R.id.user_listview);
@@ -53,7 +53,7 @@ public abstract class BaseStarCategoryFragment extends BaseFragment implements A
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public void setLoadingState(StateView.EnumC2248b enumC2248b) {
+    public void setLoadingState(StateView.ResultStatus enumC2248b) {
         this.mStateView.setState(enumC2248b);
     }
 

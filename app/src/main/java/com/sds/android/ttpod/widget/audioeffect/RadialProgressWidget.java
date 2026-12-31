@@ -23,49 +23,49 @@ import com.sds.android.ttpod.R;
 public class RadialProgressWidget extends View {
 
     /* renamed from: W */
-    private static int f8139W = 50;
+    private static int stateValue9 = 50;
 
     /* renamed from: A */
-    private boolean f8140A;
+    private boolean isEnabled4;
 
     /* renamed from: B */
-    private boolean f8141B;
+    private boolean isEnabled5;
 
     /* renamed from: C */
-    private float f8142C;
+    private float ratio2;
 
     /* renamed from: D */
-    private float f8143D;
+    private float ratio3;
 
     /* renamed from: E */
-    private int f8144E;
+    private int stateValue10;
 
     /* renamed from: F */
-    private int f8145F;
+    private int stateValue11;
 
     /* renamed from: G */
-    private int f8146G;
+    private int stateValue12;
 
     /* renamed from: H */
-    private String f8147H;
+    private String text;
 
     /* renamed from: I */
-    private InterfaceC2256b f8148I;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: J */
-    private Bitmap f8149J;
+    private Bitmap bitmap;
 
     /* renamed from: K */
-    private int f8150K;
+    private int stateValue13;
 
     /* renamed from: L */
-    private int f8151L;
+    private int stateValue14;
 
     /* renamed from: M */
-    private int f8152M;
+    private int stateValue15;
 
     /* renamed from: N */
-    private Bitmap f8153N;
+    private Bitmap bitmap2;
 
     /* renamed from: O */
     private int ringDoubleColor;
@@ -83,82 +83,82 @@ public class RadialProgressWidget extends View {
     private int radialTextBackground;
 
     /* renamed from: T */
-    private Bitmap f8159T;
+    private Bitmap bitmap3;
 
     /* renamed from: U */
-    private float f8160U;
+    private float ratio4;
 
     /* renamed from: V */
-    private float f8161V;
+    private float ratio5;
 
     /* renamed from: Z */
-    private int f8162Z;
+    private int stateValue16;
 
     /* renamed from: a */
-    protected int f8163a;
+    protected int width;
 
     /* renamed from: b */
-    protected int f8164b;
+    protected int height;
 
     /* renamed from: c */
-    protected int f8165c;
+    protected int stateValue17;
 
     /* renamed from: d */
-    protected boolean f8166d;
+    protected boolean isEnabled6;
 
     /* renamed from: e */
-    protected InterfaceC2255a f8167e;
+    protected ActionCallback actionCallback;
 
     /* renamed from: f */
-    protected float f8168f;
+    protected float ratio6;
 
     /* renamed from: g */
-    protected float f8169g;
+    protected float ratio7;
 
     /* renamed from: h */
-    protected float f8170h;
+    protected float ratio8;
 
     /* renamed from: i */
-    protected float f8171i;
+    protected float ratio9;
 
     /* renamed from: j */
-    protected float f8172j;
+    protected float ratio10;
 
     /* renamed from: k */
-    protected float f8173k;
+    protected float ratio11;
 
     /* renamed from: l */
-    private RectF f8174l;
+    private RectF rectF;
 
     /* renamed from: m */
-    private RectF f8175m;
+    private RectF rectF2;
 
     /* renamed from: n */
-    private RectF f8176n;
+    private RectF rectF3;
 
     /* renamed from: o */
-    private float f8177o;
+    private float ratio12;
 
     /* renamed from: p */
-    private int f8178p;
+    private int stateValue18;
 
     /* renamed from: q */
-    private int f8179q;
+    private int stateValue19;
 
     /* renamed from: r */
-    private Paint f8180r;
+    private Paint paint;
 
     /* renamed from: s */
-    private int f8181s;
+    private int color;
 
     /* renamed from: t */
     private int borderColor;
 
     /* renamed from: u */
-    private int f8183u;
+    private int stateValue20;
 
     /* renamed from: v */
-    private int f8184v;
+    private int stateValue21;
 
     /* renamed from: w */
     private int ringShadowColor;
@@ -167,29 +167,29 @@ public class RadialProgressWidget extends View {
     private float borderWidth;
 
     /* renamed from: y */
-    private float f8187y;
+    private float ratio13;
 
     /* renamed from: z */
-    private String f8188z;
+    private String text2;
 
     /* renamed from: com.sds.android.ttpod.widget.audioeffect.RadialProgressWidget$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2255a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void m1400a();
+        void performAction3();
 
         /* renamed from: b */
-        void m1399b();
+        void performAction2();
 
         /* renamed from: c */
-        void m1398c();
+        void performAction();
     }
 
     /* renamed from: com.sds.android.ttpod.widget.audioeffect.RadialProgressWidget$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2256b {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo1397a(RadialProgressWidget radialProgressWidget, int i);
+        void handleRadialProgressWidget(RadialProgressWidget radialProgressWidget, int i);
     }
 
     public RadialProgressWidget(Context context) {
@@ -202,46 +202,46 @@ public class RadialProgressWidget extends View {
 
     public RadialProgressWidget(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8166d = true;
-        this.f8167e = null;
-        this.f8168f = 0.0f;
-        this.f8169g = 0.0f;
-        this.f8170h = 0.0f;
-        this.f8171i = 0.0f;
-        this.f8172j = 0.0f;
-        this.f8173k = 0.0f;
-        this.f8174l = null;
-        this.f8175m = null;
-        this.f8176n = null;
-        this.f8177o = 0.0f;
-        this.f8179q = 240;
-        this.f8180r = new Paint(1);
-        this.f8181s = Color.parseColor("#FF636363");
+        this.isEnabled6 = true;
+        this.actionCallback = null;
+        this.ratio6 = 0.0f;
+        this.ratio7 = 0.0f;
+        this.ratio8 = 0.0f;
+        this.ratio9 = 0.0f;
+        this.ratio10 = 0.0f;
+        this.ratio11 = 0.0f;
+        this.rectF = null;
+        this.rectF2 = null;
+        this.rectF3 = null;
+        this.ratio12 = 0.0f;
+        this.stateValue19 = 240;
+        this.paint = new Paint(1);
+        this.color = Color.parseColor("#FF636363");
         this.borderColor = 0xff000000;
-        this.f8183u = -1;
-        this.f8184v = -1;
+        this.stateValue20 = -1;
+        this.stateValue21 = -1;
         this.ringShadowColor = 0xff000000;
         this.borderWidth = 5.0f;
-        this.f8187y = 2.0f;
-        this.f8188z = null;
-        this.f8140A = false;
-        this.f8141B = false;
-        this.f8142C = 0.0f;
-        this.f8143D = 0.0f;
-        this.f8144E = 0;
-        this.f8145F = 0;
-        this.f8146G = f8139W;
-        this.f8147H = null;
-        this.f8149J = null;
-        this.f8150K = 0;
-        this.f8151L = 0;
+        this.ratio13 = 2.0f;
+        this.text2 = null;
+        this.isEnabled4 = false;
+        this.isEnabled5 = false;
+        this.ratio2 = 0.0f;
+        this.ratio3 = 0.0f;
+        this.stateValue10 = 0;
+        this.stateValue11 = 0;
+        this.stateValue12 = stateValue9;
+        this.text = null;
+        this.bitmap = null;
+        this.stateValue13 = 0;
+        this.stateValue14 = 0;
         this.ringDoubleColor = Color.parseColor("#222222");
         this.ringDoubleWidth = 2.0f;
         this.ringDoubleOutsideExtendValue = 2;
         this.ringDoubleInsideExtendValue = 4;
-        this.f8160U = 1.0f;
-        this.f8161V = 1.0f;
-        this.f8162Z = 0;
+        this.ratio4 = 1.0f;
+        this.ratio5 = 1.0f;
+        this.stateValue16 = 0;
         int pointerResource = R.drawable.img_radial_progress_pointer;
         int backgroundResource = R.drawable.img_radial_progress_bg;
         if (attributeSet != null) {
@@ -257,8 +257,8 @@ public class RadialProgressWidget extends View {
             this.ringDoubleOutsideExtendValue = obtainStyledAttributes.getInteger(R.styleable.RadialProgressWidget_ringDoubleOutsideExtendValue, 2);
             this.radialTextBackground = obtainStyledAttributes.getResourceId(R.styleable.RadialProgressWidget_radialTextBackground, 0);
         }
-        this.f8149J = m1401d(pointerResource);
-        this.f8153N = m1401d(backgroundResource);
+        this.bitmap = getBitmap(pointerResource);
+        this.bitmap2 = getBitmap(backgroundResource);
         if (this.radialTextBackground != 0) {
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inJustDecodeBounds = true;
@@ -270,7 +270,7 @@ public class RadialProgressWidget extends View {
             options.inPreferredConfig = Bitmap.Config.RGB_565;
             options.inInputShareable = true;
             options.inPurgeable = true;
-            this.f8159T = BitmapFactory.decodeResource(getResources(), this.radialTextBackground, options);
+            this.bitmap3 = BitmapFactory.decodeResource(getResources(), this.radialTextBackground, options);
         }
     }
 
@@ -278,61 +278,61 @@ public class RadialProgressWidget extends View {
     protected void onDraw(Canvas canvas) {
         float f;
         super.onDraw(canvas);
-        this.f8180r.setStyle(Paint.Style.STROKE);
-        this.f8180r.setStrokeWidth(this.borderWidth * getResources().getDisplayMetrics().density);
-        this.f8180r.setColor(this.borderColor);
+        this.paint.setStyle(Paint.Style.STROKE);
+        this.paint.setStrokeWidth(this.borderWidth * getResources().getDisplayMetrics().density);
+        this.paint.setColor(this.borderColor);
         Paint paint = new Paint();
         paint.setAntiAlias(true);
         paint.setFilterBitmap(true);
-        if (this.f8153N != null) {
+        if (this.bitmap2 != null) {
             canvas.save();
-            canvas.scale(this.f8160U, this.f8160U);
-            canvas.drawBitmap(this.f8153N, (int) ((this.f8163a / 2) - ((this.f8153N.getWidth() * this.f8160U) / 2.0f)), (int) ((this.f8164b / 2) - ((this.f8153N.getHeight() * this.f8160U) / 2.0f)), paint);
+            canvas.scale(this.ratio4, this.ratio4);
+            canvas.drawBitmap(this.bitmap2, (int) ((this.width / 2) - ((this.bitmap2.getWidth() * this.ratio4) / 2.0f)), (int) ((this.height / 2) - ((this.bitmap2.getHeight() * this.ratio4) / 2.0f)), paint);
             canvas.restore();
         }
-        if (this.f8165c <= f8139W) {
-            f = ((this.f8165c * this.f8179q) / f8139W) + 0.01f;
-            canvas.drawArc(this.f8174l, 30.0f, f - this.f8179q, false, this.f8180r);
+        if (this.stateValue17 <= stateValue9) {
+            f = ((this.stateValue17 * this.stateValue19) / stateValue9) + 0.01f;
+            canvas.drawArc(this.rectF, 30.0f, f - this.stateValue19, false, this.paint);
         } else {
             f = 0.0f;
         }
-        this.f8180r.setStyle(Paint.Style.STROKE);
-        this.f8180r.setColor(this.ringDoubleColor);
-        this.f8180r.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-        this.f8180r.setStrokeWidth(this.ringDoubleWidth * getResources().getDisplayMetrics().density);
-        if (this.f8175m != null) {
-            canvas.drawArc(this.f8175m, 153.0f, 234.0f, false, this.f8180r);
+        this.paint.setStyle(Paint.Style.STROKE);
+        this.paint.setColor(this.ringDoubleColor);
+        this.paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        this.paint.setStrokeWidth(this.ringDoubleWidth * getResources().getDisplayMetrics().density);
+        if (this.rectF2 != null) {
+            canvas.drawArc(this.rectF2, 153.0f, 234.0f, false, this.paint);
         }
-        if (this.f8176n != null) {
-            canvas.drawArc(this.f8176n, 153.0f, 234.0f, false, this.f8180r);
+        if (this.rectF3 != null) {
+            canvas.drawArc(this.rectF3, 153.0f, 234.0f, false, this.paint);
         }
-        if (this.f8140A || this.f8141B) {
-            this.f8180r.setColor(this.f8183u);
-            this.f8180r.setTextSize(this.f8142C);
-            if (this.f8147H != null) {
-                this.f8180r.setTypeface(Typeface.createFromAsset(getContext().getAssets(), this.f8147H));
+        if (this.isEnabled4 || this.isEnabled5) {
+            this.paint.setColor(this.stateValue20);
+            this.paint.setTextSize(this.ratio2);
+            if (this.text != null) {
+                this.paint.setTypeface(Typeface.createFromAsset(getContext().getAssets(), this.text));
             }
         }
-        if (this.f8140A) {
-            canvas.drawText(String.valueOf(this.f8144E) + "%", (this.f8163a / 2) - (this.f8180r.measureText(String.valueOf(this.f8144E) + "%") / 2.0f), (this.f8164b / 2) + (this.f8177o / 8.0f), this.f8180r);
-        } else if (this.f8141B) {
-            this.f8180r.setStrokeWidth(getResources().getDisplayMetrics().density * 3.0f);
-            canvas.drawText(String.valueOf(this.f8165c), (this.f8163a / 2) - (this.f8180r.measureText(String.valueOf(this.f8165c)) / 2.0f), (this.f8164b / 2) + (this.f8177o / 8.0f), this.f8180r);
+        if (this.isEnabled4) {
+            canvas.drawText(String.valueOf(this.stateValue10) + "%", (this.width / 2) - (this.paint.measureText(String.valueOf(this.stateValue10) + "%") / 2.0f), (this.height / 2) + (this.ratio12 / 8.0f), this.paint);
+        } else if (this.isEnabled5) {
+            this.paint.setStrokeWidth(getResources().getDisplayMetrics().density * 3.0f);
+            canvas.drawText(String.valueOf(this.stateValue17), (this.width / 2) - (this.paint.measureText(String.valueOf(this.stateValue17)) / 2.0f), (this.height / 2) + (this.ratio12 / 8.0f), this.paint);
         }
-        if (this.f8188z != null) {
-            this.f8180r.setColor(this.f8184v);
-            float measureText = this.f8180r.measureText(this.f8188z);
-            this.f8180r.setTextSize(this.f8143D);
-            canvas.drawText(this.f8188z, (this.f8163a / 2) - (measureText / 5.0f), (this.f8164b / 2) + (this.f8177o / 3.0f), this.f8180r);
+        if (this.text2 != null) {
+            this.paint.setColor(this.stateValue21);
+            float measureText = this.paint.measureText(this.text2);
+            this.paint.setTextSize(this.ratio3);
+            canvas.drawText(this.text2, (this.width / 2) - (measureText / 5.0f), (this.height / 2) + (this.ratio12 / 3.0f), this.paint);
         }
-        if (this.f8159T != null) {
-            canvas.drawBitmap(this.f8159T, ((this.f8163a / 2) - (this.f8159T.getWidth() / 2)) - 1, ((this.f8164b / 2) - (this.f8159T.getHeight() / 2)) + 1, this.f8180r);
+        if (this.bitmap3 != null) {
+            canvas.drawBitmap(this.bitmap3, ((this.width / 2) - (this.bitmap3.getWidth() / 2)) - 1, ((this.height / 2) - (this.bitmap3.getHeight() / 2)) + 1, this.paint);
         }
-        if (this.f8149J != null) {
+        if (this.bitmap != null) {
             canvas.save();
-            canvas.rotate((239.0f + f) % 360.0f, this.f8163a / 2, this.f8163a / 2);
-            canvas.scale(this.f8161V, this.f8161V);
-            canvas.drawBitmap(this.f8149J, (int) ((this.f8163a / 2) - (((this.f8149J.getWidth() * this.f8161V) - 4.0f) / 2.0f)), (int) ((this.f8163a / 2) - (((this.f8149J.getHeight() * this.f8161V) + 10.0f) / 2.0f)), paint);
+            canvas.rotate((239.0f + f) % 360.0f, this.width / 2, this.width / 2);
+            canvas.scale(this.ratio5, this.ratio5);
+            canvas.drawBitmap(this.bitmap, (int) ((this.width / 2) - (((this.bitmap.getWidth() * this.ratio5) - 4.0f) / 2.0f)), (int) ((this.width / 2) - (((this.bitmap.getHeight() * this.ratio5) + 10.0f) / 2.0f)), paint);
             canvas.restore();
         }
     }
@@ -341,91 +341,91 @@ public class RadialProgressWidget extends View {
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i > i2) {
-            this.f8178p = i2;
-            this.f8177o = (this.f8178p / 2) - (getPaddingTop() + getPaddingBottom());
+            this.stateValue18 = i2;
+            this.ratio12 = (this.stateValue18 / 2) - (getPaddingTop() + getPaddingBottom());
         } else {
-            this.f8178p = i;
-            this.f8177o = (this.f8178p / 2) - (getPaddingLeft() + getPaddingRight());
+            this.stateValue18 = i;
+            this.ratio12 = (this.stateValue18 / 2) - (getPaddingLeft() + getPaddingRight());
         }
-        this.f8163a = getWidth();
-        this.f8164b = getHeight();
-        int width = this.f8153N.getWidth();
-        int height = this.f8153N.getHeight();
-        if (this.f8163a < width || this.f8164b < height) {
-            float min = Math.min((this.f8163a + 0.01f) / width, (this.f8164b + 0.01f) / height);
+        this.width = getWidth();
+        this.height = getHeight();
+        int width = this.bitmap2.getWidth();
+        int height = this.bitmap2.getHeight();
+        if (this.width < width || this.height < height) {
+            float min = Math.min((this.width + 0.01f) / width, (this.height + 0.01f) / height);
             Matrix matrix = new Matrix();
             matrix.postScale(min, min);
-            Bitmap createBitmap = Bitmap.createBitmap(this.f8153N, 0, 0, width, height, matrix, true);
-            this.f8153N.recycle();
-            this.f8153N = createBitmap;
+            Bitmap createBitmap = Bitmap.createBitmap(this.bitmap2, 0, 0, width, height, matrix, true);
+            this.bitmap2.recycle();
+            this.bitmap2 = createBitmap;
         } else {
-            this.f8160U = (this.f8163a + 0.01f) / width;
+            this.ratio4 = (this.width + 0.01f) / width;
         }
-        int width2 = this.f8149J.getWidth();
-        int height2 = this.f8149J.getHeight();
-        if (this.f8163a < width2 || this.f8164b < height2) {
-            float min2 = Math.min((this.f8163a + 0.01f) / width2, (this.f8164b + 0.01f) / height2);
+        int width2 = this.bitmap.getWidth();
+        int height2 = this.bitmap.getHeight();
+        if (this.width < width2 || this.height < height2) {
+            float min2 = Math.min((this.width + 0.01f) / width2, (this.height + 0.01f) / height2);
             Matrix matrix2 = new Matrix();
             matrix2.postScale(min2, min2);
-            Bitmap createBitmap2 = Bitmap.createBitmap(this.f8149J, 0, 0, width2, height2, matrix2, true);
-            this.f8149J.recycle();
-            this.f8149J = createBitmap2;
+            Bitmap createBitmap2 = Bitmap.createBitmap(this.bitmap, 0, 0, width2, height2, matrix2, true);
+            this.bitmap.recycle();
+            this.bitmap = createBitmap2;
         } else {
-            this.f8161V = (this.f8163a + 0.01f) / width2;
+            this.ratio5 = (this.width + 0.01f) / width2;
         }
-        int width3 = (int) (((this.f8163a / 2) - ((this.f8153N.getWidth() * this.f8160U) / 2.0f)) + getPaddingLeft());
-        int width4 = (int) (((this.f8163a / 2) + ((this.f8153N.getWidth() * this.f8160U) / 2.0f)) - getPaddingRight());
-        int width5 = (int) (((this.f8164b / 2) - ((this.f8153N.getWidth() * this.f8160U) / 2.0f)) + getPaddingTop());
-        int width6 = (int) (((this.f8164b / 2) + ((this.f8153N.getWidth() * this.f8160U) / 2.0f)) - getPaddingBottom());
-        this.f8174l = new RectF(new Rect(width3, width5, width4, width6));
+        int width3 = (int) (((this.width / 2) - ((this.bitmap2.getWidth() * this.ratio4) / 2.0f)) + getPaddingLeft());
+        int width4 = (int) (((this.width / 2) + ((this.bitmap2.getWidth() * this.ratio4) / 2.0f)) - getPaddingRight());
+        int width5 = (int) (((this.height / 2) - ((this.bitmap2.getWidth() * this.ratio4) / 2.0f)) + getPaddingTop());
+        int width6 = (int) (((this.height / 2) + ((this.bitmap2.getWidth() * this.ratio4) / 2.0f)) - getPaddingBottom());
+        this.rectF = new RectF(new Rect(width3, width5, width4, width6));
         if (this.ringDoubleOutsideExtendValue != 0) {
-            this.f8175m = new RectF(new Rect(width3 - this.ringDoubleOutsideExtendValue, width5 - this.ringDoubleOutsideExtendValue, this.ringDoubleOutsideExtendValue + width4, this.ringDoubleOutsideExtendValue + width6));
+            this.rectF2 = new RectF(new Rect(width3 - this.ringDoubleOutsideExtendValue, width5 - this.ringDoubleOutsideExtendValue, this.ringDoubleOutsideExtendValue + width4, this.ringDoubleOutsideExtendValue + width6));
         }
         if (this.ringDoubleInsideExtendValue != 0) {
-            this.f8176n = new RectF(new Rect(width3 + this.ringDoubleInsideExtendValue, width5 + this.ringDoubleInsideExtendValue, width4 - this.ringDoubleInsideExtendValue, width6 - this.ringDoubleInsideExtendValue));
+            this.rectF3 = new RectF(new Rect(width3 + this.ringDoubleInsideExtendValue, width5 + this.ringDoubleInsideExtendValue, width4 - this.ringDoubleInsideExtendValue, width6 - this.ringDoubleInsideExtendValue));
         }
-        this.f8142C = this.f8177o / 2.0f;
-        this.f8143D = this.f8177o / 5.0f;
-        this.f8151L = (int) (this.f8177o * 0.5f);
+        this.ratio2 = this.ratio12 / 2.0f;
+        this.ratio3 = this.ratio12 / 5.0f;
+        this.stateValue14 = (int) (this.ratio12 * 0.5f);
     }
 
     @Override // android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (this.f8149J != null) {
-            this.f8149J.recycle();
-            this.f8149J = null;
+        if (this.bitmap != null) {
+            this.bitmap.recycle();
+            this.bitmap = null;
         }
-        if (this.f8153N != null) {
-            this.f8153N.recycle();
-            this.f8153N = null;
+        if (this.bitmap2 != null) {
+            this.bitmap2.recycle();
+            this.bitmap2 = null;
         }
-        if (this.f8159T != null) {
-            this.f8159T.recycle();
-            this.f8159T = null;
+        if (this.bitmap3 != null) {
+            this.bitmap3.recycle();
+            this.bitmap3 = null;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m1407a(int i) {
-        if (i > f8139W - 1) {
-            i = f8139W;
+    public void updateContent(int i) {
+        if (i > stateValue9 - 1) {
+            i = stateValue9;
         } else if (i < 1) {
             i = 0;
         }
-        if (this.f8152M != i) {
-            this.f8152M = i;
+        if (this.stateValue15 != i) {
+            this.stateValue15 = i;
             setCurrentValue(i);
-            if (this.f8148I != null) {
-                this.f8148I.mo1397a(this, i);
+            if (this.actionCallback2 != null) {
+                this.actionCallback2.handleRadialProgressWidget(this, i);
             }
             invalidate();
         }
     }
 
     /* renamed from: d */
-    private Bitmap m1401d(int i) {
+    private Bitmap getBitmap(int i) {
         try {
             return BitmapFactory.decodeResource(getResources(), i);
         } catch (OutOfMemoryError e) {
@@ -437,83 +437,83 @@ public class RadialProgressWidget extends View {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public final boolean m1406a(int i, int i2) {
-        return Math.pow((double) (i - (this.f8163a / 2)), 2.0d) + Math.pow((double) (i2 - (this.f8163a / 2)), 2.0d) > Math.pow((double) ((int) (this.f8174l.width() * 0.5f)), 2.0d);
+    public final boolean checkCondition2(int i, int i2) {
+        return Math.pow((double) (i - (this.width / 2)), 2.0d) + Math.pow((double) (i2 - (this.width / 2)), 2.0d) > Math.pow((double) ((int) (this.rectF.width() * 0.5f)), 2.0d);
     }
 
     /* renamed from: b */
-    protected final boolean m1403b(int i, int i2) {
-        return Math.pow((double) (i - (this.f8163a / 2)), 2.0d) + Math.pow((double) (i2 - (this.f8163a / 2)), 2.0d) < Math.pow((double) ((int) (this.f8174l.width() * 0.5f)), 2.0d);
+    protected final boolean checkCondition(int i, int i2) {
+        return Math.pow((double) (i - (this.width / 2)), 2.0d) + Math.pow((double) (i2 - (this.width / 2)), 2.0d) < Math.pow((double) ((int) (this.rectF.width() * 0.5f)), 2.0d);
     }
 
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.f8166d) {
+        if (this.isEnabled6) {
             switch (motionEvent.getAction()) {
                 case 0:
-                    this.f8168f = motionEvent.getX();
-                    this.f8169g = motionEvent.getY();
-                    if (this.f8167e != null) {
-                        this.f8167e.m1400a();
+                    this.ratio6 = motionEvent.getX();
+                    this.ratio7 = motionEvent.getY();
+                    if (this.actionCallback != null) {
+                        this.actionCallback.performAction3();
                     }
-                    if (!m1406a((int) this.f8168f, (int) this.f8169g)) {
-                        this.f8150K = ((int) (this.f8163a * (Math.cos(Math.toRadians(30.0d)) + 1.0d))) / 2;
-                        this.f8162Z = ((int) (this.f8163a * (1.0d - Math.sin(Math.toRadians(30.0d))))) / 2;
+                    if (!checkCondition2((int) this.ratio6, (int) this.ratio7)) {
+                        this.stateValue13 = ((int) (this.width * (Math.cos(Math.toRadians(30.0d)) + 1.0d))) / 2;
+                        this.stateValue16 = ((int) (this.width * (1.0d - Math.sin(Math.toRadians(30.0d))))) / 2;
                         break;
                     }
                     break;
                 case 1:
-                    if (this.f8167e != null) {
-                        this.f8167e.m1398c();
+                    if (this.actionCallback != null) {
+                        this.actionCallback.performAction();
                     }
-                    this.f8172j = 0.0f;
-                    this.f8173k = 0.0f;
+                    this.ratio10 = 0.0f;
+                    this.ratio11 = 0.0f;
                     break;
                 case 2:
-                    if (this.f8167e != null) {
-                        this.f8167e.m1399b();
+                    if (this.actionCallback != null) {
+                        this.actionCallback.performAction2();
                     }
-                    int abs = Math.abs(((int) motionEvent.getX()) - ((int) this.f8168f));
-                    int abs2 = Math.abs(((int) motionEvent.getY()) - ((int) this.f8169g));
+                    int abs = Math.abs(((int) motionEvent.getX()) - ((int) this.ratio6));
+                    int abs2 = Math.abs(((int) motionEvent.getY()) - ((int) this.ratio7));
                     if (Math.sqrt((abs * abs) + (abs2 * abs2)) >= 20.0d) {
-                        if (this.f8172j == 0.0f && this.f8173k == 0.0f) {
-                            this.f8172j = this.f8168f;
-                            this.f8173k = this.f8169g;
+                        if (this.ratio10 == 0.0f && this.ratio11 == 0.0f) {
+                            this.ratio10 = this.ratio6;
+                            this.ratio11 = this.ratio7;
                         }
-                        this.f8170h = motionEvent.getX() - this.f8172j;
-                        this.f8171i = motionEvent.getY() - this.f8173k;
-                        this.f8172j = motionEvent.getX();
-                        this.f8173k = motionEvent.getY();
-                        if (!m1406a((int) this.f8168f, (int) this.f8169g) && m1403b((int) this.f8172j, (int) this.f8173k)) {
-                            int m1405a = m1405a(new Point(this.f8150K, this.f8162Z), new Point(this.f8163a / 2, this.f8164b / 2), new Point((int) motionEvent.getX(), (int) motionEvent.getY()));
-                            if (m1405a > this.f8179q) {
-                                if (this.f8165c < 15) {
-                                    m1405a = 0;
-                                } else if (this.f8165c > 35) {
-                                    m1405a = this.f8179q;
+                        this.ratio8 = motionEvent.getX() - this.ratio10;
+                        this.ratio9 = motionEvent.getY() - this.ratio11;
+                        this.ratio10 = motionEvent.getX();
+                        this.ratio11 = motionEvent.getY();
+                        if (!checkCondition2((int) this.ratio6, (int) this.ratio7) && checkCondition((int) this.ratio10, (int) this.ratio11)) {
+                            int computeValue3 = computeValue3(new Point(this.stateValue13, this.stateValue16), new Point(this.width / 2, this.height / 2), new Point((int) motionEvent.getX(), (int) motionEvent.getY()));
+                            if (computeValue3 > this.stateValue19) {
+                                if (this.stateValue17 < 15) {
+                                    computeValue3 = 0;
+                                } else if (this.stateValue17 > 35) {
+                                    computeValue3 = this.stateValue19;
                                 }
                             }
-                            int i = (f8139W * m1405a) / this.f8179q;
-                            if (i > f8139W) {
-                                i = f8139W;
+                            int i = (stateValue9 * computeValue3) / this.stateValue19;
+                            if (i > stateValue9) {
+                                i = stateValue9;
                             }
                             int i2 = i >= 0 ? i : 0;
-                            LogUtils.debug("zz:", "tempValue= " + i2 + "   getCurrentValue= " + this.f8165c + "   angle=  " + m1405a);
-                            if (Math.abs(i2 - this.f8165c) > 50) {
-                                if (this.f8165c == 0 || this.f8165c == f8139W) {
-                                    m1407a(this.f8165c);
+                            LogUtils.debug("zz:", "tempValue= " + i2 + "   getCurrentValue= " + this.stateValue17 + "   angle=  " + computeValue3);
+                            if (Math.abs(i2 - this.stateValue17) > 50) {
+                                if (this.stateValue17 == 0 || this.stateValue17 == stateValue9) {
+                                    updateContent(this.stateValue17);
                                     break;
-                                } else if (!m1406a((int) this.f8172j, (int) this.f8173k)) {
-                                    if (this.f8170h < 0.0f) {
-                                        m1407a(getCurrentValue() - (((int) Math.abs(this.f8170h)) % 2));
+                                } else if (!checkCondition2((int) this.ratio10, (int) this.ratio11)) {
+                                    if (this.ratio8 < 0.0f) {
+                                        updateContent(getCurrentValue() - (((int) Math.abs(this.ratio8)) % 2));
                                         break;
                                     } else {
-                                        m1407a(getCurrentValue() + (((int) Math.abs(this.f8170h)) % 2));
+                                        updateContent(getCurrentValue() + (((int) Math.abs(this.ratio8)) % 2));
                                         break;
                                     }
                                 }
                             } else {
-                                m1407a(i2);
+                                updateContent(i2);
                                 break;
                             }
                         }
@@ -526,7 +526,7 @@ public class RadialProgressWidget extends View {
     }
 
     /* renamed from: a */
-    private int m1405a(Point point, Point point2, Point point3) {
+    private int computeValue3(Point point, Point point2, Point point3) {
         Point point4 = new Point(point2.x - point.x, point2.y - point.y);
         Point point5 = new Point(point2.x - point3.x, point2.y - point3.y);
         float atan2 = (float) Math.atan2((point4.x * point5.y) - (point4.y * point5.x), (point4.x * point5.x) + (point4.y * point5.y));
@@ -534,44 +534,44 @@ public class RadialProgressWidget extends View {
     }
 
     public int getCurrentValue() {
-        return this.f8165c;
+        return this.stateValue17;
     }
 
-    public void setOnRadialViewValueChanged(InterfaceC2256b interfaceC2256b) {
-        this.f8148I = interfaceC2256b;
+    public void setOnRadialViewValueChanged(ActionCallback2 interfaceC2256b) {
+        this.actionCallback2 = interfaceC2256b;
     }
 
     public void setCurrentValue(int i) {
-        if (this.f8165c != i) {
-            this.f8165c = i;
+        if (this.stateValue17 != i) {
+            this.stateValue17 = i;
             invalidate();
         }
     }
 
     public static int getMaxValue() {
-        return f8139W;
+        return stateValue9;
     }
 
     /* renamed from: b */
-    public static int m1404b(int i) {
-        return Math.min((f8139W * i) / 1000, f8139W);
+    public static int computeValue2(int i) {
+        return Math.min((stateValue9 * i) / 1000, stateValue9);
     }
 
     /* renamed from: c */
-    public static int m1402c(int i) {
-        return Math.min((i * 1000) / f8139W, 1000);
+    public static int computeValue(int i) {
+        return Math.min((i * 1000) / stateValue9, 1000);
     }
 
     public void setMaxValue(int i) {
-        f8139W = i;
+        stateValue9 = i;
     }
 
     public int getBaseColor() {
-        return this.f8181s;
+        return this.color;
     }
 
     public void setBaseColor(int i) {
-        this.f8181s = i;
+        this.color = i;
     }
 
     public int getBorderColor() {
@@ -583,19 +583,19 @@ public class RadialProgressWidget extends View {
     }
 
     public int getCenterTextColor() {
-        return this.f8183u;
+        return this.stateValue20;
     }
 
     public void setCenterTextColor(int i) {
-        this.f8183u = i;
+        this.stateValue20 = i;
     }
 
     public int getSecondaryTextColor() {
-        return this.f8184v;
+        return this.stateValue21;
     }
 
     public void setSecondaryTextColor(int i) {
-        this.f8184v = i;
+        this.stateValue21 = i;
     }
 
     public int getShadowColor() {
@@ -615,70 +615,70 @@ public class RadialProgressWidget extends View {
     }
 
     public float getShadowRadius() {
-        return this.f8187y;
+        return this.ratio13;
     }
 
     public void setShadowRadius(float f) {
-        this.f8187y = f;
+        this.ratio13 = f;
     }
 
     public String getSecondaryText() {
-        return this.f8188z;
+        return this.text2;
     }
 
     public void setSecondaryText(String str) {
-        this.f8188z = str;
+        this.text2 = str;
     }
 
     public void setShowPercentText(boolean z) {
-        this.f8140A = z;
+        this.isEnabled4 = z;
     }
 
     public float getCenterTextSize() {
-        return this.f8142C;
+        return this.ratio2;
     }
 
     public void setCenterTextSize(float f) {
-        this.f8142C = f;
+        this.ratio2 = f;
     }
 
     public float getSecondaryTextSize() {
-        return this.f8143D;
+        return this.ratio3;
     }
 
     public void setSecondaryTextSize(float f) {
-        this.f8143D = f;
+        this.ratio3 = f;
     }
 
     public void setTouchEnabled(boolean z) {
-        this.f8166d = z;
+        this.isEnabled6 = z;
     }
 
     public int getMinChangeValue() {
-        return this.f8145F;
+        return this.stateValue11;
     }
 
     public void setMinChangeValue(int i) {
-        this.f8145F = i;
+        this.stateValue11 = i;
     }
 
     public int getMaxChangeValue() {
-        return this.f8146G;
+        return this.stateValue12;
     }
 
     public void setMaxChangeValue(int i) {
-        this.f8146G = i;
+        this.stateValue12 = i;
     }
 
     public void setCircleBackgroundBitmap(Bitmap bitmap) {
-        this.f8153N = bitmap;
+        this.bitmap2 = bitmap;
     }
 
     public void setFontName(String str) {
-        this.f8147H = str;
+        this.text = str;
     }
 
-    public void setMotionListener(InterfaceC2255a interfaceC2255a) {
-        this.f8167e = interfaceC2255a;
+    public void setMotionListener(ActionCallback interfaceC2255a) {
+        this.actionCallback = interfaceC2255a;
     }
 }

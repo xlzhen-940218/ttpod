@@ -8,7 +8,7 @@ import com.sds.android.sdk.lib.p065e.TaskScheduler;
 /* loaded from: classes.dex */
 public class CmMusicSdkInitCode {
     /* renamed from: a */
-    public static void m7343a(final Context context) {
+    public static void handleContext(final Context context) {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.b.a.1
             @Override // java.lang.Runnable
             public void run() {

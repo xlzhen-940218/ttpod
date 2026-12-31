@@ -6,5 +6,5 @@ import android.view.View;
 /* loaded from: classes.dex */
 public interface MyOnLayoutChangeListener {
     /* renamed from: a */
-    void m3348a(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8);
+    void handleView(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8);
 }

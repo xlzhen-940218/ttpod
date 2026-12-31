@@ -56,8 +56,8 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     private Post mPost;
     private long mPostId;
     private MusiccircleFooter mSecondLoadView;
-    private PostDetailHeader mPostDetailHeader = new PostDetailHeader.C0797a();
-    private Recomment mPersonalizedRecommendInfo = new C0793a();
+    private PostDetailHeader mPostDetailHeader = new PostDetailHeader.CustomPostDetailHeader();
+    private Recomment mPersonalizedRecommendInfo = new CustomRecomment();
     private View.OnClickListener mHeaderButtonClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.PostDetailFragment.1
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
@@ -116,10 +116,10 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     protected void setupListHeader() {
         this.mPostDetailHeader = new PostDetailHeader(getActivity(), getLayoutInflater(null), this.mOnlineMediaListFragment.getListView());
-        this.mOnlineMediaListFragment.getListView().addHeaderView(this.mPostDetailHeader.m7931a());
-        this.mPostDetailHeader.m7930a(this.mHeaderButtonClickListener);
+        this.mOnlineMediaListFragment.getListView().addHeaderView(this.mPostDetailHeader.getViewValue());
+        this.mPostDetailHeader.setupClickListeners(this.mHeaderButtonClickListener);
         this.mSecondLoadView = new MusiccircleFooter(getLayoutInflater(null), null);
-        this.mOnlineMediaListFragment.getListView().addFooterView(this.mSecondLoadView.m7934a());
+        this.mOnlineMediaListFragment.getListView().addFooterView(this.mSecondLoadView.getView11());
     }
 
     private String origin() {
@@ -194,11 +194,11 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
         this.mPost = post;
         this.mOriginPost = PostUtils.getOriginPost(this.mPost);
         setTitle(this.mOriginPost.getType() < MusiccircleContentType.DJ.value() ? this.mOriginPost.getMediaItem().getTitle() : this.mOriginPost.getSongListName());
-        this.mPostDetailHeader.m7929a(this.mOriginPost);
-        setPlayingGroupName(OnlinePlayingGroupUtils.m6916a(this.mOriginPost));
+        this.mPostDetailHeader.executeIsFavoritePost(this.mOriginPost);
+        setPlayingGroupName(OnlinePlayingGroupUtils.buildText5(this.mOriginPost));
         updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
-        this.mOnlineMediaListFragment.getStateView().setState(StateView.EnumC2248b.SUCCESS);
-        this.mSecondLoadView.m7932a(false, 0, getString(R.string.loading));
+        this.mOnlineMediaListFragment.getStateView().setState(StateView.ResultStatus.SUCCESS);
+        this.mSecondLoadView.updateContent56(false, 0, getString(R.string.loading));
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_POST_SONG_BY_IDS, PostUtils.extractSongIds(this.mPost), getRequestId()));
        // FindSongNewStatistic.m5227a(origin());
     }
@@ -206,7 +206,7 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     private void doStatistic() {
         if (this.mOrigin != null) {
             if (this.mOrigin.startsWith("discovery")) {
-                DiscoveryStatistic.m5666a();
+                DiscoveryStatistic.performAction();
             } else if (this.mOrigin.startsWith("home-top")) {
                // FindSongNewStatistic.m5228a(this.mOriginPost.getId(), String.valueOf(this.mOriginPost.getSongListName()));
                // FindSongNewStatistic.m5225b();
@@ -232,14 +232,14 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        this.mPostDetailHeader.mo7925b();
+        this.mPostDetailHeader.bindViews();
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     public void doStatisticMediaClick(MediaItem mediaItem) {
         super.doStatisticMediaClick(mediaItem);
        // FindSongNewStatistic.m5215h(origin());
-        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6916a(this.mOriginPost));
+        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.buildText5(this.mOriginPost));
         doStatistic();
     }
 
@@ -247,8 +247,8 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
         if (getRequestId().equals(str)) {
             if (mediaItemListResult.getDataList() != null && !mediaItemListResult.getDataList().isEmpty()) {
                 updateData(mediaItemListResult.getDataList(), 1);
-                this.mSecondLoadView.m7932a(false, 8, "");
-                this.mOnlineMediaListFragment.getListView().removeFooterView(this.mSecondLoadView.m7934a());
+                this.mSecondLoadView.updateContent56(false, 8, "");
+                this.mOnlineMediaListFragment.getListView().removeFooterView(this.mSecondLoadView.getView11());
                 return;
             }
             showNetworkError();
@@ -324,14 +324,14 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
     public void downloadPost() {
        // FindSongNewStatistic.m5222c(origin());
         //createSUserEventAndPost(SAction.ACTION_CLICK_ONLINE_SONG_LIST_DOWNLOAD_ALL, null);
-        new DownloadMenuHandler(getActivity()).m6926a(this.mediaItemList);
+        new DownloadMenuHandler(getActivity()).showActionPopup(this.mediaItemList);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void favoritePost() {
        // FindSongNewStatistic.m5220d(origin());
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.network_unavailable);
+            PopupsUtils.updateContent((int) R.string.network_unavailable);
         } else if (Preferences.getUserInfo() == null) {
             EntryUtils.launchLogin(true);
         } else {
@@ -342,13 +342,13 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
             if (booleanValue) {
                 this.mOriginPost.decreaseFavoriteCount();
                 CommandCenter.getInstance().execute(new Command(CommandID.REMOVE_FAVORITE_POSTS, arrayList, ""));
-                PopupsUtils.m6760a((int) R.string.favorite_canceled);
+                PopupsUtils.updateContent((int) R.string.favorite_canceled);
             } else {
                 this.mOriginPost.increaseFavoriteCount();
                 CommandCenter.getInstance().execute(new Command(CommandID.ADD_FAVORITE_POSTS, arrayList, ""));
-                PopupsUtils.m6760a((int) R.string.added_songlist_to_favorite);
+                PopupsUtils.updateContent((int) R.string.added_songlist_to_favorite);
             }
-            this.mPostDetailHeader.m7927a(booleanValue ? false : true, this.mOriginPost.getFavoriteCount());
+            this.mPostDetailHeader.updateContent(booleanValue ? false : true, this.mOriginPost.getFavoriteCount());
         }
     }
 
@@ -357,7 +357,7 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
        // FindSongNewStatistic.m5218e(origin());
        
         //createSUserEventAndPost(SAction.ACTION_CLICK_ONLINE_SONG_LIST_SHARE, null);
-        PopupsUtils.m6758a((Activity) getActivity(), this.mOriginPost, this.mOrigin);
+        PopupsUtils.handleActivity7((Activity) getActivity(), this.mOriginPost, this.mOrigin);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -389,8 +389,8 @@ public class PostDetailFragment extends ImageHeaderMusicListFragment implements 
 
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.PostDetailFragment$a */
     /* loaded from: classes.dex */
-    private class C0793a extends Recomment {
-        public C0793a() {
+    private class CustomRecomment extends Recomment {
+        public CustomRecomment() {
             super(0, 0, 0);
         }
     }

@@ -11,8 +11,8 @@ public class MainPanelViewController extends PanelViewController {
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b_ */
-    public void mo6403b_() {
-        super.mo6403b_();
-        m6468d();
+    public void performAction13() {
+        super.performAction13();
+        performAction7();
     }
 }

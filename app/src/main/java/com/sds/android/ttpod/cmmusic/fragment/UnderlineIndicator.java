@@ -21,43 +21,43 @@ import com.sds.android.ttpod.R;
 public class UnderlineIndicator extends View {
 
     /* renamed from: a */
-    private final Paint f3535a;
+    private final Paint paint;
 
     /* renamed from: b */
-    private boolean f3536b;
+    private boolean isEnabled4;
 
     /* renamed from: c */
-    private int f3537c;
+    private int stateValue;
 
     /* renamed from: d */
-    private int f3538d;
+    private int stateValue16;
 
     /* renamed from: e */
-    private int f3539e;
+    private int stateValue17;
 
     /* renamed from: f */
-    private int f3540f;
+    private int stateValue18;
 
     /* renamed from: g */
-    private int f3541g;
+    private int stateValue19;
 
     /* renamed from: h */
-    private float f3542h;
+    private float ratio7;
 
     /* renamed from: i */
-    private int f3543i;
+    private int stateValue20;
 
     /* renamed from: j */
-    private float f3544j;
+    private float ratio8;
 
     /* renamed from: k */
-    private int f3545k;
+    private int stateValue21;
 
     /* renamed from: l */
-    private final float f3546l;
+    private final float ratio9;
 
     /* renamed from: m */
-    private final Runnable f3547m;
+    private final Runnable runnable;
 
     public UnderlineIndicator(Context context) {
         this(context, null);
@@ -70,16 +70,16 @@ public class UnderlineIndicator extends View {
     @SuppressLint("ResourceType")
     public UnderlineIndicator(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f3535a = new Paint(1);
-        this.f3544j = -1.0f;
-        this.f3545k = -1;
-        this.f3546l = 30.0f;
-        this.f3547m = new Runnable() { // from class: com.sds.android.ttpod.cmmusic.fragment.UnderlineIndicator.1
+        this.paint = new Paint(1);
+        this.ratio8 = -1.0f;
+        this.stateValue21 = -1;
+        this.ratio9 = 30.0f;
+        this.runnable = new Runnable() { // from class: com.sds.android.ttpod.cmmusic.fragment.UnderlineIndicator.1
             @Override // java.lang.Runnable
             public void run() {
-                if (UnderlineIndicator.this.f3536b) {
-                    int max = Math.max(UnderlineIndicator.this.f3535a.getAlpha() - UnderlineIndicator.this.f3539e, 0);
-                    UnderlineIndicator.this.f3535a.setAlpha(max);
+                if (UnderlineIndicator.this.isEnabled4) {
+                    int max = Math.max(UnderlineIndicator.this.paint.getAlpha() - UnderlineIndicator.this.stateValue17, 0);
+                    UnderlineIndicator.this.paint.setAlpha(max);
                     UnderlineIndicator.this.invalidate();
                     if (max > 0) {
                         UnderlineIndicator.this.postDelayed(this, 30L);
@@ -103,74 +103,74 @@ public class UnderlineIndicator extends View {
                 setBackground(drawable);
             }
             obtainStyledAttributes.recycle();
-            this.f3543i = ViewConfigurationCompat.getScaledPagingTouchSlop(ViewConfiguration.get(context));
+            this.stateValue20 = ViewConfigurationCompat.getScaledPagingTouchSlop(ViewConfiguration.get(context));
         }
     }
 
     public boolean getFades() {
-        return this.f3536b;
+        return this.isEnabled4;
     }
 
     public void setFades(boolean z) {
-        if (z != this.f3536b) {
-            this.f3536b = z;
+        if (z != this.isEnabled4) {
+            this.isEnabled4 = z;
             if (z) {
-                post(this.f3547m);
+                post(this.runnable);
                 return;
             }
-            removeCallbacks(this.f3547m);
-            this.f3535a.setAlpha(255);
+            removeCallbacks(this.runnable);
+            this.paint.setAlpha(255);
             invalidate();
         }
     }
 
     public int getFadeDelay() {
-        return this.f3537c;
+        return this.stateValue;
     }
 
     public void setFadeDelay(int i) {
-        this.f3537c = i;
+        this.stateValue = i;
     }
 
     public int getFadeLength() {
-        return this.f3538d;
+        return this.stateValue16;
     }
 
     public void setFadeLength(int i) {
-        this.f3538d = i;
-        this.f3539e = 255 / (this.f3538d / 30);
+        this.stateValue16 = i;
+        this.stateValue17 = 255 / (this.stateValue16 / 30);
     }
 
     public int getSelectedColor() {
-        return this.f3535a.getColor();
+        return this.paint.getColor();
     }
 
     public void setSelectedColor(int i) {
-        this.f3535a.setColor(i);
+        this.paint.setColor(i);
         invalidate();
     }
 
     public void setCurrentItem(int i) {
-        this.f3540f = i;
+        this.stateValue18 = i;
         invalidate();
     }
 
     public void setPageCount(int i) {
-        this.f3541g = i;
+        this.stateValue19 = i;
     }
 
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (this.f3541g != 0) {
-            if (this.f3540f >= this.f3541g) {
-                setCurrentItem(this.f3541g - 1);
+        if (this.stateValue19 != 0) {
+            if (this.stateValue18 >= this.stateValue19) {
+                setCurrentItem(this.stateValue19 - 1);
                 return;
             }
             int paddingLeft = getPaddingLeft();
-            float width = (((getWidth() - paddingLeft) - getPaddingRight()) / (1.0f * this.f3541g)) - 60.0f;
-            float f = (30.0f * ((this.f3540f * 2) + 1)) + paddingLeft + ((this.f3540f + this.f3542h) * width);
-            canvas.drawRect(f, getPaddingTop(), f + width, getHeight() - getPaddingBottom(), this.f3535a);
+            float width = (((getWidth() - paddingLeft) - getPaddingRight()) / (1.0f * this.stateValue19)) - 60.0f;
+            float f = (30.0f * ((this.stateValue18 * 2) + 1)) + paddingLeft + ((this.stateValue18 + this.ratio7) * width);
+            canvas.drawRect(f, getPaddingTop(), f + width, getHeight() - getPaddingBottom(), this.paint);
         }
     }
 
@@ -178,14 +178,14 @@ public class UnderlineIndicator extends View {
     public void onRestoreInstanceState(Parcelable parcelable) {
         SavedState savedState = (SavedState) parcelable;
         super.onRestoreInstanceState(savedState.getSuperState());
-        this.f3540f = savedState.f3549a;
+        this.stateValue18 = savedState.stateValue22;
         requestLayout();
     }
 
     @Override // android.view.View
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
-        savedState.f3549a = this.f3540f;
+        savedState.stateValue22 = this.stateValue18;
         return savedState;
     }
 
@@ -207,7 +207,7 @@ public class UnderlineIndicator extends View {
         };
 
         /* renamed from: a */
-        private int f3549a;
+        private int stateValue22;
 
         public SavedState(Parcelable parcelable) {
             super(parcelable);
@@ -215,13 +215,13 @@ public class UnderlineIndicator extends View {
 
         private SavedState(Parcel parcel) {
             super(parcel);
-            this.f3549a = parcel.readInt();
+            this.stateValue22 = parcel.readInt();
         }
 
         @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
-            parcel.writeInt(this.f3549a);
+            parcel.writeInt(this.stateValue22);
         }
     }
 }

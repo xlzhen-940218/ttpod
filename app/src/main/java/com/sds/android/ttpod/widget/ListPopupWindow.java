@@ -15,28 +15,28 @@ import java.util.ArrayList;
 public class ListPopupWindow extends PopupWindow {
 
     /* renamed from: b */
-    private static ArrayList<ListPopupWindow> f8267b = new ArrayList<>();
+    private static ArrayList<ListPopupWindow> listPopupWindowList = new ArrayList<>();
 
     /* renamed from: a */
-    private ListView f8268a;
+    private ListView listView;
 
     @Override // android.widget.PopupWindow
     public void showAtLocation(View view, int i, int i2, int i3) {
         if (view != null) {
-            f8267b.add(this);
+            listPopupWindowList.add(this);
             super.showAtLocation(view, i, i2, i3);
         }
     }
 
     @Override // android.widget.PopupWindow
     public void showAsDropDown(View view, int i, int i2) {
-        f8267b.add(this);
+        listPopupWindowList.add(this);
         super.showAsDropDown(view, i, i2);
     }
 
     @Override // android.widget.PopupWindow
     public void dismiss() {
-        f8267b.remove(this);
+        listPopupWindowList.remove(this);
         super.dismiss();
     }
 
@@ -47,7 +47,7 @@ public class ListPopupWindow extends PopupWindow {
         setBackgroundDrawable(new ColorDrawable(0));
         View contentView = getContentView();
         if (contentView != null) {
-            this.f8268a = (ListView) contentView.findViewById(i2);
+            this.listView = (ListView) contentView.findViewById(i2);
             contentView.setFocusableInTouchMode(true);
             contentView.setOnKeyListener(new View.OnKeyListener() { // from class: com.sds.android.ttpod.widget.d.1
                 @Override // android.view.View.OnKeyListener
@@ -66,12 +66,12 @@ public class ListPopupWindow extends PopupWindow {
     }
 
     /* renamed from: a */
-    public void m1338a(ListAdapter listAdapter) {
-        this.f8268a.setAdapter(listAdapter);
+    public void handleListAdapter(ListAdapter listAdapter) {
+        this.listView.setAdapter(listAdapter);
     }
 
     /* renamed from: a */
-    public void m1339a(AdapterView.OnItemClickListener onItemClickListener) {
-        this.f8268a.setOnItemClickListener(onItemClickListener);
+    public void handleOnItemClickListener(AdapterView.OnItemClickListener onItemClickListener) {
+        this.listView.setOnItemClickListener(onItemClickListener);
     }
 }

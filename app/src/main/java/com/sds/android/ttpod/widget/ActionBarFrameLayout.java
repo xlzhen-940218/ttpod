@@ -10,42 +10,42 @@ import android.widget.FrameLayout;
 public class ActionBarFrameLayout extends FrameLayout {
 
     /* renamed from: a */
-    private Rect f7473a;
+    private Rect rect;
 
     /* renamed from: b */
-    private boolean f7474b;
+    private boolean isEnabled;
 
     public ActionBarFrameLayout(Context context) {
         super(context);
-        this.f7473a = null;
-        this.f7474b = false;
+        this.rect = null;
+        this.isEnabled = false;
     }
 
     public ActionBarFrameLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7473a = null;
-        this.f7474b = false;
+        this.rect = null;
+        this.isEnabled = false;
     }
 
     public void setTouchArea(Rect rect) {
-        this.f7473a = rect;
+        this.rect = rect;
     }
 
     @Override // android.view.ViewGroup
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.f7473a == null) {
+        if (this.rect == null) {
             return false;
         }
-        if (this.f7473a.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-            this.f7474b = false;
+        if (this.rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+            this.isEnabled = false;
             return super.onInterceptTouchEvent(motionEvent);
         }
-        this.f7474b = true;
+        this.isEnabled = true;
         return true;
     }
 
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.f7474b && super.onTouchEvent(motionEvent);
+        return !this.isEnabled && super.onTouchEvent(motionEvent);
     }
 }

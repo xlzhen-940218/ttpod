@@ -33,7 +33,7 @@ import org.apache.http.util.EntityUtils;
 /* loaded from: classes.dex */
 public class ShareHttpUtil {
     /* renamed from: a */
-    public static HttpClient m1930a() {
+    public static HttpClient getHttpClient() {
         try {
             KeyStore keyStore = KeyStore.getInstance(KeyStore.getDefaultType());
             keyStore.load(null, null);
@@ -52,9 +52,9 @@ public class ShareHttpUtil {
     }
 
     /* renamed from: a */
-    public static String m1928a(String str, List<NameValuePair> list, NameValuePair... nameValuePairArr) {
+    public static String buildText2(String str, List<NameValuePair> list, NameValuePair... nameValuePairArr) {
         try {
-            HttpClient m1930a = m1930a();
+            HttpClient getHttpClient = getHttpClient();
             HttpPost httpPost = new HttpPost(str);
             MultipartEntity multipartEntity = new MultipartEntity();
             if (list != null) {
@@ -74,7 +74,7 @@ public class ShareHttpUtil {
                 }
             }
             httpPost.setEntity(multipartEntity);
-            HttpResponse execute = m1930a.execute(httpPost);
+            HttpResponse execute = getHttpClient.execute(httpPost);
             if (execute.getStatusLine().getStatusCode() == 200) {
                 return new String(EntityUtils.toByteArray(execute.getEntity()), "UTF-8");
             }
@@ -85,15 +85,15 @@ public class ShareHttpUtil {
     }
 
     /* renamed from: a */
-    public static String m1929a(String str, List<NameValuePair> list) {
+    public static String buildText3(String str, List<NameValuePair> list) {
         try {
-            HttpClient m1930a = m1930a();
+            HttpClient getHttpClient = getHttpClient();
             HttpPost httpPost = new HttpPost(str);
             for (NameValuePair nameValuePair : list) {
                 LogUtils.debug("TEST", "name2: " + nameValuePair.getName() + " value2:" + nameValuePair.getValue());
             }
             httpPost.setEntity(new UrlEncodedFormEntity(list, "UTF-8"));
-            HttpResponse execute = m1930a.execute(httpPost);
+            HttpResponse execute = getHttpClient.execute(httpPost);
             if (execute.getStatusLine().getStatusCode() == 200) {
                 return new String(EntityUtils.toByteArray(execute.getEntity()), "UTF-8");
             }
@@ -104,8 +104,8 @@ public class ShareHttpUtil {
     }
 
     /* renamed from: b */
-    public static String m1927b(String str, List<NameValuePair> list) {
-        HttpClient m1930a = m1930a();
+    public static String buildText(String str, List<NameValuePair> list) {
+        HttpClient getHttpClient = getHttpClient();
         Uri.Builder encodedPath = new Uri.Builder().encodedPath(str);
         if (list != null) {
             for (NameValuePair nameValuePair : list) {
@@ -113,7 +113,7 @@ public class ShareHttpUtil {
             }
         }
         try {
-            HttpResponse execute = m1930a.execute(new HttpGet(encodedPath.build().toString()));
+            HttpResponse execute = getHttpClient.execute(new HttpGet(encodedPath.build().toString()));
             if (execute.getStatusLine().getStatusCode() == 200) {
                 return StringUtils.streamToString(execute.getEntity().getContent());
             }

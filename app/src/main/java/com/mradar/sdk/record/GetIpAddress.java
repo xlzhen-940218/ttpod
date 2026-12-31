@@ -10,13 +10,13 @@ import java.net.UnknownHostException;
 public class GetIpAddress extends AsyncTask<Void, Void, Void> {
 
     /* renamed from: a */
-    private Context f2215a;
+    private Context context;
 
     /* renamed from: b */
-    private String f2216b = "";
+    private String text = "";
 
     public GetIpAddress(Context context) {
-        this.f2215a = context;
+        this.context = context;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -24,14 +24,14 @@ public class GetIpAddress extends AsyncTask<Void, Void, Void> {
     /* renamed from: a */
     public Void doInBackground(Void... voidArr) {
         try {
-            this.f2216b = InetAddress.getByName(MRadarSdk.host).getHostAddress();
+            this.text = InetAddress.getByName(MRadarSdk.host).getHostAddress();
             return null;
         } catch (UnknownHostException e) {
             e.printStackTrace();
-            this.f2216b = "";
+            this.text = "";
             return null;
         } catch (Exception e2) {
-            this.f2216b = "";
+            this.text = "";
             return null;
         }
     }
@@ -41,6 +41,6 @@ public class GetIpAddress extends AsyncTask<Void, Void, Void> {
     /* renamed from: a */
     public void onPostExecute(Void r3) {
         super.onPostExecute(r3);
-        DoresoUtils.m8992a(this.f2215a, this.f2216b);
+        DoresoUtils.loadPreferenceValue(this.context, this.text);
     }
 }

@@ -156,7 +156,7 @@ public final class EntryUtils {
             return;
         }
         //new SUserEvent("PAGE_CLICK", 1136, 0).post();
-        PopupsUtils.m6760a((int) R.string.not_unicom_user_message);
+        PopupsUtils.updateContent((int) R.string.not_unicom_user_message);
     }
 
     /* renamed from: h */
@@ -164,10 +164,10 @@ public final class EntryUtils {
         if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
             CommandCenter.getInstance().execute(new Command(CommandID.STOP_SLEEP_MODE, new Object[0]));
             //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_GLOBAL_MENU_CANCEL_SLEEP, SPage.PAGE_GLOBAL_MENU, SPage.PAGE_NONE);
-            PopupsUtils.m6721a(context.getString(R.string.cancel_sleep_mode));
+            PopupsUtils.showPopup2(context.getString(R.string.cancel_sleep_mode));
             return;
         }
-        PopupsUtils.m6714b(context);
+        PopupsUtils.executeStartSleepMode2(context);
     }
 
     /* renamed from: b */
@@ -192,7 +192,7 @@ public final class EntryUtils {
     /* renamed from: a */
     public static void launchLogin(boolean z) {
         if (z) {
-            PopupsUtils.m6760a((int) R.string.retry_after_login_tip);
+            PopupsUtils.updateContent((int) R.string.retry_after_login_tip);
         }
         BaseApplication c = TTPodApplication.getApplication();
         c.startActivity(new Intent(c, LoginActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

@@ -15,37 +15,37 @@ import com.sds.android.ttpod.R;
 public class CustomProgressDialog extends Dialog {
 
     /* renamed from: b */
-    private static CustomProgressDialog f3507b = null;
+    private static CustomProgressDialog customProgressDialog = null;
 
     /* renamed from: a */
-    private Context f3508a;
+    private Context context;
 
     public CustomProgressDialog(Context context, int i) {
         super(context, i);
-        this.f3508a = null;
+        this.context = null;
     }
 
     /* renamed from: a */
-    public static CustomProgressDialog m7275a(Context context) {
-        f3507b = new CustomProgressDialog(context, R.style.CustomProgressDialog);
-        f3507b.setContentView(R.layout.cmmusic_custom_progressdialog);
-        f3507b.getWindow().getAttributes().gravity = Gravity.CENTER;
-        return f3507b;
+    public static CustomProgressDialog getCustomProgressDialog2(Context context) {
+        customProgressDialog = new CustomProgressDialog(context, R.style.CustomProgressDialog);
+        customProgressDialog.setContentView(R.layout.cmmusic_custom_progressdialog);
+        customProgressDialog.getWindow().getAttributes().gravity = Gravity.CENTER;
+        return customProgressDialog;
     }
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public void onWindowFocusChanged(boolean z) {
-        if (f3507b != null) {
-            ((AnimationDrawable) ((ImageView) f3507b.findViewById(R.id.loadingImageView)).getBackground()).start();
+        if (customProgressDialog != null) {
+            ((AnimationDrawable) ((ImageView) customProgressDialog.findViewById(R.id.loadingImageView)).getBackground()).start();
         }
     }
 
     /* renamed from: a */
-    public CustomProgressDialog m7274a(String str) {
-        TextView textView = (TextView) f3507b.findViewById(R.id.id_tv_loadingmsg);
+    public CustomProgressDialog getCustomProgressDialog(String str) {
+        TextView textView = (TextView) customProgressDialog.findViewById(R.id.id_tv_loadingmsg);
         if (textView != null) {
             textView.setText(str);
         }
-        return f3507b;
+        return customProgressDialog;
     }
 }

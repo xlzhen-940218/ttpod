@@ -44,8 +44,8 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class UserPostListFragment extends HeaderPostListFragment implements PostListByIdFragment.InterfaceC1690a {
-    private ActionBarController.C1070a mEditAction;
+public class UserPostListFragment extends HeaderPostListFragment implements PostListByIdFragment.ActionCallback42 {
+    private ActionBarController.ViewHolder mEditAction;
     private TextView mFollowerCountView;
     private View mFollowerView;
     private TextView mFollowingCountView;
@@ -73,7 +73,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     };
     private String mOrigin;
     private View mPrivateMessageView;
-    private ActionBarController.C1070a mRefreshAction;
+    private ActionBarController.ViewHolder mRefreshAction;
     private String mTitle;
     private Button mToggleFollowView;
 
@@ -133,18 +133,18 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     protected void addCustomActions() {
         ActionBarController actionBarController = getActionBarController();
-        this.mRefreshAction = actionBarController.m7199a((Drawable) null);
+        this.mRefreshAction = actionBarController.getViewHolder4((Drawable) null);
         if (isMe()) {
-            this.mEditAction = actionBarController.m7199a((Drawable) null);
-            this.mEditAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.musiccircle.UserPostListFragment.1
+            this.mEditAction = actionBarController.getViewHolder4((Drawable) null);
+            this.mEditAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.musiccircle.UserPostListFragment.1
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */
-                public void mo5433a(ActionBarController.C1070a c1070a) {
+                public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                     UserPostListFragment.this.startActivity(new Intent(UserPostListFragment.this.getActivity(), UserInfoActivity.class).putExtra(UserInfoActivity.BUNDLEKEY_LOGOUT_VISIBLE, false));
                 }
             });
         }
-        this.mRefreshAction.m7155c(false);
+        this.mRefreshAction.updateContent11(false);
     }
 
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListByIdFragment.InterfaceC1690a
@@ -160,16 +160,16 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
 
     private void startRefreshAnimation() {
         if (this.mRefreshAction != null) {
-            this.mRefreshAction.m7155c(true);
-            this.mRefreshAction.m7169a(ThemeManager.getDrawable(ThemeElement.TOP_BAR_REFRESH_IMAGE));
-            this.mRefreshAction.m7152e();
+            this.mRefreshAction.updateContent11(true);
+            this.mRefreshAction.handleDrawable(ThemeManager.getDrawable(ThemeElement.TOP_BAR_REFRESH_IMAGE));
+            this.mRefreshAction.performAction9();
         }
     }
 
     private void stopRefreshAnimation() {
         if (this.mRefreshAction != null) {
-            this.mRefreshAction.m7149g();
-            this.mRefreshAction.m7155c(false);
+            this.mRefreshAction.performAction8();
+            this.mRefreshAction.updateContent11(false);
         }
     }
 
@@ -182,14 +182,14 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     }
 
     private void setTitle(String str) {
-        getActionBarController().m7193a((CharSequence) str);
+        getActionBarController().updateContent20((CharSequence) str);
     }
 
     @Override // com.sds.android.ttpod.fragment.musiccircle.HeaderPostListFragment, com.sds.android.ttpod.fragment.musiccircle.PostListFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onDestroyView() {
         super.onDestroyView();
         if (this.mEditAction != null) {
-            this.mEditAction.m7167a((ActionBarController.InterfaceC1072b) null);
+            this.mEditAction.setActionCallback((ActionBarController.ActionCallback) null);
         }
         setOnRequestDataListener(null);
         this.mFollowingView = null;
@@ -261,16 +261,16 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment
     public void onPlayEvent(Post post) {
         if (this.mOrigin.startsWith("recommend")) {
-            MusicCircleStatistic.m7956s();
+            MusicCircleStatistic.performAction3();
             //OnlineMediaStatistic.m5045a("music-circle");
         } else if (this.mOrigin.startsWith("rank")) {
             if (!TextUtils.isEmpty(this.mTitle)) {
-                MusicCircleStatistic.m7975c(this.mTitle);
+                MusicCircleStatistic.updateContent4(this.mTitle);
             }
             //OnlineMediaStatistic.m5045a("music-circle");
         } else if (this.mOrigin.startsWith("category")) {
             if (!TextUtils.isEmpty(this.mTitle)) {
-                MusicCircleStatistic.m7969f(this.mTitle);
+                MusicCircleStatistic.updateContent(this.mTitle);
             }
             //OnlineMediaStatistic.m5045a("music-circle");
         } else {
@@ -284,7 +284,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
         PostListAdapter postListAdapter = new PostListAdapter(context, list, onLoadOrigin()) { // from class: com.sds.android.ttpod.fragment.musiccircle.UserPostListFragment.2
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: a */
-            protected void mo5430a(TTPodUser tTPodUser) {
+            protected void openTargetFragment(TTPodUser tTPodUser) {
                 if (UserPostListFragment.this.getUser().getUserId() != tTPodUser.getUserId()) {
                     UserPostListFragment.this.launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(tTPodUser, UserPostListFragment.this.onLoadOrigin()));
                 }
@@ -292,19 +292,19 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
 
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: a */
-            protected void mo5432a(Post post) {
+            protected void handlePost7(Post post) {
                 UserPostListFragment.this.onPlayEvent(post);
             }
 
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: a */
-            protected void mo5431a(Post post, boolean z) {
+            protected void handlePost6(Post post, boolean z) {
             }
         };
-        postListAdapter.m7482a(new CommentsFragment.InterfaceC0785b() { // from class: com.sds.android.ttpod.fragment.musiccircle.UserPostListFragment.3
+        postListAdapter.setInterfaceC0785b(new CommentsFragment.ActionCallback29() { // from class: com.sds.android.ttpod.fragment.musiccircle.UserPostListFragment.3
             @Override // com.sds.android.ttpod.activities.musiccircle.CommentsFragment.InterfaceC0785b
             /* renamed from: a */
-            public void mo5429a(long j, long j2) {
+            public void openTargetFragment3(long j, long j2) {
                 UserPostListFragment.this.launchFragment(CommentsFragment.createCommentsFragment(j, j2));
             }
         });
@@ -360,7 +360,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     /* JADX INFO: Access modifiers changed from: private */
     public void viewFollowings() {
         if (getUser().getFollowingsCount() <= 0) {
-            PopupsUtils.m6760a((int) R.string.toast_no_following);
+            PopupsUtils.updateContent((int) R.string.toast_no_following);
             return;
         }
         WrapFollowingsFragment wrapFollowingsFragment = new WrapFollowingsFragment();
@@ -373,7 +373,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     /* JADX INFO: Access modifiers changed from: private */
     public void viewFollowers() {
         if (getUser().getFollowersCount() <= 0) {
-            PopupsUtils.m6760a((int) R.string.toast_no_follower);
+            PopupsUtils.updateContent((int) R.string.toast_no_follower);
             return;
         }
         WrapFollowersFragment wrapFollowersFragment = new WrapFollowersFragment();
@@ -411,7 +411,7 @@ public class UserPostListFragment extends HeaderPostListFragment implements Post
     /* JADX INFO: Access modifiers changed from: private */
     public void showUserInfo() {
         if (isMe()) {
-            MusicCircleStatistic.m7987a();
+            MusicCircleStatistic.performAction21();
             startActivity(new Intent(getActivity(), UserInfoActivity.class).putExtra(UserInfoActivity.BUNDLEKEY_LOGOUT_VISIBLE, false));
             return;
         }

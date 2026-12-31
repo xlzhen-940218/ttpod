@@ -13,52 +13,52 @@ import com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment;
 public class MessageClickableSpan extends ClickableSpan {
 
     /* renamed from: f */
-    private static int f2841f = -11365447;
+    private static int stateValue = -11365447;
 
     /* renamed from: a */
-    private WrapUserPostListFragment.InterfaceC1704a f2842a;
+    private WrapUserPostListFragment.ActionCallback43 actionCallback43;
 
     /* renamed from: b */
-    private Post f2843b;
+    private Post post;
 
     /* renamed from: c */
-    private Notice f2844c;
+    private Notice notice;
 
     /* renamed from: d */
-    private LookNoticeListener f2845d;
+    private LookNoticeListener lookNoticeListener;
 
     /* renamed from: e */
-    private TTPodUser f2846e;
+    private TTPodUser ttPodUser;
 
     /* renamed from: a */
-    public static void m7917a(int i) {
-        f2841f = i;
+    public static void setStateValue(int i) {
+        stateValue = i;
     }
 
     public MessageClickableSpan(Notice notice, Post post, LookNoticeListener lookNoticeListener) {
-        this.f2844c = notice;
-        this.f2843b = post;
-        this.f2845d = lookNoticeListener;
+        this.notice = notice;
+        this.post = post;
+        this.lookNoticeListener = lookNoticeListener;
     }
 
-    public MessageClickableSpan(TTPodUser tTPodUser, WrapUserPostListFragment.InterfaceC1704a interfaceC1704a) {
-        this.f2846e = tTPodUser;
-        this.f2842a = interfaceC1704a;
+    public MessageClickableSpan(TTPodUser tTPodUser, WrapUserPostListFragment.ActionCallback43 interfaceC1704a) {
+        this.ttPodUser = tTPodUser;
+        this.actionCallback43 = interfaceC1704a;
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(f2841f);
+        textPaint.setColor(stateValue);
         textPaint.setUnderlineText(false);
     }
 
     @Override // android.text.style.ClickableSpan
     public void onClick(View view) {
-        if (this.f2843b != null) {
-            this.f2845d.mo7541a(this.f2844c, this.f2843b);
+        if (this.post != null) {
+            this.lookNoticeListener.handleNotice(this.notice, this.post);
         }
-        if (this.f2846e != null && this.f2842a != null) {
-            this.f2842a.mo5428a(this.f2846e);
+        if (this.ttPodUser != null && this.actionCallback43 != null) {
+            this.actionCallback43.openTargetFragment2(this.ttPodUser);
         }
     }
 }

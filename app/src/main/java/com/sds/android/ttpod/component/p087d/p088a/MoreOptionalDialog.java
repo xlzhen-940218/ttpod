@@ -12,46 +12,46 @@ import com.sds.android.ttpod.common.p082a.BaseDialog;
 public abstract class MoreOptionalDialog extends BaseDialog {
 
     /* renamed from: a */
-    private ScrollView f3964a;
+    private ScrollView scrollContent;
 
     /* renamed from: b */
-    private CheckedTextView f3965b;
+    private CheckedTextView optionOriginalFile;
 
     /* renamed from: c */
-    private CheckedTextView f3966c;
+    private CheckedTextView optionArtistPic;
 
     /* renamed from: d */
-    private CheckedTextView f3967d;
+    private CheckedTextView optionAudioProfile;
 
     /* renamed from: e */
-    private CheckedTextView f3968e;
+    private CheckedTextView optionLyric;
 
     /* renamed from: f */
-    private View.OnClickListener f3969f;
+    private View.OnClickListener onClickListener;
 
     /* renamed from: b */
-    protected abstract View mo6698b(Context context);
+    protected abstract View getViewValue2(Context context);
 
     public MoreOptionalDialog(Context context, int i, OnClickListener<MoreOptionalDialog> onClickListener, int i2, OnClickListener<MoreOptionalDialog> onClickListener2) {
         super(context);
         setOKCancelButton(i, onClickListener, i2, onClickListener2);
-        this.f3969f = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.i.1
+        this.onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.i.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 ((CheckedTextView) view).toggle();
                 boolean isChecked = ((CheckedTextView) view).isChecked();
-                if (MoreOptionalDialog.this.f3965b == view && isChecked) {
-                    MoreOptionalDialog.this.f3967d.setChecked(true);
-                    MoreOptionalDialog.this.f3968e.setChecked(true);
+                if (MoreOptionalDialog.this.optionOriginalFile == view && isChecked) {
+                    MoreOptionalDialog.this.optionAudioProfile.setChecked(true);
+                    MoreOptionalDialog.this.optionLyric.setChecked(true);
                 }
             }
         };
-        this.f3965b.setOnClickListener(this.f3969f);
-        this.f3966c.setOnClickListener(this.f3969f);
-        this.f3967d.setOnClickListener(this.f3969f);
-        this.f3968e.setOnClickListener(this.f3969f);
-        this.f3967d.setChecked(true);
-        this.f3968e.setChecked(true);
+        this.optionOriginalFile.setOnClickListener(this.onClickListener);
+        this.optionArtistPic.setOnClickListener(this.onClickListener);
+        this.optionAudioProfile.setOnClickListener(this.onClickListener);
+        this.optionLyric.setOnClickListener(this.onClickListener);
+        this.optionAudioProfile.setChecked(true);
+        this.optionLyric.setChecked(true);
     }
 
     public MoreOptionalDialog(Context context, OnClickListener<MoreOptionalDialog> onClickListener, OnClickListener<MoreOptionalDialog> onClickListener2) {
@@ -59,39 +59,39 @@ public abstract class MoreOptionalDialog extends BaseDialog {
     }
 
     /* renamed from: b */
-    public boolean m6821b() {
-        return this.f3965b.isChecked();
+    public boolean checkCondition5() {
+        return this.optionOriginalFile.isChecked();
     }
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog
     /* renamed from: a */
     protected final View inflate(Context context) {
         View inflate = View.inflate(context, R.layout.dialog_body_more_option, null);
-        this.f3965b = (CheckedTextView) inflate.findViewById(R.id.option_original_file);
-        this.f3966c = (CheckedTextView) inflate.findViewById(R.id.option_artist_pic);
-        this.f3967d = (CheckedTextView) inflate.findViewById(R.id.option_audio_profile);
-        this.f3968e = (CheckedTextView) inflate.findViewById(R.id.option_lyric);
-        this.f3964a = (ScrollView) inflate.findViewById(R.id.scroll_content);
-        View mo6698b = mo6698b(context);
-        if (mo6698b != null) {
-            this.f3964a.addView(mo6698b);
+        this.optionOriginalFile = (CheckedTextView) inflate.findViewById(R.id.option_original_file);
+        this.optionArtistPic = (CheckedTextView) inflate.findViewById(R.id.option_artist_pic);
+        this.optionAudioProfile = (CheckedTextView) inflate.findViewById(R.id.option_audio_profile);
+        this.optionLyric = (CheckedTextView) inflate.findViewById(R.id.option_lyric);
+        this.scrollContent = (ScrollView) inflate.findViewById(R.id.scroll_content);
+        View getViewValue2 = getViewValue2(context);
+        if (getViewValue2 != null) {
+            this.scrollContent.addView(getViewValue2);
         }
         return inflate;
     }
 
     /* renamed from: c */
-    public boolean m6819c() {
-        return this.f3966c.isChecked();
+    public boolean checkCondition4() {
+        return this.optionArtistPic.isChecked();
     }
 
     /* renamed from: e */
-    public boolean m6817e() {
-        return this.f3967d.isChecked();
+    public boolean checkCondition3() {
+        return this.optionAudioProfile.isChecked();
     }
 
     /* renamed from: f */
-    public boolean m6816f() {
-        return this.f3968e.isChecked();
+    public boolean checkCondition2() {
+        return this.optionLyric.isChecked();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

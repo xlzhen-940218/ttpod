@@ -12,192 +12,192 @@ import com.sds.android.ttpod.framework.p106a.ViewUtils;
 public class GestureView extends View {
 
     /* renamed from: a */
-    private InterfaceC1238d f4310a;
+    private ActionCallback4 actionCallback4;
 
     /* renamed from: b */
-    private InterfaceC1235a f4311b;
+    private ActionCallback actionCallback;
 
     /* renamed from: c */
-    private InterfaceC1236b f4312c;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: d */
-    private InterfaceC1237c f4313d;
+    private ActionCallback3 actionCallback3;
 
     /* renamed from: e */
-    private PointF f4314e;
+    private PointF pointF;
 
     /* renamed from: f */
-    private PointF f4315f;
+    private PointF pointF2;
 
     /* renamed from: g */
-    private C1239e f4316g;
+    private ItemViewHolder itemViewHolder;
 
     /* renamed from: h */
-    private C1240f f4317h;
+    private ItemViewHolder2 itemViewHolder2;
 
     /* renamed from: i */
-    private boolean f4318i;
+    private boolean isEnabled;
 
     /* renamed from: com.sds.android.ttpod.component.landscape.GestureView$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1235a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo6183a(double d);
+        void handleAmount2(double d);
     }
 
     /* renamed from: com.sds.android.ttpod.component.landscape.GestureView$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1236b {
+    public interface ActionCallback2 {
         /* renamed from: b */
-        void mo6178b(double d);
+        void handleAmount(double d);
     }
 
     /* renamed from: com.sds.android.ttpod.component.landscape.GestureView$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC1237c {
+    public interface ActionCallback3 {
         /* renamed from: a */
-        void mo6181a(int i);
+        void updateContent14(int i);
     }
 
     /* renamed from: com.sds.android.ttpod.component.landscape.GestureView$d */
     /* loaded from: classes.dex */
-    public interface InterfaceC1238d {
+    public interface ActionCallback4 {
         /* renamed from: a */
-        void mo6182a(float f, float f2, float f3, float f4);
+        void handleRatio14(float f, float f2, float f3, float f4);
     }
 
     /* renamed from: com.sds.android.ttpod.component.landscape.GestureView$f */
     /* loaded from: classes.dex */
-    public static class C1240f {
+    public static class ItemViewHolder2 {
 
         /* renamed from: a */
-        private View f4326a;
+        private View view;
 
         /* renamed from: b */
-        private View.OnLongClickListener f4327b;
+        private View.OnLongClickListener onLongClickListener;
 
         /* renamed from: c */
-        private float f4328c;
+        private float ratio;
 
         /* renamed from: d */
-        private float f4329d;
+        private float ratio2;
 
         /* renamed from: e */
-        private float f4330e;
+        private float ratio3;
 
         /* renamed from: f */
-        private boolean f4331f;
+        private boolean isEnabled2;
 
-        public C1240f(View view) {
-            this.f4326a = view;
+        public ItemViewHolder2(View view) {
+            this.view = view;
             float f = view.getResources().getDisplayMetrics().density * 15.0f;
-            this.f4330e = f * f;
+            this.ratio3 = f * f;
         }
 
         /* renamed from: a */
-        public void m6379a(MotionEvent motionEvent) {
-            this.f4328c = motionEvent.getX();
-            this.f4329d = motionEvent.getY();
-            this.f4331f = false;
+        public void handleMotionEvent2(MotionEvent motionEvent) {
+            this.ratio = motionEvent.getX();
+            this.ratio2 = motionEvent.getY();
+            this.isEnabled2 = false;
         }
 
         /* renamed from: b */
-        public void m6376b(MotionEvent motionEvent) {
+        public void handleMotionEvent(MotionEvent motionEvent) {
             float x = motionEvent.getX();
             float y = motionEvent.getY();
-            if (((x - this.f4328c) * (x - this.f4328c)) + ((y - this.f4329d) * (y - this.f4329d)) >= this.f4330e) {
-                this.f4331f = true;
+            if (((x - this.ratio) * (x - this.ratio)) + ((y - this.ratio2) * (y - this.ratio2)) >= this.ratio3) {
+                this.isEnabled2 = true;
             }
         }
 
         /* renamed from: a */
-        public boolean m6380a() {
-            if (this.f4331f || this.f4327b == null) {
+        public boolean checkCondition() {
+            if (this.isEnabled2 || this.onLongClickListener == null) {
                 return false;
             }
-            return this.f4327b.onLongClick(this.f4326a);
+            return this.onLongClickListener.onLongClick(this.view);
         }
 
         /* renamed from: b */
-        public void m6377b() {
-            this.f4331f = true;
+        public void performAction22() {
+            this.isEnabled2 = true;
         }
 
         /* renamed from: a */
-        public void m6378a(View.OnLongClickListener onLongClickListener) {
-            this.f4327b = onLongClickListener;
-            this.f4326a.setLongClickable(true);
+        public void handleOnLongClickListener(View.OnLongClickListener onLongClickListener) {
+            this.onLongClickListener = onLongClickListener;
+            this.view.setLongClickable(true);
         }
     }
 
     /* renamed from: com.sds.android.ttpod.component.landscape.GestureView$e */
     /* loaded from: classes.dex */
-    public static class C1239e {
+    public static class ItemViewHolder {
 
         /* renamed from: a */
-        private View f4319a;
+        private View view2;
 
         /* renamed from: b */
-        private View.OnClickListener f4320b;
+        private View.OnClickListener onClickListener;
 
         /* renamed from: c */
-        private float f4321c;
+        private float ratio4;
 
         /* renamed from: d */
-        private float f4322d;
+        private float ratio5;
 
         /* renamed from: e */
-        private float f4323e;
+        private float ratio6;
 
         /* renamed from: f */
-        private long f4324f;
+        private long timeMs;
 
         /* renamed from: g */
-        private boolean f4325g;
+        private boolean isEnabled3;
 
-        public C1239e(View view) {
-            this.f4319a = view;
+        public ItemViewHolder(View view) {
+            this.view2 = view;
             float f = view.getResources().getDisplayMetrics().density * 15.0f;
-            this.f4323e = f * f;
+            this.ratio6 = f * f;
         }
 
         /* renamed from: a */
-        public void m6384a(MotionEvent motionEvent) {
-            this.f4321c = motionEvent.getX();
-            this.f4322d = motionEvent.getY();
-            this.f4324f = System.currentTimeMillis();
-            this.f4325g = false;
+        public void handleMotionEvent5(MotionEvent motionEvent) {
+            this.ratio4 = motionEvent.getX();
+            this.ratio5 = motionEvent.getY();
+            this.timeMs = System.currentTimeMillis();
+            this.isEnabled3 = false;
         }
 
         /* renamed from: b */
-        public void m6382b(MotionEvent motionEvent) {
+        public void handleMotionEvent4(MotionEvent motionEvent) {
             float x = motionEvent.getX();
             float y = motionEvent.getY();
-            if (((x - this.f4321c) * (x - this.f4321c)) + ((y - this.f4322d) * (y - this.f4322d)) >= this.f4323e) {
-                this.f4325g = true;
+            if (((x - this.ratio4) * (x - this.ratio4)) + ((y - this.ratio5) * (y - this.ratio5)) >= this.ratio6) {
+                this.isEnabled3 = true;
             }
         }
 
         /* renamed from: c */
-        public void m6381c(MotionEvent motionEvent) {
-            if (!this.f4325g && System.currentTimeMillis() - this.f4324f < ViewConfiguration.getLongPressTimeout()) {
+        public void handleMotionEvent3(MotionEvent motionEvent) {
+            if (!this.isEnabled3 && System.currentTimeMillis() - this.timeMs < ViewConfiguration.getLongPressTimeout()) {
                 float x = motionEvent.getX();
                 float y = motionEvent.getY();
-                if (((x - this.f4321c) * (x - this.f4321c)) + ((y - this.f4322d) * (y - this.f4322d)) < this.f4323e && this.f4320b != null) {
-                    this.f4320b.onClick(this.f4319a);
+                if (((x - this.ratio4) * (x - this.ratio4)) + ((y - this.ratio5) * (y - this.ratio5)) < this.ratio6 && this.onClickListener != null) {
+                    this.onClickListener.onClick(this.view2);
                 }
             }
         }
 
         /* renamed from: a */
-        public void m6385a() {
-            this.f4325g = true;
+        public void performAction23() {
+            this.isEnabled3 = true;
         }
 
         /* renamed from: a */
-        public void m6383a(View.OnClickListener onClickListener) {
-            this.f4320b = onClickListener;
-            this.f4319a.setClickable(true);
+        public void handleOnClickListener(View.OnClickListener onClickListener) {
+            this.onClickListener = onClickListener;
+            this.view2.setClickable(true);
         }
     }
 
@@ -211,45 +211,45 @@ public class GestureView extends View {
 
     public GestureView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f4314e = new PointF();
-        this.f4315f = new PointF();
-        this.f4318i = false;
+        this.pointF = new PointF();
+        this.pointF2 = new PointF();
+        this.isEnabled = false;
     }
 
-    public void setGestureTranslation(InterfaceC1238d interfaceC1238d) {
-        this.f4310a = interfaceC1238d;
+    public void setGestureTranslation(ActionCallback4 interfaceC1238d) {
+        this.actionCallback4 = interfaceC1238d;
     }
 
-    public void setGestureRotate(InterfaceC1235a interfaceC1235a) {
-        this.f4311b = interfaceC1235a;
+    public void setGestureRotate(ActionCallback interfaceC1235a) {
+        this.actionCallback = interfaceC1235a;
     }
 
-    public void setGestureScale(InterfaceC1236b interfaceC1236b) {
-        this.f4312c = interfaceC1236b;
+    public void setGestureScale(ActionCallback2 interfaceC1236b) {
+        this.actionCallback2 = interfaceC1236b;
     }
 
-    public void setGestureState(InterfaceC1237c interfaceC1237c) {
-        this.f4313d = interfaceC1237c;
+    public void setGestureState(ActionCallback3 interfaceC1237c) {
+        this.actionCallback3 = interfaceC1237c;
     }
 
     public void setTTPodClickListener(View.OnClickListener onClickListener) {
-        if (this.f4316g == null) {
-            this.f4316g = new C1239e(this);
+        if (this.itemViewHolder == null) {
+            this.itemViewHolder = new ItemViewHolder(this);
         }
-        this.f4316g.m6383a(onClickListener);
+        this.itemViewHolder.handleOnClickListener(onClickListener);
     }
 
     public void setTTPodLongClickListener(View.OnLongClickListener onLongClickListener) {
-        if (this.f4317h == null) {
-            this.f4317h = new C1240f(this);
+        if (this.itemViewHolder2 == null) {
+            this.itemViewHolder2 = new ItemViewHolder2(this);
         }
-        this.f4317h.m6378a(onLongClickListener);
+        this.itemViewHolder2.handleOnLongClickListener(onLongClickListener);
     }
 
     @Override // android.view.View
     public boolean performLongClick() {
-        if (this.f4317h != null) {
-            this.f4317h.m6380a();
+        if (this.itemViewHolder2 != null) {
+            this.itemViewHolder2.checkCondition();
         }
         return super.performLongClick();
     }
@@ -258,59 +258,59 @@ public class GestureView extends View {
     public boolean onTouchEvent(MotionEvent motionEvent) {
         switch (motionEvent.getAction()) {
             case 0:
-                if (this.f4316g != null) {
-                    this.f4316g.m6384a(motionEvent);
+                if (this.itemViewHolder != null) {
+                    this.itemViewHolder.handleMotionEvent5(motionEvent);
                 }
-                if (this.f4317h != null) {
-                    this.f4317h.m6379a(motionEvent);
+                if (this.itemViewHolder2 != null) {
+                    this.itemViewHolder2.handleMotionEvent2(motionEvent);
                 }
-                if (this.f4313d != null) {
-                    this.f4313d.mo6181a(33);
+                if (this.actionCallback3 != null) {
+                    this.actionCallback3.updateContent14(33);
                     break;
                 }
                 break;
             case 1:
-                if (this.f4316g != null) {
-                    this.f4316g.m6381c(motionEvent);
+                if (this.itemViewHolder != null) {
+                    this.itemViewHolder.handleMotionEvent3(motionEvent);
                 }
-                if (this.f4313d != null) {
-                    this.f4313d.mo6181a(32);
+                if (this.actionCallback3 != null) {
+                    this.actionCallback3.updateContent14(32);
                     break;
                 }
                 break;
             case 2:
-                if (this.f4316g != null) {
-                    this.f4316g.m6382b(motionEvent);
+                if (this.itemViewHolder != null) {
+                    this.itemViewHolder.handleMotionEvent4(motionEvent);
                 }
-                if (this.f4317h != null) {
-                    this.f4317h.m6376b(motionEvent);
+                if (this.itemViewHolder2 != null) {
+                    this.itemViewHolder2.handleMotionEvent(motionEvent);
                 }
-                if (this.f4318i && motionEvent.getPointerCount() >= 2) {
-                    m6388a(motionEvent);
+                if (this.isEnabled && motionEvent.getPointerCount() >= 2) {
+                    handleMotionEvent7(motionEvent);
                 }
                 ViewUtils.setParentDisallowIntercept((View) this, true);
                 break;
             case 6:
             case 262:
-                this.f4318i = false;
-                if (this.f4313d != null) {
-                    this.f4313d.mo6181a(31);
+                this.isEnabled = false;
+                if (this.actionCallback3 != null) {
+                    this.actionCallback3.updateContent14(31);
                     break;
                 }
                 break;
             case 261:
-                if (this.f4316g != null) {
-                    this.f4316g.m6385a();
+                if (this.itemViewHolder != null) {
+                    this.itemViewHolder.performAction23();
                 }
-                if (this.f4317h != null) {
-                    this.f4317h.m6377b();
+                if (this.itemViewHolder2 != null) {
+                    this.itemViewHolder2.performAction22();
                 }
                 if (motionEvent.getPointerCount() >= 2) {
-                    this.f4318i = true;
-                    if (this.f4313d != null) {
-                        this.f4313d.mo6181a(30);
+                    this.isEnabled = true;
+                    if (this.actionCallback3 != null) {
+                        this.actionCallback3.updateContent14(30);
                     }
-                    m6387a(motionEvent, this.f4314e, this.f4315f);
+                    handleMotionEvent6(motionEvent, this.pointF, this.pointF2);
                     break;
                 }
                 break;
@@ -319,7 +319,7 @@ public class GestureView extends View {
     }
 
     /* renamed from: a */
-    private void m6387a(MotionEvent motionEvent, PointF pointF, PointF pointF2) {
+    private void handleMotionEvent6(MotionEvent motionEvent, PointF pointF, PointF pointF2) {
         try {
             pointF.x = motionEvent.getX(motionEvent.getPointerId(0));
             pointF.y = motionEvent.getY(motionEvent.getPointerId(0));
@@ -331,47 +331,47 @@ public class GestureView extends View {
     }
 
     /* renamed from: a */
-    private PointF m6389a(PointF pointF, PointF pointF2) {
+    private PointF getPointF2(PointF pointF, PointF pointF2) {
         return new PointF(pointF2.x - pointF.x, pointF2.y - pointF.y);
     }
 
     /* renamed from: a */
-    private double m6390a(PointF pointF) {
+    private double computeValue12(PointF pointF) {
         return Math.sqrt((pointF.x * pointF.x) + (pointF.y * pointF.y));
     }
 
     /* renamed from: b */
-    private double m6386b(PointF pointF) {
+    private double computeValue11(PointF pointF) {
         return (Math.atan2(pointF.y, pointF.x) * 180.0d) / 3.141592653589793d;
     }
 
     /* renamed from: a */
-    private void m6388a(MotionEvent motionEvent) {
+    private void handleMotionEvent7(MotionEvent motionEvent) {
         PointF pointF = new PointF();
         PointF pointF2 = new PointF();
-        m6387a(motionEvent, pointF, pointF2);
-        PointF m6389a = m6389a(this.f4314e, pointF);
-        PointF m6389a2 = m6389a(this.f4315f, pointF2);
-        PointF m6389a3 = m6389a(this.f4314e, this.f4315f);
-        PointF m6389a4 = m6389a(pointF, pointF2);
-        double m6390a = m6390a(m6389a3);
-        double m6390a2 = m6390a(m6389a4);
-        double m6386b = m6386b(m6389a3);
-        double m6386b2 = m6386b(m6389a4);
-        if (this.f4310a != null) {
-            this.f4310a.mo6182a(m6389a.x, m6389a.y, m6389a2.x, m6389a2.y);
+        handleMotionEvent6(motionEvent, pointF, pointF2);
+        PointF getPointF2 = getPointF2(this.pointF, pointF);
+        PointF m6389a2 = getPointF2(this.pointF2, pointF2);
+        PointF m6389a3 = getPointF2(this.pointF, this.pointF2);
+        PointF m6389a4 = getPointF2(pointF, pointF2);
+        double computeValue12 = computeValue12(m6389a3);
+        double m6390a2 = computeValue12(m6389a4);
+        double computeValue11 = computeValue11(m6389a3);
+        double m6386b2 = computeValue11(m6389a4);
+        if (this.actionCallback4 != null) {
+            this.actionCallback4.handleRatio14(getPointF2.x, getPointF2.y, m6389a2.x, m6389a2.y);
         }
-        if (this.f4312c != null) {
-            this.f4312c.mo6178b(m6390a2 - m6390a);
+        if (this.actionCallback2 != null) {
+            this.actionCallback2.handleAmount(m6390a2 - computeValue12);
         }
-        if (this.f4311b != null) {
-            double d = m6386b2 - m6386b;
+        if (this.actionCallback != null) {
+            double d = m6386b2 - computeValue11;
             if (d > 180.0d) {
                 d -= 360.0d;
             } else if (d < -180.0d) {
                 d += 360.0d;
             }
-            this.f4311b.mo6183a(d);
+            this.actionCallback.handleAmount2(d);
         }
     }
 }

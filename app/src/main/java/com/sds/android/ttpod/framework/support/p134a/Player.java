@@ -111,7 +111,7 @@ public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, L
     private Context context = null;
 
     /* renamed from: w */
-    private MediaPlayerProxy.OnTrafficListener f7108w = new MediaPlayerProxy.OnTrafficListener() { // from class: com.sds.android.ttpod.framework.support.a.f.2
+    private MediaPlayerProxy.OnTrafficListener onTrafficListener = new MediaPlayerProxy.OnTrafficListener() { // from class: com.sds.android.ttpod.framework.support.a.f.2
         @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnTrafficListener
         /* renamed from: a */
         public void onTrafficUpdated(long j) {
@@ -122,7 +122,7 @@ public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, L
     };
 
     /* renamed from: x */
-    private MediaPlayerProxy.OnPlayerEventListener f7109x = new MediaPlayerProxy.OnPlayerEventListener() { // from class: com.sds.android.ttpod.framework.support.a.f.3
+    private MediaPlayerProxy.OnPlayerEventListener onPlayerEventListener = new MediaPlayerProxy.OnPlayerEventListener() { // from class: com.sds.android.ttpod.framework.support.a.f.3
 
         /* renamed from: b */
         private RequestCallback<OnlineMediaItemsResult> retryRequestCallback = new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.framework.support.a.f.3.1
@@ -268,7 +268,7 @@ public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, L
 
         /* renamed from: a */
         private void retryOnlineMediaUrl(Long l) {
-            Player.m2591n(Player.this);
+            Player.computeValue(Player.this);
             LogUtils.error("Player", "onError: request Url:" + Player.this.audioSessionId + " songId:" + l);
             if (Player.this.audioSessionId < 4) {
                 OnlineMediaItemAPI.getSong(l).executeAsync(this.retryRequestCallback);
@@ -323,7 +323,7 @@ public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, L
     };
 
     /* renamed from: y */
-    private MediaPlayerProxy.OnDurationChangedListener f7110y = new MediaPlayerProxy.OnDurationChangedListener() { // from class: com.sds.android.ttpod.framework.support.a.f.4
+    private MediaPlayerProxy.OnDurationChangedListener onDurationChangedListener = new MediaPlayerProxy.OnDurationChangedListener() { // from class: com.sds.android.ttpod.framework.support.a.f.4
         @Override // com.sds.android.ttpod.framework.support.p134a.MediaPlayerProxy.OnDurationChangedListener
         /* renamed from: a */
         public void onDurationChanged(int i) {
@@ -359,7 +359,7 @@ public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, L
     }
 
     /* renamed from: n */
-    static /* synthetic */ int m2591n(Player player) {
+    static /* synthetic */ int computeValue(Player player) {
         int i = player.audioSessionId;
         player.audioSessionId = i + 1;
         return i;
@@ -509,9 +509,9 @@ public final class Player implements HeadsetPlugMonitor.OnHeadsetPlugListener, L
     public void init(Context context) {
         this.context = context;
         this.mediaPlayerProxy = new MediaPlayerProxy(context);
-        this.mediaPlayerProxy.setOnPlayerEventListener(this.f7109x);
-        this.mediaPlayerProxy.setOnTrafficListener(this.f7108w);
-        this.mediaPlayerProxy.setOnDurationChangedListener(this.f7110y);
+        this.mediaPlayerProxy.setOnPlayerEventListener(this.onPlayerEventListener);
+        this.mediaPlayerProxy.setOnTrafficListener(this.onTrafficListener);
+        this.mediaPlayerProxy.setOnDurationChangedListener(this.onDurationChangedListener);
         this.mediaSelector = new MediaSelector(context);
         this.audioEffectLoader = new AudioEffectLoader(context, this.mediaPlayerProxy);
         this.audioEffectLoader.loadAudioEffect(getMediaItem(), 0);

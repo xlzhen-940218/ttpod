@@ -28,22 +28,22 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Map;
 
-@ObserverCommandID(m4563a = {CommandID.LOAD_SKIN_FINISHED})
+@ObserverCommandID(getCommandIDArray = {CommandID.LOAD_SKIN_FINISHED})
 /* renamed from: com.sds.android.ttpod.framework.modules.theme.d */
 /* loaded from: classes.dex */
 public final class ThemeModule extends BaseModule {
 
     /* renamed from: b */
-    private int f6963b;
+    private int stateValue4;
 
     /* renamed from: c */
-    private int f6964c;
+    private int stateValue5;
 
     /* renamed from: a */
     private boolean loadedTheme = false;
 
     /* renamed from: d */
-    private ThreadPool f6965d = new ThreadPool("themeWorkThreadPool", 1, 0);
+    private ThreadPool threadPool3 = new ThreadPool("themeWorkThreadPool", 1, 0);
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -54,8 +54,8 @@ public final class ThemeModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        this.f6963b = SkinThumbnailCreator.f6693a;
-        this.f6964c = SkinThumbnailCreator.f6694c;
+        this.stateValue4 = SkinThumbnailCreator.CONST_VALUE;
+        this.stateValue5 = SkinThumbnailCreator.CONST_VALUE2;
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -104,7 +104,7 @@ public final class ThemeModule extends BaseModule {
 
     public void loadBackground() {
         if (!this.loadedTheme) {
-            this.f6965d.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.1
+            this.threadPool3.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.1
                 /* JADX WARN: Removed duplicated region for block: B:21:0x0066 A[Catch: Throwable -> 0x0028, TRY_LEAVE, TryCatch #2 {Throwable -> 0x0028, blocks: (B:3:0x0011, B:4:0x001d, B:5:0x0020, B:6:0x0027, B:12:0x004d, B:19:0x0060, B:21:0x0066, B:25:0x007b), top: B:33:0x0011 }] */
                 /* JADX WARN: Removed duplicated region for block: B:25:0x007b A[Catch: Throwable -> 0x0028, TRY_ENTER, TRY_LEAVE, TryCatch #2 {Throwable -> 0x0028, blocks: (B:3:0x0011, B:4:0x001d, B:5:0x0020, B:6:0x0027, B:12:0x004d, B:19:0x0060, B:21:0x0066, B:25:0x007b), top: B:33:0x0011 }] */
                 @Override // java.lang.Runnable
@@ -122,7 +122,7 @@ public final class ThemeModule extends BaseModule {
                         backgroundItem = backgroundItem2;
                         th = th2;
                     }
-                    switch (C20234.f6970a[backgroundItem2.getResourceTypeEnum().ordinal()]) {
+                    switch (ItemHolder.CONST_INT_ARRAY[backgroundItem2.getResourceTypeEnum().ordinal()]) {
                         case 1:
                             backgroundItem = ThemeModule.this.createCurrentBackgroundItem(backgroundItem2);
                             if (backgroundItem == null) {
@@ -184,22 +184,22 @@ public final class ThemeModule extends BaseModule {
     /* compiled from: ThemeModule.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.theme.d$4 */
     /* loaded from: classes.dex */
-    static /* synthetic */ class C20234 {
+    static /* synthetic */ class ItemHolder {
 
         /* renamed from: a */
-        static final /* synthetic */ int[] f6970a = new int[BackgroundItem.ResourceTypeEnum.values().length];
+        static final /* synthetic */ int[] CONST_INT_ARRAY = new int[BackgroundItem.ResourceTypeEnum.values().length];
 
         static {
             try {
-                f6970a[BackgroundItem.ResourceTypeEnum.FOLLOW_SKIN.ordinal()] = 1;
+                CONST_INT_ARRAY[BackgroundItem.ResourceTypeEnum.FOLLOW_SKIN.ordinal()] = 1;
             } catch (NoSuchFieldError e) {
             }
             try {
-                f6970a[BackgroundItem.ResourceTypeEnum.ADD_BY_USER.ordinal()] = 2;
+                CONST_INT_ARRAY[BackgroundItem.ResourceTypeEnum.ADD_BY_USER.ordinal()] = 2;
             } catch (NoSuchFieldError e2) {
             }
             try {
-                f6970a[BackgroundItem.ResourceTypeEnum.ORIGINAL.ordinal()] = 3;
+                CONST_INT_ARRAY[BackgroundItem.ResourceTypeEnum.ORIGINAL.ordinal()] = 3;
             } catch (NoSuchFieldError e3) {
             }
         }
@@ -219,17 +219,17 @@ public final class ThemeModule extends BaseModule {
     }
 
     public void loadBackgroundList(Boolean bool) {
-        this.f6965d.execute((Runnable) new BackgroundListLoader(bool));
+        this.threadPool3.execute((Runnable) new BackgroundListLoader(bool));
     }
 
     public void deleteBackground(String str) {
         BackgroundItem backgroundItem = new BackgroundItem(str);
         BackgroundCreateUtils.createBlurBackground(backgroundItem);
-        ImageCacheUtils.removeCache(backgroundItem.toString(), this.f6963b, this.f6964c);
+        ImageCacheUtils.removeCache(backgroundItem.toString(), this.stateValue4, this.stateValue5);
     }
 
     public void decodeBackgroundThumbnail(final BackgroundItem backgroundItem) {
-        this.f6965d.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.2
+        this.threadPool3.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.2
             @Override // java.lang.Runnable
             public void run() {
                 Bitmap getCachedBitmap;
@@ -237,10 +237,10 @@ public final class ThemeModule extends BaseModule {
                     getCachedBitmap = ThemeModule.this.drawableToBitmap(Cache.getInstance().getSkinCache().getBackground(ThemeModule.sContext));
                 } else {
                     String backgroundItem2 = backgroundItem.toString();
-                    getCachedBitmap = ImageCacheUtils.getCachedBitmap(backgroundItem2, ThemeModule.this.f6963b, ThemeModule.this.f6964c);
+                    getCachedBitmap = ImageCacheUtils.getCachedBitmap(backgroundItem2, ThemeModule.this.stateValue4, ThemeModule.this.stateValue5);
                     if (getCachedBitmap == null) {
                         getCachedBitmap = BackgroundCreateUtils.createBackgroundBitmap(backgroundItem);
-                        ImageCacheUtils.putCachedBitmap(backgroundItem2, ThemeModule.this.f6963b, ThemeModule.this.f6964c, getCachedBitmap);
+                        ImageCacheUtils.putCachedBitmap(backgroundItem2, ThemeModule.this.stateValue4, ThemeModule.this.stateValue5, getCachedBitmap);
                     }
                 }
                 backgroundItem.setBlurBitmap(getCachedBitmap);
@@ -293,7 +293,7 @@ public final class ThemeModule extends BaseModule {
     }
 
     public void requestBackgroundMore() {
-        this.f6965d.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.3
+        this.threadPool3.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.theme.d.3
             @Override // java.lang.Runnable
             public void run() {
                 BackgroundMoreCheckResult m8531f = SkinAPI.checkBackgroundMore().execute();

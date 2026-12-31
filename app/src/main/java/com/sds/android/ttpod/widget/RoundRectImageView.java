@@ -20,10 +20,10 @@ import com.sds.android.ttpod.R;
 public class RoundRectImageView extends ImageView {
 
     /* renamed from: a */
-    protected final RectF f7872a;
+    protected final RectF rectF;
 
     /* renamed from: b */
-    private final PorterDuffXfermode f7873b;
+    private final PorterDuffXfermode porterDuffXfermode;
 
     /* renamed from: c */
     private int cornerLength;
@@ -36,8 +36,8 @@ public class RoundRectImageView extends ImageView {
 
     public RoundRectImageView(Context context) {
         super(context);
-        this.f7872a = new RectF();
-        this.f7873b = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN);
+        this.rectF = new RectF();
+        this.porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN);
         this.cornerLength = -1;
         this.frameColor = -1;
         this.frameWidth = 0;
@@ -45,22 +45,22 @@ public class RoundRectImageView extends ImageView {
 
     public RoundRectImageView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7872a = new RectF();
-        this.f7873b = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN);
+        this.rectF = new RectF();
+        this.porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN);
         this.cornerLength = -1;
         this.frameColor = -1;
         this.frameWidth = 0;
-        m1570a(context, attributeSet, 0);
+        handleContext(context, attributeSet, 0);
     }
 
     public RoundRectImageView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7872a = new RectF();
-        this.f7873b = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN);
+        this.rectF = new RectF();
+        this.porterDuffXfermode = new PorterDuffXfermode(PorterDuff.Mode.SRC_IN);
         this.cornerLength = -1;
         this.frameColor = -1;
         this.frameWidth = 0;
-        m1570a(context, attributeSet, i);
+        handleContext(context, attributeSet, i);
     }
 
     public void setRoundFrameColor(int i) {
@@ -69,7 +69,7 @@ public class RoundRectImageView extends ImageView {
     }
 
     /* renamed from: a */
-    private void m1570a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RoundRectImageView, i, 0);
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
@@ -94,24 +94,24 @@ public class RoundRectImageView extends ImageView {
             int color = paint.getColor();
             Xfermode xfermode = paint.getXfermode();
             boolean isAntiAlias = paint.isAntiAlias();
-            this.f7872a.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.saveLayer(this.f7872a, null, Canvas.ALL_SAVE_FLAG);
+            this.rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.saveLayer(this.rectF, null, Canvas.ALL_SAVE_FLAG);
             int i = this.frameWidth;
-            this.f7872a.inset(i, i);
+            this.rectF.inset(i, i);
             int i2 = this.cornerLength - (i * 2);
             paint.setAntiAlias(true);
             paint.setColor(0xff000000);
-            float width = this.cornerLength == -1 ? this.f7872a.width() : i2;
-            float height = this.cornerLength == -1 ? this.f7872a.height() : i2;
-            canvas.drawRoundRect(this.f7872a, width, height, paint);
-            paint.setXfermode(this.f7873b);
+            float width = this.cornerLength == -1 ? this.rectF.width() : i2;
+            float height = this.cornerLength == -1 ? this.rectF.height() : i2;
+            canvas.drawRoundRect(this.rectF, width, height, paint);
+            paint.setXfermode(this.porterDuffXfermode);
             super.onDraw(canvas);
             if (this.frameWidth > 0) {
                 float strokeWidth = paint.getStrokeWidth();
                 Paint.Style style = paint.getStyle();
                 int i3 = i / 2;
-                this.f7872a.inset(-i3, -i3);
-                m1569a(canvas, this.f7872a, i + width, height + i, paint);
+                this.rectF.inset(-i3, -i3);
+                handleCanvas(canvas, this.rectF, i + width, height + i, paint);
                 paint.setStrokeWidth(strokeWidth);
                 paint.setStyle(style);
             }
@@ -125,7 +125,7 @@ public class RoundRectImageView extends ImageView {
     }
 
     /* renamed from: a */
-    private void m1569a(Canvas canvas, RectF rectF, float f, float f2, Paint paint) {
+    private void handleCanvas(Canvas canvas, RectF rectF, float f, float f2, Paint paint) {
         paint.setXfermode(null);
         paint.setColor(this.frameColor);
         paint.setStrokeWidth(this.frameWidth);

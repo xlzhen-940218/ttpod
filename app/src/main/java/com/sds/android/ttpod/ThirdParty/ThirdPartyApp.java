@@ -8,60 +8,60 @@ import java.io.Serializable;
 public class ThirdPartyApp implements Serializable {
 
     /* renamed from: a */
-    private String f2486a;
+    private String text;
 
     /* renamed from: b */
-    private String f2487b;
+    private String text2;
 
     /* renamed from: c */
-    private String f2488c;
+    private String text3;
 
     /* renamed from: d */
-    private String f2489d;
+    private String text4;
 
     /* renamed from: e */
-    private long f2490e;
+    private long timeMs;
 
     /* renamed from: f */
-    private long f2491f;
+    private long timeMs2;
 
     /* renamed from: a */
-    public String m8326a() {
-        return this.f2486a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public String m8325b() {
-        return this.f2487b;
+    public String getText2() {
+        return this.text2;
     }
 
     /* renamed from: c */
-    public String m8324c() {
-        return this.f2488c;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: d */
-    public String m8323d() {
-        return this.f2489d;
+    public String getText4() {
+        return this.text4;
     }
 
     /* renamed from: e */
-    public void m8322e() {
-        this.f2491f = System.currentTimeMillis();
+    public void performAction() {
+        this.timeMs2 = System.currentTimeMillis();
     }
 
     /* renamed from: f */
-    public long m8321f() {
-        return this.f2491f;
+    public long getTimeMs2() {
+        return this.timeMs2;
     }
 
     /* renamed from: g */
-    public boolean m8320g() {
-        return (StringUtils.isEmpty(this.f2487b) || StringUtils.isEmpty(this.f2488c) || StringUtils.isEmpty(this.f2489d)) ? false : true;
+    public boolean checkCondition() {
+        return (StringUtils.isEmpty(this.text2) || StringUtils.isEmpty(this.text3) || StringUtils.isEmpty(this.text4)) ? false : true;
     }
 
     /* renamed from: h */
-    public long m8319h() {
-        return this.f2490e;
+    public long getTimeMs() {
+        return this.timeMs;
     }
 }

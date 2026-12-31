@@ -26,7 +26,7 @@ public class CommentInputActivity extends BaseInputActivity {
     @Override // com.sds.android.ttpod.activities.musiccircle.BaseInputActivity
     protected void onSend(String str) {
         if (str.length() == 0) {
-            PopupsUtils.m6721a("请输入有效评论");
+            PopupsUtils.showPopup2("请输入有效评论");
             return;
         }
         Post getOriginPost = PostUtils.getOriginPost(this.mNotice.getOriginPost());
@@ -44,7 +44,7 @@ public class CommentInputActivity extends BaseInputActivity {
                 /* renamed from: b */
                 public void onRequestFailure(CommentResult commentResult) {
                     CommentInputActivity.this.onSendFail();
-                    PopupsUtils.m6721a("评论失败");
+                    PopupsUtils.showPopup2("评论失败");
                     //ErrorStatistic.m5232g(comment.getFinalUri());
                 }
             });

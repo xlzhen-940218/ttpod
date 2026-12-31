@@ -39,19 +39,19 @@ import com.sds.android.ttpod.framework.support.SupportService;
 public class MiniLyric implements View.OnTouchListener {
 
     /* renamed from: a */
-    private long f7199a;
+    private long timeMs;
 
     /* renamed from: b */
-    private long f7200b;
+    private long timeMs2;
 
     /* renamed from: d */
-    private WindowPosition f7202d;
+    private WindowPosition windowPosition;
 
     /* renamed from: e */
-    private WindowPosition f7203e;
+    private WindowPosition windowPosition2;
 
     /* renamed from: f */
-    private boolean f7204f;
+    private boolean isEnabled;
 
     /* renamed from: h */
     private View settingImageView;
@@ -84,13 +84,13 @@ public class MiniLyric implements View.OnTouchListener {
     private Context context;
 
     /* renamed from: c */
-    private WindowPosition f7201c = new WindowPosition(0, Preferences.getMiniLyricYPosition());
+    private WindowPosition windowPosition3 = new WindowPosition(0, Preferences.getMiniLyricYPosition());
 
     /* renamed from: g */
-    private boolean f7205g = false;
+    private boolean isEnabled2 = false;
 
     /* renamed from: q */
-    private SettingButtonGroup f7215q = null;
+    private SettingButtonGroup settingButtonGroup = null;
 
     /* renamed from: r */
     private TextView okTextView = null;
@@ -111,13 +111,13 @@ public class MiniLyric implements View.OnTouchListener {
     private FloatWindow floatWindow = null;
 
     /* renamed from: x */
-    private Handler f7222x = new Handler(Looper.getMainLooper());
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     /* renamed from: y */
-    private boolean f7223y = true;
+    private boolean isShowing = true;
 
     /* renamed from: A */
-    private Runnable f7197A = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.1
+    private Runnable runnable = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.1
         @Override // java.lang.Runnable
         public void run() {
             MiniLyric.this.updateLockState(false, true);
@@ -125,7 +125,7 @@ public class MiniLyric implements View.OnTouchListener {
     };
 
     /* renamed from: B */
-    private Runnable f7198B = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.2
+    private Runnable runnable2 = new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.2
         @Override // java.lang.Runnable
         public void run() {
             MiniLyric.this.setControlBarVisible(false);
@@ -139,46 +139,46 @@ public class MiniLyric implements View.OnTouchListener {
     public class SettingButtonGroup {
 
         /* renamed from: b */
-        private Drawable f7230b;
+        private Drawable drawable;
 
         /* renamed from: c */
-        private Drawable f7231c;
+        private Drawable drawable2;
 
         /* renamed from: d */
-        private SparseArray<ImageView> f7232d;
+        private SparseArray<ImageView> imageViewMap;
 
         /* renamed from: e */
-        private SparseArray<ImageView> f7233e;
+        private SparseArray<ImageView> imageViewMap2;
 
         private SettingButtonGroup() {
-            this.f7230b = MiniLyric.this.context.getResources().getDrawable(R.drawable.img_button_minilyric_choice_color);
-            this.f7231c = MiniLyric.this.context.getResources().getDrawable(R.color.transparent);
-            this.f7232d = new SparseArray<>();
-            this.f7233e = new SparseArray<>();
+            this.drawable = MiniLyric.this.context.getResources().getDrawable(R.drawable.img_button_minilyric_choice_color);
+            this.drawable2 = MiniLyric.this.context.getResources().getDrawable(R.color.transparent);
+            this.imageViewMap = new SparseArray<>();
+            this.imageViewMap2 = new SparseArray<>();
         }
 
         /* renamed from: a */
-        void m2275a(Integer num, ImageView imageView, ImageView imageView2) {
-            imageView.setImageDrawable(this.f7231c);
-            this.f7232d.put(num.intValue(), imageView);
-            this.f7233e.put(num.intValue(), imageView2);
+        void handleInteger(Integer num, ImageView imageView, ImageView imageView2) {
+            imageView.setImageDrawable(this.drawable2);
+            this.imageViewMap.put(num.intValue(), imageView);
+            this.imageViewMap2.put(num.intValue(), imageView2);
         }
 
         /* renamed from: a */
         int getButtonActionId(ImageView imageView) {
-            return this.f7233e.keyAt(this.f7233e.indexOfValue(imageView));
+            return this.imageViewMap2.keyAt(this.imageViewMap2.indexOfValue(imageView));
         }
 
         /* renamed from: a */
-        void m2278a() {
-            m2276a(Integer.valueOf(Preferences.getMiniLyricColorStyle()));
+        void savePreferenceValue2() {
+            savePreferenceValue(Integer.valueOf(Preferences.getMiniLyricColorStyle()));
         }
 
         /* renamed from: a */
-        void m2276a(Integer num) {
-            this.f7232d.get(Preferences.getMiniLyricColorStyle()).setImageDrawable(this.f7231c);
+        void savePreferenceValue(Integer num) {
+            this.imageViewMap.get(Preferences.getMiniLyricColorStyle()).setImageDrawable(this.drawable2);
             Preferences.setMiniLyricColorStyle(num.intValue());
-            this.f7232d.get(num.intValue()).setImageDrawable(this.f7230b);
+            this.imageViewMap.get(num.intValue()).setImageDrawable(this.drawable);
         }
     }
 
@@ -242,9 +242,9 @@ public class MiniLyric implements View.OnTouchListener {
         this.lyricView.setEnabled(true);
         this.lyricView.setClickable(true);
         this.lyricView.setOnTouchListener(this);
-        this.f7202d = new WindowPosition(0, 0);
-        this.f7203e = new WindowPosition(0, 0);
-        this.f7201c.m2273a(0, Preferences.getMiniLyricYPosition());
+        this.windowPosition = new WindowPosition(0, 0);
+        this.windowPosition2 = new WindowPosition(0, 0);
+        this.windowPosition3.updateContent(0, Preferences.getMiniLyricYPosition());
     }
 
     /* renamed from: i */
@@ -271,20 +271,20 @@ public class MiniLyric implements View.OnTouchListener {
 
     /* renamed from: k */
     private void initSettingButtonGroup() {
-        this.f7215q = new SettingButtonGroup();
+        this.settingButtonGroup = new SettingButtonGroup();
         registerSettingButton(20, R.id.iv_color_blue_flag, R.id.iv_color_blue);
         registerSettingButton(21, R.id.iv_color_yellow_flag, R.id.iv_color_yellow);
         registerSettingButton(22, R.id.iv_color_pink_flag, R.id.iv_color_pink);
         registerSettingButton(23, R.id.iv_color_gray_flag, R.id.iv_color_gray);
         registerSettingButton(24, R.id.iv_color_green_flag, R.id.iv_color_green);
-        this.f7215q.m2278a();
+        this.settingButtonGroup.savePreferenceValue2();
     }
 
     /* renamed from: a */
     private void registerSettingButton(int i, int i2, int i3) {
         ImageView imageView = (ImageView) this.miniLyricSettingView.findViewById(i3);
         imageView.setOnTouchListener(this);
-        this.f7215q.m2275a(Integer.valueOf(i), (ImageView) this.miniLyricSettingView.findViewById(i2), imageView);
+        this.settingButtonGroup.handleInteger(Integer.valueOf(i), (ImageView) this.miniLyricSettingView.findViewById(i2), imageView);
     }
 
     /* renamed from: b */
@@ -356,14 +356,14 @@ public class MiniLyric implements View.OnTouchListener {
         } else {
             z = lyric == null;
         }
-        this.f7223y = z;
-        if (this.f7223y && this.miniLyricSettingView.getVisibility() == View.VISIBLE) {
+        this.isShowing = z;
+        if (this.isShowing && this.miniLyricSettingView.getVisibility() == View.VISIBLE) {
             hideSettingPanel(false);
         }
         if (isUnlocked() && lyric == null) {
             this.lyricView.setState(8);
         }
-        this.miniLyricView.setVisibility(this.f7223y ? View.INVISIBLE : View.VISIBLE);
+        this.miniLyricView.setVisibility(this.isShowing ? View.INVISIBLE : View.VISIBLE);
     }
 
     /* renamed from: c */
@@ -422,7 +422,7 @@ public class MiniLyric implements View.OnTouchListener {
             this.lyricView.screenOn();
         }
         this.miniLyricView.setVisibility(View.VISIBLE);
-        this.floatWindow.setShowLocation(83, this.f7201c.m2274a(), this.f7201c.m2270b());
+        this.floatWindow.setShowLocation(83, this.windowPosition3.getStateValue(), this.windowPosition3.getStateValue2());
         this.floatWindow.show();
         lockStateNotification(Preferences.isMiniLyricLockedEnabled(), false);
     }
@@ -439,9 +439,9 @@ public class MiniLyric implements View.OnTouchListener {
     /* renamed from: f */
     public void destroy() {
         LogUtils.debug("minilyric", "destroy");
-        this.f7201c = null;
-        this.f7202d = null;
-        this.f7203e = null;
+        this.windowPosition3 = null;
+        this.windowPosition = null;
+        this.windowPosition2 = null;
         this.lyricView = null;
         if (this.floatWindow.isShowing()) {
             this.floatWindow.dismiss();
@@ -480,25 +480,25 @@ public class MiniLyric implements View.OnTouchListener {
 
     @Override // android.view.View.OnTouchListener
     public boolean onTouch(View view, MotionEvent motionEvent) {
-        if (this.f7202d != null && this.f7203e != null && this.f7201c != null && this.miniLyricView != null) {
+        if (this.windowPosition != null && this.windowPosition2 != null && this.windowPosition3 != null && this.miniLyricView != null) {
             int rawY = (int) motionEvent.getRawY();
             switch (motionEvent.getAction()) {
                 case 0:
-                    this.f7202d.m2273a((int) motionEvent.getRawX(), rawY);
-                    this.f7203e.m2272a(this.f7201c);
-                    this.f7205g = true;
-                    this.f7199a = System.currentTimeMillis();
+                    this.windowPosition.updateContent((int) motionEvent.getRawX(), rawY);
+                    this.windowPosition2.handleWindowPosition(this.windowPosition3);
+                    this.isEnabled2 = true;
+                    this.timeMs = System.currentTimeMillis();
                     break;
                 case 1:
                     if (this.miniLyricSettingView != null) {
-                        this.f7200b = System.currentTimeMillis();
-                        if (this.f7205g && this.f7200b - this.f7199a < 250) {
+                        this.timeMs2 = System.currentTimeMillis();
+                        if (this.isEnabled2 && this.timeMs2 - this.timeMs < 250) {
                             handleLyricClick(view);
                         }
-                        int i = this.f7201c.f7236c;
+                        int i = this.windowPosition3.stateValue2;
                         if (this.miniLyricSettingView.getVisibility() != View.VISIBLE) {
-                            this.f7222x.postDelayed(this.f7197A, 1500L);
-                        } else if (this.f7204f) {
+                            this.handler.postDelayed(this.runnable, 1500L);
+                        } else if (this.isEnabled) {
                             i += this.miniLyricSettingView.getHeight();
                         }
                         Preferences.setMiniLyricYPosition(i);
@@ -506,20 +506,20 @@ public class MiniLyric implements View.OnTouchListener {
                     }
                     break;
                 case 2:
-                    this.f7222x.removeCallbacks(this.f7197A);
+                    this.handler.removeCallbacks(this.runnable);
                     updateLockState(true, true);
-                    int i2 = this.f7202d.f7236c - rawY;
-                    this.f7201c.f7236c = this.f7203e.f7236c + i2;
+                    int i2 = this.windowPosition.stateValue2 - rawY;
+                    this.windowPosition3.stateValue2 = this.windowPosition2.stateValue2 + i2;
                     int m7224d = DisplayUtils.getHeight() - this.miniLyricView.getHeight();
-                    if (this.f7201c.f7236c < 0) {
-                        this.f7201c.f7236c = 0;
-                    } else if (this.f7201c.f7236c > m7224d) {
-                        this.f7201c.f7236c = m7224d;
+                    if (this.windowPosition3.stateValue2 < 0) {
+                        this.windowPosition3.stateValue2 = 0;
+                    } else if (this.windowPosition3.stateValue2 > m7224d) {
+                        this.windowPosition3.stateValue2 = m7224d;
                     }
                     if (Math.abs(i2) > 10) {
-                        this.f7205g = false;
+                        this.isEnabled2 = false;
                     }
-                    updateWindowPosition(this.f7201c.m2274a(), this.f7201c.m2270b(), -1, -2);
+                    updateWindowPosition(this.windowPosition3.getStateValue(), this.windowPosition3.getStateValue2(), -1, -2);
                     break;
             }
         }
@@ -529,14 +529,14 @@ public class MiniLyric implements View.OnTouchListener {
     /* renamed from: a */
     private void handleLyricClick(View view) {
         if (view.equals(this.lyricView)) {
-            this.f7222x.removeCallbacks(this.f7197A);
-            this.f7222x.removeCallbacks(this.f7198B);
+            this.handler.removeCallbacks(this.runnable);
+            this.handler.removeCallbacks(this.runnable2);
             updateLockState(true, true);
             setControlBarVisible(true);
-            this.f7222x.postDelayed(this.f7197A, 1500L);
-            this.f7222x.postDelayed(this.f7198B, 1500L);
+            this.handler.postDelayed(this.runnable, 1500L);
+            this.handler.postDelayed(this.runnable2, 1500L);
         } else if (view.equals(this.settingImageView)) {
-            this.f7222x.removeCallbacks(this.f7197A);
+            this.handler.removeCallbacks(this.runnable);
             toggleSettingPanel();
         } else if (view.equals(this.closeImageView)) {
             showClosedToast();
@@ -560,8 +560,8 @@ public class MiniLyric implements View.OnTouchListener {
 
     /* renamed from: b */
     private void handleControlClick(View view) {
-        this.f7222x.removeCallbacks(this.f7198B);
-        this.f7222x.postDelayed(this.f7198B, 1500L);
+        this.handler.removeCallbacks(this.runnable2);
+        this.handler.postDelayed(this.runnable2, 1500L);
         if (view.equals(this.previousButton)) {
             BaseApplication.getApplication().startService(new Intent(BaseApplication.getApplication(), SupportService.class).putExtra("command", "previous_command"));
         } else if (view.equals(this.nextButton)) {
@@ -579,8 +579,8 @@ public class MiniLyric implements View.OnTouchListener {
 
     /* renamed from: c */
     private void handleSettingButtonClick(View view) {
-        int getButtonActionId = this.f7215q.getButtonActionId((ImageView) view);
-        this.f7215q.m2276a(Integer.valueOf(getButtonActionId));
+        int getButtonActionId = this.settingButtonGroup.getButtonActionId((ImageView) view);
+        this.settingButtonGroup.savePreferenceValue(Integer.valueOf(getButtonActionId));
         if (this.lyricView != null) {
             applyColorScheme(getButtonActionId);
         }
@@ -616,16 +616,16 @@ public class MiniLyric implements View.OnTouchListener {
             this.miniLyricSettingView.setVisibility(View.VISIBLE);
             int m7224d = DisplayUtils.getHeight() - this.lyricView.getHeight();
             this.miniLyricView.setVisibility(View.INVISIBLE);
-            this.f7204f = this.f7201c.f7236c > (m7224d >> 1);
+            this.isEnabled = this.windowPosition3.stateValue2 > (m7224d >> 1);
             this.miniLyricView.removeView(this.miniLyricSettingView);
-            this.miniLyricView.addView(this.miniLyricSettingView, this.f7204f ? 1 : 0);
-            this.f7222x.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.3
+            this.miniLyricView.addView(this.miniLyricSettingView, this.isEnabled ? 1 : 0);
+            this.handler.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.3
                 @Override // java.lang.Runnable
                 public void run() {
                     MiniLyric.this.miniLyricView.setVisibility(View.VISIBLE);
-                    if (MiniLyric.this.f7204f) {
-                        WindowPosition.m2268b(MiniLyric.this.f7201c, MiniLyric.this.miniLyricSettingView.getHeight());
-                        MiniLyric.this.updateWindowPosition(MiniLyric.this.f7201c.f7235b, MiniLyric.this.f7201c.f7236c, -1, -2);
+                    if (MiniLyric.this.isEnabled) {
+                        WindowPosition.computeValue2(MiniLyric.this.windowPosition3, MiniLyric.this.miniLyricSettingView.getHeight());
+                        MiniLyric.this.updateWindowPosition(MiniLyric.this.windowPosition3.stateValue, MiniLyric.this.windowPosition3.stateValue2, -1, -2);
                     }
                 }
             }, 100L);
@@ -638,27 +638,27 @@ public class MiniLyric implements View.OnTouchListener {
         if (View.GONE != this.miniLyricSettingView.getVisibility()) {
             if (z) {
                 updateLockState(false, false);
-                if (this.miniLyricSettingView.getVisibility() == View.VISIBLE && this.f7204f) {
-                    WindowPosition.m2266c(this.f7201c, this.miniLyricSettingView.getHeight());
+                if (this.miniLyricSettingView.getVisibility() == View.VISIBLE && this.isEnabled) {
+                    WindowPosition.computeValue(this.windowPosition3, this.miniLyricSettingView.getHeight());
                 }
                 this.miniLyricSettingView.setVisibility(View.GONE);
             } else {
-                this.f7222x.removeCallbacks(this.f7197A);
-                this.f7222x.postDelayed(this.f7197A, 1500L);
+                this.handler.removeCallbacks(this.runnable);
+                this.handler.postDelayed(this.runnable, 1500L);
             }
             if (this.floatWindow.isShowing()) {
                 this.miniLyricView.setVisibility(View.INVISIBLE);
             }
             if (!z) {
-                this.f7222x.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.4
+                this.handler.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.framework.support.minilyric.a.4
                     @Override // java.lang.Runnable
                     public void run() {
-                        if (!MiniLyric.this.f7223y) {
+                        if (!MiniLyric.this.isShowing) {
                             MiniLyric.this.miniLyricView.setVisibility(View.VISIBLE);
                         }
-                        if (MiniLyric.this.f7204f) {
-                            WindowPosition.m2266c(MiniLyric.this.f7201c, MiniLyric.this.miniLyricSettingView.getVisibility() == View.VISIBLE ? MiniLyric.this.miniLyricSettingView.getHeight() : 0);
-                            MiniLyric.this.updateWindowPosition(MiniLyric.this.f7201c.m2274a(), MiniLyric.this.f7201c.m2270b(), -1, -2);
+                        if (MiniLyric.this.isEnabled) {
+                            WindowPosition.computeValue(MiniLyric.this.windowPosition3, MiniLyric.this.miniLyricSettingView.getVisibility() == View.VISIBLE ? MiniLyric.this.miniLyricSettingView.getHeight() : 0);
+                            MiniLyric.this.updateWindowPosition(MiniLyric.this.windowPosition3.getStateValue(), MiniLyric.this.windowPosition3.getStateValue2(), -1, -2);
                         }
                         MiniLyric.this.miniLyricSettingView.setVisibility(View.GONE);
                         MiniLyric.this.showSettingPanelFadeIn();
@@ -701,50 +701,50 @@ public class MiniLyric implements View.OnTouchListener {
     public static class WindowPosition {
 
         /* renamed from: b */
-        private int f7235b;
+        private int stateValue;
 
         /* renamed from: c */
-        private int f7236c;
+        private int stateValue2;
 
         /* renamed from: b */
-        static /* synthetic */ int m2268b(WindowPosition c2080b, int i) {
-            int i2 = c2080b.f7236c - i;
-            c2080b.f7236c = i2;
+        static /* synthetic */ int computeValue2(WindowPosition c2080b, int i) {
+            int i2 = c2080b.stateValue2 - i;
+            c2080b.stateValue2 = i2;
             return i2;
         }
 
         /* renamed from: c */
-        static /* synthetic */ int m2266c(WindowPosition c2080b, int i) {
-            int i2 = c2080b.f7236c + i;
-            c2080b.f7236c = i2;
+        static /* synthetic */ int computeValue(WindowPosition c2080b, int i) {
+            int i2 = c2080b.stateValue2 + i;
+            c2080b.stateValue2 = i2;
             return i2;
         }
 
         WindowPosition(int i, int i2) {
-            this.f7235b = i;
-            this.f7236c = i2;
+            this.stateValue = i;
+            this.stateValue2 = i2;
         }
 
         /* renamed from: a */
-        void m2273a(int i, int i2) {
-            this.f7235b = i;
-            this.f7236c = i2;
+        void updateContent(int i, int i2) {
+            this.stateValue = i;
+            this.stateValue2 = i2;
         }
 
         /* renamed from: a */
-        void m2272a(WindowPosition c2080b) {
-            this.f7235b = c2080b.f7235b;
-            this.f7236c = c2080b.f7236c;
+        void handleWindowPosition(WindowPosition c2080b) {
+            this.stateValue = c2080b.stateValue;
+            this.stateValue2 = c2080b.stateValue2;
         }
 
         /* renamed from: a */
-        int m2274a() {
-            return this.f7235b;
+        int getStateValue() {
+            return this.stateValue;
         }
 
         /* renamed from: b */
-        int m2270b() {
-            return this.f7236c;
+        int getStateValue2() {
+            return this.stateValue2;
         }
     }
 
@@ -754,7 +754,7 @@ public class MiniLyric implements View.OnTouchListener {
         showLockToast(z);
         if (this.floatWindow.isShowing()) {
             hideSettingPanel(false);
-            updateWindowPosition(this.f7201c.m2274a(), this.f7201c.m2270b(), -1, -2);
+            updateWindowPosition(this.windowPosition3.getStateValue(), this.windowPosition3.getStateValue2(), -1, -2);
         } else {
             hideSettingPanel(true);
         }

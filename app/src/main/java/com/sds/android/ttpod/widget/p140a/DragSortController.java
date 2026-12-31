@@ -10,108 +10,108 @@ import com.sds.android.ttpod.widget.DraggableListView;
 public class DragSortController extends SimpleFloatViewController implements GestureDetector.OnGestureListener, View.OnTouchListener {
 
     /* renamed from: a */
-    private int f8077a;
+    private int stateValue2;
 
     /* renamed from: b */
-    private boolean f8078b;
+    private boolean isEnabled5;
 
     /* renamed from: c */
-    private GestureDetector f8079c;
+    private GestureDetector gestureDetector2;
 
     /* renamed from: d */
-    private int f8080d;
+    private int stateValue3;
 
     /* renamed from: e */
-    private int[] f8081e;
+    private int[] intArray;
 
     /* renamed from: f */
-    private int f8082f;
+    private int stateValue4;
 
     /* renamed from: g */
-    private int f8083g;
+    private int stateValue5;
 
     /* renamed from: h */
-    private boolean f8084h;
+    private boolean isEnabled6;
 
     /* renamed from: i */
-    private int f8085i;
+    private int stateValue6;
 
     /* renamed from: j */
-    private DraggableListView f8086j;
+    private DraggableListView draggableListView;
 
     public DragSortController(DraggableListView draggableListView, int i, int i2) {
         super(draggableListView);
-        this.f8077a = 0;
-        this.f8078b = true;
-        this.f8080d = -1;
-        this.f8081e = new int[2];
-        this.f8084h = false;
-        this.f8086j = draggableListView;
-        this.f8079c = new GestureDetector(draggableListView.getContext(), this);
-        this.f8085i = i;
-        m1424b(i2);
+        this.stateValue2 = 0;
+        this.isEnabled5 = true;
+        this.stateValue3 = -1;
+        this.intArray = new int[2];
+        this.isEnabled6 = false;
+        this.draggableListView = draggableListView;
+        this.gestureDetector2 = new GestureDetector(draggableListView.getContext(), this);
+        this.stateValue6 = i;
+        setStateValue2(i2);
     }
 
     /* renamed from: a */
-    public void m1430a(int i) {
-        this.f8085i = i;
+    public void setStateValue6(int i) {
+        this.stateValue6 = i;
     }
 
     /* renamed from: b */
-    public void m1424b(int i) {
-        this.f8077a = i;
+    public void setStateValue2(int i) {
+        this.stateValue2 = i;
     }
 
     /* renamed from: a */
-    public void m1425a(boolean z) {
-        this.f8078b = z;
+    public void setIsEnabled5(boolean z) {
+        this.isEnabled5 = z;
     }
 
     /* renamed from: a */
-    public boolean m1429a(int i, int i2, int i3) {
+    public boolean checkCondition(int i, int i2, int i3) {
         int i4 = 0;
-        if (this.f8078b) {
+        if (this.isEnabled5) {
             i4 = 12;
         }
-        this.f8084h = this.f8086j.m1831a(i - this.f8086j.getHeaderViewsCount(), i4, i2, i3);
-        return this.f8084h;
+        this.isEnabled6 = this.draggableListView.checkCondition5(i - this.draggableListView.getHeaderViewsCount(), i4, i2, i3);
+        return this.isEnabled6;
     }
 
     @Override // android.view.View.OnTouchListener
     public boolean onTouch(View view, MotionEvent motionEvent) {
-        if (this.f8086j.m1807d() && !this.f8086j.m1811c()) {
-            this.f8079c.onTouchEvent(motionEvent);
+        if (this.draggableListView.isEnabled9() && !this.draggableListView.isEnabled6()) {
+            this.gestureDetector2.onTouchEvent(motionEvent);
         }
         return false;
     }
 
     /* renamed from: a */
-    public int m1428a(MotionEvent motionEvent) {
-        return m1423b(motionEvent);
+    public int computeValue2(MotionEvent motionEvent) {
+        return computeValue(motionEvent);
     }
 
     /* renamed from: b */
-    private int m1423b(MotionEvent motionEvent) {
-        return m1427a(motionEvent, this.f8085i);
+    private int computeValue(MotionEvent motionEvent) {
+        return bindViews(motionEvent, this.stateValue6);
     }
 
     /* renamed from: a */
-    private int m1427a(MotionEvent motionEvent, int i) {
-        int pointToPosition = this.f8086j.pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        int headerViewsCount = this.f8086j.getHeaderViewsCount();
-        int footerViewsCount = this.f8086j.getFooterViewsCount();
-        int count = this.f8086j.getCount();
+    private int bindViews(MotionEvent motionEvent, int i) {
+        int pointToPosition = this.draggableListView.pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
+        int headerViewsCount = this.draggableListView.getHeaderViewsCount();
+        int footerViewsCount = this.draggableListView.getFooterViewsCount();
+        int count = this.draggableListView.getCount();
         if (pointToPosition != -1 && pointToPosition >= headerViewsCount && pointToPosition < count - footerViewsCount) {
-            View childAt = this.f8086j.getChildAt(pointToPosition - this.f8086j.getFirstVisiblePosition());
+            View childAt = this.draggableListView.getChildAt(pointToPosition - this.draggableListView.getFirstVisiblePosition());
             int rawX = (int) motionEvent.getRawX();
             int rawY = (int) motionEvent.getRawY();
             View findViewById = i == 0 ? childAt : childAt.findViewById(i);
             if (findViewById != null) {
-                findViewById.getLocationOnScreen(this.f8081e);
-                if (rawX > this.f8081e[0] && rawY > this.f8081e[1] && rawX < this.f8081e[0] + findViewById.getWidth()) {
-                    if (rawY < findViewById.getHeight() + this.f8081e[1]) {
-                        this.f8082f = childAt.getLeft();
-                        this.f8083g = childAt.getTop();
+                findViewById.getLocationOnScreen(this.intArray);
+                if (rawX > this.intArray[0] && rawY > this.intArray[1] && rawX < this.intArray[0] + findViewById.getWidth()) {
+                    if (rawY < findViewById.getHeight() + this.intArray[1]) {
+                        this.stateValue4 = childAt.getLeft();
+                        this.stateValue5 = childAt.getTop();
                         return pointToPosition;
                     }
                 }
@@ -122,9 +122,9 @@ public class DragSortController extends SimpleFloatViewController implements Ges
 
     @Override // android.view.GestureDetector.OnGestureListener
     public boolean onDown(MotionEvent motionEvent) {
-        this.f8080d = m1428a(motionEvent);
-        if (this.f8080d != -1 && this.f8077a == 0) {
-            m1429a(this.f8080d, ((int) motionEvent.getX()) - this.f8082f, ((int) motionEvent.getY()) - this.f8083g);
+        this.stateValue3 = computeValue2(motionEvent);
+        if (this.stateValue3 != -1 && this.stateValue2 == 0) {
+            checkCondition(this.stateValue3, ((int) motionEvent.getX()) - this.stateValue4, ((int) motionEvent.getY()) - this.stateValue5);
             return true;
         }
         return true;

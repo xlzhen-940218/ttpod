@@ -58,7 +58,7 @@ public final class MusicCircleModule extends BaseModule {
     public static final long TUID_TTPOD = 204713344;
 
     /* renamed from: a */
-    private TTPodUser f6134a;
+    private TTPodUser ttPodUser;
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -69,12 +69,12 @@ public final class MusicCircleModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        this.f6134a = Preferences.getUserInfo();
+        this.ttPodUser = Preferences.getUserInfo();
         Preferences.registerPreferenceChangeListener(PreferencesID.USER_INFO, new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.modules.f.c.1
             @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
             /* renamed from: a */
             public void onPreferenceChanged(PreferencesID preferencesID) {
-                MusicCircleModule.this.f6134a = Preferences.getUserInfo();
+                MusicCircleModule.this.ttPodUser = Preferences.getUserInfo();
             }
         });
     }
@@ -190,7 +190,7 @@ public final class MusicCircleModule extends BaseModule {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: f */
     public String getAccessToken() {
-        return this.f6134a == null ? "" : this.f6134a.getAccessToken();
+        return this.ttPodUser == null ? "" : this.ttPodUser.getAccessToken();
     }
 
     public void requestShakeUsers(final Float f, final Float f2, final String str) {
@@ -266,7 +266,7 @@ public final class MusicCircleModule extends BaseModule {
     }
 
     public Boolean isFollowed(Long l) {
-        if (this.f6134a == null) {
+        if (this.ttPodUser == null) {
             return false;
         }
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.3
@@ -575,11 +575,11 @@ public final class MusicCircleModule extends BaseModule {
     }
 
     public void addFavoritePosts(final List<Long> list, final String str) {
-        if (this.f6134a != null) {
+        if (this.ttPodUser != null) {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.31
                 @Override // java.lang.Runnable
                 public void run() {
-                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ADD_FAVORITE_POSTS, FavoritePostManager.getInstance().addFavoritePosts(list, MusicCircleModule.this.f6134a.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ADD_FAVORITE_POSTS, FavoritePostManager.getInstance().addFavoritePosts(list, MusicCircleModule.this.ttPodUser.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
                     PostResult postResult = (PostResult) MusicCircleModule.executeSyncRequest(PostAPI.getUserTimeline(list));
                     if (postResult.getDataList().size() > 0) {
                         Iterator<Post> it = postResult.getDataList().iterator();
@@ -593,11 +593,11 @@ public final class MusicCircleModule extends BaseModule {
     }
 
     public void removeFavoritePosts(final List<Long> list, final String str) {
-        if (this.f6134a != null) {
+        if (this.ttPodUser != null) {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.32
                 @Override // java.lang.Runnable
                 public void run() {
-                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_REMOVE_FAVORITE_POSTS, FavoritePostManager.getInstance().cancelFavoritePosts(list, MusicCircleModule.this.f6134a.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_REMOVE_FAVORITE_POSTS, FavoritePostManager.getInstance().cancelFavoritePosts(list, MusicCircleModule.this.ttPodUser.getAccessToken()), str), ModuleID.MUSIC_CIRCLE);
                     String buildMusicCircleFavGroupIDPrefix = MediaStorage.buildMusicCircleFavGroupIDPrefix();
                     Iterator it = list.iterator();
                     while (it.hasNext()) {
@@ -612,7 +612,7 @@ public final class MusicCircleModule extends BaseModule {
     }
 
     public Boolean isFavoritePost(Long l) {
-        if (this.f6134a == null) {
+        if (this.ttPodUser == null) {
             return false;
         }
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.f.c.33
@@ -624,7 +624,7 @@ public final class MusicCircleModule extends BaseModule {
                     public void onSyncFavoritePostFinished() {
                         CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SYNC_FAVORITE_POST_FINISHED, new Object[0]), ModuleID.MUSIC_CIRCLE);
                     }
-                }, MusicCircleModule.this.f6134a.getAccessToken());
+                }, MusicCircleModule.this.ttPodUser.getAccessToken());
             }
         });
         return Boolean.valueOf(FavoritePostManager.getInstance().isPostFavorited(l.longValue()));

@@ -50,12 +50,12 @@ public class MRadar {
     public static class Login {
 
         /* renamed from: CN */
-        public static final String f1072CN = "zh";
+        public static final String ZH = "zh";
         public static final int Facebook = 8;
         public static int GENDER = 0;
 
         /* renamed from: QQ */
-        public static final int f1073QQ = 7;
+        public static final int CONST_VALUE = 7;
         public static final int QZone = 3;
         public static final int Renren = 10;
         public static final int SinaWeibo = 1;
@@ -63,7 +63,7 @@ public class MRadar {
         public static final int Twitter = 9;
 
         /* renamed from: VN */
-        public static final String f1074VN = "VN";
+        public static final String VN = "VN";
         public static final int Wechat = 4;
         public static final int WechatMoments = 5;
         public static String NAME = "";

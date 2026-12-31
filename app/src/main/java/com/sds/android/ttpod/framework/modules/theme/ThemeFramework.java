@@ -50,7 +50,7 @@ public class ThemeFramework {
         protected Drawable selectedDrawable;
 
         /* renamed from: e */
-        protected Drawable f6953e;
+        protected Drawable drawable;
 
         /* renamed from: f */
         protected int width;
@@ -72,7 +72,7 @@ public class ThemeFramework {
         public void recycle() {
             this.wildCardDrawable = null;
             this.selectedDrawable = null;
-            this.f6953e = null;
+            this.drawable = null;
         }
 
         /* renamed from: c */
@@ -107,14 +107,14 @@ public class ThemeFramework {
 
         /* renamed from: b */
         public Object getThemeObject() {
-            if (this.f6953e == null) {
+            if (this.drawable == null) {
                 if (this.selectedDrawable != null && this.wildCardDrawable != null) {
-                    this.f6953e = buildStateListDrawable();
+                    this.drawable = buildStateListDrawable();
                 } else {
-                    this.f6953e = resolveWildCardDrawable();
+                    this.drawable = resolveWildCardDrawable();
                 }
             }
-            return this.f6953e.getConstantState().newDrawable();
+            return this.drawable.getConstantState().newDrawable();
         }
 
         /* renamed from: i */
@@ -286,10 +286,10 @@ public class ThemeFramework {
     public static class ImageTheme extends AbstractTheme {
 
         /* renamed from: j */
-        private static String[] f6958j = {getDpiSuffix() + ".png", "_n.png", ".png", ".9.png"};
+        private static String[] stringArray = {getDpiSuffix() + ".png", "_n.png", ".png", ".9.png"};
 
         /* renamed from: k */
-        private static String[] f6959k = {"_h.png", "_h.9.png"};
+        private static String[] stringArray2 = {"_h.png", "_h.9.png"};
 
         public ImageTheme(String str, Bitmap bitmap) {
             this(str, bitmap, null);
@@ -303,8 +303,8 @@ public class ThemeFramework {
 
         /* renamed from: a */
         public static ImageTheme loadImageTheme(ThemeData c2013b, String str) {
-            Bitmap decodeSkinBitmap = decodeSkinBitmap(str, c2013b, f6958j);
-            Bitmap m3278a2 = decodeSkinBitmap(str, c2013b, f6959k);
+            Bitmap decodeSkinBitmap = decodeSkinBitmap(str, c2013b, stringArray);
+            Bitmap m3278a2 = decodeSkinBitmap(str, c2013b, stringArray2);
             if (decodeSkinBitmap != null && m3278a2 != null) {
                 return new ImageTheme(str, decodeSkinBitmap, m3278a2);
             }
@@ -331,7 +331,7 @@ public class ThemeFramework {
             if (!c2013b.hasSkinFile(str)) {
                 return null;
             }
-            return c2013b.m3318a(str);
+            return c2013b.getBitmap(str);
         }
 
         /* renamed from: j */
@@ -374,24 +374,24 @@ public class ThemeFramework {
     public static class PanelTheme extends AbstractTheme {
 
         /* renamed from: j */
-        private HashMap<String, AbstractTheme> f6937j;
+        private HashMap<String, AbstractTheme> abstractThemeMap;
 
         public PanelTheme(String str) {
             super(str);
-            this.f6937j = new HashMap<>();
+            this.abstractThemeMap = new HashMap<>();
         }
 
         @Override // com.sds.android.ttpod.framework.modules.theme.ThemeFramework.AbstractTheme
         /* renamed from: a */
         public void recycle() {
             super.recycle();
-            for (AbstractTheme abstractC2016e : this.f6937j.values()) {
+            for (AbstractTheme abstractC2016e : this.abstractThemeMap.values()) {
                 if (abstractC2016e != null) {
                     abstractC2016e.recycle();
                 }
             }
-            this.f6937j.clear();
-            this.f6937j = null;
+            this.abstractThemeMap.clear();
+            this.abstractThemeMap = null;
         }
 
         /* renamed from: a */
@@ -409,7 +409,7 @@ public class ThemeFramework {
                 } else if (3 == eventType) {
                     if ("Color".equals(xmlPullParser.getName())) {
                         if (colorTheme != null) {
-                            this.f6937j.put(colorTheme.id, colorTheme);
+                            this.abstractThemeMap.put(colorTheme.id, colorTheme);
                         }
                     } else {
                         return;
@@ -421,7 +421,7 @@ public class ThemeFramework {
 
         /* renamed from: a */
         public Object getElementObject(String str) {
-            AbstractTheme abstractC2016e = this.f6937j.get(str);
+            AbstractTheme abstractC2016e = this.abstractThemeMap.get(str);
             if (abstractC2016e != null) {
                 return abstractC2016e.getThemeObject();
             }
@@ -430,7 +430,7 @@ public class ThemeFramework {
 
         /* renamed from: b */
         public AbstractTheme getElementTheme(String str) {
-            return this.f6937j.get(str);
+            return this.abstractThemeMap.get(str);
         }
     }
 
@@ -453,20 +453,20 @@ public class ThemeFramework {
         protected ColorDrawable backgroundMaskColor = null;
 
         /* renamed from: e */
-        private HashMap<String, PanelTheme> f6948e = new HashMap<>();
+        private HashMap<String, PanelTheme> panelThemeMap = new HashMap<>();
 
         ThemeXmlParser() {
         }
 
         /* renamed from: a */
         public HashMap<String, PanelTheme> getPanelMap() {
-            return this.f6948e;
+            return this.panelThemeMap;
         }
 
         /* renamed from: b */
         public void clearPanels() {
-            this.f6948e.clear();
-            this.f6948e = null;
+            this.panelThemeMap.clear();
+            this.panelThemeMap = null;
         }
 
         /* renamed from: a */
@@ -486,7 +486,7 @@ public class ThemeFramework {
                             if (name.equals("View")) {
                                 loadXml(newPullParser);
                             } else if (name.equals("Panel") && (parsePanelElement = parsePanelElement(newPullParser, id)) != null) {
-                                this.f6948e.put(id, parsePanelElement);
+                                this.panelThemeMap.put(id, parsePanelElement);
                             }
                         }
                         try {
@@ -558,25 +558,25 @@ public class ThemeFramework {
     public static class ThemeData {
 
         /* renamed from: b */
-        private PanelTheme f6939b;
+        private PanelTheme panelTheme;
 
         /* renamed from: d */
-        private SkinCache f6941d;
+        private SkinCache skinCache;
 
         /* renamed from: a */
         private List<String> pngList = new ArrayList();
 
         /* renamed from: e */
-        private HashMap<String, ImageTheme> f6942e = new HashMap<>();
+        private HashMap<String, ImageTheme> imageThemeMap = new HashMap<>();
 
         /* renamed from: f */
-        private BitmapUtils f6943f = new BitmapUtils();
+        private BitmapUtils bitmapUtils = new BitmapUtils();
 
         /* renamed from: c */
-        private ThemeXmlParser f6940c = new ThemeXmlParser();
+        private ThemeXmlParser themeXmlParser = new ThemeXmlParser();
 
         ThemeData(SkinCache skinCache) {
-            this.f6941d = skinCache;
+            this.skinCache = skinCache;
         }
 
         /* JADX INFO: Access modifiers changed from: package-private */
@@ -599,7 +599,7 @@ public class ThemeFramework {
                 inputStream = openAssetStream("theme/theme.xml");
             }
             if (inputStream != null) {
-                c2013b.f6940c.parseStream(inputStream);
+                c2013b.themeXmlParser.parseStream(inputStream);
                 try {
                     inputStream.close();
                 } catch (Exception e2) {
@@ -621,30 +621,30 @@ public class ThemeFramework {
 
         /* renamed from: a */
         public void release() {
-            if (this.f6939b != null) {
-                this.f6939b.recycle();
-                this.f6939b = null;
+            if (this.panelTheme != null) {
+                this.panelTheme.recycle();
+                this.panelTheme = null;
             }
-            if (this.f6940c != null) {
-                this.f6940c.clearPanels();
-                this.f6940c = null;
+            if (this.themeXmlParser != null) {
+                this.themeXmlParser.clearPanels();
+                this.themeXmlParser = null;
             }
             this.pngList.clear();
             this.pngList = null;
-            this.f6942e.clear();
-            this.f6942e = null;
-            this.f6941d.clear();
-            this.f6941d = null;
+            this.imageThemeMap.clear();
+            this.imageThemeMap = null;
+            this.skinCache.clear();
+            this.skinCache = null;
             System.gc();
         }
 
         /* renamed from: a */
-        Bitmap m3318a(String str) {
-            Bitmap m3586c = this.f6941d != null ? this.f6941d.loadTskBitmap('/' + str) : null;
+        Bitmap getBitmap(String str) {
+            Bitmap m3586c = this.skinCache != null ? this.skinCache.loadTskBitmap('/' + str) : null;
             if (m3586c == null) {
                 InputStream openAssetStream = openAssetStream("theme/" + str);
                 try {
-                    Bitmap decodeStream = this.f6943f.decodeStream(openAssetStream);
+                    Bitmap decodeStream = this.bitmapUtils.decodeStream(openAssetStream);
                     if (openAssetStream != null) {
                         try {
                             openAssetStream.close();
@@ -685,9 +685,9 @@ public class ThemeFramework {
         /* renamed from: b */
         public Drawable getImageDrawable(String str, String str2) {
             String mapImageElementId = mapImageElementId(str, str2);
-            ImageTheme c2017f = this.f6942e.get(mapImageElementId);
+            ImageTheme c2017f = this.imageThemeMap.get(mapImageElementId);
             if (c2017f == null && (c2017f = ImageTheme.loadImageTheme(this, mapImageElementId)) != null) {
-                this.f6942e.put(mapImageElementId, c2017f);
+                this.imageThemeMap.put(mapImageElementId, c2017f);
             }
             if (c2017f != null) {
                 return c2017f.getThemeObject().getConstantState().newDrawable();
@@ -698,7 +698,7 @@ public class ThemeFramework {
         /* JADX INFO: Access modifiers changed from: package-private */
         /* renamed from: b */
         public ColorDrawable getBackgroundColorDrawable() {
-            return this.f6940c.getBackgroundColorDrawable();
+            return this.themeXmlParser.getBackgroundColorDrawable();
         }
 
         /* renamed from: b */
@@ -816,15 +816,15 @@ public class ThemeFramework {
 
         /* renamed from: c */
         PanelTheme getPanelTheme(String str) {
-            return this.f6940c.getPanelMap().get(str);
+            return this.themeXmlParser.getPanelMap().get(str);
         }
 
         /* renamed from: c */
         PanelTheme getCommonPanel() {
-            if (this.f6939b == null) {
-                this.f6939b = getPanelTheme(ThemeElement.PANEL_COMMON);
+            if (this.panelTheme == null) {
+                this.panelTheme = getPanelTheme(ThemeElement.PANEL_COMMON);
             }
-            return this.f6939b;
+            return this.panelTheme;
         }
 
         /* JADX INFO: Access modifiers changed from: package-private */
@@ -849,7 +849,7 @@ public class ThemeFramework {
 
         /* renamed from: d */
         private void indexSkinFiles() {
-            Iterable<String> m3583e = this.f6941d.getPackHandle();
+            Iterable<String> m3583e = this.skinCache.getPackHandle();
             if (m3583e != null) {
                 for (String str : m3583e) {
                     if (str.endsWith(".png")) {

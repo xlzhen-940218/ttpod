@@ -10,43 +10,43 @@ import java.util.Iterator;
 public class EventExecutor {
 
     /* renamed from: a */
-    private ArrayList<C1218c> f4173a = new ArrayList<>();
+    private ArrayList<Event> eventList = new ArrayList<>();
 
     /* renamed from: b */
-    private EventCallback f4174b;
+    private EventCallback eventCallback;
 
     /* renamed from: c */
-    private int f4175c;
+    private int stateValue;
 
     /* renamed from: d */
-    private int f4176d;
+    private int stateValue2;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public EventExecutor(SEvent sEvent, EventHandler eventHandler, int i, int i2) {
         SMotion[] getMotions = sEvent.getMotions();
-        this.f4175c = i;
-        this.f4176d = i2;
+        this.stateValue = i;
+        this.stateValue2 = i2;
         if (getMotions != null) {
             for (SMotion sMotion : getMotions) {
-                this.f4173a.add(new C1218c(sMotion, eventHandler));
+                this.eventList.add(new Event(sMotion, eventHandler));
             }
         }
     }
 
     /* renamed from: a */
-    public void m6564a(int i, int i2) {
-        Iterator<C1218c> it = this.f4173a.iterator();
+    public void updateContent(int i, int i2) {
+        Iterator<Event> it = this.eventList.iterator();
         while (it.hasNext()) {
-            it.next().m6567a(i, i2);
+            it.next().updateContent(i, i2);
         }
     }
 
     /* renamed from: a */
-    public void m6563a(EventCallback eventCallback) {
-        this.f4174b = eventCallback;
-        Iterator<C1218c> it = this.f4173a.iterator();
+    public void handleEventCallback(EventCallback eventCallback) {
+        this.eventCallback = eventCallback;
+        Iterator<Event> it = this.eventList.iterator();
         while (it.hasNext()) {
-            it.next().m6566a(eventCallback);
+            it.next().setEventCallback(eventCallback);
         }
     }
 }

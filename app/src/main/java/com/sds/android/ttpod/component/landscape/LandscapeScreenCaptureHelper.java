@@ -8,74 +8,74 @@ import java.nio.IntBuffer;
 
 /* renamed from: com.sds.android.ttpod.component.landscape.f */
 /* loaded from: classes.dex */
-public class LandscapeScreenCaptureHelper implements Scheduler.InterfaceC1275a {
+public class LandscapeScreenCaptureHelper implements Scheduler.ActionCallback11 {
 
     /* renamed from: a */
-    private InterfaceC1271a f4579a;
+    private ActionCallback actionCallback5;
 
     /* renamed from: b */
-    private Handler f4580b;
+    private Handler handler;
 
     /* renamed from: c */
-    private boolean f4581c;
+    private boolean isEnabled14;
 
     /* renamed from: d */
-    private int f4582d;
+    private int stateValue3;
 
     /* renamed from: e */
-    private int f4583e;
+    private int stateValue4;
 
     /* compiled from: LandscapeScreenCaptureHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.f$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1271a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo6131a(Bitmap bitmap);
+        void showActionPopup2(Bitmap bitmap);
     }
 
-    public LandscapeScreenCaptureHelper(InterfaceC1271a interfaceC1271a) {
+    public LandscapeScreenCaptureHelper(ActionCallback interfaceC1271a) {
         if (interfaceC1271a != null) {
-            this.f4579a = interfaceC1271a;
-            this.f4580b = new Handler();
-            Scheduler.m6112a().m6109a(this, 20);
-            this.f4582d = LandscapeData.m6334b();
-            this.f4583e = LandscapeData.m6333c();
+            this.actionCallback5 = interfaceC1271a;
+            this.handler = new Handler();
+            Scheduler.getScheduler().handleInterfaceC1275a(this, 20);
+            this.stateValue3 = LandscapeData.getStateValue();
+            this.stateValue4 = LandscapeData.getStateValue2();
         }
     }
 
     /* renamed from: a */
-    public void m6134a() {
-        this.f4581c = true;
+    public void performAction4() {
+        this.isEnabled14 = true;
     }
 
     /* renamed from: b */
-    private void m6132b() {
-        int[] iArr = new int[this.f4582d * this.f4583e];
+    private void performAction3() {
+        int[] iArr = new int[this.stateValue3 * this.stateValue4];
         IntBuffer wrap = IntBuffer.wrap(iArr);
         wrap.position(0);
-        GLES10.glReadPixels(0, 0, this.f4582d, this.f4583e, 6408, 5121, wrap);
-        int[] iArr2 = new int[this.f4582d * this.f4583e];
-        for (int i = 0; i < this.f4583e; i++) {
-            for (int i2 = 0; i2 < this.f4582d; i2++) {
-                int i3 = iArr[(this.f4582d * i) + i2];
-                iArr2[(((this.f4583e - 1) - i) * this.f4582d) + i2] = (i3 & (-16711936)) | ((i3 << 16) & 16711680) | ((i3 >> 16) & 255);
+        GLES10.glReadPixels(0, 0, this.stateValue3, this.stateValue4, 6408, 5121, wrap);
+        int[] iArr2 = new int[this.stateValue3 * this.stateValue4];
+        for (int i = 0; i < this.stateValue4; i++) {
+            for (int i2 = 0; i2 < this.stateValue3; i2++) {
+                int i3 = iArr[(this.stateValue3 * i) + i2];
+                iArr2[(((this.stateValue4 - 1) - i) * this.stateValue3) + i2] = (i3 & (-16711936)) | ((i3 << 16) & 16711680) | ((i3 >> 16) & 255);
             }
         }
-        final Bitmap createBitmap = Bitmap.createBitmap(iArr2, this.f4582d, this.f4583e, Bitmap.Config.ARGB_8888);
-        this.f4580b.post(new Runnable() { // from class: com.sds.android.ttpod.component.landscape.f.1
+        final Bitmap createBitmap = Bitmap.createBitmap(iArr2, this.stateValue3, this.stateValue4, Bitmap.Config.ARGB_8888);
+        this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.landscape.f.1
             @Override // java.lang.Runnable
             public void run() {
-                LandscapeScreenCaptureHelper.this.f4579a.mo6131a(createBitmap);
+                LandscapeScreenCaptureHelper.this.actionCallback5.showActionPopup2(createBitmap);
             }
         });
     }
 
     @Override // com.sds.android.ttpod.component.landscape.Scheduler.InterfaceC1275a
     /* renamed from: a */
-    public void mo6105a(float f) {
-        if (this.f4581c) {
-            m6132b();
-            this.f4581c = false;
+    public void handleRatio13(float f) {
+        if (this.isEnabled14) {
+            performAction3();
+            this.isEnabled14 = false;
         }
     }
 }

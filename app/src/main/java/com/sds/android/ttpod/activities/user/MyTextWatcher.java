@@ -12,18 +12,18 @@ import com.sds.android.ttpod.widget.AutoCompleteView;
 public class MyTextWatcher implements TextWatcher {
 
     /* renamed from: a */
-    private AutoCompleteView f3096a;
+    private AutoCompleteView autoCompleteView;
 
     /* renamed from: b */
-    private EditText f3097b;
+    private EditText editText;
 
     /* renamed from: c */
-    private String[] f3098c;
+    private String[] stringArray;
 
     public MyTextWatcher(Context context, EditText editText, AutoCompleteView autoCompleteView) {
-        this.f3098c = context.getResources().getStringArray(R.array.mailDomain);
-        this.f3097b = editText;
-        this.f3096a = autoCompleteView;
+        this.stringArray = context.getResources().getStringArray(R.array.mailDomain);
+        this.editText = editText;
+        this.autoCompleteView = autoCompleteView;
     }
 
     @Override // android.text.TextWatcher
@@ -35,35 +35,35 @@ public class MyTextWatcher implements TextWatcher {
     }
 
     /* renamed from: a */
-    private void m7720a() {
-        if (this.f3096a != null) {
-            this.f3096a.m1431c();
+    private void performAction() {
+        if (this.autoCompleteView != null) {
+            this.autoCompleteView.performAction();
         }
     }
 
     @Override // android.text.TextWatcher
     public void afterTextChanged(Editable editable) {
-        String[] strArr = this.f3098c;
+        String[] strArr = this.stringArray;
         String obj = editable.toString();
         if (obj.contains("@")) {
             String substring = obj.substring(0, obj.indexOf("@"));
             String substring2 = obj.substring(obj.indexOf("@"));
-            this.f3096a.m1442a();
-            int length = this.f3098c.length;
+            this.autoCompleteView.performAction3();
+            int length = this.stringArray.length;
             for (int i = 0; i < length; i++) {
                 String str = "@" + strArr[i];
                 if (str.equals(substring2)) {
-                    m7720a();
+                    performAction();
                     return;
                 }
                 if (str.startsWith(substring2)) {
-                    this.f3096a.m1435a(substring + str);
+                    this.autoCompleteView.setupClickListeners(substring + str);
                 }
             }
-            this.f3096a.m1433b();
-            this.f3096a.m1438a(this.f3097b);
+            this.autoCompleteView.performAction2();
+            this.autoCompleteView.handleView(this.editText);
             return;
         }
-        m7720a();
+        performAction();
     }
 }

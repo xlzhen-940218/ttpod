@@ -7,91 +7,91 @@ import com.sds.android.sdk.lib.util.SecurityUtils;
 public class AudioEffectID {
 
     /* renamed from: a */
-    private long f5848a;
+    private long timeMs;
 
     /* renamed from: b */
-    private String f5849b;
+    private String text;
 
     /* renamed from: c */
-    private String f5850c;
+    private String text2;
 
     /* renamed from: d */
-    private short[] f5851d;
+    private short[] shortArray;
 
     /* renamed from: e */
-    private int f5852e;
+    private int stateValue;
 
     /* renamed from: f */
-    private int f5853f;
+    private int stateValue2;
 
     /* renamed from: g */
-    private int f5854g;
+    private int stateValue3;
 
     /* renamed from: h */
-    private int f5855h;
+    private int stateValue4;
 
     /* renamed from: i */
-    private float f5856i;
+    private float ratio;
 
     /* renamed from: j */
-    private boolean f5857j;
+    private boolean isEnabled;
 
     public AudioEffectID() {
-        this.f5848a = 0L;
-        this.f5849b = "";
-        this.f5850c = "";
-        this.f5851d = new short[]{0};
-        this.f5852e = 0;
-        this.f5853f = 0;
-        this.f5854g = 0;
-        this.f5855h = 0;
-        this.f5856i = 0.0f;
-        this.f5857j = false;
+        this.timeMs = 0L;
+        this.text = "";
+        this.text2 = "";
+        this.shortArray = new short[]{0};
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.stateValue3 = 0;
+        this.stateValue4 = 0;
+        this.ratio = 0.0f;
+        this.isEnabled = false;
     }
 
     public AudioEffectID(long j, String str, String str2, short[] sArr, int i, int i2, int i3, int i4, float f, boolean z) {
-        this.f5848a = 0L;
-        this.f5849b = "";
-        this.f5850c = "";
-        this.f5851d = new short[]{0};
-        this.f5852e = 0;
-        this.f5853f = 0;
-        this.f5854g = 0;
-        this.f5855h = 0;
-        this.f5856i = 0.0f;
-        this.f5857j = false;
-        this.f5848a = j;
-        this.f5849b = str;
-        this.f5850c = str2;
-        this.f5851d = sArr;
-        this.f5852e = i;
-        this.f5853f = i2;
-        this.f5854g = i3;
-        this.f5855h = i4;
-        this.f5856i = f;
-        this.f5857j = z;
+        this.timeMs = 0L;
+        this.text = "";
+        this.text2 = "";
+        this.shortArray = new short[]{0};
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.stateValue3 = 0;
+        this.stateValue4 = 0;
+        this.ratio = 0.0f;
+        this.isEnabled = false;
+        this.timeMs = j;
+        this.text = str;
+        this.text2 = str2;
+        this.shortArray = sArr;
+        this.stateValue = i;
+        this.stateValue2 = i2;
+        this.stateValue3 = i3;
+        this.stateValue4 = i4;
+        this.ratio = f;
+        this.isEnabled = z;
     }
 
     /* renamed from: a */
     public void initFromCache(long j, String str, String str2, AudioEffectCache audioEffectCache) {
-        this.f5848a = j;
-        this.f5849b = str;
-        this.f5850c = str2;
-        this.f5851d = audioEffectCache.getEqualizerData();
-        this.f5852e = audioEffectCache.getBass();
-        this.f5853f = audioEffectCache.getTreble();
-        this.f5854g = audioEffectCache.getVirtualizer();
-        this.f5855h = audioEffectCache.getReverb();
-        this.f5856i = audioEffectCache.getChannelBalance();
-        this.f5857j = audioEffectCache.isBoostLimit();
+        this.timeMs = j;
+        this.text = str;
+        this.text2 = str2;
+        this.shortArray = audioEffectCache.getEqualizerData();
+        this.stateValue = audioEffectCache.getBass();
+        this.stateValue2 = audioEffectCache.getTreble();
+        this.stateValue3 = audioEffectCache.getVirtualizer();
+        this.stateValue4 = audioEffectCache.getReverb();
+        this.ratio = audioEffectCache.getChannelBalance();
+        this.isEnabled = audioEffectCache.isBoostLimit();
     }
 
     /* renamed from: a */
     public String toEffectIdString() {
         String str = "Equalizer:{";
-        for (short s = 0; s < this.f5851d.length; s = (short) (s + 1)) {
-            str = str + "Level" + ((int) s) + ":" + ((int) this.f5851d[s]) + ",";
+        for (short s = 0; s < this.shortArray.length; s = (short) (s + 1)) {
+            str = str + "Level" + ((int) s) + ":" + ((int) this.shortArray[s]) + ",";
         }
-        return SecurityUtils.MD5Hex.stringToHex("UserId:" + this.f5848a + " SongName:" + this.f5849b + " SingerName:" + this.f5850c + " Bass:" + this.f5852e + " Treble:" + this.f5853f + " Virtualizer:" + this.f5854g + " Reverb:" + this.f5855h + " Balance:" + this.f5856i + " Islimit:" + this.f5857j + " " + (str + "}"));
+        return SecurityUtils.MD5Hex.stringToHex("UserId:" + this.timeMs + " SongName:" + this.text + " SingerName:" + this.text2 + " Bass:" + this.stateValue + " Treble:" + this.stateValue2 + " Virtualizer:" + this.stateValue3 + " Reverb:" + this.stateValue4 + " Balance:" + this.ratio + " Islimit:" + this.isEnabled + " " + (str + "}"));
     }
 }

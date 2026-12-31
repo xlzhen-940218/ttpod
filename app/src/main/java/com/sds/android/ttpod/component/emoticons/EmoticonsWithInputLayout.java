@@ -29,72 +29,72 @@ import com.sds.android.ttpod.widget.SlidingClosableRelativeLayout;
 public class EmoticonsWithInputLayout extends LinearLayout {
 
     /* renamed from: a */
-    private InputMethodManager f4094a;
+    private InputMethodManager inputMethodManager;
 
     /* renamed from: b */
-    private EmoticonsLayout f4095b;
+    private EmoticonsLayout layoutEmoticons;
 
     /* renamed from: c */
-    private IconTextView f4096c;
+    private IconTextView btnEmoctions;
 
     /* renamed from: d */
-    private View f4097d;
+    private View view;
 
     /* renamed from: e */
-    private EditText f4098e;
+    private EditText etComment;
 
     /* renamed from: f */
-    private View f4099f;
+    private View layoutSend;
 
     /* renamed from: g */
-    private IconTextView f4100g;
+    private IconTextView tvSend;
 
     /* renamed from: h */
-    private View f4101h;
+    private View ivCircle;
 
     /* renamed from: i */
-    private View f4102i;
+    private View layoutBottom;
 
     /* renamed from: j */
-    private SlidingClosableRelativeLayout f4103j;
+    private SlidingClosableRelativeLayout slidingClosableRelativeLayout;
 
     /* renamed from: k */
-    private boolean f4104k;
+    private boolean isEnabled4;
 
     /* renamed from: l */
-    private boolean f4105l;
+    private boolean isEnabled5;
 
     /* renamed from: m */
-    private String f4106m;
+    private String text;
 
     /* renamed from: n */
-    private TextWatcher f4107n;
+    private TextWatcher textWatcher;
 
     /* renamed from: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1207a {
+    public interface ActionCallback2 {
         void onSend(String str);
     }
 
     public EmoticonsWithInputLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f4107n = new TextWatcher() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.5
+        this.textWatcher = new TextWatcher() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.5
 
             /* renamed from: b */
-            private int f4114b;
+            private int stateValue;
 
             @Override // android.text.TextWatcher
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-                if (!StringUtils.isEmpty(EmoticonsWithInputLayout.this.f4106m) && charSequence.toString().contains(EmoticonsWithInputLayout.this.f4106m) && i < EmoticonsWithInputLayout.this.f4106m.length()) {
-                    if (i + i2 < EmoticonsWithInputLayout.this.f4106m.length()) {
-                        this.f4114b = (EmoticonsWithInputLayout.this.f4106m.length() - i2) + i3;
+                if (!StringUtils.isEmpty(EmoticonsWithInputLayout.this.text) && charSequence.toString().contains(EmoticonsWithInputLayout.this.text) && i < EmoticonsWithInputLayout.this.text.length()) {
+                    if (i + i2 < EmoticonsWithInputLayout.this.text.length()) {
+                        this.stateValue = (EmoticonsWithInputLayout.this.text.length() - i2) + i3;
                     } else {
-                        this.f4114b = i;
+                        this.stateValue = i;
                     }
-                    EmoticonsWithInputLayout.this.f4106m = null;
+                    EmoticonsWithInputLayout.this.text = null;
                     return;
                 }
-                this.f4114b = 0;
+                this.stateValue = 0;
             }
 
             @Override // android.text.TextWatcher
@@ -104,8 +104,8 @@ public class EmoticonsWithInputLayout extends LinearLayout {
             @Override // android.text.TextWatcher
             public void afterTextChanged(Editable editable) {
                 try {
-                    if (this.f4114b > 0) {
-                        editable.delete(0, this.f4114b);
+                    if (this.stateValue > 0) {
+                        editable.delete(0, this.stateValue);
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -115,178 +115,178 @@ public class EmoticonsWithInputLayout extends LinearLayout {
     }
 
     public void setLayoutBottomBackgroundColor(int i) {
-        this.f4102i.setBackgroundColor(i);
+        this.layoutBottom.setBackgroundColor(i);
     }
 
     /* renamed from: a */
-    public void m6664a(SlidingClosableRelativeLayout slidingClosableRelativeLayout, View view, final InterfaceC1207a interfaceC1207a) {
-        this.f4104k = true;
-        this.f4094a = (InputMethodManager) getContext().getSystemService("input_method");
-        this.f4099f = findViewById(R.id.layout_send);
-        this.f4100g = (IconTextView) findViewById(R.id.tv_send);
-        this.f4101h = findViewById(R.id.iv_circle);
-        this.f4102i = findViewById(R.id.layout_bottom);
+    public void bindViews(SlidingClosableRelativeLayout slidingClosableRelativeLayout, View view, final ActionCallback2 interfaceC1207a) {
+        this.isEnabled4 = true;
+        this.inputMethodManager = (InputMethodManager) getContext().getSystemService("input_method");
+        this.layoutSend = findViewById(R.id.layout_send);
+        this.tvSend = (IconTextView) findViewById(R.id.tv_send);
+        this.ivCircle = findViewById(R.id.iv_circle);
+        this.layoutBottom = findViewById(R.id.layout_bottom);
         setSendEnable(true);
-        this.f4103j = slidingClosableRelativeLayout;
-        this.f4098e = (EditText) findViewById(R.id.et_comment);
-        this.f4096c = (IconTextView) findViewById(R.id.btn_emoctions);
-        this.f4095b = (EmoticonsLayout) findViewById(R.id.layout_emoticons);
-        this.f4095b.setInputEditText(this.f4098e);
-        this.f4095b.m6676a(this.f4103j);
-        this.f4099f.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.1
+        this.slidingClosableRelativeLayout = slidingClosableRelativeLayout;
+        this.etComment = (EditText) findViewById(R.id.et_comment);
+        this.btnEmoctions = (IconTextView) findViewById(R.id.btn_emoctions);
+        this.layoutEmoticons = (EmoticonsLayout) findViewById(R.id.layout_emoticons);
+        this.layoutEmoticons.setInputEditText(this.etComment);
+        this.layoutEmoticons.handleSlidingClosableRelativeLayout(this.slidingClosableRelativeLayout);
+        this.layoutSend.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                String trim = EmoticonsWithInputLayout.this.f4098e.getText().toString().trim();
+                String trim = EmoticonsWithInputLayout.this.etComment.getText().toString().trim();
                 if (Preferences.getUserInfo() == null) {
-                    EmoticonsWithInputLayout.this.m6663b();
+                    EmoticonsWithInputLayout.this.performAction6();
                 }
                 String substring = (StringUtils.isEmpty(EmoticonsWithInputLayout.this.getReplyTo()) || StringUtils.isEmpty(trim)) ? trim : trim.substring(EmoticonsWithInputLayout.this.getReplyTo().length());
                 int length = substring != null ? substring.length() : 0;
                 if (length == 0) {
-                    PopupsUtils.m6721a("请输入有效评论");
+                    PopupsUtils.showPopup2("请输入有效评论");
                 } else if (length > 200) {
-                    PopupsUtils.m6721a(String.format("评论最多%d字", 200));
+                    PopupsUtils.showPopup2(String.format("评论最多%d字", 200));
                 } else if (SensitiveWordUtils.getInstance(EmoticonsWithInputLayout.this.getContext()).containsSensitiveWord(substring)) {
-                    PopupsUtils.m6721a("内容含有敏感词，提交失败");
+                    PopupsUtils.showPopup2("内容含有敏感词，提交失败");
                 } else {
                     EmoticonsWithInputLayout.this.setSendEnable(false);
                     interfaceC1207a.onSend(substring);
                 }
             }
         });
-        this.f4096c.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.2
+        this.btnEmoctions.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                EmoticonsWithInputLayout.this.f4104k = false;
-                if (EmoticonsWithInputLayout.this.f4095b.getVisibility() == 8) {
-                    EmoticonsWithInputLayout.this.f4096c.setText(R.string.icon_keyboard);
-                    EmoticonsWithInputLayout.this.f4095b.setVisibility(View.VISIBLE);
-                    EmoticonsWithInputLayout.this.f4094a.hideSoftInputFromWindow(EmoticonsWithInputLayout.this.f4098e.getWindowToken(), 0);
-                    if (!EmoticonsWithInputLayout.this.f4105l) {
-                        EmoticonsWithInputLayout.this.f4105l = true;
-                        EmoticonsWithInputLayout.this.f4103j.m1528a(EmoticonsWithInputLayout.this.f4095b.getRectEmoticons());
+                EmoticonsWithInputLayout.this.isEnabled4 = false;
+                if (EmoticonsWithInputLayout.this.layoutEmoticons.getVisibility() == 8) {
+                    EmoticonsWithInputLayout.this.btnEmoctions.setText(R.string.icon_keyboard);
+                    EmoticonsWithInputLayout.this.layoutEmoticons.setVisibility(View.VISIBLE);
+                    EmoticonsWithInputLayout.this.inputMethodManager.hideSoftInputFromWindow(EmoticonsWithInputLayout.this.etComment.getWindowToken(), 0);
+                    if (!EmoticonsWithInputLayout.this.isEnabled5) {
+                        EmoticonsWithInputLayout.this.isEnabled5 = true;
+                        EmoticonsWithInputLayout.this.slidingClosableRelativeLayout.handleRect(EmoticonsWithInputLayout.this.layoutEmoticons.getRectEmoticons());
                     }
                 } else {
-                    EmoticonsWithInputLayout.this.f4096c.setText(R.string.icon_emoji);
-                    EmoticonsWithInputLayout.this.f4095b.setVisibility(View.GONE);
-                    EmoticonsWithInputLayout.this.f4105l = false;
-                    EmoticonsWithInputLayout.this.f4103j.m1516b(EmoticonsWithInputLayout.this.f4095b.getRectEmoticons());
-                    EmoticonsWithInputLayout.this.f4098e.requestFocus();
-                    EmoticonsWithInputLayout.this.f4094a.showSoftInput(EmoticonsWithInputLayout.this.f4098e, 2);
+                    EmoticonsWithInputLayout.this.btnEmoctions.setText(R.string.icon_emoji);
+                    EmoticonsWithInputLayout.this.layoutEmoticons.setVisibility(View.GONE);
+                    EmoticonsWithInputLayout.this.isEnabled5 = false;
+                    EmoticonsWithInputLayout.this.slidingClosableRelativeLayout.checkCondition14(EmoticonsWithInputLayout.this.layoutEmoticons.getRectEmoticons());
+                    EmoticonsWithInputLayout.this.etComment.requestFocus();
+                    EmoticonsWithInputLayout.this.inputMethodManager.showSoftInput(EmoticonsWithInputLayout.this.etComment, 2);
                 }
-                if (EmoticonsWithInputLayout.this.f4097d != null) {
-                    EmoticonsWithInputLayout.this.f4097d.setVisibility(View.VISIBLE);
+                if (EmoticonsWithInputLayout.this.view != null) {
+                    EmoticonsWithInputLayout.this.view.setVisibility(View.VISIBLE);
                 }
             }
         });
-        this.f4098e.addTextChangedListener(this.f4107n);
-        this.f4098e.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.3
+        this.etComment.addTextChangedListener(this.textWatcher);
+        this.etComment.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.3
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view2, MotionEvent motionEvent) {
-                EmoticonsWithInputLayout.this.f4104k = false;
-                EmoticonsWithInputLayout.this.f4095b.setVisibility(View.GONE);
-                if (EmoticonsWithInputLayout.this.f4097d != null) {
-                    EmoticonsWithInputLayout.this.f4097d.setVisibility(View.VISIBLE);
+                EmoticonsWithInputLayout.this.isEnabled4 = false;
+                EmoticonsWithInputLayout.this.layoutEmoticons.setVisibility(View.GONE);
+                if (EmoticonsWithInputLayout.this.view != null) {
+                    EmoticonsWithInputLayout.this.view.setVisibility(View.VISIBLE);
                 }
                 return false;
             }
         });
         if (view != null) {
-            this.f4097d = view;
-            this.f4097d.setVisibility(View.GONE);
-            this.f4097d.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.4
+            this.view = view;
+            this.view.setVisibility(View.GONE);
+            this.view.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.4
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
-                    EmoticonsWithInputLayout.this.f4097d.setVisibility(View.GONE);
-                    EmoticonsWithInputLayout.this.m6663b();
+                    EmoticonsWithInputLayout.this.view.setVisibility(View.GONE);
+                    EmoticonsWithInputLayout.this.performAction6();
                 }
             });
         }
-        ThemeManager.applyTheme(this.f4102i, ThemeElement.COMMON_BOTTOM_BAR);
-        this.f4096c.setText(R.string.icon_emoji);
+        ThemeManager.applyTheme(this.layoutBottom, ThemeElement.COMMON_BOTTOM_BAR);
+        this.btnEmoctions.setText(R.string.icon_emoji);
     }
 
     public void setSoftInputReplyTo(SpannableString spannableString) {
-        this.f4098e.setText(spannableString);
-        Selection.setSelection(this.f4098e.getText(), this.f4098e.getText().length());
-        this.f4098e.requestFocus();
-        this.f4094a.toggleSoftInput(2, 0);
+        this.etComment.setText(spannableString);
+        Selection.setSelection(this.etComment.getText(), this.etComment.getText().length());
+        this.etComment.requestFocus();
+        this.inputMethodManager.toggleSoftInput(2, 0);
     }
 
     public void setIsShowCommentAvatarAnimation(boolean z) {
-        this.f4104k = z;
+        this.isEnabled4 = z;
     }
 
     /* renamed from: a */
-    public void m6668a() {
-        this.f4098e.setText("");
+    public void performAction7() {
+        this.etComment.setText("");
         setSendEnable(true);
-        m6663b();
-        this.f4106m = null;
+        performAction6();
+        this.text = null;
     }
 
     /* renamed from: b */
-    public void m6663b() {
-        this.f4094a.hideSoftInputFromWindow(this.f4098e.getWindowToken(), 0);
-        this.f4095b.setVisibility(View.GONE);
-        this.f4096c.setText(R.string.icon_emoji);
+    public void performAction6() {
+        this.inputMethodManager.hideSoftInputFromWindow(this.etComment.getWindowToken(), 0);
+        this.layoutEmoticons.setVisibility(View.GONE);
+        this.btnEmoctions.setText(R.string.icon_emoji);
     }
 
     public void setSendEnable(boolean z) {
-        this.f4099f.setEnabled(z);
-        this.f4101h.setVisibility(z ? View.GONE : View.VISIBLE);
-        this.f4100g.setVisibility(z ? View.VISIBLE : View.INVISIBLE);
+        this.layoutSend.setEnabled(z);
+        this.ivCircle.setVisibility(z ? View.GONE : View.VISIBLE);
+        this.tvSend.setVisibility(z ? View.VISIBLE : View.INVISIBLE);
         if (z) {
-            this.f4101h.clearAnimation();
+            this.ivCircle.clearAnimation();
             return;
         }
-        Animation loadAnimation = AnimationUtils.loadAnimation(this.f4101h.getContext(), R.anim.unlimited_rotate);
-        this.f4101h.setAnimation(loadAnimation);
+        Animation loadAnimation = AnimationUtils.loadAnimation(this.ivCircle.getContext(), R.anim.unlimited_rotate);
+        this.ivCircle.setAnimation(loadAnimation);
         loadAnimation.startNow();
     }
 
     /* renamed from: c */
-    public void m6660c() {
-        if (this.f4095b.getVisibility() == View.VISIBLE) {
-            this.f4098e.clearFocus();
+    public void performAction5() {
+        if (this.layoutEmoticons.getVisibility() == View.VISIBLE) {
+            this.etComment.clearFocus();
         }
-        if (((Activity) this.f4098e.getContext()).getWindow().getAttributes().softInputMode == 0 && this.f4097d != null) {
-            this.f4097d.setVisibility(View.VISIBLE);
+        if (((Activity) this.etComment.getContext()).getWindow().getAttributes().softInputMode == 0 && this.view != null) {
+            this.view.setVisibility(View.VISIBLE);
         }
     }
 
     public void setmEmoticonsLayoutVisibility(int i) {
-        this.f4095b.setVisibility(i);
-        if (this.f4097d != null) {
-            this.f4097d.setVisibility(i);
+        this.layoutEmoticons.setVisibility(i);
+        if (this.view != null) {
+            this.view.setVisibility(i);
         }
     }
 
     /* renamed from: d */
-    public boolean m6658d() {
-        this.f4104k = false;
-        this.f4094a.hideSoftInputFromWindow(this.f4098e.getWindowToken(), 0);
-        if (this.f4095b.getVisibility() == View.VISIBLE) {
-            this.f4105l = false;
-            this.f4103j.m1516b(this.f4095b.getRectEmoticons());
-            this.f4095b.setVisibility(View.GONE);
+    public boolean checkCondition6() {
+        this.isEnabled4 = false;
+        this.inputMethodManager.hideSoftInputFromWindow(this.etComment.getWindowToken(), 0);
+        if (this.layoutEmoticons.getVisibility() == View.VISIBLE) {
+            this.isEnabled5 = false;
+            this.slidingClosableRelativeLayout.checkCondition14(this.layoutEmoticons.getRectEmoticons());
+            this.layoutEmoticons.setVisibility(View.GONE);
             return true;
         }
         return false;
     }
 
     public String getReplyTo() {
-        return this.f4106m;
+        return this.text;
     }
 
     public void setReplyTo(String str) {
-        this.f4106m = str;
+        this.text = str;
     }
 
     /* renamed from: e */
-    public void m6656e() {
+    public void applyThemeStyle() {
         ThemeManager.applyTheme(this, ThemeElement.COMMON_BOTTOM_BAR);
-        ThemeUtils.applyIconTextColor(this.f4096c, ThemeElement.PLAY_BAR_TEXT);
-        ThemeUtils.applyIconTextColor(this.f4100g, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconTextColor(this.btnEmoctions, ThemeElement.PLAY_BAR_TEXT);
+        ThemeUtils.applyIconTextColor(this.tvSend, ThemeElement.PLAY_BAR_TEXT);
     }
 }

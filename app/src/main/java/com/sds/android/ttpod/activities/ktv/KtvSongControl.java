@@ -27,62 +27,62 @@ import org.json.JSONObject;
 public class KtvSongControl {
 
     /* renamed from: g */
-    private static KtvSongControl f2642g;
+    private static KtvSongControl ktvSongControl;
 
     /* renamed from: a */
-    private WaitingDialog f2643a;
+    private WaitingDialog waitingDialog;
 
     /* renamed from: b */
-    private String f2644b;
+    private String text;
 
     /* renamed from: c */
-    private String f2645c;
+    private String text2;
 
     /* renamed from: d */
-    private String f2646d;
+    private String text3;
 
     /* renamed from: e */
-    private long f2647e;
+    private long timeMs;
 
     /* renamed from: f */
-    private KtvConnectCallback f2648f;
+    private KtvConnectCallback ktvConnectCallback;
 
     /* renamed from: a */
-    public static KtvSongControl m8118a() {
-        if (f2642g == null) {
-            f2642g = new KtvSongControl();
+    public static KtvSongControl getKtvSongControl() {
+        if (ktvSongControl == null) {
+            ktvSongControl = new KtvSongControl();
         }
-        return f2642g;
+        return ktvSongControl;
     }
 
     /* renamed from: a */
-    public void m8114a(KtvConnectCallback ktvConnectCallback) {
-        this.f2648f = ktvConnectCallback;
+    public void setKtvConnectCallback(KtvConnectCallback ktvConnectCallback) {
+        this.ktvConnectCallback = ktvConnectCallback;
     }
 
     /* renamed from: a */
-    public void m8116a(Context context, String str) {
-        m8107b(context, "正在连接ktv,请等待...");
-        KtvApi.m8124a(str).executeAsync(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.1
+    public void savePreferenceValue4(Context context, String str) {
+        handleContext(context, "正在连接ktv,请等待...");
+        KtvApi.getRequest2(str).executeAsync(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.1
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(KtvResult ktvResult) {
-                KtvSongControl.this.f2645c = ktvResult.m8119c();
-                KtvSongControl.this.f2644b = ktvResult.m8120b();
-                LogUtils.debug("KtvSongControl", "mRoomInfo: " + KtvSongControl.this.f2645c + " mUrlDomain:" + KtvSongControl.this.f2644b);
-                Preferences.setKtvRoomInfo(KtvSongControl.this.f2645c);
-                Preferences.setKtvUrlDomain(KtvSongControl.this.f2644b);
-                KtvSongControl.this.m8101d();
+                KtvSongControl.this.text2 = ktvResult.getText2();
+                KtvSongControl.this.text = ktvResult.getText3();
+                LogUtils.debug("KtvSongControl", "mRoomInfo: " + KtvSongControl.this.text2 + " mUrlDomain:" + KtvSongControl.this.text);
+                Preferences.setKtvRoomInfo(KtvSongControl.this.text2);
+                Preferences.setKtvUrlDomain(KtvSongControl.this.text);
+                KtvSongControl.this.savePreferenceValue();
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(KtvResult ktvResult) {
-                KtvSongControl.this.m8092i();
+                KtvSongControl.this.performAction();
                 if (ktvResult.getCode() == 5) {
-                    PopupsUtils.m6721a("请到服务中心，开台吧！");
+                    PopupsUtils.showPopup2("请到服务中心，开台吧！");
                 } else {
-                    PopupsUtils.m6721a(ktvResult.getMessage());
+                    PopupsUtils.showPopup2(ktvResult.getMessage());
                 }
             }
         });
@@ -90,113 +90,113 @@ public class KtvSongControl {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public void m8101d() {
-        int m8093h = m8093h();
-        this.f2647e = m8099e();
+    public void savePreferenceValue() {
+        int computeValue = computeValue();
+        this.timeMs = loadPreferenceValue3();
         HashMap hashMap = new HashMap();
         hashMap.put("appid", "D6A10423AD08459E8E384604C56E6836");
-        hashMap.put("userid", Long.valueOf(this.f2647e));
-        hashMap.put("username", m8097f());
-        hashMap.put("userpic", m8095g());
+        hashMap.put("userid", Long.valueOf(this.timeMs));
+        hashMap.put("username", loadPreferenceValue2());
+        hashMap.put("userpic", loadPreferenceValue());
         hashMap.put("bindType", 2);
-        hashMap.put("roominfo", this.f2645c);
-        hashMap.put("time", Integer.valueOf(m8093h));
-        hashMap.put("sign", m8111a(this.f2645c, null, m8093h));
-        KtvApi.m8123a(this.f2644b + "/room", hashMap).executeAsync(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.2
+        hashMap.put("roominfo", this.text2);
+        hashMap.put("time", Integer.valueOf(computeValue));
+        hashMap.put("sign", buildText(this.text2, null, computeValue));
+        KtvApi.getRequest(this.text + "/room", hashMap).executeAsync(new RequestCallback<KtvResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(KtvResult ktvResult) {
-                KtvSongControl.this.f2646d = ktvResult.m8121a();
-                LogUtils.debug("KtvSongControl", "mCheckCode: " + KtvSongControl.this.f2646d);
-                Preferences.setKtvCheckCode(KtvSongControl.this.f2646d);
-                Preferences.setKtvUserId(KtvSongControl.this.f2647e);
-                if (KtvSongControl.this.f2648f != null) {
-                    KtvSongControl.this.f2648f.success();
+                KtvSongControl.this.text3 = ktvResult.getTextValue();
+                LogUtils.debug("KtvSongControl", "mCheckCode: " + KtvSongControl.this.text3);
+                Preferences.setKtvCheckCode(KtvSongControl.this.text3);
+                Preferences.setKtvUserId(KtvSongControl.this.timeMs);
+                if (KtvSongControl.this.ktvConnectCallback != null) {
+                    KtvSongControl.this.ktvConnectCallback.success();
                 }
-                KtvSongControl.this.m8092i();
-                PopupsUtils.m6721a("连接KTV成功，可以点歌啦！");
+                KtvSongControl.this.performAction();
+                PopupsUtils.showPopup2("连接KTV成功，可以点歌啦！");
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(KtvResult ktvResult) {
-                KtvSongControl.this.m8092i();
+                KtvSongControl.this.performAction();
                 LogUtils.debug("KtvSongControl", "bindKtvRoom fail: " + ktvResult.getCode());
-                KtvSongControl.this.m8109b();
-                if (KtvSongControl.this.f2648f != null) {
-                    KtvSongControl.this.f2648f.fail();
+                KtvSongControl.this.savePreferenceValue2();
+                if (KtvSongControl.this.ktvConnectCallback != null) {
+                    KtvSongControl.this.ktvConnectCallback.fail();
                 }
-                PopupsUtils.m6721a(ktvResult.getMessage());
+                PopupsUtils.showPopup2(ktvResult.getMessage());
             }
         });
     }
 
     /* renamed from: a */
-    public void m8115a(Context context, final List<KtvSongInfo> list) {
+    public void savePreferenceValue3(Context context, final List<KtvSongInfo> list) {
         if (list != null) {
-            if (m8104c()) {
+            if (loadPreferenceValue4()) {
                 //StatisticUtils.m4917a(169, (int) 65537, 1L);
-                m8107b(context, "正在点歌,请等待...");
-                String str = this.f2644b + "/song/vod";
-                int m8093h = m8093h();
-                this.f2647e = this.f2647e <= 0 ? Preferences.getKtvUserId() : this.f2647e;
-                m8110a(str, "D6A10423AD08459E8E384604C56E6836", this.f2645c, JSONUtils.toJson(list), String.valueOf(this.f2647e), m8093h, m8111a(this.f2645c, this.f2646d, m8093h)).executeAsync(new RequestCallback<KtvSongListResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.3
+                handleContext(context, "正在点歌,请等待...");
+                String str = this.text + "/song/vod";
+                int computeValue = computeValue();
+                this.timeMs = this.timeMs <= 0 ? Preferences.getKtvUserId() : this.timeMs;
+                getPostContentRequest(str, "D6A10423AD08459E8E384604C56E6836", this.text2, JSONUtils.toJson(list), String.valueOf(this.timeMs), computeValue, buildText(this.text2, this.text3, computeValue)).executeAsync(new RequestCallback<KtvSongListResult>() { // from class: com.sds.android.ttpod.activities.ktv.f.3
                     @Override // com.sds.android.sdk.lib.request.RequestCallback
                     /* renamed from: a */
                     public void onRequestSuccess(KtvSongListResult ktvSongListResult) {
                         StringBuffer stringBuffer;
-                        KtvSongControl.this.m8092i();
+                        KtvSongControl.this.performAction();
                         //StatisticUtils.m4909a("ktv", "click", "play-song", 1L);
                         //StatisticUtils.m4917a(170, (int) 65537, 1L);
-                        if (list.size() == 1 && list.size() == ktvSongListResult.m8085a().size()) {
+                        if (list.size() == 1 && list.size() == ktvSongListResult.getKtvSongInfoList().size()) {
                             stringBuffer = new StringBuffer("歌曲不能匹配");
                         } else {
                             stringBuffer = new StringBuffer("点歌成功");
-                            if (ktvSongListResult.m8085a().size() > 0) {
-                                stringBuffer.append(",有" + ktvSongListResult.m8085a().size() + "首歌曲不能匹配!");
+                            if (ktvSongListResult.getKtvSongInfoList().size() > 0) {
+                                stringBuffer.append(",有" + ktvSongListResult.getKtvSongInfoList().size() + "首歌曲不能匹配!");
                             }
                         }
-                        PopupsUtils.m6721a(stringBuffer.toString());
+                        PopupsUtils.showPopup2(stringBuffer.toString());
                     }
 
                     @Override // com.sds.android.sdk.lib.request.RequestCallback
                     /* renamed from: b */
                     public void onRequestFailure(KtvSongListResult ktvSongListResult) {
-                        KtvSongControl.this.m8092i();
+                        KtvSongControl.this.performAction();
                         //StatisticUtils.m4909a("ktv", "click", "play-song", -1L);
                         if (ktvSongListResult.getCode() == 6 || ktvSongListResult.getCode() == 3) {
-                            KtvSongControl.this.m8109b();
-                            if (KtvSongControl.this.f2648f != null) {
-                                KtvSongControl.this.f2648f.fail();
+                            KtvSongControl.this.savePreferenceValue2();
+                            if (KtvSongControl.this.ktvConnectCallback != null) {
+                                KtvSongControl.this.ktvConnectCallback.fail();
                             }
-                            PopupsUtils.m6721a("请重新连接KTV!");
+                            PopupsUtils.showPopup2("请重新连接KTV!");
                             return;
                         }
-                        PopupsUtils.m6721a(ktvSongListResult.getMessage());
+                        PopupsUtils.showPopup2(ktvSongListResult.getMessage());
                     }
                 });
                 return;
             }
-            m8117a(context);
+            handleContext2(context);
         }
     }
 
     /* renamed from: b */
-    public void m8109b() {
+    public void savePreferenceValue2() {
         Preferences.setKtvCheckCode((String) null);
         Preferences.setKtvRoomInfo((String) null);
     }
 
     /* renamed from: c */
-    public boolean m8104c() {
-        this.f2644b = Preferences.getKtvUrlDomain();
-        this.f2645c = Preferences.getKtvRoomInfo();
-        this.f2646d = Preferences.getKtvCheckCode();
-        return (StringUtils.isEmpty(this.f2644b) || StringUtils.isEmpty(this.f2645c) || StringUtils.isEmpty(this.f2646d)) ? false : true;
+    public boolean loadPreferenceValue4() {
+        this.text = Preferences.getKtvUrlDomain();
+        this.text2 = Preferences.getKtvRoomInfo();
+        this.text3 = Preferences.getKtvCheckCode();
+        return (StringUtils.isEmpty(this.text) || StringUtils.isEmpty(this.text2) || StringUtils.isEmpty(this.text3)) ? false : true;
     }
 
     /* renamed from: e */
-    private long m8099e() {
+    private long loadPreferenceValue3() {
         long currentTimeMillis = System.currentTimeMillis();
         TTPodUser getUserInfo = Preferences.getUserInfo();
         if (getUserInfo != null) {
@@ -206,7 +206,7 @@ public class KtvSongControl {
     }
 
     /* renamed from: f */
-    private String m8097f() {
+    private String loadPreferenceValue2() {
         TTPodUser getUserInfo = Preferences.getUserInfo();
         if (getUserInfo == null) {
             return "ttpod_ktv";
@@ -215,20 +215,20 @@ public class KtvSongControl {
     }
 
     /* renamed from: g */
-    private String m8095g() {
+    private String loadPreferenceValue() {
         TTPodUser getUserInfo = Preferences.getUserInfo();
         return getUserInfo != null ? getUserInfo.getAvatarUrl() : "";
     }
 
     /* renamed from: h */
-    private int m8093h() {
+    private int computeValue() {
         return (int) (System.currentTimeMillis() / 1000);
     }
 
     /* renamed from: a */
-    private String m8111a(String str, String str2, int i) {
+    private String buildText(String str, String str2, int i) {
         if (i <= 0) {
-            i = m8093h();
+            i = computeValue();
         }
         StringBuffer stringBuffer = new StringBuffer("32433A3F98F34716A5D663B4D5AFF7D5");
         if (!StringUtils.isEmpty(str2)) {
@@ -241,16 +241,16 @@ public class KtvSongControl {
     }
 
     /* renamed from: b */
-    private void m8107b(Context context, String str) {
+    private void handleContext(Context context, String str) {
         try {
-            if (this.f2643a == null) {
-                this.f2643a = new WaitingDialog(context);
+            if (this.waitingDialog == null) {
+                this.waitingDialog = new WaitingDialog(context);
                 if (!StringUtils.isEmpty(str)) {
-                    this.f2643a.setText((CharSequence) str);
+                    this.waitingDialog.setText((CharSequence) str);
                 }
             }
-            if (!this.f2643a.isShowing()) {
-                this.f2643a.show();
+            if (!this.waitingDialog.isShowing()) {
+                this.waitingDialog.show();
             }
         } catch (Throwable th) {
             th.printStackTrace();
@@ -259,15 +259,15 @@ public class KtvSongControl {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: i */
-    public void m8092i() {
-        if (this.f2643a != null && this.f2643a.isShowing()) {
-            this.f2643a.dismiss();
-            this.f2643a = null;
+    public void performAction() {
+        if (this.waitingDialog != null && this.waitingDialog.isShowing()) {
+            this.waitingDialog.dismiss();
+            this.waitingDialog = null;
         }
     }
 
     /* renamed from: a */
-    public static PostContentRequest<KtvSongListResult> m8110a(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+    public static PostContentRequest<KtvSongListResult> getPostContentRequest(String str, String str2, String str3, String str4, String str5, int i, String str6) {
         JSONObject jSONObject = new JSONObject();
         try {
             jSONObject.put("appid", str2);
@@ -286,8 +286,8 @@ public class KtvSongControl {
     }
 
     /* renamed from: a */
-    public static void m8117a(Context context) {
-        if (!m8108b(context)) {
+    public static void handleContext2(Context context) {
+        if (!checkCondition(context)) {
             if (context instanceof KtvActivity) {
                 ((KtvActivity) context).showDownloadDialog();
                 return;
@@ -299,7 +299,7 @@ public class KtvSongControl {
     }
 
     /* renamed from: b */
-    public static boolean m8108b(Context context) {
+    public static boolean checkCondition(Context context) {
         return new File(context.getFilesDir(), "apk/Ktv.apk").exists();
     }
 }

@@ -6,7 +6,7 @@ import com.sds.android.ttpod.widget.audioeffect.EqualizerAnimationWaveView;
 /* loaded from: classes.dex */
 public class EqualizerWaveViewHelper {
     /* renamed from: a */
-    public static void m7147a(EqualizerAnimationWaveView equalizerAnimationWaveView, short[] sArr) {
+    public static void handleEqualizerAnimationWaveView(EqualizerAnimationWaveView equalizerAnimationWaveView, short[] sArr) {
         if (equalizerAnimationWaveView != null && sArr != null && sArr.length == 10) {
             equalizerAnimationWaveView.setWaveShadowColor(-66);
             equalizerAnimationWaveView.setWaveShadowRadius(1.0f);

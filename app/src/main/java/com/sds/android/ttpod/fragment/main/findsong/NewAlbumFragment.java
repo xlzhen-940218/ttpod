@@ -47,18 +47,18 @@ public class NewAlbumFragment extends SlidingClosableFragment {
     private static final int PAGE_1 = 1;
     private static final int PAGE_SIZE = 10;
     private static final String WEEK = "周";
-    private C1531a mAdapter;
+    private ListItemAdapter19 mAdapter;
     private MusiccircleFooter mFooter;
-    private ArrayList<C1534b> mListDataList;
+    private ArrayList<ItemHolder9> mListDataList;
     private ListView mListView;
     private NetworkLoadView mLoadingView;
     private FirstPublishNewAlbumResult mResult;
     private Pager mPager = new Pager();
     private RequestState mRequestState = RequestState.IDLE;
-    private NetworkLoadView.InterfaceC2206b mOnLoadingViewStartLoadingListener = new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.2
+    private NetworkLoadView.ActionCallback17 mOnLoadingViewStartLoadingListener = new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.2
         @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
         /* renamed from: a */
-        public void mo1678a() {
+        public void performAction64() {
             if (NewAlbumFragment.this.mRequestState != RequestState.REQUESTING) {
                 NewAlbumFragment.this.requestAlbumList(1);
             }
@@ -84,12 +84,12 @@ public class NewAlbumFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7189b(R.string.new_album_publish);
+        getActionBarController().updateContent18(R.string.new_album_publish);
         this.mLoadingView = (NetworkLoadView) view.findViewById(R.id.load_view);
         this.mListView = (ListView) view.findViewById(R.id.listview_new_disc);
-        this.mAdapter = new C1531a();
+        this.mAdapter = new ListItemAdapter19();
         this.mLoadingView.setOnStartLoadingListener(this.mOnLoadingViewStartLoadingListener);
-        this.mListView.addFooterView(this.mFooter.m7934a());
+        this.mListView.addFooterView(this.mFooter.getView11());
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         this.mListView.setOnScrollListener(new AbsListView.OnScrollListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.1
             @Override // android.widget.AbsListView.OnScrollListener
@@ -103,7 +103,7 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                 }
             }
         });
-        this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+        this.mLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -132,17 +132,17 @@ public class NewAlbumFragment extends SlidingClosableFragment {
     public void requestAlbumList(int i) {
         this.mRequestState = RequestState.REQUESTING;
         if (i != 1) {
-            this.mFooter.m7932a(false, 0, getString(R.string.loading));
+            this.mFooter.updateContent56(false, 0, getString(R.string.loading));
         }
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_NEW_ALBUM_PUBLISH_LIST, Integer.valueOf(i), 10));
     }
 
     public void updateAlbumResult(FirstPublishNewAlbumResult firstPublishNewAlbumResult) {
         this.mResult = firstPublishNewAlbumResult;
-        ResultHelper.m5665a(this, firstPublishNewAlbumResult, new ResultHelper.InterfaceC1510a<FirstPublishNewAlbumResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.3
+        ResultHelper.handleILoadFinished(this, firstPublishNewAlbumResult, new ResultHelper.ActionCallback<FirstPublishNewAlbumResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.3
             @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo5564a(FirstPublishNewAlbumResult firstPublishNewAlbumResult2) {
+            public void handleFindSongModuleResult(FirstPublishNewAlbumResult firstPublishNewAlbumResult2) {
                 NewAlbumFragment.this.updatePublishData(firstPublishNewAlbumResult2);
             }
         });
@@ -154,9 +154,9 @@ public class NewAlbumFragment extends SlidingClosableFragment {
         if (firstPublishNewAlbumResult != null) {
             if (!firstPublishNewAlbumResult.isSuccess()) {
                 if (this.mPager.getTotalPages() == 1) {
-                    this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                    this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
                 } else {
-                    this.mFooter.m7932a(true, 8, getString(R.string.load_comment_fail));
+                    this.mFooter.updateContent56(true, 8, getString(R.string.load_comment_fail));
                 }
                 this.mRequestState = RequestState.REQUESTED_FAIL;
                 return;
@@ -166,29 +166,29 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                 this.mPager.setTotalPages(firstPublishNewAlbumResult.getPageCount());
                 this.mPager.setCurrentPage(1);
             } else {
-                this.mFooter.m7932a(true, 8, getString(R.string.load_comment_fail));
+                this.mFooter.updateContent56(true, 8, getString(R.string.load_comment_fail));
             }
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
             if (this.mListDataList == null) {
                 this.mListDataList = new ArrayList<>();
             }
             for (FirstPublishAlbumData firstPublishAlbumData : firstPublishNewAlbumResult.getDataList()) {
-                Iterator<C1534b> it = this.mListDataList.iterator();
+                Iterator<ItemHolder9> it = this.mListDataList.iterator();
                 while (true) {
                     if (!it.hasNext()) {
                         z = false;
                         break;
                     }
-                    C1534b next = it.next();
-                    if (next.m5623a() == firstPublishAlbumData.getYear() && next.m5622b() == firstPublishAlbumData.getWeek()) {
-                        if (!isAlubmDataAdded(next.m5621c(), firstPublishAlbumData)) {
-                            next.m5621c().add(firstPublishAlbumData);
+                    ItemHolder9 next = it.next();
+                    if (next.getStateValue45() == firstPublishAlbumData.getYear() && next.getStateValue46() == firstPublishAlbumData.getWeek()) {
+                        if (!isAlubmDataAdded(next.getFirstPublishAlbumDataList(), firstPublishAlbumData)) {
+                            next.getFirstPublishAlbumDataList().add(firstPublishAlbumData);
                         }
                         z = true;
                     }
                 }
                 if (!z) {
-                    this.mListDataList.add(new C1534b(firstPublishAlbumData.getYear(), firstPublishAlbumData.getWeek(), firstPublishAlbumData));
+                    this.mListDataList.add(new ItemHolder9(firstPublishAlbumData.getYear(), firstPublishAlbumData.getWeek(), firstPublishAlbumData));
                 }
             }
             if (!this.mPager.isBeyondLastPage(this.mPager.getNextPage())) {
@@ -196,7 +196,7 @@ public class NewAlbumFragment extends SlidingClosableFragment {
             } else {
                 this.mListView.setOnScrollListener(null);
             }
-            this.mAdapter.m5629a(this.mListDataList);
+            this.mAdapter.refreshListData23(this.mListDataList);
             this.mRequestState = RequestState.REQUESTED_SUCCESS;
         }
     }
@@ -214,49 +214,49 @@ public class NewAlbumFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment$b */
     /* loaded from: classes.dex */
-    public class C1534b {
+    public class ItemHolder9 {
 
         /* renamed from: b */
-        private int f5183b;
+        private int stateValue45;
 
         /* renamed from: c */
-        private int f5184c;
+        private int stateValue46;
 
         /* renamed from: d */
-        private ArrayList<FirstPublishAlbumData> f5185d = new ArrayList<>();
+        private ArrayList<FirstPublishAlbumData> firstPublishAlbumDataList = new ArrayList<>();
 
-        public C1534b(int i, int i2, FirstPublishAlbumData firstPublishAlbumData) {
-            this.f5183b = i;
-            this.f5184c = i2;
-            this.f5185d.add(firstPublishAlbumData);
+        public ItemHolder9(int i, int i2, FirstPublishAlbumData firstPublishAlbumData) {
+            this.stateValue45 = i;
+            this.stateValue46 = i2;
+            this.firstPublishAlbumDataList.add(firstPublishAlbumData);
         }
 
         /* renamed from: a */
-        public int m5623a() {
-            return this.f5183b;
+        public int getStateValue45() {
+            return this.stateValue45;
         }
 
         /* renamed from: b */
-        public int m5622b() {
-            return this.f5184c;
+        public int getStateValue46() {
+            return this.stateValue46;
         }
 
         /* renamed from: c */
-        public ArrayList<FirstPublishAlbumData> m5621c() {
-            return this.f5185d;
+        public ArrayList<FirstPublishAlbumData> getFirstPublishAlbumDataList() {
+            return this.firstPublishAlbumDataList;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment$a */
     /* loaded from: classes.dex */
-    public class C1531a extends SectionListAdapter {
+    public class ListItemAdapter19 extends SectionListAdapter {
 
         /* renamed from: d */
-        private ArrayList<C1534b> f5174d;
+        private ArrayList<ItemHolder9> c1534bList;
 
         /* renamed from: e */
-        private View.OnClickListener f5175e = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.a.1
+        private View.OnClickListener onClickListener12 = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment.a.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 FirstPublishAlbumData firstPublishAlbumData = (FirstPublishAlbumData) view.getTag(R.id.view_bind_data);
@@ -266,52 +266,52 @@ public class NewAlbumFragment extends SlidingClosableFragment {
         };
 
         /* renamed from: c */
-        private LayoutInflater f5173c = LayoutInflater.from(BaseApplication.getApplication());
+        private LayoutInflater layoutInflater2 = LayoutInflater.from(BaseApplication.getApplication());
 
-        public C1531a() {
+        public ListItemAdapter19() {
         }
 
         /* renamed from: a */
-        public void m5629a(ArrayList<C1534b> arrayList) {
-            this.f5174d = arrayList;
-            m7572b();
+        public void refreshListData23(ArrayList<ItemHolder9> arrayList) {
+            this.c1534bList = arrayList;
+            performAction();
             notifyDataSetChanged();
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected int mo5528a() {
-            return this.f5174d.size();
+        protected int computeValue24() {
+            return this.c1534bList.size();
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected int mo5527a(int i) {
-            C1534b c1534b;
-            ArrayList<FirstPublishAlbumData> m5621c;
-            if (i >= mo5528a() || (c1534b = this.f5174d.get(i)) == null || (m5621c = c1534b.m5621c()) == null) {
+        protected int computeValue23(int i) {
+            ItemHolder9 c1534b;
+            ArrayList<FirstPublishAlbumData> getFirstPublishAlbumDataList;
+            if (i >= computeValue24() || (c1534b = this.c1534bList.get(i)) == null || (getFirstPublishAlbumDataList = c1534b.getFirstPublishAlbumDataList()) == null) {
                 return 0;
             }
-            return (int) Math.ceil(m5621c.size() / 2.0d);
+            return (int) Math.ceil(getFirstPublishAlbumDataList.size() / 2.0d);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: c */
-        public FirstPublishAlbumData mo5526a(int i, int i2) {
-            C1534b c1534b;
-            ArrayList<FirstPublishAlbumData> m5621c;
-            if (i >= this.f5174d.size() || (c1534b = this.f5174d.get(i)) == null || (m5621c = c1534b.m5621c()) == null || i2 >= m5621c.size()) {
+        public FirstPublishAlbumData getFirstPublishAlbumData(int i, int i2) {
+            ItemHolder9 c1534b;
+            ArrayList<FirstPublishAlbumData> getFirstPublishAlbumDataList;
+            if (i >= this.c1534bList.size() || (c1534b = this.c1534bList.get(i)) == null || (getFirstPublishAlbumDataList = c1534b.getFirstPublishAlbumDataList()) == null || i2 >= getFirstPublishAlbumDataList.size()) {
                 return null;
             }
-            return m5621c.get(i2);
+            return getFirstPublishAlbumDataList.get(i2);
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: c */
-        protected Object mo5517c(int i) {
-            if (i < this.f5174d.size()) {
-                return this.f5174d.get(i);
+        protected Object resolveResult2(int i) {
+            if (i < this.c1534bList.size()) {
+                return this.c1534bList.get(i);
             }
             return null;
         }
@@ -319,22 +319,22 @@ public class NewAlbumFragment extends SlidingClosableFragment {
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
         protected View getSectionConvertView(ViewGroup viewGroup) {
-            return this.f5173c.inflate(R.layout.new_disc_section_view, viewGroup, false);
+            return this.layoutInflater2.inflate(R.layout.new_disc_section_view, viewGroup, false);
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: b */
         protected View getSubConvertView(ViewGroup viewGroup) {
-            View inflate = this.f5173c.inflate(R.layout.new_disc_list_item, viewGroup, false);
-            inflate.setTag(new C1533a[]{new C1533a(inflate.findViewById(R.id.song_item1)), new C1533a(inflate.findViewById(R.id.song_item2))});
+            View inflate = this.layoutInflater2.inflate(R.layout.new_disc_list_item, viewGroup, false);
+            inflate.setTag(new ViewHolder16[]{new ViewHolder16(inflate.findViewById(R.id.song_item1)), new ViewHolder16(inflate.findViewById(R.id.song_item2))});
             return inflate;
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected void mo5524a(int i, View view) {
+        protected void bindViews7(int i, View view) {
             String str;
-            C1534b c1534b = this.f5174d.get(i);
+            ItemHolder9 c1534b = this.c1534bList.get(i);
             if (c1534b != null) {
                 TextView textView = (TextView) view.findViewById(R.id.new_disc_section_week);
                 TextView textView2 = (TextView) view.findViewById(R.id.new_disc_section_year);
@@ -343,8 +343,8 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                     textView2.setVisibility(View.GONE);
                 } else {
                     textView2.setVisibility(View.VISIBLE);
-                    textView2.setText(String.valueOf(c1534b.m5623a()));
-                    str = String.valueOf(c1534b.m5622b()) + NewAlbumFragment.WEEK;
+                    textView2.setText(String.valueOf(c1534b.getStateValue45()));
+                    str = String.valueOf(c1534b.getStateValue46()) + NewAlbumFragment.WEEK;
                 }
                 textView.setText(str);
                 ThemeManager.applyTheme(textView, ThemeElement.TILE_TEXT);
@@ -356,23 +356,23 @@ public class NewAlbumFragment extends SlidingClosableFragment {
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected void mo5525a(int i, int i2, View view) {
+        protected void applyThemeStyle8(int i, int i2, View view) {
             Object tag = view.getTag();
             if (tag != null) {
-                FirstPublishAlbumData mo5526a = mo5526a(i, i2 * 2);
-                FirstPublishAlbumData mo5526a2 = mo5526a(i, (i2 * 2) + 1);
-                C1533a[] c1533aArr = (C1533a[]) tag;
-                m5631a(c1533aArr[0], mo5526a);
-                m5631a(c1533aArr[1], mo5526a2);
+                FirstPublishAlbumData getFirstPublishAlbumData = getFirstPublishAlbumData(i, i2 * 2);
+                FirstPublishAlbumData mo5526a2 = getFirstPublishAlbumData(i, (i2 * 2) + 1);
+                ViewHolder16[] c1533aArr = (ViewHolder16[]) tag;
+                applyThemeStyle14(c1533aArr[0], getFirstPublishAlbumData);
+                applyThemeStyle14(c1533aArr[1], mo5526a2);
             }
         }
 
         /* renamed from: a */
-        private void m5631a(C1533a c1533a, FirstPublishAlbumData firstPublishAlbumData) {
+        private void applyThemeStyle14(ViewHolder16 c1533a, FirstPublishAlbumData firstPublishAlbumData) {
             String str;
             String str2;
             if (c1533a != null && firstPublishAlbumData != null) {
-                m5630a(c1533a, true);
+                handleC1533a(c1533a, true);
                 String title = firstPublishAlbumData.getTitle();
                 if (title.contains("-")) {
                     int indexOf = title.indexOf("-");
@@ -387,13 +387,13 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                     str = title;
                     str2 = NewAlbumFragment.MANY_SINGERS;
                 }
-                c1533a.f5179c.setText(str);
-                c1533a.f5180d.setText(str2);
-                c1533a.f5178b.setTag(R.id.view_bind_data, firstPublishAlbumData);
-                c1533a.f5178b.setOnClickListener(this.f5175e);
-                ThemeManager.applyTheme(c1533a.f5179c, ThemeElement.COMMON_TITLE_TEXT);
-                ThemeManager.applyTheme(c1533a.f5180d, ThemeElement.COMMON_CONTENT_TEXT);
-                ImageView imageView = c1533a.f5181e;
+                c1533a.itemName.setText(str);
+                c1533a.itemArtist.setText(str2);
+                c1533a.view16.setTag(R.id.view_bind_data, firstPublishAlbumData);
+                c1533a.view16.setOnClickListener(this.onClickListener12);
+                ThemeManager.applyTheme(c1533a.itemName, ThemeElement.COMMON_TITLE_TEXT);
+                ThemeManager.applyTheme(c1533a.itemArtist, ThemeElement.COMMON_CONTENT_TEXT);
+                ImageView imageView = c1533a.itemPicture;
                 if (imageView.getTag(R.id.view_bind_data) != firstPublishAlbumData.getPicUrl()) {
                     imageView.setTag(R.id.view_bind_data, firstPublishAlbumData.getPicUrl());
                     int m7225c = DisplayUtils.getWidth() / 2;
@@ -402,42 +402,42 @@ public class NewAlbumFragment extends SlidingClosableFragment {
                 }
                 return;
             }
-            m5630a(c1533a, false);
+            handleC1533a(c1533a, false);
         }
 
         /* renamed from: a */
-        private void m5630a(C1533a c1533a, boolean z) {
+        private void handleC1533a(ViewHolder16 c1533a, boolean z) {
             if (c1533a != null) {
                 int i = z ? 0 : 4;
-                c1533a.f5179c.setVisibility(i);
-                c1533a.f5180d.setVisibility(i);
-                c1533a.f5178b.setVisibility(i);
-                c1533a.f5181e.setVisibility(i);
+                c1533a.itemName.setVisibility(i);
+                c1533a.itemArtist.setVisibility(i);
+                c1533a.view16.setVisibility(i);
+                c1533a.itemPicture.setVisibility(i);
             }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: com.sds.android.ttpod.fragment.main.findsong.NewAlbumFragment$a$a */
         /* loaded from: classes.dex */
-        public class C1533a {
+        public class ViewHolder16 {
 
             /* renamed from: b */
-            private View f5178b;
+            private View view16;
 
             /* renamed from: c */
-            private TextView f5179c;
+            private TextView itemName;
 
             /* renamed from: d */
-            private TextView f5180d;
+            private TextView itemArtist;
 
             /* renamed from: e */
-            private ImageView f5181e;
+            private ImageView itemPicture;
 
-            public C1533a(View view) {
-                this.f5178b = view;
-                this.f5179c = (TextView) view.findViewById(R.id.item_name);
-                this.f5180d = (TextView) view.findViewById(R.id.item_artist);
-                this.f5181e = (ImageView) view.findViewById(R.id.item_picture);
+            public ViewHolder16(View view) {
+                this.view16 = view;
+                this.itemName = (TextView) view.findViewById(R.id.item_name);
+                this.itemArtist = (TextView) view.findViewById(R.id.item_artist);
+                this.itemPicture = (ImageView) view.findViewById(R.id.item_picture);
             }
         }
     }

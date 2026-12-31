@@ -41,7 +41,7 @@ public class ApShareEntryActivity extends BaseActivity {
             }
         });
         setLaunchFragmentAttr(R.id.layout_entry, R.anim.slide_in_right, R.anim.slide_out_right);
-        this.mWifiApManager = WifiAPManager.m7053a(getApplicationContext());
+        this.mWifiApManager = WifiAPManager.getWifiAPManager(getApplicationContext());
         Intent intent = getIntent();
         if (intent != null) {
             this.mMediaId = intent.getStringExtra("key_media_id");
@@ -60,7 +60,7 @@ public class ApShareEntryActivity extends BaseActivity {
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onResume() {
         LogUtils.info(TAG, "onResume");
-        this.mWifiApManager.m7033f();
+        this.mWifiApManager.performAction4();
         super.onResume();
     }
 
@@ -68,8 +68,8 @@ public class ApShareEntryActivity extends BaseActivity {
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
         LogUtils.info(TAG, "onDestroy");
-        this.mWifiApManager.m7040b("TTPODShare-");
-        this.mWifiApManager.m7033f();
+        this.mWifiApManager.updateContent("TTPODShare-");
+        this.mWifiApManager.performAction4();
         super.onDestroy();
     }
 

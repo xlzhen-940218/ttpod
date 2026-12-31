@@ -55,7 +55,7 @@ public class LyricColorPanel extends PopupWindow {
     }
 
     /* renamed from: a */
-    public void m6508a(LyricColorCallback interfaceC1226b) {
+    public void setLyricColorCallback(LyricColorCallback interfaceC1226b) {
         this.lyricColorCallback = interfaceC1226b;
     }
 

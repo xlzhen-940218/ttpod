@@ -35,14 +35,14 @@ public class ShareInfoConvertUtils {
     public static ShareInfo fromMediaItem(MediaItem mediaItem, String str) {
         if (mediaItem != null) {
             ShareInfo shareInfo = new ShareInfo(mediaItem.getTitle(), mediaItem.getArtist(), mediaItem.getSongID());
-            shareInfo.m1966b(str);
-            shareInfo.m1953g(ShareContentUtil.m1932b(shareInfo));
-            shareInfo.m1955f(getShareSongUrl(mediaItem));
-            shareInfo.m1970a(mediaItem.getID());
-            shareInfo.m1971a(mediaItem.getSongID());
+            shareInfo.setText2(str);
+            shareInfo.setText7(ShareContentUtil.buildText2(shareInfo));
+            shareInfo.setText6(getShareSongUrl(mediaItem));
+            shareInfo.setText8(mediaItem.getID());
+            shareInfo.handleLong(mediaItem.getSongID());
             if (!FileUtils.exists(mediaItem.getLocalDataSource())) {
-                shareInfo.m1972a(mediaItem.getArtistID());
-                shareInfo.m1969a(false);
+                shareInfo.setTimeMs(mediaItem.getArtistID());
+                shareInfo.setIsEnabled2(false);
                 return shareInfo;
             }
             return shareInfo;
@@ -62,14 +62,14 @@ public class ShareInfoConvertUtils {
             if (mediaItem != null) {
                 ShareInfo shareInfo = new ShareInfo(post.getSongListName(), post.getUser().getNickName(), Long.valueOf(mediaItem.getSongId()));
                 String getFirstPostPicUrl = getFirstPostPicUrl(post);
-                shareInfo.m1962c(getFirstPostPicUrl);
-                shareInfo.m1966b(getCachedImagePath(getFirstPostPicUrl));
-                shareInfo.m1953g("http://quan.dongting.com/do.html?m=music&a=details&id=" + post.getId());
-                shareInfo.m1972a(mediaItem.getArtistId());
-                shareInfo.m1969a(false);
-                shareInfo.m1967b(post.getUser().getUserId());
-                shareInfo.m1963c(post.getPostId());
-                shareInfo.m1965b(true);
+                shareInfo.setTextValue(getFirstPostPicUrl);
+                shareInfo.setText2(getCachedImagePath(getFirstPostPicUrl));
+                shareInfo.setText7("http://quan.dongting.com/do.html?m=music&a=details&id=" + post.getId());
+                shareInfo.setTimeMs(mediaItem.getArtistId());
+                shareInfo.setIsEnabled2(false);
+                shareInfo.setTimeMs3(post.getUser().getUserId());
+                shareInfo.setTimeMs2(post.getPostId());
+                shareInfo.setIsEnabled(true);
                 return shareInfo;
             }
         }
@@ -97,6 +97,6 @@ public class ShareInfoConvertUtils {
         if (extra == null) {
             return "";
         }
-        return ShareContentUtil.m1937a((OnlineMediaItem) JSONUtils.fromJson(extra, OnlineMediaItem.class));
+        return ShareContentUtil.buildText6((OnlineMediaItem) JSONUtils.fromJson(extra, OnlineMediaItem.class));
     }
 }

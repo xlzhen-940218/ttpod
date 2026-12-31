@@ -53,10 +53,10 @@ public class FeedbackComposeFragment extends BaseFragment implements View.OnClic
 
     public void onProposalFinished(BaseResultRest baseResultRest, FeedbackItem feedbackItem) {
         if (baseResultRest.getCode() == 201) {
-            PopupsUtils.m6760a((int) R.string.feedback_send_complete);
+            PopupsUtils.updateContent((int) R.string.feedback_send_complete);
             this.mEtContent.setText("");
         } else {
-            PopupsUtils.m6760a((int) R.string.feedback_send_fail);
+            PopupsUtils.updateContent((int) R.string.feedback_send_fail);
         }
         this.mBtnSend.setText(R.string.submit_feedback);
         this.mBtnSend.setClickable(true);
@@ -66,16 +66,16 @@ public class FeedbackComposeFragment extends BaseFragment implements View.OnClic
     public void onClick(View view) {
         if (view.getId() == R.id.btn_send_feedback) {
             if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
                 return;
             }
             String trim = this.mEtContent.getText().toString().trim();
             String trim2 = this.mEtContactWay.getText().toString().trim();
             if (trim.length() <= 5) {
-                PopupsUtils.m6760a((int) R.string.send_feedback_content_too_short);
+                PopupsUtils.updateContent((int) R.string.send_feedback_content_too_short);
                 return;
             } else if (trim2.length() > FEEDBACK_CONTACTWAY_LENGTH_LIMIT) {
-                PopupsUtils.m6760a((int) R.string.send_feedback_contactway_too_long);
+                PopupsUtils.updateContent((int) R.string.send_feedback_contactway_too_long);
                 return;
             } else {
                 this.mBtnSend.setClickable(false);

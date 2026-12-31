@@ -106,11 +106,11 @@ public class SkinInfoActivity extends ActionBarActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showWaitingDialog() {
-        PopupsUtils.m6745a((Context) this, (int) R.string.loading_theme, true);
+        PopupsUtils.showActionPopup8((Context) this, (int) R.string.loading_theme, true);
     }
 
     private void dismissWaitingDialog() {
-        PopupsUtils.m6761a();
+        PopupsUtils.performAction();
     }
 
     private void setupDefaultDisplayInfo() {
@@ -127,7 +127,7 @@ public class SkinInfoActivity extends ActionBarActivity {
     private SpannableStringBuilder getLabelTextSpanable(int i, String str) {
         String str2 = ((Object) getText(i)) + " : " + str;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
-        C0673a c0673a = new C0673a(str);
+        CustomClickableSpan c0673a = new CustomClickableSpan(str);
         int length = str2.length();
         spannableStringBuilder.setSpan(c0673a, length - str.length(), length, 34);
         return spannableStringBuilder;
@@ -227,24 +227,24 @@ public class SkinInfoActivity extends ActionBarActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.SkinInfoActivity$a */
     /* loaded from: classes.dex */
-    public class C0673a extends ClickableSpan {
+    public class CustomClickableSpan extends ClickableSpan {
 
         /* renamed from: b */
-        private String f2567b;
+        private String text5;
 
-        public C0673a(String str) {
-            this.f2567b = str;
+        public CustomClickableSpan(String str) {
+            this.text5 = str;
         }
 
         @Override // android.text.style.ClickableSpan
         public void onClick(View view) {
             Intent intent = new Intent("android.intent.action.VIEW");
-            intent.setData(Uri.parse(this.f2567b));
+            intent.setData(Uri.parse(this.text5));
             try {
                 SkinInfoActivity.this.startActivity(intent);
             } catch (Exception e) {
                 e.printStackTrace();
-                PopupsUtils.m6760a((int) R.string.no_program);
+                PopupsUtils.updateContent((int) R.string.no_program);
             }
         }
     }

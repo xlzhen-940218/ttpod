@@ -26,14 +26,14 @@ public class RatioFrameLayout extends FrameLayout {
     private boolean scaleChild;
 
     /* renamed from: e */
-    private ArrayList<Rect> f7864e;
+    private ArrayList<Rect> rectList;
 
     public RatioFrameLayout(Context context) {
         super(context);
         this.ratioWidth = 1;
         this.ratioHeight = 1;
         this.designWidth = 1.0f;
-        m1576a(context, null, 0);
+        handleContext2(context, null, 0);
     }
 
     public RatioFrameLayout(Context context, AttributeSet attributeSet) {
@@ -41,7 +41,7 @@ public class RatioFrameLayout extends FrameLayout {
         this.ratioWidth = 1;
         this.ratioHeight = 1;
         this.designWidth = 1.0f;
-        m1576a(context, attributeSet, 0);
+        handleContext2(context, attributeSet, 0);
     }
 
     public RatioFrameLayout(Context context, AttributeSet attributeSet, int i) {
@@ -49,16 +49,16 @@ public class RatioFrameLayout extends FrameLayout {
         this.ratioWidth = 1;
         this.ratioHeight = 1;
         this.designWidth = 1.0f;
-        m1576a(context, attributeSet, i);
+        handleContext2(context, attributeSet, i);
     }
 
     /* renamed from: a */
-    private void m1576a(Context context, AttributeSet attributeSet, int i) {
-        m1575b(context, attributeSet, i);
+    private void handleContext2(Context context, AttributeSet attributeSet, int i) {
+        handleContext(context, attributeSet, i);
     }
 
     /* renamed from: b */
-    private void m1575b(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RatioView, i, 0);
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
@@ -80,35 +80,35 @@ public class RatioFrameLayout extends FrameLayout {
     @Override // android.widget.FrameLayout, android.view.View
     protected void onMeasure(int i, int i2) {
         int childCount = getChildCount();
-        if (this.scaleChild && this.f7864e == null) {
-            this.f7864e = new ArrayList<>(childCount);
+        if (this.scaleChild && this.rectList == null) {
+            this.rectList = new ArrayList<>(childCount);
             for (int i3 = 0; i3 < childCount; i3++) {
                 ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) getChildAt(i3).getLayoutParams();
-                this.f7864e.add(new Rect(marginLayoutParams.leftMargin, marginLayoutParams.topMargin, marginLayoutParams.rightMargin, marginLayoutParams.bottomMargin));
+                this.rectList.add(new Rect(marginLayoutParams.leftMargin, marginLayoutParams.topMargin, marginLayoutParams.rightMargin, marginLayoutParams.bottomMargin));
             }
         }
         int size = View.MeasureSpec.getSize(i);
         if (this.scaleChild) {
-            m1577a(size);
+            updateContent(size);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((size * this.ratioHeight) / this.ratioWidth, MeasureSpec.EXACTLY));
     }
 
     /* renamed from: a */
-    private void m1577a(int i) {
-        if (this.f7864e != null && !this.f7864e.isEmpty()) {
+    private void updateContent(int i) {
+        if (this.rectList != null && !this.rectList.isEmpty()) {
             float f = 1.0f + ((i - this.designWidth) / this.designWidth);
             if (f >= 0.0f) {
                 for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
                     View childAt = getChildAt(childCount);
                     ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) childAt.getLayoutParams();
-                    Rect rect = this.f7864e.get(childCount);
+                    Rect rect = this.rectList.get(childCount);
                     marginLayoutParams.leftMargin = (int) (rect.left * f);
                     marginLayoutParams.topMargin = (int) (rect.top * f);
                     marginLayoutParams.rightMargin = (int) (rect.right * f);
                     marginLayoutParams.bottomMargin = (int) (rect.bottom * f);
                     if (childAt instanceof DynamicSize) {
-                        ((DynamicSize) childAt).mo1365a(f);
+                        ((DynamicSize) childAt).handleRatio(f);
                     }
                 }
             }

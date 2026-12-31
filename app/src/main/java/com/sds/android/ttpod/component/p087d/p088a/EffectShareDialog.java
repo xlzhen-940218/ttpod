@@ -29,171 +29,171 @@ import com.sds.android.ttpod.media.mediastore.MediaItem;
 public class EffectShareDialog extends BaseDialog {
 
     /* renamed from: a */
-    private View f3890a;
+    private View view;
 
     /* renamed from: b */
-    private CheckedTextView f3891b;
+    private CheckedTextView checkedShare;
 
     /* renamed from: c */
-    private TextView f3892c;
+    private TextView checkedShareNoajust;
 
     /* renamed from: d */
-    private MediaItem f3893d;
+    private MediaItem mediaItem;
 
     /* renamed from: e */
-    private int f3894e;
+    private int stateValue6;
 
     /* renamed from: f */
-    private int f3895f;
+    private int stateValue7;
 
     /* renamed from: g */
-    private String f3896g;
+    private String text4;
 
     /* renamed from: h */
-    private short[] f3897h;
+    private short[] shortArray;
 
     /* renamed from: i */
-    private int f3898i;
+    private int stateValue8;
 
     /* renamed from: j */
-    private int f3899j;
+    private int stateValue9;
 
     /* renamed from: k */
-    private float f3900k;
+    private float ratio;
 
     /* renamed from: l */
-    private int f3901l;
+    private int stateValue10;
 
     /* renamed from: m */
-    private boolean f3902m;
+    private boolean isEnabled2;
 
     /* renamed from: n */
-    private int f3903n;
+    private int stateValue11;
 
     /* renamed from: o */
-    private AudioEffectUser f3904o;
+    private AudioEffectUser audioEffectUser;
 
     /* renamed from: p */
-    private boolean f3905p;
+    private boolean isEnabled3;
 
     public EffectShareDialog(Context context, MediaItem mediaItem, AudioEffectUser audioEffectUser, boolean z) {
         super(context);
-        this.f3894e = -1;
-        this.f3895f = 0;
-        this.f3896g = "";
-        this.f3897h = new short[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-        this.f3898i = 0;
-        this.f3899j = 0;
-        this.f3900k = 0.0f;
-        this.f3901l = 0;
-        this.f3902m = false;
-        this.f3903n = 0;
-        this.f3893d = mediaItem;
-        this.f3904o = audioEffectUser;
-        this.f3905p = z;
-        m6890b();
-        m6887e();
-        m6885g();
+        this.stateValue6 = -1;
+        this.stateValue7 = 0;
+        this.text4 = "";
+        this.shortArray = new short[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+        this.stateValue8 = 0;
+        this.stateValue9 = 0;
+        this.ratio = 0.0f;
+        this.stateValue10 = 0;
+        this.isEnabled2 = false;
+        this.stateValue11 = 0;
+        this.mediaItem = mediaItem;
+        this.audioEffectUser = audioEffectUser;
+        this.isEnabled3 = z;
+        performAction4();
+        performAction3();
+        bindViews4();
         setOKCancelButton(R.string.save, new OnClickListener<MediaInfoEditDialog>() { // from class: com.sds.android.ttpod.component.d.a.c.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MediaInfoEditDialog mediaInfoEditDialog) {
-                EffectShareDialog.this.m6888c();
+                EffectShareDialog.this.savePreferenceValue();
             }
         }, R.string.cancel, (OnClickListener) null);
-        this.f3896g = Build.MODEL;
+        this.text4 = Build.MODEL;
     }
 
     /* renamed from: b */
-    private void m6890b() {
+    private void performAction4() {
         AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
         if (getAudioEffectParam != null) {
-            this.f3894e = EqualizerPreset.getPresetIndex(new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText()).getName());
+            this.stateValue6 = EqualizerPreset.getPresetIndex(new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText()).getName());
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m6888c() {
+    public void savePreferenceValue() {
         Boolean bool;
-        String title = this.f3893d.getTitle();
-        String artist = this.f3893d.getArtist();
-        if (this.f3893d != null) {
-            if (this.f3894e == -1) {
+        String title = this.mediaItem.getTitle();
+        String artist = this.mediaItem.getArtist();
+        if (this.mediaItem != null) {
+            if (this.stateValue6 == -1) {
                 setAutoDismiss(false);
-                PopupsUtils.m6721a("没有选择音乐类型!");
+                PopupsUtils.showPopup2("没有选择音乐类型!");
                 return;
             }
             setAutoDismiss(true);
             TTPodUser getUserInfo = Preferences.getUserInfo();
-            if (getUserInfo != null && this.f3904o != null && this.f3904o.getAllowAdd() && this.f3891b.getVisibility() == View.VISIBLE && this.f3891b.isChecked()) {
+            if (getUserInfo != null && this.audioEffectUser != null && this.audioEffectUser.getAllowAdd() && this.checkedShare.getVisibility() == View.VISIBLE && this.checkedShare.isChecked()) {
                 bool = true;
             } else {
                 bool = false;
             }
-            String toEffectIdString = new AudioEffectID(getUserInfo == null ? 0L : getUserInfo.getUserId(), title, artist, this.f3897h, this.f3898i, this.f3899j, this.f3901l, this.f3903n, this.f3900k, this.f3902m).toEffectIdString();
+            String toEffectIdString = new AudioEffectID(getUserInfo == null ? 0L : getUserInfo.getUserId(), title, artist, this.shortArray, this.stateValue8, this.stateValue9, this.stateValue10, this.stateValue11, this.ratio, this.isEnabled2).toEffectIdString();
             AudioEffectCache audioEffectCache = new AudioEffectCache();
             audioEffectCache.setEffectId(toEffectIdString);
-            audioEffectCache.setSongId(this.f3893d.getSongID());
+            audioEffectCache.setSongId(this.mediaItem.getSongID());
             audioEffectCache.setSongName(artist);
             audioEffectCache.setSingerName(title);
-            audioEffectCache.setStyle(this.f3894e);
-            audioEffectCache.setOutput(this.f3895f);
-            audioEffectCache.setDevice(this.f3896g);
+            audioEffectCache.setStyle(this.stateValue6);
+            audioEffectCache.setOutput(this.stateValue7);
+            audioEffectCache.setDevice(this.text4);
             audioEffectCache.setNickName(getContext().getString(R.string.me));
-            audioEffectCache.setBass(this.f3898i);
-            audioEffectCache.setTreble(this.f3899j);
-            audioEffectCache.setVirtualizer(this.f3901l);
-            audioEffectCache.setReverb(this.f3903n);
-            audioEffectCache.setChannelBalance(this.f3900k);
-            audioEffectCache.setBoostLimit(this.f3902m);
-            audioEffectCache.setEqualizerData(this.f3897h);
+            audioEffectCache.setBass(this.stateValue8);
+            audioEffectCache.setTreble(this.stateValue9);
+            audioEffectCache.setVirtualizer(this.stateValue10);
+            audioEffectCache.setReverb(this.stateValue11);
+            audioEffectCache.setChannelBalance(this.ratio);
+            audioEffectCache.setBoostLimit(this.isEnabled2);
+            audioEffectCache.setEqualizerData(this.shortArray);
             audioEffectCache.setUpdateTime(System.currentTimeMillis());
-            audioEffectCache.setFilePath(this.f3893d.getLocalDataSource());
+            audioEffectCache.setFilePath(this.mediaItem.getLocalDataSource());
             LogUtils.debug("EffectShareDialog", "saveToLocal " + audioEffectCache);
-            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SAVE_EFFECT, this.f3893d, audioEffectCache, bool));
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SAVE_EFFECT, this.mediaItem, audioEffectCache, bool));
             //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_AJUST_SAVE_OK, SPage.PAGE_NONE, SPage.PAGE_NONE);
             //AudioEffectStatistic.m5250v();
         }
     }
 
     /* renamed from: e */
-    private void m6887e() {
+    private void performAction3() {
         AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
         if (getAudioEffectParam != null) {
-            this.f3897h = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText()).getBandLevels();
-            this.f3900k = getAudioEffectParam.getChannelBalance();
-            this.f3898i = getAudioEffectParam.getBass();
-            this.f3899j = getAudioEffectParam.getTreble();
-            this.f3901l = getAudioEffectParam.getVirtualizer();
-            this.f3903n = getAudioEffectParam.getReverb();
-            this.f3902m = getAudioEffectParam.isBoostLimit();
+            this.shortArray = new TTEqualizer.Settings(getAudioEffectParam.getEqualizerText()).getBandLevels();
+            this.ratio = getAudioEffectParam.getChannelBalance();
+            this.stateValue8 = getAudioEffectParam.getBass();
+            this.stateValue9 = getAudioEffectParam.getTreble();
+            this.stateValue10 = getAudioEffectParam.getVirtualizer();
+            this.stateValue11 = getAudioEffectParam.getReverb();
+            this.isEnabled2 = getAudioEffectParam.isBoostLimit();
         }
     }
 
     /* renamed from: f */
-    private boolean m6886f() {
-        for (int length = this.f3897h.length - 1; length >= 0; length--) {
-            if (this.f3897h[length] != 0) {
+    private boolean checkCondition6() {
+        for (int length = this.shortArray.length - 1; length >= 0; length--) {
+            if (this.shortArray[length] != 0) {
                 return true;
             }
         }
-        return (this.f3898i == 0 && this.f3899j == 0 && this.f3900k == 0.0f && this.f3901l == 0 && this.f3903n == 0) ? false : true;
+        return (this.stateValue8 == 0 && this.stateValue9 == 0 && this.ratio == 0.0f && this.stateValue10 == 0 && this.stateValue11 == 0) ? false : true;
     }
 
     /* renamed from: g */
-    private void m6885g() {
+    private void bindViews4() {
         int i;
         int i2 = 8;
-        this.f3891b = (CheckedTextView) this.f3890a.findViewById(R.id.checked_share);
-        this.f3892c = (TextView) this.f3890a.findViewById(R.id.checked_share_noajust);
-        if (this.f3904o == null || !this.f3904o.getAllowAdd()) {
+        this.checkedShare = (CheckedTextView) this.view.findViewById(R.id.checked_share);
+        this.checkedShareNoajust = (TextView) this.view.findViewById(R.id.checked_share_noajust);
+        if (this.audioEffectUser == null || !this.audioEffectUser.getAllowAdd()) {
             i = 8;
-        } else if (m6886f()) {
-            this.f3891b.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.c.2
+        } else if (checkCondition6()) {
+            this.checkedShare.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.c.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    EffectShareDialog.this.f3891b.toggle();
+                    EffectShareDialog.this.checkedShare.toggle();
                 }
             });
             i = 8;
@@ -201,16 +201,16 @@ public class EffectShareDialog extends BaseDialog {
         } else {
             i = 0;
         }
-        this.f3891b.setVisibility(i2);
-        this.f3892c.setVisibility(i);
+        this.checkedShare.setVisibility(i2);
+        this.checkedShareNoajust.setVisibility(i);
     }
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog
     /* renamed from: a */
     protected View inflate(Context context) {
-        this.f3890a = View.inflate(context, R.layout.dialog_effect_share, null);
+        this.view = View.inflate(context, R.layout.dialog_effect_share, null);
         setTitle(R.string.effect_share_dialog_title);
-        return this.f3890a;
+        return this.view;
     }
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog

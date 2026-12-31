@@ -20,7 +20,7 @@ import org.json.JSONObject;
 /* loaded from: classes.dex */
 public class BaseNameValue {
     /* renamed from: a */
-    public static String m7333a(String str, List<NameValuePair> list, String str2) {
+    public static String buildText(String str, List<NameValuePair> list, String str2) {
         try {
             HttpPost httpPost = new HttpPost(str);
             list.add(new BasicNameValuePair("url", str2));
@@ -36,30 +36,30 @@ public class BaseNameValue {
     }
 
     /* renamed from: a */
-    public static List<NameValuePair> m7335a() {
-        return m7332a(true);
+    public static List<NameValuePair> getNameValuePairList3() {
+        return getNameValuePairList2(true);
     }
 
     /* renamed from: b */
-    public static List<NameValuePair> m7331b() {
-        return m7332a(false);
+    public static List<NameValuePair> getNameValuePairList() {
+        return getNameValuePairList2(false);
     }
 
     /* renamed from: a */
-    private static List<NameValuePair> m7332a(boolean z) {
+    private static List<NameValuePair> getNameValuePairList2(boolean z) {
         ArrayList arrayList = new ArrayList();
         try {
-            BaseDeviceGetInfo m7273a = GetDeviceInfo.m7273a();
+            BaseDeviceGetInfo getBaseDeviceGetInfo = GetDeviceInfo.getBaseDeviceGetInfo();
             if (z) {
-                arrayList.add(new BasicNameValuePair("IMSI", m7273a.m7297b()));
+                arrayList.add(new BasicNameValuePair("IMSI", getBaseDeviceGetInfo.getTextValue()));
             } else {
-                arrayList.add(new BasicNameValuePair("IMSI", m7273a.m7299a()));
+                arrayList.add(new BasicNameValuePair("IMSI", getBaseDeviceGetInfo.getText2()));
             }
-            arrayList.add(new BasicNameValuePair("appID", m7273a.m7295c()));
-            arrayList.add(new BasicNameValuePair("pubKey", m7273a.m7293d()));
-            arrayList.add(new BasicNameValuePair("netMode", m7273a.m7291e()));
-            arrayList.add(new BasicNameValuePair("packageName", m7273a.m7289f()));
-            arrayList.add(new BasicNameValuePair("version", m7273a.m7287g()));
+            arrayList.add(new BasicNameValuePair("appID", getBaseDeviceGetInfo.getText3()));
+            arrayList.add(new BasicNameValuePair("pubKey", getBaseDeviceGetInfo.getText4()));
+            arrayList.add(new BasicNameValuePair("netMode", getBaseDeviceGetInfo.getText5()));
+            arrayList.add(new BasicNameValuePair("packageName", getBaseDeviceGetInfo.getText6()));
+            arrayList.add(new BasicNameValuePair("version", getBaseDeviceGetInfo.getText7()));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -67,7 +67,7 @@ public class BaseNameValue {
     }
 
     /* renamed from: a */
-    public static List<SondContentInfo> m7334a(String str) {
+    public static List<SondContentInfo> getSondContentInfoList(String str) {
         ArrayList arrayList = new ArrayList();
         try {
             JSONArray jSONArray = new JSONObject(str).getJSONArray("data");

@@ -25,40 +25,40 @@ import java.util.List;
 public class PlayOnlineMediaTask {
 
     /* renamed from: a */
-    private List<MediaItem> f3320a;
+    private List<MediaItem> mediaItemList;
 
     /* renamed from: b */
-    private View f3321b;
+    private View view;
 
     /* renamed from: c */
-    private BaseListAdapter f3322c;
+    private BaseListAdapter baseListAdapter;
 
     /* renamed from: d */
-    private OnlinePlayStatus f3323d;
+    private OnlinePlayStatus onlinePlayStatus;
 
     /* renamed from: e */
-    private Context f3324e;
+    private Context context;
 
     public PlayOnlineMediaTask(Context context, View view, BaseListAdapter baseListAdapter, List<MediaItem> list, OnlinePlayStatus onlinePlayStatus) {
-        this.f3320a = new ArrayList();
-        this.f3324e = context;
-        this.f3322c = baseListAdapter;
-        this.f3321b = view;
-        this.f3320a = list;
-        this.f3323d = onlinePlayStatus;
+        this.mediaItemList = new ArrayList();
+        this.context = context;
+        this.baseListAdapter = baseListAdapter;
+        this.view = view;
+        this.mediaItemList = list;
+        this.onlinePlayStatus = onlinePlayStatus;
     }
 
     /* renamed from: a */
-    public void m7497a(final Post post) {
+    public void handlePost2(final Post post) {
         TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<List<Long>, OnlineMediaItemsResult>(PostUtils.extractSongIds(post)) { // from class: com.sds.android.ttpod.adapter.e.d.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public OnlineMediaItemsResult inBackground(List<Long> list) {
-                PlayOnlineMediaTask.this.f3321b.post(new Runnable() { // from class: com.sds.android.ttpod.adapter.e.d.1.1
+                PlayOnlineMediaTask.this.view.post(new Runnable() { // from class: com.sds.android.ttpod.adapter.e.d.1.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        PlayOnlineMediaTask.this.m7498a(PlayOnlineMediaTask.this.f3321b, post, PlayOnlineMediaTask.this.f3322c, PlayOnlineMediaTask.this.f3323d);
+                        PlayOnlineMediaTask.this.handleView(PlayOnlineMediaTask.this.view, post, PlayOnlineMediaTask.this.baseListAdapter, PlayOnlineMediaTask.this.onlinePlayStatus);
                     }
                 });
                 return OnlineMediaItemAPI.getDownloadSongs(list).execute();
@@ -69,33 +69,33 @@ public class PlayOnlineMediaTask {
             /* renamed from: a */
             public void postExecute(OnlineMediaItemsResult onlineMediaItemsResult) {
                 ArrayList<OnlineMediaItem> dataList = onlineMediaItemsResult.getDataList();
-                PlayOnlineMediaTask.this.f3320a.clear();
+                PlayOnlineMediaTask.this.mediaItemList.clear();
                 Iterator<OnlineMediaItem> it = dataList.iterator();
                 while (it.hasNext()) {
-                    PlayOnlineMediaTask.this.f3320a.add(MediaItemUtils.fromOnlineMediaItem(it.next()));
+                    PlayOnlineMediaTask.this.mediaItemList.add(MediaItemUtils.fromOnlineMediaItem(it.next()));
                 }
-                PlayOnlineMediaTask.this.m7493b(post);
+                PlayOnlineMediaTask.this.handlePost(post);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m7493b(Post post) {
-        if (!this.f3320a.isEmpty()) {
-            OnlineMediaUtils.playOnlineMediaList(Cache.getInstance().getCurrentPlayMediaItem().getSongID().longValue(), this.f3320a, OnlinePlayingGroupUtils.m6916a(post));
+    public void handlePost(Post post) {
+        if (!this.mediaItemList.isEmpty()) {
+            OnlineMediaUtils.playOnlineMediaList(Cache.getInstance().getCurrentPlayMediaItem().getSongID().longValue(), this.mediaItemList, OnlinePlayingGroupUtils.buildText5(post));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7498a(View view, Post post, BaseListAdapter baseListAdapter, OnlinePlayStatus onlinePlayStatus) {
+    public void handleView(View view, Post post, BaseListAdapter baseListAdapter, OnlinePlayStatus onlinePlayStatus) {
         boolean z = false;
-        if (m7491c(post)) {
+        if (checkCondition(post)) {
             if (onlinePlayStatus == OnlinePlayStatus.LOADING) {
                 view.setEnabled(false);
                 view.setSelected(true);
-                view.startAnimation(AnimationUtils.loadAnimation(this.f3324e, R.anim.unlimited_rotate));
+                view.startAnimation(AnimationUtils.loadAnimation(this.context, R.anim.unlimited_rotate));
                 return;
             }
             view.setEnabled(true);
@@ -112,7 +112,7 @@ public class PlayOnlineMediaTask {
     }
 
     /* renamed from: c */
-    private boolean m7491c(Post post) {
-        return OnlinePlayingGroupUtils.m6910a(OnlinePlayingGroupUtils.m6916a(post), post);
+    private boolean checkCondition(Post post) {
+        return OnlinePlayingGroupUtils.checkCondition2(OnlinePlayingGroupUtils.buildText5(post), post);
     }
 }

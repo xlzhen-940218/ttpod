@@ -42,7 +42,7 @@ public class AppWidgetGoLayout4x1 extends GoWidgetFrame implements View.OnLongCl
     private ImageView mImageViewAlbumCover;
     private Preferences.OnPreferenceChangeListener mOnPreferencesChangeListener;
     private ProgressBar mProgressBar;
-    private C1099a mRefreshWidgetMonitor;
+    private EventBroadcastReceiver mRefreshWidgetMonitor;
     private Runnable mRunnable;
     private int mSongDuration;
     private Support mSupport;
@@ -181,7 +181,7 @@ public class AppWidgetGoLayout4x1 extends GoWidgetFrame implements View.OnLongCl
     }
 
     private void loadMonitor() {
-        this.mRefreshWidgetMonitor = new C1099a();
+        this.mRefreshWidgetMonitor = new EventBroadcastReceiver();
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction(Action.EXIT);
         intentFilter.addAction(Action.LAUNCHER);
@@ -238,8 +238,8 @@ public class AppWidgetGoLayout4x1 extends GoWidgetFrame implements View.OnLongCl
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.appwidget.AppWidgetGoLayout4x1$a */
     /* loaded from: classes.dex */
-    public class C1099a extends BroadcastReceiver {
-        private C1099a() {
+    public class EventBroadcastReceiver extends BroadcastReceiver {
+        private EventBroadcastReceiver() {
         }
 
         @Override // android.content.BroadcastReceiver

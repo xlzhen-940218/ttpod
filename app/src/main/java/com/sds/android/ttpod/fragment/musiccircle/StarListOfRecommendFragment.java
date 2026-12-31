@@ -15,18 +15,18 @@ public class StarListOfRecommendFragment extends StarListOfRankFragment {
 
     @Override // com.sds.android.ttpod.fragment.musiccircle.StarListOfRankFragment, com.sds.android.ttpod.fragment.musiccircle.StarListFragment, com.sds.android.ttpod.adapter.p073e.UserListAdapter.InterfaceC0997a
     public void onFollow(long j) {
-        MusicCircleStatistic.m7981b(1);
+        MusicCircleStatistic.updateContent9(1);
     }
 
     @Override // com.sds.android.ttpod.fragment.musiccircle.StarListOfRankFragment, com.sds.android.ttpod.fragment.musiccircle.StarListFragment, com.sds.android.ttpod.adapter.p073e.UserListAdapter.InterfaceC0997a
     public void onUnFollow(long j) {
-        MusicCircleStatistic.m7981b(2);
+        MusicCircleStatistic.updateContent9(2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.musiccircle.StarListOfRankFragment, com.sds.android.ttpod.fragment.musiccircle.UserListFragment
     public void onItemClickEvent(AdapterView<?> adapterView, View view, int i, long j) {
-        MusicCircleStatistic.m7957r();
+        MusicCircleStatistic.performAction4();
         //OnlineMediaStatistic.m5045a("music-circle");
     }
 

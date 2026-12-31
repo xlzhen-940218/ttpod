@@ -16,50 +16,50 @@ import com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout;
 public class AbsolutePlayerViewController extends BasePlayerViewController {
 
     /* renamed from: a */
-    private ViewGroup f4177a;
+    private ViewGroup viewGroup;
 
     public AbsolutePlayerViewController(Context context, SkinCache skinCache, SComponentView sComponentView) {
         super(context, null);
-        m6561a(context, skinCache, sComponentView);
+        handleContext2(context, skinCache, sComponentView);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.BasePlayerViewController
     /* renamed from: a */
     public View getMultiScreenLayout() {
-        return this.f4177a;
+        return this.viewGroup;
     }
 
     /* renamed from: a */
-    private void m6561a(Context context, SkinCache skinCache, SComponentView sComponentView) {
+    private void handleContext2(Context context, SkinCache skinCache, SComponentView sComponentView) {
         if (skinCache == null) {
             throw new IllegalArgumentException("illegal SkinCache");
         }
         skinCache.isValidSkin();
         if (sComponentView != null) {
             SkinAbsoluteLayout skinAbsoluteLayout = (SkinAbsoluteLayout) sComponentView.buildView(context, skinCache);
-            m6552c(sComponentView.getFullScreen());
+            setIsEnabled2(sComponentView.getFullScreen());
             for (int childCount = skinAbsoluteLayout.getChildCount() - 1; childCount >= 0; childCount--) {
-                m6529c(skinAbsoluteLayout.getChildAt(childCount));
+                handleView4(skinAbsoluteLayout.getChildAt(childCount));
             }
             SEvent[] m3805d = sComponentView.getSEvents();
             if (m3805d != null) {
                 EventHandler eventHandler = new EventHandler(Looper.myLooper());
                 for (SEvent sEvent : m3805d) {
-                    m6517a(sEvent.getTriggers(), eventHandler.m6562a(sEvent));
+                    handleStringArray(sEvent.getTriggers(), eventHandler.getEventExecutor(sEvent));
                 }
             }
-            m6560a((ViewGroup) skinAbsoluteLayout, false);
+            handleViewGroup((ViewGroup) skinAbsoluteLayout, false);
         }
         skinCache.handleClose();
     }
 
     /* renamed from: a */
-    private void m6560a(ViewGroup viewGroup, boolean z) {
+    private void handleViewGroup(ViewGroup viewGroup, boolean z) {
         if (viewGroup != null) {
-            if (viewGroup != this.f4177a || z) {
-                this.f4177a = viewGroup;
-                m6545H();
-                mo6403b_();
+            if (viewGroup != this.viewGroup || z) {
+                this.viewGroup = viewGroup;
+                performAction8();
+                performAction13();
             }
         }
     }

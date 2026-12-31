@@ -17,15 +17,15 @@ import com.sds.android.ttpod.framework.storage.environment.Preferences;
 public class DesktopLyricSettingActivity extends SlidingClosableActivity {
     private static final int ID_DESKTOP_LYRIC = 0;
     private static final int ID_LYRIC_LOCKED = 1;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.DesktopLyricSettingActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.DesktopLyricSettingActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
             boolean z = false;
             if (actionItem instanceof Checkable) {
                 z = ((Checkable) actionItem).isChecked();
             }
-            switch (actionItem.m7005e()) {
+            switch (actionItem.getStateValue()) {
                 case 0:
                     Preferences.setShowDesktopLyricEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_DESTOP_LYRIC, z);
@@ -46,16 +46,16 @@ public class DesktopLyricSettingActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setPage(SPage.PAGE_DESKTOP_LYRIC);
         setContentView(R.layout.activity_setting_desktop_lyric);
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         LinearLayout linearLayout = (LinearLayout) findViewById(R.id.setting_card_container);
-        linearLayout.addView(buildDesktopLyricSettingCard().m6992e());
+        linearLayout.addView(buildDesktopLyricSettingCard().getViewValue());
         linearLayout.addView(buildDescriptionView(R.string.ask_why_no_desktop_lyric, R.string.answer_why_no_desktop_lyric));
         linearLayout.addView(buildDescriptionView(R.string.ask_what_is_lock_desktop_lyric, R.string.answer_what_is_lock_desktop_lyric));
     }
 
     private SettingCard buildDesktopLyricSettingCard() {
         SettingCard settingCard = new SettingCard(this, new SettingItem[]{new CheckableSettingItem(0, 0, R.string.show_desktop_lyric, 0, 0, Preferences.isShowDesktopLyricEnabled()), new CheckableSettingItem(1, 0, R.string.minilyric_lock_desktop_lyric, 0, 0, Preferences.isMiniLyricLockedEnabled())}, R.string.setting_desktop_lyric, this.mOnItemClickListener);
-        settingCard.m6995a(false);
+        settingCard.updateContent(false);
         return settingCard;
     }
 

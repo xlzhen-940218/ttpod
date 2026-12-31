@@ -16,36 +16,36 @@ import org.xmlpull.v1.XmlSerializer;
 public final class RegisterData {
 
     /* renamed from: c */
-    private static RegisterData f4305c;
+    private static RegisterData registerData;
 
     /* renamed from: d */
-    private static String f4306d = "user_data";
+    private static String text = "user_data";
 
     /* renamed from: e */
-    private static String f4307e;
+    private static String text2;
 
     /* renamed from: a */
-    private HashMap<String, String> f4308a = new HashMap<>();
+    private HashMap<String, String> stringMap = new HashMap<>();
 
     /* renamed from: b */
-    private Vector<String> f4309b = new Vector<>();
+    private Vector<String> vector = new Vector<>();
 
     private RegisterData(String str) {
-        m6392b(str);
+        updateContent2(str);
     }
 
     /* renamed from: a */
-    public static RegisterData m6396a(String str) {
-        f4307e = str;
-        if (f4305c == null) {
-            f4305c = new RegisterData(str);
+    public static RegisterData getRegisterData(String str) {
+        text2 = str;
+        if (registerData == null) {
+            registerData = new RegisterData(str);
         }
-        return f4305c;
+        return registerData;
     }
 
     /* renamed from: b */
-    private void m6392b(String str) {
-        f4307e = str;
+    private void updateContent2(String str) {
+        text2 = str;
         XmlPullParser newPullParser = Xml.newPullParser();
         try {
             FileInputStream fileInputStream = new FileInputStream(new File(str));
@@ -55,8 +55,8 @@ public final class RegisterData {
                     switch (eventType) {
                         case 2:
                             String name = newPullParser.getName();
-                            if (!name.equals(f4306d) && !name.equals("")) {
-                                m6391b(name, newPullParser.nextText());
+                            if (!name.equals(text) && !name.equals("")) {
+                                updateContent(name, newPullParser.nextText());
                                 break;
                             }
                             break;
@@ -72,12 +72,12 @@ public final class RegisterData {
     }
 
     /* renamed from: a */
-    public void m6397a() {
+    public void performAction() {
         FileOutputStream fileOutputStream;
-        FileUtils.createFolder(FileUtils.getParentPath(f4307e));
+        FileUtils.createFolder(FileUtils.getParentPath(text2));
         XmlSerializer newSerializer = Xml.newSerializer();
         try {
-            fileOutputStream = new FileOutputStream(new File(f4307e));
+            fileOutputStream = new FileOutputStream(new File(text2));
         } catch (FileNotFoundException e) {
             e.printStackTrace();
             fileOutputStream = null;
@@ -86,9 +86,9 @@ public final class RegisterData {
             newSerializer.setOutput(fileOutputStream, "UTF-8");
             newSerializer.startDocument(null, true);
             newSerializer.setFeature("http://xmlpull.org/v1/doc/features.html#indent-output", true);
-            newSerializer.startTag(null, f4306d);
-            m6394a(newSerializer);
-            newSerializer.endTag(null, f4306d);
+            newSerializer.startTag(null, text);
+            handleXmlSerializer2(newSerializer);
+            newSerializer.endTag(null, text);
             newSerializer.endDocument();
             newSerializer.flush();
             fileOutputStream.close();
@@ -98,7 +98,7 @@ public final class RegisterData {
     }
 
     /* renamed from: a */
-    private void m6393a(XmlSerializer xmlSerializer, String str, String str2) {
+    private void handleXmlSerializer(XmlSerializer xmlSerializer, String str, String str2) {
         try {
             xmlSerializer.startTag(null, str);
             xmlSerializer.text(str2);
@@ -109,23 +109,23 @@ public final class RegisterData {
     }
 
     /* renamed from: a */
-    private void m6394a(XmlSerializer xmlSerializer) {
-        for (int size = this.f4309b.size() - 1; size >= 0; size--) {
-            String str = this.f4309b.get(size);
-            m6393a(xmlSerializer, str, this.f4308a.get(str));
+    private void handleXmlSerializer2(XmlSerializer xmlSerializer) {
+        for (int size = this.vector.size() - 1; size >= 0; size--) {
+            String str = this.vector.get(size);
+            handleXmlSerializer(xmlSerializer, str, this.stringMap.get(str));
         }
     }
 
     /* renamed from: a */
-    public String m6395a(String str, String str2) {
-        return this.f4308a.get(str) == null ? str2 : this.f4308a.get(str);
+    public String buildText(String str, String str2) {
+        return this.stringMap.get(str) == null ? str2 : this.stringMap.get(str);
     }
 
     /* renamed from: b */
-    public void m6391b(String str, String str2) {
-        this.f4308a.put(str, str2);
-        if (!this.f4309b.contains(str)) {
-            this.f4309b.add(str);
+    public void updateContent(String str, String str2) {
+        this.stringMap.put(str, str2);
+        if (!this.vector.contains(str)) {
+            this.vector.add(str);
         }
     }
 }

@@ -8,12 +8,12 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class KtvApi {
     /* renamed from: a */
-    public static Request<KtvResult> m8124a(String str) {
+    public static Request<KtvResult> getRequest2(String str) {
         return new GetMethodRequest(KtvResult.class, str, null);
     }
 
     /* renamed from: a */
-    public static Request<KtvResult> m8123a(String str, Map<String, Object> map) {
+    public static Request<KtvResult> getRequest(String str, Map<String, Object> map) {
         return new GetMethodRequest(KtvResult.class, str, "bind").putParams(map);
     }
 }

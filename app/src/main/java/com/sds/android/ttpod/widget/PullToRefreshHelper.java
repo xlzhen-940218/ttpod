@@ -14,39 +14,39 @@ import android.widget.Scroller;
 public class PullToRefreshHelper {
 
     /* renamed from: a */
-    private int f8341a;
+    private int stateValue25;
 
     /* renamed from: b */
-    private float f8342b;
+    private float ratio18;
 
     /* renamed from: c */
-    private Scroller f8343c;
+    private Scroller scroller2;
 
     /* renamed from: d */
-    private int f8344d;
+    private int height3;
 
     /* renamed from: e */
-    private Runnable f8345e;
+    private Runnable runnable;
 
     /* renamed from: f */
-    private boolean f8346f;
+    private boolean isEnabled37;
 
     /* renamed from: g */
-    private View f8347g;
+    private View view5;
 
     /* renamed from: h */
-    private InterfaceC2285b f8348h;
+    private ActionCallback27 actionCallback27;
 
     /* renamed from: i */
-    private InterfaceC2284a f8349i;
+    private ActionCallback26 actionCallback26;
 
     /* renamed from: j */
-    private int f8350j = 0;
+    private int stateValue26 = 0;
 
     /* compiled from: PullToRefreshHelper.java */
     /* renamed from: com.sds.android.ttpod.widget.f$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2284a {
+    public interface ActionCallback26 {
         void onPullStateChanged(View view, int i);
 
         void onPullToRefresh(View view);
@@ -55,125 +55,125 @@ public class PullToRefreshHelper {
     /* compiled from: PullToRefreshHelper.java */
     /* renamed from: com.sds.android.ttpod.widget.f$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2285b {
+    public interface ActionCallback27 {
         /* renamed from: a */
-        boolean mo1247a();
+        boolean checkCondition20();
 
         View getActionView();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public PullToRefreshHelper(View view, InterfaceC2285b interfaceC2285b) {
+    public PullToRefreshHelper(View view, ActionCallback27 interfaceC2285b) {
         Context context = view.getContext();
-        this.f8347g = view;
-        this.f8343c = new Scroller(context, new AccelerateDecelerateInterpolator());
-        this.f8348h = interfaceC2285b;
+        this.view5 = view;
+        this.scroller2 = new Scroller(context, new AccelerateDecelerateInterpolator());
+        this.actionCallback27 = interfaceC2285b;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m1254a(InterfaceC2284a interfaceC2284a) {
-        this.f8349i = interfaceC2284a;
+    public void setActionCallback26(ActionCallback26 interfaceC2284a) {
+        this.actionCallback26 = interfaceC2284a;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m1256a(int i) {
-        this.f8341a = i;
+    public void setStateValue25(int i) {
+        this.stateValue25 = i;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public boolean m1255a(MotionEvent motionEvent) {
+    public boolean checkCondition14(MotionEvent motionEvent) {
         View actionView;
-        if ((motionEvent.getAction() & 255) == 0 && (actionView = this.f8348h.getActionView()) != null) {
-            this.f8346f = false;
-            this.f8342b = motionEvent.getY();
-            if (!this.f8343c.isFinished()) {
-                this.f8343c.abortAnimation();
+        if ((motionEvent.getAction() & 255) == 0 && (actionView = this.actionCallback27.getActionView()) != null) {
+            this.isEnabled37 = false;
+            this.ratio18 = motionEvent.getY();
+            if (!this.scroller2.isFinished()) {
+                this.scroller2.abortAnimation();
                 return true;
             }
             ViewGroup.LayoutParams layoutParams = actionView.getLayoutParams();
-            this.f8344d = layoutParams == null ? actionView.getHeight() : layoutParams.height;
+            this.height3 = layoutParams == null ? actionView.getHeight() : layoutParams.height;
         }
         return false;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m1250b(int i) {
-        this.f8350j = i;
-        if (this.f8349i != null) {
-            this.f8349i.onPullStateChanged(this.f8347g, this.f8350j);
+    public void updateContent27(int i) {
+        this.stateValue26 = i;
+        if (this.actionCallback26 != null) {
+            this.actionCallback26.onPullStateChanged(this.view5, this.stateValue26);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public boolean m1249b(MotionEvent motionEvent) {
+    public boolean checkCondition13(MotionEvent motionEvent) {
         final ViewGroup.LayoutParams layoutParams;
-        final View actionView = this.f8348h.getActionView();
+        final View actionView = this.actionCallback27.getActionView();
         if (actionView == null || (layoutParams = actionView.getLayoutParams()) == null) {
             return false;
         }
         switch (motionEvent.getAction() & 255) {
             case 1:
             case 3:
-                if (layoutParams.height != this.f8344d) {
-                    if (this.f8350j == 2 && this.f8349i != null) {
-                        this.f8349i.onPullToRefresh(this.f8347g);
+                if (layoutParams.height != this.height3) {
+                    if (this.stateValue26 == 2 && this.actionCallback26 != null) {
+                        this.actionCallback26.onPullToRefresh(this.view5);
                     }
-                    this.f8343c.startScroll(0, layoutParams.height, 0, this.f8344d - layoutParams.height);
-                    if (this.f8345e != null) {
-                        this.f8347g.removeCallbacks(this.f8345e);
-                        this.f8345e = null;
+                    this.scroller2.startScroll(0, layoutParams.height, 0, this.height3 - layoutParams.height);
+                    if (this.runnable != null) {
+                        this.view5.removeCallbacks(this.runnable);
+                        this.runnable = null;
                     }
-                    this.f8345e = new Runnable() { // from class: com.sds.android.ttpod.widget.f.1
+                    this.runnable = new Runnable() { // from class: com.sds.android.ttpod.widget.f.1
                         @Override // java.lang.Runnable
                         public void run() {
-                            if (PullToRefreshHelper.this.f8343c.isFinished()) {
-                                PullToRefreshHelper.this.f8345e = null;
-                                PullToRefreshHelper.this.m1250b(0);
+                            if (PullToRefreshHelper.this.scroller2.isFinished()) {
+                                PullToRefreshHelper.this.runnable = null;
+                                PullToRefreshHelper.this.updateContent27(0);
                                 return;
                             }
-                            if (PullToRefreshHelper.this.f8343c.computeScrollOffset()) {
-                                layoutParams.height = PullToRefreshHelper.this.f8343c.getCurrY();
+                            if (PullToRefreshHelper.this.scroller2.computeScrollOffset()) {
+                                layoutParams.height = PullToRefreshHelper.this.scroller2.getCurrY();
                                 actionView.requestLayout();
                             }
-                            ViewCompat.postOnAnimation(PullToRefreshHelper.this.f8347g, this);
+                            ViewCompat.postOnAnimation(PullToRefreshHelper.this.view5, this);
                         }
                     };
-                    ViewCompat.postOnAnimation(this.f8347g, this.f8345e);
+                    ViewCompat.postOnAnimation(this.view5, this.runnable);
                     return true;
-                } else if (this.f8350j != 0) {
-                    m1250b(0);
+                } else if (this.stateValue26 != 0) {
+                    updateContent27(0);
                     return false;
                 } else {
                     return false;
                 }
             case 2:
-                float y = motionEvent.getY() - this.f8342b;
-                this.f8342b = motionEvent.getY();
+                float y = motionEvent.getY() - this.ratio18;
+                this.ratio18 = motionEvent.getY();
                 int i = layoutParams.height;
-                if (i > this.f8344d || this.f8348h.mo1247a()) {
-                    float max = Math.max(this.f8344d, Math.min(y + i, this.f8341a));
+                if (i > this.height3 || this.actionCallback27.checkCondition20()) {
+                    float max = Math.max(this.height3, Math.min(y + i, this.stateValue25));
                     if (max != i) {
                         layoutParams.height = (int) max;
                         actionView.requestLayout();
                     }
-                    if (!this.f8346f) {
-                        if (max != this.f8344d) {
+                    if (!this.isEnabled37) {
+                        if (max != this.height3) {
                             motionEvent.setAction((motionEvent.getAction() & MotionEventCompat.ACTION_POINTER_INDEX_MASK) | 3);
-                            this.f8346f = true;
-                            m1250b(1);
+                            this.isEnabled37 = true;
+                            updateContent27(1);
                             return false;
                         }
                         return false;
                     }
-                    if (max == this.f8341a && this.f8350j != 2) {
-                        m1250b(2);
-                    } else if (max == this.f8344d && this.f8350j != 3) {
-                        m1250b(3);
+                    if (max == this.stateValue25 && this.stateValue26 != 2) {
+                        updateContent27(2);
+                    } else if (max == this.height3 && this.stateValue26 != 3) {
+                        updateContent27(3);
                     }
                     return true;
                 }
@@ -183,7 +183,7 @@ public class PullToRefreshHelper {
                 return false;
             case 5:
             case 6:
-                return layoutParams.height != this.f8344d || this.f8346f;
+                return layoutParams.height != this.height3 || this.isEnabled37;
         }
     }
 }

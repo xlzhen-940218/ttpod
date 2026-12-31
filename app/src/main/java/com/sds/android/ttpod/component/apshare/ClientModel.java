@@ -24,30 +24,30 @@ public class ClientModel implements Parcelable {
     @SerializedName(value = "ip")
 
     /* renamed from: a */
-    private String f3703a;
+    private String text;
     @SerializedName(value = "name")
 
     /* renamed from: b */
-    private String f3704b;
+    private String text2;
 
     public ClientModel(String str, String str2) {
-        this.f3703a = str;
-        this.f3704b = str2;
+        this.text = str;
+        this.text2 = str2;
     }
 
     public ClientModel(Parcel parcel) {
-        this.f3703a = parcel.readString();
-        this.f3704b = parcel.readString();
+        this.text = parcel.readString();
+        this.text2 = parcel.readString();
     }
 
     /* renamed from: a */
-    public String m7126a() {
-        return this.f3703a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public String m7125b() {
-        return this.f3704b;
+    public String getText2() {
+        return this.text2;
     }
 
     @Override // android.os.Parcelable
@@ -57,22 +57,22 @@ public class ClientModel implements Parcelable {
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.f3703a);
-        parcel.writeString(this.f3704b);
+        parcel.writeString(this.text);
+        parcel.writeString(this.text2);
     }
 
     public String toString() {
-        return "name: " + this.f3704b + ", ip: " + this.f3703a;
+        return "name: " + this.text2 + ", ip: " + this.text;
     }
 
     public boolean equals(Object obj) {
         if (!(obj instanceof ClientModel)) {
             return false;
         }
-        return ((ClientModel) obj).m7126a().equals(this.f3703a);
+        return ((ClientModel) obj).getTextValue().equals(this.text);
     }
 
     public int hashCode() {
-        return this.f3703a.hashCode();
+        return this.text.hashCode();
     }
 }

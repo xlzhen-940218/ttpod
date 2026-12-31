@@ -65,14 +65,14 @@ public class PersonalListenControlFragment extends BaseFragment {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.fragment.PersonalListenControlFragment.1
                 @Override // java.lang.Runnable
                 public void run() {
-                    List<SondContentInfo> m7316a = UserSelectListenQuery.m7316a();
+                    List<SondContentInfo> getSondContentInfoList = UserSelectListenQuery.getSondContentInfoList();
                     if (PersonalListenControlFragment.this.isViewAccessAble()) {
-                        for (SondContentInfo sondContentInfo : m7316a) {
+                        for (SondContentInfo sondContentInfo : getSondContentInfoList) {
                             HashMap hashMap = new HashMap();
-                            hashMap.put("resource_name", sondContentInfo.m7342a());
-                            hashMap.put("resource_songer", sondContentInfo.m7341b());
-                            hashMap.put("cailing_id", sondContentInfo.m7340c());
-                            hashMap.put("time_out", sondContentInfo.m7337f());
+                            hashMap.put("resource_name", sondContentInfo.getTextValue());
+                            hashMap.put("resource_songer", sondContentInfo.getText2());
+                            hashMap.put("cailing_id", sondContentInfo.getText3());
+                            hashMap.put("time_out", sondContentInfo.getText6());
                             PersonalListenControlFragment.this.mItemInfoListTemp.add(hashMap);
                         }
                         if (PersonalListenControlFragment.this.mHandler != null) {

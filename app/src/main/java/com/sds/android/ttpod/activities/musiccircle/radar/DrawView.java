@@ -14,99 +14,99 @@ import java.util.TimerTask;
 public class DrawView extends View {
 
     /* renamed from: a */
-    private final int f2849a;
+    private final int stateValue;
 
     /* renamed from: b */
-    private Paint f2850b;
+    private Paint paint;
 
     /* renamed from: c */
-    private InterfaceC0830a f2851c;
+    private ActionCallback actionCallback;
 
     /* renamed from: d */
-    private float f2852d;
+    private float ratio;
 
     /* renamed from: e */
-    private float f2853e;
+    private float ratio2;
 
     /* renamed from: f */
-    private float f2854f;
+    private float ratio3;
 
     /* renamed from: g */
-    private float f2855g;
+    private float ratio4;
 
     /* renamed from: h */
-    private float f2856h;
+    private float ratio5;
 
     /* renamed from: i */
-    private float f2857i;
+    private float ratio6;
 
     /* renamed from: j */
-    private Timer f2858j;
+    private Timer timer;
 
     /* renamed from: k */
-    private Handler f2859k;
+    private Handler handler;
 
     /* compiled from: DrawView.java */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.radar.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0830a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo7850a(int i, int i2, int i3);
+        void updateContent3(int i, int i2, int i3);
     }
 
     /* renamed from: a */
-    static /* synthetic */ float m7913a(DrawView drawView, double d) {
-        float f = (float) (drawView.f2856h - d);
-        drawView.f2856h = f;
+    static /* synthetic */ float computeValue4(DrawView drawView, double d) {
+        float f = (float) (drawView.ratio5 - d);
+        drawView.ratio5 = f;
         return f;
     }
 
     /* renamed from: b */
-    static /* synthetic */ float m7911b(DrawView drawView, double d) {
-        float f = (float) (drawView.f2856h + d);
-        drawView.f2856h = f;
+    static /* synthetic */ float computeValue3(DrawView drawView, double d) {
+        float f = (float) (drawView.ratio5 + d);
+        drawView.ratio5 = f;
         return f;
     }
 
     /* renamed from: c */
-    static /* synthetic */ float m7909c(DrawView drawView, double d) {
-        float f = (float) (drawView.f2857i - d);
-        drawView.f2857i = f;
+    static /* synthetic */ float computeValue2(DrawView drawView, double d) {
+        float f = (float) (drawView.ratio6 - d);
+        drawView.ratio6 = f;
         return f;
     }
 
     /* renamed from: d */
-    static /* synthetic */ float m7907d(DrawView drawView, double d) {
-        float f = (float) (drawView.f2857i + d);
-        drawView.f2857i = f;
+    static /* synthetic */ float computeValue(DrawView drawView, double d) {
+        float f = (float) (drawView.ratio6 + d);
+        drawView.ratio6 = f;
         return f;
     }
 
-    public DrawView(Context context, int i, InterfaceC0830a interfaceC0830a) {
+    public DrawView(Context context, int i, ActionCallback interfaceC0830a) {
         super(context);
-        this.f2850b = new Paint();
-        this.f2850b.setAntiAlias(true);
-        this.f2850b.setColor(-1);
-        this.f2850b.setStrokeWidth(3.0f);
-        this.f2858j = new Timer();
-        this.f2859k = new Handler() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.a.1
+        this.paint = new Paint();
+        this.paint.setAntiAlias(true);
+        this.paint.setColor(-1);
+        this.paint.setStrokeWidth(3.0f);
+        this.timer = new Timer();
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.a.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
                     case 1:
-                        if (DrawView.this.f2852d - DrawView.this.f2853e > 1.0E-5d) {
-                            if (Math.abs(DrawView.this.f2856h - DrawView.this.f2853e) > 2.5d) {
-                                DrawView.m7913a(DrawView.this, 1.0d);
+                        if (DrawView.this.ratio - DrawView.this.ratio2 > 1.0E-5d) {
+                            if (Math.abs(DrawView.this.ratio5 - DrawView.this.ratio2) > 2.5d) {
+                                DrawView.computeValue4(DrawView.this, 1.0d);
                             }
-                        } else if (Math.abs(DrawView.this.f2856h - DrawView.this.f2853e) > 2.5d) {
-                            DrawView.m7911b(DrawView.this, 1.0d);
+                        } else if (Math.abs(DrawView.this.ratio5 - DrawView.this.ratio2) > 2.5d) {
+                            DrawView.computeValue3(DrawView.this, 1.0d);
                         }
-                        if (DrawView.this.f2854f - DrawView.this.f2855g > 1.0E-5d) {
-                            if (Math.abs(DrawView.this.f2857i - DrawView.this.f2855g) > 2.5d) {
-                                DrawView.m7909c(DrawView.this, 1.0d);
+                        if (DrawView.this.ratio3 - DrawView.this.ratio4 > 1.0E-5d) {
+                            if (Math.abs(DrawView.this.ratio6 - DrawView.this.ratio4) > 2.5d) {
+                                DrawView.computeValue2(DrawView.this, 1.0d);
                             }
-                        } else if (Math.abs(DrawView.this.f2857i - DrawView.this.f2855g) > 2.5d) {
-                            DrawView.m7907d(DrawView.this, 1.0d);
+                        } else if (Math.abs(DrawView.this.ratio6 - DrawView.this.ratio4) > 2.5d) {
+                            DrawView.computeValue(DrawView.this, 1.0d);
                         }
                         DrawView.this.invalidate();
                         return;
@@ -115,28 +115,28 @@ public class DrawView extends View {
                 }
             }
         };
-        this.f2851c = interfaceC0830a;
-        this.f2849a = i;
+        this.actionCallback = interfaceC0830a;
+        this.stateValue = i;
     }
 
     /* renamed from: a */
-    public void m7916a() {
-        this.f2858j.cancel();
-        this.f2859k.removeMessages(1);
+    public void performAction() {
+        this.timer.cancel();
+        this.handler.removeMessages(1);
     }
 
     /* renamed from: a */
-    public void m7915a(float f, float f2, float f3, float f4) {
-        this.f2852d = f;
-        this.f2853e = f2;
-        this.f2854f = f3;
-        this.f2855g = f4;
-        this.f2856h = this.f2852d;
-        this.f2857i = this.f2854f;
-        this.f2858j.schedule(new TimerTask() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.a.2
+    public void handleRatio(float f, float f2, float f3, float f4) {
+        this.ratio = f;
+        this.ratio2 = f2;
+        this.ratio3 = f3;
+        this.ratio4 = f4;
+        this.ratio5 = this.ratio;
+        this.ratio6 = this.ratio3;
+        this.timer.schedule(new TimerTask() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.a.2
             @Override // java.util.TimerTask, java.lang.Runnable
             public void run() {
-                DrawView.this.f2859k.sendMessage(DrawView.this.f2859k.obtainMessage(1));
+                DrawView.this.handler.sendMessage(DrawView.this.handler.obtainMessage(1));
             }
         }, 0L, 5L);
     }
@@ -144,12 +144,12 @@ public class DrawView extends View {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        Paint paint = this.f2850b;
-        canvas.drawLine(this.f2852d, this.f2854f, this.f2856h, this.f2857i, paint);
-        if (Math.abs(this.f2857i - this.f2855g) < 2.5d && Math.abs(this.f2856h - this.f2853e) < 2.5d) {
-            canvas.drawCircle(this.f2856h, this.f2857i, 3.0f, paint);
-            this.f2858j.cancel();
-            this.f2851c.mo7850a(this.f2849a, (int) this.f2856h, (int) this.f2857i);
+        Paint paint = this.paint;
+        canvas.drawLine(this.ratio, this.ratio3, this.ratio5, this.ratio6, paint);
+        if (Math.abs(this.ratio6 - this.ratio4) < 2.5d && Math.abs(this.ratio5 - this.ratio2) < 2.5d) {
+            canvas.drawCircle(this.ratio5, this.ratio6, 3.0f, paint);
+            this.timer.cancel();
+            this.actionCallback.updateContent3(this.stateValue, (int) this.ratio5, (int) this.ratio6);
         }
     }
 }

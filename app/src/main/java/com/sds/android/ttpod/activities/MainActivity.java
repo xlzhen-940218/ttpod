@@ -65,7 +65,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class MainActivity extends ThemeActivity implements GlobalMenuDialog.InterfaceC1152b, OnClosePlayerPanelRequestListener, MainFragment.InterfaceC1462a, ThemeManager.OnThemeLoadedListener {
+public class MainActivity extends ThemeActivity implements GlobalMenuDialog.ActionCallback, OnClosePlayerPanelRequestListener, MainFragment.ActionCallback36, ThemeManager.OnThemeLoadedListener {
     private static final String LOG_TAG = "MainActivity";
     private static final long READY_BACKGROUND_TIMEOUT = 3500;
     private static final int TIME_DELAY_MILLISECOND = 30000;
@@ -84,7 +84,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
 
     public static void handleAccessTokenInvalid() {
         Preferences.setUserInfo((User) null);
-        PopupsUtils.m6760a((int) R.string.please_login);
+        PopupsUtils.updateContent((int) R.string.please_login);
         BaseApplication m4635c = BaseApplication.getApplication();
         m4635c.startActivity(new Intent(m4635c, LoginActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
@@ -165,8 +165,8 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         }
         if (Action.NOTIFICATION_START_DOWNLOAD_MANAGER.equals(intent.getAction())) {
             closeLandscapeFragment();
-            if (this.mPanelPlayerLayout != null && (this.mPanelPlayerLayout.m1494h() || this.mPanelPlayerLayout.m1534a())) {
-                this.mPanelPlayerLayout.m1520a(true);
+            if (this.mPanelPlayerLayout != null && (this.mPanelPlayerLayout.checkCondition() || this.mPanelPlayerLayout.checkCondition23())) {
+                this.mPanelPlayerLayout.updateContent5(true);
             }
             BaseFragment topFragment = getTopFragment();
             int intExtra = intent.getIntExtra("fragment_page_index", 0);
@@ -194,7 +194,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
                 loadPlayerPanel();
             }
             setOpenPlayerPanelEnable(true);
-            Register.m6402a(this);
+            Register.showActionPopup(this);
             tryToShowViewPagerGuide();
             //StartupStatistic.m4924a();
         }
@@ -207,12 +207,12 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         super.onResume();
         reloadRequestedOrientation();
         checkoutVersionCompact();
-        CheckerManager.m7949a().m7941c();
+        CheckerManager.getCheckerManager().performAction4();
         if (this.mIsCheckMonthBeginPopupDialog) {
             this.mIsCheckMonthBeginPopupDialog = false;
             CommandCenter.getInstance().execute(new Command(CommandID.CHECK_BEGIN_MONTH_POPUP_DIALOG, new Object[0]));
         }
-        ThirdPartyManager.m8312c();
+        ThirdPartyManager.performAction();
         GLSurfaceView gLSurfaceView = (GLSurfaceView) findViewById(R.id.surface_view_scene);
         if (gLSurfaceView != null) {
             gLSurfaceView.onResume();
@@ -228,15 +228,15 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         if (gLSurfaceView != null) {
             gLSurfaceView.onPause();
         }
-        CheckerManager.m7949a().m7943b();
-        PopupsUtils.m6761a();
+        CheckerManager.getCheckerManager().performAction5();
+        PopupsUtils.performAction();
     }
 
     @Override
     // android.support.v4.app.FragmentActivity, android.app.Activity, android.content.ComponentCallbacks
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        if (this.mPanelPlayerLayout != null && this.mPanelPlayerLayout.m1494h() && configuration.orientation == 2) {
+        if (this.mPanelPlayerLayout != null && this.mPanelPlayerLayout.checkCondition() && configuration.orientation == 2) {
             startLandscapeFragment();
         } else {
             closeLandscapeFragment();
@@ -246,7 +246,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     /* JADX INFO: Access modifiers changed from: private */
     public void reloadRequestedOrientation() {
         super.setRequestedOrientation((Preferences.isAutoOrientateEnabled() && this.mPanelPlayerLayout != null
-                && this.mPanelPlayerLayout.m1494h()) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+                && this.mPanelPlayerLayout.checkCondition()) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
 
     private void setOpenPlayerPanelEnable(boolean z) {
@@ -254,9 +254,9 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
             if (z) {
                 Rect playerPanelAttachRawRect = this.mPlayControlBarFragment.getPlayerPanelAttachRawRect();
                 LogUtils.debug(LOG_TAG, "playerPanel rect:" + playerPanelAttachRawRect.toString());
-                this.mPanelPlayerLayout.m1530a(playerPanelAttachRawRect.left, playerPanelAttachRawRect.top, playerPanelAttachRawRect.right, playerPanelAttachRawRect.bottom);
+                this.mPanelPlayerLayout.updateContent6(playerPanelAttachRawRect.left, playerPanelAttachRawRect.top, playerPanelAttachRawRect.right, playerPanelAttachRawRect.bottom);
             } else {
-                this.mPanelPlayerLayout.m1530a(0, 0, 0, 0);
+                this.mPanelPlayerLayout.updateContent6(0, 0, 0, 0);
             }
             this.mPanelPlayerLayout.setEnableMarginOpen(z);
         }
@@ -264,13 +264,13 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
 
     public void updateMediaItemStarted(MediaItem mediaItem) {
         if (status() == 2) {
-            PopupsUtils.m6748a(this, (int) R.string.saving);
+            PopupsUtils.showActionPopup9(this, (int) R.string.saving);
         }
     }
 
     public void updateMediaItemFinished(MediaItem mediaItem) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
     }
 
@@ -278,8 +278,8 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onBackPressed() {
         if (this.mLandscapeFragment == null) {
-            if (this.mPanelPlayerLayout != null && (this.mPanelPlayerLayout.m1494h() || this.mPanelPlayerLayout.m1534a())) {
-                this.mPanelPlayerLayout.m1520a(true);
+            if (this.mPanelPlayerLayout != null && (this.mPanelPlayerLayout.checkCondition() || this.mPanelPlayerLayout.checkCondition23())) {
+                this.mPanelPlayerLayout.updateContent5(true);
             } else if (!isFragmentBackStackEmpty()) {
                 this.mLastReadyBackgroundTimeStamp = null;
                 super.onBackPressed();
@@ -289,7 +289,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
                 StartAction.setPlayActionTriggered(false);
             } else if (this.mLastReadyBackgroundTimeStamp == null || System.currentTimeMillis() - this.mLastReadyBackgroundTimeStamp.longValue() > READY_BACKGROUND_TIMEOUT) {
                 this.mLastReadyBackgroundTimeStamp = Long.valueOf(System.currentTimeMillis());
-                PopupsUtils.m6760a((int) R.string.ready_to_move_back);
+                PopupsUtils.updateContent((int) R.string.ready_to_move_back);
             } else if (this.mLastReadyBackgroundTimeStamp != null) {
                 moveTaskToBack(true);
                 this.mLastReadyBackgroundTimeStamp = null;
@@ -334,9 +334,9 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     @Override // com.sds.android.ttpod.activities.base.ThemeActivity
     public void toggleMenu() {
         this.mGlobalMenuDialog = new GlobalMenuDialog(this, this);
-        this.mGlobalMenuDialog.m6872c();
+        this.mGlobalMenuDialog.refreshListData();
         if (!this.mGlobalMenuDialog.isShowing() && this.mWaitDealMenuId < 0) {
-            this.mGlobalMenuDialog.m6877a(this.mPanelPlayerLayout != null && (this.mPanelPlayerLayout.m1494h() || this.mPanelPlayerLayout.m1534a()));
+            this.mGlobalMenuDialog.setIsEnabled10(this.mPanelPlayerLayout != null && (this.mPanelPlayerLayout.checkCondition() || this.mPanelPlayerLayout.checkCondition23()));
             this.mGlobalMenuDialog.show();
         }
     }
@@ -344,7 +344,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     @Override // com.sds.android.ttpod.fragment.OnClosePlayerPanelRequestListener
     public void onClosePlayerPanelRequested() {
         if (this.mPanelPlayerLayout != null) {
-            this.mPanelPlayerLayout.m1520a(true);
+            this.mPanelPlayerLayout.updateContent5(true);
         }
     }
 
@@ -374,14 +374,14 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
         this.mPanelPlayerLayout.setSlidingCloseMode(8);
         this.mPanelPlayerLayout.setInitSlidingOpenState(false);
         getSupportFragmentManager().beginTransaction().replace(this.mPanelPlayerLayout.getId(), this.mPortraitPlayerFragment).hide(this.mPortraitPlayerFragment).commitAllowingStateLoss();
-        this.mPanelPlayerLayout.setOnSlidingScrollListener(new SlidingClosableRelativeLayout.InterfaceC2239c() { // from class: com.sds.android.ttpod.activities.MainActivity.3
+        this.mPanelPlayerLayout.setOnSlidingScrollListener(new SlidingClosableRelativeLayout.ActionCallback2() { // from class: com.sds.android.ttpod.activities.MainActivity.3
             @Override // com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.InterfaceC2239c
             /* renamed from: a */
-            public void mo1481a() {
+            public void performAction63() {
                 MainActivity.this.mPortraitPlayerFragment.pauseRefresh();
                 MainActivity.this.mMainContentView.setVisibility(View.VISIBLE);
                 MainActivity.this.mPlayControlBarFragment.getView().setVisibility(View.VISIBLE);
-                if (!MainActivity.this.mPanelPlayerLayout.m1494h() && MainActivity.this.mPortraitPlayerFragment.getView() != null) {
+                if (!MainActivity.this.mPanelPlayerLayout.checkCondition() && MainActivity.this.mPortraitPlayerFragment.getView() != null) {
                     MainActivity.this.mPortraitPlayerFragment.getView().setVisibility(View.VISIBLE);
                     MainActivity.this.mPortraitPlayerFragment.onPreVisible();
                     MainActivity.this.reloadRequestedOrientation();
@@ -391,12 +391,12 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
 
             @Override // com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.InterfaceC2239c
             /* renamed from: b */
-            public void mo1480b() {
-                boolean m1494h = MainActivity.this.mPanelPlayerLayout.m1494h();
-                MainActivity.this.mPortraitPlayerFragment.getView().setVisibility(m1494h ? View.VISIBLE : View.GONE);
-                MainActivity.this.mMainContentView.setVisibility(m1494h ? View.GONE : View.VISIBLE);
-                MainActivity.this.mPlayControlBarFragment.getView().setVisibility(m1494h ? View.INVISIBLE : View.VISIBLE);
-                if (MainActivity.this.mPanelPlayerLayout.m1494h()) {
+            public void performAction62() {
+                boolean checkCondition = MainActivity.this.mPanelPlayerLayout.checkCondition();
+                MainActivity.this.mPortraitPlayerFragment.getView().setVisibility(checkCondition ? View.VISIBLE : View.GONE);
+                MainActivity.this.mMainContentView.setVisibility(checkCondition ? View.GONE : View.VISIBLE);
+                MainActivity.this.mPlayControlBarFragment.getView().setVisibility(checkCondition ? View.INVISIBLE : View.VISIBLE);
+                if (MainActivity.this.mPanelPlayerLayout.checkCondition()) {
                     MainActivity.this.mPortraitPlayerFragment.resumeRefresh();
                     //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_PLAYER.getValue(), SPage.PAGE_NONE.getValue(), SPage.PAGE_PORTRAIT_PLAYER.getValue()).post();
                     MainActivity.this.mPortraitPlayerFragment.updatePage(SPage.PAGE_PORTRAIT_PLAYER);
@@ -448,8 +448,8 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
         super.onDestroy();
-        CheckerManager.m7949a().m7938e();
-        ThirdPartyManager.m8313b();
+        CheckerManager.getCheckerManager().performAction2();
+        ThirdPartyManager.performAction2();
     }
 
     private void checkoutVersionCompact() {
@@ -476,7 +476,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
 
     public void doVersionCompactFinished() {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_PLAYING_GROUP, new Object[0]));
     }
@@ -484,14 +484,14 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     public void updateRecommendSkinListFinished(Boolean bool) {
         sHasCheckSkinListUpdate = true;
         if (bool.booleanValue()) {
-            GlobalMenuDialog.m6873b(true);
+            GlobalMenuDialog.setIsEnabled8(true);
         }
         LogUtils.debug(LOG_TAG, "updateRecommendSkinListFinished----update: " + bool);
     }
 
     public void updateRecommendBackgroundListFinished(Boolean bool) {
         if (bool.booleanValue()) {
-            GlobalMenuDialog.m6869c(true);
+            GlobalMenuDialog.setIsEnabled9(true);
         }
         LogUtils.debug(LOG_TAG, "updateRecommendBackgroundListFinished----update: " + bool);
     }
@@ -509,7 +509,7 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         if (this.mGlobalMenuDialog != null) {
-            this.mGlobalMenuDialog.m6872c();
+            this.mGlobalMenuDialog.refreshListData();
         }
         if (mainFragment != null) {
             mainFragment.onThemeLoaded();
@@ -535,19 +535,19 @@ public class MainActivity extends ThemeActivity implements GlobalMenuDialog.Inte
 
     public void updatePlayMode() {
         if (this.mGlobalMenuDialog != null) {
-            this.mGlobalMenuDialog.m6883a();
+            this.mGlobalMenuDialog.savePreferenceValue4();
         }
     }
 
     public void updateFlowStatus(Boolean bool) {
         if (this.mGlobalMenuDialog != null) {
-            this.mGlobalMenuDialog.m6879a(bool);
+            this.mGlobalMenuDialog.refreshListData2(bool);
         }
     }
 
     public void updateSleepMode() {
         if (this.mGlobalMenuDialog != null) {
-            this.mGlobalMenuDialog.m6876b();
+            this.mGlobalMenuDialog.executeIsSleepModeEnabled();
         }
     }
 

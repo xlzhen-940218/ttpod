@@ -14,7 +14,7 @@ import java.util.List;
 public class MultiChoiceListDialog extends ListDialog<CheckableActionItem> {
 
     /* renamed from: a */
-    private MultiChoicePopupsListAdapter f3971a;
+    private MultiChoicePopupsListAdapter multiChoicePopupsListAdapter;
 
     public MultiChoiceListDialog(Context context, List<CheckableActionItem> list, OnClickListener<MultiChoiceListDialog> onClickListener, OnClickListener<MultiChoiceListDialog> onClickListener2) {
         super(context, list, onClickListener, onClickListener2);
@@ -26,22 +26,22 @@ public class MultiChoiceListDialog extends ListDialog<CheckableActionItem> {
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.ListDialog
     /* renamed from: a */
-    protected PopupsListAdapter<CheckableActionItem> mo6782a(Context context, List<CheckableActionItem> list) {
-        this.f3971a = new MultiChoicePopupsListAdapter(context, list);
-        return this.f3971a;
+    protected PopupsListAdapter<CheckableActionItem> getPopupsListAdapter(Context context, List<CheckableActionItem> list) {
+        this.multiChoicePopupsListAdapter = new MultiChoicePopupsListAdapter(context, list);
+        return this.multiChoicePopupsListAdapter;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.p087d.p088a.ListDialog
     /* renamed from: a  reason: avoid collision after fix types in other method */
-    public void mo6781a(CheckableActionItem checkableActionItem, int i) {
+    public void refreshListData(CheckableActionItem checkableActionItem, int i) {
         checkableActionItem.setChecked(!checkableActionItem.isChecked());
-        this.f3971a.notifyDataSetChanged();
+        this.multiChoicePopupsListAdapter.notifyDataSetChanged();
     }
 
     /* renamed from: e */
-    public List<CheckableActionItem> m6813e() {
-        List<CheckableActionItem> b = this.f3971a.m6768b();
+    public List<CheckableActionItem> getCheckableActionItemList() {
+        List<CheckableActionItem> b = this.multiChoicePopupsListAdapter.getMList();
         ArrayList arrayList = new ArrayList();
         for (CheckableActionItem checkableActionItem : b) {
             if (checkableActionItem.isChecked()) {

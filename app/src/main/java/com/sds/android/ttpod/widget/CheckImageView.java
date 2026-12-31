@@ -66,7 +66,7 @@ public class CheckImageView extends ImageView {
     }
 
     /* renamed from: a */
-    public void m1899a(int unCheckImgResId, int checkImgResId) {
+    public void updateContent(int unCheckImgResId, int checkImgResId) {
         if (checkImgResId != 0) {
             this.checkDrawable = getContext().getResources().getDrawable(checkImgResId);
         } else {

@@ -44,36 +44,36 @@ import org.json.JSONObject;
 public class VideoPlayManager {
 
     /* renamed from: d */
-    private static JSONObject f4862d;
+    private static JSONObject jsonObject;
 
     /* renamed from: e */
-    private static WeakReference<Context> f4863e;
+    private static WeakReference<Context> contextRef;
 
     /* renamed from: f */
-    private static MediaPlayer f4864f;
+    private static MediaPlayer mediaPlayer;
 
     /* renamed from: g */
-    private static InterfaceC1344a f4865g;
+    private static ActionCallback actionCallback;
 
     /* renamed from: a */
-    private static boolean f4859a = false;
+    private static boolean isPlaying = false;
 
     /* renamed from: b */
-    private static int f4860b = 0;
+    private static int stateValue = 0;
 
     /* renamed from: c */
-    private static VideoPlayerInterface f4861c = null;
+    private static VideoPlayerInterface videoPlayerInterface = null;
 
     /* renamed from: h */
-    private static boolean f4866h = true;
+    private static boolean isEnabled = true;
 
     /* renamed from: i */
-    private static BroadcastReceiver f4867i = new BroadcastReceiver() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.6
+    private static BroadcastReceiver broadcastReceiver = new BroadcastReceiver() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.6
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             if (intent.getAction().equals("android.intent.action.PACKAGE_ADDED")) {
                 String schemeSpecificPart = intent.getData().getSchemeSpecificPart();
-                VideoPlayManager.m5794i();
+                VideoPlayManager.performAction();
                 if (!StringUtils.isEmpty(schemeSpecificPart)) {
                     if ("com.storm.smart".equals(schemeSpecificPart)) {
                         //MVStatistic.m5071c(true);
@@ -87,16 +87,16 @@ public class VideoPlayManager {
     };
 
     /* renamed from: j */
-    private static MediaPlayer.OnErrorListener f4868j = new MediaPlayer.OnErrorListener() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.7
+    private static MediaPlayer.OnErrorListener onErrorListener = new MediaPlayer.OnErrorListener() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.7
         @Override // android.media.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
             Preferences.setMvCheckType(2);
-            if (VideoPlayManager.f4865g != null) {
-                VideoPlayManager.f4865g.mo5789a(false);
+            if (VideoPlayManager.actionCallback != null) {
+                VideoPlayManager.actionCallback.updateContent(false);
             }
-            if (VideoPlayManager.f4864f != null) {
-                VideoPlayManager.f4864f.stop();
-                VideoPlayManager.f4864f.release();
+            if (VideoPlayManager.mediaPlayer != null) {
+                VideoPlayManager.mediaPlayer.stop();
+                VideoPlayManager.mediaPlayer.release();
                 return true;
             }
             return true;
@@ -104,16 +104,16 @@ public class VideoPlayManager {
     };
 
     /* renamed from: k */
-    private static MediaPlayer.OnCompletionListener f4869k = new MediaPlayer.OnCompletionListener() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.8
+    private static MediaPlayer.OnCompletionListener onCompletionListener = new MediaPlayer.OnCompletionListener() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.8
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
             Preferences.setMvCheckType(1);
-            if (VideoPlayManager.f4865g != null) {
-                VideoPlayManager.f4865g.mo5789a(true);
+            if (VideoPlayManager.actionCallback != null) {
+                VideoPlayManager.actionCallback.updateContent(true);
             }
-            if (VideoPlayManager.f4864f != null) {
-                VideoPlayManager.f4864f.stop();
-                VideoPlayManager.f4864f.release();
+            if (VideoPlayManager.mediaPlayer != null) {
+                VideoPlayManager.mediaPlayer.stop();
+                VideoPlayManager.mediaPlayer.release();
             }
         }
     };
@@ -121,13 +121,13 @@ public class VideoPlayManager {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.video.VideoPlayManager$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1344a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5789a(boolean z);
+        void updateContent(boolean z);
     }
 
     /* renamed from: a */
-    public static MessageDialog m5818a(final Context context, int i, final String str, final String str2, final boolean z, final DialogInterface.OnClickListener onClickListener) {
+    public static MessageDialog getMessageDialog(final Context context, int i, final String str, final String str2, final boolean z, final DialogInterface.OnClickListener onClickListener) {
         //MVStatistic.m5077a();
         MessageDialog messageDialog = new MessageDialog(context, i, (BaseDialog.OnClickListener<MessageDialog>) null, (BaseDialog.OnClickListener<MessageDialog>) null);
         messageDialog.setOKCancelButton(R.string.download_experience, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.1
@@ -138,12 +138,12 @@ public class VideoPlayManager {
                 if (onClickListener != null) {
                     onClickListener.onClick(messageDialog2, -1);
                 }
-                if (VideoPlayManager.f4861c != null) {
+                if (VideoPlayManager.videoPlayerInterface != null) {
                     Cache.getInstance().setMvPluginInstalledName("waiting_intall");
-                    WeakReference unused = VideoPlayManager.f4863e = new WeakReference(context);
-                    VideoPlayManager.m5806b(context);
-                    VideoPlayManager.f4861c.mo5783a();
-                    if (VideoPlayManager.f4861c instanceof StormPlayer) {
+                    WeakReference unused = VideoPlayManager.contextRef = new WeakReference(context);
+                    VideoPlayManager.handleContext4(context);
+                    VideoPlayManager.videoPlayerInterface.executeAddDownloadTask2();
+                    if (VideoPlayManager.videoPlayerInterface instanceof StormPlayer) {
 
                         //MVStatistic.m5075a(true);
                         return;
@@ -158,14 +158,14 @@ public class VideoPlayManager {
                 if (onClickListener != null) {
                     onClickListener.onClick(messageDialog2, -2);
                 }
-                if (VideoPlayManager.f4861c instanceof StormPlayer) {
+                if (VideoPlayManager.videoPlayerInterface instanceof StormPlayer) {
                     //UmengStatisticUtils.m4866a(context, "storm", "uninstall_count");
                     //StatisticUtils.m4917a(219, (int) 65537, 1L);
                 }
                 if (z) {
                     //MVStatistic.m5075a(false);
-                    VideoPlayerInterface unused = VideoPlayManager.f4861c = new SystemVideoPlayer();
-                    VideoPlayManager.f4861c.mo5782a(context, str, str2);
+                    VideoPlayerInterface unused = VideoPlayManager.videoPlayerInterface = new SystemVideoPlayer();
+                    VideoPlayManager.videoPlayerInterface.handleContext(context, str, str2);
                     //StatisticUtils.m4917a(215, (int) 65537, 1L);
                 }
             }
@@ -179,59 +179,59 @@ public class VideoPlayManager {
     public static void playVideo(Context context, MediaItem mediaItem) {
         List<OnlineMediaItem.Url> mVUrls;
         if (context != null && mediaItem != null && !StringUtils.isEmpty(mediaItem.getExtra()) && (mVUrls = ((OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class)).getMVUrls()) != null && mVUrls.size() > 0) {
-            m5814a(context, mVUrls.get(0).getUrl(), mediaItem.getTitle());
+            showActionPopup(context, mVUrls.get(0).getUrl(), mediaItem.getTitle());
         }
     }
 
     /* renamed from: a */
-    public static void m5814a(Context context, String str, String str2) {
+    public static void showActionPopup(Context context, String str, String str2) {
         LogUtils.debug("VideoPlayManager", "tryToPlayVideo url=%s title=%s", str, str2);
         if (StringUtils.isEmpty(str)) {
-            PopupsUtils.m6760a((int) R.string.mv_url_illegal);
-        } else if (f4861c != null) {
-            m5800d(context, str, str2);
+            PopupsUtils.updateContent((int) R.string.mv_url_illegal);
+        } else if (videoPlayerInterface != null) {
+            handleContext2(context, str, str2);
         } else {
-            m5813a(context, str, str2, EnvironmentUtils.DeviceConfig.getNetworkType() == 2);
+            handleContext5(context, str, str2, EnvironmentUtils.DeviceConfig.getNetworkType() == 2);
         }
     }
 
     /* renamed from: c */
-    private static void m5802c(Context context, String str, String str2) {
+    private static void handleContext3(Context context, String str, String str2) {
         if (!StringUtils.isEmpty(str)) {
             if (StringUtils.isEmpty(str2)) {
                 str2 = "";
             }
-            f4861c = new SystemVideoPlayer();
-            f4861c.mo5782a(context, str, str2);
-            m5796g();
+            videoPlayerInterface = new SystemVideoPlayer();
+            videoPlayerInterface.handleContext(context, str, str2);
+            executePause();
             //MVStatistic.m5074b();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public static void m5800d(Context context, String str, String str2) {
-        if (f4861c != null && ((f4861c instanceof SystemVideoPlayer) || m5815a(context, f4861c.mo5781c()))) {
-            f4861c.mo5782a(context, str, str2);
-            m5796g();
+    public static void handleContext2(Context context, String str, String str2) {
+        if (videoPlayerInterface != null && ((videoPlayerInterface instanceof SystemVideoPlayer) || checkCondition(context, videoPlayerInterface.buildText2()))) {
+            videoPlayerInterface.handleContext(context, str, str2);
+            executePause();
             //MVStatistic.m5074b();
-        } else if (f4866h) {
-            f4866h = false;
-            m5798e(context, str, str2);
+        } else if (isEnabled) {
+            isEnabled = false;
+            handleContext(context, str, str2);
         } else if (StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "tv.pps.mobile") || StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "com.pplive.androidphone") || StringUtils.equals(Cache.getInstance().getMvPluginInstalledName(), "com.storm.smart")) {
-            m5802c(context, str, str2);
+            handleContext3(context, str, str2);
         } else {
-            m5798e(context, str, str2);
+            handleContext(context, str, str2);
         }
     }
 
     /* renamed from: e */
-    private static void m5798e(final Context context, final String str, final String str2) {
-        m5817a(context, new InterfaceC1344a() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.3
+    private static void handleContext(final Context context, final String str, final String str2) {
+        loadPreferenceValue(context, new ActionCallback() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.3
             @Override // com.sds.android.ttpod.component.video.VideoPlayManager.InterfaceC1344a
             /* renamed from: a */
-            public void mo5789a(boolean z) {
-                VideoPlayManager.m5818a(context, z ? R.string.mv_player_install_hint : R.string.system_codec_not_support, str, str2, z, null);
+            public void updateContent(boolean z) {
+                VideoPlayManager.getMessageDialog(context, z ? R.string.mv_player_install_hint : R.string.system_codec_not_support, str, str2, z, null);
             }
         });
     }
@@ -243,29 +243,29 @@ public class VideoPlayManager {
             String action = intent.getAction();
             LogUtils.info("VideoPlayManager", action);
             if (action.equals("com.storm.smart.action.TTPOD_VIDEO_FINISH") || action.equals("com.sds.android.ttpod.video_finished")) {
-                VideoPlayManager.m5795h();
+                VideoPlayManager.executeResume();
             }
         }
     }
 
     /* renamed from: a */
-    public static void m5813a(final Context context, final String str, final String str2, final boolean z) {
+    public static void handleContext5(final Context context, final String str, final String str2, final boolean z) {
         String getMvPluginInstalledName = Cache.getInstance().getMvPluginInstalledName();
         if ("tv.pps.mobile".equals(getMvPluginInstalledName)) {
-            f4861c = m5815a(context, getMvPluginInstalledName) ? new PPSPlayer() : new SystemVideoPlayer();
+            videoPlayerInterface = checkCondition(context, getMvPluginInstalledName) ? new PPSPlayer() : new SystemVideoPlayer();
         } else if ("com.pplive.androidphone".equals(getMvPluginInstalledName)) {
-            f4861c = m5815a(context, getMvPluginInstalledName) ? new PPTVPlayer() : new SystemVideoPlayer();
+            videoPlayerInterface = checkCondition(context, getMvPluginInstalledName) ? new PPTVPlayer() : new SystemVideoPlayer();
         } else if ("com.storm.smart".equals(getMvPluginInstalledName)) {
-            f4861c = m5815a(context, getMvPluginInstalledName) ? new StormPlayer() : new SystemVideoPlayer();
+            videoPlayerInterface = checkCondition(context, getMvPluginInstalledName) ? new StormPlayer() : new SystemVideoPlayer();
         } else {
-            m5817a(context, new InterfaceC1344a() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.4
+            loadPreferenceValue(context, new ActionCallback() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.4
                 @Override // com.sds.android.ttpod.component.video.VideoPlayManager.InterfaceC1344a
                 /* renamed from: a */
-                public void mo5789a(final boolean z2) {
+                public void updateContent(final boolean z2) {
                     if (z2 && !z) {
-                        VideoPlayerInterface unused = VideoPlayManager.f4861c = new SystemVideoPlayer();
+                        VideoPlayerInterface unused = VideoPlayManager.videoPlayerInterface = new SystemVideoPlayer();
                         if (!StringUtils.isEmpty(str)) {
-                            VideoPlayManager.m5800d(context, str, str2);
+                            VideoPlayManager.handleContext2(context, str, str2);
                             return;
                         }
                         return;
@@ -282,7 +282,7 @@ public class VideoPlayManager {
                             HttpRequest.Response m8708a = HttpRequest.executeGetRequest(new HttpGet(format), (HashMap<String, Object>) null, (HashMap<String, Object>) null);
                             JSONObject m8393a = m8708a == null ? null : JSONUtils.create(m8708a.getInputStream());
                             if (m8393a != null) {
-                                JSONObject unused2 = VideoPlayManager.f4862d = m8393a;
+                                JSONObject unused2 = VideoPlayManager.jsonObject = m8393a;
                                 return;
                             }
                             //ErrorStatistic.m5235d(format);
@@ -291,9 +291,9 @@ public class VideoPlayManager {
                     }, new Runnable() { // from class: com.sds.android.ttpod.component.video.VideoPlayManager.4.2
                         @Override // java.lang.Runnable
                         public void run() {
-                            VideoPlayerInterface unused2 = VideoPlayManager.f4861c = VideoPlayManager.m5804b(context, VideoPlayManager.f4862d, z2);
+                            VideoPlayerInterface unused2 = VideoPlayManager.videoPlayerInterface = VideoPlayManager.getVideoPlayerInterface(context, VideoPlayManager.jsonObject, z2);
                             if (!StringUtils.isEmpty(str)) {
-                                VideoPlayManager.m5800d(context, str, str2);
+                                VideoPlayManager.handleContext2(context, str, str2);
                             }
                         }
                     });
@@ -307,7 +307,7 @@ public class VideoPlayManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static VideoPlayerInterface m5804b(Context context, JSONObject jSONObject, boolean z) {
+    public static VideoPlayerInterface getVideoPlayerInterface(Context context, JSONObject jSONObject, boolean z) {
         if (jSONObject == null) {
             return new SystemVideoPlayer();
         }
@@ -320,13 +320,13 @@ public class VideoPlayManager {
                     if (jSONObject2 != null) {
                         String string = jSONObject2.getString("package_name");
                         String string2 = jSONObject2.getString("down_apk_url");
-                        f4860b = jSONObject2.getInt("app_id");
+                        stateValue = jSONObject2.getInt("app_id");
                         int i3 = jSONObject2.getInt("local_paly");
-                        boolean m5815a = m5815a(context, string);
+                        boolean checkCondition = checkCondition(context, string);
                         if (!z) {
                             //m5810a(m5815a ? //MVStatistic.EnumC1771a.ALL_INSTALL : //MVStatistic.EnumC1771a.REQUEST_SUCCESS);
                             return new StormPlayer(string2);
-                        } else if (i3 != i && !StringUtils.isEmpty(string2) && !StringUtils.isEmpty(string) && !m5815a) {
+                        } else if (i3 != i && !StringUtils.isEmpty(string2) && !StringUtils.isEmpty(string) && !checkCondition) {
                             if (StringUtils.equals(string, "tv.pps.mobile")) {
                                 //m5810a(//MVStatistic.EnumC1771a.REQUEST_SUCCESS);
                                 return new PPSPlayer(string2);
@@ -351,24 +351,24 @@ public class VideoPlayManager {
     }
 
     /* renamed from: a */
-    private static boolean m5817a(Context context, InterfaceC1344a interfaceC1344a) {
+    private static boolean loadPreferenceValue(Context context, ActionCallback interfaceC1344a) {
         int getMvCheckType = 0;
         try {
             getMvCheckType = Preferences.getMvCheckType();
         } catch (Exception e) {
             e.printStackTrace();
-            interfaceC1344a.mo5789a(false);
+            interfaceC1344a.updateContent(false);
         }
         if (getMvCheckType == 2) {
-            interfaceC1344a.mo5789a(false);
+            interfaceC1344a.updateContent(false);
             return false;
         } else if (getMvCheckType == 1) {
-            interfaceC1344a.mo5789a(true);
+            interfaceC1344a.updateContent(true);
             return true;
         } else {
             if (getMvCheckType == 0) {
-                f4864f = new MediaPlayer();
-                f4864f.setAudioAttributes(new AudioAttributes.Builder()
+                mediaPlayer = new MediaPlayer();
+                mediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
                         .build());
@@ -379,47 +379,47 @@ public class VideoPlayManager {
                     throw new RuntimeException(e);
                 }
                 try {
-                    f4864f.setDataSource(openFd.getFileDescriptor(), openFd.getStartOffset(), openFd.getLength());
+                    mediaPlayer.setDataSource(openFd.getFileDescriptor(), openFd.getStartOffset(), openFd.getLength());
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-                f4865g = interfaceC1344a;
-                f4864f.setOnErrorListener(f4868j);
-                f4864f.setOnCompletionListener(f4869k);
+                actionCallback = interfaceC1344a;
+                mediaPlayer.setOnErrorListener(onErrorListener);
+                mediaPlayer.setOnCompletionListener(onCompletionListener);
                 try {
-                    f4864f.prepare();
+                    mediaPlayer.prepare();
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-                if (f4864f.getVideoWidth() <= 0) {
-                    interfaceC1344a.mo5789a(false);
+                if (mediaPlayer.getVideoWidth() <= 0) {
+                    interfaceC1344a.updateContent(false);
                     Preferences.setMvCheckType(2);
                     return false;
                 }
-                f4864f.start();
+                mediaPlayer.start();
             }
             return false;
         }
     }
 
     /* renamed from: g */
-    private static void m5796g() {
-        f4859a = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING;
-        if (f4859a) {
+    private static void executePause() {
+        isPlaying = SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING;
+        if (isPlaying) {
             CommandCenter.getInstance().execute(new Command(CommandID.PAUSE, new Object[0]));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: h */
-    public static void m5795h() {
-        if (f4859a) {
+    public static void executeResume() {
+        if (isPlaying) {
             CommandCenter.getInstance().execute(new Command(CommandID.RESUME, new Object[0]));
         }
     }
 
     /* renamed from: a */
-    private static boolean m5815a(Context context, String str) {
+    private static boolean checkCondition(Context context, String str) {
         try {
         } catch (Exception e) {
             e.printStackTrace();
@@ -437,20 +437,20 @@ public class VideoPlayManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static void m5806b(Context context) {
+    public static void handleContext4(Context context) {
         if (context != null) {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction("android.intent.action.PACKAGE_ADDED");
             intentFilter.addDataScheme("package");
-            com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, f4867i, intentFilter);
+            com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, broadcastReceiver, intentFilter);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: i */
-    public static void m5794i() {
-        if (f4863e != null && f4863e.get() != null) {
-            com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(f4863e.get(), f4867i);
+    public static void performAction() {
+        if (contextRef != null && contextRef.get() != null) {
+            com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(contextRef.get(), broadcastReceiver);
         }
     }
 }

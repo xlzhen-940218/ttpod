@@ -26,7 +26,7 @@ public class SelectDeleteEffectActivity extends SlidingClosableActivity {
     private static List<PrivateEffectItem> sEffectList;
     private View mDeleteView;
     private SelectDeleteEffectListFragment mFragment;
-    private ActionBarController.C1070a mSelectionAction;
+    private ActionBarController.ViewHolder mSelectionAction;
     private List<PrivateEffectItem> mList = new ArrayList();
     private boolean mIsSelected = false;
     private View.OnClickListener mOnClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.audioeffect.SelectDeleteEffectActivity.2
@@ -58,39 +58,39 @@ public class SelectDeleteEffectActivity extends SlidingClosableActivity {
         if (!isFinishing()) {
             this.mList = list;
             this.mFragment.updateData(list);
-            this.mSelectionAction.m7155c(this.mList.size() > 0);
+            this.mSelectionAction.updateContent11(this.mList.size() > 0);
         }
     }
 
     private void initActionBar() {
-        this.mSelectionAction = getActionBarController().m7178d(R.drawable.img_checkbox_multiselect_unchecked);
-        this.mSelectionAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.audioeffect.SelectDeleteEffectActivity.1
+        this.mSelectionAction = getActionBarController().getViewHolder2(R.drawable.img_checkbox_multiselect_unchecked);
+        this.mSelectionAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.audioeffect.SelectDeleteEffectActivity.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                if (c1070a.m7150f() == null) {
-                    c1070a.m7166a((Object) c1070a);
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                if (c1070a.getDataValue() == null) {
+                    c1070a.setDataValue((Object) c1070a);
                     c1070a.setImageResource(R.drawable.img_checkbox_multiselect_checked);
                     SelectDeleteEffectActivity.this.mFragment.selectAll();
                     return;
                 }
-                c1070a.m7166a((Object) null);
+                c1070a.setDataValue((Object) null);
                 c1070a.setImageResource(R.drawable.img_checkbox_multiselect_unchecked);
                 SelectDeleteEffectActivity.this.mFragment.selectNone();
             }
         });
-        this.mSelectionAction.m7155c(false);
-        ActionBarUtils.m8130a(getActionBarController());
+        this.mSelectionAction.updateContent11(false);
+        ActionBarUtils.handleActionBarController2(getActionBarController());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void updateAction() {
         if (this.mFragment.getSelectedCount() == this.mList.size()) {
-            this.mSelectionAction.m7166a((Object) this.mSelectionAction);
+            this.mSelectionAction.setDataValue((Object) this.mSelectionAction);
             this.mSelectionAction.setImageResource(R.drawable.img_checkbox_multiselect_checked);
             return;
         }
-        this.mSelectionAction.m7166a((Object) null);
+        this.mSelectionAction.setDataValue((Object) null);
         this.mSelectionAction.setImageResource(R.drawable.img_checkbox_multiselect_unchecked);
     }
 
@@ -110,12 +110,12 @@ public class SelectDeleteEffectActivity extends SlidingClosableActivity {
         this.mList.removeAll(selectItems);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_PRIVATE_EFFECT_LIST, selectItems));
         this.mFragment.updateData(this.mList);
-        this.mSelectionAction.m7155c(this.mList.size() > 0);
+        this.mSelectionAction.updateContent11(this.mList.size() > 0);
         this.mIsSelected = false;
         //AudioEffectStatistic.m5246z();
         //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_DEL_SELECTED_OK, SPage.PAGE_NONE, SPage.PAGE_AUDIO_MY_CLOUD_EFFECT);
         if (selectItems != null && !selectItems.isEmpty()) {
-            PopupsUtils.m6760a((int) R.string.string_del_audio);
+            PopupsUtils.updateContent((int) R.string.string_del_audio);
         }
         finish();
     }
@@ -142,16 +142,16 @@ public class SelectDeleteEffectActivity extends SlidingClosableActivity {
         protected View getEffectItem(final int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = getLayoutInflater(null).inflate(R.layout.effect_list_item, (ViewGroup) null);
-                view.setTag(new C0697a(view));
+                view.setTag(new ViewHolder4(view));
             }
-            C0697a c0697a = (C0697a) view.getTag();
+            ViewHolder4 c0697a = (ViewHolder4) view.getTag();
             PrivateEffectItem privateEffectItem = this.mMyEffectItemList.get(i);
-            c0697a.m8134a().setText(privateEffectItem.getEffectId());
-            c0697a.m8133b().setText(getString(R.string.effect_provide_by, privateEffectItem.getSongName()));
-            c0697a.m8131d().setVisibility(View.GONE);
-            c0697a.m8132c().setVisibility(View.VISIBLE);
-            c0697a.m8132c().setChecked(this.mSelectedArray.get(i));
-            c0697a.m8132c().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.audioeffect.SelectDeleteEffectActivity.SelectDeleteEffectListFragment.1
+            c0697a.getTextviewTitle().setText(privateEffectItem.getEffectId());
+            c0697a.getTextviewAuthor().setText(getString(R.string.effect_provide_by, privateEffectItem.getSongName()));
+            c0697a.getTextviewStyle().setVisibility(View.GONE);
+            c0697a.getCheckView().setVisibility(View.VISIBLE);
+            c0697a.getCheckView().setChecked(this.mSelectedArray.get(i));
+            c0697a.getCheckView().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.audioeffect.SelectDeleteEffectActivity.SelectDeleteEffectListFragment.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
                     SelectDeleteEffectListFragment.this.mSelectedArray.put(i, !SelectDeleteEffectListFragment.this.mSelectedArray.get(i));
@@ -218,45 +218,45 @@ public class SelectDeleteEffectActivity extends SlidingClosableActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.audioeffect.SelectDeleteEffectActivity$a */
     /* loaded from: classes.dex */
-    public class C0697a {
+    public class ViewHolder4 {
 
         /* renamed from: b */
-        private TextView f2600b;
+        private TextView textviewTitle;
 
         /* renamed from: c */
-        private TextView f2601c;
+        private TextView textviewAuthor;
 
         /* renamed from: d */
-        private TextView f2602d;
+        private TextView textviewStyle;
 
         /* renamed from: e */
-        private CheckBox f2603e;
+        private CheckBox checkView;
 
-        public C0697a(View view) {
-            this.f2600b = (TextView) view.findViewById(R.id.textview_title);
-            this.f2601c = (TextView) view.findViewById(R.id.textview_author);
-            this.f2602d = (TextView) view.findViewById(R.id.textview_style);
-            this.f2603e = (CheckBox) view.findViewById(R.id.check_view);
+        public ViewHolder4(View view) {
+            this.textviewTitle = (TextView) view.findViewById(R.id.textview_title);
+            this.textviewAuthor = (TextView) view.findViewById(R.id.textview_author);
+            this.textviewStyle = (TextView) view.findViewById(R.id.textview_style);
+            this.checkView = (CheckBox) view.findViewById(R.id.check_view);
         }
 
         /* renamed from: a */
-        public TextView m8134a() {
-            return this.f2600b;
+        public TextView getTextviewTitle() {
+            return this.textviewTitle;
         }
 
         /* renamed from: b */
-        public TextView m8133b() {
-            return this.f2601c;
+        public TextView getTextviewAuthor() {
+            return this.textviewAuthor;
         }
 
         /* renamed from: c */
-        public CheckBox m8132c() {
-            return this.f2603e;
+        public CheckBox getCheckView() {
+            return this.checkView;
         }
 
         /* renamed from: d */
-        public TextView m8131d() {
-            return this.f2602d;
+        public TextView getTextviewStyle() {
+            return this.textviewStyle;
         }
     }
 }

@@ -14,37 +14,37 @@ import java.io.File;
 public class TTWebView extends WebView {
 
     /* renamed from: a */
-    private EnumC2249a f8054a;
+    private StateType2 stateType2;
 
     /* renamed from: b */
-    private boolean f8055b;
+    private boolean isEnabled;
 
     public TTWebView(Context context) {
         super(context);
-        this.f8055b = false;
-        m1448a(context);
+        this.isEnabled = false;
+        handleContext(context);
     }
 
     public TTWebView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f8055b = false;
-        m1448a(context);
+        this.isEnabled = false;
+        handleContext(context);
     }
 
     public TTWebView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8055b = false;
-        m1448a(context);
+        this.isEnabled = false;
+        handleContext(context);
     }
 
     public TTWebView(Context context, AttributeSet attributeSet, int i, boolean z) {
         super(context, attributeSet, i, z);
-        this.f8055b = false;
-        m1448a(context);
+        this.isEnabled = false;
+        handleContext(context);
     }
 
     /* renamed from: a */
-    private void m1448a(Context context) {
+    private void handleContext(Context context) {
         setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
         setVisibility(View.VISIBLE);
         requestFocus(130);
@@ -55,11 +55,11 @@ public class TTWebView extends WebView {
         settings.setBuiltInZoomControls(false);
         settings.setDatabaseEnabled(true);
         settings.setDatabasePath(context.getApplicationInfo().dataDir + File.separatorChar + "databases");
-        m1447a(settings);
+        handleWebSettings(settings);
     }
 
     /* renamed from: a */
-    private void m1447a(WebSettings webSettings) {
+    private void handleWebSettings(WebSettings webSettings) {
         try {
             //webSettings.setAppCacheEnabled(true);
             //webSettings.setAppCacheMaxSize(1059576L);
@@ -71,7 +71,7 @@ public class TTWebView extends WebView {
 
     @Override // android.webkit.WebView
     public void onPause() {
-        m1449a();
+        performAction();
         try {
             pauseTimers();
         } catch (Throwable th) {
@@ -91,22 +91,22 @@ public class TTWebView extends WebView {
     }
 
     /* renamed from: a */
-    public void m1449a() {
+    public void performAction() {
         CookieSyncManager.getInstance().startSync();
         CookieSyncManager.getInstance().sync();
     }
 
-    public void setState(EnumC2249a enumC2249a) {
-        this.f8054a = enumC2249a;
+    public void setState(StateType2 enumC2249a) {
+        this.stateType2 = enumC2249a;
     }
 
-    public EnumC2249a getState() {
-        return this.f8054a;
+    public StateType2 getState() {
+        return this.stateType2;
     }
 
     /* renamed from: com.sds.android.ttpod.widget.TTWebView$a */
     /* loaded from: classes.dex */
-    public enum EnumC2249a {
+    public enum StateType2 {
         WEBVIEW_INIT(0),
         WEBVIEW_PAGE_START(1),
         WEBVIEW_PAGE_FINISHED(2),
@@ -114,7 +114,7 @@ public class TTWebView extends WebView {
         
         private final int mValue;
 
-        EnumC2249a(int i) {
+        StateType2(int i) {
             this.mValue = i;
         }
 
@@ -122,7 +122,7 @@ public class TTWebView extends WebView {
             return this.mValue;
         }
 
-        public static EnumC2249a valueOf(int i) {
+        public static StateType2 valueOf(int i) {
             return (i < WEBVIEW_INIT.value() || i > WEBVIEW_PAGE_ERROR.value()) ? WEBVIEW_INIT : values()[i];
         }
     }
@@ -130,13 +130,13 @@ public class TTWebView extends WebView {
     @Override // android.webkit.WebView, android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int action;
-        if (this.f8055b && ((action = motionEvent.getAction()) == 2 || action == 0)) {
+        if (this.isEnabled && ((action = motionEvent.getAction()) == 2 || action == 0)) {
             getParent().requestDisallowInterceptTouchEvent(true);
         }
         return super.onTouchEvent(motionEvent);
     }
 
     public void setDisallowInterceptTouchEvents(boolean z) {
-        this.f8055b = z;
+        this.isEnabled = z;
     }
 }

@@ -29,7 +29,7 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class FindSongListViewFragment extends FindSongBaseViewFragment implements ThemeManager.OnThemeLoadedListener {
-    private C1519a mFindSongListAdapter;
+    private ListItemAdapter18 mFindSongListAdapter;
     private ViewGroup mFindSongListViewContainer;
     private ListView mListView;
 
@@ -55,7 +55,7 @@ public class FindSongListViewFragment extends FindSongBaseViewFragment implement
         this.mListView.setHeaderDividersEnabled(false);
         this.mListView.setFooterDividersEnabled(false);
         this.mListView.setFadingEdgeLength(0);
-        this.mFindSongListAdapter = new C1519a(getActivity(), getModuleData().getDataList());
+        this.mFindSongListAdapter = new ListItemAdapter18(getActivity(), getModuleData().getDataList());
         this.mListView.setAdapter((ListAdapter) this.mFindSongListAdapter);
         return this.mListView;
     }
@@ -63,78 +63,78 @@ public class FindSongListViewFragment extends FindSongBaseViewFragment implement
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.FindSongListViewFragment$a */
     /* loaded from: classes.dex */
-    public class C1519a extends FindSongBaseAdapter {
-        public C1519a(Context context, List<? extends RecommendData> list) {
+    public class ListItemAdapter18 extends FindSongBaseAdapter {
+        public ListItemAdapter18(Context context, List<? extends RecommendData> list) {
             super(context, list);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: com.sds.android.ttpod.fragment.main.findsong.FindSongListViewFragment$a$a */
         /* loaded from: classes.dex */
-        public class C1520a {
+        public class ViewHolder15 {
 
             /* renamed from: b */
-            private ImageView f5153b;
+            private ImageView idListViewItemImage;
 
             /* renamed from: c */
-            private TextView f5154c;
+            private TextView idListViewItemName;
 
             /* renamed from: d */
-            private TextView f5155d;
+            private TextView idListViewItemDesc;
 
             /* renamed from: e */
-            private View f5156e;
+            private View idClickView;
 
             /* renamed from: f */
-            private View f5157f;
+            private View view15;
 
             /* renamed from: g */
-            private IconTextView f5158g;
+            private IconTextView idImgArrow;
 
-            public C1520a(View view) {
-                this.f5153b = (ImageView) view.findViewById(R.id.id_list_view_item_image);
-                this.f5154c = (TextView) view.findViewById(R.id.id_list_view_item_name);
-                this.f5155d = (TextView) view.findViewById(R.id.id_list_view_item_desc);
-                this.f5156e = view.findViewById(R.id.id_click_view);
-                this.f5157f = view;
-                this.f5158g = (IconTextView) view.findViewById(R.id.id_img_arrow);
+            public ViewHolder15(View view) {
+                this.idListViewItemImage = (ImageView) view.findViewById(R.id.id_list_view_item_image);
+                this.idListViewItemName = (TextView) view.findViewById(R.id.id_list_view_item_name);
+                this.idListViewItemDesc = (TextView) view.findViewById(R.id.id_list_view_item_desc);
+                this.idClickView = view.findViewById(R.id.id_click_view);
+                this.view15 = view;
+                this.idImgArrow = (IconTextView) view.findViewById(R.id.id_img_arrow);
             }
         }
 
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
-                view = m7605a().inflate(R.layout.find_song_list_view_item, (ViewGroup) null);
-                view.setTag(new C1520a(view));
+                view = getLayoutInflater().inflate(R.layout.find_song_list_view_item, (ViewGroup) null);
+                view.setTag(new ViewHolder15(view));
             }
-            m5647a((C1520a) view.getTag(), i);
-            m5648a((C1520a) view.getTag());
+            setupClickListeners5((ViewHolder15) view.getTag(), i);
+            applyThemeStyle16((ViewHolder15) view.getTag());
             return view;
         }
 
         /* renamed from: a */
-        private void m5647a(C1520a c1520a, int i) {
+        private void setupClickListeners5(ViewHolder15 c1520a, int i) {
             int m7229a = DisplayUtils.dp2px(75);
-            ImageCacheUtils.displayImage(c1520a.f5153b, FindSongListViewFragment.this.getItemData(i).getPicUrl(), m7229a, m7229a, (int) R.drawable.img_music_default_icon);
-            c1520a.f5154c.setText(FindSongListViewFragment.this.getItemData(i).getName());
-            c1520a.f5155d.setText(FindSongListViewFragment.this.getItemData(i).getDesc());
-            c1520a.f5157f.setOnClickListener(FindSongListViewFragment.this.createItemOnClickListener(i));
+            ImageCacheUtils.displayImage(c1520a.idListViewItemImage, FindSongListViewFragment.this.getItemData(i).getPicUrl(), m7229a, m7229a, (int) R.drawable.img_music_default_icon);
+            c1520a.idListViewItemName.setText(FindSongListViewFragment.this.getItemData(i).getName());
+            c1520a.idListViewItemDesc.setText(FindSongListViewFragment.this.getItemData(i).getDesc());
+            c1520a.view15.setOnClickListener(FindSongListViewFragment.this.createItemOnClickListener(i));
         }
 
         /* renamed from: a */
-        private void m5648a(C1520a c1520a) {
-            ThemeManager.applyTheme(c1520a.f5155d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.applyTheme(c1520a.f5154c, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.applyTheme(c1520a.f5156e, ThemeElement.TILE_BACKGROUND);
-            ThemeManager.applyTheme(c1520a.f5157f, ThemeElement.TILE_BACKGROUND);
-            ThemeUtils.applyIconTextColor(c1520a.f5158g, ThemeElement.TILE_SUB_TEXT);
-            m5646b();
+        private void applyThemeStyle16(ViewHolder15 c1520a) {
+            ThemeManager.applyTheme(c1520a.idListViewItemDesc, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(c1520a.idListViewItemName, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(c1520a.idClickView, ThemeElement.TILE_BACKGROUND);
+            ThemeManager.applyTheme(c1520a.view15, ThemeElement.TILE_BACKGROUND);
+            ThemeUtils.applyIconTextColor(c1520a.idImgArrow, ThemeElement.TILE_SUB_TEXT);
+            applyThemeStyle15();
         }
 
         /* renamed from: b */
-        private void m5646b() {
+        private void applyThemeStyle15() {
             if (SDKVersionUtils.sdkThan11()) {
-                FindSongListViewFragment.this.mListView.setDivider(m5649a(ThemeManager.getDrawable(ThemeElement.COMMON_SEPARATOR), DisplayUtils.dp2px(85), 0));
+                FindSongListViewFragment.this.mListView.setDivider(getInsetDrawable(ThemeManager.getDrawable(ThemeElement.COMMON_SEPARATOR), DisplayUtils.dp2px(85), 0));
                 FindSongListViewFragment.this.mListView.setDividerHeight(1);
                 FindSongListViewFragment.this.mListView.setHeaderDividersEnabled(true);
                 FindSongListViewFragment.this.mListView.setFooterDividersEnabled(true);
@@ -142,7 +142,7 @@ public class FindSongListViewFragment extends FindSongBaseViewFragment implement
         }
 
         /* renamed from: a */
-        private InsetDrawable m5649a(Drawable drawable, int i, int i2) {
+        private InsetDrawable getInsetDrawable(Drawable drawable, int i, int i2) {
             if (drawable != null) {
                 return new InsetDrawable(drawable, i, 0, i2, 0);
             }

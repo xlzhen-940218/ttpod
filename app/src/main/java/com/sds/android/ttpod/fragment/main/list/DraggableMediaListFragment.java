@@ -72,7 +72,7 @@ public class DraggableMediaListFragment extends MediaListFragment {
         listView.setDragListener(new DraggableListView.DragListener() { // from class: com.sds.android.ttpod.fragment.main.list.DraggableMediaListFragment.1
             @Override // com.sds.android.ttpod.widget.DraggableListView.InterfaceC2177b
             /* renamed from: a */
-            public void mo1780a(int i, int i2) {
+            public void executeAddGroupItemExchangeOrderEvent(int i, int i2) {
                 if (i >= 0 && i2 >= 0 && i != i2 && i2 < DraggableMediaListFragment.this.bottomLimit() && i < DraggableMediaListFragment.this.bottomLimit()) {
                     DraggableMediaListFragment.this.mExchangeOrderList.add(new int[]{i, i2});
                 }
@@ -81,7 +81,7 @@ public class DraggableMediaListFragment extends MediaListFragment {
         listView.setDropListener(new DraggableListView.DropListener() { // from class: com.sds.android.ttpod.fragment.main.list.DraggableMediaListFragment.2
             @Override // com.sds.android.ttpod.widget.DraggableListView.InterfaceC2181f
             /* renamed from: a */
-            public void mo1773a(int i, int i2) {
+            public void executeCommitExchangeOrder(int i, int i2) {
                 List<MediaItem> mediaItemList = DraggableMediaListFragment.this.getMediaItemList();
                 ArrayList arrayList = new ArrayList(DraggableMediaListFragment.this.mExchangeOrderList.size());
                 String groupID = DraggableMediaListFragment.this.getGroupID();
@@ -118,8 +118,8 @@ public class DraggableMediaListFragment extends MediaListFragment {
     public View getMediaItemView(MediaItem mediaItem, View view, ViewGroup viewGroup, int i) {
         View mediaItemView = super.getMediaItemView(mediaItem, view, viewGroup, i);
         MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) mediaItemView.getTag();
-        mediaItemViewHolder.m6952m().setVisibility(isEditing() ? View.INVISIBLE : View.VISIBLE);
-        ThemeUtils.applyIconText(mediaItemViewHolder.m6952m(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
+        mediaItemViewHolder.getDragHandle().setVisibility(isEditing() ? View.INVISIBLE : View.VISIBLE);
+        ThemeUtils.applyIconText(mediaItemViewHolder.getDragHandle(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
         return mediaItemView;
     }
 

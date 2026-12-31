@@ -8,73 +8,73 @@ import com.sds.android.sdk.lib.request.RequestCallback;
 public abstract class Checker implements RequestCallback {
 
     /* renamed from: a */
-    private InterfaceC0796a f2763a;
+    private ActionCallback actionCallback;
 
     /* renamed from: b */
-    private boolean f2764b = false;
+    private boolean isEnabled = false;
 
     /* renamed from: c */
-    private BaseResult f2765c;
+    private BaseResult baseResult;
 
     /* compiled from: Checker.java */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.a.b$a */
     /* loaded from: classes.dex */
-    protected interface InterfaceC0796a {
+    protected interface ActionCallback {
         /* renamed from: a */
-        void mo7945a(Checker checker, boolean z, BaseResult baseResult);
+        void handleChecker2(Checker checker, boolean z, BaseResult baseResult);
     }
 
     /* renamed from: a */
-    protected abstract boolean mo7936a(BaseResult baseResult);
+    protected abstract boolean checkCondition(BaseResult baseResult);
 
     /* renamed from: e */
-    protected abstract void mo7935e();
+    protected abstract void savePreferenceValue();
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public Checker(InterfaceC0796a interfaceC0796a) {
-        this.f2763a = interfaceC0796a;
+    public Checker(ActionCallback interfaceC0796a) {
+        this.actionCallback = interfaceC0796a;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public boolean m7953a() {
-        return this.f2764b;
+    public boolean isEnabledState() {
+        return this.isEnabled;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public BaseResult m7952b() {
-        return this.f2765c;
+    public BaseResult getBaseResult() {
+        return this.baseResult;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: c */
-    public void m7951c() {
-        this.f2764b = false;
-        this.f2765c = null;
+    public void performAction7() {
+        this.isEnabled = false;
+        this.baseResult = null;
     }
 
     @Override // com.sds.android.sdk.lib.request.RequestCallback
     public void onRequestSuccess(BaseResult baseResult) {
-        this.f2765c = baseResult;
-        this.f2764b = mo7936a(baseResult);
-        this.f2763a.mo7945a(this, this.f2764b, baseResult);
+        this.baseResult = baseResult;
+        this.isEnabled = checkCondition(baseResult);
+        this.actionCallback.handleChecker2(this, this.isEnabled, baseResult);
     }
 
     @Override // com.sds.android.sdk.lib.request.RequestCallback
     public void onRequestFailure(BaseResult baseResult) {
-        this.f2765c = baseResult;
-        this.f2764b = false;
-        this.f2763a.mo7945a(this, this.f2764b, baseResult);
+        this.baseResult = baseResult;
+        this.isEnabled = false;
+        this.actionCallback.handleChecker2(this, this.isEnabled, baseResult);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: d */
-    public void m7950d() {
-        if (this.f2764b) {
-            this.f2763a.mo7945a(this, this.f2764b, this.f2765c);
+    public void performAction6() {
+        if (this.isEnabled) {
+            this.actionCallback.handleChecker2(this, this.isEnabled, this.baseResult);
         } else {
-            mo7935e();
+            savePreferenceValue();
         }
     }
 }

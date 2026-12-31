@@ -68,9 +68,9 @@ public class AdSeatContentFragment extends BaseFragment {
             @Override // java.lang.Runnable
             public void run() {
                 AdSeatContentFragment.this.mItemInfoListTemp = new ArrayList();
-                List<SondContentInfo> m7326a = HotActivityContentJson.m7326a(AdSeatContentFragment.this.mHref);
+                List<SondContentInfo> getSondContentInfoList3 = HotActivityContentJson.getSondContentInfoList3(AdSeatContentFragment.this.mHref);
                 if (AdSeatContentFragment.this.isViewAccessAble()) {
-                    AdSeatContentFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7326a));
+                    AdSeatContentFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList3));
                     Message message = new Message();
                     message.what = 1;
                     AdSeatContentFragment.this.mHandler.sendMessage(message);
@@ -83,9 +83,9 @@ public class AdSeatContentFragment extends BaseFragment {
     public void onScrollAddData(int i) {
         this.mItemInfoListTemp = new ArrayList<>();
         try {
-            List<SondContentInfo> m7325a = HotActivityContentJson.m7325a(this.mHref, Integer.valueOf(i));
+            List<SondContentInfo> getSondContentInfoList2 = HotActivityContentJson.getSondContentInfoList2(this.mHref, Integer.valueOf(i));
             if (isViewAccessAble()) {
-                this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7325a));
+                this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList2));
             }
         } catch (Exception e) {
             e.printStackTrace();

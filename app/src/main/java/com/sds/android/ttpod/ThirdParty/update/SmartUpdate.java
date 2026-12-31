@@ -12,27 +12,27 @@ public class SmartUpdate {
             return mUpdateInterface;
         }
         mUpdateInterface = null;
-        mUpdateInterface = (UpdateInterface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.update.Wandoujia");
+        mUpdateInterface = (UpdateInterface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.update.Wandoujia");
         if (mUpdateInterface != null) {
             return mUpdateInterface;
         }
-        mUpdateInterface = (UpdateInterface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.update.Qihoo360");
+        mUpdateInterface = (UpdateInterface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.update.Qihoo360");
         if (mUpdateInterface != null) {
             return mUpdateInterface;
         }
-        mUpdateInterface = (UpdateInterface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.update.HiApk");
+        mUpdateInterface = (UpdateInterface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.update.HiApk");
         if (mUpdateInterface != null) {
             return mUpdateInterface;
         }
-        mUpdateInterface = (UpdateInterface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.update.Baidu");
+        mUpdateInterface = (UpdateInterface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.update.Baidu");
         if (mUpdateInterface != null) {
             return mUpdateInterface;
         }
-        mUpdateInterface = (UpdateInterface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.update.Tencent");
+        mUpdateInterface = (UpdateInterface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.update.Tencent");
         if (mUpdateInterface != null) {
             return mUpdateInterface;
         }
-        mUpdateInterface = (UpdateInterface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.update.Anzhi");
+        mUpdateInterface = (UpdateInterface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.update.Anzhi");
         return mUpdateInterface;
     }
 

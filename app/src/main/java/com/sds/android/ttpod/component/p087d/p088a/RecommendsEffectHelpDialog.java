@@ -25,7 +25,7 @@ public class RecommendsEffectHelpDialog extends BaseDialog {
         inflate.findViewById(R.id.textview_contact).setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.n.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                RecommendsEffectHelpDialog.m6795b(RecommendsEffectHelpDialog.this.getContext(), "http://bbs.dongting.com");
+                RecommendsEffectHelpDialog.openTargetActivity(RecommendsEffectHelpDialog.this.getContext(), "http://bbs.dongting.com");
                 RecommendsEffectHelpDialog.this.dismiss();
             }
         });
@@ -40,16 +40,16 @@ public class RecommendsEffectHelpDialog extends BaseDialog {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static void m6795b(Context context, String str) {
+    public static void openTargetActivity(Context context, String str) {
         try {
-            context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(m6794c(str))));
+            context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(buildText(str))));
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: c */
-    private static String m6794c(String str) {
+    private static String buildText(String str) {
         if (!URLUtil.isNetworkUrl(str)) {
             return "http://" + str;
         }

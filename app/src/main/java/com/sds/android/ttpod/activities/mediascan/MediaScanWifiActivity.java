@@ -34,7 +34,7 @@ public class MediaScanWifiActivity extends SlidingClosableActivity {
         setContentView(R.layout.activity_mediascan_wifi);
         setPage(SPage.PAGE_SCAN_MUSIC_UPLOAD_WIFI);
         setTitle(R.string.mediascan_wifi);
-        getActionBarController().m7179d();
+        getActionBarController().performAction12();
         this.mTitleTextView = (TextView) findViewById(R.id.textview_mediascan_wifi_title);
         this.mTipsTextView = (TextView) findViewById(R.id.textview_mediascan_wifi_tips);
         this.mInputIpTextView = (TextView) findViewById(R.id.textview_mediascan_wifi_input_ip);

@@ -13,270 +13,270 @@ public class AudioEffectCache implements Serializable {
     @SerializedName(value = "_ID")
 
     /* renamed from: a */
-    private String f5827a = "";
+    private String text = "";
     @SerializedName(value = "song_id")
 
     /* renamed from: b */
-    private long f5828b = 0;
+    private long timeMs = 0;
     @SerializedName(value = "artist")
 
     /* renamed from: c */
-    private String f5829c = "";
+    private String text2 = "";
     @SerializedName(value = "title")
 
     /* renamed from: d */
-    private String f5830d = "";
+    private String text3 = "";
     @SerializedName(value = "style")
 
     /* renamed from: e */
-    private int f5831e = 0;
+    private int stateValue = 0;
     @SerializedName(value = "output")
 
     /* renamed from: f */
-    private int f5832f = 0;
+    private int stateValue2 = 0;
     @SerializedName(value = "device")
 
     /* renamed from: g */
-    private String f5833g = "";
+    private String text4 = "";
     @SerializedName(value = "total")
 
     /* renamed from: h */
-    private int f5834h = 0;
+    private int stateValue3 = 0;
     @SerializedName(value = "pick_cout")
 
     /* renamed from: i */
-    private int f5835i = 0;
+    private int stateValue4 = 0;
     @SerializedName(value = "nickname")
 
     /* renamed from: j */
-    private String f5836j = "";
+    private String text5 = "";
     @SerializedName(value = User.KEY_AVATAR)
 
     /* renamed from: k */
-    private String f5837k = "";
+    private String text6 = "";
     @SerializedName(value = "user_id")
 
     /* renamed from: l */
-    private long f5838l = 0;
+    private long timeMs2 = 0;
     @SerializedName(value = "bass")
 
     /* renamed from: m */
-    private int f5839m = 0;
+    private int stateValue5 = 0;
     @SerializedName(value = "treble")
 
     /* renamed from: n */
-    private int f5840n = 0;
+    private int stateValue6 = 0;
     @SerializedName(value = "virtualizer")
 
     /* renamed from: o */
-    private int f5841o = 0;
+    private int stateValue7 = 0;
     @SerializedName(value = "reverb")
 
     /* renamed from: p */
-    private int f5842p = 0;
+    private int stateValue8 = 0;
     @SerializedName(value = "balance")
 
     /* renamed from: q */
-    private float f5843q = 0.0f;
+    private float ratio = 0.0f;
     @SerializedName(value = "limit")
 
     /* renamed from: r */
-    private boolean f5844r = false;
+    private boolean isEnabled = false;
     @SerializedName(value = "equalizer")
 
     /* renamed from: s */
-    private short[] f5845s = {0};
+    private short[] shortArray = {0};
     @SerializedName(value = "time")
 
     /* renamed from: t */
-    private long f5846t = 0;
+    private long timeMs3 = 0;
     @SerializedName(value = "media_path")
 
     /* renamed from: u */
-    private String f5847u = "";
+    private String text7 = "";
 
     /* renamed from: a */
     public void setEffectId(String str) {
-        this.f5827a = str;
+        this.text = str;
     }
 
     /* renamed from: a */
     public String getEffectId() {
-        return this.f5827a;
+        return this.text;
     }
 
     /* renamed from: a */
     public void setSongId(Long l) {
-        this.f5828b = l.longValue();
+        this.timeMs = l.longValue();
     }
 
     /* renamed from: b */
     public Long getSongId() {
-        return Long.valueOf(this.f5828b);
+        return Long.valueOf(this.timeMs);
     }
 
     /* renamed from: b */
     public void setSongName(String str) {
-        this.f5829c = str;
+        this.text2 = str;
     }
 
     /* renamed from: c */
     public String getSongName() {
-        return this.f5829c;
+        return this.text2;
     }
 
     /* renamed from: c */
     public void setSingerName(String str) {
-        this.f5830d = str;
+        this.text3 = str;
     }
 
     /* renamed from: d */
     public String getSingerName() {
-        return this.f5830d;
+        return this.text3;
     }
 
     /* renamed from: a */
     public void setStyle(int i) {
-        this.f5831e = i;
+        this.stateValue = i;
     }
 
     /* renamed from: e */
     public int getStyle() {
-        return this.f5831e;
+        return this.stateValue;
     }
 
     /* renamed from: b */
     public void setOutput(int i) {
-        this.f5832f = i;
+        this.stateValue2 = i;
     }
 
     /* renamed from: f */
     public int getOutput() {
-        return this.f5832f;
+        return this.stateValue2;
     }
 
     /* renamed from: d */
     public void setDevice(String str) {
-        this.f5833g = str;
+        this.text4 = str;
     }
 
     /* renamed from: c */
     public void setPickCount(int i) {
-        this.f5834h = i;
+        this.stateValue3 = i;
     }
 
     /* renamed from: d */
     public void setUserId(int i) {
-        this.f5835i = i;
+        this.stateValue4 = i;
     }
 
     /* renamed from: e */
     public void setUserPic(String str) {
-        this.f5837k = str;
+        this.text6 = str;
     }
 
     /* renamed from: f */
     public void setNickName(String str) {
-        this.f5836j = str;
+        this.text5 = str;
     }
 
     /* renamed from: g */
     public String getNickName() {
-        return this.f5836j;
+        return this.text5;
     }
 
     /* renamed from: a */
     public void setCreateTime(long j) {
-        this.f5838l = j;
+        this.timeMs2 = j;
     }
 
     /* renamed from: e */
     public void setBass(int i) {
-        this.f5839m = i;
+        this.stateValue5 = i;
     }
 
     /* renamed from: h */
     public int getBass() {
-        return this.f5839m;
+        return this.stateValue5;
     }
 
     /* renamed from: f */
     public void setTreble(int i) {
-        this.f5840n = i;
+        this.stateValue6 = i;
     }
 
     /* renamed from: i */
     public int getTreble() {
-        return this.f5840n;
+        return this.stateValue6;
     }
 
     /* renamed from: g */
     public void setVirtualizer(int i) {
-        this.f5841o = i;
+        this.stateValue7 = i;
     }
 
     /* renamed from: j */
     public int getVirtualizer() {
-        return this.f5841o;
+        return this.stateValue7;
     }
 
     /* renamed from: h */
     public void setReverb(int i) {
-        this.f5842p = i;
+        this.stateValue8 = i;
     }
 
     /* renamed from: k */
     public int getReverb() {
-        return this.f5842p;
+        return this.stateValue8;
     }
 
     /* renamed from: a */
     public void setChannelBalance(float f) {
-        this.f5843q = f;
+        this.ratio = f;
     }
 
     /* renamed from: l */
     public float getChannelBalance() {
-        return this.f5843q;
+        return this.ratio;
     }
 
     /* renamed from: a */
     public void setBoostLimit(boolean z) {
-        this.f5844r = z;
+        this.isEnabled = z;
     }
 
     /* renamed from: m */
     public boolean isBoostLimit() {
-        return this.f5844r;
+        return this.isEnabled;
     }
 
     /* renamed from: a */
     public void setEqualizerData(short[] sArr) {
-        this.f5845s = sArr;
+        this.shortArray = sArr;
     }
 
     /* renamed from: n */
     public short[] getEqualizerData() {
-        return this.f5845s;
+        return this.shortArray;
     }
 
     /* renamed from: b */
     public void setUpdateTime(long j) {
-        this.f5846t = j;
+        this.timeMs3 = j;
     }
 
     /* renamed from: o */
     public long getUpdateTime() {
-        return this.f5846t;
+        return this.timeMs3;
     }
 
     /* renamed from: g */
     public void setFilePath(String str) {
-        this.f5847u = str;
+        this.text7 = str;
     }
 
     /* renamed from: p */
     public String getFilePath() {
-        return this.f5847u;
+        return this.text7;
     }
 }

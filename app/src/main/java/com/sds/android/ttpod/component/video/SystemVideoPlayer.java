@@ -10,18 +10,18 @@ import com.sds.android.ttpod.activities.DefaultVideoActivity;
 public class SystemVideoPlayer implements VideoPlayerInterface {
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: a */
-    public void mo5782a(Context context, String str, String str2) {
+    public void handleContext(Context context, String str, String str2) {
         ((Activity) context).startActivity(new Intent(context, DefaultVideoActivity.class).putExtra("param_video_url", str).putExtra("param_video_title", str2));
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: a */
-    public void mo5783a() {
+    public void executeAddDownloadTask2() {
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: c */
-    public String mo5781c() {
+    public String buildText2() {
         return "";
     }
 }

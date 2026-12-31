@@ -5,73 +5,73 @@ package com.sds.android.ttpod.component.p085b;
 public final class GlobalMenuItem {
 
     /* renamed from: a */
-    private int f3829a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f3830b;
+    private int stateValue2;
 
     /* renamed from: c */
-    private int f3831c;
+    private int stateValue3;
 
     /* renamed from: d */
-    private boolean f3832d;
+    private boolean isEnabled;
 
     /* renamed from: e */
-    private String f3833e;
+    private String text;
 
     /* renamed from: f */
-    private int f3834f;
+    private int stateValue4;
 
     public GlobalMenuItem(int i, int i2, int i3, String str, int i4) {
-        this.f3829a = i;
-        this.f3830b = i2;
-        this.f3831c = i3;
-        this.f3833e = str;
-        this.f3834f = i4;
+        this.stateValue = i;
+        this.stateValue2 = i2;
+        this.stateValue3 = i3;
+        this.text = str;
+        this.stateValue4 = i4;
     }
 
     /* renamed from: a */
-    public int m6990a() {
-        return this.f3834f;
+    public int getStateValue4() {
+        return this.stateValue4;
     }
 
     /* renamed from: b */
-    public int m6986b() {
-        return this.f3829a;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: c */
-    public int m6984c() {
-        return this.f3831c;
+    public int getStateValue3() {
+        return this.stateValue3;
     }
 
     /* renamed from: a */
-    public void m6989a(int i) {
-        this.f3831c = i;
+    public void setStateValue3(int i) {
+        this.stateValue3 = i;
     }
 
     /* renamed from: d */
-    public boolean m6983d() {
-        return this.f3832d;
+    public boolean isEnabledState() {
+        return this.isEnabled;
     }
 
     /* renamed from: a */
-    public void m6987a(boolean z) {
-        this.f3832d = z;
+    public void setIsEnabled(boolean z) {
+        this.isEnabled = z;
     }
 
     /* renamed from: e */
-    public String m6982e() {
-        return this.f3833e;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: a */
-    public void m6988a(String str) {
-        this.f3833e = str;
+    public void setTextValue(String str) {
+        this.text = str;
     }
 
     /* renamed from: b */
-    public void m6985b(int i) {
-        this.f3834f = i;
+    public void setStateValue4(int i) {
+        this.stateValue4 = i;
     }
 }

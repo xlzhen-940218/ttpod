@@ -16,47 +16,47 @@ public abstract class SectionListAdapter extends BaseAdapter {
     private ArrayList<Integer> sectionIndexList = new ArrayList<>();
 
     /* renamed from: c */
-    private int f3243c = 0;
+    private int stateValue2 = 0;
 
     /* renamed from: a */
     protected LayoutInflater layoutInflater = LayoutInflater.from(BaseApplication.getApplication());
 
     /* renamed from: a */
-    protected abstract int mo5528a();
+    protected abstract int computeValue24();
 
     /* renamed from: a */
-    protected abstract int mo5527a(int i);
+    protected abstract int computeValue23(int i);
 
     /* renamed from: a */
     protected abstract View getSectionConvertView(ViewGroup viewGroup);
 
     /* renamed from: a */
-    protected abstract Object mo5526a(int i, int i2);
+    protected abstract Object getFirstPublishAlbumData(int i, int i2);
 
     /* renamed from: a */
-    protected abstract void mo5525a(int i, int i2, View view);
+    protected abstract void applyThemeStyle8(int i, int i2, View view);
 
     /* renamed from: a */
-    protected abstract void mo5524a(int i, View view);
+    protected abstract void bindViews7(int i, View view);
 
     /* renamed from: b */
     protected abstract View getSubConvertView(ViewGroup viewGroup);
 
     /* renamed from: c */
-    protected abstract Object mo5517c(int i);
+    protected abstract Object resolveResult2(int i);
 
     @Override // android.widget.Adapter
     public final int getCount() {
-        return this.f3243c;
+        return this.stateValue2;
     }
 
     @Override // android.widget.Adapter
     public final Object getItem(int i) {
         if (isSectionIndex(i)) {
-            return mo5517c(findSectionFormSubIndex(i));
+            return resolveResult2(findSectionFormSubIndex(i));
         }
         int m7568e = findSectionFormSubIndex(i);
-        return mo5526a(m7568e, m7571b(i, m7568e));
+        return getFirstPublishAlbumData(m7568e, computeValue2(i, m7568e));
     }
 
     @Override // android.widget.Adapter
@@ -66,20 +66,20 @@ public abstract class SectionListAdapter extends BaseAdapter {
 
     @Override // android.widget.Adapter
     public final View getView(int position, View view, ViewGroup viewGroup) {
-        return isSectionIndex(position) ? getSectionView(position, view, viewGroup) : m7570b(position, view, viewGroup);
+        return isSectionIndex(position) ? getSectionView(position, view, viewGroup) : getViewValue(position, view, viewGroup);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public void m7572b() {
-        int mo5528a = mo5528a();
+    public void performAction() {
+        int computeValue24 = computeValue24();
         this.sectionIndexList.clear();
         int i = 0;
-        for (int i2 = 0; i2 < mo5528a; i2++) {
+        for (int i2 = 0; i2 < computeValue24; i2++) {
             this.sectionIndexList.add(Integer.valueOf(i));
-            i = i + 1 + mo5527a(i2);
+            i = i + 1 + computeValue23(i2);
         }
-        this.f3243c = i;
+        this.stateValue2 = i;
     }
 
     /* renamed from: a */
@@ -91,12 +91,12 @@ public abstract class SectionListAdapter extends BaseAdapter {
             view = getSectionConvertView(viewGroup);
             view.setTag(R.id.tag_view_key, "section");
         }
-        mo5524a(findSectionFormSubIndex(position), view);
+        bindViews7(findSectionFormSubIndex(position), view);
         return view;
     }
 
     /* renamed from: b */
-    protected final View m7570b(int i, View view, ViewGroup viewGroup) {
+    protected final View getViewValue(int i, View view, ViewGroup viewGroup) {
         if (view == null) {
             view = getSubConvertView(viewGroup);
             view.setTag(R.id.tag_view_key, "subItem");
@@ -105,7 +105,7 @@ public abstract class SectionListAdapter extends BaseAdapter {
             view.setTag(R.id.tag_view_key, "subItem");
         }
         int sectionIndex = findSectionFormSubIndex(i);
-        mo5525a(sectionIndex, m7571b(i, sectionIndex), view);
+        applyThemeStyle8(sectionIndex, computeValue2(i, sectionIndex), view);
         return view;
     }
 
@@ -128,13 +128,13 @@ public abstract class SectionListAdapter extends BaseAdapter {
     }
 
     /* renamed from: b */
-    protected int m7571b(int i, int i2) {
+    protected int computeValue2(int i, int i2) {
         return (i - this.sectionIndexList.get(i2).intValue()) - 1;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: f */
-    public int m7567f(int i) {
+    public int computeValue(int i) {
         if (i < this.sectionIndexList.size()) {
             return this.sectionIndexList.get(i).intValue();
         }

@@ -31,7 +31,7 @@ public class DiscoveryFragment extends RecommendPostListFragment {
         if (StringUtils.isEmpty(string)) {
             string = getString(R.string.discovery);
         }
-        getActionBarController().m7193a((CharSequence) string);
+        getActionBarController().updateContent20((CharSequence) string);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

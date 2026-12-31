@@ -10,13 +10,13 @@ import com.sds.android.ttpod.framework.p106a.RomRecognizer;
 public class SystemLockManager {
 
     /* renamed from: a */
-    private static final String f6116a = SystemLockManager.class.getSimpleName();
+    private static final String TAG = SystemLockManager.class.getSimpleName();
 
     /* renamed from: b */
-    private static KeyguardManager f6117b = null;
+    private static KeyguardManager keyguardManager = null;
 
     /* renamed from: c */
-    private static KeyguardManager.KeyguardLock f6118c = null;
+    private static KeyguardManager.KeyguardLock keyguardLock = null;
 
     /* compiled from: SystemLockManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.e.b$a */
@@ -29,8 +29,8 @@ public class SystemLockManager {
     /* renamed from: f */
     private static synchronized void ensureKeyguardManager() {
         synchronized (SystemLockManager.class) {
-            if (f6117b == null) {
-                f6117b = (KeyguardManager) BaseApplication.getApplication().getSystemService("keyguard");
+            if (keyguardManager == null) {
+                keyguardManager = (KeyguardManager) BaseApplication.getApplication().getSystemService("keyguard");
             }
         }
     }
@@ -39,12 +39,12 @@ public class SystemLockManager {
     public static synchronized void disableKeyguard() {
         synchronized (SystemLockManager.class) {
             ensureKeyguardManager();
-            if (f6117b.inKeyguardRestrictedInputMode()) {
-                f6118c = f6117b.newKeyguardLock(f6116a);
-                f6118c.disableKeyguard();
-                LogUtils.debug(f6116a, "--Keyguard disabled");
+            if (keyguardManager.inKeyguardRestrictedInputMode()) {
+                keyguardLock = keyguardManager.newKeyguardLock(TAG);
+                keyguardLock.disableKeyguard();
+                LogUtils.debug(TAG, "--Keyguard disabled");
             } else {
-                f6118c = null;
+                keyguardLock = null;
             }
         }
     }
@@ -52,9 +52,9 @@ public class SystemLockManager {
     /* renamed from: b */
     public static synchronized void reenableKeyguard() {
         synchronized (SystemLockManager.class) {
-            if (f6117b != null && f6118c != null) {
-                f6118c.reenableKeyguard();
-                f6118c = null;
+            if (keyguardManager != null && keyguardLock != null) {
+                keyguardLock.reenableKeyguard();
+                keyguardLock = null;
             }
         }
     }
@@ -63,7 +63,7 @@ public class SystemLockManager {
     public static synchronized boolean isKeyguardLocked() {
         boolean inKeyguardRestrictedInputMode;
         synchronized (SystemLockManager.class) {
-            inKeyguardRestrictedInputMode = f6117b != null ? f6117b.inKeyguardRestrictedInputMode() : false;
+            inKeyguardRestrictedInputMode = keyguardManager != null ? keyguardManager.inKeyguardRestrictedInputMode() : false;
         }
         return inKeyguardRestrictedInputMode;
     }
@@ -72,16 +72,16 @@ public class SystemLockManager {
     public static synchronized void requestUnlock(final OnUnlockListener interfaceC1899a) {
         synchronized (SystemLockManager.class) {
             if (isKeyguardLocked()) {
-                f6117b.exitKeyguardSecurely(new KeyguardManager.OnKeyguardExitResult() { // from class: com.sds.android.ttpod.framework.modules.e.b.1
+                keyguardManager.exitKeyguardSecurely(new KeyguardManager.OnKeyguardExitResult() { // from class: com.sds.android.ttpod.framework.modules.e.b.1
                     @Override // android.app.KeyguardManager.OnKeyguardExitResult
                     public void onKeyguardExitResult(boolean z) {
                         SystemLockManager.exitKeyguardSecurely();
                         if (z) {
-                            LogUtils.debug(SystemLockManager.f6116a, "--Keyguard exited success");
+                            LogUtils.debug(SystemLockManager.TAG, "--Keyguard exited success");
                             interfaceC1899a.onUnlocked();
                             return;
                         }
-                        LogUtils.debug(SystemLockManager.f6116a, "--Keyguard exited failed");
+                        LogUtils.debug(SystemLockManager.TAG, "--Keyguard exited failed");
                     }
                 });
             } else {
@@ -94,7 +94,7 @@ public class SystemLockManager {
     /* renamed from: g */
     public static void exitKeyguardSecurely() {
         if (!RomRecognizer.isXiaomiRom()) {
-            LogUtils.debug(f6116a, "reenable keyguard... ");
+            LogUtils.debug(TAG, "reenable keyguard... ");
             reenableKeyguard();
         }
     }

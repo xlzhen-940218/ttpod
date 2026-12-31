@@ -5,38 +5,38 @@ package com.sds.android.ttpod.component.landscape.p100d;
 public final class Size {
 
     /* renamed from: a */
-    private int f4574a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f4575b;
+    private int stateValue2;
 
     public Size() {
-        this.f4574a = 0;
-        this.f4575b = 0;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
     }
 
     public Size(int i, int i2) {
-        this.f4574a = i;
-        this.f4575b = i2;
+        this.stateValue = i;
+        this.stateValue2 = i2;
     }
 
     /* renamed from: a */
-    public int m6146a() {
-        return this.f4574a;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: a */
-    public void m6145a(int i) {
-        this.f4574a = i;
+    public void setStateValue(int i) {
+        this.stateValue = i;
     }
 
     /* renamed from: b */
-    public int m6143b() {
-        return this.f4575b;
+    public int getStateValue2() {
+        return this.stateValue2;
     }
 
     /* renamed from: b */
-    public void m6142b(int i) {
-        this.f4575b = i;
+    public void setStateValue2(int i) {
+        this.stateValue2 = i;
     }
 }

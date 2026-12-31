@@ -5,38 +5,38 @@ package com.sds.android.ttpod.share.p136a;
 public class ShareResult {
 
     /* renamed from: a */
-    private int f7346a;
+    private int stateValue;
 
     /* renamed from: b */
-    private String f7347b;
+    private String text;
 
     public ShareResult() {
-        this.f7346a = 0;
-        this.f7347b = "";
+        this.stateValue = 0;
+        this.text = "";
     }
 
     public ShareResult(int i, String str) {
-        this.f7346a = i;
-        this.f7347b = str;
+        this.stateValue = i;
+        this.text = str;
     }
 
     /* renamed from: a */
-    public boolean m2092a() {
-        return this.f7346a == 1;
+    public boolean checkCondition() {
+        return this.stateValue == 1;
     }
 
     /* renamed from: a */
-    public void m2091a(int i) {
-        this.f7346a = i;
+    public void setStateValue(int i) {
+        this.stateValue = i;
     }
 
     /* renamed from: b */
-    public String m2089b() {
-        return this.f7347b;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: a */
-    public void m2090a(String str) {
-        this.f7347b = str;
+    public void setTextValue(String str) {
+        this.text = str;
     }
 }

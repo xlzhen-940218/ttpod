@@ -17,47 +17,47 @@ import java.util.Map;
 public final class MonitorModule extends BaseModule {
 
     /* renamed from: a */
-    private SDCardMountReceiver f6078a;
+    private SDCardMountReceiver sdCardMountReceiver;
 
     /* renamed from: b */
-    private SystemMediaScanStartedReceiver f6079b;
+    private SystemMediaScanStartedReceiver systemMediaScanStartedReceiver;
 
     /* renamed from: c */
-    private NetworkTypeChangeReceiver f6080c;
+    private NetworkTypeChangeReceiver networkTypeChangeReceiver;
 
     /* renamed from: d */
-    private PushClientIdReceiver f6081d;
+    private PushClientIdReceiver pushClientIdReceiver;
 
     /* renamed from: e */
-    private CallStateReceiver f6082e;
+    private CallStateReceiver callStateReceiver;
 
     /* renamed from: f */
-    private LockScreenReceiver f6083f;
+    private LockScreenReceiver lockScreenReceiver;
 
     /* renamed from: g */
     private SearchEventReceiver searchEventReceiver;
 
     /* renamed from: h */
-    private DownloadStateReceiver f6085h;
+    private DownloadStateReceiver downloadStateReceiver;
 
     /* renamed from: i */
-    private HeadsetPlugReceiver f6086i;
+    private HeadsetPlugReceiver headsetPlugReceiver;
 
     /* renamed from: j */
-    private AudioEffectChangedReceiver f6087j;
+    private AudioEffectChangedReceiver audioEffectChangedReceiver;
 
     /* renamed from: k */
-    private PhoneStateListener f6088k = new PhoneStateListener() { // from class: com.sds.android.ttpod.framework.modules.core.monitor.b.1
+    private PhoneStateListener phoneStateListener = new PhoneStateListener() { // from class: com.sds.android.ttpod.framework.modules.core.monitor.b.1
 
         /* renamed from: b */
-        private int f6090b = -1;
+        private int stateValue = -1;
 
         @Override // android.telephony.PhoneStateListener
         public void onCallStateChanged(int i, String str) {
             super.onCallStateChanged(i, str);
-            if (i != this.f6090b) {
+            if (i != this.stateValue) {
                 LogUtils.debug("MonitorModule", "onCallStateChanged");
-                this.f6090b = i;
+                this.stateValue = i;
                 switch (i) {
                     case 1:
                         ReceiverUtils.sendBroadcast(MonitorModule.sContext, new Intent(Action.CALL_STATE_RINGING));
@@ -78,26 +78,26 @@ public final class MonitorModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        this.f6078a = new SDCardMountReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6078a, SDCardMountReceiver.createIntentFilter());
-        this.f6079b = new SystemMediaScanStartedReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6079b, SystemMediaScanStartedReceiver.createIntentFilter());
-        this.f6080c = new NetworkTypeChangeReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6080c, NetworkTypeChangeReceiver.createIntentFilter());
-        this.f6081d = new PushClientIdReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6081d, PushClientIdReceiver.createIntentFilter());
-        this.f6082e = new CallStateReceiver(this.f6088k);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6082e, CallStateReceiver.createIntentFilter());
-        this.f6083f = new LockScreenReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6083f, LockScreenReceiver.createIntentFilter());
+        this.sdCardMountReceiver = new SDCardMountReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.sdCardMountReceiver, SDCardMountReceiver.createIntentFilter());
+        this.systemMediaScanStartedReceiver = new SystemMediaScanStartedReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.systemMediaScanStartedReceiver, SystemMediaScanStartedReceiver.createIntentFilter());
+        this.networkTypeChangeReceiver = new NetworkTypeChangeReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.networkTypeChangeReceiver, NetworkTypeChangeReceiver.createIntentFilter());
+        this.pushClientIdReceiver = new PushClientIdReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.pushClientIdReceiver, PushClientIdReceiver.createIntentFilter());
+        this.callStateReceiver = new CallStateReceiver(this.phoneStateListener);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.callStateReceiver, CallStateReceiver.createIntentFilter());
+        this.lockScreenReceiver = new LockScreenReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.lockScreenReceiver, LockScreenReceiver.createIntentFilter());
         this.searchEventReceiver = new SearchEventReceiver();
         com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.searchEventReceiver, SearchEventReceiver.createIntentFilter());
-        this.f6085h = new DownloadStateReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6085h, DownloadStateReceiver.createIntentFilter());
-        this.f6086i = new HeadsetPlugReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6086i, HeadsetPlugReceiver.createIntentFilter());
-        this.f6087j = new AudioEffectChangedReceiver();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.f6087j, AudioEffectChangedReceiver.createIntentFilter());
+        this.downloadStateReceiver = new DownloadStateReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.downloadStateReceiver, DownloadStateReceiver.createIntentFilter());
+        this.headsetPlugReceiver = new HeadsetPlugReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.headsetPlugReceiver, HeadsetPlugReceiver.createIntentFilter());
+        this.audioEffectChangedReceiver = new AudioEffectChangedReceiver();
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(sContext, this.audioEffectChangedReceiver, AudioEffectChangedReceiver.createIntentFilter());
         registerReceivers();
     }
 
@@ -108,23 +108,23 @@ public final class MonitorModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onDestroy() {
         super.onDestroy();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6079b);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6078a);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6080c);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6081d);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6082e);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6083f);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.systemMediaScanStartedReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.sdCardMountReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.networkTypeChangeReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.pushClientIdReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.callStateReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.lockScreenReceiver);
         com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.searchEventReceiver);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6085h);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6086i);
-        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.f6087j);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.downloadStateReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.headsetPlugReceiver);
+        com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(sContext, this.audioEffectChangedReceiver);
         unregisterReceivers();
     }
 
     /* renamed from: b */
     private void registerReceivers() {
         try {
-            ((TelephonyManager) sContext.getSystemService("phone")).listen(this.f6088k, 32);
+            ((TelephonyManager) sContext.getSystemService("phone")).listen(this.phoneStateListener, 32);
         } catch (Throwable th) {
             th.printStackTrace();
         }
@@ -133,7 +133,7 @@ public final class MonitorModule extends BaseModule {
     /* renamed from: c */
     private void unregisterReceivers() {
         try {
-            ((TelephonyManager) sContext.getSystemService("phone")).listen(this.f6088k, 0);
+            ((TelephonyManager) sContext.getSystemService("phone")).listen(this.phoneStateListener, 0);
         } catch (Throwable th) {
             th.printStackTrace();
         }

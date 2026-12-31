@@ -4,5 +4,5 @@ package com.sds.android.ttpod.widget.wheelview;
 /* loaded from: classes.dex */
 public interface OnWheelChangedListener {
     /* renamed from: a */
-    void m1163a(WheelView wheelView, int i, int i2);
+    void handleWheelView(WheelView wheelView, int i, int i2);
 }

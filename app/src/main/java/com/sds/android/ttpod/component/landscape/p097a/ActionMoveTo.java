@@ -8,47 +8,47 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 public class ActionMoveTo extends ActionInterval implements Cloneable {
 
     /* renamed from: e */
-    protected PointF f4356e;
+    protected PointF pointF3;
 
     /* renamed from: f */
-    protected PointF f4357f;
+    protected PointF pointF4;
 
     /* renamed from: g */
-    protected PointF f4358g;
+    protected PointF pointF5;
 
     public ActionMoveTo(float f, PointF pointF) {
         super(f);
-        this.f4356e = new PointF();
-        this.f4357f = new PointF();
-        this.f4358g = new PointF();
-        this.f4357f.set(pointF);
+        this.pointF3 = new PointF();
+        this.pointF4 = new PointF();
+        this.pointF5 = new PointF();
+        this.pointF4.set(pointF);
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6344a(Scene scene) {
-        super.mo6344a(scene);
-        this.f4356e.set(scene.m6257m().m6255a());
-        this.f4358g.set(this.f4357f.x - this.f4356e.x, this.f4357f.y - this.f4356e.y);
+    public void handleScene2(Scene scene) {
+        super.handleScene2(scene);
+        this.pointF3.set(scene.getItemHolder3().getPointF());
+        this.pointF5.set(this.pointF4.x - this.pointF3.x, this.pointF4.y - this.pointF3.y);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: b */
-    public void mo6342b(float f) {
-        this.f4351a.m6257m().m6253a(this.f4356e.x + (this.f4358g.x * f), this.f4356e.y + (this.f4358g.y * f));
+    public void handleRatio15(float f) {
+        this.scene2.getItemHolder3().handleRatio10(this.pointF3.x + (this.pointF5.x * f), this.pointF3.y + (this.pointF5.y * f));
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.ActionFiniteTime
     /* renamed from: c */
     public ActionMoveTo clone() {
         ActionMoveTo actionMoveTo = (ActionMoveTo) super.clone();
-        actionMoveTo.f4356e = new PointF();
-        actionMoveTo.f4356e.set(this.f4356e);
-        actionMoveTo.f4357f = new PointF();
-        actionMoveTo.f4357f.set(this.f4357f);
-        actionMoveTo.f4358g = new PointF();
-        actionMoveTo.f4358g.set(this.f4358g);
+        actionMoveTo.pointF3 = new PointF();
+        actionMoveTo.pointF3.set(this.pointF3);
+        actionMoveTo.pointF4 = new PointF();
+        actionMoveTo.pointF4.set(this.pointF4);
+        actionMoveTo.pointF5 = new PointF();
+        actionMoveTo.pointF5.set(this.pointF5);
         return actionMoveTo;
     }
 }

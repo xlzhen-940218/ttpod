@@ -11,17 +11,17 @@ import android.os.RemoteException;
 /* loaded from: classes.dex */
 public interface RemoteSSO extends IInterface {
     /* renamed from: a */
-    String mo9779a() throws RemoteException;
+    String buildText2() throws RemoteException;
 
     /* renamed from: b */
-    String mo9778b() throws RemoteException;
+    String buildText() throws RemoteException;
 
     /* compiled from: RemoteSSO.java */
     /* renamed from: com.c.a.a$a */
     /* loaded from: classes.dex */
-    public static abstract class AbstractBinderC0329a extends Binder implements RemoteSSO {
+    public static abstract class CustomBinder extends Binder implements RemoteSSO {
         /* renamed from: a */
-        public static RemoteSSO m9780a(IBinder iBinder) {
+        public static RemoteSSO getRemoteSSO(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
@@ -29,7 +29,7 @@ public interface RemoteSSO extends IInterface {
             if (queryLocalInterface != null && (queryLocalInterface instanceof RemoteSSO)) {
                 return (RemoteSSO) queryLocalInterface;
             }
-            return new C0330a(iBinder);
+            return new ItemHolder(iBinder);
         }
 
         @Override // android.os.Binder
@@ -37,13 +37,13 @@ public interface RemoteSSO extends IInterface {
             switch (i) {
                 case 1:
                     parcel.enforceInterface("com.sina.sso.RemoteSSO");
-                    String a = mo9779a();
+                    String a = buildText2();
                     parcel2.writeNoException();
                     parcel2.writeString(a);
                     return true;
                 case 2:
                     parcel.enforceInterface("com.sina.sso.RemoteSSO");
-                    String b = mo9778b();
+                    String b = buildText();
                     parcel2.writeNoException();
                     parcel2.writeString(b);
                     return true;
@@ -58,28 +58,28 @@ public interface RemoteSSO extends IInterface {
         /* compiled from: RemoteSSO.java */
         /* renamed from: com.c.a.a$a$a */
         /* loaded from: classes.dex */
-        private static class C0330a implements RemoteSSO {
+        private static class ItemHolder implements RemoteSSO {
 
             /* renamed from: a */
-            private IBinder f1382a;
+            private IBinder iBinder;
 
-            C0330a(IBinder iBinder) {
-                this.f1382a = iBinder;
+            ItemHolder(IBinder iBinder) {
+                this.iBinder = iBinder;
             }
 
             @Override // android.os.IInterface
             public IBinder asBinder() {
-                return this.f1382a;
+                return this.iBinder;
             }
 
             @Override // com.p021c.p022a.RemoteSSO
             /* renamed from: a */
-            public String mo9779a() throws RemoteException {
+            public String buildText2() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sina.sso.RemoteSSO");
-                    this.f1382a.transact(1, obtain, obtain2, 0);
+                    this.iBinder.transact(1, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readString();
                 } finally {
@@ -90,12 +90,12 @@ public interface RemoteSSO extends IInterface {
 
             @Override // com.p021c.p022a.RemoteSSO
             /* renamed from: b */
-            public String mo9778b() throws RemoteException {
+            public String buildText() throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken("com.sina.sso.RemoteSSO");
-                    this.f1382a.transact(2, obtain, obtain2, 0);
+                    this.iBinder.transact(2, obtain, obtain2, 0);
                     obtain2.readException();
                     return obtain2.readString();
                 } finally {

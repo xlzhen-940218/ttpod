@@ -10,8 +10,8 @@ public class ActionFadeOut extends ActionInterval implements Cloneable {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: b */
-    public void mo6342b(float f) {
-        this.f4351a.m6257m().m6230h(1.0f - f);
+    public void handleRatio15(float f) {
+        this.scene2.getItemHolder3().setRatio77(1.0f - f);
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.ActionFiniteTime

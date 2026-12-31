@@ -12,54 +12,54 @@ import java.nio.FloatBuffer;
 public class Background extends Scene {
 
     /* renamed from: a */
-    private FloatBuffer f4390a;
+    private FloatBuffer floatBuffer;
 
     /* renamed from: b */
-    private FloatBuffer f4391b;
+    private FloatBuffer floatBuffer2;
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.Scene, com.sds.android.ttpod.component.landscape.p098b.Node
     /* renamed from: a */
-    public void mo6188a() {
-        super.mo6188a();
-        this.f4390a.clear();
-        this.f4391b.clear();
+    public void performAction27() {
+        super.performAction27();
+        this.floatBuffer.clear();
+        this.floatBuffer2.clear();
     }
 
     public Background() {
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
         allocateDirect.order(ByteOrder.nativeOrder());
-        this.f4390a = allocateDirect.asFloatBuffer();
+        this.floatBuffer = allocateDirect.asFloatBuffer();
         ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
         allocateDirect2.order(ByteOrder.nativeOrder());
-        this.f4391b = allocateDirect2.asFloatBuffer();
-        this.f4497l = new Texture2D("Background");
+        this.floatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.texture = new Texture2D("Background");
     }
 
     /* renamed from: a */
-    public void m6324a(Bitmap bitmap) {
-        ((Texture2D) this.f4497l).m6167b(bitmap, true);
-        this.f4391b.clear();
-        this.f4391b.position(0);
-        this.f4391b.put(new float[]{0.0f, this.f4497l.m6169d(), this.f4497l.m6170c(), this.f4497l.m6169d(), 0.0f, 0.0f, this.f4497l.m6170c(), 0.0f});
-        this.f4391b.position(0);
+    public void handleBitmap5(Bitmap bitmap) {
+        ((Texture2D) this.texture).handleBitmap2(bitmap, true);
+        this.floatBuffer2.clear();
+        this.floatBuffer2.position(0);
+        this.floatBuffer2.put(new float[]{0.0f, this.texture.getRatio2(), this.texture.getRatio(), this.texture.getRatio2(), 0.0f, 0.0f, this.texture.getRatio(), 0.0f});
+        this.floatBuffer2.position(0);
     }
 
     /* renamed from: a */
-    public void m6325a(int i, int i2) {
-        this.f4390a.clear();
-        this.f4390a.position(0);
-        this.f4390a.put(new float[]{0.0f, 0.0f, i, 0.0f, 0.0f, i2, i, i2});
-        this.f4390a.position(0);
+    public void updateContent9(int i, int i2) {
+        this.floatBuffer.clear();
+        this.floatBuffer.position(0);
+        this.floatBuffer.put(new float[]{0.0f, 0.0f, i, 0.0f, 0.0f, i2, i, i2});
+        this.floatBuffer.position(0);
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.Scene
     /* renamed from: b */
-    public void mo6185b() {
-        super.mo6185b();
-        GLES10.glBindTexture(3553, this.f4497l.m6175a());
-        GLES10.glColor4f(this.f4498m.m6231h(), this.f4498m.m6228i(), this.f4498m.m6226j(), this.f4498m.m6224k());
-        GLES10.glVertexPointer(2, 5126, 0, this.f4390a);
-        GLES10.glTexCoordPointer(2, 5126, 0, this.f4391b);
+    public void performAction26() {
+        super.performAction26();
+        GLES10.glBindTexture(3553, this.texture.getStateValue());
+        GLES10.glColor4f(this.itemHolder.getRatio74(), this.itemHolder.getRatio75(), this.itemHolder.getRatio76(), this.itemHolder.getRatio77());
+        GLES10.glVertexPointer(2, 5126, 0, this.floatBuffer);
+        GLES10.glTexCoordPointer(2, 5126, 0, this.floatBuffer2);
         GLES10.glDrawArrays(5, 0, 4);
         GLES10.glBlendFunc(770, 1);
         GLES10.glEnableClientState(32886);

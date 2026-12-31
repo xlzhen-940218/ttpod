@@ -101,25 +101,25 @@ public class SSlide extends SComponent<SeekBarExpansion> {
     private class SlideLayoutParams extends SkinLayoutParams {
 
         /* renamed from: b */
-        private int f6493b;
+        private int stateValue10;
 
         /* renamed from: c */
-        private int f6494c;
+        private int stateValue11;
 
         /* renamed from: d */
-        private int f6495d;
+        private int stateValue12;
 
         /* renamed from: e */
-        private int f6496e;
+        private int stateValue13;
 
         public SlideLayoutParams(KXmlParser kXmlParser, int i) {
             super(kXmlParser, i);
             Rect m3701a = ValueParser.xmlToRect(kXmlParser.getAttributeValue(null, "SlidePadding"), (Rect) null);
             if (m3701a != null) {
-                this.f6493b = m3701a.left;
-                this.f6496e = m3701a.bottom;
-                this.f6495d = m3701a.right;
-                this.f6494c = m3701a.top;
+                this.stateValue10 = m3701a.left;
+                this.stateValue13 = m3701a.bottom;
+                this.stateValue12 = m3701a.right;
+                this.stateValue11 = m3701a.top;
             }
         }
 
@@ -130,7 +130,7 @@ public class SSlide extends SComponent<SeekBarExpansion> {
             super.applyLayout(view, i, i2);
             int d = getRight() - getLeft();
             int e = getBottom() - getTop();
-            view.setPadding(view.getPaddingLeft() + ValueParser.getSize(this.f6493b, d), view.getPaddingTop() + ValueParser.getSize(this.f6494c, e), ValueParser.getSize(this.f6495d, d) + view.getPaddingRight(), ValueParser.getSize(this.f6496e, e) + view.getPaddingBottom());
+            view.setPadding(view.getPaddingLeft() + ValueParser.getSize(this.stateValue10, d), view.getPaddingTop() + ValueParser.getSize(this.stateValue11, e), ValueParser.getSize(this.stateValue12, d) + view.getPaddingRight(), ValueParser.getSize(this.stateValue13, e) + view.getPaddingBottom());
         }
     }
 }

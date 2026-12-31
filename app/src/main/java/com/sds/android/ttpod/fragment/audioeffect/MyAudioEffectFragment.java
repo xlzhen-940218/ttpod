@@ -175,7 +175,7 @@ public class MyAudioEffectFragment extends BaseFragment {
         }
 
         /* renamed from: a */
-        public IntentFilter m5739a() {
+        public IntentFilter createIntentFilter() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(Action.PLAY_STATUS_CHANGED);
             return intentFilter;
@@ -196,7 +196,7 @@ public class MyAudioEffectFragment extends BaseFragment {
     private void loadMonitor() {
         LogUtils.debug(TAG, "loadMonitor");
         this.mPlayStatusMonitor = new PlayStatusMonitor();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.mPlayStatusMonitor, this.mPlayStatusMonitor.m5739a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.mPlayStatusMonitor, this.mPlayStatusMonitor.createIntentFilter());
     }
 
     public void updateSaveEffectToNetwork(AudioEffectAddResult audioEffectAddResult) {
@@ -243,14 +243,14 @@ public class MyAudioEffectFragment extends BaseFragment {
             AudioEffectUserExp exp = audioEffectUserResult.getData().getExp();
             if (exp != null) {
                 int total = exp.getTotal();
-                EffectLevelItem m7148a = EffectLevelItemHelper.m7148a(total);
-                this.mImgLevel.setImageResource(m7148a.m7164b());
-                this.mLevel.setText(m7148a.m7173a());
-                int m7158c = m7148a.m7158c() + 1;
+                EffectLevelItem getEffectLevelItem = EffectLevelItemHelper.getEffectLevelItem(total);
+                this.mImgLevel.setImageResource(getEffectLevelItem.getStateValue());
+                this.mLevel.setText(getEffectLevelItem.getTextValue());
+                int getStateValue3 = getEffectLevelItem.getStateValue3() + 1;
                 if (total < 10000) {
-                    this.mUpgradeLeftScore.setText(getString(R.string.effect_user_detail_update_left_score, Integer.valueOf(m7158c - total)));
-                    this.mTotalScore.setText(getString(R.string.effect_user_detail_total_score, Integer.valueOf(m7158c)));
-                    this.mEffectLevelProgressbar.setProgress((total * 100) / m7158c);
+                    this.mUpgradeLeftScore.setText(getString(R.string.effect_user_detail_update_left_score, Integer.valueOf(getStateValue3 - total)));
+                    this.mTotalScore.setText(getString(R.string.effect_user_detail_total_score, Integer.valueOf(getStateValue3)));
+                    this.mEffectLevelProgressbar.setProgress((total * 100) / getStateValue3);
                     return;
                 }
                 this.mUpgradeLeftScore.setText(R.string.effect_user_detail_score_max);
@@ -258,18 +258,18 @@ public class MyAudioEffectFragment extends BaseFragment {
                 this.mEffectLevelProgressbar.setProgress(100);
             }
         } else if (getUserVisibleHint()) {
-            PopupsUtils.m6760a((int) R.string.network_error);
+            PopupsUtils.updateContent((int) R.string.network_error);
         }
     }
 
     public void updateQueryPrivateEffect(List<PrivateEffectItem> list, List<MediaItem> list2) {
-        this.mLoadingLayer.setState(StateView.EnumC2248b.SUCCESS);
+        this.mLoadingLayer.setState(StateView.ResultStatus.SUCCESS);
         this.mMyEffectListFragment.updateData(list);
         this.mMediaItemList = list2;
         boolean z = list.size() > 0;
         CloudAudioEffectActivity cloudAudioEffectActivity = (CloudAudioEffectActivity) getActivity();
         cloudAudioEffectActivity.setHasPrivateAudioEffect(z);
-        cloudAudioEffectActivity.getDeleteAction().m7155c(cloudAudioEffectActivity.isMyAudioEffectFragmentPage() ? z : false);
+        cloudAudioEffectActivity.getDeleteAction().updateContent11(cloudAudioEffectActivity.isMyAudioEffectFragmentPage() ? z : false);
         this.mNetTemporaryGroupSynced = false;
         if (z) {
             this.mListTitle.setVisibility(View.VISIBLE);
@@ -299,7 +299,7 @@ public class MyAudioEffectFragment extends BaseFragment {
         this.mListTitle = (TextView) this.mMyAudioEffectRootView.findViewById(R.id.myeffect_title);
         this.mListTitleTip = (TextView) this.mMyAudioEffectRootView.findViewById(R.id.myeffect_title_tip);
         this.mLoadingLayer = (StateView) this.mMyAudioEffectRootView.findViewById(R.id.loading_my_effect);
-        this.mLoadingLayer.setState(StateView.EnumC2248b.LOADING);
+        this.mLoadingLayer.setState(StateView.ResultStatus.LOADING);
     }
 
     public void onDeleteActionItemClick() {
@@ -357,7 +357,7 @@ public class MyAudioEffectFragment extends BaseFragment {
 
     /* loaded from: classes.dex */
     public class MyEffectListFragment extends BaseEffectListFragment {
-        private RunnableC1406a mUpdateRunnable = new RunnableC1406a();
+        private ActionRunnable7 mUpdateRunnable = new ActionRunnable7();
         private int mSelectItem = -1;
 
         public MyEffectListFragment() {
@@ -375,18 +375,18 @@ public class MyAudioEffectFragment extends BaseFragment {
         protected View getEffectItem(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = getLayoutInflater(null).inflate(R.layout.myeffect_list_item_new, (ViewGroup) null);
-                view.setTag(new C1407a(view));
+                view.setTag(new ViewHolder11(view));
             }
             PrivateEffectItem privateEffectItem = this.mMyEffectItemList.get(i);
-            C1407a c1407a = (C1407a) view.getTag();
+            ViewHolder11 c1407a = (ViewHolder11) view.getTag();
             String getEffectId = privateEffectItem.getEffectId();
             int lastIndexOf = getEffectId.lastIndexOf("-");
             String str = getEffectId.substring(0, lastIndexOf) + "   " + getString(R.string.effect_provide_by, privateEffectItem.getSongName());
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
             spannableStringBuilder.setSpan(new ForegroundColorSpan(Color.parseColor("#80ffffff")), lastIndexOf, str.length(), 33);
-            c1407a.f4975b.setText(spannableStringBuilder);
-            c1407a.f4976c.setText(getEffectId.substring(lastIndexOf + 1));
-            EqualizerWaveViewHelper.m7147a(c1407a.f4977d, privateEffectItem.getEqualizerData());
+            c1407a.textviewTitle2.setText(spannableStringBuilder);
+            c1407a.textviewTitle22.setText(getEffectId.substring(lastIndexOf + 1));
+            EqualizerWaveViewHelper.handleEqualizerAnimationWaveView(c1407a.waveviewEffectEqualizerEqu, privateEffectItem.getEqualizerData());
             if (!MyAudioEffectFragment.this.mIsItemClicked) {
                 if (MyAudioEffectFragment.this.mIsCloudAudioOpen && MyAudioEffectFragment.this.mCurrentMediaItem != null && StringUtils.equals(privateEffectItem.getMediaItem().getID(), MyAudioEffectFragment.this.mCurrentMediaItem.getID())) {
                     this.mSelectItem = i;
@@ -395,15 +395,15 @@ public class MyAudioEffectFragment extends BaseFragment {
                 }
             }
             if (i != this.mSelectItem || SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
-                c1407a.f4982i.setBackgroundResource(R.drawable.recommand_list_hit_xml);
+                c1407a.imagePlay.setBackgroundResource(R.drawable.recommand_list_hit_xml);
             } else {
-                c1407a.f4982i.setBackgroundResource(R.drawable.myeffect_pause);
+                c1407a.imagePlay.setBackgroundResource(R.drawable.myeffect_pause);
             }
-            c1407a.f4978e.setSelected(i == this.mSelectItem);
-            c1407a.f4982i.setSelected(i == this.mSelectItem);
-            c1407a.f4979f.setValue(RadialProgressWidget.m1404b(privateEffectItem.getBass()));
-            c1407a.f4980g.setValue(RadialProgressWidget.m1404b(privateEffectItem.getVirtualizer()));
-            c1407a.f4981h.setValue(RadialProgressWidget.m1404b(privateEffectItem.getReverb()));
+            c1407a.layoutRoot.setSelected(i == this.mSelectItem);
+            c1407a.imagePlay.setSelected(i == this.mSelectItem);
+            c1407a.rotatebuttonBassBoost.setValue(RadialProgressWidget.computeValue2(privateEffectItem.getBass()));
+            c1407a.rotatebuttonTrebleBoost.setValue(RadialProgressWidget.computeValue2(privateEffectItem.getVirtualizer()));
+            c1407a.rotatebuttonSurround.setValue(RadialProgressWidget.computeValue2(privateEffectItem.getReverb()));
             return view;
         }
 
@@ -452,8 +452,8 @@ public class MyAudioEffectFragment extends BaseFragment {
 
         /* renamed from: com.sds.android.ttpod.fragment.audioeffect.MyAudioEffectFragment$MyEffectListFragment$a */
         /* loaded from: classes.dex */
-        public class RunnableC1406a implements Runnable {
-            public RunnableC1406a() {
+        public class ActionRunnable7 implements Runnable {
+            public ActionRunnable7() {
             }
 
             @Override // java.lang.Runnable
@@ -465,44 +465,44 @@ public class MyAudioEffectFragment extends BaseFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.audioeffect.MyAudioEffectFragment$a */
     /* loaded from: classes.dex */
-    private class C1407a {
+    private class ViewHolder11 {
 
         /* renamed from: b */
-        private TextView f4975b;
+        private TextView textviewTitle2;
 
         /* renamed from: c */
-        private TextView f4976c;
+        private TextView textviewTitle22;
 
         /* renamed from: d */
-        private EqualizerAnimationWaveView f4977d;
+        private EqualizerAnimationWaveView waveviewEffectEqualizerEqu;
 
         /* renamed from: e */
-        private RelativeLayout f4978e;
+        private RelativeLayout layoutRoot;
 
         /* renamed from: f */
-        private CircularProgress f4979f;
+        private CircularProgress rotatebuttonBassBoost;
 
         /* renamed from: g */
-        private CircularProgress f4980g;
+        private CircularProgress rotatebuttonTrebleBoost;
 
         /* renamed from: h */
-        private CircularProgress f4981h;
+        private CircularProgress rotatebuttonSurround;
 
         /* renamed from: i */
-        private ImageView f4982i;
+        private ImageView imagePlay;
 
-        public C1407a(View view) {
-            this.f4975b = (TextView) view.findViewById(R.id.textview_title);
-            this.f4976c = (TextView) view.findViewById(R.id.textview_title_2);
-            this.f4977d = (EqualizerAnimationWaveView) view.findViewById(R.id.waveview_effect_equalizer_equ);
-            this.f4978e = (RelativeLayout) view.findViewById(R.id.layout_root);
-            this.f4979f = (CircularProgress) view.findViewById(R.id.rotatebutton_bass_boost);
-            this.f4979f.setPaintText(VersionUpdateConst.KEY_BAIDU_UPDATE_CATEGORY);
-            this.f4980g = (CircularProgress) view.findViewById(R.id.rotatebutton_treble_boost);
-            this.f4980g.setPaintText("T");
-            this.f4981h = (CircularProgress) view.findViewById(R.id.rotatebutton_surround);
-            this.f4981h.setPaintText("S");
-            this.f4982i = (ImageView) view.findViewById(R.id.image_play);
+        public ViewHolder11(View view) {
+            this.textviewTitle2 = (TextView) view.findViewById(R.id.textview_title);
+            this.textviewTitle22 = (TextView) view.findViewById(R.id.textview_title_2);
+            this.waveviewEffectEqualizerEqu = (EqualizerAnimationWaveView) view.findViewById(R.id.waveview_effect_equalizer_equ);
+            this.layoutRoot = (RelativeLayout) view.findViewById(R.id.layout_root);
+            this.rotatebuttonBassBoost = (CircularProgress) view.findViewById(R.id.rotatebutton_bass_boost);
+            this.rotatebuttonBassBoost.setPaintText(VersionUpdateConst.KEY_BAIDU_UPDATE_CATEGORY);
+            this.rotatebuttonTrebleBoost = (CircularProgress) view.findViewById(R.id.rotatebutton_treble_boost);
+            this.rotatebuttonTrebleBoost.setPaintText("T");
+            this.rotatebuttonSurround = (CircularProgress) view.findViewById(R.id.rotatebutton_surround);
+            this.rotatebuttonSurround.setPaintText("S");
+            this.imagePlay = (ImageView) view.findViewById(R.id.image_play);
         }
     }
 }

@@ -67,13 +67,13 @@ public class BackgroundRecommendFragment extends BackgroundBaseFragment implemen
     public void updateBackgroundList(ArrayList<BackgroundItem> arrayList) {
         if (this.mBackgroundAdapter == null || arrayList == null) {
             if (this.mStateView != null) {
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
                 return;
             }
             return;
         }
-        this.mBackgroundAdapter.m5366a(arrayList);
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mBackgroundAdapter.refreshListData20(arrayList);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment
@@ -98,7 +98,7 @@ public class BackgroundRecommendFragment extends BackgroundBaseFragment implemen
     }
 
     private BackgroundItem getItemForName(String str) {
-        Iterator<BackgroundItem> it = this.mBackgroundAdapter.m5365b().iterator();
+        Iterator<BackgroundItem> it = this.mBackgroundAdapter.getBackgroundItemList().iterator();
         while (it.hasNext()) {
             BackgroundItem next = it.next();
             if (next.getImageName().equals(str)) {

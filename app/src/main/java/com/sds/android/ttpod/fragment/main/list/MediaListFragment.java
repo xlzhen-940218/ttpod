@@ -55,7 +55,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     private static final int COLOR_DOWNLOADED = -9707185;
     private static final int COLOR_DOWNLOADING = -2327585;
     private static final int COLOR_DOWNLOAD_ERROR = -383198;
-    private static final ArrayList<C1657a> GROUP_PAGE_LIST = new ArrayList<>();
+    private static final ArrayList<ItemHolder12> GROUP_PAGE_LIST = new ArrayList<>();
     private static final String TAG = "MediaListFragment";
     private EditRequestListener mEditRequestListener;
     private boolean mNeedCountStastic;
@@ -84,32 +84,32 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     };
 
     static {
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_ALL_LOCAL, SPage.PAGE_LOCAL_SONG));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_ARTIST_PREFIX, SPage.PAGE_LOCAL_ARTIST_DETAIL));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_ALBUM_PREFIX, SPage.PAGE_LOCAL_ALBUM_DETAIL));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_FOLDER_PREFIX, SPage.PAGE_LOCAL_FOLDER_DETAIL));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_RECENTLY_ADD, SPage.PAGE_RECENT_ADDED));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_RECENTLY_PLAY, SPage.PAGE_RECENT_PLAY));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_FAV, SPage.PAGE_MY_FAVORITE));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_DOWNLOAD, SPage.PAGE_MY_DOWNLOAD_DOWNLOADED));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_MUSICCIRCLE_PREFIX, SPage.PAGE_MY_SONGLIST_ONLINE_DETAIL));
-        GROUP_PAGE_LIST.add(new C1657a(MediaStorage.GROUP_ID_CUSTOM_PREFIX, SPage.PAGE_MY_SONGLIST_LOCAL_DETAIL));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_ALL_LOCAL, SPage.PAGE_LOCAL_SONG));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_ARTIST_PREFIX, SPage.PAGE_LOCAL_ARTIST_DETAIL));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_ALBUM_PREFIX, SPage.PAGE_LOCAL_ALBUM_DETAIL));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_FOLDER_PREFIX, SPage.PAGE_LOCAL_FOLDER_DETAIL));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_RECENTLY_ADD, SPage.PAGE_RECENT_ADDED));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_RECENTLY_PLAY, SPage.PAGE_RECENT_PLAY));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_FAV, SPage.PAGE_MY_FAVORITE));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_DOWNLOAD, SPage.PAGE_MY_DOWNLOAD_DOWNLOADED));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_MUSICCIRCLE_PREFIX, SPage.PAGE_MY_SONGLIST_ONLINE_DETAIL));
+        GROUP_PAGE_LIST.add(new ItemHolder12(MediaStorage.GROUP_ID_CUSTOM_PREFIX, SPage.PAGE_MY_SONGLIST_LOCAL_DETAIL));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.list.MediaListFragment$a */
     /* loaded from: classes.dex */
-    public static class C1657a {
+    public static class ItemHolder12 {
 
         /* renamed from: a */
-        private String f5391a;
+        private String text15;
 
         /* renamed from: b */
-        private SPage f5392b;
+        private SPage sPage3;
 
-        public C1657a(String str, SPage sPage) {
-            this.f5391a = str;
-            this.f5392b = sPage;
+        public ItemHolder12(String str, SPage sPage) {
+            this.text15 = str;
+            this.sPage3 = sPage;
         }
     }
 
@@ -132,11 +132,11 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
 
     public static SPage pageFromGroupId(String str) {
         SPage sPage = SPage.PAGE_NONE;
-        Iterator<C1657a> it = GROUP_PAGE_LIST.iterator();
+        Iterator<ItemHolder12> it = GROUP_PAGE_LIST.iterator();
         while (it.hasNext()) {
-            C1657a next = it.next();
-            if (str.startsWith(next.f5391a)) {
-                return next.f5392b;
+            ItemHolder12 next = it.next();
+            if (str.startsWith(next.text15)) {
+                return next.sPage3;
             }
         }
         return sPage;
@@ -157,7 +157,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
             int getCurrentPlayIndex = SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentPlayIndex();
             selectRow(getCurrentPlayIndex);
             if (this.mAZSideBar != null) {
-                this.mAZSideBar.m1920a(getCurrentPlayIndex);
+                this.mAZSideBar.updateContent38(getCurrentPlayIndex);
             }
         }
         if (this.mGroupID.equals(MediaStorage.GROUP_ID_DOWNLOAD)) {
@@ -335,9 +335,9 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     public static void showMediaRightContextMenu(Activity activity, MediaItem mediaItem, String str, BaseDialog.OnClickListener<MoreOptionalDialog> onClickListener) {
         boolean m8419a = FileUtils.exists(mediaItem.getLocalDataSource());
         if (mediaItem.isOnline() && !m8419a) {
-            new DownloadMenuHandler(activity).m6927a(mediaItem, null);
+            new DownloadMenuHandler(activity).savePreferenceValue(mediaItem, null);
         } else if (m8419a) {
-            PopupsUtils.m6705c(activity, mediaItem);
+            PopupsUtils.handleActivity(activity, mediaItem);
         }
     }
 
@@ -463,16 +463,16 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     public View getMediaItemView(final MediaItem mediaItem, View view, ViewGroup viewGroup, final int i) {
         View mediaItemView = super.getMediaItemView(mediaItem, view, viewGroup, i);
         MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) mediaItemView.getTag();
-        mediaItemViewHolder.m6969a((StringUtils.equals(this.mOrderBy, MediaStorage.MEDIA_ORDER_BY_FILE_NAME) || StringUtils.equals(this.mOrderBy, MediaStorage.MEDIA_ORDER_BY_FILE_NAME_DESC)) ? FileUtils.getFilename(mediaItem.getLocalDataSource()) : TTTextUtils.validateString(mediaItemView.getContext(), mediaItem.getArtist()), 0, false);
+        mediaItemViewHolder.updateContent2((StringUtils.equals(this.mOrderBy, MediaStorage.MEDIA_ORDER_BY_FILE_NAME) || StringUtils.equals(this.mOrderBy, MediaStorage.MEDIA_ORDER_BY_FILE_NAME_DESC)) ? FileUtils.getFilename(mediaItem.getLocalDataSource()) : TTTextUtils.validateString(mediaItemView.getContext(), mediaItem.getArtist()), 0, false);
         bindView(mediaItemViewHolder, mediaItem, this.mIsEditing);
-        mediaItemViewHolder.m6953l().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.5
+        mediaItemViewHolder.getCheckView().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.5
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
                 MediaListFragment.this.onMediaItemClicked(mediaItem, i);
             }
         });
         if (MediaStorage.GROUP_ID_RECENTLY_PLAY.equals(this.mGroupID)) {
-            bindRecentlyPlayDownloadState(mediaItemViewHolder.m6956i(), getMediaItemList().get(i));
+            bindRecentlyPlayDownloadState(mediaItemViewHolder.getDownloadStateView(), getMediaItemList().get(i));
         }
         return mediaItemView;
     }
@@ -498,20 +498,20 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void bindView(MediaItemViewHolder mediaItemViewHolder, MediaItem mediaItem, boolean z) {
-        mediaItemViewHolder.m6968a(mediaItem.getErrorStatus());
+        mediaItemViewHolder.handleInteger(mediaItem.getErrorStatus());
         boolean r0 = false;
         if (z) {
             mediaItemViewHolder.getConvertView().setSelected(false);
             mediaItemViewHolder.getFlagQualityView().setVisibility(View.GONE);
             mediaItemViewHolder.getMenuView().setVisibility(View.GONE);
             mediaItemViewHolder.getViewPlayState().setVisibility(View.INVISIBLE);
-            mediaItemViewHolder.m6953l().setVisibility(View.VISIBLE);
+            mediaItemViewHolder.getCheckView().setVisibility(View.VISIBLE);
             r0 = this.mSelectMediaItemHashMap.get(Integer.valueOf(mediaItem.hashCode())) != null;
-            mediaItemViewHolder.m6953l().setChecked(r0);
+            mediaItemViewHolder.getCheckView().setChecked(r0);
             mediaItemViewHolder.getConvertView().setSelected(r0);
             return;
         }
-        mediaItemViewHolder.m6953l().setVisibility(View.GONE);
+        mediaItemViewHolder.getCheckView().setVisibility(View.GONE);
         mediaItemViewHolder.getFlagQualityView().setVisibility(View.VISIBLE);
         mediaItemViewHolder.getMenuView().setVisibility(View.VISIBLE);
         mediaItemViewHolder.getViewPlayState().setVisibility(View.VISIBLE);
@@ -519,10 +519,10 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
         if (!StringUtils.equals(this.mGroupID, this.mPlayingGroupID) || !StringUtils.equals(this.mPlayingMediaID, mediaItem.getID())) {
             r0 = false;
         }
-        mediaItemViewHolder.m6955j().setSelected(r0);
-        mediaItemViewHolder.m6954k().setSelected(r0);
+        mediaItemViewHolder.getTitleView().setSelected(r0);
+        mediaItemViewHolder.getMediaItemSingerTv().setSelected(r0);
         mediaItemViewHolder.getConvertView().setSelected(r0);
-        mediaItemViewHolder.m6967a(r0, this.mPlayStatus);
+        mediaItemViewHolder.updateContent(r0, this.mPlayStatus);
     }
 
     @Override // com.sds.android.ttpod.fragment.main.list.IEditAble
@@ -577,10 +577,10 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
 
     @Override // com.sds.android.ttpod.fragment.main.list.IEditAble
     public void addTo() {
-        PopupsUtils.m6726a(getActivity(), Cache.getInstance().getCustomGroupItems(), this.mSelectMediaItemHashMap.values(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.6
+        PopupsUtils.executeAddMediaItemList(getActivity(), Cache.getInstance().getCustomGroupItems(), this.mSelectMediaItemHashMap.values(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.6
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
                 MediaListFragment.this.tryNotifyStopEditRequested();
             }
         }, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.7
@@ -620,7 +620,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
 
     @Override // com.sds.android.ttpod.fragment.main.list.IEditAble
     public void remove() {
-        PopupsUtils.m6730a(getActivity(), this.mSelectMediaItemHashMap.values(), this.mGroupID, new BaseDialog.OnClickListener<MoreOptionalDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.8
+        PopupsUtils.executeDeleteFavoriteMediaItemList(getActivity(), this.mSelectMediaItemHashMap.values(), this.mGroupID, new BaseDialog.OnClickListener<MoreOptionalDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.8
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MoreOptionalDialog moreOptionalDialog) {
@@ -643,10 +643,10 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
     }
 
     public void order() {
-        PopupsUtils.m6750a(getActivity(), this.mGroupID, new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.9
+        PopupsUtils.savePreferenceValue2(getActivity(), this.mGroupID, new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.list.MediaListFragment.9
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
                 MediaListFragment.this.onReloadData();
             }
         });
@@ -654,7 +654,7 @@ public class MediaListFragment extends AbsMediaListFragment implements IEditAble
 
     @Override // com.sds.android.ttpod.fragment.main.list.IOrderAble
     public void order(int i) {
-        PopupsUtils.m6720a(this.mGroupID, i);
+        PopupsUtils.savePreferenceValue(this.mGroupID, i);
         SAction orderAction = GroupListFragment.orderAction(i);
         if (orderAction != null) {
             //SUserUtils.m4956a(orderAction, SPage.PAGE_NONE);

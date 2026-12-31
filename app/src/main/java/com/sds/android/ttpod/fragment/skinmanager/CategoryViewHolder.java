@@ -10,23 +10,23 @@ import com.sds.android.ttpod.R;
 public class CategoryViewHolder {
 
     /* renamed from: a */
-    private ImageView f5517a;
+    private ImageView imageviewThumb;
 
     /* renamed from: b */
-    private TextView f5518b;
+    private TextView categoryName;
 
     public CategoryViewHolder(View view) {
-        this.f5517a = (ImageView) view.findViewById(R.id.imageview_thumb);
-        this.f5518b = (TextView) view.findViewById(R.id.category_name);
+        this.imageviewThumb = (ImageView) view.findViewById(R.id.imageview_thumb);
+        this.categoryName = (TextView) view.findViewById(R.id.category_name);
     }
 
     /* renamed from: a */
-    public ImageView m5392a() {
-        return this.f5517a;
+    public ImageView getImageviewThumb() {
+        return this.imageviewThumb;
     }
 
     /* renamed from: b */
-    public TextView m5391b() {
-        return this.f5518b;
+    public TextView getCategoryName() {
+        return this.categoryName;
     }
 }

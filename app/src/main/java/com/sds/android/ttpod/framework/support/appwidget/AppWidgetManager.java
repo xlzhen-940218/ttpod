@@ -58,7 +58,7 @@ public final class AppWidgetManager {
         Preferences.registerPreferenceChangeListener(PreferencesID.PLAY_MODE, this.preferenceChangeListener);
         Preferences.registerPreferenceChangeListener(PreferencesID.IS_SHOW_DESKTOP_LYRIC_ENABLED, this.preferenceChangeListener);
         this.monitor = new Monitor();
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.monitor, Monitor.m2552a());
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(BaseApplication.getApplication(), this.monitor, Monitor.createIntentFilter());
     }
 
     /* renamed from: c */
@@ -122,7 +122,7 @@ public final class AppWidgetManager {
         }
 
         /* renamed from: a */
-        static IntentFilter m2552a() {
+        static IntentFilter createIntentFilter() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(Action.APP_WIDGET_QUERY);
             intentFilter.addAction(Action.PLAY_STATUS_CHANGED);

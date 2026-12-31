@@ -43,10 +43,10 @@ public class DailyRecommendFragment extends SceneRecommendFragment {
 
     public void updateDailyRecommendResult(MediaItemListResult mediaItemListResult) {
         this.mResult = mediaItemListResult;
-        ResultHelper.m5665a(this, mediaItemListResult, new ResultHelper.InterfaceC1510a<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.DailyRecommendFragment.1
+        ResultHelper.handleILoadFinished(this, mediaItemListResult, new ResultHelper.ActionCallback<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.DailyRecommendFragment.1
             @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo5564a(MediaItemListResult mediaItemListResult2) {
+            public void handleFindSongModuleResult(MediaItemListResult mediaItemListResult2) {
                 DailyRecommendFragment.this.updateDailyRecommendList(mediaItemListResult2);
             }
         });
@@ -60,7 +60,7 @@ public class DailyRecommendFragment extends SceneRecommendFragment {
             int getAllPage = getExtra == null ? 1 : getExtra.getAllPage();
             this.mOnlineMediaListFragment.clearMediaList();
             if (getDetailHeader() != null) {
-                getDetailHeader().m5484c();
+                getDetailHeader().performAction();
             }
             updateData(getDataList, Integer.valueOf(getAllPage));
             removeSecondLoadView();
@@ -70,12 +70,12 @@ public class DailyRecommendFragment extends SceneRecommendFragment {
 
     public void updateDailyRecommendHeader(IntroductionResult introductionResult) {
         if (introductionResult == null || introductionResult.getData() == null || !introductionResult.isSuccess()) {
-            PopupsUtils.m6760a((int) R.string.request_detail_fail);
+            PopupsUtils.updateContent((int) R.string.request_detail_fail);
             return;
         }
         this.mIntroductionData = introductionResult.getData().get(0);
         if (this.mIntroductionData != null) {
-            getDetailHeader().m5486a(this.mIntroductionData.getDetail(), this.mIntroductionData.getPicUrl());
+            getDetailHeader().updateContent(this.mIntroductionData.getDetail(), this.mIntroductionData.getPicUrl());
             this.mOnlineMediaListFragment.onThemeChanged();
             hideListFootLoadView();
             updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());

@@ -14,40 +14,40 @@ import com.sds.android.ttpod.common.p083b.DisplayUtils;
 public class SoundSearchAnimView extends View {
 
     /* renamed from: f */
-    private static final int[] f8030f = {0, 120, 240, 90, 210, 330, 10, 130, 250};
+    private static final int[] CONST_INT_ARRAY = {0, 120, 240, 90, 210, 330, 10, 130, 250};
 
     /* renamed from: a */
-    private int f8031a;
+    private int stateValue;
 
     /* renamed from: b */
-    private Paint f8032b;
+    private Paint paint;
 
     /* renamed from: c */
-    private int f8033c;
+    private int stateValue2;
 
     /* renamed from: d */
-    private int f8034d;
+    private int stateValue3;
 
     /* renamed from: e */
-    private int f8035e;
+    private int stateValue4;
 
     /* renamed from: g */
-    private double f8036g;
+    private double amount;
 
     /* renamed from: h */
-    private int f8037h;
+    private int stateValue5;
 
     /* renamed from: i */
-    private int f8038i;
+    private int stateValue6;
 
     /* renamed from: j */
-    private int f8039j;
+    private int stateValue7;
 
     /* renamed from: k */
-    private int f8040k;
+    private int stateValue8;
 
     /* renamed from: l */
-    private int f8041l;
+    private int stateValue9;
 
     public SoundSearchAnimView(Context context) {
         this(context, null);
@@ -55,21 +55,21 @@ public class SoundSearchAnimView extends View {
 
     public SoundSearchAnimView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f8031a = 5;
-        this.f8033c = 0;
-        this.f8034d = 0;
-        this.f8035e = 0;
-        this.f8037h = 100;
-        this.f8038i = 100;
-        this.f8039j = 0;
-        this.f8040k = 0;
-        this.f8041l = 0;
-        this.f8032b = new Paint();
-        this.f8032b.setAntiAlias(true);
+        this.stateValue = 5;
+        this.stateValue2 = 0;
+        this.stateValue3 = 0;
+        this.stateValue4 = 0;
+        this.stateValue5 = 100;
+        this.stateValue6 = 100;
+        this.stateValue7 = 0;
+        this.stateValue8 = 0;
+        this.stateValue9 = 0;
+        this.paint = new Paint();
+        this.paint.setAntiAlias(true);
     }
 
     public void setVolume(double d) {
-        this.f8036g = d;
+        this.amount = d;
     }
 
     @Override // android.view.View
@@ -77,53 +77,53 @@ public class SoundSearchAnimView extends View {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
-        this.f8040k = size >> 1;
-        this.f8041l = size2 >> 1;
+        this.stateValue8 = size >> 1;
+        this.stateValue9 = size2 >> 1;
     }
 
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
-        this.f8033c++;
-        if (this.f8033c >= 360) {
-            this.f8033c -= 360;
+        this.stateValue2++;
+        if (this.stateValue2 >= 360) {
+            this.stateValue2 -= 360;
         }
         for (int i = 0; i < 3; i++) {
-            m1455a(canvas, this.f8040k, this.f8041l, 85, this.f8033c + f8030f[i], 80, 20);
+            handleCanvas(canvas, this.stateValue8, this.stateValue9, 85, this.stateValue2 + CONST_INT_ARRAY[i], 80, 20);
         }
-        this.f8034d += 2;
-        if (this.f8034d >= 360) {
-            this.f8034d -= 360;
+        this.stateValue3 += 2;
+        if (this.stateValue3 >= 360) {
+            this.stateValue3 -= 360;
         }
         for (int i2 = 0; i2 < 3; i2++) {
-            m1455a(canvas, this.f8040k, this.f8041l, 95, this.f8034d + f8030f[i2 + 3], 110, 15);
+            handleCanvas(canvas, this.stateValue8, this.stateValue9, 95, this.stateValue3 + CONST_INT_ARRAY[i2 + 3], 110, 15);
         }
-        this.f8039j++;
-        if (this.f8039j >= 4) {
-            this.f8038i = ((int) (this.f8036g * 150.0d)) + 100;
-            this.f8031a = (this.f8038i - this.f8037h) / 4;
-            this.f8039j -= 4;
+        this.stateValue7++;
+        if (this.stateValue7 >= 4) {
+            this.stateValue6 = ((int) (this.amount * 150.0d)) + 100;
+            this.stateValue = (this.stateValue6 - this.stateValue5) / 4;
+            this.stateValue7 -= 4;
         } else {
-            this.f8037h += this.f8031a;
+            this.stateValue5 += this.stateValue;
         }
-        if (this.f8037h < 100) {
-            this.f8037h = 100;
+        if (this.stateValue5 < 100) {
+            this.stateValue5 = 100;
         }
-        if (this.f8037h > 300) {
-            this.f8037h = 300;
+        if (this.stateValue5 > 300) {
+            this.stateValue5 = 300;
         }
-        this.f8035e += 3;
-        if (this.f8035e >= 360) {
-            this.f8035e -= 360;
+        this.stateValue4 += 3;
+        if (this.stateValue4 >= 360) {
+            this.stateValue4 -= 360;
         }
         for (int i3 = 0; i3 < 3; i3++) {
-            m1455a(canvas, this.f8040k, this.f8041l, this.f8037h + (i3 * 40), this.f8035e + f8030f[i3 + 6], 60, 30);
+            handleCanvas(canvas, this.stateValue8, this.stateValue9, this.stateValue5 + (i3 * 40), this.stateValue4 + CONST_INT_ARRAY[i3 + 6], 60, 30);
         }
     }
 
     /* renamed from: a */
-    private void m1455a(Canvas canvas, int i, int i2, int i3, int i4, int i5, int i6) {
-        this.f8032b.setColor(Color.argb(i6, 135, 206, 250));
+    private void handleCanvas(Canvas canvas, int i, int i2, int i3, int i4, int i5, int i6) {
+        this.paint.setColor(Color.argb(i6, 135, 206, 250));
         int m7229a = DisplayUtils.dp2px(i3);
-        canvas.drawArc(new RectF(i - m7229a, i2 - m7229a, i + m7229a, m7229a + i2), i4, i5, true, this.f8032b);
+        canvas.drawArc(new RectF(i - m7229a, i2 - m7229a, i + m7229a, m7229a + i2), i4, i5, true, this.paint);
     }
 }

@@ -41,7 +41,7 @@ public abstract class BaseGroupListFragment extends BaseFragment {
     private View mFooterView;
     protected ActionExpandableListView mGroupHeaderListView;
     private List<GroupItem> mGroupItemList;
-    private C1630a mGroupListAdapter;
+    private ListItemAdapter27 mGroupListAdapter;
     private String mPlayingGroupID;
     private StateView mStateView;
 
@@ -87,9 +87,9 @@ public abstract class BaseGroupListFragment extends BaseFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        this.mGroupListAdapter = new C1630a();
+        this.mGroupListAdapter = new ListItemAdapter27();
         this.mPlayingGroupID = Preferences.getLocalGroupId();
-        this.mGroupHeaderListView.mo1261a(this.mGroupListAdapter, 0, 0);
+        this.mGroupHeaderListView.bindViews(this.mGroupListAdapter, 0, 0);
         this.mGroupHeaderListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view2, int i, long j) {
@@ -119,7 +119,7 @@ public abstract class BaseGroupListFragment extends BaseFragment {
         });
         this.mGroupHeaderListView.setOnScrollListener(this.mAZSideBar);
         updateStateViews();
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         updateAZSideBar();
     }
 
@@ -218,19 +218,19 @@ public abstract class BaseGroupListFragment extends BaseFragment {
     private void updateStateViews() {
         if (isLocalGroup()) {
             if (isEmpty()) {
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
                 configFailedView(this.mFailedView);
                 return;
             }
-            this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             configListFooterView(this.mFooterView);
         } else if (this.mGroupItemList == null) {
-            this.mStateView.setState(StateView.EnumC2248b.LOADING);
+            this.mStateView.setState(StateView.ResultStatus.LOADING);
         } else if (this.mGroupItemList.size() > 0) {
-            this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             configListFooterView(this.mFooterView);
         } else {
-            this.mStateView.setState(StateView.EnumC2248b.FAILED);
+            this.mStateView.setState(StateView.ResultStatus.FAILED);
             configFailedView(this.mFailedView);
         }
     }
@@ -251,30 +251,30 @@ public abstract class BaseGroupListFragment extends BaseFragment {
     public View getGroupItemView(GroupItem groupItem, View view, ViewGroup viewGroup) {
         if (view == null) {
             view = getLayoutInflater(null).inflate(R.layout.media_group_item, (ViewGroup) null);
-            view.setTag(new C1631b(view));
+            view.setTag(new ViewHolder22(view));
         }
-        C1631b c1631b = (C1631b) view.getTag();
+        ViewHolder22 c1631b = (ViewHolder22) view.getTag();
         Context context = view.getContext();
         boolean startsWith = groupItem.getGroupID().startsWith(MediaStorage.GROUP_ID_FOLDER_PREFIX);
-        c1631b.m5463d().setVisibility(View.GONE);
-        c1631b.m5465b().setText(startsWith ? FileUtils.getFilename(groupItem.getName()) : TTTextUtils.validateString(view.getContext(), groupItem.getName()));
-        c1631b.m5464c().setText(context.getString(R.string.count_of_media, groupItem.getCount()) + (startsWith ? "  " + groupItem.getName() : ""));
-        c1631b.m5466a().setVisibility(StringUtils.equals(groupItem.getGroupID(), this.mPlayingGroupID) ? View.VISIBLE : View.GONE);
+        c1631b.getMenuView2().setVisibility(View.GONE);
+        c1631b.getTitleView2().setText(startsWith ? FileUtils.getFilename(groupItem.getName()) : TTTextUtils.validateString(view.getContext(), groupItem.getName()));
+        c1631b.getSubtitleView2().setText(context.getString(R.string.count_of_media, groupItem.getCount()) + (startsWith ? "  " + groupItem.getName() : ""));
+        c1631b.getViewPlaystateGroup().setVisibility(StringUtils.equals(groupItem.getGroupID(), this.mPlayingGroupID) ? View.VISIBLE : View.GONE);
         view.setEnabled(StringUtils.equals(groupItem.getGroupID(), this.mPlayingGroupID) ? false : true);
         ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.applyTheme(c1631b.m5465b(), ThemeElement.SONG_LIST_ITEM_TEXT);
-        ThemeManager.applyTheme(c1631b.m5464c(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeManager.applyTheme(c1631b.m5466a(), ThemeElement.SONG_LIST_ITEM_INDICATOR);
-        ThemeUtils.applyIconText(c1631b.m5463d(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-        ThemeUtils.applyIconText(c1631b.m5462e(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(c1631b.getTitleView2(), ThemeElement.SONG_LIST_ITEM_TEXT);
+        ThemeManager.applyTheme(c1631b.getSubtitleView2(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeManager.applyTheme(c1631b.getViewPlaystateGroup(), ThemeElement.SONG_LIST_ITEM_INDICATOR);
+        ThemeUtils.applyIconText(c1631b.getMenuView2(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+        ThemeUtils.applyIconText(c1631b.getDragHandle(), (int) R.string.icon_drag_sort, ThemeElement.SONG_LIST_ITEM_TEXT);
         return view;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment$a */
     /* loaded from: classes.dex */
-    public class C1630a extends BaseAdapter {
-        private C1630a() {
+    public class ListItemAdapter27 extends BaseAdapter {
+        private ListItemAdapter27() {
         }
 
         @Override // android.widget.Adapter
@@ -304,54 +304,54 @@ public abstract class BaseGroupListFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment$b */
     /* loaded from: classes.dex */
-    public static class C1631b {
+    public static class ViewHolder22 {
 
         /* renamed from: a */
-        private TextView f5354a;
+        private TextView titleView2;
 
         /* renamed from: b */
-        private TextView f5355b;
+        private TextView subtitleView2;
 
         /* renamed from: c */
-        private IconTextView f5356c;
+        private IconTextView menuView2;
 
         /* renamed from: d */
-        private View f5357d;
+        private View viewPlaystateGroup;
 
         /* renamed from: e */
-        private IconTextView f5358e;
+        private IconTextView dragHandle;
 
-        public C1631b(View view) {
-            this.f5354a = (TextView) view.findViewById(R.id.title_view);
-            this.f5355b = (TextView) view.findViewById(R.id.subtitle_view);
-            this.f5356c = (IconTextView) view.findViewById(R.id.menu_view);
-            this.f5357d = view.findViewById(R.id.view_playstate_group);
-            this.f5358e = (IconTextView) view.findViewById(R.id.drag_handle);
+        public ViewHolder22(View view) {
+            this.titleView2 = (TextView) view.findViewById(R.id.title_view);
+            this.subtitleView2 = (TextView) view.findViewById(R.id.subtitle_view);
+            this.menuView2 = (IconTextView) view.findViewById(R.id.menu_view);
+            this.viewPlaystateGroup = view.findViewById(R.id.view_playstate_group);
+            this.dragHandle = (IconTextView) view.findViewById(R.id.drag_handle);
         }
 
         /* renamed from: a */
-        public View m5466a() {
-            return this.f5357d;
+        public View getViewPlaystateGroup() {
+            return this.viewPlaystateGroup;
         }
 
         /* renamed from: b */
-        public TextView m5465b() {
-            return this.f5354a;
+        public TextView getTitleView2() {
+            return this.titleView2;
         }
 
         /* renamed from: c */
-        public TextView m5464c() {
-            return this.f5355b;
+        public TextView getSubtitleView2() {
+            return this.subtitleView2;
         }
 
         /* renamed from: d */
-        public IconTextView m5463d() {
-            return this.f5356c;
+        public IconTextView getMenuView2() {
+            return this.menuView2;
         }
 
         /* renamed from: e */
-        public IconTextView m5462e() {
-            return this.f5358e;
+        public IconTextView getDragHandle() {
+            return this.dragHandle;
         }
     }
 }

@@ -14,7 +14,7 @@ public class SettingEntryActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setTitle(R.string.setting);
         setContentView(R.layout.activity_lightweight_entry);
-        getActionBarController().m7179d();
+        getActionBarController().performAction12();
         setLaunchFragmentAttr(R.id.layout_entry, R.anim.slide_in_right, R.anim.slide_out_right);
         setPrimaryFragment(new SettingEntryFragment());
     }
@@ -23,6 +23,6 @@ public class SettingEntryActivity extends SlidingClosableActivity {
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onPause() {
         super.onPause();
-        PopupsUtils.m6761a();
+        PopupsUtils.performAction();
     }
 }

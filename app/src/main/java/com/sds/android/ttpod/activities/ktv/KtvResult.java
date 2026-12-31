@@ -10,28 +10,28 @@ public class KtvResult extends BaseResult {
     @SerializedName(value = "checkcode")
 
     /* renamed from: a */
-    private String f2639a;
+    private String text;
     @SerializedName(value = "roominfo")
 
     /* renamed from: b */
-    private String f2640b;
+    private String text2;
     @SerializedName(value = "requesturl")
 
     /* renamed from: c */
-    private String f2641c;
+    private String text3;
 
     /* renamed from: a */
-    public String m8121a() {
-        return this.f2639a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public String m8120b() {
-        return this.f2641c;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: c */
-    public String m8119c() {
-        return this.f2640b;
+    public String getText2() {
+        return this.text2;
     }
 }

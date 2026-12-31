@@ -6,7 +6,7 @@ import com.j256.ormlite.field.DatabaseField;
 public class OrmAction {
 
     /* renamed from: ID */
-    public static final String f1057ID = "id";
+    public static final String ID = "id";
     public static final String METHOD = "method";
     public static final String PARAM = "param";
     public static final String TABLE_NAME = "actioninfo";
@@ -16,7 +16,7 @@ public class OrmAction {
     @DatabaseField(columnName = "id", generatedId = true)
 
     /* renamed from: id */
-    private int f1058id;
+    private int stateValue;
     @DatabaseField(columnName = METHOD)
     private int method;
     @DatabaseField(columnName = PARAM)
@@ -29,11 +29,11 @@ public class OrmAction {
     private String uuid;
 
     public int getId() {
-        return this.f1058id;
+        return this.stateValue;
     }
 
     public void setId(int id) {
-        this.f1058id = id;
+        this.stateValue = id;
     }
 
     public int getMethod() {

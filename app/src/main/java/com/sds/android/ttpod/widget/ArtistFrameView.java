@@ -16,38 +16,38 @@ import com.sds.android.ttpod.utils.ThemeUtils;
 public class ArtistFrameView extends RelativeLayout {
 
     /* renamed from: a */
-    private AnimTransView f7475a;
+    private AnimTransView imageviewPlaycontrolbarArtist;
 
     /* renamed from: b */
-    private ImageView f7476b;
+    private ImageView imageviewPlayBarArtistMask;
 
     /* renamed from: c */
-    private int f7477c;
+    private int stateValue;
 
     public ArtistFrameView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         LayoutInflater.from(context).inflate(R.layout.layout_artist_frame, this);
-        this.f7475a = (AnimTransView) findViewById(R.id.imageview_playcontrolbar_artist);
-        this.f7476b = (ImageView) findViewById(R.id.imageview_play_bar_artist_mask);
+        this.imageviewPlaycontrolbarArtist = (AnimTransView) findViewById(R.id.imageview_playcontrolbar_artist);
+        this.imageviewPlayBarArtistMask = (ImageView) findViewById(R.id.imageview_play_bar_artist_mask);
     }
 
     public AnimTransView getAnimTransView() {
-        return this.f7475a;
+        return this.imageviewPlaycontrolbarArtist;
     }
 
     public ImageView getMaskView() {
-        return this.f7476b;
+        return this.imageviewPlayBarArtistMask;
     }
 
     /* renamed from: a */
-    public void m1904a() {
-        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.PLAY_BAR_ARTIST);
-        ThemeUtils.applyThemePadding(this.f7475a, m3258b);
-        this.f7477c = m3258b != null ? m3258b.getCornerRadius() : 0;
-        ThemeUtils.setBackground(this.f7476b, ThemeManager.getDrawable(ThemeElement.PLAY_BAR_ARTIS_MASK_IMAGE));
+    public void applyThemeStyle() {
+        ThemeFramework.AbstractTheme getAbstractTheme = ThemeManager.getAbstractTheme(ThemeElement.PLAY_BAR_ARTIST);
+        ThemeUtils.applyThemePadding(this.imageviewPlaycontrolbarArtist, getAbstractTheme);
+        this.stateValue = getAbstractTheme != null ? getAbstractTheme.getCornerRadius() : 0;
+        ThemeUtils.setBackground(this.imageviewPlayBarArtistMask, ThemeManager.getDrawable(ThemeElement.PLAY_BAR_ARTIS_MASK_IMAGE));
     }
 
     public int getCornerRadius() {
-        return this.f7477c;
+        return this.stateValue;
     }
 }

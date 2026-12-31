@@ -15,29 +15,29 @@ import java.util.List;
 public class EmoticonsAdapter extends BaseAdapter {
 
     /* renamed from: a */
-    private List<ChatEmoji> f4123a;
+    private List<ChatEmoji> chatEmojiList;
 
     /* renamed from: b */
-    private LayoutInflater f4124b;
+    private LayoutInflater layoutInflater;
 
     /* renamed from: c */
-    private int f4125c;
+    private int stateValue;
 
     public EmoticonsAdapter(Context context, List<ChatEmoji> list) {
-        this.f4125c = 0;
-        this.f4124b = LayoutInflater.from(context);
-        this.f4123a = list;
-        this.f4125c = list.size();
+        this.stateValue = 0;
+        this.layoutInflater = LayoutInflater.from(context);
+        this.chatEmojiList = list;
+        this.stateValue = list.size();
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        return this.f4125c;
+        return this.stateValue;
     }
 
     @Override // android.widget.Adapter
     public Object getItem(int i) {
-        return this.f4123a.get(i);
+        return this.chatEmojiList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -48,23 +48,23 @@ public class EmoticonsAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         ImageView imageView;
-        ChatEmoji chatEmoji = this.f4123a.get(i);
+        ChatEmoji chatEmoji = this.chatEmojiList.get(i);
         if (view == null) {
-            view = this.f4124b.inflate(R.layout.musiccircle_emoticons_item, (ViewGroup) null);
+            view = this.layoutInflater.inflate(R.layout.musiccircle_emoticons_item, (ViewGroup) null);
             imageView = (ImageView) view.findViewById(R.id.item_iv_face);
             view.setTag(imageView);
         } else {
             imageView = (ImageView) view.getTag();
         }
-        if (chatEmoji.m6648b() == R.drawable.xml_musiccircle_emoticons_delete) {
+        if (chatEmoji.getStateValue() == R.drawable.xml_musiccircle_emoticons_delete) {
             view.setBackground(null);
-            imageView.setImageResource(chatEmoji.m6648b());
-        } else if (TextUtils.isEmpty(chatEmoji.m6651a())) {
+            imageView.setImageResource(chatEmoji.getStateValue());
+        } else if (TextUtils.isEmpty(chatEmoji.getTextValue())) {
             view.setBackground(null);
             imageView.setImageDrawable(null);
         } else {
             imageView.setTag(chatEmoji);
-            imageView.setImageResource(chatEmoji.m6648b());
+            imageView.setImageResource(chatEmoji.getStateValue());
         }
         return view;
     }

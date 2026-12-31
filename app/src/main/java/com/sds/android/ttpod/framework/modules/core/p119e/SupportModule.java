@@ -29,22 +29,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-@ObserverCommandID(m4563a = {CommandID.SCAN_FINISHED})
+@ObserverCommandID(getCommandIDArray = {CommandID.SCAN_FINISHED})
 /* renamed from: com.sds.android.ttpod.framework.modules.core.e.a */
 /* loaded from: classes.dex */
 public final class SupportModule extends BaseModule {
 
     /* renamed from: d */
-    private Support f6027d;
+    private Support support;
 
     /* renamed from: a */
-    private Random f6024a = new Random();
+    private Random random = new Random();
 
     /* renamed from: b */
-    private HashSet<String> f6025b = new HashSet<>();
+    private HashSet<String> stringSet = new HashSet<>();
 
     /* renamed from: c */
-    private SupportCallback f6026c = new SupportCallback() { // from class: com.sds.android.ttpod.framework.modules.core.e.a.1
+    private SupportCallback supportCallback3 = new SupportCallback() { // from class: com.sds.android.ttpod.framework.modules.core.e.a.1
         @Override // com.sds.android.ttpod.framework.support.SupportCallback
         /* renamed from: a */
         public void onServiceConnected() {
@@ -52,9 +52,9 @@ public final class SupportModule extends BaseModule {
             Cache.getInstance().setCurrentPlayingMediaitem(MediaStorage.queryMediaItem(SupportModule.sContext, Preferences.getLocalGroupId(), Preferences.getMediaId()));
             CommandCenter.getInstance().executeOnModule(new Command(CommandID.PLAY_MEDIA_CHANGED, new Object[0]), ModuleID.SUPPORT);
             CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PLAYING_MEDIA_INFO, new Object[0]), ModuleID.SUPPORT);
-            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PLAY_POSITION, SupportModule.this.f6027d.getPlayPosition()), ModuleID.SUPPORT);
-            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PLAY_STATUS, SupportModule.this.f6027d.getPlayStatus()), ModuleID.SUPPORT);
-            PlayStatus getPlayStatus = SupportModule.this.f6027d.getPlayStatus();
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PLAY_POSITION, SupportModule.this.support.getPlayPosition()), ModuleID.SUPPORT);
+            CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_PLAY_STATUS, SupportModule.this.support.getPlayStatus()), ModuleID.SUPPORT);
+            PlayStatus getPlayStatus = SupportModule.this.support.getPlayStatus();
             if (Preferences.isPlayWhileStartingEnabled() && getPlayStatus != PlayStatus.STATUS_PLAYING && getPlayStatus != PlayStatus.STATUS_PAUSED) {
                 SupportModule.this.start();
             }
@@ -126,7 +126,7 @@ public final class SupportModule extends BaseModule {
     };
 
     /* renamed from: e */
-    private Preferences.OnPreferenceChangeListener f6028e = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.modules.core.e.a.2
+    private Preferences.OnPreferenceChangeListener onPreferenceChangeListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.modules.core.e.a.2
         @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
         /* renamed from: a */
         public void onPreferenceChanged(PreferencesID preferencesID) {
@@ -145,15 +145,15 @@ public final class SupportModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        this.f6027d = SupportFactory.getInstance(sContext);
-        this.f6027d.bindSupportService(this.f6026c);
-        Preferences.registerPreferenceChangeListener(PreferencesID.PLAY_MODE, this.f6028e);
+        this.support = SupportFactory.getInstance(sContext);
+        this.support.bindSupportService(this.supportCallback3);
+        Preferences.registerPreferenceChangeListener(PreferencesID.PLAY_MODE, this.onPreferenceChangeListener);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onDestroy() {
-        Preferences.unregisterPreferenceChangeListener(PreferencesID.PLAY_MODE, this.f6028e);
-        this.f6027d.unbindAll();
+        Preferences.unregisterPreferenceChangeListener(PreferencesID.PLAY_MODE, this.onPreferenceChangeListener);
+        this.support.unbindAll();
         super.onDestroy();
     }
 
@@ -215,14 +215,14 @@ public final class SupportModule extends BaseModule {
         if (size == 0) {
             return false;
         }
-        if (this.f6025b.size() < size) {
-            queryMediaIDs.removeAll(this.f6025b);
+        if (this.stringSet.size() < size) {
+            queryMediaIDs.removeAll(this.stringSet);
             size = queryMediaIDs.size();
         } else {
-            this.f6025b.clear();
+            this.stringSet.clear();
         }
-        String str = queryMediaIDs.get(this.f6024a.nextInt(size));
-        this.f6025b.add(str);
+        String str = queryMediaIDs.get(this.random.nextInt(size));
+        this.stringSet.add(str);
         playGroup(MediaStorage.GROUP_ID_ALL_LOCAL, MediaStorage.queryMediaItem(sContext, MediaStorage.GROUP_ID_ALL_LOCAL, str));
         return true;
     }
@@ -244,17 +244,17 @@ public final class SupportModule extends BaseModule {
             Preferences.getMediaId(mediaItem.getID());
             notifyPlayMediaItem(mediaItem);
         }
-        this.f6027d.playMedia(str, mediaItem.getID());
+        this.support.playMedia(str, mediaItem.getID());
     }
 
     public void syncGroup(String str, MediaItem mediaItem) {
         DebugUtils.assertNotNull(mediaItem, "mediaItem");
         Preferences.getMediaId(mediaItem.getID());
-        this.f6027d.syncMedia(str, mediaItem.getID());
+        this.support.syncMedia(str, mediaItem.getID());
     }
 
     public void syncPlayingGroup() {
-        this.f6027d.syncMedia(Preferences.getLocalGroupId(), Preferences.getMediaId());
+        this.support.syncMedia(Preferences.getLocalGroupId(), Preferences.getMediaId());
     }
 
     public void scanFinished(Integer num) {
@@ -262,40 +262,40 @@ public final class SupportModule extends BaseModule {
     }
 
     public void start() {
-        this.f6027d.initMediaSelector();
+        this.support.initMediaSelector();
     }
 
     public void stop() {
-        this.f6027d.stopPlay();
+        this.support.stopPlay();
     }
 
     public void pause() {
-        this.f6027d.pausePlay();
+        this.support.pausePlay();
     }
 
     public void resume() {
-        this.f6027d.resumePlay();
+        this.support.resumePlay();
     }
 
     public void previous() {
-        this.f6027d.playPrevious();
+        this.support.playPrevious();
     }
 
     public void next() {
-        this.f6027d.playNext();
+        this.support.playNext();
     }
 
     public void resumeImageSwitcher() {
-        this.f6027d.resumeImageSwitcher();
+        this.support.resumeImageSwitcher();
     }
 
     public void pauseImageSwitcher() {
-        this.f6027d.pauseImageSwitcher();
+        this.support.pauseImageSwitcher();
     }
 
     public void exit() {
         CommandCenter.getInstance().execute(new Command(CommandID.SAVE_UNICOM_TOTAL_FLOW, new Object[0]));
-        this.f6027d.exitService();
+        this.support.exitService();
     }
 
     public void switchPlayMode() {
@@ -304,22 +304,22 @@ public final class SupportModule extends BaseModule {
     }
 
     public void setPosition(Integer num) {
-        this.f6027d.seekTo(num);
+        this.support.seekTo(num);
     }
 
     public void syncCurMediaInfo() {
         String m2858m = Preferences.getLocalGroupId();
         String m2854n = Preferences.getMediaId();
         Cache.getInstance().setCurrentPlayingMediaitem(MediaStorage.queryMediaItem(sContext, m2858m, m2854n));
-        this.f6027d.syncMediaSource(m2858m, m2854n);
+        this.support.syncMediaSource(m2858m, m2854n);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_PLAYING_MEDIA_INFO, new Object[0]), ModuleID.SUPPORT);
-        this.f6027d.reloadAllAudioEffects();
+        this.support.reloadAllAudioEffects();
     }
 
     /* renamed from: e */
     private boolean isNetworkAvailableForOnline() {
         if (HttpRequest.hasNetwork()) {
-            long getNetworkTraffic = this.f6027d.getNetworkTraffic();
+            long getNetworkTraffic = this.support.getNetworkTraffic();
             long m8718a = getNetworkTraffic + HttpRequest.getContentLength() + Cache.getInstance().getUnicomGprsTotalFlow();
             LogUtils.debug("SupportModule", "unicom flow handler greater than 30 size:" + m8718a);
             if (m8718a > 31457280) {

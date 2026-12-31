@@ -72,7 +72,7 @@ public class ThemeRecommendFragment extends OnlineThemeFragment {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REQUEST_DOWNLOADED_SKIN_LIST, new Object[0]));
             return;
         }
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
     }
 
     public void updateDownloadedSkinList(ArrayList<SkinItem> arrayList) {

@@ -22,34 +22,34 @@ import com.sds.android.sdk.lib.util.LogUtils;
 public class RoundedDrawable extends Drawable {
 
     /* renamed from: d */
-    private final BitmapShader f8357d;
+    private final BitmapShader bitmapShader;
 
     /* renamed from: e */
-    private final Paint f8358e;
+    private final Paint paint;
 
     /* renamed from: f */
-    private final int f8359f;
+    private final int width;
 
     /* renamed from: g */
-    private final int f8360g;
+    private final int height;
 
     /* renamed from: i */
     private final Paint strokePaint;
 
     /* renamed from: a */
-    private final RectF f8354a = new RectF();
+    private final RectF rectF = new RectF();
 
     /* renamed from: b */
-    private final RectF f8355b = new RectF();
+    private final RectF rectF2 = new RectF();
 
     /* renamed from: c */
-    private final RectF f8356c = new RectF();
+    private final RectF rectF3 = new RectF();
 
     /* renamed from: h */
-    private final RectF f8361h = new RectF();
+    private final RectF rectF4 = new RectF();
 
     /* renamed from: j */
-    private final Matrix f8363j = new Matrix();
+    private final Matrix matrix = new Matrix();
 
     /* renamed from: k */
     private float cornerRadius = 0.0f;
@@ -67,16 +67,16 @@ public class RoundedDrawable extends Drawable {
     private ImageView.ScaleType scaleType = ImageView.ScaleType.FIT_CENTER;
 
     public RoundedDrawable(Bitmap bitmap) {
-        this.f8359f = bitmap.getWidth();
-        this.f8360g = bitmap.getHeight();
-        this.f8356c.set(0.0f, 0.0f, this.f8359f, this.f8360g);
-        this.f8357d = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-        this.f8357d.setLocalMatrix(this.f8363j);
-        this.f8358e = new Paint();
-        this.f8358e.setStyle(Paint.Style.FILL);
-        this.f8358e.setAntiAlias(true);
-        this.f8358e.setFilterBitmap(true);
-        this.f8358e.setShader(this.f8357d);
+        this.width = bitmap.getWidth();
+        this.height = bitmap.getHeight();
+        this.rectF3.set(0.0f, 0.0f, this.width, this.height);
+        this.bitmapShader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        this.bitmapShader.setLocalMatrix(this.matrix);
+        this.paint = new Paint();
+        this.paint.setStyle(Paint.Style.FILL);
+        this.paint.setAntiAlias(true);
+        this.paint.setFilterBitmap(true);
+        this.paint.setShader(this.bitmapShader);
         this.strokePaint = new Paint();
         this.strokePaint.setStyle(Paint.Style.STROKE);
         this.strokePaint.setAntiAlias(true);
@@ -85,7 +85,7 @@ public class RoundedDrawable extends Drawable {
     }
 
     /* renamed from: a */
-    public static RoundedDrawable m1243a(Bitmap bitmap) {
+    public static RoundedDrawable getRoundedDrawable(Bitmap bitmap) {
         if (bitmap != null) {
             return new RoundedDrawable(bitmap);
         }
@@ -93,19 +93,19 @@ public class RoundedDrawable extends Drawable {
     }
 
     /* renamed from: a */
-    public static Drawable m1242a(Drawable drawable) {
+    public static Drawable getDrawableValue(Drawable drawable) {
         if (drawable != null && !(drawable instanceof RoundedDrawable)) {
             if (drawable instanceof LayerDrawable) {
                 LayerDrawable layerDrawable = (LayerDrawable) drawable;
                 int numberOfLayers = layerDrawable.getNumberOfLayers();
                 for (int i = 0; i < numberOfLayers; i++) {
-                    layerDrawable.setDrawableByLayerId(layerDrawable.getId(i), m1242a(layerDrawable.getDrawable(i)));
+                    layerDrawable.setDrawableByLayerId(layerDrawable.getId(i), getDrawableValue(layerDrawable.getDrawable(i)));
                 }
                 return layerDrawable;
             }
-            Bitmap m1237b = m1237b(drawable);
-            if (m1237b != null) {
-                return new RoundedDrawable(m1237b);
+            Bitmap getBitmap = getBitmap(drawable);
+            if (getBitmap != null) {
+                return new RoundedDrawable(getBitmap);
             }
             LogUtils.warning("RoundedDrawable", "Failed to create bitmap from drawable!");
             return drawable;
@@ -114,7 +114,7 @@ public class RoundedDrawable extends Drawable {
     }
 
     /* renamed from: b */
-    public static Bitmap m1237b(Drawable drawable) {
+    public static Bitmap getBitmap(Drawable drawable) {
         if (drawable instanceof BitmapDrawable) {
             return ((BitmapDrawable) drawable).getBitmap();
         }
@@ -149,139 +149,139 @@ public class RoundedDrawable extends Drawable {
     /* compiled from: RoundedDrawable.java */
     /* renamed from: com.sds.android.ttpod.widget.g$1 */
     /* loaded from: classes.dex */
-    public static /* synthetic */ class C22861 {
+    public static /* synthetic */ class ItemViewHolder {
 
         /* renamed from: a */
-        static final /* synthetic */ int[] f8369a = new int[ImageView.ScaleType.values().length];
+        static final /* synthetic */ int[] CONST_INT_ARRAY = new int[ImageView.ScaleType.values().length];
 
         static {
             try {
-                f8369a[ImageView.ScaleType.CENTER.ordinal()] = 1;
+                CONST_INT_ARRAY[ImageView.ScaleType.CENTER.ordinal()] = 1;
             } catch (NoSuchFieldError e) {
             }
             try {
-                f8369a[ImageView.ScaleType.CENTER_CROP.ordinal()] = 2;
+                CONST_INT_ARRAY[ImageView.ScaleType.CENTER_CROP.ordinal()] = 2;
             } catch (NoSuchFieldError e2) {
             }
             try {
-                f8369a[ImageView.ScaleType.CENTER_INSIDE.ordinal()] = 3;
+                CONST_INT_ARRAY[ImageView.ScaleType.CENTER_INSIDE.ordinal()] = 3;
             } catch (NoSuchFieldError e3) {
             }
             try {
-                f8369a[ImageView.ScaleType.FIT_CENTER.ordinal()] = 4;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_CENTER.ordinal()] = 4;
             } catch (NoSuchFieldError e4) {
             }
             try {
-                f8369a[ImageView.ScaleType.FIT_END.ordinal()] = 5;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_END.ordinal()] = 5;
             } catch (NoSuchFieldError e5) {
             }
             try {
-                f8369a[ImageView.ScaleType.FIT_START.ordinal()] = 6;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_START.ordinal()] = 6;
             } catch (NoSuchFieldError e6) {
             }
             try {
-                f8369a[ImageView.ScaleType.FIT_XY.ordinal()] = 7;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_XY.ordinal()] = 7;
             } catch (NoSuchFieldError e7) {
             }
         }
     }
 
     /* renamed from: b */
-    private void m1239b() {
+    private void performAction() {
         float min;
         float width;
         float f;
         float f2 = 0.0f;
-        switch (C22861.f8369a[this.scaleType.ordinal()]) {
+        switch (ItemViewHolder.CONST_INT_ARRAY[this.scaleType.ordinal()]) {
             case 1:
-                this.f8361h.set(this.f8354a);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.reset();
-                this.f8363j.setTranslate((int) (((this.f8361h.width() - this.f8359f) * 0.5f) + 0.5f), (int) (((this.f8361h.height() - this.f8360g) * 0.5f) + 0.5f));
+                this.rectF4.set(this.rectF);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.reset();
+                this.matrix.setTranslate((int) (((this.rectF4.width() - this.width) * 0.5f) + 0.5f), (int) (((this.rectF4.height() - this.height) * 0.5f) + 0.5f));
                 break;
             case 2:
-                this.f8361h.set(this.f8354a);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.reset();
-                if (this.f8359f * this.f8361h.height() > this.f8361h.width() * this.f8360g) {
-                    width = this.f8361h.height() / this.f8360g;
-                    f = (this.f8361h.width() - (this.f8359f * width)) * 0.5f;
+                this.rectF4.set(this.rectF);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.reset();
+                if (this.width * this.rectF4.height() > this.rectF4.width() * this.height) {
+                    width = this.rectF4.height() / this.height;
+                    f = (this.rectF4.width() - (this.width * width)) * 0.5f;
                 } else {
-                    width = this.f8361h.width() / this.f8359f;
+                    width = this.rectF4.width() / this.width;
                     f = 0.0f;
-                    f2 = (this.f8361h.height() - (this.f8360g * width)) * 0.5f;
+                    f2 = (this.rectF4.height() - (this.height * width)) * 0.5f;
                 }
-                this.f8363j.setScale(width, width);
-                this.f8363j.postTranslate(((int) (f + 0.5f)) + this.imageBorderWidth, ((int) (f2 + 0.5f)) + this.imageBorderWidth);
+                this.matrix.setScale(width, width);
+                this.matrix.postTranslate(((int) (f + 0.5f)) + this.imageBorderWidth, ((int) (f2 + 0.5f)) + this.imageBorderWidth);
                 break;
             case 3:
-                this.f8363j.reset();
-                if (this.f8359f <= this.f8354a.width() && this.f8360g <= this.f8354a.height()) {
+                this.matrix.reset();
+                if (this.width <= this.rectF.width() && this.height <= this.rectF.height()) {
                     min = 1.0f;
                 } else {
-                    min = Math.min(this.f8354a.width() / this.f8359f, this.f8354a.height() / this.f8360g);
+                    min = Math.min(this.rectF.width() / this.width, this.rectF.height() / this.height);
                 }
-                this.f8363j.setScale(min, min);
-                this.f8363j.postTranslate((int) (((this.f8354a.width() - (this.f8359f * min)) * 0.5f) + 0.5f), (int) (((this.f8354a.height() - (this.f8360g * min)) * 0.5f) + 0.5f));
-                this.f8361h.set(this.f8356c);
-                this.f8363j.mapRect(this.f8361h);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.setRectToRect(this.f8356c, this.f8361h, Matrix.ScaleToFit.FILL);
+                this.matrix.setScale(min, min);
+                this.matrix.postTranslate((int) (((this.rectF.width() - (this.width * min)) * 0.5f) + 0.5f), (int) (((this.rectF.height() - (this.height * min)) * 0.5f) + 0.5f));
+                this.rectF4.set(this.rectF3);
+                this.matrix.mapRect(this.rectF4);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.setRectToRect(this.rectF3, this.rectF4, Matrix.ScaleToFit.FILL);
                 break;
             case 4:
             default:
-                this.f8361h.set(this.f8356c);
-                this.f8363j.setRectToRect(this.f8356c, this.f8354a, Matrix.ScaleToFit.CENTER);
-                this.f8363j.mapRect(this.f8361h);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.setRectToRect(this.f8356c, this.f8361h, Matrix.ScaleToFit.FILL);
+                this.rectF4.set(this.rectF3);
+                this.matrix.setRectToRect(this.rectF3, this.rectF, Matrix.ScaleToFit.CENTER);
+                this.matrix.mapRect(this.rectF4);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.setRectToRect(this.rectF3, this.rectF4, Matrix.ScaleToFit.FILL);
                 break;
             case 5:
-                this.f8361h.set(this.f8356c);
-                this.f8363j.setRectToRect(this.f8356c, this.f8354a, Matrix.ScaleToFit.END);
-                this.f8363j.mapRect(this.f8361h);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.setRectToRect(this.f8356c, this.f8361h, Matrix.ScaleToFit.FILL);
+                this.rectF4.set(this.rectF3);
+                this.matrix.setRectToRect(this.rectF3, this.rectF, Matrix.ScaleToFit.END);
+                this.matrix.mapRect(this.rectF4);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.setRectToRect(this.rectF3, this.rectF4, Matrix.ScaleToFit.FILL);
                 break;
             case 6:
-                this.f8361h.set(this.f8356c);
-                this.f8363j.setRectToRect(this.f8356c, this.f8354a, Matrix.ScaleToFit.START);
-                this.f8363j.mapRect(this.f8361h);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.setRectToRect(this.f8356c, this.f8361h, Matrix.ScaleToFit.FILL);
+                this.rectF4.set(this.rectF3);
+                this.matrix.setRectToRect(this.rectF3, this.rectF, Matrix.ScaleToFit.START);
+                this.matrix.mapRect(this.rectF4);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.setRectToRect(this.rectF3, this.rectF4, Matrix.ScaleToFit.FILL);
                 break;
             case 7:
-                this.f8361h.set(this.f8354a);
-                this.f8361h.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
-                this.f8363j.reset();
-                this.f8363j.setRectToRect(this.f8356c, this.f8361h, Matrix.ScaleToFit.FILL);
+                this.rectF4.set(this.rectF);
+                this.rectF4.inset(this.imageBorderWidth / 2.0f, this.imageBorderWidth / 2.0f);
+                this.matrix.reset();
+                this.matrix.setRectToRect(this.rectF3, this.rectF4, Matrix.ScaleToFit.FILL);
                 break;
         }
-        this.f8355b.set(this.f8361h);
-        this.f8357d.setLocalMatrix(this.f8363j);
+        this.rectF2.set(this.rectF4);
+        this.bitmapShader.setLocalMatrix(this.matrix);
     }
 
     @Override // android.graphics.drawable.Drawable
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
-        this.f8354a.set(rect);
-        m1239b();
+        this.rectF.set(rect);
+        performAction();
     }
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
         if (this.oval) {
             if (this.imageBorderWidth > 0.0f) {
-                canvas.drawOval(this.f8355b, this.f8358e);
-                canvas.drawOval(this.f8361h, this.strokePaint);
+                canvas.drawOval(this.rectF2, this.paint);
+                canvas.drawOval(this.rectF4, this.strokePaint);
                 return;
             }
-            canvas.drawOval(this.f8355b, this.f8358e);
+            canvas.drawOval(this.rectF2, this.paint);
         } else if (this.imageBorderWidth > 0.0f) {
-            canvas.drawRoundRect(this.f8355b, Math.max(this.cornerRadius, 0.0f), Math.max(this.cornerRadius, 0.0f), this.f8358e);
-            canvas.drawRoundRect(this.f8361h, this.cornerRadius, this.cornerRadius, this.strokePaint);
+            canvas.drawRoundRect(this.rectF2, Math.max(this.cornerRadius, 0.0f), Math.max(this.cornerRadius, 0.0f), this.paint);
+            canvas.drawRoundRect(this.rectF4, this.cornerRadius, this.cornerRadius, this.strokePaint);
         } else {
-            canvas.drawRoundRect(this.f8355b, this.cornerRadius, this.cornerRadius, this.f8358e);
+            canvas.drawRoundRect(this.rectF2, this.cornerRadius, this.cornerRadius, this.paint);
         }
     }
 
@@ -292,36 +292,36 @@ public class RoundedDrawable extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public void setAlpha(int i) {
-        this.f8358e.setAlpha(i);
+        this.paint.setAlpha(i);
         invalidateSelf();
     }
 
     @Override // android.graphics.drawable.Drawable
     public void setColorFilter(ColorFilter colorFilter) {
-        this.f8358e.setColorFilter(colorFilter);
+        this.paint.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
     @Override // android.graphics.drawable.Drawable
     public void setDither(boolean z) {
-        this.f8358e.setDither(z);
+        this.paint.setDither(z);
         invalidateSelf();
     }
 
     @Override // android.graphics.drawable.Drawable
     public void setFilterBitmap(boolean z) {
-        this.f8358e.setFilterBitmap(z);
+        this.paint.setFilterBitmap(z);
         invalidateSelf();
     }
 
     @Override // android.graphics.drawable.Drawable
     public int getIntrinsicWidth() {
-        return this.f8359f;
+        return this.width;
     }
 
     @Override // android.graphics.drawable.Drawable
     public int getIntrinsicHeight() {
-        return this.f8360g;
+        return this.height;
     }
 
     /* renamed from: a */
@@ -360,13 +360,13 @@ public class RoundedDrawable extends Drawable {
         }
         if (this.scaleType != scaleType) {
             this.scaleType = scaleType;
-            m1239b();
+            performAction();
         }
         return this;
     }
 
     /* renamed from: a */
-    public Paint m1246a() {
-        return this.f8358e;
+    public Paint getPaint() {
+        return this.paint;
     }
 }

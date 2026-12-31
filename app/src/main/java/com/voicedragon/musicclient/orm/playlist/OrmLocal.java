@@ -12,7 +12,7 @@ public class OrmLocal {
     public static final String FIRST = "first";
 
     /* renamed from: ID */
-    public static final String f1063ID = "id";
+    public static final String ID = "id";
     public static final String ISSEND = "isSend";
     public static final String KEY = "key";
     public static final String MD5 = "md5";
@@ -39,7 +39,7 @@ public class OrmLocal {
     @DatabaseField(columnName = "id", generatedId = true)
 
     /* renamed from: id */
-    private int f1064id;
+    private int stateValue;
     @DatabaseField(columnName = "key")
     private String key;
     @DatabaseField(columnName = "md5")
@@ -72,11 +72,11 @@ public class OrmLocal {
     }
 
     public int getId() {
-        return this.f1064id;
+        return this.stateValue;
     }
 
     public void setId(int id) {
-        this.f1064id = id;
+        this.stateValue = id;
     }
 
     public String getTitle() {

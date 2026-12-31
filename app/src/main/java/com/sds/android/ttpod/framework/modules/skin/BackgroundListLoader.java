@@ -24,16 +24,16 @@ import java.util.Locale;
 public class BackgroundListLoader implements Runnable {
 
     /* renamed from: a */
-    private boolean f6400a;
+    private boolean isEnabled;
 
     public BackgroundListLoader(Boolean bool) {
-        this.f6400a = false;
-        this.f6400a = bool.booleanValue();
+        this.isEnabled = false;
+        this.isEnabled = bool.booleanValue();
     }
 
     @Override // java.lang.Runnable
     public void run() {
-        if (this.f6400a) {
+        if (this.isEnabled) {
             notifyBackgroundListLoaded(loadDownloadedBackgrounds(), CommandID.UPDATE_LOCAL_BACKGROUND_LIST);
         } else {
             notifyBackgroundListLoaded(loadBuiltInBackgrounds(), CommandID.UPDATE_BACKGROUND_LIST);

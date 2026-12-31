@@ -32,7 +32,7 @@ public class OrmSongMenuSongs {
     @DatabaseField(columnName = "id")
 
     /* renamed from: id */
-    private int f1065id;
+    private int stateValue;
     @DatabaseField(columnName = "key")
     private String key;
     @DatabaseField(columnName = "md5")
@@ -65,11 +65,11 @@ public class OrmSongMenuSongs {
     }
 
     public int getId() {
-        return this.f1065id;
+        return this.stateValue;
     }
 
     public void setId(int id) {
-        this.f1065id = id;
+        this.stateValue = id;
     }
 
     public String getTitle() {

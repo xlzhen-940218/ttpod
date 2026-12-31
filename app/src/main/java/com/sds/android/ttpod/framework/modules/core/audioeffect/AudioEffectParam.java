@@ -17,15 +17,15 @@ public class AudioEffectParam implements Parcelable, Serializable {
         public AudioEffectParam createFromParcel(Parcel parcel) {
             LogUtils.debug("Parcelable.AudioEffectParam.TAG", "createFromParcel");
             AudioEffectParam audioEffectParam = new AudioEffectParam();
-            audioEffectParam.f5816b = parcel.readInt();
-            audioEffectParam.f5817c = parcel.readInt();
-            audioEffectParam.f5818d = parcel.readInt();
-            audioEffectParam.f5819e = parcel.readInt();
-            audioEffectParam.f5820f = parcel.readFloat();
-            audioEffectParam.f5821g = parcel.readInt() != 0;
-            audioEffectParam.f5822h = parcel.readString();
-            audioEffectParam.f5826l = parcel.readInt();
-            audioEffectParam.f5815a = parcel.readString();
+            audioEffectParam.stateValue = parcel.readInt();
+            audioEffectParam.stateValue2 = parcel.readInt();
+            audioEffectParam.stateValue3 = parcel.readInt();
+            audioEffectParam.stateValue4 = parcel.readInt();
+            audioEffectParam.ratio = parcel.readFloat();
+            audioEffectParam.isEnabled = parcel.readInt() != 0;
+            audioEffectParam.text2 = parcel.readString();
+            audioEffectParam.stateValue6 = parcel.readInt();
+            audioEffectParam.text = parcel.readString();
             return audioEffectParam;
         }
 
@@ -39,155 +39,155 @@ public class AudioEffectParam implements Parcelable, Serializable {
     @SerializedName(value = "_id")
 
     /* renamed from: a */
-    private String f5815a = "";
+    private String text = "";
     @SerializedName(value = "bass")
 
     /* renamed from: b */
-    private int f5816b = 0;
+    private int stateValue = 0;
     @SerializedName(value = "treble")
 
     /* renamed from: c */
-    private int f5817c = 0;
+    private int stateValue2 = 0;
     @SerializedName(value = "virtualizer")
 
     /* renamed from: d */
-    private int f5818d = 0;
+    private int stateValue3 = 0;
     @SerializedName(value = "reverb")
 
     /* renamed from: e */
-    private int f5819e = 0;
+    private int stateValue4 = 0;
     @SerializedName(value = "balance")
 
     /* renamed from: f */
-    private float f5820f = 0.0f;
+    private float ratio = 0.0f;
     @SerializedName(value = "limit")
 
     /* renamed from: g */
-    private boolean f5821g = false;
+    private boolean isEnabled = false;
     @SerializedName(value = "equalizer")
 
     /* renamed from: h */
-    private String f5822h = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName())).toString();
+    private String text2 = new TTEqualizer.Settings(EqualizerPreset.getDefaultPresetName(), (short) 10, EqualizerPreset.getPresetLevels(EqualizerPreset.getDefaultPresetName())).toString();
     @SerializedName(value = "isedit")
 
     /* renamed from: i */
-    private boolean f5823i = false;
+    private boolean isEnabled2 = false;
     @SerializedName(value = "nickname")
 
     /* renamed from: j */
-    private String f5824j = "";
+    private String text3 = "";
     @SerializedName(value = "style")
 
     /* renamed from: k */
-    private int f5825k = 0;
+    private int stateValue5 = 0;
     @SerializedName(value = "usedeffect")
 
     /* renamed from: l */
-    private int f5826l = 0;
+    private int stateValue6 = 0;
 
     /* renamed from: a */
     public void setDevice(String str) {
-        this.f5824j = str;
+        this.text3 = str;
     }
 
     /* renamed from: a */
     public void setOutput(int i) {
-        this.f5825k = i;
+        this.stateValue5 = i;
     }
 
     /* renamed from: b */
     public void setBass(int i) {
-        this.f5816b = i;
+        this.stateValue = i;
     }
 
     /* renamed from: c */
     public void setTreble(int i) {
-        this.f5817c = i;
+        this.stateValue2 = i;
     }
 
     /* renamed from: d */
     public void setVirtualizer(int i) {
-        this.f5818d = i;
+        this.stateValue3 = i;
     }
 
     /* renamed from: e */
     public void setReverb(int i) {
-        this.f5819e = i;
+        this.stateValue4 = i;
     }
 
     /* renamed from: a */
     public void setChannelBalance(float f) {
-        this.f5820f = f;
+        this.ratio = f;
     }
 
     /* renamed from: a */
     public void setBoostLimit(boolean z) {
-        this.f5821g = z;
+        this.isEnabled = z;
     }
 
     /* renamed from: b */
     public void setEqualizerText(String str) {
-        this.f5822h = str;
+        this.text2 = str;
     }
 
     /* renamed from: a */
     public int getBass() {
-        return this.f5816b;
+        return this.stateValue;
     }
 
     /* renamed from: b */
     public int getTreble() {
-        return this.f5817c;
+        return this.stateValue2;
     }
 
     /* renamed from: c */
     public int getVirtualizer() {
-        return this.f5818d;
+        return this.stateValue3;
     }
 
     /* renamed from: d */
     public int getReverb() {
-        return this.f5819e;
+        return this.stateValue4;
     }
 
     /* renamed from: e */
     public float getChannelBalance() {
-        return this.f5820f;
+        return this.ratio;
     }
 
     /* renamed from: f */
     public boolean isBoostLimit() {
-        return this.f5821g;
+        return this.isEnabled;
     }
 
     /* renamed from: g */
     public String getEqualizerText() {
-        return this.f5822h;
+        return this.text2;
     }
 
     /* renamed from: b */
     public void setIsCloudEffect(boolean z) {
-        this.f5823i = z;
+        this.isEnabled2 = z;
     }
 
     /* renamed from: f */
     public void setStyle(int i) {
-        this.f5826l = i;
+        this.stateValue6 = i;
     }
 
     /* renamed from: h */
     public int getStyle() {
-        return this.f5826l;
+        return this.stateValue6;
     }
 
     /* renamed from: i */
     public String getEffectId() {
-        return this.f5815a;
+        return this.text;
     }
 
     /* renamed from: c */
     public void setEffectId(String str) {
-        this.f5815a = str;
+        this.text = str;
     }
 
     @Override // android.os.Parcelable
@@ -197,14 +197,14 @@ public class AudioEffectParam implements Parcelable, Serializable {
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.f5816b);
-        parcel.writeInt(this.f5817c);
-        parcel.writeInt(this.f5818d);
-        parcel.writeInt(this.f5819e);
-        parcel.writeFloat(this.f5820f);
-        parcel.writeInt(this.f5821g ? 1 : 0);
-        parcel.writeString(this.f5822h);
-        parcel.writeInt(this.f5826l);
-        parcel.writeString(this.f5815a);
+        parcel.writeInt(this.stateValue);
+        parcel.writeInt(this.stateValue2);
+        parcel.writeInt(this.stateValue3);
+        parcel.writeInt(this.stateValue4);
+        parcel.writeFloat(this.ratio);
+        parcel.writeInt(this.isEnabled ? 1 : 0);
+        parcel.writeString(this.text2);
+        parcel.writeInt(this.stateValue6);
+        parcel.writeString(this.text);
     }
 }

@@ -6,8 +6,8 @@ import com.sds.android.ttpod.share.p136a.ShareResult;
 /* loaded from: classes.dex */
 public interface IShareAction {
     /* renamed from: a */
-    void mo2117a(ShareType shareType, ShareInfo shareInfo);
+    void handleShareType2(ShareType shareType, ShareInfo shareInfo);
 
     /* renamed from: a */
-    void mo2116a(ShareType shareType, ShareInfo shareInfo, ShareResult shareResult);
+    void handleShareType(ShareType shareType, ShareInfo shareInfo, ShareResult shareResult);
 }

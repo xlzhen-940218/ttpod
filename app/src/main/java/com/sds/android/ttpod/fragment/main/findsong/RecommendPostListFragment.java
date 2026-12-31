@@ -42,13 +42,13 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
     public static final int PAGE_SIZE = 10;
     private RecommendPostListAdapter mAdapter;
     private MusiccircleFooter mFooter;
-    private EnumC1567a mLoadStatus = EnumC1567a.IDLE;
+    private StateType4 mLoadStatus = StateType4.IDLE;
     private Pager mPager = new Pager();
     private NoHeaderPostListProxy mProxy;
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment$a */
     /* loaded from: classes.dex */
-    public enum EnumC1567a {
+    public enum StateType4 {
         IDLE,
         FIRST_LOAD,
         RELOAD,
@@ -68,20 +68,20 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
             public void onClick(View view) {
                 RecommendPostListFragment.this.reloadData();
             }
-        }, new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment.2
+        }, new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment.2
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 RecommendPostListFragment.this.reloadData();
             }
         });
-        View m5426a = this.mProxy.m5426a(layoutInflater, viewGroup);
-        initView(layoutInflater, this.mProxy.m5427a());
-        return m5426a;
+        View inflateMusiccircleNoHeaderPostListLayout = this.mProxy.inflateMusiccircleNoHeaderPostListLayout(layoutInflater, viewGroup);
+        initView(layoutInflater, this.mProxy.getMusiccircleDragupdateListview());
+        return inflateMusiccircleNoHeaderPostListLayout;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void reloadData() {
-        this.mLoadStatus = EnumC1567a.RELOAD;
+        this.mLoadStatus = StateType4.RELOAD;
         onLoadData();
     }
 
@@ -99,7 +99,7 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
 
     @Override // android.widget.AbsListView.OnScrollListener
     public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-        if (ListViewUtils.isNearBottom(i, i2, i3) && this.mLoadStatus == EnumC1567a.IDLE && getDataCount() > 0) {
+        if (ListViewUtils.isNearBottom(i, i2, i3) && this.mLoadStatus == StateType4.IDLE && getDataCount() > 0) {
             onRequestNextPage();
         }
     }
@@ -111,7 +111,7 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
                 RecommendPostListFragment.this.onRequestNextPage();
             }
         });
-        listView.addFooterView(this.mFooter.m7934a());
+        listView.addFooterView(this.mFooter.getView11());
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
@@ -125,12 +125,12 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
         if (this.mFooter != null) {
             this.mFooter.onThemeLoaded();
         }
-        ThemeManager.applyTheme(this.mProxy.m5427a(), "BackgroundMaskColor");
-        StateView m5423b = this.mProxy.m5423b();
-        if (m5423b != null) {
-            m5423b.onThemeLoaded();
+        ThemeManager.applyTheme(this.mProxy.getMusiccircleDragupdateListview(), "BackgroundMaskColor");
+        StateView getDiscoveryLoadingview = this.mProxy.getDiscoveryLoadingview();
+        if (getDiscoveryLoadingview != null) {
+            getDiscoveryLoadingview.onThemeLoaded();
         }
-        DragUpdateListView dragUpdateListView = (DragUpdateListView) this.mProxy.m5427a();
+        DragUpdateListView dragUpdateListView = (DragUpdateListView) this.mProxy.getMusiccircleDragupdateListview();
         if (dragUpdateListView != null) {
             ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
             if (getColorStateList != null) {
@@ -141,12 +141,12 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
     }
 
     protected void refreshListViewTheme() {
-        if (this.mProxy.m5427a() != null) {
-            int childCount = this.mProxy.m5427a().getChildCount();
+        if (this.mProxy.getMusiccircleDragupdateListview() != null) {
+            int childCount = this.mProxy.getMusiccircleDragupdateListview().getChildCount();
             for (int i = 0; i < childCount; i++) {
-                Object tag = this.mProxy.m5427a().getChildAt(i).getTag();
+                Object tag = this.mProxy.getMusiccircleDragupdateListview().getChildAt(i).getTag();
                 if (tag instanceof RecommendPostViewHolder) {
-                    this.mAdapter.m5503a((RecommendPostViewHolder) tag);
+                    this.mAdapter.applyThemeStyle3((RecommendPostViewHolder) tag);
                 }
             }
         }
@@ -156,7 +156,7 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
         return new RecommendPostListAdapter(getActivity()) { // from class: com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment.4
             @Override // com.sds.android.ttpod.fragment.main.findsong.RecommendPostListAdapter
             /* renamed from: a */
-            protected void mo5504a(RecommendPost recommendPost, RecommendPostViewHolder recommendPostViewHolder, int i) {
+            protected void handleRecommendPost2(RecommendPost recommendPost, RecommendPostViewHolder recommendPostViewHolder, int i) {
                 RecommendPostListFragment.this.playMediaItemStatistic(recommendPost.getId(), i);
                 setData(recommendPost);
                 RecommendPostListFragment.this.requestPlayMediaView(recommendPost);
@@ -202,7 +202,7 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
 
     public void playMediaList(List<MediaItem> list, long j) {
         if (!list.isEmpty()) {
-            OnlineMediaUtils.playMediaListWithTargetSong(list, OnlinePlayingGroupUtils.m6908c(String.valueOf(j)), j);
+            OnlineMediaUtils.playMediaListWithTargetSong(list, OnlinePlayingGroupUtils.buildText(String.valueOf(j)), j);
             Preferences.setPlayMode(PlayMode.REPEAT);
         }
     }
@@ -210,48 +210,48 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onLoadFinished() {
         super.onLoadFinished();
-        this.mLoadStatus = EnumC1567a.FIRST_LOAD;
-        setLoadingState(StateView.EnumC2248b.LOADING);
+        this.mLoadStatus = StateType4.FIRST_LOAD;
+        setLoadingState(StateView.ResultStatus.LOADING);
         onLoadData();
     }
 
-    public void setLoadingState(StateView.EnumC2248b enumC2248b) {
-        this.mProxy.m5424a(enumC2248b);
+    public void setLoadingState(StateView.ResultStatus enumC2248b) {
+        this.mProxy.handleResultStatus(enumC2248b);
     }
 
     public void updateDataListView(List<RecommendPost> list) {
-        this.mProxy.m5421c();
-        if (this.mLoadStatus == EnumC1567a.NEXT_PAGE) {
+        this.mProxy.performAction();
+        if (this.mLoadStatus == StateType4.NEXT_PAGE) {
             this.mAdapter.getDataList().addAll(list);
         } else {
             this.mAdapter.setDataList((List) list);
         }
         this.mAdapter.notifyDataSetChanged();
-        this.mFooter.m7932a(list.isEmpty(), 8, list.isEmpty() ? getString(R.string.loading_failed) : getString(R.string.num_loaded_data, Integer.valueOf(this.mAdapter.getCount())));
-        this.mLoadStatus = EnumC1567a.IDLE;
+        this.mFooter.updateContent56(list.isEmpty(), 8, list.isEmpty() ? getString(R.string.loading_failed) : getString(R.string.num_loaded_data, Integer.valueOf(this.mAdapter.getCount())));
+        this.mLoadStatus = StateType4.IDLE;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void handleResult(List<RecommendPost> list, Extra extra, int i) {
-        if (ListUtils.isEmpty(list) && EnumC1567a.NEXT_PAGE == getLoadStatus()) {
-            updateFooterView(i == -1 ? StateView.EnumC2248b.FAILED : StateView.EnumC2248b.NO_DATA);
+        if (ListUtils.isEmpty(list) && StateType4.NEXT_PAGE == getLoadStatus()) {
+            updateFooterView(i == -1 ? StateView.ResultStatus.FAILED : StateView.ResultStatus.NO_DATA);
         } else if (ListUtils.isEmpty(list)) {
-            setLoadingState(StateView.EnumC2248b.FAILED);
+            setLoadingState(StateView.ResultStatus.FAILED);
         } else {
-            setLoadingState(StateView.EnumC2248b.SUCCESS);
+            setLoadingState(StateView.ResultStatus.SUCCESS);
             handleExtra(extra);
             updateDataListView(list);
         }
     }
 
-    private void updateFooterView(StateView.EnumC2248b enumC2248b) {
-        if (StateView.EnumC2248b.LOADING == enumC2248b) {
-            this.mFooter.m7932a(false, 0, getString(R.string.loading));
-        } else if (StateView.EnumC2248b.FAILED == enumC2248b) {
-            this.mFooter.m7932a(true, 8, getString(R.string.network_error));
+    private void updateFooterView(StateView.ResultStatus enumC2248b) {
+        if (StateView.ResultStatus.LOADING == enumC2248b) {
+            this.mFooter.updateContent56(false, 0, getString(R.string.loading));
+        } else if (StateView.ResultStatus.FAILED == enumC2248b) {
+            this.mFooter.updateContent56(true, 8, getString(R.string.network_error));
         } else {
-            this.mFooter.m7932a(false, 8, getString(R.string.num_loaded_data, Integer.valueOf(getDataCount())));
-            this.mProxy.m5427a().setOnScrollListener(null);
+            this.mFooter.updateContent56(false, 8, getString(R.string.num_loaded_data, Integer.valueOf(getDataCount())));
+            this.mProxy.getMusiccircleDragupdateListview().setOnScrollListener(null);
         }
     }
 
@@ -264,7 +264,7 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
             this.mPager.setTotalPages(extra.getAllPage());
             this.mPager.incrementPage();
             if (!this.mPager.hasMorePages()) {
-                updateFooterView(StateView.EnumC2248b.NO_DATA);
+                updateFooterView(StateView.ResultStatus.NO_DATA);
             }
         }
     }
@@ -289,12 +289,12 @@ public abstract class RecommendPostListFragment extends SlidingClosableFragment 
     }
 
     protected void onRequestNextPage() {
-        updateFooterView(StateView.EnumC2248b.LOADING);
-        this.mLoadStatus = EnumC1567a.NEXT_PAGE;
+        updateFooterView(StateView.ResultStatus.LOADING);
+        this.mLoadStatus = StateType4.NEXT_PAGE;
         onLoadData();
     }
 
-    public EnumC1567a getLoadStatus() {
+    public StateType4 getLoadStatus() {
         return this.mLoadStatus;
     }
 }

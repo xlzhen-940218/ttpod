@@ -10,13 +10,13 @@ import com.sds.android.ttpod.framework.storage.environment.Preferences;
 /* loaded from: classes.dex */
 public final class MusicCircleChecker extends Checker {
     /* JADX INFO: Access modifiers changed from: protected */
-    public MusicCircleChecker(Checker.InterfaceC0796a interfaceC0796a) {
+    public MusicCircleChecker(Checker.ActionCallback interfaceC0796a) {
         super(interfaceC0796a);
     }
 
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker
     /* renamed from: e */
-    protected void mo7935e() {
+    protected void savePreferenceValue() {
         TTPodUser getUserInfo = Preferences.getUserInfo();
         if (getUserInfo != null) {
             PostAPI.checkUpdate(getUserInfo.getAccessToken()).executeAsync((RequestCallback<BaseResult>) this);
@@ -25,7 +25,7 @@ public final class MusicCircleChecker extends Checker {
 
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker
     /* renamed from: a */
-    protected boolean mo7936a(BaseResult baseResult) {
+    protected boolean checkCondition(BaseResult baseResult) {
         return true;
     }
 }

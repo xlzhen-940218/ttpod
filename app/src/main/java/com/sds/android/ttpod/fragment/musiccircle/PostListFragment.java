@@ -81,7 +81,7 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
                 PostListFragment.this.reload();
             }
         });
-        this.mListView.addFooterView(this.mFooter.m7934a());
+        this.mListView.addFooterView(this.mFooter.getView11());
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         this.mListView.setOnItemClickListener(this);
         this.mListView.setOnScrollListener(new AbsListView.OnScrollListener() { // from class: com.sds.android.ttpod.fragment.musiccircle.PostListFragment.2
@@ -126,39 +126,39 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
         PostListAdapter postListAdapter = new PostListAdapter(context, list, onLoadOrigin()) { // from class: com.sds.android.ttpod.fragment.musiccircle.PostListFragment.3
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: a */
-            protected void mo5430a(TTPodUser tTPodUser) {
+            protected void openTargetFragment(TTPodUser tTPodUser) {
                 PostListFragment.this.onUserAvatarClick();
                 PostListFragment.this.launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(tTPodUser, PostListFragment.this.onLoadOrigin()));
             }
 
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: a */
-            protected void mo5432a(Post post) {
+            protected void handlePost7(Post post) {
                 PostListFragment.this.onPlayEvent(post);
             }
 
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: a */
-            protected void mo5431a(Post post, boolean z) {
+            protected void handlePost6(Post post, boolean z) {
                 PostListFragment.this.onFavoriteEvent(post, z);
             }
 
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: b */
-            protected void mo5437b(Post post) {
+            protected void handlePost9(Post post) {
                 PostListFragment.this.onBindReplyClick(post);
             }
 
             @Override // com.sds.android.ttpod.adapter.p073e.PostListAdapter
             /* renamed from: c */
-            protected void mo5436c(Post post) {
+            protected void handlePost8(Post post) {
                 PostListFragment.this.onBindRepostClick(post);
             }
         };
-        postListAdapter.m7482a(new CommentsFragment.InterfaceC0785b() { // from class: com.sds.android.ttpod.fragment.musiccircle.PostListFragment.4
+        postListAdapter.setInterfaceC0785b(new CommentsFragment.ActionCallback29() { // from class: com.sds.android.ttpod.fragment.musiccircle.PostListFragment.4
             @Override // com.sds.android.ttpod.activities.musiccircle.CommentsFragment.InterfaceC0785b
             /* renamed from: a */
-            public void mo5429a(long j, long j2) {
+            public void openTargetFragment3(long j, long j2) {
                 PostListFragment.this.launchFragment(CommentsFragment.createCommentsFragment(j, j2));
             }
         });
@@ -192,13 +192,13 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
 
     public void reload() {
         this.mRequestState = RequestState.REQUESTING;
-        this.mFooter.m7932a(false, 0, getString(R.string.loading));
+        this.mFooter.updateContent56(false, 0, getString(R.string.loading));
     }
 
     public void refresh() {
         this.mIsRefreshing = true;
         this.mRequestState = RequestState.REQUESTING;
-        this.mFooter.m7932a(false, 0, getString(R.string.loading));
+        this.mFooter.updateContent56(false, 0, getString(R.string.loading));
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
@@ -216,26 +216,26 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     }
 
     public View getFooterView() {
-        return this.mFooter.m7934a();
+        return this.mFooter.getView11();
     }
 
     public void updateFooter(boolean z, int i, String str) {
-        this.mFooter.m7932a(z, i, str);
+        this.mFooter.updateContent56(z, i, str);
     }
 
     public void addPosts(List<Post> list) {
         if (isAdded()) {
             if (list.isEmpty()) {
                 this.mRequestState = RequestState.REQUESTED_FAIL;
-                this.mFooter.m7932a(true, 8, getString(R.string.loading_failed));
+                this.mFooter.updateContent56(true, 8, getString(R.string.loading_failed));
             } else {
                 this.mRequestState = RequestState.REQUESTED_SUCCESS;
                 if (this.mIsRefreshing) {
                     this.mAdapter.setDataList((List) list);
                 } else {
-                    this.mAdapter.m7463b(list);
+                    this.mAdapter.refreshListData(list);
                 }
-                this.mFooter.m7932a(false, 8, getString(R.string.num_loaded_data, Integer.valueOf(this.mAdapter.getCount())));
+                this.mFooter.updateContent56(false, 8, getString(R.string.num_loaded_data, Integer.valueOf(this.mAdapter.getCount())));
             }
             this.mIsRefreshing = false;
         }
@@ -257,19 +257,19 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     }
 
     public void setPlayStatus(PlayStatus playStatus) {
-        this.mAdapter.m7469a(playStatus);
+        this.mAdapter.refreshListData3(playStatus);
     }
 
     public void updateReplyCount(Post post) {
-        this.mAdapter.m7461e(post);
+        this.mAdapter.handlePost3(post);
     }
 
     public void setPlayingSongId(Long l) {
-        this.mAdapter.m7468a(l);
+        this.mAdapter.refreshListData2(l);
     }
 
     public void updateRepostCount(Post post) {
-        this.mAdapter.m7460f(post);
+        this.mAdapter.handlePost2(post);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -288,11 +288,11 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     }
 
     public void updatePostReplyCount(Post post) {
-        this.mAdapter.m7461e(post);
+        this.mAdapter.handlePost3(post);
     }
 
     public void updatePostRepostCount(Post post) {
-        this.mAdapter.m7460f(post);
+        this.mAdapter.handlePost2(post);
     }
 
     public void onLoginFinished(CommonResult commonResult) {
@@ -315,11 +315,11 @@ public abstract class PostListFragment extends SlidingClosableFragment implement
     }
 
     public void playMediaChanged() {
-        this.mAdapter.m7468a(Cache.getInstance().getCurrentPlayMediaItem().getSongID());
+        this.mAdapter.refreshListData2(Cache.getInstance().getCurrentPlayMediaItem().getSongID());
     }
 
     public void updatePlayStatus(PlayStatus playStatus) {
-        this.mAdapter.m7469a(playStatus);
+        this.mAdapter.refreshListData3(playStatus);
     }
 
     @Override // android.widget.AdapterView.OnItemClickListener

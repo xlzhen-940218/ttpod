@@ -11,22 +11,22 @@ import android.widget.LinearLayout;
 public class WrapFixedLinearLayout extends LinearLayout {
     public WrapFixedLinearLayout(Context context) {
         super(context);
-        m1443a(context, null, 0);
+        handleContext(context, null, 0);
     }
 
     public WrapFixedLinearLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        m1443a(context, attributeSet, 0);
+        handleContext(context, attributeSet, 0);
     }
 
     @TargetApi(11)
     public WrapFixedLinearLayout(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        m1443a(context, attributeSet, i);
+        handleContext(context, attributeSet, i);
     }
 
     /* renamed from: a */
-    private void m1443a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
     }
 
     @Override // android.widget.LinearLayout, android.view.View

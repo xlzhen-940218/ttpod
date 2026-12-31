@@ -23,36 +23,36 @@ public class NotificationSettingActivity extends SlidingClosableActivity {
     private static final int ID_SHOW_PREV_BUTTON = 2;
     private SettingCard mSettingCard;
     private SparseIntArray mPriorityResArray = new SparseIntArray();
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.NotificationSettingActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.NotificationSettingActivity.1
 
-       boolean f2990a= !NotificationSettingActivity.class.desiredAssertionStatus();
+       boolean isSelected2= !NotificationSettingActivity.class.desiredAssertionStatus();
 
 
 
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
-            switch (actionItem.m7005e()) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
+            switch (actionItem.getStateValue()) {
                 case 1:
                     NotificationSettingActivity.this.showPrioritySetting(actionItem, i);
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_NOTIFICATION_PRIORITY, SPage.PAGE_NONE);
                     return;
                 case 2:
-                    if (!f2990a && !(actionItem instanceof CheckableSettingItem)) {
+                    if (!isSelected2 && !(actionItem instanceof CheckableSettingItem)) {
                         throw new AssertionError();
                     }
                     Preferences.setShowPreviousInNotificationEnabled(((CheckableSettingItem) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_PREVIOUS_BUTTON, ((CheckableSettingItem) actionItem).isChecked());
                     return;
                 case 3:
-                    if (!f2990a && !(actionItem instanceof CheckableSettingItem)) {
+                    if (!isSelected2 && !(actionItem instanceof CheckableSettingItem)) {
                         throw new AssertionError();
                     }
                     Preferences.setShowCloseInNotificationEnabled(((CheckableSettingItem) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_SHOW_CLOSE_BUTTON, ((CheckableSettingItem) actionItem).isChecked());
                     return;
                 case 4:
-                    if (!f2990a && !(actionItem instanceof CheckableSettingItem)) {
+                    if (!isSelected2 && !(actionItem instanceof CheckableSettingItem)) {
                         throw new AssertionError();
                     }
                     Preferences.setShowNotificationWhilePausedEnabled(!((CheckableSettingItem) actionItem).isChecked());
@@ -70,14 +70,14 @@ public class NotificationSettingActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setPage(SPage.PAGE_SETTING_NOTIFICATION);
         setContentView(R.layout.activity_setting_notification);
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         this.mPriorityResArray.put(2, R.string.notification_priority_max);
         this.mPriorityResArray.put(1, R.string.notification_priority_high);
         this.mPriorityResArray.put(0, R.string.notification_priority_default);
         this.mPriorityResArray.put(-1, R.string.notification_priority_low);
         this.mPriorityResArray.put(-2, R.string.notification_priority_min);
         this.mSettingCard = new SettingCard(this, buildSettingItems(), R.string.setting_notification, this.mOnItemClickListener);
-        ((ViewGroup) findViewById(R.id.setting_card_container_notification)).addView(this.mSettingCard.m6992e());
+        ((ViewGroup) findViewById(R.id.setting_card_container_notification)).addView(this.mSettingCard.getViewValue());
     }
 
     private SettingItem[] buildSettingItems() {
@@ -90,13 +90,13 @@ public class NotificationSettingActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showPrioritySetting(final ActionItem actionItem, final int i) {
-        PopupsUtils.m6735a(this, getString(R.string.notification_priority_title), new CheckableActionItem[]{new CheckableActionItem(2, R.string.notification_priority_max), new CheckableActionItem(1, R.string.notification_priority_high), new CheckableActionItem(0, R.string.notification_priority_default), new CheckableActionItem(-1, R.string.notification_priority_low), new CheckableActionItem(-2, R.string.notification_priority_min)}, Preferences.getNotificationPriority(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.NotificationSettingActivity.2
+        PopupsUtils.getSingleChoiceListDialog(this, getString(R.string.notification_priority_title), new CheckableActionItem[]{new CheckableActionItem(2, R.string.notification_priority_max), new CheckableActionItem(1, R.string.notification_priority_high), new CheckableActionItem(0, R.string.notification_priority_default), new CheckableActionItem(-1, R.string.notification_priority_low), new CheckableActionItem(-2, R.string.notification_priority_min)}, Preferences.getNotificationPriority(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.NotificationSettingActivity.2
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem2, int i2) {
-                actionItem.m7010a(actionItem2.m7006d());
-                NotificationSettingActivity.this.mSettingCard.m7799a((SettingItem) actionItem, i);
-                Preferences.setNotificationPriority(actionItem2.m7005e());
+            public void savePreferenceValue5(ActionItem actionItem2, int i2) {
+                actionItem.getT4(actionItem2.getNameValue());
+                NotificationSettingActivity.this.mSettingCard.handleSettingItem6((SettingItem) actionItem, i);
+                Preferences.setNotificationPriority(actionItem2.getStateValue());
 
             }
         }, (BaseDialog.OnClickListener<SingleChoiceListDialog>) null);

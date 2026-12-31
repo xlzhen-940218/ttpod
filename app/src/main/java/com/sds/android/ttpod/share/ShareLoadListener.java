@@ -4,5 +4,5 @@ package com.sds.android.ttpod.share;
 /* loaded from: classes.dex */
 public interface ShareLoadListener<D> {
     /* renamed from: a */
-    void mo1924a(D d);
+    void updateContent9(D d);
 }

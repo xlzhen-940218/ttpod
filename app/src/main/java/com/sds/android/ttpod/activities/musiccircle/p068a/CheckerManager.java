@@ -10,131 +10,131 @@ import java.util.concurrent.TimeUnit;
 
 /* renamed from: com.sds.android.ttpod.activities.musiccircle.a.c */
 /* loaded from: classes.dex */
-public final class CheckerManager implements Checker.InterfaceC0796a, Runnable {
+public final class CheckerManager implements Checker.ActionCallback, Runnable {
 
     /* renamed from: a */
-    private static CheckerManager f2766a;
+    private static CheckerManager checkerManager;
 
     /* renamed from: c */
-    private static final Object[] f2767c = new Object[0];
+    private static final Object[] CONST_OBJECT_ARRAY = new Object[0];
 
     /* renamed from: b */
-    private Handler f2768b = new Handler();
+    private Handler handler = new Handler();
 
     /* renamed from: d */
-    private ArrayList<Checker> f2769d = new ArrayList<>();
+    private ArrayList<Checker> checkerList = new ArrayList<>();
 
     /* renamed from: e */
-    private ArrayList<CheckObserver> f2770e = new ArrayList<>();
+    private ArrayList<CheckObserver> checkObserverList = new ArrayList<>();
 
     /* renamed from: f */
-    private int f2771f = -1;
+    private int stateValue = -1;
 
     /* renamed from: g */
-    private long f2772g;
+    private long timeMs;
 
     /* renamed from: a */
-    public static CheckerManager m7949a() {
-        if (f2766a == null) {
-            synchronized (f2767c) {
-                if (f2766a == null) {
-                    f2766a = new CheckerManager();
+    public static CheckerManager getCheckerManager() {
+        if (checkerManager == null) {
+            synchronized (CONST_OBJECT_ARRAY) {
+                if (checkerManager == null) {
+                    checkerManager = new CheckerManager();
                 }
             }
         }
-        return f2766a;
+        return checkerManager;
     }
 
     private CheckerManager() {
-        m7937f();
-        m7939d();
+        performAction();
+        performAction3();
     }
 
     /* renamed from: b */
-    public void m7943b() {
-        m7938e();
+    public void performAction5() {
+        performAction2();
         LogUtils.debug("CheckerManager", "pauseCheckMessage");
     }
 
     /* renamed from: c */
-    public void m7941c() {
-        m7938e();
-        long max = Math.max(1000L, (300000 - TimeUnit.NANOSECONDS.toMillis(System.nanoTime())) + this.f2772g);
+    public void performAction4() {
+        performAction2();
+        long max = Math.max(1000L, (300000 - TimeUnit.NANOSECONDS.toMillis(System.nanoTime())) + this.timeMs);
         LogUtils.debug("CheckerManager", "resumeCheckMessage " + max);
-        m7948a(max);
+        updateContent(max);
     }
 
     /* renamed from: f */
-    private void m7937f() {
-        this.f2769d.add(new MessageChecker(this));
-        this.f2769d.add(new MusicCircleChecker(this));
+    private void performAction() {
+        this.checkerList.add(new MessageChecker(this));
+        this.checkerList.add(new MusicCircleChecker(this));
     }
 
     /* renamed from: d */
-    public void m7939d() {
-        m7938e();
-        m7948a(1000L);
+    public void performAction3() {
+        performAction2();
+        updateContent(1000L);
     }
 
     /* renamed from: e */
-    public void m7938e() {
-        this.f2768b.removeCallbacks(this);
+    public void performAction2() {
+        this.handler.removeCallbacks(this);
     }
 
     /* renamed from: a */
-    private void m7948a(long j) {
-        this.f2768b.postDelayed(this, j);
+    private void updateContent(long j) {
+        this.handler.postDelayed(this, j);
     }
 
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker.InterfaceC0796a
     /* renamed from: a */
-    public void mo7945a(Checker checker, boolean z, BaseResult baseResult) {
+    public void handleChecker2(Checker checker, boolean z, BaseResult baseResult) {
         if (z) {
-            m7946a(checker, baseResult);
+            handleChecker(checker, baseResult);
         }
         run();
     }
 
     /* renamed from: a */
-    public void m7944a(Class cls) {
-        Iterator<Checker> it = this.f2769d.iterator();
+    public void handleClass(Class cls) {
+        Iterator<Checker> it = this.checkerList.iterator();
         while (it.hasNext()) {
             Checker next = it.next();
             if (next.getClass() == cls) {
-                next.m7951c();
+                next.performAction7();
                 return;
             }
         }
     }
 
     /* renamed from: a */
-    public void m7947a(CheckObserver checkObserver) {
-        if (!this.f2770e.contains(checkObserver)) {
-            this.f2770e.add(checkObserver);
-            m7940c(checkObserver);
+    public void handleCheckObserver3(CheckObserver checkObserver) {
+        if (!this.checkObserverList.contains(checkObserver)) {
+            this.checkObserverList.add(checkObserver);
+            handleCheckObserver(checkObserver);
         }
     }
 
     /* renamed from: b */
-    public void m7942b(CheckObserver checkObserver) {
-        this.f2770e.remove(checkObserver);
+    public void handleCheckObserver2(CheckObserver checkObserver) {
+        this.checkObserverList.remove(checkObserver);
     }
 
     /* renamed from: a */
-    private void m7946a(Checker checker, BaseResult baseResult) {
-        Iterator<CheckObserver> it = this.f2770e.iterator();
+    private void handleChecker(Checker checker, BaseResult baseResult) {
+        Iterator<CheckObserver> it = this.checkObserverList.iterator();
         while (it.hasNext()) {
             it.next().onCheckFinished(checker, baseResult);
         }
     }
 
     /* renamed from: c */
-    private void m7940c(CheckObserver checkObserver) {
-        Iterator<Checker> it = this.f2769d.iterator();
+    private void handleCheckObserver(CheckObserver checkObserver) {
+        Iterator<Checker> it = this.checkerList.iterator();
         while (it.hasNext()) {
             Checker next = it.next();
-            if (next.m7953a()) {
-                checkObserver.onCheckFinished(next, next.m7952b());
+            if (next.isEnabledState()) {
+                checkObserver.onCheckFinished(next, next.getBaseResult());
             }
         }
     }
@@ -142,18 +142,18 @@ public final class CheckerManager implements Checker.InterfaceC0796a, Runnable {
     @Override // java.lang.Runnable
     public void run() {
         if (Preferences.getUserInfo() != null) {
-            int i = this.f2771f + 1;
-            this.f2771f = i;
-            if (i < this.f2769d.size()) {
-                Checker checker = this.f2769d.get(this.f2771f);
-                LogUtils.debug("CheckerManager", "will check %d task %s", Integer.valueOf(this.f2771f), checker.getClass().getSimpleName());
-                checker.m7950d();
-                this.f2772g = TimeUnit.NANOSECONDS.toMillis(System.nanoTime());
+            int i = this.stateValue + 1;
+            this.stateValue = i;
+            if (i < this.checkerList.size()) {
+                Checker checker = this.checkerList.get(this.stateValue);
+                LogUtils.debug("CheckerManager", "will check %d task %s", Integer.valueOf(this.stateValue), checker.getClass().getSimpleName());
+                checker.performAction6();
+                this.timeMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime());
             }
         }
-        this.f2771f = -1;
+        this.stateValue = -1;
         LogUtils.debug("CheckerManager", "check complete, wait for next check.");
-        m7948a(300000L);
-        this.f2772g = TimeUnit.NANOSECONDS.toMillis(System.nanoTime());
+        updateContent(300000L);
+        this.timeMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime());
     }
 }

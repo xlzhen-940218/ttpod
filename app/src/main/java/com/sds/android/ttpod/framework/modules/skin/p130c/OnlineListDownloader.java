@@ -19,32 +19,32 @@ import java.io.IOException;
 public class OnlineListDownloader implements Runnable {
 
     /* renamed from: a */
-    protected String f6539a;
+    protected String text;
 
     /* renamed from: b */
-    protected String f6540b;
+    protected String text2;
 
     /* renamed from: c */
-    protected CommandID f6541c;
+    protected CommandID commandID;
 
     /* renamed from: d */
-    private Long f6542d;
+    private Long fieldVal;
 
     public OnlineListDownloader(Long l, String str, String str2, CommandID commandID) {
-        this.f6542d = l;
-        this.f6540b = str;
-        this.f6539a = str2;
-        this.f6541c = commandID;
+        this.fieldVal = l;
+        this.text2 = str;
+        this.text = str2;
+        this.commandID = commandID;
     }
 
     @Override // java.lang.Runnable
     public void run() {
-        LogUtils.debug("OnlineListDownloader", getClass().getSimpleName() + ".OnlineListDownloader [skin]---> " + this.f6541c);
-        boolean isCachedFilePresent = isCachedFilePresent(this.f6542d);
-        if (isCachedFilePresent && !TextUtils.isEmpty(this.f6539a)) {
-            FileUtils.exists(this.f6539a);
+        LogUtils.debug("OnlineListDownloader", getClass().getSimpleName() + ".OnlineListDownloader [skin]---> " + this.commandID);
+        boolean isCachedFilePresent = isCachedFilePresent(this.fieldVal);
+        if (isCachedFilePresent && !TextUtils.isEmpty(this.text)) {
+            FileUtils.exists(this.text);
         }
-        CommandCenter.getInstance().executeOnModule(new Command(this.f6541c, Boolean.valueOf(isCachedFilePresent)), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(this.commandID, Boolean.valueOf(isCachedFilePresent)), ModuleID.SKIN);
     }
 
     /* renamed from: a */
@@ -60,7 +60,7 @@ public class OnlineListDownloader implements Runnable {
     /* renamed from: b */
     private boolean isCachedFilePresent(Long l) {
         String getCacheFileName = getCacheFileName(l);
-        return downloadFile(this.f6540b + l + ".json", getSaveDir(this.f6539a) + File.separator + getCacheFileName);
+        return downloadFile(this.text2 + l + ".json", getSaveDir(this.text) + File.separator + getCacheFileName);
     }
 
     /* renamed from: a */

@@ -87,10 +87,10 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (this.mViewController != null) {
             if (!m3225N.isNull()) {
-                this.mViewController.mo6447a(m3225N, (Bitmap) null, (Lyric) null);
+                this.mViewController.savePreferenceValue2(m3225N, (Bitmap) null, (Lyric) null);
                 updatePlayMediaInfo();
-            } else if (!this.mViewController.m6543J()) {
-                this.mViewController.mo6447a(m3225N, (Bitmap) null, (Lyric) null);
+            } else if (!this.mViewController.isEnabled6()) {
+                this.mViewController.savePreferenceValue2(m3225N, (Bitmap) null, (Lyric) null);
             }
         }
         updatePlayMode();
@@ -114,14 +114,14 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
             this.mViewController = new AbsolutePlayerViewController(this, m3151m, m3842b) { // from class: com.sds.android.ttpod.activities.PlayingListActivity.3
                 @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
                 /* renamed from: a */
-                public void mo6456a(View view) {
-                    super.mo6456a(view);
+                public void handleView6(View view) {
+                    super.handleView6(view);
                     if (view != null && "CloseButton".equals(view.getTag())) {
                         onClickListener.onClick(view);
                     }
                 }
             };
-            this.mViewController.mo6452a(new DefaultSkinEventHandler(this, this.mViewController));
+            this.mViewController.handleSkinEventHandler(new DefaultSkinEventHandler(this, this.mViewController));
             View mo6461a = this.mViewController.getMultiScreenLayout();
             View findViewWithTag = mo6461a.findViewWithTag("WindowTitle");
             if (findViewWithTag instanceof TextView) {
@@ -164,7 +164,7 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
     public void onDestroy() {
         super.onDestroy();
         if (this.mViewController != null) {
-            this.mViewController.mo6441b();
+            this.mViewController.savePreferenceValue();
         }
     }
 
@@ -191,9 +191,9 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
         super.onWindowFocusChanged(z);
         if (this.mViewController != null) {
             if (z) {
-                this.mViewController.m6550y();
+                this.mViewController.performAction9();
             } else {
-                this.mViewController.m6551x();
+                this.mViewController.performAction10();
             }
         }
     }
@@ -262,20 +262,20 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
 
     public void updateSleepMode() {
         if (this.mViewController != null) {
-            this.mViewController.m6525d(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
+            this.mViewController.updateContent5(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
         }
     }
 
     public void updatePlayMediaInfo() {
         if (this.mViewController != null) {
             this.mViewController.onMetaChange(Cache.getInstance().getCurrentPlayMediaItem());
-            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
+            this.mViewController.updateContent14(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
         }
     }
 
     public void updatePlayStatus(PlayStatus playStatus) {
         if (this.mViewController != null) {
-            this.mViewController.mo6446a(playStatus);
+            this.mViewController.handlePlayStatus2(playStatus);
         }
     }
 
@@ -305,7 +305,7 @@ public class PlayingListActivity extends SlidingClosableActivity implements Them
         public View getMediaItemView(MediaItem mediaItem, View view, ViewGroup viewGroup, int i) {
             View mediaItemView = super.getMediaItemView(mediaItem, view, viewGroup, i);
             MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) mediaItemView.getTag();
-            mediaItemViewHolder.m6964b(true);
+            mediaItemViewHolder.setIsEnabled7(true);
             mediaItemViewHolder.onThemeLoaded();
             return mediaItemView;
         }

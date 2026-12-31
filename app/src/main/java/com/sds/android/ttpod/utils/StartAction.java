@@ -343,13 +343,13 @@ public class StartAction {
         String m8226a4 = getStringParam(bundle, "desc", "");
         String m8226a5 = getStringParam(bundle, "type", "");
         ShareInfo shareInfo = new ShareInfo();
-        shareInfo.m1961c(true);
-        shareInfo.m1957e(m8226a2);
-        shareInfo.m1962c(m8226a3);
-        shareInfo.m1951h(getStringParam);
-        shareInfo.m1949i(m8226a5);
-        shareInfo.m1959d(m8226a4 + " " + getStringParam);
-        PopupsUtils.m6753a((Activity) this.activity, shareInfo);
+        shareInfo.setIsEnabled3(true);
+        shareInfo.setText4(m8226a2);
+        shareInfo.setTextValue(m8226a3);
+        shareInfo.setText9(getStringParam);
+        shareInfo.setText10(m8226a5);
+        shareInfo.setText3(m8226a4 + " " + getStringParam);
+        PopupsUtils.handleActivity3((Activity) this.activity, shareInfo);
         return true;
     }
 

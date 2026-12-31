@@ -26,7 +26,7 @@ public class CategoryListLoader implements Runnable {
     public static final String categoryBkgPath;
 
     /* renamed from: c */
-    static final /* synthetic */ boolean f6598c;
+    static final /* synthetic */ boolean CONST_ENABLED;
 
     /* renamed from: d */
     private static final String categoryListFolder;
@@ -35,34 +35,34 @@ public class CategoryListLoader implements Runnable {
     private String[] categorys = {categorySkinPath, categoryBkgPath};
 
     /* renamed from: f */
-    private String[] f6601f = {categoryListFolder + "category_skin.json", categoryListFolder + "category_bkg.json"};
+    private String[] stringArray = {categoryListFolder + "category_skin.json", categoryListFolder + "category_bkg.json"};
 
     /* renamed from: g */
-    private CommandID[] f6602g = {CommandID.ON_SKIN_CATEGORY_LIST_PARSED, CommandID.ON_BACKGROUND_CATEGORY_LIST_PARSED};
+    private CommandID[] commandIDArray = {CommandID.ON_SKIN_CATEGORY_LIST_PARSED, CommandID.ON_BACKGROUND_CATEGORY_LIST_PARSED};
 
     /* renamed from: h */
-    private String f6603h;
+    private String text;
 
     /* renamed from: i */
-    private String f6604i;
+    private String text2;
 
     /* renamed from: j */
-    private CommandID f6605j;
+    private CommandID commandID;
 
     static {
-        f6598c = !CategoryListLoader.class.desiredAssertionStatus();
+        CONST_ENABLED = !CategoryListLoader.class.desiredAssertionStatus();
         categoryListFolder = "category_list" + File.separator;
         categorySkinPath = TTPodConfig.getSkinPath() + File.separator + "category_skin.json";
         categoryBkgPath = TTPodConfig.getBkgs() + File.separator + "category_bkg.json";
     }
 
     public CategoryListLoader(int i) {
-        if (!f6598c && i >= this.categorys.length) {
+        if (!CONST_ENABLED && i >= this.categorys.length) {
             throw new AssertionError();
         }
-        this.f6603h = this.categorys[i];
-        this.f6604i = this.f6601f[i];
-        this.f6605j = this.f6602g[i];
+        this.text = this.categorys[i];
+        this.text2 = this.stringArray[i];
+        this.commandID = this.commandIDArray[i];
     }
 
     @Override // java.lang.Runnable
@@ -74,7 +74,7 @@ public class CategoryListLoader implements Runnable {
     private void loadCategoryList() {
         long j;
         ArrayList arrayList = new ArrayList();
-        String readCachedJson = CachedOnlineListReader.readCachedJson(this.f6603h, this.f6604i);
+        String readCachedJson = CachedOnlineListReader.readCachedJson(this.text, this.text2);
         OnlineCategoryListResult onlineCategoryListResult = TextUtils.isEmpty(readCachedJson) ? null : (OnlineCategoryListResult) JSONUtils.fromJson(readCachedJson, OnlineCategoryListResult.class);
         if (onlineCategoryListResult == null) {
             j = 0;
@@ -91,7 +91,7 @@ public class CategoryListLoader implements Runnable {
             Collections.sort(arrayList);
             j = onlineCategoryListResult.getCTime();
         }
-        CommandCenter.getInstance().executeOnModule(new Command(this.f6605j, arrayList, Long.valueOf(j)), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(this.commandID, arrayList, Long.valueOf(j)), ModuleID.SKIN);
     }
 
     /* renamed from: a */

@@ -5,26 +5,26 @@ package com.sds.android.ttpod.component.lockscreen.p101a.p103b;
 public abstract class Property<T, V> {
 
     /* renamed from: a */
-    private final String f4716a;
+    private final String text;
 
     /* renamed from: b */
-    private final Class<V> f4717b;
+    private final Class<V> fieldVal;
 
     /* renamed from: a */
-    public abstract V mo5963a(T t);
+    public abstract V getInteger(T t);
 
     public Property(Class<V> cls, String str) {
-        this.f4716a = str;
-        this.f4717b = cls;
+        this.text = str;
+        this.fieldVal = cls;
     }
 
     /* renamed from: a */
-    public void mo5962a(T t, V v) {
-        throw new UnsupportedOperationException("Property " + m5964a() + " is read-only");
+    public void handleT3(T t, V v) {
+        throw new UnsupportedOperationException("Property " + getTextValue() + " is read-only");
     }
 
     /* renamed from: a */
-    public String m5964a() {
-        return this.f4716a;
+    public String getTextValue() {
+        return this.text;
     }
 }

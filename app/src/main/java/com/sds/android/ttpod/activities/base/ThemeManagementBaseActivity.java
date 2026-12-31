@@ -23,11 +23,11 @@ import java.lang.reflect.Method;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity implements EditModeToggle, IThemeEditable.InterfaceC1333a, ThemeManager.OnThemeLoadedListener {
+public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity implements EditModeToggle, IThemeEditable.ActionCallback2, ThemeManager.OnThemeLoadedListener {
     private static final long DELAY_SET_ACTIONBAR = 300;
-    private ActionBarController.C1070a mEditAction;
+    private ActionBarController.ViewHolder mEditAction;
     protected boolean mInEditMode = false;
-    private ActionBarController.C1070a mSelectActionItem;
+    private ActionBarController.ViewHolder mSelectActionItem;
 
     protected abstract void clickStatistic(int i);
 
@@ -63,23 +63,23 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
     protected void onBuildActionBar(ActionBarController actionBarController) {
-        this.mEditAction = actionBarController.m7198a((Drawable) null, "editAction");
-        this.mEditAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.base.ThemeManagementBaseActivity.1
+        this.mEditAction = actionBarController.getViewHolder3((Drawable) null, "editAction");
+        this.mEditAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.base.ThemeManagementBaseActivity.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 ThemeManagementBaseActivity.this.toggleEditMode();
             }
         });
-        this.mSelectActionItem = actionBarController.m7199a((Drawable) null);
-        this.mSelectActionItem.m7172a();
+        this.mSelectActionItem = actionBarController.getViewHolder4((Drawable) null);
+        this.mSelectActionItem.performAction11();
         setSelectAllAction();
-        this.mSelectActionItem.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.base.ThemeManagementBaseActivity.2
+        this.mSelectActionItem.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.base.ThemeManagementBaseActivity.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 if (c1070a == ThemeManagementBaseActivity.this.mSelectActionItem) {
-                    if (c1070a.m7150f() == null) {
+                    if (c1070a.getDataValue() == null) {
                         ThemeManagementBaseActivity.this.selectAll();
                     } else {
                         ThemeManagementBaseActivity.this.selectNone();
@@ -108,12 +108,12 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
     }
 
     private void setUnSelectAllAction() {
-        this.mSelectActionItem.m7166a((Object) this.mSelectActionItem);
+        this.mSelectActionItem.setDataValue((Object) this.mSelectActionItem);
         ThemeUtils.bindActionBarItemText(this.mSelectActionItem, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
     }
 
     private void setSelectAllAction() {
-        this.mSelectActionItem.m7166a((Object) null);
+        this.mSelectActionItem.setDataValue((Object) null);
         ThemeUtils.bindActionBarItemText(this.mSelectActionItem, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
     }
 
@@ -171,10 +171,10 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
         return null;
     }
 
-    protected IThemeEditable.InterfaceC1333a getOnEditRequestListener() {
+    protected IThemeEditable.ActionCallback2 getOnEditRequestListener() {
         Fragment item = this.mPagerAdapter.getItem(this.mPagerContent.getCurrentItem());
         if (item instanceof IThemeEditable) {
-            return (IThemeEditable.InterfaceC1333a) item;
+            return (IThemeEditable.ActionCallback2) item;
         }
         return null;
     }
@@ -182,22 +182,22 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
     public void showEditActionItem() {
         if (this.mInEditMode) {
             setSlidingCloseMode(0);
-            getActionBarController().m7193a((CharSequence) getOnSelectedCountChangedString(0));
-            this.mSelectActionItem.m7163b();
+            getActionBarController().updateContent20((CharSequence) getOnSelectedCountChangedString(0));
+            this.mSelectActionItem.performAction10();
             setSelectAllAction();
-            this.mEditAction.m7172a();
+            this.mEditAction.performAction11();
             this.mPagerTitle.setVisibility(View.GONE);
             ((ViewGroup.MarginLayoutParams) this.mPagerContent.getLayoutParams()).topMargin = 0;
             this.mPagerContent.setCanScroll(false);
             return;
         }
         setSlidingCloseMode(1);
-        getActionBarController().m7193a((CharSequence) getTitleString());
-        this.mSelectActionItem.m7172a();
+        getActionBarController().updateContent20((CharSequence) getTitleString());
+        this.mSelectActionItem.performAction11();
         if (hasEditableContent()) {
-            this.mEditAction.m7163b();
+            this.mEditAction.performAction10();
         } else {
-            this.mEditAction.m7172a();
+            this.mEditAction.performAction11();
         }
         this.mPagerTitle.setVisibility(View.VISIBLE);
         ((ViewGroup.MarginLayoutParams) this.mPagerContent.getLayoutParams()).topMargin = getResources().getDimensionPixelSize(R.dimen.tab_label_height);
@@ -217,7 +217,7 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
             } else {
                 setUnSelectAllAction();
             }
-            getActionBarController().m7193a((CharSequence) getOnSelectedCountChangedString(iThemeEditable.selectedCount()));
+            getActionBarController().updateContent20((CharSequence) getOnSelectedCountChangedString(iThemeEditable.selectedCount()));
         }
     }
 
@@ -229,7 +229,7 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity
     public void onActionBarBackPressed() {
-        if (PopupsUtils.m6716b()) {
+        if (PopupsUtils.checkCondition()) {
             new Handler().post(new Runnable() { // from class: com.sds.android.ttpod.activities.base.ThemeManagementBaseActivity.3
                 @Override // java.lang.Runnable
                 public void run() {
@@ -243,7 +243,7 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
 
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onBackPressed() {
-        if (PopupsUtils.m6716b()) {
+        if (PopupsUtils.checkCondition()) {
             toggleEditMode();
         } else {
             super.onBackPressed();
@@ -251,7 +251,7 @@ public abstract class ThemeManagementBaseActivity extends SlidingPagerActivity i
     }
 
     public void hideEditActionItem() {
-        this.mEditAction.m7155c(false);
+        this.mEditAction.updateContent11(false);
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity, androidx.viewpager.widget.ViewPager.OnPageChangeListener

@@ -11,14 +11,14 @@ import com.sds.android.ttpod.R;
 public class UserAvatarView extends RoundedImageView {
 
     /* renamed from: b */
-    private Bitmap f8061b;
+    private Bitmap bitmap;
 
     /* renamed from: c */
-    private boolean f8062c;
+    private boolean isEnabled;
 
     public UserAvatarView(Context context) {
         super(context);
-        this.f8062c = false;
+        this.isEnabled = false;
     }
 
     public UserAvatarView(Context context, AttributeSet attributeSet) {
@@ -27,12 +27,12 @@ public class UserAvatarView extends RoundedImageView {
 
     public UserAvatarView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8062c = false;
-        this.f8061b = BitmapFactory.decodeResource(getResources(), R.drawable.img_user_v);
+        this.isEnabled = false;
+        this.bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.img_user_v);
     }
 
     public void setVFlagVisible(boolean z) {
-        this.f8062c = z;
+        this.isEnabled = z;
         invalidate();
     }
 
@@ -40,8 +40,8 @@ public class UserAvatarView extends RoundedImageView {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         RoundedDrawable roundedDrawable = (RoundedDrawable) getDrawable();
-        if (this.f8062c) {
-            canvas.drawBitmap(this.f8061b, (getWidth() * 0.84f) - (this.f8061b.getWidth() * 0.6f), (getHeight() * 0.84f) - (this.f8061b.getHeight() * 0.6f), roundedDrawable.m1246a());
+        if (this.isEnabled) {
+            canvas.drawBitmap(this.bitmap, (getWidth() * 0.84f) - (this.bitmap.getWidth() * 0.6f), (getHeight() * 0.84f) - (this.bitmap.getHeight() * 0.6f), roundedDrawable.getPaint());
         }
     }
 }

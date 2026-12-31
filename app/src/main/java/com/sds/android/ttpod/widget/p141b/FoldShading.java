@@ -7,8 +7,8 @@ import android.graphics.Rect;
 /* loaded from: classes.dex */
 public interface FoldShading {
     /* renamed from: a */
-    void mo1363a(Canvas canvas, Rect rect, float f, int i);
+    void handleCanvas2(Canvas canvas, Rect rect, float f, int i);
 
     /* renamed from: b */
-    void mo1362b(Canvas canvas, Rect rect, float f, int i);
+    void handleCanvas(Canvas canvas, Rect rect, float f, int i);
 }

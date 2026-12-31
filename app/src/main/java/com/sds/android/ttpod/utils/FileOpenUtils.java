@@ -28,7 +28,7 @@ public class FileOpenUtils {
                     return false;
                 }
                 //MVStatistic.m5076a("other_channel");
-                VideoPlayManager.m5814a((Activity) context, Uri.fromFile(new File(savePath)).toString(), FileUtils.getFilename(savePath));
+                VideoPlayManager.showActionPopup((Activity) context, Uri.fromFile(new File(savePath)).toString(), FileUtils.getFilename(savePath));
             }
             return true;
         }

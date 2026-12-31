@@ -93,7 +93,7 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
     @Override // androidx.fragment.app.Fragment
     public void onStart() {
         this.mScheduledExecutorService = Executors.newSingleThreadScheduledExecutor();
-        this.mScheduledExecutorService.scheduleAtFixedRate(new RunnableC1046b(), 5L, 5L, TimeUnit.SECONDS);
+        this.mScheduledExecutorService.scheduleAtFixedRate(new ActionRunnable9(), 5L, 5L, TimeUnit.SECONDS);
         super.onStart();
     }
 
@@ -105,8 +105,8 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
 
     /* renamed from: com.sds.android.ttpod.cmmusic.fragment.RecommendFragment$b */
     /* loaded from: classes.dex */
-    private class RunnableC1046b implements Runnable {
-        private RunnableC1046b() {
+    private class ActionRunnable9 implements Runnable {
+        private ActionRunnable9() {
         }
 
         @Override // java.lang.Runnable
@@ -128,9 +128,9 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
                 public void run() {
                     try {
                         RecommendFragment.this.mItemInfoListTemp = new ArrayList();
-                        List<SondContentInfo> m7326a = HotActivityContentJson.m7326a("tag_1");
+                        List<SondContentInfo> getSondContentInfoList3 = HotActivityContentJson.getSondContentInfoList3("tag_1");
                         if (RecommendFragment.this.isViewAccessAble()) {
-                            RecommendFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7326a));
+                            RecommendFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList3));
                             RecommendFragment.this.refresh();
                         }
                     } catch (Exception e) {
@@ -162,9 +162,9 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
     protected void onScrollAddData(int i) {
         try {
             this.mItemInfoListTemp = new ArrayList<>();
-            List<SondContentInfo> m7325a = HotActivityContentJson.m7325a("tag_1", Integer.valueOf(i - 1));
+            List<SondContentInfo> getSondContentInfoList2 = HotActivityContentJson.getSondContentInfoList2("tag_1", Integer.valueOf(i - 1));
             if (isViewAccessAble()) {
-                this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7325a));
+                this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList2));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -172,7 +172,7 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
     }
 
     private void mViewInit() {
-        CmmusicStatistic.m7314a(1, 1);
+        CmmusicStatistic.updateContent11(1, 1);
         this.mLayout = (LinearLayout) this.mRootView.findViewById(R.id.layout_recommpage);
         this.mRootView.findViewById(R.id.btn_tryagain_recommpage).setOnClickListener(this);
         this.mHeadView = LayoutInflater.from(getActivity()).inflate(R.layout.cmmusic_recommend_activity_imagebanner_head, (ViewGroup) null);
@@ -194,7 +194,7 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
             }
             this.mImageAdapter = new ImageAdapter(this.mAdSeatContentInfos, arrayList, getActivity());
             this.mViewPager.setAdapter(this.mImageAdapter);
-            this.mViewPager.setOnPageChangeListener(new C1045a());
+            this.mViewPager.setOnPageChangeListener(new PageChangeListener());
             initIndicator(view);
         } catch (Exception e) {
             e.printStackTrace();
@@ -237,8 +237,8 @@ public class RecommendFragment extends BaseMusicFragment implements View.OnClick
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.cmmusic.fragment.RecommendFragment$a */
     /* loaded from: classes.dex */
-    public class C1045a implements ViewPager.OnPageChangeListener {
-        private C1045a() {
+    public class PageChangeListener implements ViewPager.OnPageChangeListener {
+        private PageChangeListener() {
         }
 
         @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener

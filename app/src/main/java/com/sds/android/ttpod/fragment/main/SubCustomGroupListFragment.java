@@ -48,7 +48,7 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
 
     @Override // com.sds.android.ttpod.fragment.main.list.SubGroupListFragment
     public DraggableGroupListFragment getFragmentInstance() {
-        C1503a c1503a = new C1503a();
+        CustomDraggableGroupListFragment c1503a = new CustomDraggableGroupListFragment();
         c1503a.setArguments(getArguments());
         return c1503a;
     }
@@ -70,11 +70,11 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
                 if (Preferences.getUserInfo() == null) {
                     EntryUtils.launchLogin(true);
                 } else if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                    PopupsUtils.m6760a((int) R.string.network_unavailable);
+                    PopupsUtils.updateContent((int) R.string.network_unavailable);
                     return;
                 } else {
-                    PopupsUtils.m6760a((int) R.string.sync_favorite_playlists_start);
-                    ((C1503a) super.getFragmentInstance()).onReloadData();
+                    PopupsUtils.updateContent((int) R.string.sync_favorite_playlists_start);
+                    ((CustomDraggableGroupListFragment) super.getFragmentInstance()).onReloadData();
                     this.mSynchronizing = true;
                 }
                 //LocalStatistic.m5121al();
@@ -87,10 +87,10 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.SubCustomGroupListFragment$a */
     /* loaded from: classes.dex */
-    public class C1503a extends DraggableGroupListFragment {
+    public class CustomDraggableGroupListFragment extends DraggableGroupListFragment {
         private List<GroupItem> mMusicCircleGroups;
 
-        private C1503a() {
+        private CustomDraggableGroupListFragment() {
             this.mMusicCircleGroups = new ArrayList();
         }
 
@@ -185,30 +185,30 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
         @Override // com.sds.android.ttpod.fragment.main.list.DraggableGroupListFragment, com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment
         public View getGroupItemView(GroupItem groupItem, View view, ViewGroup viewGroup) {
             View groupItemView = super.getGroupItemView(groupItem, view, viewGroup);
-            BaseGroupListFragment.C1631b c1631b = (BaseGroupListFragment.C1631b) groupItemView.getTag();
-            c1631b.m5462e().setVisibility(View.VISIBLE);
+            BaseGroupListFragment.ViewHolder22 c1631b = (BaseGroupListFragment.ViewHolder22) groupItemView.getTag();
+            c1631b.getDragHandle().setVisibility(View.VISIBLE);
             if (groupItem.getGroupID().startsWith(MediaStorage.GROUP_ID_KTV)) {
-                c1631b.m5463d().setVisibility(View.GONE);
+                c1631b.getMenuView2().setVisibility(View.GONE);
             } else {
-                c1631b.m5463d().setVisibility(View.VISIBLE);
+                c1631b.getMenuView2().setVisibility(View.VISIBLE);
             }
             return groupItemView;
         }
 
         @Override // com.sds.android.ttpod.fragment.main.list.DraggableGroupListFragment
         protected void showContextDialog(final GroupItem groupItem) {
-            PopupsUtils.m6725a(getActivity(), groupItem.getGroupID().startsWith(MediaStorage.GROUP_ID_MUSICCIRCLE_PREFIX) ? new ActionItem[]{new ActionItem(30, (Drawable) null, (int) R.string.cancel_favorite)} : new ActionItem[]{new ActionItem(1, (Drawable) null, (int) R.string.menu_rename_songlist), new ActionItem(0, (Drawable) null, (int) R.string.menu_delete_songlist)}, groupItem.getTitleName().toString(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.SubCustomGroupListFragment.a.1
+            PopupsUtils.getListDialog(getActivity(), groupItem.getGroupID().startsWith(MediaStorage.GROUP_ID_MUSICCIRCLE_PREFIX) ? new ActionItem[]{new ActionItem(30, (Drawable) null, (int) R.string.cancel_favorite)} : new ActionItem[]{new ActionItem(1, (Drawable) null, (int) R.string.menu_rename_songlist), new ActionItem(0, (Drawable) null, (int) R.string.menu_delete_songlist)}, groupItem.getTitleName().toString(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.SubCustomGroupListFragment.a.1
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
-                public void mo5409a(ActionItem actionItem, int i) {
-                    if (actionItem.m7005e() == 0) {
-                        C1503a.this.showSongListDeleteDialog(groupItem);
-                    } else if (actionItem.m7005e() == 1) {
-                        C1503a.this.showSongListRenameDialog(groupItem);
-                    } else if (actionItem.m7005e() == 30) {
+                public void savePreferenceValue5(ActionItem actionItem, int i) {
+                    if (actionItem.getStateValue() == 0) {
+                        CustomDraggableGroupListFragment.this.showSongListDeleteDialog(groupItem);
+                    } else if (actionItem.getStateValue() == 1) {
+                        CustomDraggableGroupListFragment.this.showSongListRenameDialog(groupItem);
+                    } else if (actionItem.getStateValue() == 30) {
                         ArrayList arrayList = new ArrayList();
                         arrayList.add(MediaStorage.getPostIdByGroupId(groupItem.getGroupID()));
-                        C1503a.this.removeGroupItem(groupItem);
+                        CustomDraggableGroupListFragment.this.removeGroupItem(groupItem);
                         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REMOVE_FAVORITE_POSTS, arrayList, ""));
                     }
                 }
@@ -229,19 +229,19 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
         /* JADX INFO: Access modifiers changed from: private */
         public void showSongListRenameDialog(final GroupItem groupItem) {
             //SUserUtils.m4956a(SAction.ACTION_MENU_RENAME_SONGLIST, SPage.PAGE_NONE);
-            EditTextDialog editTextDialog = new EditTextDialog(getActivity(), new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, "", groupItem.getTitleName(), getActivity().getString(R.string.rename_hint))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.SubCustomGroupListFragment.a.2
+            EditTextDialog editTextDialog = new EditTextDialog(getActivity(), new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(1, "", groupItem.getTitleName(), getActivity().getString(R.string.rename_hint))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.SubCustomGroupListFragment.a.2
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog2) {
-                    EditTextDialog.C1144a m6902c = editTextDialog2.m6902c(1);
-                    if (m6902c != null) {
-                        if (GroupItemUtils.isPlaylistNameExists(m6902c.m6896d().toString())) {
+                    EditTextDialog.ItemHolder getItemHolder2 = editTextDialog2.getItemHolder2(1);
+                    if (getItemHolder2 != null) {
+                        if (GroupItemUtils.isPlaylistNameExists(getItemHolder2.getText2().toString())) {
                             editTextDialog2.setAutoDismiss(false);
-                            PopupsUtils.m6760a((int) R.string.playlist_name_existed);
+                            PopupsUtils.updateContent((int) R.string.playlist_name_existed);
                             return;
                         }
                         editTextDialog2.setAutoDismiss(true);
-                        CommandCenter.getInstance().execute(new Command(CommandID.UPDATE_GROUP_ITEM, new GroupItem(m6902c.m6896d().toString(), groupItem.getGroupID(), groupItem.getCount())));
+                        CommandCenter.getInstance().execute(new Command(CommandID.UPDATE_GROUP_ITEM, new GroupItem(getItemHolder2.getText2().toString(), groupItem.getGroupID(), groupItem.getCount())));
                     }
                 }
             }, null);
@@ -256,7 +256,7 @@ public class SubCustomGroupListFragment extends SubGroupListFragment {
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(MessageDialog messageDialog2) {
-                    C1503a.this.removeGroupItem(groupItem);
+                    CustomDraggableGroupListFragment.this.removeGroupItem(groupItem);
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_GROUP, groupItem.getGroupID()));
                 }
             }, (BaseDialog.OnClickListener<MessageDialog>) null);

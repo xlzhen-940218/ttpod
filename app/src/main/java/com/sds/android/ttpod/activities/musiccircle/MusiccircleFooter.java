@@ -17,55 +17,55 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 public class MusiccircleFooter implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
-    private View f2773a;
+    private View view11;
 
     /* renamed from: b */
-    private TextView f2774b;
+    private TextView textRearContent;
 
     /* renamed from: c */
-    private ImageView f2775c;
+    private ImageView iconProgressing;
 
     /* renamed from: d */
-    private Animation f2776d;
+    private Animation animation8;
 
     public MusiccircleFooter(LayoutInflater layoutInflater, View.OnClickListener onClickListener) {
-        this.f2773a = layoutInflater.inflate(R.layout.musiccircle_list_footer, (ViewGroup) null, false);
-        this.f2774b = (TextView) this.f2773a.findViewById(R.id.text_rear_content);
-        this.f2775c = (ImageView) this.f2773a.findViewById(R.id.icon_progressing);
-        this.f2773a.setOnClickListener(onClickListener);
+        this.view11 = layoutInflater.inflate(R.layout.musiccircle_list_footer, (ViewGroup) null, false);
+        this.textRearContent = (TextView) this.view11.findViewById(R.id.text_rear_content);
+        this.iconProgressing = (ImageView) this.view11.findViewById(R.id.icon_progressing);
+        this.view11.setOnClickListener(onClickListener);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.applyTheme(this.f2774b, ThemeElement.COMMON_CONTENT_TEXT);
-        ThemeManager.applyTheme(this.f2773a.findViewById(R.id.layout_root), "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.textRearContent, ThemeElement.COMMON_CONTENT_TEXT);
+        ThemeManager.applyTheme(this.view11.findViewById(R.id.layout_root), "BackgroundMaskColor");
     }
 
     /* renamed from: a */
-    public View m7934a() {
-        return this.f2773a;
+    public View getView11() {
+        return this.view11;
     }
 
     /* renamed from: a */
-    public void m7932a(boolean z, int i, String str) {
-        this.f2773a.setEnabled(z);
-        this.f2774b.setText(str);
-        if (this.f2773a.getVisibility() == 8) {
-            this.f2773a.setVisibility(View.VISIBLE);
+    public void updateContent56(boolean z, int i, String str) {
+        this.view11.setEnabled(z);
+        this.textRearContent.setText(str);
+        if (this.view11.getVisibility() == 8) {
+            this.view11.setVisibility(View.VISIBLE);
         }
-        this.f2775c.setVisibility(i);
+        this.iconProgressing.setVisibility(i);
         if (i == 0) {
-            this.f2775c.setAnimation(m7933a(this.f2775c.getContext()));
+            this.iconProgressing.setAnimation(getAnimationValue2(this.iconProgressing.getContext()));
         } else {
-            this.f2775c.clearAnimation();
+            this.iconProgressing.clearAnimation();
         }
     }
 
     /* renamed from: a */
-    private Animation m7933a(Context context) {
-        if (this.f2776d == null) {
-            this.f2776d = AnimationUtils.loadAnimation(context, R.anim.unlimited_rotate);
+    private Animation getAnimationValue2(Context context) {
+        if (this.animation8 == null) {
+            this.animation8 = AnimationUtils.loadAnimation(context, R.anim.unlimited_rotate);
         }
-        return this.f2776d;
+        return this.animation8;
     }
 }

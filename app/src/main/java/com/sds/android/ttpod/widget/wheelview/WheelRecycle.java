@@ -10,25 +10,25 @@ import java.util.List;
 public class WheelRecycle {
 
     /* renamed from: a */
-    private List<View> f8432a;
+    private List<View> viewList;
 
     /* renamed from: b */
-    private List<View> f8433b;
+    private List<View> viewList2;
 
     /* renamed from: c */
-    private WheelView f8434c;
+    private WheelView wheelView;
 
     public WheelRecycle(WheelView wheelView) {
-        this.f8434c = wheelView;
+        this.wheelView = wheelView;
     }
 
     /* renamed from: a */
-    public int m1156a(LinearLayout linearLayout, int i, ItemsRange itemsRange) {
+    public int computeValue(LinearLayout linearLayout, int i, ItemsRange itemsRange) {
         int i2 = 0;
         int i3 = i;
         while (i2 < linearLayout.getChildCount()) {
-            if (!itemsRange.m1171a(i)) {
-                m1158a(linearLayout.getChildAt(i2), i);
+            if (!itemsRange.checkCondition(i)) {
+                handleView(linearLayout.getChildAt(i2), i);
                 linearLayout.removeViewAt(i2);
                 if (i2 == 0) {
                     i3++;
@@ -42,27 +42,27 @@ public class WheelRecycle {
     }
 
     /* renamed from: a */
-    public View m1159a() {
-        return m1155a(this.f8432a);
+    public View getViewValue3() {
+        return getViewValue2(this.viewList);
     }
 
     /* renamed from: b */
-    public View m1154b() {
-        return m1155a(this.f8433b);
+    public View getViewValue() {
+        return getViewValue2(this.viewList2);
     }
 
     /* renamed from: c */
-    public void m1153c() {
-        if (this.f8432a != null) {
-            this.f8432a.clear();
+    public void performAction() {
+        if (this.viewList != null) {
+            this.viewList.clear();
         }
-        if (this.f8433b != null) {
-            this.f8433b.clear();
+        if (this.viewList2 != null) {
+            this.viewList2.clear();
         }
     }
 
     /* renamed from: a */
-    private List<View> m1157a(View view, List<View> list) {
+    private List<View> getViewList(View view, List<View> list) {
         if (list == null) {
             list = new LinkedList<>();
         }
@@ -71,21 +71,21 @@ public class WheelRecycle {
     }
 
     /* renamed from: a */
-    private void m1158a(View view, int i) {
-        int m1168a = this.f8434c.getViewAdapter().m1168a();
-        if ((i < 0 || i >= m1168a) && !this.f8434c.m1184c()) {
-            this.f8433b = m1157a(view, this.f8433b);
+    private void handleView(View view, int i) {
+        int computeValue = this.wheelView.getViewAdapter().computeValue();
+        if ((i < 0 || i >= computeValue) && !this.wheelView.isEnabled2()) {
+            this.viewList2 = getViewList(view, this.viewList2);
             return;
         }
         while (i < 0) {
-            i += m1168a;
+            i += computeValue;
         }
-        int i2 = i % m1168a;
-        this.f8432a = m1157a(view, this.f8432a);
+        int i2 = i % computeValue;
+        this.viewList = getViewList(view, this.viewList);
     }
 
     /* renamed from: a */
-    private View m1155a(List<View> list) {
+    private View getViewValue2(List<View> list) {
         if (list == null || list.size() <= 0) {
             return null;
         }

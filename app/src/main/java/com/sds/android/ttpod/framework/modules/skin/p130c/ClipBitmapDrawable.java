@@ -11,36 +11,36 @@ import android.graphics.drawable.BitmapDrawable;
 public class ClipBitmapDrawable extends BitmapDrawable {
 
     /* renamed from: a */
-    private final Rect f6525a;
+    private final Rect rect;
 
     /* renamed from: b */
-    private boolean f6526b;
+    private boolean isEnabled;
 
     public ClipBitmapDrawable(Resources resources, Bitmap bitmap, int i, int i2, int i3, int i4) {
         super(resources, bitmap);
-        this.f6525a = new Rect();
-        this.f6526b = false;
+        this.rect = new Rect();
+        this.isEnabled = false;
         setClipBounds(i, i2, i3, i4);
     }
 
     public ClipBitmapDrawable(Resources resources, Bitmap bitmap) {
         super(resources, bitmap);
-        this.f6525a = new Rect();
-        this.f6526b = false;
+        this.rect = new Rect();
+        this.isEnabled = false;
     }
 
     /* renamed from: a */
     public void setClipBounds(int i, int i2, int i3, int i4) {
-        this.f6525a.set(i, i2, i3, i4);
-        this.f6526b = (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? false : true;
+        this.rect.set(i, i2, i3, i4);
+        this.isEnabled = (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? false : true;
     }
 
     @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
-        if (!this.f6526b) {
+        if (!this.isEnabled) {
             setClipScale(rect.width(), rect.height());
-            this.f6526b = false;
+            this.isEnabled = false;
         }
     }
 
@@ -68,13 +68,13 @@ public class ClipBitmapDrawable extends BitmapDrawable {
 
     @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        if (this.f6525a.isEmpty()) {
+        if (this.rect.isEmpty()) {
             super.draw(canvas);
             return;
         }
         Bitmap bitmap = getBitmap();
         if (bitmap != null) {
-            canvas.drawBitmap(bitmap, this.f6525a, getBounds(), getPaint());
+            canvas.drawBitmap(bitmap, this.rect, getBounds(), getPaint());
         }
     }
 }

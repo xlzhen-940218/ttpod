@@ -67,14 +67,14 @@ public class LoginActivity extends SlidingClosableActivity {
         /* renamed from: a */
         public void onSuccess(Bundle bundle) {
             if (LoginActivity.this.status() == 2) {
-                PopupsUtils.m6748a(LoginActivity.this, (int) R.string.login_wait_message);
+                PopupsUtils.showActionPopup9(LoginActivity.this, (int) R.string.login_wait_message);
             }
             String string = bundle.getString("access_token");
             String string2 = bundle.getString("expires_in");
             String string3 = bundle.getString("openid");
             LogUtils.debug(LoginActivity.TAG, "mQQAuthCallback onAuthSuccess token=" + string + ",expiresIn=" + string2 + ",openId=" + string3);
             if (!StringUtils.isEmpty(string) && !StringUtils.isEmpty(string2) && !StringUtils.isEmpty(string3)) {
-                AccessTokenUtil.m1940a(LoginActivity.this, "TENTCANT_TTPOD_TOKEN", bundle);
+                AccessTokenUtil.savePreferenceValue2(LoginActivity.this, "TENTCANT_TTPOD_TOKEN", bundle);
                 CommandCenter.getInstance().execute(new Command(CommandID.QQ_LOGIN, string, string3, string2));
             }
         }
@@ -83,9 +83,9 @@ public class LoginActivity extends SlidingClosableActivity {
         /* renamed from: a */
         public void onError(String errorMessage) {
             if (LoginActivity.this.status() == 2) {
-                PopupsUtils.m6761a();
+                PopupsUtils.performAction();
             }
-            PopupsUtils.m6721a(errorMessage);
+            PopupsUtils.showPopup2(errorMessage);
         }
     };
 
@@ -124,7 +124,7 @@ public class LoginActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onStop() {
-        PopupsUtils.m6723a(this.mAutoCompleteView);
+        PopupsUtils.dismissPopup2(this.mAutoCompleteView);
         super.onStop();
     }
 
@@ -139,13 +139,13 @@ public class LoginActivity extends SlidingClosableActivity {
         this.mUserNameEditText = (EditText) findViewById(R.id.edittext_username);
         this.mAutoCompleteView = new AutoCompleteView(this);
         MyTextWatcher myTextWatcher = new MyTextWatcher(this, this.mUserNameEditText, this.mAutoCompleteView);
-        this.mAutoCompleteView.m1437a(new AutoCompleteView.InterfaceC2253a() { // from class: com.sds.android.ttpod.activities.user.LoginActivity.3
+        this.mAutoCompleteView.setActionCallback3(new AutoCompleteView.ActionCallback3() { // from class: com.sds.android.ttpod.activities.user.LoginActivity.3
             @Override // com.sds.android.ttpod.widget.AutoCompleteView.InterfaceC2253a
             /* renamed from: a */
-            public void mo1426a(String str) {
+            public void updateContent40(String str) {
                 LoginActivity.this.mUserNameEditText.setText(str);
                 LoginActivity.this.mUserNameEditText.setSelection(str.length());
-                LoginActivity.this.mAutoCompleteView.m1431c();
+                LoginActivity.this.mAutoCompleteView.performAction();
             }
         });
         this.mUserNameEditText.addTextChangedListener(myTextWatcher);
@@ -153,24 +153,24 @@ public class LoginActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void qqLogin() {
-        this.mQQAuthHandler.m2072a(this.mQQAuthCallback);
+        this.mQQAuthHandler.handleAuthCallback3(this.mQQAuthCallback);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void sinaLogin() {
-        this.mSinaAuthHandler.m2072a(new AuthCallback() { // from class: com.sds.android.ttpod.activities.user.LoginActivity.5
+        this.mSinaAuthHandler.handleAuthCallback3(new AuthCallback() { // from class: com.sds.android.ttpod.activities.user.LoginActivity.5
             @Override // com.sds.android.ttpod.share.p137b.AuthCallback
             /* renamed from: a */
             public void onSuccess(Bundle bundle) {
                 if (LoginActivity.this.status() == 2) {
-                    PopupsUtils.m6748a(LoginActivity.this, (int) R.string.login_wait_message);
+                    PopupsUtils.showActionPopup9(LoginActivity.this, (int) R.string.login_wait_message);
                 }
                 String string = bundle.getString("access_token");
                 String string2 = bundle.getString("expires_in");
                 String string3 = bundle.getString("uid");
                 LogUtils.debug(LoginActivity.TAG, "mQQAuthCallback onAuthSuccess token=" + string + ",expiresIn=" + string2 + ",openId=" + string3);
                 if (!StringUtils.isEmpty(string) && !StringUtils.isEmpty(string2) && !StringUtils.isEmpty(string3)) {
-                    AccessTokenUtil.m1940a(LoginActivity.this, "SINA_TTPOD_TOKEN", bundle);
+                    AccessTokenUtil.savePreferenceValue2(LoginActivity.this, "SINA_TTPOD_TOKEN", bundle);
                     CommandCenter.getInstance().execute(new Command(CommandID.SINA_LOGIN, string, string3, string2));
                 }
             }
@@ -179,9 +179,9 @@ public class LoginActivity extends SlidingClosableActivity {
             /* renamed from: a */
             public void onError(String errorMessage) {
                 if (LoginActivity.this.status() == 2) {
-                    PopupsUtils.m6761a();
+                    PopupsUtils.performAction();
                 }
-                PopupsUtils.m6760a((int) R.string.auth_failed);
+                PopupsUtils.updateContent((int) R.string.auth_failed);
             }
         });
     }
@@ -192,16 +192,16 @@ public class LoginActivity extends SlidingClosableActivity {
         String obj2 = this.mPassWordEditText.getText().toString();
         if (validate(obj, obj2)) {
             if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                PopupsUtils.m6760a((int) R.string.network_unavailable);
+                PopupsUtils.updateContent((int) R.string.network_unavailable);
                 return;
             }
-            PopupsUtils.m6748a(this, (int) R.string.login_wait_message);
+            PopupsUtils.showActionPopup9(this, (int) R.string.login_wait_message);
             CommandCenter.getInstance().execute(new Command(CommandID.LOGIN, obj, obj2));
         }
     }
 
     private boolean validate(String str, String str2) {
-        return ValidateUtil.m7704a(str, R.string.use_name_hint_text, R.string.email_format, this.mUserNameEditText, R.anim.shake, ValidateUtil.f3112b) && ValidateUtil.m7704a(str2, R.string.pass_word_hint_text, R.string.password_length, this.mPassWordEditText, R.anim.shake, ValidateUtil.f3114d);
+        return ValidateUtil.checkCondition(str, R.string.use_name_hint_text, R.string.email_format, this.mUserNameEditText, R.anim.shake, ValidateUtil.CONST_ACTION_CALLBACK2) && ValidateUtil.checkCondition(str2, R.string.pass_word_hint_text, R.string.password_length, this.mPassWordEditText, R.anim.shake, ValidateUtil.CONST_ACTION_CALLBACK4);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -213,23 +213,23 @@ public class LoginActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void qqLoginHtml() {
-        this.mQQAuthHandler.m2069b(this.mQQAuthCallback);
+        this.mQQAuthHandler.showPopup(this.mQQAuthCallback);
     }
 
     public void loginFinished(CommonResult commonResult) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
             finish();
         } else if (commonResult.getErrCode() == ErrCode.ErrNotFound) {
-            PopupsUtils.m6760a((int) R.string.login_username_not_exist);
+            PopupsUtils.updateContent((int) R.string.login_username_not_exist);
         } else if (commonResult.getErrCode() == ErrCode.ErrPathNotFound) {
-            PopupsUtils.m6721a(commonResult.getMessage());
+            PopupsUtils.showPopup2(commonResult.getMessage());
         } else if (((UserResult) commonResult.getResultObj()).getCode() == 30301) {
-            PopupsUtils.m6760a((int) R.string.auth_failure_tip);
+            PopupsUtils.updateContent((int) R.string.auth_failure_tip);
         } else {
-            PopupsUtils.m6760a((int) R.string.login_failure_tip_text);
+            PopupsUtils.updateContent((int) R.string.login_failure_tip_text);
         }
     }
 
@@ -238,10 +238,10 @@ public class LoginActivity extends SlidingClosableActivity {
     public void onActivityResult(int i, int i2, Intent intent) {
         super.onActivityResult(i, i2, intent);
         if (this.mQQAuthHandler != null) {
-            this.mQQAuthHandler.mo2065a(i, i2, intent);
+            this.mQQAuthHandler.updateContent(i, i2, intent);
         }
         if (this.mSinaAuthHandler != null) {
-            this.mSinaAuthHandler.mo2065a(i, i2, intent);
+            this.mSinaAuthHandler.updateContent(i, i2, intent);
         }
     }
 }

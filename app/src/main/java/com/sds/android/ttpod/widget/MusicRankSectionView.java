@@ -22,7 +22,7 @@ public class MusicRankSectionView extends SimpleSongView {
 
     @Override // com.sds.android.ttpod.widget.SimpleSongView
     /* renamed from: b */
-    protected void mo1456b(View view, Object obj) {
+    protected void applyThemeStyle7(View view, Object obj) {
         MusicRank musicRank = (MusicRank) obj;
         ((TextView) view.findViewById(R.id.item_name)).setText(musicRank.getTitle());
         ImageCacheUtils.displayImage((ImageView) view.findViewById(R.id.item_picture), musicRank.getPicUrl(), DisplayUtils.getWidth() / 4, DisplayUtils.getWidth() / 4, (int) R.drawable.img_background_song_publish);
@@ -30,7 +30,7 @@ public class MusicRankSectionView extends SimpleSongView {
 
     @Override // com.sds.android.ttpod.widget.SimpleSongView
     /* renamed from: a */
-    protected int mo1457a() {
+    protected int computeValue22() {
         return R.string.rank;
     }
 }

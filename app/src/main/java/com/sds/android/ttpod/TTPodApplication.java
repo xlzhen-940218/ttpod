@@ -20,7 +20,7 @@ import com.sds.android.ttpod.media.mediastore.MediaLibraryVersionManager;
 public class TTPodApplication extends BaseApplication {
 
     /* renamed from: a */
-    private BroadcastReceiver f2484a = new BroadcastReceiver() { // from class: com.sds.android.ttpod.TTPodApplication.1
+    private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() { // from class: com.sds.android.ttpod.TTPodApplication.1
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             LogUtils.error("MediaDBHelper", "onReceive");
@@ -34,10 +34,10 @@ public class TTPodApplication extends BaseApplication {
     @Override // com.sds.android.ttpod.framework.base.BaseApplication
     /* renamed from: a */
     public void initMain() {
-        ReceiverUtils.registerReceiver(this, this.f2484a, new IntentFilter(MediaDBHelper.ACTION_UPDATE_DB_VERSION));
+        ReceiverUtils.registerReceiver(this, this.broadcastReceiver, new IntentFilter(MediaDBHelper.ACTION_UPDATE_DB_VERSION));
         try {
             super.initMain();
-            PopupsUtils.m6749a(this);
+            PopupsUtils.showActionPopup10(this);
             ImageCacheUtils.initUtil();
         } catch (Exception e) {
             e.printStackTrace();

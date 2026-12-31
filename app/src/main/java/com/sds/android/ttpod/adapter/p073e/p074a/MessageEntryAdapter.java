@@ -26,7 +26,7 @@ public class MessageEntryAdapter extends BaseListAdapter<PrivateMessageOverView>
     /* renamed from: a */
     protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
         View inflate = layoutInflater.inflate(R.layout.musiccircle_private_message_item, (ViewGroup) null, false);
-        inflate.setTag(new C0974a(inflate));
+        inflate.setTag(new ViewHolder2(inflate));
         return inflate;
     }
 
@@ -34,28 +34,28 @@ public class MessageEntryAdapter extends BaseListAdapter<PrivateMessageOverView>
     @Override // com.sds.android.ttpod.adapter.BaseListAdapter
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void buildDataUI(View view, PrivateMessageOverView privateMessageOverView, int i) {
-        C0974a c0974a = (C0974a) view.getTag();
+        ViewHolder2 c0974a = (ViewHolder2) view.getTag();
         TTPodUser user = privateMessageOverView.getUser();
         if (user == null) {
             return;
         }
-        ImageCacheUtils.displayImage(c0974a.f3262b, user.getAvatarUrl(), c0974a.f3262b.getWidth(), c0974a.f3262b.getHeight(), (int) R.drawable.img_avatar_default);
-        c0974a.f3262b.setVFlagVisible(user.isVerified());
-        c0974a.f3264d.setText(user.getNickName());
-        c0974a.f3265e.setText(TimeUtils.formatDateWithWeekday(privateMessageOverView.getLastModified()));
-        CharSequence m6641a = EmoticonConversionUtil.m6639b().m6641a(getContext(), privateMessageOverView.getLastMsg());
-        if (m6641a == null) {
-            m6641a = "";
+        ImageCacheUtils.displayImage(c0974a.imageAvatar2, user.getAvatarUrl(), c0974a.imageAvatar2.getWidth(), c0974a.imageAvatar2.getHeight(), (int) R.drawable.img_avatar_default);
+        c0974a.imageAvatar2.setVFlagVisible(user.isVerified());
+        c0974a.artistName.setText(user.getNickName());
+        c0974a.textDatetime.setText(TimeUtils.formatDateWithWeekday(privateMessageOverView.getLastModified()));
+        CharSequence getSpannableString = EmoticonConversionUtil.getEmoticonConversionUtil().getSpannableString(getContext(), privateMessageOverView.getLastMsg());
+        if (getSpannableString == null) {
+            getSpannableString = "";
         }
-        c0974a.f3266f.setText(m6641a);
+        c0974a.textMessage.setText(getSpannableString);
         int unreadCount = privateMessageOverView.getUnreadCount();
         if (unreadCount > 0) {
-            c0974a.f3263c.setVisibility(View.VISIBLE);
-            c0974a.f3263c.setText(Integer.toString(unreadCount));
+            c0974a.textCount.setVisibility(View.VISIBLE);
+            c0974a.textCount.setText(Integer.toString(unreadCount));
         } else {
-            c0974a.f3263c.setVisibility(View.GONE);
+            c0974a.textCount.setVisibility(View.GONE);
         }
-        c0974a.f3262b.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.a.b.1
+        c0974a.imageAvatar2.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.a.b.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
             }
@@ -66,29 +66,29 @@ public class MessageEntryAdapter extends BaseListAdapter<PrivateMessageOverView>
     /* compiled from: MessageEntryAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.e.a.b$a */
     /* loaded from: classes.dex */
-    public class C0974a {
+    public class ViewHolder2 {
 
         /* renamed from: b */
-        private UserAvatarView f3262b;
+        private UserAvatarView imageAvatar2;
 
         /* renamed from: c */
-        private TextView f3263c;
+        private TextView textCount;
 
         /* renamed from: d */
-        private TextView f3264d;
+        private TextView artistName;
 
         /* renamed from: e */
-        private TextView f3265e;
+        private TextView textDatetime;
 
         /* renamed from: f */
-        private TextView f3266f;
+        private TextView textMessage;
 
-        public C0974a(View view) {
-            this.f3262b = (UserAvatarView) view.findViewById(R.id.image_avatar);
-            this.f3263c = (TextView) view.findViewById(R.id.text_count);
-            this.f3264d = (TextView) view.findViewById(R.id.artist_name);
-            this.f3265e = (TextView) view.findViewById(R.id.text_datetime);
-            this.f3266f = (TextView) view.findViewById(R.id.text_message);
+        public ViewHolder2(View view) {
+            this.imageAvatar2 = (UserAvatarView) view.findViewById(R.id.image_avatar);
+            this.textCount = (TextView) view.findViewById(R.id.text_count);
+            this.artistName = (TextView) view.findViewById(R.id.artist_name);
+            this.textDatetime = (TextView) view.findViewById(R.id.text_datetime);
+            this.textMessage = (TextView) view.findViewById(R.id.text_message);
         }
     }
 }

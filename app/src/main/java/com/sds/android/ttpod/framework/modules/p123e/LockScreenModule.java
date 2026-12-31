@@ -22,10 +22,10 @@ import java.util.Map;
 public class LockScreenModule extends BaseModule {
 
     /* renamed from: a */
-    private static final String f6113a = LockScreenModule.class.getSimpleName();
+    private static final String TAG3 = LockScreenModule.class.getSimpleName();
 
     /* renamed from: b */
-    private boolean f6114b = false;
+    private boolean isEnabled8 = false;
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -45,16 +45,16 @@ public class LockScreenModule extends BaseModule {
         if (Preferences.isShowLockScreenEnabled(isAllowDefaultLockScreen())) {
             if (PlayStatus.STATUS_PLAYING == SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus()) {
                 sContext.startActivity(new Intent(Action.LOCK_SCREEN_ACTIVITY_ENTRY).setFlags(268697600));
-                this.f6114b = true;
+                this.isEnabled8 = true;
             }
         }
     }
 
     public void stopLockScreen() {
-        if (this.f6114b) {
+        if (this.isEnabled8) {
             stopSystemLock();
-            this.f6114b = false;
-            LogUtils.info(f6113a, "stopLockScreen looklockscreen statistic");
+            this.isEnabled8 = false;
+            LogUtils.info(TAG3, "stopLockScreen looklockscreen statistic");
             //LocalStatistic.m5106b();
         }
     }
@@ -67,12 +67,12 @@ public class LockScreenModule extends BaseModule {
                     @Override // com.sds.android.ttpod.framework.modules.p123e.SystemLockManager.OnUnlockListener
                     /* renamed from: a */
                     public void onUnlocked() {
-                        LogUtils.error(LockScreenModule.f6113a, "onReceive unlock success!");
+                        LogUtils.error(LockScreenModule.TAG3, "onReceive unlock success!");
                     }
                 });
             }
         } catch (Throwable th) {
-            LogUtils.error(f6113a, "onReceive Throwable = " + th.toString());
+            LogUtils.error(TAG3, "onReceive Throwable = " + th.toString());
         }
     }
 
@@ -96,9 +96,9 @@ public class LockScreenModule extends BaseModule {
         String action = intent.getAction();
         if ("android.intent.action.SCREEN_OFF".equals(action)) {
             startLockScreen();
-        } else if ("android.intent.action.SCREEN_ON".equals(action) && this.f6114b) {
+        } else if ("android.intent.action.SCREEN_ON".equals(action) && this.isEnabled8) {
             stopLockScreen();
-            this.f6114b = false;
+            this.isEnabled8 = false;
         } else if (Action.START_ENTRY.equals(action) || Action.CALL_STATE_RINGING.equals(action) || Action.STOP_LOCK_SCREEN.equals(action)) {
             stopLockScreen();
         }

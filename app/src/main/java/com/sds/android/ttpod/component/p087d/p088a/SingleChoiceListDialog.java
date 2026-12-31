@@ -16,7 +16,7 @@ import java.util.List;
 public class SingleChoiceListDialog extends ListDialog<CheckableActionItem> {
 
     /* renamed from: a */
-    private SingleChoicePopupsListAdapter f4000a;
+    private SingleChoicePopupsListAdapter singleChoicePopupsListAdapter;
 
     public SingleChoiceListDialog(Context context, List<CheckableActionItem> list, OnClickListener<SingleChoiceListDialog> onClickListener, OnClickListener<SingleChoiceListDialog> onClickListener2) {
         super(context, list, onClickListener, onClickListener2);
@@ -31,21 +31,21 @@ public class SingleChoiceListDialog extends ListDialog<CheckableActionItem> {
     }
 
     /* renamed from: c */
-    public void m6778c(int i) {
-        this.f4000a.m6682b(i);
+    public void updateContent(int i) {
+        this.singleChoicePopupsListAdapter.refreshListData(i);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.p087d.p088a.ListDialog
     /* renamed from: a  reason: avoid collision after fix types in other method */
-    public void mo6781a(CheckableActionItem checkableActionItem, int i) {
-        m6778c(checkableActionItem.m7005e());
+    public void refreshListData(CheckableActionItem checkableActionItem, int i) {
+        updateContent(checkableActionItem.getStateValue());
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.ListDialog
     /* renamed from: a */
-    protected PopupsListAdapter<CheckableActionItem> mo6782a(Context context, List<CheckableActionItem> list) {
-        this.f4000a = new SingleChoicePopupsListAdapter(context, list) { // from class: com.sds.android.ttpod.component.d.a.q.1
+    protected PopupsListAdapter<CheckableActionItem> getPopupsListAdapter(Context context, List<CheckableActionItem> list) {
+        this.singleChoicePopupsListAdapter = new SingleChoicePopupsListAdapter(context, list) { // from class: com.sds.android.ttpod.component.d.a.q.1
             @Override // com.sds.android.ttpod.component.p087d.PopupsListAdapter, android.widget.Adapter
             public View getView(int i, View view, ViewGroup viewGroup) {
                 return super.getView(i, view, viewGroup);
@@ -54,11 +54,11 @@ public class SingleChoiceListDialog extends ListDialog<CheckableActionItem> {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.ttpod.component.p087d.SingleChoicePopupsListAdapter, com.sds.android.ttpod.component.p087d.PopupsListAdapter
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo6684a(PopupsListAdapter.C1171a c1171a, CheckableActionItem checkableActionItem) {
-                super.mo6684a(c1171a, checkableActionItem);
+            public void handleC1171a(PopupsListAdapter.ViewHolder c1171a, CheckableActionItem checkableActionItem) {
+                super.handleC1171a(c1171a, checkableActionItem);
             }
         };
-        return this.f4000a;
+        return this.singleChoicePopupsListAdapter;
     }
 
     @Override

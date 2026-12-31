@@ -29,7 +29,7 @@ import java.util.List;
 
 /* renamed from: com.sds.android.ttpod.adapter.f.c */
 /* loaded from: classes.dex */
-public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.InterfaceC1136a {
+public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.ActionCallback {
 
     /* renamed from: a */
     private List<MediaItem> mediaItems;
@@ -56,7 +56,7 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
     private OnItemClickListener onItemClickListener;
 
     @Override
-    public void mo6973a(MediaItem mediaItem, boolean z) {
+    public void handleMediaItem3(MediaItem mediaItem, boolean z) {
         
     }
 
@@ -145,8 +145,8 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
         MediaItem mediaItem = this.mediaItems.get(i);
         MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) view.getTag();
         MediaItemMenuHolder mediaItemMenuHolder = (MediaItemMenuHolder) mediaItemViewHolder.getExpandable().getTag();
-        mediaItemMenuHolder.m6979a(this);
-        m7403a(mediaItemMenuHolder, mediaItem, i);
+        mediaItemMenuHolder.setActionCallback(this);
+        showActionPopup11(mediaItemMenuHolder, mediaItem, i);
         if (StringUtils.isEmpty(this.localGroupId)) {
             this.localGroupId = Preferences.getLocalGroupId();
         }
@@ -154,20 +154,20 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
             this.mediaId = Preferences.getMediaId();
         }
         boolean z = StringUtils.equals(this.groupId, this.localGroupId) && StringUtils.equals(this.mediaId, mediaItem.getID());
-        mediaItemViewHolder.m6970a(null, mediaItem, i, (this.mediaItems instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) this.mediaItems).isLoadFinished());
-        mediaItemViewHolder.m6971a(mediaItem, (PlayStatus) null, z);
+        mediaItemViewHolder.handleActionExpandableListView(null, mediaItem, i, (this.mediaItems instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) this.mediaItems).isLoadFinished());
+        mediaItemViewHolder.handleMediaItem(mediaItem, (PlayStatus) null, z);
         view.setEnabled(z ? false : true);
         view.setSelected(z);
         return view;
     }
 
     /* renamed from: a */
-    protected void m7403a(final MediaItemMenuHolder mediaItemMenuHolder, final MediaItem mediaItem, final int i) {
-        mediaItemMenuHolder.m6980a(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.f.c.1
+    protected void showActionPopup11(final MediaItemMenuHolder mediaItemMenuHolder, final MediaItem mediaItem, final int i) {
+        mediaItemMenuHolder.handleOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.f.c.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 //SUserUtils.m4958a(i);
-                SongListAdapter.this.m7400a(mediaItem, view, mediaItemMenuHolder, i);
+                SongListAdapter.this.handleMediaItem4(mediaItem, view, mediaItemMenuHolder, i);
                 int id = view.getId();
                 if (id == R.id.media_menu_download) {
                     SongListAdapter.this.download(mediaItem);
@@ -183,8 +183,8 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
 
                         @Override // com.sds.android.ttpod.fragment.main.findsong.MvPopupDialogCallBack
                         /* renamed from: b */
-                        public void mo1218b() {
-                            MvManager.m5559a(mediaItem);
+                        public void performAction13() {
+                            MvManager.executeAddDownloadTask(mediaItem);
                         }
                     }, 0);
                 } else if (id == R.id.media_menu_share) {
@@ -199,7 +199,7 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7400a(MediaItem mediaItem, View view, MediaItemMenuHolder mediaItemMenuHolder, int i) {
+    public void handleMediaItem4(MediaItem mediaItem, View view, MediaItemMenuHolder mediaItemMenuHolder, int i) {
         if (this.onItemClickListener != null) {
             this.onItemClickListener.onItemClick(mediaItem, view, mediaItemMenuHolder, i);
         }
@@ -208,11 +208,11 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
 
     /* renamed from: a */
     public void download(MediaItem mediaItem) {
-        new DownloadMenuHandler(this.activity).m6927a(mediaItem, this.origin);
+        new DownloadMenuHandler(this.activity).savePreferenceValue(mediaItem, this.origin);
     }
 
     /* renamed from: a */
-    public void m7408a(int i, boolean z) {
+    public void executeResume2(int i, boolean z) {
         //OnlineMediaStatistic.m5053a(i + 1);
         MediaItem item = getItem(i);
         if (item != null) {
@@ -236,7 +236,7 @@ public class SongListAdapter extends BaseAdapter implements MediaItemMenuHolder.
     }
 
     /* renamed from: a */
-    public void m7407a(OnItemClickListener interfaceC1003a) {
+    public void setOnItemClickListener(OnItemClickListener interfaceC1003a) {
         this.onItemClickListener = interfaceC1003a;
     }
 }

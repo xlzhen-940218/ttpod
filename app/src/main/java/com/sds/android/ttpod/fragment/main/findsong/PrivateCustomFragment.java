@@ -29,7 +29,7 @@ public class PrivateCustomFragment extends RecommendPostListFragment {
         if (StringUtils.isEmpty(string)) {
             string = getString(R.string.private_custom);
         }
-        getActionBarController().m7193a((CharSequence) string);
+        getActionBarController().updateContent20((CharSequence) string);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -81,7 +81,7 @@ public class PrivateCustomFragment extends RecommendPostListFragment {
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.RecommendPostListFragment
     protected void onLoadData() {
-        if (getLoadStatus() == RecommendPostListFragment.EnumC1567a.NEXT_PAGE) {
+        if (getLoadStatus() == RecommendPostListFragment.StateType4.NEXT_PAGE) {
             this.mCurrentPage++;
         } else {
             this.mCurrentPage = 1;

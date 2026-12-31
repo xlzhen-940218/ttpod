@@ -45,7 +45,7 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
     protected boolean mClickedPlay;
     private Handler mHandler;
     protected Preferences.OnPreferenceChangeListener mOnPreferencesChangeListener;
-    private C1077a mRefreshWidgetMonitor;
+    private EventBroadcastReceiver mRefreshWidgetMonitor;
     private Runnable mRunnable;
     protected int mSongDuration;
     protected Support mSupport;
@@ -194,7 +194,7 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
 
     private void loadMonitor() {
         LogUtils.debug(TAG, "loadMonitor");
-        this.mRefreshWidgetMonitor = new C1077a();
+        this.mRefreshWidgetMonitor = new EventBroadcastReceiver();
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("com.nd.android.pandahome.THEME_INFO");
         intentFilter.addAction(Action.EXIT);
@@ -266,8 +266,8 @@ public abstract class AppWidget91Base extends RelativeLayout implements View.OnL
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.appwidget.AppWidget91Base$a */
     /* loaded from: classes.dex */
-    public class C1077a extends BroadcastReceiver {
-        private C1077a() {
+    public class EventBroadcastReceiver extends BroadcastReceiver {
+        private EventBroadcastReceiver() {
         }
 
         @Override // android.content.BroadcastReceiver

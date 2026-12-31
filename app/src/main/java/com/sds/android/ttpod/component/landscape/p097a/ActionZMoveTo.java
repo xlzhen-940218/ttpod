@@ -7,32 +7,32 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 public class ActionZMoveTo extends ActionInterval implements Cloneable {
 
     /* renamed from: g */
-    protected float f4377g;
+    protected float ratio28;
 
     /* renamed from: h */
-    protected float f4378h;
+    protected float ratio29;
 
     /* renamed from: i */
-    protected float f4379i;
+    protected float ratio30;
 
     public ActionZMoveTo(float f, float f2) {
         super(f);
-        this.f4378h = f2;
+        this.ratio29 = f2;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6344a(Scene scene) {
-        super.mo6344a(scene);
-        this.f4377g = scene.m6257m().m6249b();
-        this.f4379i = this.f4378h - this.f4377g;
+    public void handleScene2(Scene scene) {
+        super.handleScene2(scene);
+        this.ratio28 = scene.getItemHolder3().getRatio68();
+        this.ratio30 = this.ratio29 - this.ratio28;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: b */
-    public void mo6342b(float f) {
-        this.f4351a.m6257m().m6254a(this.f4377g + (this.f4379i * f));
+    public void handleRatio15(float f) {
+        this.scene2.getItemHolder3().handleRatio11(this.ratio28 + (this.ratio30 * f));
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.ActionFiniteTime

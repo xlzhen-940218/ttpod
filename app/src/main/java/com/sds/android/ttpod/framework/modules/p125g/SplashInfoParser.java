@@ -11,10 +11,10 @@ import java.util.concurrent.TimeUnit;
 final class SplashInfoParser {
 
     /* renamed from: a */
-    private SplashDataResult f6285a;
+    private SplashDataResult splashDataResult;
 
     private SplashInfoParser(SplashDataResult splashDataResult) {
-        this.f6285a = splashDataResult;
+        this.splashDataResult = splashDataResult;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -29,8 +29,8 @@ final class SplashInfoParser {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
     public int getVersion() {
-        if (this.f6285a != null) {
-            return this.f6285a.getVersion();
+        if (this.splashDataResult != null) {
+            return this.splashDataResult.getVersion();
         }
         return 0;
     }
@@ -53,11 +53,11 @@ final class SplashInfoParser {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
     public List<SplashItem> getSplashItems() {
-        if (this.f6285a == null || !this.f6285a.isSuccess() || this.f6285a.isDataListEmpty()) {
+        if (this.splashDataResult == null || !this.splashDataResult.isSuccess() || this.splashDataResult.isDataListEmpty()) {
             return null;
         }
         int seconds = (int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis());
-        ArrayList<SplashItem> dataList = this.f6285a.getDataList();
+        ArrayList<SplashItem> dataList = this.splashDataResult.getDataList();
         ArrayList arrayList = new ArrayList();
         for (SplashItem splashItem : dataList) {
             if (splashItem.isValid(seconds)) {

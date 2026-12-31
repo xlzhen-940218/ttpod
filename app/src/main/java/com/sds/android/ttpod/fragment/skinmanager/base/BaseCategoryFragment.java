@@ -27,7 +27,7 @@ import java.util.ArrayList;
 /* loaded from: classes.dex */
 public abstract class BaseCategoryFragment extends BaseFragment implements AdapterView.OnItemClickListener {
     protected static final long TIME_DELTA = 43200000;
-    private C1753a mCategoryAdapter;
+    private ListItemAdapter33 mCategoryAdapter;
     protected GridView mGridView;
     private boolean mIsUpdated = false;
     private StateView mStateView;
@@ -43,7 +43,7 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.mCategoryAdapter = new C1753a();
+        this.mCategoryAdapter = new ListItemAdapter33();
     }
 
     @Override // android.support.v4.app.Fragment
@@ -55,7 +55,7 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         this.mStateView = (StateView) view.findViewById(R.id.theme_loadingview);
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         this.mGridView = (GridView) view.findViewById(R.id.gridview_category);
         this.mGridView.setAdapter((ListAdapter) this.mCategoryAdapter);
         this.mGridView.setOnItemClickListener(this);
@@ -85,7 +85,7 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
     }
 
     public void onDataListParsed(ArrayList<CategoryItem> arrayList, Long l) {
-        this.mCategoryAdapter.m5356a();
+        this.mCategoryAdapter.performAction67();
         setAdapterDataSource(arrayList);
         if (!this.mIsUpdated) {
             checkUpdateDataList(l);
@@ -94,18 +94,18 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
     }
 
     protected void setAdapterDataSource(ArrayList<CategoryItem> arrayList) {
-        this.mCategoryAdapter.m5351a(arrayList);
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mCategoryAdapter.refreshListData17(arrayList);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
     }
 
-    protected C1753a getAdapter() {
+    protected ListItemAdapter33 getAdapter() {
         return this.mCategoryAdapter;
     }
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.shake_error_hint);
+            PopupsUtils.updateContent((int) R.string.shake_error_hint);
             return;
         }
         CategoryItem item = this.mCategoryAdapter.getItem(i);
@@ -123,42 +123,42 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.skinmanager.base.BaseCategoryFragment$a */
     /* loaded from: classes.dex */
-    public class C1753a extends BaseAdapter {
+    public class ListItemAdapter33 extends BaseAdapter {
 
         /* renamed from: b */
-        private LayoutInflater f5539b;
+        private LayoutInflater layoutInflater5;
 
         /* renamed from: c */
-        private ArrayList<CategoryItem> f5540c;
+        private ArrayList<CategoryItem> categoryItemList;
 
         /* renamed from: d */
-        private final float f5541d = 0.6f;
+        private final float ratio23 = 0.6f;
 
         /* renamed from: e */
-        private final float f5542e = 0.5f;
+        private final float ratio24 = 0.5f;
 
         /* renamed from: f */
-        private final int f5543f = DisplayUtils.getWidth() / 2;
+        private final int width4 = DisplayUtils.getWidth() / 2;
 
         /* renamed from: g */
-        private final int f5544g = (int) ((this.f5543f * 0.6f) + 0.5f);
+        private final int stateValue47 = (int) ((this.width4 * 0.6f) + 0.5f);
 
-        public C1753a() {
-            this.f5539b = LayoutInflater.from(BaseCategoryFragment.this.getActivity());
+        public ListItemAdapter33() {
+            this.layoutInflater5 = LayoutInflater.from(BaseCategoryFragment.this.getActivity());
         }
 
         /* renamed from: a */
-        public void m5351a(ArrayList<CategoryItem> arrayList) {
+        public void refreshListData17(ArrayList<CategoryItem> arrayList) {
             if (arrayList != null) {
-                this.f5540c = arrayList;
+                this.categoryItemList = arrayList;
                 notifyDataSetChanged();
             }
         }
 
         /* renamed from: a */
-        public void m5356a() {
-            if (this.f5540c != null) {
-                this.f5540c.clear();
+        public void performAction67() {
+            if (this.categoryItemList != null) {
+                this.categoryItemList.clear();
             }
         }
 
@@ -170,16 +170,16 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
         @Override // android.widget.Adapter
         /* renamed from: a */
         public CategoryItem getItem(int i) {
-            if (this.f5540c == null || i >= this.f5540c.size()) {
+            if (this.categoryItemList == null || i >= this.categoryItemList.size()) {
                 return null;
             }
-            return this.f5540c.get(i);
+            return this.categoryItemList.get(i);
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            if (this.f5540c != null) {
-                return this.f5540c.size();
+            if (this.categoryItemList != null) {
+                return this.categoryItemList.size();
             }
             return 0;
         }
@@ -187,35 +187,35 @@ public abstract class BaseCategoryFragment extends BaseFragment implements Adapt
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
-                view = m5353a(viewGroup);
+                view = getViewValue9(viewGroup);
             }
-            return m5354a(view, i);
+            return getViewValue10(view, i);
         }
 
         /* renamed from: a */
-        private View m5353a(ViewGroup viewGroup) {
-            View inflate = this.f5539b.inflate(BaseCategoryFragment.this.getItemLayoutId(), viewGroup, false);
+        private View getViewValue9(ViewGroup viewGroup) {
+            View inflate = this.layoutInflater5.inflate(BaseCategoryFragment.this.getItemLayoutId(), viewGroup, false);
             inflate.setTag(new CategoryViewHolder(inflate));
             return inflate;
         }
 
         /* renamed from: a */
-        private View m5354a(View view, int i) {
+        private View getViewValue10(View view, int i) {
             CategoryViewHolder categoryViewHolder = (CategoryViewHolder) view.getTag();
             CategoryItem item = getItem(i);
-            categoryViewHolder.m5391b().setText(item.getName());
-            m5352a(item, categoryViewHolder.m5392a());
+            categoryViewHolder.getCategoryName().setText(item.getName());
+            handleCategoryItem(item, categoryViewHolder.getImageviewThumb());
             return view;
         }
 
         /* renamed from: a */
-        private void m5352a(CategoryItem categoryItem, ImageView imageView) {
+        private void handleCategoryItem(CategoryItem categoryItem, ImageView imageView) {
             String m3860e = categoryItem.getPicUrl();
-            Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(m3860e, this.f5543f, this.f5544g);
+            Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(m3860e, this.width4, this.stateValue47);
             if (getCachedBitmap != null) {
                 imageView.setImageBitmap(getCachedBitmap);
             } else {
-                ImageCacheUtils.displayImage(imageView, m3860e, this.f5543f, this.f5544g, (int) R.drawable.img_skin_default_thumbnail);
+                ImageCacheUtils.displayImage(imageView, m3860e, this.width4, this.stateValue47, (int) R.drawable.img_skin_default_thumbnail);
             }
         }
     }

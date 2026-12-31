@@ -18,131 +18,131 @@ import java.util.concurrent.TimeUnit;
 
 /* renamed from: com.sds.android.ttpod.widget.dragupdatelist.a */
 /* loaded from: classes.dex */
-public class DragUpdateHelper implements ModifySizeNotifyLayout.InterfaceC2270a {
+public class DragUpdateHelper implements ModifySizeNotifyLayout.ActionCallback {
 
     /* renamed from: a */
-    private float f8283a;
+    private float ratio19;
 
     /* renamed from: b */
-    private boolean f8284b;
+    private boolean isEnabled39;
 
     /* renamed from: c */
-    private ModifySizeNotifyLayout f8285c;
+    private ModifySizeNotifyLayout modifySizeNotifyLayout;
 
     /* renamed from: f */
-    private InterfaceC2273c f8288f;
+    private ActionCallback24 actionCallback242;
 
     /* renamed from: d */
-    private C2271a f8286d = null;
+    private ViewHolder5 viewHolder5 = null;
 
     /* renamed from: e */
-    private int f8287e = -1;
+    private int stateValue31 = -1;
 
     /* renamed from: g */
-    private InterfaceC2272b f8289g = null;
+    private ActionCallback23 actionCallback232 = null;
 
     /* compiled from: DragUpdateHelper.java */
     /* renamed from: com.sds.android.ttpod.widget.dragupdatelist.a$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2272b {
+    public interface ActionCallback23 {
         /* renamed from: a */
-        void mo1302a(View view);
+        void handleView14(View view);
 
         /* renamed from: a */
-        boolean mo1303a();
+        boolean checkCondition21();
 
         /* renamed from: b */
-        void mo1301b();
+        void performAction60();
 
         /* renamed from: c */
-        void mo1300c();
+        void performAction59();
     }
 
     /* compiled from: DragUpdateHelper.java */
     /* renamed from: com.sds.android.ttpod.widget.dragupdatelist.a$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC2273c {
+    public interface ActionCallback24 {
         void onStartRefreshEvent();
     }
 
     /* renamed from: a */
-    public void m1323a(Context context, InterfaceC2272b interfaceC2272b) {
+    public void handleContext6(Context context, ActionCallback23 interfaceC2272b) {
         if (interfaceC2272b == null) {
             throw new IllegalArgumentException("OnDragUpdateListener can not be null");
         }
-        this.f8285c = (ModifySizeNotifyLayout) View.inflate(context, R.layout.drag_update_list_header, null);
-        this.f8285c.setOnShowStateChangedListener(this);
-        this.f8289g = interfaceC2272b;
+        this.modifySizeNotifyLayout = (ModifySizeNotifyLayout) View.inflate(context, R.layout.drag_update_list_header, null);
+        this.modifySizeNotifyLayout.setOnShowStateChangedListener(this);
+        this.actionCallback232 = interfaceC2272b;
     }
 
     /* renamed from: a */
-    public void m1320a(InterfaceC2273c interfaceC2273c) {
-        this.f8288f = interfaceC2273c;
+    public void setActionCallback242(ActionCallback24 interfaceC2273c) {
+        this.actionCallback242 = interfaceC2273c;
     }
 
     /* renamed from: a */
-    public void m1324a(int i) {
-        if (this.f8286d != null) {
-            this.f8286d.m1312a(i);
+    public void updateContent30(int i) {
+        if (this.viewHolder5 != null) {
+            this.viewHolder5.updateContent29(i);
         }
     }
 
     /* renamed from: a */
-    public void m1322a(ColorStateList colorStateList) {
-        if (this.f8286d != null) {
-            this.f8286d.m1310a(colorStateList);
+    public void handleColorStateList3(ColorStateList colorStateList) {
+        if (this.viewHolder5 != null) {
+            this.viewHolder5.handleColorStateList2(colorStateList);
         }
     }
 
     /* renamed from: a */
-    public void m1326a() {
-        this.f8285c.m1333a();
+    public void performAction38() {
+        this.modifySizeNotifyLayout.performAction2();
     }
 
     /* renamed from: b */
-    public void m1319b() {
-        if (this.f8286d == null) {
-            this.f8286d = new C2271a(this.f8285c.findViewById(R.id.drag_update_layout));
-            this.f8289g.mo1302a(this.f8285c);
+    public void performAction37() {
+        if (this.viewHolder5 == null) {
+            this.viewHolder5 = new ViewHolder5(this.modifySizeNotifyLayout.findViewById(R.id.drag_update_layout));
+            this.actionCallback232.handleView14(this.modifySizeNotifyLayout);
         }
     }
 
     /* renamed from: a */
-    public void m1321a(MotionEvent motionEvent) {
+    public void handleMotionEvent8(MotionEvent motionEvent) {
         boolean z = true;
         switch (motionEvent.getAction()) {
             case 0:
-                this.f8284b = false;
+                this.isEnabled39 = false;
                 return;
             case 1:
             case 3:
             case 4:
-                int showState = this.f8285c.getShowState();
+                int showState = this.modifySizeNotifyLayout.getShowState();
                 if (showState != 2 && showState != 1) {
                     z = false;
                 }
-                if (this.f8284b && z) {
-                    this.f8284b = false;
-                    this.f8289g.mo1300c();
-                    this.f8285c.m1333a();
+                if (this.isEnabled39 && z) {
+                    this.isEnabled39 = false;
+                    this.actionCallback232.performAction59();
+                    this.modifySizeNotifyLayout.performAction2();
                     return;
                 }
                 return;
             case 2:
                 float y = motionEvent.getY();
-                if (this.f8284b) {
-                    if (!this.f8289g.mo1303a()) {
-                        this.f8284b = false;
+                if (this.isEnabled39) {
+                    if (!this.actionCallback232.checkCondition21()) {
+                        this.isEnabled39 = false;
                     }
-                } else if (this.f8289g.mo1303a()) {
-                    this.f8283a = y;
-                    this.f8284b = true;
+                } else if (this.actionCallback232.checkCondition21()) {
+                    this.ratio19 = y;
+                    this.isEnabled39 = true;
                 }
-                if (this.f8284b) {
-                    float f = y - this.f8283a;
-                    this.f8285c.m1332a(m1325a(f));
+                if (this.isEnabled39) {
+                    float f = y - this.ratio19;
+                    this.modifySizeNotifyLayout.checkCondition(computeValue14(f));
                     if (f > 1.0f) {
-                        this.f8289g.mo1301b();
+                        this.actionCallback232.performAction60();
                         return;
                     }
                     return;
@@ -154,8 +154,8 @@ public class DragUpdateHelper implements ModifySizeNotifyLayout.InterfaceC2270a 
     }
 
     /* renamed from: a */
-    private int m1325a(float f) {
-        ModifySizeNotifyLayout modifySizeNotifyLayout = this.f8285c;
+    private int computeValue14(float f) {
+        ModifySizeNotifyLayout modifySizeNotifyLayout = this.modifySizeNotifyLayout;
         int paddingBottom = modifySizeNotifyLayout.getPaddingBottom() + modifySizeNotifyLayout.getChildAt(0).getMeasuredHeight() + modifySizeNotifyLayout.getPaddingTop();
         if (f > paddingBottom) {
             f = ((f - paddingBottom) * 0.2f) + paddingBottom;
@@ -164,53 +164,53 @@ public class DragUpdateHelper implements ModifySizeNotifyLayout.InterfaceC2270a 
     }
 
     /* renamed from: c */
-    public int m1317c() {
-        return this.f8285c.getHeight();
+    public int computeValue10() {
+        return this.modifySizeNotifyLayout.getHeight();
     }
 
     @Override // com.sds.android.ttpod.widget.dragupdatelist.ModifySizeNotifyLayout.InterfaceC2270a
     /* renamed from: b */
-    public void mo1318b(int i) {
+    public void updateContent39(int i) {
         switch (i) {
             case 0:
-                this.f8286d.m1313a();
+                this.viewHolder5.performAction35();
                 break;
             case 1:
-                if (this.f8287e == 0) {
-                    this.f8286d.m1313a();
+                if (this.stateValue31 == 0) {
+                    this.viewHolder5.performAction35();
                     break;
                 } else {
-                    this.f8286d.m1308b();
+                    this.viewHolder5.performAction34();
                     break;
                 }
             case 2:
-                this.f8286d.m1306c();
+                this.viewHolder5.performAction33();
                 break;
             case 3:
-                this.f8286d.m1305d();
+                this.viewHolder5.performAction32();
                 break;
             case 5:
-                if (this.f8288f != null) {
-                    this.f8288f.onStartRefreshEvent();
+                if (this.actionCallback242 != null) {
+                    this.actionCallback242.onStartRefreshEvent();
                     break;
                 }
                 break;
         }
-        this.f8287e = i;
+        this.stateValue31 = i;
     }
 
     /* renamed from: d */
-    public TextView m1316d() {
-        if (this.f8286d == null) {
+    public TextView getTextView2() {
+        if (this.viewHolder5 == null) {
             return null;
         }
-        return this.f8286d.f8292c;
+        return this.viewHolder5.onlineRefreshTitle;
     }
 
     /* renamed from: e */
-    public TextView m1315e() {
-        if (this.f8286d != null) {
-            TextView textView = this.f8286d.f8293d;
+    public TextView getTextView() {
+        if (this.viewHolder5 != null) {
+            TextView textView = this.viewHolder5.onlineRefreshContent;
             if (textView.getVisibility() != View.VISIBLE) {
                 textView.setVisibility(View.VISIBLE);
                 return textView;
@@ -221,118 +221,118 @@ public class DragUpdateHelper implements ModifySizeNotifyLayout.InterfaceC2270a 
     }
 
     /* renamed from: f */
-    public void m1314f() {
-        this.f8286d.m1311a(System.currentTimeMillis());
+    public void performAction36() {
+        this.viewHolder5.setTimeMs10(System.currentTimeMillis());
     }
 
     /* compiled from: DragUpdateHelper.java */
     /* renamed from: com.sds.android.ttpod.widget.dragupdatelist.a$a */
     /* loaded from: classes.dex */
-    public static class C2271a {
+    public static class ViewHolder5 {
 
         /* renamed from: a */
-        private long f8290a;
+        private long timeMs10;
 
         /* renamed from: b */
-        private ImageView f8291b;
+        private ImageView onlineRefreshIcon;
 
         /* renamed from: c */
-        private TextView f8292c;
+        private TextView onlineRefreshTitle;
 
         /* renamed from: d */
-        private TextView f8293d;
+        private TextView onlineRefreshContent;
 
         /* renamed from: e */
-        private Animation f8294e;
+        private Animation animation5;
 
         /* renamed from: f */
-        private Animation f8295f = new RotateAnimation(-180.0f, 0.0f, 1, 0.5f, 1, 0.5f);
+        private Animation animation6 = new RotateAnimation(-180.0f, 0.0f, 1, 0.5f, 1, 0.5f);
 
         /* renamed from: g */
-        private Animation f8296g;
+        private Animation animation7;
 
         /* renamed from: h */
-        private String f8297h;
+        private String title2;
 
         /* renamed from: i */
-        private String f8298i;
+        private String title3;
 
-        public C2271a(View view) {
-            this.f8291b = (ImageView) view.findViewById(R.id.online_refresh_icon);
-            this.f8292c = (TextView) view.findViewById(R.id.online_refresh_title);
-            this.f8293d = (TextView) view.findViewById(R.id.online_refresh_content);
-            this.f8294e = AnimationUtils.loadAnimation(view.getContext(), R.anim.rotate);
-            this.f8295f.setDuration(500L);
-            this.f8295f.setFillEnabled(true);
-            this.f8295f.setFillAfter(true);
-            this.f8296g = new RotateAnimation(180.0f, 0.0f, 1, 0.5f, 1, 0.5f);
-            this.f8296g.setDuration(500L);
-            this.f8296g.setFillEnabled(true);
-            this.f8296g.setFillAfter(true);
-            this.f8290a = 0L;
+        public ViewHolder5(View view) {
+            this.onlineRefreshIcon = (ImageView) view.findViewById(R.id.online_refresh_icon);
+            this.onlineRefreshTitle = (TextView) view.findViewById(R.id.online_refresh_title);
+            this.onlineRefreshContent = (TextView) view.findViewById(R.id.online_refresh_content);
+            this.animation5 = AnimationUtils.loadAnimation(view.getContext(), R.anim.rotate);
+            this.animation6.setDuration(500L);
+            this.animation6.setFillEnabled(true);
+            this.animation6.setFillAfter(true);
+            this.animation7 = new RotateAnimation(180.0f, 0.0f, 1, 0.5f, 1, 0.5f);
+            this.animation7.setDuration(500L);
+            this.animation7.setFillEnabled(true);
+            this.animation7.setFillAfter(true);
+            this.timeMs10 = 0L;
             BaseApplication c = TTPodApplication.getApplication();
-            this.f8297h = c.getString(R.string.release_refresh);
-            this.f8298i = c.getString(R.string.refreshing_prompt);
+            this.title2 = c.getString(R.string.release_refresh);
+            this.title3 = c.getString(R.string.refreshing_prompt);
         }
 
         /* renamed from: a */
-        public void m1312a(int i) {
-            this.f8292c.setTextColor(i);
-            this.f8292c.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        public void updateContent29(int i) {
+            this.onlineRefreshTitle.setTextColor(i);
+            this.onlineRefreshTitle.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
         }
 
         /* renamed from: a */
-        public void m1310a(ColorStateList colorStateList) {
+        public void handleColorStateList2(ColorStateList colorStateList) {
             if (colorStateList != null) {
-                this.f8292c.setTextColor(colorStateList);
-                this.f8292c.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+                this.onlineRefreshTitle.setTextColor(colorStateList);
+                this.onlineRefreshTitle.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
             }
         }
 
         /* renamed from: a */
-        public void m1313a() {
-            this.f8291b.clearAnimation();
-            this.f8291b.setImageResource(R.drawable.img_drag_refresh);
-            m1304e();
+        public void performAction35() {
+            this.onlineRefreshIcon.clearAnimation();
+            this.onlineRefreshIcon.setImageResource(R.drawable.img_drag_refresh);
+            performAction31();
         }
 
         /* renamed from: e */
-        private void m1304e() {
-            if (this.f8290a == 0) {
-                this.f8292c.setText(this.f8297h);
+        private void performAction31() {
+            if (this.timeMs10 == 0) {
+                this.onlineRefreshTitle.setText(this.title2);
             } else {
-                this.f8292c.setText(TimeUtils.formatRelativeTime(TTPodApplication.getApplication(), TimeUnit.MILLISECONDS.toSeconds(this.f8290a)).toString() + "刷新");
+                this.onlineRefreshTitle.setText(TimeUtils.formatRelativeTime(TTPodApplication.getApplication(), TimeUnit.MILLISECONDS.toSeconds(this.timeMs10)).toString() + "刷新");
             }
         }
 
         /* renamed from: a */
-        public void m1311a(long j) {
-            this.f8290a = j;
+        public void setTimeMs10(long j) {
+            this.timeMs10 = j;
         }
 
         /* renamed from: b */
-        public void m1308b() {
-            this.f8291b.clearAnimation();
-            this.f8291b.setImageResource(R.drawable.img_drag_refresh);
-            this.f8291b.startAnimation(this.f8295f);
-            m1304e();
+        public void performAction34() {
+            this.onlineRefreshIcon.clearAnimation();
+            this.onlineRefreshIcon.setImageResource(R.drawable.img_drag_refresh);
+            this.onlineRefreshIcon.startAnimation(this.animation6);
+            performAction31();
         }
 
         /* renamed from: c */
-        public void m1306c() {
-            this.f8291b.clearAnimation();
-            this.f8291b.setImageResource(R.drawable.img_drag_refresh);
-            this.f8291b.startAnimation(this.f8296g);
-            m1304e();
+        public void performAction33() {
+            this.onlineRefreshIcon.clearAnimation();
+            this.onlineRefreshIcon.setImageResource(R.drawable.img_drag_refresh);
+            this.onlineRefreshIcon.startAnimation(this.animation7);
+            performAction31();
         }
 
         /* renamed from: d */
-        public void m1305d() {
-            this.f8291b.clearAnimation();
-            this.f8291b.setImageResource(R.drawable.img_drag_refresh);
-            this.f8291b.startAnimation(this.f8294e);
-            this.f8292c.setText(this.f8298i);
-            this.f8290a = System.currentTimeMillis();
+        public void performAction32() {
+            this.onlineRefreshIcon.clearAnimation();
+            this.onlineRefreshIcon.setImageResource(R.drawable.img_drag_refresh);
+            this.onlineRefreshIcon.startAnimation(this.animation5);
+            this.onlineRefreshTitle.setText(this.title3);
+            this.timeMs10 = System.currentTimeMillis();
         }
     }
 }

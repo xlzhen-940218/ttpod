@@ -13,34 +13,34 @@ import com.sds.android.sdk.lib.util.LogUtils;
 public final class BDLBSManager {
 
     /* renamed from: a */
-    private LocationClient f2913a;
+    private LocationClient locationClient;
 
     /* renamed from: b */
-    private BDLocationListener f2914b = new C0847a();
+    private BDLocationListener bdLocationListener = new ItemHolder();
 
     /* renamed from: c */
-    private BDLocation f2915c;
+    private BDLocation bdLocation;
 
     public BDLBSManager(Context context) throws Exception {
-        this.f2913a = new LocationClient(context.getApplicationContext());
+        this.locationClient = new LocationClient(context.getApplicationContext());
         LocationClientOption locationClientOption = new LocationClientOption();
         locationClientOption.setOpenGps(true);
         locationClientOption.setCoorType("gcj02");
         locationClientOption.setScanSpan(2000);
-        this.f2913a.setLocOption(locationClientOption);
+        this.locationClient.setLocOption(locationClientOption);
     }
 
     /* compiled from: BDLBSManager.java */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.shake.a$a */
     /* loaded from: classes.dex */
-    class C0847a implements BDLocationListener {
-        C0847a() {
+    class ItemHolder implements BDLocationListener {
+        ItemHolder() {
         }
 
         @Override // com.baidu.location.BDLocationListener
         public void onReceiveLocation(BDLocation bDLocation) {
             if (bDLocation != null) {
-                BDLBSManager.this.f2915c = bDLocation;
+                BDLBSManager.this.bdLocation = bDLocation;
                 LogUtils.info("BDLBSManager", "onReceiveLocation=>longitude:" + bDLocation.getLongitude() + ":latitude:" + bDLocation.getLatitude());
                 return;
             }
@@ -51,30 +51,30 @@ public final class BDLBSManager {
     }
 
     /* renamed from: a */
-    public BDLocation m7842a() {
-        return this.f2915c;
+    public BDLocation getBdLocation() {
+        return this.bdLocation;
     }
 
     /* renamed from: b */
-    public void m7840b() {
-        this.f2913a.registerLocationListener(this.f2914b);
-        if (!this.f2913a.isStarted()) {
-            this.f2913a.start();
+    public void performAction3() {
+        this.locationClient.registerLocationListener(this.bdLocationListener);
+        if (!this.locationClient.isStarted()) {
+            this.locationClient.start();
         }
     }
 
     /* renamed from: c */
-    public int m7839c() {
-        return this.f2913a.requestLocation();
+    public int computeValue() {
+        return this.locationClient.requestLocation();
     }
 
     /* renamed from: d */
-    public void m7838d() {
-        this.f2913a.stop();
+    public void performAction2() {
+        this.locationClient.stop();
     }
 
     /* renamed from: e */
-    public void m7837e() {
-        this.f2913a.unRegisterLocationListener(this.f2914b);
+    public void performAction() {
+        this.locationClient.unRegisterLocationListener(this.bdLocationListener);
     }
 }

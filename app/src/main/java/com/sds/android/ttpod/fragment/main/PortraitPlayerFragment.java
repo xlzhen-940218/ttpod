@@ -69,7 +69,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class PortraitPlayerFragment extends BasePlayerFragment implements PlayerMenuDialog.InterfaceC1165a, PlayerMenuDialog.InterfaceC1166b, OnDropdownMenuClickListener {
+public class PortraitPlayerFragment extends BasePlayerFragment implements PlayerMenuDialog.ActionCallback2, PlayerMenuDialog.ActionCallback3, OnDropdownMenuClickListener {
     private static final int REQUEST_CODE_PLAY_LIST = 1002;
     private static final int SEARCH_LYRIC = 1000;
     private static final int SEARCH_PICTURE = 1001;
@@ -113,13 +113,13 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void onActivityResult(int i, int i2, Intent intent) {
         super.onActivityResult(i, i2, intent);
         if (i == 1002 && this.mViewController != null) {
-            this.mViewController.mo6434b("OnPlaylistDisappear");
+            this.mViewController.updateContent10("OnPlaylistDisappear");
         }
     }
 
     public void resumeRefresh() {
         if (this.mViewController != null) {
-            this.mViewController.m6550y();
+            this.mViewController.performAction9();
             this.mViewController.onPanelShow();
         }
         LogUtils.error("Sun Hao", "ProtraitPlayerFragment resumeRefresh");
@@ -128,7 +128,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     public void pauseRefresh() {
         if (this.mViewController != null) {
-            this.mViewController.m6551x();
+            this.mViewController.performAction10();
             this.mViewController.onPanelDisappear();
         }
         stopUpdatePlayPosition();
@@ -168,16 +168,16 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void onStop() {
         super.onStop();
         if (this.mViewController != null) {
-            this.mViewController.mo6432c();
+            this.mViewController.showActionPopup2();
         }
-        PopupsUtils.m6723a(this.mDropDownMenu);
+        PopupsUtils.dismissPopup2(this.mDropDownMenu);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDetach() {
         super.onDetach();
         if (this.mViewController != null) {
-            this.mViewController.mo6441b();
+            this.mViewController.savePreferenceValue();
         }
     }
 
@@ -201,11 +201,11 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         if (skinCache != null && skinCache.serializableSkinNotNull() && view != null && activity != null) {
             FrameLayout frameLayout = (FrameLayout) view.findViewById(R.id.container);
             if (this.mViewController != null) {
-                this.mViewController.mo6441b();
+                this.mViewController.savePreferenceValue();
             }
             this.mViewController = new PlayerPortraitViewController(getActivity(), skinCache);
-            this.mViewController.mo6452a(getSkinEventHandler());
-            this.mSkinEventHandler.m5674a(this.mViewController);
+            this.mViewController.handleSkinEventHandler(getSkinEventHandler());
+            this.mSkinEventHandler.setViewController(this.mViewController);
             View mo6461a = this.mViewController.getMultiScreenLayout();
             frameLayout.removeAllViews();
             if (mo6461a != null) {
@@ -230,7 +230,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                 @Override // java.lang.Runnable
                 public void run() {
                     AudioManager audioManager = (AudioManager) activity.getSystemService(Context.AUDIO_SERVICE);
-                    PortraitPlayerFragment.this.mViewController.mo6439b(audioManager.getStreamVolume(3), audioManager.getStreamMaxVolume(3));
+                    PortraitPlayerFragment.this.mViewController.updateContent11(audioManager.getStreamVolume(3), audioManager.getStreamMaxVolume(3));
                     PortraitPlayerFragment.this.initViewController();
                     if (PortraitPlayerFragment.this.getUserVisibleHint()) {
                         PortraitPlayerFragment.this.mViewController.onPanelShow();
@@ -246,12 +246,12 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         if (findViewById != null) {
             ((ViewGroup) findViewById.getParent()).removeView(findViewById);
         }
-        GLSurfaceView.Renderer m6632a = SceneFactory.m6632a(activity, skinCache);
-        if (m6632a != null) {
+        GLSurfaceView.Renderer getRenderer = SceneFactory.getRenderer(activity, skinCache);
+        if (getRenderer != null) {
             GLSurfaceView gLSurfaceView = new GLSurfaceView(activity);
             gLSurfaceView.setId(R.id.surface_view_scene);
             gLSurfaceView.setEGLConfigChooser(8, 8, 8, 8, 16, 0);
-            gLSurfaceView.setRenderer(m6632a);
+            gLSurfaceView.setRenderer(getRenderer);
             gLSurfaceView.getHolder().setFormat(-3);
             gLSurfaceView.setZOrderOnTop(true);
             activity.addContentView(gLSurfaceView, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -283,11 +283,11 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
             if (!m3225N.isNull()) {
                 if (MediaItemUtils.isFavorite(m3225N)) {
                     m3225N.setFav(true);
-                    this.mViewController.mo6443a(true);
+                    this.mViewController.updateContent13(true);
                     return;
                 }
                 m3225N.setFav(false);
-                this.mViewController.mo6443a(false);
+                this.mViewController.updateContent13(false);
             }
         }
     }
@@ -306,7 +306,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void artistBitmapLoadFinished() {
         super.artistBitmapLoadFinished();
         if (this.mViewController != null) {
-            this.mViewController.mo6457a(getCurrentArtistBitmap());
+            this.mViewController.handleBitmap4(getCurrentArtistBitmap());
         }
     }
 
@@ -315,7 +315,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void switchArtistPicture(Bitmap bitmap, String str) {
         super.switchArtistPicture(bitmap, str);
         if (this.mViewController != null) {
-            this.mViewController.mo6438b(bitmap);
+            this.mViewController.handleBitmap3(bitmap);
         }
     }
 
@@ -324,7 +324,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void artistBitmapSearchStarted() {
         super.artistBitmapSearchStarted();
         if (this.mViewController != null) {
-            this.mViewController.mo6411p();
+            this.mViewController.performAction14();
         }
     }
 
@@ -333,7 +333,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void artistBitmapDownloadStarted() {
         super.artistBitmapDownloadStarted();
         if (this.mViewController != null) {
-            this.mViewController.mo6413n();
+            this.mViewController.performAction16();
         }
     }
 
@@ -342,13 +342,13 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void artistBitmapDownloadError() {
         super.artistBitmapDownloadError();
         if (this.mViewController != null) {
-            this.mViewController.mo6412o();
+            this.mViewController.performAction15();
         }
     }
 
     public void pictureDeleted(MediaItem mediaItem) {
         if (this.mViewController != null) {
-            this.mViewController.mo6457a((Bitmap) null);
+            this.mViewController.handleBitmap4((Bitmap) null);
         }
     }
 
@@ -357,7 +357,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricLoadFinished() {
         super.lyricLoadFinished();
         if (this.mViewController != null) {
-            this.mViewController.mo6451a(getCurrentLyric());
+            this.mViewController.handleLyric2(getCurrentLyric());
         }
     }
 
@@ -366,7 +366,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricSearchStarted() {
         super.lyricSearchStarted();
         if (this.mViewController != null) {
-            this.mViewController.mo6415m();
+            this.mViewController.performAction17();
         }
     }
 
@@ -375,7 +375,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricDownloadStarted() {
         super.lyricDownloadStarted();
         if (this.mViewController != null) {
-            this.mViewController.mo6423h();
+            this.mViewController.performAction22();
         }
     }
 
@@ -384,7 +384,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricSearchFailed() {
         super.lyricSearchFailed();
         if (this.mViewController != null) {
-            this.mViewController.mo6422i();
+            this.mViewController.performAction21();
         }
     }
 
@@ -393,7 +393,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricDownloadError() {
         super.lyricDownloadError();
         if (this.mViewController != null) {
-            this.mViewController.mo6421j();
+            this.mViewController.performAction20();
         }
     }
 
@@ -402,7 +402,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricNetError() {
         super.lyricNetError();
         if (this.mViewController != null) {
-            this.mViewController.mo6419k();
+            this.mViewController.performAction19();
         }
     }
 
@@ -411,13 +411,13 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void lyricSearchStop() {
         super.lyricSearchStop();
         if (this.mViewController != null) {
-            this.mViewController.mo6417l();
+            this.mViewController.performAction18();
         }
     }
 
     public void lyricDeleted(MediaItem mediaItem) {
         if (this.mViewController != null) {
-            this.mViewController.mo6451a((Lyric) null);
+            this.mViewController.handleLyric2((Lyric) null);
         }
     }
 
@@ -427,7 +427,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         if (this.mViewController != null) {
             loadLyric();
             loadArtistBitmap();
-            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), 0.0f);
+            this.mViewController.updateContent14(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), 0.0f);
         }
     }
 
@@ -435,7 +435,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void updatePlayMediaInfo() {
         if (this.mViewController != null) {
             this.mViewController.onMetaChange(Cache.getInstance().getCurrentPlayMediaItem());
-            this.mViewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
+            this.mViewController.updateContent14(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
         }
     }
 
@@ -443,7 +443,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void updatePlayStatus(PlayStatus playStatus) {
         super.updatePlayStatus(playStatus);
         if (this.mViewController != null) {
-            this.mViewController.mo6446a(playStatus);
+            this.mViewController.handlePlayStatus2(playStatus);
         }
     }
 
@@ -455,12 +455,12 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     public void updateSleepMode() {
         if (this.mViewController != null) {
-            this.mViewController.m6525d(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
+            this.mViewController.updateContent5(((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue());
         }
     }
 
     public void updateReport(ReportTask.ReportReason enumC2097b, MediaItem mediaItem, Boolean bool) {
-        PopupsUtils.m6760a(bool.booleanValue() ? R.string.report_send_successful : R.string.report_send_failed);
+        PopupsUtils.updateContent(bool.booleanValue() ? R.string.report_send_successful : R.string.report_send_failed);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -468,12 +468,12 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         LogUtils.debug(TAG, "initViewController looklyricloading %s", m3225N.getTitle());
         if (!m3225N.isNull()) {
-            this.mViewController.mo6447a(m3225N, (Bitmap) null, (Lyric) null);
+            this.mViewController.savePreferenceValue2(m3225N, (Bitmap) null, (Lyric) null);
             updatePlayMediaInfo();
             loadLyric();
             loadArtistBitmap();
-        } else if (!this.mViewController.m6543J()) {
-            this.mViewController.mo6447a(m3225N, (Bitmap) null, (Lyric) null);
+        } else if (!this.mViewController.isEnabled6()) {
+            this.mViewController.savePreferenceValue2(m3225N, (Bitmap) null, (Lyric) null);
         }
         updatePlayPosition();
         updatePlayMode();
@@ -501,13 +501,13 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
 
     private void loadArtistBitmap() {
         if (this.mViewController != null) {
-            this.mViewController.mo6457a(getCurrentArtistBitmap());
+            this.mViewController.handleBitmap4(getCurrentArtistBitmap());
         }
     }
 
     private void loadLyric() {
         if (this.mViewController != null) {
-            this.mViewController.mo6451a(getCurrentLyric());
+            this.mViewController.handleLyric2(getCurrentLyric());
         }
     }
 
@@ -517,9 +517,9 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
             this.mSkinEventHandler = new DefaultSkinEventHandler(getActivity(), this.mViewController) { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.4
                 @Override // com.sds.android.ttpod.fragment.main.DefaultSkinEventHandler, com.sds.android.ttpod.framework.modules.skin.p130c.SkinEventHandler
                 /* renamed from: a */
-                public boolean mo3717a(int actionId, Object obj) {
+                public boolean requestSetPosition(int actionId, Object obj) {
                     SPlaylistView m3842b;
-                    if (super.mo3717a(actionId, obj)) {
+                    if (super.requestSetPosition(actionId, obj)) {
                         return true;
                     }
                     Object parent = PortraitPlayerFragment.this.getParent();
@@ -532,7 +532,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                             break;
                         case 3:
                             if (PortraitPlayerFragment.this.mViewController != null) {
-                                PortraitPlayerFragment.this.mViewController.mo6434b("OnPlaylistShow");
+                                PortraitPlayerFragment.this.mViewController.updateContent10("OnPlaylistShow");
                             }
                             FragmentActivity activity = PortraitPlayerFragment.this.getActivity();
                             PortraitPlayerFragment.this.startActivityForResult(new Intent(activity, PlayingListActivity.class), 1002);
@@ -552,8 +552,8 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                             break;
                         case 29:
                             PlayerMenuDialog playerMenuDialog = new PlayerMenuDialog(PortraitPlayerFragment.this.getActivity());
-                            playerMenuDialog.m6803a((PlayerMenuDialog.InterfaceC1165a) PortraitPlayerFragment.this);
-                            playerMenuDialog.m6802a((PlayerMenuDialog.InterfaceC1166b) PortraitPlayerFragment.this);
+                            playerMenuDialog.setActionCallback23((PlayerMenuDialog.ActionCallback2) PortraitPlayerFragment.this);
+                            playerMenuDialog.setActionCallback32((PlayerMenuDialog.ActionCallback3) PortraitPlayerFragment.this);
                             playerMenuDialog.show();
                             //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_MENU.getValue(), SPage.PAGE_PORTRAIT_PLAYER.getValue(), SPage.PAGE_PLAYER_MENU.getValue()).post();
                             break;
@@ -569,7 +569,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                             PortraitPlayerFragment.this.showDeleteLyricDialog();
                             break;
                         case 33:
-                            ThirdPartyManager.m8317a(PortraitPlayerFragment.this.getActivity(), PortraitPlayerFragment.this.mApp360Callback);
+                            ThirdPartyManager.handleContext(PortraitPlayerFragment.this.getActivity(), PortraitPlayerFragment.this.mApp360Callback);
                             break;
                         default:
                             return false;
@@ -592,46 +592,46 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     }
 
     public void onMediaOptionSelected() {
-        getSkinEventHandler().m5672b();
+        getSkinEventHandler().savePreferenceValue2();
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.PlayerMenuDialog.InterfaceC1165a
     public void onSetRingtoneSelected() {
         //LocalStatistic.m5141aM();
-        PopupsUtils.m6740a((Context) getActivity(), Cache.getInstance().getCurrentPlayMediaItem());
+        PopupsUtils.getListDialog4((Context) getActivity(), Cache.getInstance().getCurrentPlayMediaItem());
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.PlayerMenuDialog.InterfaceC1165a
     public void onDownloadSelected() {
-        new DownloadMenuHandler(getActivity()).m6927a(Cache.getInstance().getCurrentPlayMediaItem(), null);
+        new DownloadMenuHandler(getActivity()).savePreferenceValue(Cache.getInstance().getCurrentPlayMediaItem(), null);
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.PlayerMenuDialog.InterfaceC1165a
     public void onShareOptionSelected() {
-        getSkinEventHandler().m5676a();
+        getSkinEventHandler().showActionPopup();
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.PlayerMenuDialog.InterfaceC1165a
     public void onAdjustOptionSelected() {
-        this.mViewController.m6405w();
+        this.mViewController.performAction2();
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.PlayerMenuDialog.InterfaceC1165a
     public void onMoreOptionSelected() {
-        getSkinEventHandler().m5672b();
+        getSkinEventHandler().savePreferenceValue2();
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.PlayerMenuDialog.InterfaceC1166b
     public void onVolumeChanged(int i, int i2) {
         if (this.mViewController != null) {
-            this.mViewController.mo6439b(i, i2);
+            this.mViewController.updateContent11(i, i2);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.main.BasePlayerFragment
     public void updatePlayPosition() {
-        getSkinEventHandler().m5671c();
+        getSkinEventHandler().performAction2();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -661,17 +661,17 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void tryShowLyricMenu() {
         final MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull()) {
-            PopupsUtils.m6725a(getActivity(), "Lyric".equals(this.mViewController.getCurrentViewEventController(this.mViewController.getLastDisplayPanelId()).getControllerName()) ? new ActionItem[]{new ActionItem(0, (int) R.drawable.img_contextmenu_search, (int) R.string.search_lyric), new ActionItem(1, (int) R.drawable.img_contextmenu_remove, (int) R.string.delete_lyric), new ActionItem(2, (int) R.drawable.img_contextmenu_adjust_lyric, (int) R.string.adjust_lyric), new ActionItem(3, (int) R.drawable.img_contextmenu_error_report, (int) R.string.report_lyric_error)} : new ActionItem[]{new ActionItem(0, (int) R.drawable.img_contextmenu_search, (int) R.string.search_lyric), new ActionItem(1, (int) R.drawable.img_contextmenu_remove, (int) R.string.delete_lyric), new ActionItem(3, (int) R.drawable.img_contextmenu_error_report, (int) R.string.report_lyric_error)}, m3225N.getTitle(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.7
+            PopupsUtils.getListDialog(getActivity(), "Lyric".equals(this.mViewController.getCurrentViewEventController(this.mViewController.getLastDisplayPanelId()).getControllerName()) ? new ActionItem[]{new ActionItem(0, (int) R.drawable.img_contextmenu_search, (int) R.string.search_lyric), new ActionItem(1, (int) R.drawable.img_contextmenu_remove, (int) R.string.delete_lyric), new ActionItem(2, (int) R.drawable.img_contextmenu_adjust_lyric, (int) R.string.adjust_lyric), new ActionItem(3, (int) R.drawable.img_contextmenu_error_report, (int) R.string.report_lyric_error)} : new ActionItem[]{new ActionItem(0, (int) R.drawable.img_contextmenu_search, (int) R.string.search_lyric), new ActionItem(1, (int) R.drawable.img_contextmenu_remove, (int) R.string.delete_lyric), new ActionItem(3, (int) R.drawable.img_contextmenu_error_report, (int) R.string.report_lyric_error)}, m3225N.getTitle(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.7
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
-                public void mo5409a(ActionItem actionItem, int i) {
-                    int m7005e = actionItem.m7005e();
-                    if (m7005e == 0) {
+                public void savePreferenceValue5(ActionItem actionItem, int i) {
+                    int getStateValue = actionItem.getStateValue();
+                    if (getStateValue == 0) {
                         PortraitPlayerFragment.this.checkOfflineModeToShowDialog(1000);
-                    } else if (m7005e == 1) {
+                    } else if (getStateValue == 1) {
                         PortraitPlayerFragment.this.showDeleteLyricDialog();
-                    } else if (m7005e == 2) {
-                        PortraitPlayerFragment.this.mViewController.m6429d();
+                    } else if (getStateValue == 2) {
+                        PortraitPlayerFragment.this.mViewController.performAction3();
                     } else {
                         PortraitPlayerFragment.this.showLyricErrorReportDialog(m3225N);
                     }
@@ -706,21 +706,21 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         actionItemArr[3] = actionItem;
         actionItemArr[4] = new ActionItem(4, (int) R.drawable.img_contextmenu_share_song, (int) R.string.share_song);
         FragmentActivity activity = getActivity();
-        PopupsUtils.m6725a(activity, actionItemArr, activity.getString(R.string.more), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.8
+        PopupsUtils.getListDialog(activity, actionItemArr, activity.getString(R.string.more), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.8
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem3, int i) {
-                int m7005e = actionItem3.m7005e();
-                if (m7005e == 0) {
+            public void savePreferenceValue5(ActionItem actionItem3, int i) {
+                int getStateValue = actionItem3.getStateValue();
+                if (getStateValue == 0) {
                     PortraitPlayerFragment.this.checkOfflineModeToShowDialog(1000);
-                } else if (m7005e == 1) {
+                } else if (getStateValue == 1) {
                     PortraitPlayerFragment.this.showDeleteLyricDialog();
-                } else if (m7005e == 2) {
+                } else if (getStateValue == 2) {
                     PortraitPlayerFragment.this.tryShowPictureMenu();
-                } else if (m7005e == 3) {
-                    PortraitPlayerFragment.this.getSkinEventHandler().m5672b();
-                } else if (m7005e == 4) {
-                    PortraitPlayerFragment.this.getSkinEventHandler().m5676a();
+                } else if (getStateValue == 3) {
+                    PortraitPlayerFragment.this.getSkinEventHandler().savePreferenceValue2();
+                } else if (getStateValue == 4) {
+                    PortraitPlayerFragment.this.getSkinEventHandler().showActionPopup();
                 }
             }
         });
@@ -743,13 +743,13 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     public void showSearchLyricDialog() {
         final MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull()) {
-            EditTextDialog editTextDialog = new EditTextDialog(getActivity(), new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, getString(R.string.title), m3225N.getTitle(), getString(R.string.please_input_title)), new EditTextDialog.C1144a(2, getString(R.string.artist), m3225N.getArtist(), getString(R.string.please_input_artist))}, R.string.search, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.9
+            EditTextDialog editTextDialog = new EditTextDialog(getActivity(), new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(1, getString(R.string.title), m3225N.getTitle(), getString(R.string.please_input_title)), new EditTextDialog.ItemHolder(2, getString(R.string.artist), m3225N.getArtist(), getString(R.string.please_input_artist))}, R.string.search, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.9
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog2) {
                     try {
-                        EditTextDialog.C1144a m6902c = editTextDialog2.m6902c(1);
-                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START_SEARCH_LYRIC, m3225N, editTextDialog2.m6902c(2).m6896d().toString(), m6902c.m6896d().toString()));
+                        EditTextDialog.ItemHolder getItemHolder2 = editTextDialog2.getItemHolder2(1);
+                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START_SEARCH_LYRIC, m3225N, editTextDialog2.getItemHolder2(2).getText2().toString(), getItemHolder2.getText2().toString()));
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -763,11 +763,11 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
     private void showSearchPictureDialog() {
         final MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull()) {
-            EditTextDialog editTextDialog = new EditTextDialog(getActivity(), new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, getString(R.string.artist), m3225N.getArtist(), getString(R.string.please_input_artist))}, R.string.search, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.10
+            EditTextDialog editTextDialog = new EditTextDialog(getActivity(), new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(1, getString(R.string.artist), m3225N.getArtist(), getString(R.string.please_input_artist))}, R.string.search, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.10
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog2) {
-                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START_SEARCH_PICTURE, m3225N, editTextDialog2.m6902c(1).m6896d().toString(), null));
+                    CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START_SEARCH_PICTURE, m3225N, editTextDialog2.getItemHolder2(1).getText2().toString(), null));
                 }
             }, null);
             editTextDialog.setTitle(R.string.search_picture);
@@ -797,10 +797,10 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         final ListDialog listDialog = new ListDialog(getActivity(), new ActionItem[]{new ActionItem(0, 0, (int) R.string.download_error), new ActionItem(1, 0, (int) R.string.not_matched), new ActionItem(2, 0, (int) R.string.not_synced_or_misprint)}, (BaseDialog.OnClickListener<? extends ListDialog>) null, (BaseDialog.OnClickListener<? extends ListDialog>) null);
         listDialog.setMiddleButton(R.string.cancel, null);
         listDialog.setTitle(R.string.report_lyric_error);
-        listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.2
+        listDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.2
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
                 ReportTask.ReportType enumC2096a = ReportTask.ReportType.REPORT_NO_CONTENT_STATE;
                 if (i == 2) {
                     enumC2096a = ReportTask.ReportType.REPORT_LOW_QUALITY_STATE;
@@ -808,7 +808,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                     enumC2096a = ReportTask.ReportType.REPORT_NO_MATCH_STATE;
                 }
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REPORT_LYRIC_PICTURE, ReportTask.ReportReason.REPORT_TYPE_LYRIC, enumC2096a, mediaItem));
-                PopupsUtils.m6760a((int) R.string.thank_you_for_join);
+                PopupsUtils.updateContent((int) R.string.thank_you_for_join);
                 listDialog.dismiss();
             }
         });
@@ -819,10 +819,10 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
         final ListDialog listDialog = new ListDialog(getActivity(), new ActionItem[]{new ActionItem(0, 0, (int) R.string.download_error), new ActionItem(1, 0, (int) R.string.not_matched), new ActionItem(2, 0, (int) R.string.low_quality)}, (BaseDialog.OnClickListener<? extends ListDialog>) null, (BaseDialog.OnClickListener<? extends ListDialog>) null);
         listDialog.setMiddleButton(R.string.cancel, null);
         listDialog.setTitle(R.string.report_picture_error);
-        listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.3
+        listDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.PortraitPlayerFragment.3
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
                 ReportTask.ReportType enumC2096a = ReportTask.ReportType.REPORT_NO_CONTENT_STATE;
                 if (i == 1) {
                     enumC2096a = ReportTask.ReportType.REPORT_NO_MATCH_STATE;
@@ -830,7 +830,7 @@ public class PortraitPlayerFragment extends BasePlayerFragment implements Player
                     enumC2096a = ReportTask.ReportType.REPORT_LOW_QUALITY_STATE;
                 }
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.REPORT_LYRIC_PICTURE, ReportTask.ReportReason.REPORT_TYPE_LYRIC, enumC2096a, mediaItem));
-                PopupsUtils.m6760a((int) R.string.thank_you_for_join);
+                PopupsUtils.updateContent((int) R.string.thank_you_for_join);
                 listDialog.dismiss();
             }
         });

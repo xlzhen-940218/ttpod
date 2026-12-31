@@ -173,8 +173,8 @@ public class EntryActivity extends BaseActivity {
 
     /* renamed from: com.sds.android.ttpod.EntryActivity$2 */
     /* loaded from: classes.dex */
-    class RunnableC06142 implements Runnable {
-        RunnableC06142() {
+    class ActionRunnable8 implements Runnable {
+        ActionRunnable8() {
         }
 
         @Override // java.lang.Runnable

@@ -12,24 +12,24 @@ import java.util.List;
 public abstract class FindSongBaseAdapter extends BaseAdapter {
 
     /* renamed from: a */
-    private LayoutInflater f3220a;
+    private LayoutInflater layoutInflater;
 
     /* renamed from: b */
-    private List<RecommendData> f3221b = new ArrayList();
+    private List<RecommendData> recommendDataList = new ArrayList();
 
     public FindSongBaseAdapter(Context context, List<? extends RecommendData> list) {
-        this.f3221b.addAll(list);
-        this.f3220a = LayoutInflater.from(context);
+        this.recommendDataList.addAll(list);
+        this.layoutInflater = LayoutInflater.from(context);
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        return this.f3221b.size();
+        return this.recommendDataList.size();
     }
 
     @Override // android.widget.Adapter
     public Object getItem(int i) {
-        return this.f3221b.get(i);
+        return this.recommendDataList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -38,7 +38,7 @@ public abstract class FindSongBaseAdapter extends BaseAdapter {
     }
 
     /* renamed from: a */
-    public LayoutInflater m7605a() {
-        return this.f3220a;
+    public LayoutInflater getLayoutInflater() {
+        return this.layoutInflater;
     }
 }

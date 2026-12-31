@@ -8,23 +8,23 @@ import java.util.List;
 /* compiled from: TabPagerAdapter.java */
 /* renamed from: com.sds.android.ttpod.cmmusic.a.e */
 /* loaded from: classes.dex */
-public class C1025e extends FragmentStatePagerAdapter {
+public class TabPagerAdapter extends FragmentStatePagerAdapter {
 
     /* renamed from: a */
-    private List<Fragment> f3476a;
+    private List<Fragment> fragmentList;
 
-    public C1025e(FragmentManager fragmentManager, List<Fragment> list) {
+    public TabPagerAdapter(FragmentManager fragmentManager, List<Fragment> list) {
         super(fragmentManager);
-        this.f3476a = list;
+        this.fragmentList = list;
     }
 
     @Override // androidx.fragment.app.FragmentStatePagerAdapter
     public Fragment getItem(int i) {
-        return this.f3476a.get(i);
+        return this.fragmentList.get(i);
     }
 
     @Override // android.support.v4.view.PagerAdapter
     public int getCount() {
-        return this.f3476a.size();
+        return this.fragmentList.size();
     }
 }

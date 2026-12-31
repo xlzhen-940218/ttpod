@@ -15,28 +15,28 @@ import com.sds.android.cloudapi.ttpod.data.VIPPolicy;
 public class WheelScroller {
 
     /* renamed from: a */
-    private InterfaceC2298a f8435a;
+    private ActionCallback actionCallback;
 
     /* renamed from: b */
-    private Context f8436b;
+    private Context context;
 
     /* renamed from: c */
-    private GestureDetector f8437c;
+    private GestureDetector gestureDetector;
 
     /* renamed from: d */
-    private Scroller f8438d;
+    private Scroller scroller;
 
     /* renamed from: e */
-    private int f8439e;
+    private int stateValue;
 
     /* renamed from: f */
-    private float f8440f;
+    private float ratio;
 
     /* renamed from: g */
-    private boolean f8441g;
+    private boolean isEnabled;
 
     /* renamed from: h */
-    private GestureDetector.SimpleOnGestureListener f8442h = new GestureDetector.SimpleOnGestureListener() { // from class: com.sds.android.ttpod.widget.wheelview.f.1
+    private GestureDetector.SimpleOnGestureListener simpleOnGestureListener = new GestureDetector.SimpleOnGestureListener() { // from class: com.sds.android.ttpod.widget.wheelview.f.1
         @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
         public boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
             return true;
@@ -44,34 +44,34 @@ public class WheelScroller {
 
         @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
         public boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-            WheelScroller.this.f8439e = 0;
-            WheelScroller.this.f8438d.fling(0, WheelScroller.this.f8439e, 0, (int) (-f2), 0, 0, -2147483647, VIPPolicy.Entry.MAX_LIMIT);
-            WheelScroller.this.m1151a(0);
+            WheelScroller.this.stateValue = 0;
+            WheelScroller.this.scroller.fling(0, WheelScroller.this.stateValue, 0, (int) (-f2), 0, 0, -2147483647, VIPPolicy.Entry.MAX_LIMIT);
+            WheelScroller.this.updateContent2(0);
             return true;
         }
     };
 
     /* renamed from: i */
-    private Handler f8443i = new Handler() { // from class: com.sds.android.ttpod.widget.wheelview.f.2
+    private Handler handler = new Handler() { // from class: com.sds.android.ttpod.widget.wheelview.f.2
         @Override // android.os.Handler
         public void handleMessage(Message message) {
-            WheelScroller.this.f8438d.computeScrollOffset();
-            int currY = WheelScroller.this.f8438d.getCurrY();
-            int i = WheelScroller.this.f8439e - currY;
-            WheelScroller.this.f8439e = currY;
+            WheelScroller.this.scroller.computeScrollOffset();
+            int currY = WheelScroller.this.scroller.getCurrY();
+            int i = WheelScroller.this.stateValue - currY;
+            WheelScroller.this.stateValue = currY;
             if (i != 0) {
-                WheelScroller.this.f8435a.mo1135a(i);
+                WheelScroller.this.actionCallback.updateContent8(i);
             }
-            if (Math.abs(currY - WheelScroller.this.f8438d.getFinalY()) < 1) {
-                WheelScroller.this.f8438d.getFinalY();
-                WheelScroller.this.f8438d.forceFinished(true);
+            if (Math.abs(currY - WheelScroller.this.scroller.getFinalY()) < 1) {
+                WheelScroller.this.scroller.getFinalY();
+                WheelScroller.this.scroller.forceFinished(true);
             }
-            if (!WheelScroller.this.f8438d.isFinished()) {
-                WheelScroller.this.f8443i.sendEmptyMessage(message.what);
+            if (!WheelScroller.this.scroller.isFinished()) {
+                WheelScroller.this.handler.sendEmptyMessage(message.what);
             } else if (message.what == 0) {
-                WheelScroller.this.m1140d();
+                WheelScroller.this.performAction2();
             } else {
-                WheelScroller.this.m1145b();
+                WheelScroller.this.performAction4();
             }
         }
     };
@@ -79,105 +79,105 @@ public class WheelScroller {
     /* compiled from: WheelScroller.java */
     /* renamed from: com.sds.android.ttpod.widget.wheelview.f$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2298a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo1136a();
+        void performAction9();
 
         /* renamed from: a */
-        void mo1135a(int i);
+        void updateContent8(int i);
 
         /* renamed from: b */
-        void mo1134b();
+        void performAction8();
 
         /* renamed from: c */
-        void mo1133c();
+        void performAction7();
     }
 
-    public WheelScroller(Context context, InterfaceC2298a interfaceC2298a) {
-        this.f8435a = interfaceC2298a;
-        this.f8436b = context;
-        this.f8437c = new GestureDetector(this.f8436b, this.f8442h);
-        this.f8437c.setIsLongpressEnabled(false);
-        this.f8438d = new Scroller(this.f8436b);
-    }
-
-    /* renamed from: a */
-    public void m1148a(Interpolator interpolator) {
-        this.f8438d.forceFinished(true);
-        this.f8438d = new Scroller(this.f8436b, interpolator);
+    public WheelScroller(Context context, ActionCallback interfaceC2298a) {
+        this.actionCallback = interfaceC2298a;
+        this.context = context;
+        this.gestureDetector = new GestureDetector(this.context, this.simpleOnGestureListener);
+        this.gestureDetector.setIsLongpressEnabled(false);
+        this.scroller = new Scroller(this.context);
     }
 
     /* renamed from: a */
-    public void m1150a(int i, int i2) {
-        this.f8438d.forceFinished(true);
-        this.f8439e = 0;
-        this.f8438d.startScroll(0, 0, 0, i, i2 != 0 ? i2 : 400);
-        m1151a(0);
-        m1138e();
+    public void handleInterpolator(Interpolator interpolator) {
+        this.scroller.forceFinished(true);
+        this.scroller = new Scroller(this.context, interpolator);
     }
 
     /* renamed from: a */
-    public void m1152a() {
-        this.f8438d.forceFinished(true);
+    public void updateContent(int i, int i2) {
+        this.scroller.forceFinished(true);
+        this.stateValue = 0;
+        this.scroller.startScroll(0, 0, 0, i, i2 != 0 ? i2 : 400);
+        updateContent2(0);
+        performAction();
     }
 
     /* renamed from: a */
-    public boolean m1149a(MotionEvent motionEvent) {
+    public void performAction5() {
+        this.scroller.forceFinished(true);
+    }
+
+    /* renamed from: a */
+    public boolean checkCondition(MotionEvent motionEvent) {
         switch (motionEvent.getAction()) {
             case 0:
-                this.f8440f = motionEvent.getY();
-                this.f8438d.forceFinished(true);
-                m1142c();
+                this.ratio = motionEvent.getY();
+                this.scroller.forceFinished(true);
+                performAction3();
                 break;
             case 2:
-                int y = (int) (motionEvent.getY() - this.f8440f);
+                int y = (int) (motionEvent.getY() - this.ratio);
                 if (y != 0) {
-                    m1138e();
-                    this.f8435a.mo1135a(y);
-                    this.f8440f = motionEvent.getY();
+                    performAction();
+                    this.actionCallback.updateContent8(y);
+                    this.ratio = motionEvent.getY();
                     break;
                 }
                 break;
         }
-        if (!this.f8437c.onTouchEvent(motionEvent) && motionEvent.getAction() == 1) {
-            m1140d();
+        if (!this.gestureDetector.onTouchEvent(motionEvent) && motionEvent.getAction() == 1) {
+            performAction2();
         }
         return true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1151a(int i) {
-        m1142c();
-        this.f8443i.sendEmptyMessage(i);
+    public void updateContent2(int i) {
+        performAction3();
+        this.handler.sendEmptyMessage(i);
     }
 
     /* renamed from: c */
-    private void m1142c() {
-        this.f8443i.removeMessages(0);
-        this.f8443i.removeMessages(1);
+    private void performAction3() {
+        this.handler.removeMessages(0);
+        this.handler.removeMessages(1);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public void m1140d() {
-        this.f8435a.mo1133c();
-        m1151a(1);
+    public void performAction2() {
+        this.actionCallback.performAction7();
+        updateContent2(1);
     }
 
     /* renamed from: e */
-    private void m1138e() {
-        if (!this.f8441g) {
-            this.f8441g = true;
-            this.f8435a.mo1136a();
+    private void performAction() {
+        if (!this.isEnabled) {
+            this.isEnabled = true;
+            this.actionCallback.performAction9();
         }
     }
 
     /* renamed from: b */
-    void m1145b() {
-        if (this.f8441g) {
-            this.f8435a.mo1134b();
-            this.f8441g = false;
+    void performAction4() {
+        if (this.isEnabled) {
+            this.actionCallback.performAction8();
+            this.isEnabled = false;
         }
     }
 }

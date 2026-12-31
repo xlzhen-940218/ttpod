@@ -27,72 +27,72 @@ import com.sds.android.ttpod.media.text.TTTextUtils;
 public class MediaInfoEditDialog extends ScrollableDialog {
 
     /* renamed from: a */
-    private View f3950a;
+    private View view3;
 
     /* renamed from: b */
-    private EditText f3951b;
+    private EditText editText;
 
     /* renamed from: c */
-    private EditText f3952c;
+    private EditText editText2;
 
     /* renamed from: d */
-    private EditText f3953d;
+    private EditText editText3;
 
     /* renamed from: e */
-    private EditText f3954e;
+    private EditText editText4;
 
     /* renamed from: f */
-    private EditText f3955f;
+    private EditText editText5;
 
     /* renamed from: g */
-    private EditText f3956g;
+    private EditText editText6;
 
     /* renamed from: h */
-    private EditText f3957h;
+    private EditText editText7;
 
     public MediaInfoEditDialog(Context context, final MediaItem mediaItem, DialogInterface.OnDismissListener onDismissListener) {
         super(context);
-        m6831a(mediaItem);
+        setupClickListeners(mediaItem);
         setTitle(R.string.media_info);
         setOKCancelButton(R.string.save, new OnClickListener<MediaInfoEditDialog>() { // from class: com.sds.android.ttpod.component.d.a.g.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MediaInfoEditDialog mediaInfoEditDialog) {
 
-                MediaInfoEditDialog.this.m6827c(mediaItem);
+                MediaInfoEditDialog.this.executeUpdateMediaItem(mediaItem);
             }
         }, R.string.cancel, (OnClickListener) null);
         setOnDismissListener(onDismissListener);
     }
 
     /* renamed from: a */
-    private void m6831a(final MediaItem mediaItem) {
-        this.f3951b = m6834a(this.f3950a, R.id.title, R.string.media_info_label_title, R.string.media_info_hint_title, mediaItem.getTitle());
-        this.f3952c = m6834a(this.f3950a, R.id.artist, R.string.media_info_label_artist, R.string.media_info_hint_artst, TTTextUtils.validateString(getContext(), mediaItem.getArtist()));
-        this.f3953d = m6834a(this.f3950a, R.id.album, R.string.media_info_label_album, R.string.media_info_hint_album, TTTextUtils.validateString(getContext(), mediaItem.getAlbum()));
-        this.f3954e = m6834a(this.f3950a, R.id.genre, R.string.media_info_label_genre, R.string.med_info_hint_genre, TTTextUtils.validateString(getContext(), mediaItem.getGenre()));
-        this.f3955f = m6834a(this.f3950a, R.id.track, R.string.media_info_label_track, R.string.media_info_hint_track, String.valueOf(mediaItem.getTrack()));
-        this.f3956g = m6834a(this.f3950a, R.id.year, R.string.media_info_label_year, R.string.media_info_hint_year, String.valueOf(mediaItem.getYear()));
-        this.f3957h = m6834a(this.f3950a, R.id.comment, R.string.media_info_label_comment, R.string.media_info_hint_comment, mediaItem.getComment());
-        this.f3955f.setInputType(2);
-        this.f3956g.setInputType(2);
-        this.f3956g.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4)});
-        this.f3950a.findViewById(R.id.genre_spinner).setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.g.2
+    private void setupClickListeners(final MediaItem mediaItem) {
+        this.editText = bindViews(this.view3, R.id.title, R.string.media_info_label_title, R.string.media_info_hint_title, mediaItem.getTitle());
+        this.editText2 = bindViews(this.view3, R.id.artist, R.string.media_info_label_artist, R.string.media_info_hint_artst, TTTextUtils.validateString(getContext(), mediaItem.getArtist()));
+        this.editText3 = bindViews(this.view3, R.id.album, R.string.media_info_label_album, R.string.media_info_hint_album, TTTextUtils.validateString(getContext(), mediaItem.getAlbum()));
+        this.editText4 = bindViews(this.view3, R.id.genre, R.string.media_info_label_genre, R.string.med_info_hint_genre, TTTextUtils.validateString(getContext(), mediaItem.getGenre()));
+        this.editText5 = bindViews(this.view3, R.id.track, R.string.media_info_label_track, R.string.media_info_hint_track, String.valueOf(mediaItem.getTrack()));
+        this.editText6 = bindViews(this.view3, R.id.year, R.string.media_info_label_year, R.string.media_info_hint_year, String.valueOf(mediaItem.getYear()));
+        this.editText7 = bindViews(this.view3, R.id.comment, R.string.media_info_label_comment, R.string.media_info_hint_comment, mediaItem.getComment());
+        this.editText5.setInputType(2);
+        this.editText6.setInputType(2);
+        this.editText6.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4)});
+        this.view3.findViewById(R.id.genre_spinner).setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.g.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                MediaInfoEditDialog.this.m6828b(mediaItem);
+                MediaInfoEditDialog.this.handleMediaItem(mediaItem);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m6828b(MediaItem mediaItem) {
+    public void handleMediaItem(MediaItem mediaItem) {
         int i = 0;
         CheckableActionItem[] checkableActionItemArr = {new CheckableActionItem(0, R.string.media_info_genre_pop), new CheckableActionItem(1, R.string.media_info_genre_rock), new CheckableActionItem(2, R.string.media_info_genre_metal), new CheckableActionItem(3, R.string.media_info_genre_dance), new CheckableActionItem(4, R.string.media_info_genre_country), new CheckableActionItem(5, R.string.media_info_genre_jazz), new CheckableActionItem(6, R.string.media_info_genre_electronic), new CheckableActionItem(7, R.string.media_info_genre_classical), new CheckableActionItem(8, R.string.media_info_genre_bluce), new CheckableActionItem(9, R.string.media_info_genre_opera), new CheckableActionItem(10, R.string.media_info_genre_voice)};
         SingleChoiceListDialog singleChoiceListDialog = new SingleChoiceListDialog(getContext(), checkableActionItemArr, (OnClickListener<SingleChoiceListDialog>) null, (OnClickListener<SingleChoiceListDialog>) null);
         int i2 = -1;
-        String obj = this.f3954e.getText().toString();
+        String obj = this.editText4.getText().toString();
         if (!TextUtils.isEmpty(obj)) {
             int length = checkableActionItemArr.length;
             while (true) {
@@ -100,21 +100,21 @@ public class MediaInfoEditDialog extends ScrollableDialog {
                     break;
                 }
                 CheckableActionItem checkableActionItem = checkableActionItemArr[i];
-                if (!obj.equals(checkableActionItem.m7006d())) {
+                if (!obj.equals(checkableActionItem.getNameValue())) {
                     i++;
                 } else {
-                    i2 = checkableActionItem.m7005e();
+                    i2 = checkableActionItem.getStateValue();
                     break;
                 }
             }
         }
         singleChoiceListDialog.setTitle(R.string.local_music_genre);
-        singleChoiceListDialog.m6778c(i2);
-        singleChoiceListDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.component.d.a.g.3
+        singleChoiceListDialog.updateContent(i2);
+        singleChoiceListDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.component.d.a.g.3
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i3) {
-                MediaInfoEditDialog.this.f3954e.setText(actionItem.m7006d());
+            public void savePreferenceValue5(ActionItem actionItem, int i3) {
+                MediaInfoEditDialog.this.editText4.setText(actionItem.getNameValue());
             }
         });
         singleChoiceListDialog.show();
@@ -122,25 +122,25 @@ public class MediaInfoEditDialog extends ScrollableDialog {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m6827c(MediaItem mediaItem) {
+    public void executeUpdateMediaItem(MediaItem mediaItem) {
         String getEffectCacheFilePath = AudioEffectUtils.getEffectCacheFilePath(mediaItem);
-        mediaItem.setTitle(this.f3951b.getText().toString());
-        mediaItem.setArtist(m6826c(this.f3952c.getText().toString()));
-        mediaItem.setAlbum(m6826c(this.f3953d.getText().toString()));
-        mediaItem.setGenre(m6826c(this.f3954e.getText().toString()));
-        mediaItem.setComment(this.f3957h.getText().toString());
+        mediaItem.setTitle(this.editText.getText().toString());
+        mediaItem.setArtist(buildText2(this.editText2.getText().toString()));
+        mediaItem.setAlbum(buildText2(this.editText3.getText().toString()));
+        mediaItem.setGenre(buildText2(this.editText4.getText().toString()));
+        mediaItem.setComment(this.editText7.getText().toString());
         try {
-            mediaItem.setTrack(Integer.valueOf(Integer.parseInt(this.f3955f.getText().toString())));
+            mediaItem.setTrack(Integer.valueOf(Integer.parseInt(this.editText5.getText().toString())));
         } catch (Exception e) {
             e.printStackTrace();
         }
         try {
-            mediaItem.setYear(Integer.valueOf(Integer.parseInt(this.f3956g.getText().toString())));
+            mediaItem.setYear(Integer.valueOf(Integer.parseInt(this.editText6.getText().toString())));
         } catch (Exception e2) {
             e2.printStackTrace();
         }
         FileUtils.renameFile(getEffectCacheFilePath, AudioEffectUtils.getEffectCacheFilePath(mediaItem));
-        m6825d(mediaItem);
+        executeSaveEffect(mediaItem);
         CommandCenter.getInstance().execute(new Command(CommandID.UPDATE_MEDIA_ITEM, mediaItem));
     }
 
@@ -150,7 +150,7 @@ public class MediaInfoEditDialog extends ScrollableDialog {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private void m6825d(MediaItem mediaItem) {
+    private void executeSaveEffect(MediaItem mediaItem) {
         AudioEffectCache audioEffectCache;
         String m8403i = FileUtils.readStringFromFile(AudioEffectUtils.getEffectCacheFilePath(mediaItem));
         try {
@@ -174,13 +174,13 @@ public class MediaInfoEditDialog extends ScrollableDialog {
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.ScrollableDialog
     /* renamed from: b */
-    protected View mo6793b(Context context) {
-        this.f3950a = View.inflate(context, R.layout.dialog_media_info_edit, null);
-        return this.f3950a;
+    protected View getViewValue(Context context) {
+        this.view3 = View.inflate(context, R.layout.dialog_media_info_edit, null);
+        return this.view3;
     }
 
     /* renamed from: a */
-    private EditText m6834a(View view, int i, int i2, int i3, CharSequence charSequence) {
+    private EditText bindViews(View view, int i, int i2, int i3, CharSequence charSequence) {
         View findViewById = view.findViewById(i);
         ((TextView) findViewById.findViewById(R.id.label)).setText(i2);
         EditText editText = (EditText) findViewById.findViewById(R.id.content);
@@ -197,7 +197,7 @@ public class MediaInfoEditDialog extends ScrollableDialog {
     }
 
     /* renamed from: c */
-    private String m6826c(String str) {
+    private String buildText2(String str) {
         if (getContext().getString(R.string.media_unknown).equals(str)) {
             return "<unknown>";
         }

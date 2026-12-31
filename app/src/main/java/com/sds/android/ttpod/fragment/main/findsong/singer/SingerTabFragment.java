@@ -72,7 +72,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
 
     protected abstract SingerHeader initHeaderSingerView();
 
-    protected abstract List<TabPagerAdapter.C1004a> onBuildTabBinders();
+    protected abstract List<TabPagerAdapter.ItemHolder2> onBuildTabBinders();
 
     protected abstract void onItemClick(int i, AdapterView<?> adapterView, View view, int i2, long j);
 
@@ -92,7 +92,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
             this.mStateView = (StateView) this.mRootView.findViewById(R.id.empty);
             this.mHeaderView = layoutInflater.inflate(R.layout.singer_header, (ViewGroup) null);
             this.mSingerHeader = initHeaderSingerView();
-            ((ViewGroup) this.mHeaderView.findViewById(R.id.header_layout)).addView(this.mSingerHeader.m5470b());
+            ((ViewGroup) this.mHeaderView.findViewById(R.id.header_layout)).addView(this.mSingerHeader.getViewValue());
             this.mListView = (ActionExpandableListView) this.mRootView.findViewById(R.id.action_expandable_list_view);
             this.mSlidingTabHost = (SimpleSlidingTabHost) this.mHeaderView.findViewById(R.id.slidingtabhost);
             initSlidingTabHost(this.mSlidingTabHost);
@@ -106,7 +106,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
                 @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
                 public void onGlobalLayout() {
                     ((ViewGroup.MarginLayoutParams) SingerTabFragment.this.mStateView.getLayoutParams()).setMargins(0, SingerTabFragment.this.mHeaderView.getHeight(), 0, 0);
-                    SingerTabFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    SingerTabFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     SingerTabFragment.this.mHeaderView.getViewTreeObserver().removeGlobalOnLayoutListener(this);
                 }
             });
@@ -117,7 +117,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     /* JADX INFO: Access modifiers changed from: protected */
     public void requestSingerImage() {
         if (this.mSingerHeader != null) {
-            this.mSingerHeader.m5472a();
+            this.mSingerHeader.performAction();
         }
     }
 
@@ -125,7 +125,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         simpleSlidingTabHost.setTabLayoutAverageSpace(true);
         LogUtils.debug(TAG, "initSlidingTabHost slidingTabHost=" + simpleSlidingTabHost + ",mOnPageChangeListener=" + this.mOnPageChangeListener);
         simpleSlidingTabHost.setOnPageChangeListener(this.mOnPageChangeListener);
-        List<TabPagerAdapter.C1004a> onBuildTabBinders = onBuildTabBinders();
+        List<TabPagerAdapter.ItemHolder2> onBuildTabBinders = onBuildTabBinders();
         simpleSlidingTabHost.setPagerAdapter(new TabPagerAdapter(onBuildTabBinders));
         this.mTabCount = onBuildTabBinders.size();
     }
@@ -137,7 +137,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         initPagerArray();
         this.mAdapter = getAdapter(this.mTab);
         if (this.mTab == 0) {
-            this.mListView.mo1261a(this.mAdapter, R.id.menu_view, R.id.expandable);
+            this.mListView.bindViews(this.mAdapter, R.id.menu_view, R.id.expandable);
         } else {
             this.mListView.setAdapter((ListAdapter) this.mAdapter);
         }
@@ -158,7 +158,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
             this.mStateView.onThemeLoaded();
         }
         if (this.mSingerHeader != null) {
-            this.mSingerHeader.m5468d();
+            this.mSingerHeader.applyThemeStyle();
         }
         ThemeManager.applyTheme(this.mFooterView, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         ThemeManager.applyTheme(this.mFooterView, ThemeElement.SUB_BAR_TEXT);
@@ -208,13 +208,13 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     }
 
     public void setCurrentItem(int i) {
-        this.mSlidingTabHost.mo1478a(i);
+        this.mSlidingTabHost.updateContent12(i);
     }
 
     protected void onPageSelected(int i) {
         this.mAdapter = getAdapter(i);
         if (this.mTab == 0) {
-            this.mListView.mo1261a(this.mAdapter, R.id.menu_view, R.id.expandable);
+            this.mListView.bindViews(this.mAdapter, R.id.menu_view, R.id.expandable);
         } else {
             this.mListView.setAdapter((ListAdapter) this.mAdapter);
         }
@@ -224,7 +224,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
                 requestData(pager.getCurrentPage());
                 this.mListView.removeFooterView(this.mFooterView);
                 this.mStateView.setVisibility(View.VISIBLE);
-                this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                this.mStateView.setState(StateView.ResultStatus.LOADING);
             } else {
                 this.mListView.removeFooterView(this.mFooterView);
                 if (this.mLoadingStateArray.get(i)) {
@@ -346,7 +346,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     public void showLastPageFooterText() {
         LogUtils.debug(TAG, "showLastPageFooterText");
         if (this.mFooterView != null) {
-            this.mFooterView.m1875a(getString(R.string.count_of_media, Integer.valueOf(this.mAdapter.getCount())));
+            this.mFooterView.updateContent(getString(R.string.count_of_media, Integer.valueOf(this.mAdapter.getCount())));
             this.mFooterView.setOnClickListener(null);
         }
     }
@@ -354,7 +354,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     protected void showNotFirstPageError() {
         LogUtils.debug(TAG, "showNotFirstPageError");
         if (this.mFooterView != null) {
-            this.mFooterView.m1874b();
+            this.mFooterView.performAction3();
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment.5
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
@@ -375,7 +375,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
                 showFooterLoading();
             } else {
                 this.mStateView.setVisibility(View.VISIBLE);
-                this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                this.mStateView.setState(StateView.ResultStatus.LOADING);
             }
             getPager(this.mTab).setCurrentPage(i);
             onRequestData(this.mTab, i);
@@ -384,7 +384,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
 
     private void showFooterLoading() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1877a();
+            this.mFooterView.performAction4();
         }
     }
 
@@ -393,9 +393,9 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
         if (isViewAccessAble()) {
             LogUtils.debug(TAG, "updateStateView tab=" + i + ",resultCode=" + i2 + ",data=" + (arrayList == null ? 0 : arrayList.size()) + ",totalPage=" + i3);
             this.mLoadingStateArray.put(i, false);
-            StateView.EnumC2248b state = getState(i2, arrayList);
+            StateView.ResultStatus state = getState(i2, arrayList);
             Pager pager = getPager(i);
-            if (state == StateView.EnumC2248b.SUCCESS && i3 >= 1) {
+            if (state == StateView.ResultStatus.SUCCESS && i3 >= 1) {
                 pager.setTotalPages(i3);
             }
             if (this.mTab == i) {
@@ -403,7 +403,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
                 if (pager.getCurrentPage() > 1) {
                     switch (state) {
                         case SUCCESS:
-                            this.mFooterView.m1873c();
+                            this.mFooterView.performAction2();
                             this.mListView.removeFooterView(this.mFooterView);
                             if (pager.getCurrentPage() == pager.getLastPage()) {
                                 this.mListView.addFooterView(this.mFooterView);
@@ -443,11 +443,11 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public StateView.EnumC2248b getState(int i, ArrayList arrayList) {
+    public StateView.ResultStatus getState(int i, ArrayList arrayList) {
         if (i != 1) {
-            return StateView.EnumC2248b.FAILED;
+            return StateView.ResultStatus.FAILED;
         }
-        return ListUtils.isEmpty(arrayList) ? StateView.EnumC2248b.NO_DATA : StateView.EnumC2248b.SUCCESS;
+        return ListUtils.isEmpty(arrayList) ? StateView.ResultStatus.NO_DATA : StateView.ResultStatus.SUCCESS;
     }
 
     public void setTabText(int i, String str) {
@@ -455,7 +455,7 @@ public abstract class SingerTabFragment extends SlidingClosableFragment implemen
     }
 
     private void setTabText(SimpleSlidingTabHost simpleSlidingTabHost, int i, String str) {
-        simpleSlidingTabHost.m1475a(i, str);
+        simpleSlidingTabHost.updateContent9(i, str);
     }
 
     public void setGroupID(String str) {

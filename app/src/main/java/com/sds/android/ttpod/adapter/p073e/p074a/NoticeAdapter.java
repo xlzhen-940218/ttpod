@@ -28,19 +28,19 @@ import java.util.List;
 public class NoticeAdapter extends BaseListAdapter<Notice> {
 
     /* renamed from: a */
-    private SubPostDetailFragment.InterfaceC0795a f3267a;
+    private SubPostDetailFragment.ActionCallback30 interfaceC0795a2;
 
     /* renamed from: e */
-    private WrapUserPostListFragment.InterfaceC1704a f3268e;
+    private WrapUserPostListFragment.ActionCallback43 interfaceC1704a2;
 
     /* renamed from: a */
-    public void m7545a(SubPostDetailFragment.InterfaceC0795a interfaceC0795a) {
-        this.f3267a = interfaceC0795a;
+    public void setInterfaceC0795a2(SubPostDetailFragment.ActionCallback30 interfaceC0795a) {
+        this.interfaceC0795a2 = interfaceC0795a;
     }
 
     /* renamed from: a */
-    public void m7543a(WrapUserPostListFragment.InterfaceC1704a interfaceC1704a) {
-        this.f3268e = interfaceC1704a;
+    public void setInterfaceC1704a2(WrapUserPostListFragment.ActionCallback43 interfaceC1704a) {
+        this.interfaceC1704a2 = interfaceC1704a;
     }
 
     public NoticeAdapter(Context context, List<Notice> list) {
@@ -51,7 +51,7 @@ public class NoticeAdapter extends BaseListAdapter<Notice> {
     /* renamed from: a */
     protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
         View inflate = layoutInflater.inflate(R.layout.musiccircle_notice_repost_item, (ViewGroup) null, false);
-        inflate.setTag(new C0977a(inflate));
+        inflate.setTag(new ViewHolder3(inflate));
         return inflate;
     }
 
@@ -61,23 +61,23 @@ public class NoticeAdapter extends BaseListAdapter<Notice> {
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void buildDataUI(View view, Notice notice, int i) {
         String songListName;
-        C0977a c0977a = (C0977a) view.getTag();
-        c0977a.f3274c.setVisibility(notice.getReadStatus() ? View.GONE : View.VISIBLE);
-        c0977a.f3275d.setText(TimeUtils.formatRelativeTime(getContext(), notice.getTimeStamp()));
+        ViewHolder3 c0977a = (ViewHolder3) view.getTag();
+        c0977a.ivFlag.setVisibility(notice.getReadStatus() ? View.GONE : View.VISIBLE);
+        c0977a.tvTime2.setText(TimeUtils.formatRelativeTime(getContext(), notice.getTimeStamp()));
         Post post = notice.getPost();
         if (post != null) {
             final LabeledTTPodUser user = post.getUser();
-            ImageCacheUtils.displayImage(c0977a.f3273b, user.getAvatarUrl(), c0977a.f3273b.getWidth(), c0977a.f3273b.getHeight(), (int) R.drawable.img_avatar_default);
-            c0977a.f3276e.setCompoundDrawablesWithIntrinsicBounds(user.isVerified() ? R.drawable.img_user_v : 0, 0, 0, 0);
-            c0977a.f3276e.setText(user.getNickName());
+            ImageCacheUtils.displayImage(c0977a.imageAvatar3, user.getAvatarUrl(), c0977a.imageAvatar3.getWidth(), c0977a.imageAvatar3.getHeight(), (int) R.drawable.img_avatar_default);
+            c0977a.tvUserName2.setCompoundDrawablesWithIntrinsicBounds(user.isVerified() ? R.drawable.img_user_v : 0, 0, 0, 0);
+            c0977a.tvUserName2.setText(user.getNickName());
             View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.e.a.c.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
-                    NoticeAdapter.this.f3268e.mo5428a(user);
+                    NoticeAdapter.this.interfaceC1704a2.openTargetFragment2(user);
                 }
             };
-            c0977a.f3276e.setOnClickListener(onClickListener);
-            c0977a.f3273b.setOnClickListener(onClickListener);
+            c0977a.tvUserName2.setOnClickListener(onClickListener);
+            c0977a.imageAvatar3.setOnClickListener(onClickListener);
         }
         String str = "";
         Post getOriginPost = PostUtils.getOriginPost(notice.getOriginPost());
@@ -92,43 +92,43 @@ public class NoticeAdapter extends BaseListAdapter<Notice> {
             spannableString.setSpan(new MessageClickableSpan(notice, getOriginPost, new LookNoticeListener() { // from class: com.sds.android.ttpod.adapter.e.a.c.2
                 @Override // com.sds.android.ttpod.activities.musiccircle.message.LookNoticeListener
                 /* renamed from: a */
-                public void mo7541a(Notice notice2, Post post2) {
-                    NoticeAdapter.this.f3267a.mo7918a(post2);
+                public void handleNotice(Notice notice2, Post post2) {
+                    NoticeAdapter.this.interfaceC0795a2.openTargetFragment4(post2);
                 }
             }), length, songListName.length() + length, 33);
             str = spannableString.toString();
         }
-        c0977a.f3277f.setText(str);
-        c0977a.f3277f.setMovementMethod(TextViewFixTouchConsume.C2250a.m1445a());
+        c0977a.tvTweet2.setText(str);
+        c0977a.tvTweet2.setMovementMethod(TextViewFixTouchConsume.CustomLinkMovementMethod.getCustomLinkMovementMethod());
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: NoticeAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.e.a.c$a */
     /* loaded from: classes.dex */
-    public class C0977a {
+    public class ViewHolder3 {
 
         /* renamed from: b */
-        private ImageView f3273b;
+        private ImageView imageAvatar3;
 
         /* renamed from: c */
-        private View f3274c;
+        private View ivFlag;
 
         /* renamed from: d */
-        private TextView f3275d;
+        private TextView tvTime2;
 
         /* renamed from: e */
-        private TextView f3276e;
+        private TextView tvUserName2;
 
         /* renamed from: f */
-        private TextViewFixTouchConsume f3277f;
+        private TextViewFixTouchConsume tvTweet2;
 
-        public C0977a(View view) {
-            this.f3273b = (ImageView) view.findViewById(R.id.image_avatar);
-            this.f3274c = view.findViewById(R.id.iv_flag);
-            this.f3275d = (TextView) view.findViewById(R.id.tv_time);
-            this.f3276e = (TextView) view.findViewById(R.id.tv_user_name);
-            this.f3277f = (TextViewFixTouchConsume) view.findViewById(R.id.tv_tweet);
+        public ViewHolder3(View view) {
+            this.imageAvatar3 = (ImageView) view.findViewById(R.id.image_avatar);
+            this.ivFlag = view.findViewById(R.id.iv_flag);
+            this.tvTime2 = (TextView) view.findViewById(R.id.tv_time);
+            this.tvUserName2 = (TextView) view.findViewById(R.id.tv_user_name);
+            this.tvTweet2 = (TextViewFixTouchConsume) view.findViewById(R.id.tv_tweet);
         }
     }
 }

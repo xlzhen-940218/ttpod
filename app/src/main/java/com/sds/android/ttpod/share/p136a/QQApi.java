@@ -16,23 +16,23 @@ import org.json.JSONObject;
 public class QQApi extends BaseApi {
 
     /* renamed from: a */
-    private Tencent f7323a;
+    private Tencent tencent;
 
     /* renamed from: b */
-    private Activity f7324b;
+    private Activity activity;
 
     /* renamed from: c */
-    private ShareInfo f7325c;
+    private ShareInfo shareInfo;
 
     /* renamed from: d */
-    private int f7326d;
+    private int stateValue;
 
     public QQApi(String str, Activity activity) {
         super(str);
-        this.f7326d = 0;
-        this.f7324b = activity;
+        this.stateValue = 0;
+        this.activity = activity;
         try {
-            this.f7323a = Tencent.createInstance("100240447", this.f7324b.getApplicationContext());
+            this.tencent = Tencent.createInstance("100240447", this.activity.getApplicationContext());
         } catch (Throwable th) {
             th.printStackTrace();
         }
@@ -40,27 +40,27 @@ public class QQApi extends BaseApi {
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: b */
-    public ShareResult mo2076b(ShareInfo shareInfo, ApiCallback apiCallback) {
-        this.f7325c = shareInfo;
+    public ShareResult getShareResult(ShareInfo shareInfo, ApiCallback apiCallback) {
+        this.shareInfo = shareInfo;
         return null;
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: a */
-    protected void mo2080a(final ApiCallback apiCallback, ShareResult shareResult) {
-        if (this.f7323a == null) {
-            Toast.makeText(this.f7324b, "当前系统不支持QQ分享", Toast.LENGTH_SHORT).show();
+    protected void showToastMessage(final ApiCallback apiCallback, ShareResult shareResult) {
+        if (this.tencent == null) {
+            Toast.makeText(this.activity, "当前系统不支持QQ分享", Toast.LENGTH_SHORT).show();
         } else {
-            this.f7323a.shareToQQ(this.f7324b, m2106a(this.f7325c), new BaseIUiListener() { // from class: com.sds.android.ttpod.share.a.e.1
+            this.tencent.shareToQQ(this.activity, getBundle2(this.shareInfo), new BaseIUiListener() { // from class: com.sds.android.ttpod.share.a.e.1
                 @Override // com.sds.android.ttpod.share.p137b.BaseIUiListener
                 /* renamed from: a */
                 public void complete(JSONObject jSONObject) {
-                    QQApi.this.m2105b(apiCallback, new ShareResult(1, jSONObject.toString()));
+                    QQApi.this.handleApiCallback(apiCallback, new ShareResult(1, jSONObject.toString()));
                 }
 
                 @Override // com.sds.android.ttpod.share.p137b.BaseIUiListener, com.tencent.tauth.IUiListener
                 public void onError(UiError uiError) {
-                    QQApi.this.m2105b(apiCallback, new ShareResult(0, uiError.errorMessage));
+                    QQApi.this.handleApiCallback(apiCallback, new ShareResult(0, uiError.errorMessage));
                 }
 
                 @Override // com.sds.android.ttpod.share.p137b.BaseIUiListener, com.tencent.tauth.IUiListener
@@ -77,38 +77,38 @@ public class QQApi extends BaseApi {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m2105b(final ApiCallback apiCallback, final ShareResult shareResult) {
+    public void handleApiCallback(final ApiCallback apiCallback, final ShareResult shareResult) {
         if (apiCallback != null) {
-            this.f7324b.runOnUiThread(new Runnable() { // from class: com.sds.android.ttpod.share.a.e.2
+            this.activity.runOnUiThread(new Runnable() { // from class: com.sds.android.ttpod.share.a.e.2
                 @Override // java.lang.Runnable
                 public void run() {
-                    apiCallback.mo1987a(shareResult);
+                    apiCallback.handleShareResult(shareResult);
                 }
             });
         }
     }
 
     /* renamed from: a */
-    private Bundle m2106a(ShareInfo shareInfo) {
+    private Bundle getBundle2(ShareInfo shareInfo) {
         Bundle bundle = new Bundle();
-        String string = this.f7324b.getString(R.string.ttpod);
-        bundle.putString("title", shareInfo.m1956f());
-        bundle.putString("imageUrl", shareInfo.m1960d());
+        String string = this.activity.getString(R.string.ttpod);
+        bundle.putString("title", shareInfo.getText4());
+        bundle.putString("imageUrl", shareInfo.buildText());
         bundle.putString("site", string);
-        if (shareInfo.m1942p()) {
+        if (shareInfo.isEnabled3()) {
             bundle.putInt("req_type", 1);
-            bundle.putString("summary", shareInfo.m1958e());
-            bundle.putString("targetUrl", shareInfo.m1943o());
+            bundle.putString("summary", shareInfo.getText3());
+            bundle.putString("targetUrl", shareInfo.getText9());
         } else {
-            String m1954g = shareInfo.m1954g();
-            if (!ShareContentUtil.m1934a(m1954g)) {
-                m1954g = "未知";
+            String getText5 = shareInfo.getText5();
+            if (!ShareContentUtil.checkCondition(getText5)) {
+                getText5 = "未知";
             }
             bundle.putInt("req_type", 2);
-            bundle.putString("summary", m1954g);
-            bundle.putString("targetUrl", shareInfo.m1946l());
-            bundle.putString("audio_url", shareInfo.m1947k());
-            bundle.putInt("cflag", this.f7326d);
+            bundle.putString("summary", getText5);
+            bundle.putString("targetUrl", shareInfo.getText7());
+            bundle.putString("audio_url", shareInfo.getText6());
+            bundle.putInt("cflag", this.stateValue);
             bundle.putString("appName", string);
         }
         return bundle;

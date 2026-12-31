@@ -124,7 +124,7 @@ public final class MiniLyricManager {
             if (!miniLyric.isUnlocked() && parseFile == null) {
                 setScreenOn(true);
             } else {
-                m2342a(parseFile);
+                handleLyric(parseFile);
             }
         }
     }
@@ -144,7 +144,7 @@ public final class MiniLyricManager {
     }
 
     /* renamed from: a */
-    void m2342a(Lyric lyric) {
+    void handleLyric(Lyric lyric) {
         LogUtils.debug("MiniLyricManager", "entry Start");
         miniLyric.setLyric(lyric);
         if (isScreenOn) {
@@ -186,7 +186,7 @@ public final class MiniLyricManager {
             if (z) {
                 setScreenOn(false);
             } else {
-                m2342a((Lyric) null);
+                handleLyric((Lyric) null);
             }
         }
     }

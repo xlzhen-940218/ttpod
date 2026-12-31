@@ -13,167 +13,167 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 
 /* renamed from: com.sds.android.ttpod.component.landscape.d */
 /* loaded from: classes.dex */
-public class LandscapeMediaHelper implements Scheduler.InterfaceC1275a {
+public class LandscapeMediaHelper implements Scheduler.ActionCallback11 {
 
     /* renamed from: b */
-    private boolean f4559b;
+    private boolean isEnabled9;
 
     /* renamed from: c */
-    private boolean f4560c;
+    private boolean isEnabled10;
 
     /* renamed from: d */
-    private MediaItem f4561d;
+    private MediaItem mediaItem;
 
     /* renamed from: e */
-    private boolean f4562e;
+    private boolean isEnabled11;
 
     /* renamed from: h */
-    private boolean f4565h;
+    private boolean isEnabled12;
 
     /* renamed from: i */
-    private Bitmap f4566i;
+    private Bitmap bitmap;
 
     /* renamed from: j */
-    private boolean f4567j;
+    private boolean isEnabled13;
 
     /* renamed from: k */
-    private long f4568k;
+    private long timeMs2;
 
     /* renamed from: l */
-    private LyricProvider f4569l;
+    private LyricProvider lyricProvider;
 
     /* renamed from: a */
-    private int[] f4558a = new int[64];
+    private int[] intArray = new int[64];
 
     /* renamed from: g */
-    private int f4564g = -1;
+    private int stateValue = -1;
 
     /* renamed from: f */
-    private int f4563f = 12;
+    private int stateValue2 = 12;
 
     /* compiled from: LandscapeMediaHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.d$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1265a {
+    public interface ActionCallback2 {
         /* renamed from: d */
-        void mo6148d();
+        void performAction24();
     }
 
     /* compiled from: LandscapeMediaHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.d$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1266b {
+    public interface ActionCallback3 {
         /* renamed from: a */
-        void mo6144a(String str, String str2);
+        void updateContent13(String str, String str2);
     }
 
     /* compiled from: LandscapeMediaHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.d$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC1267c {
+    public interface ActionCallback4 {
         /* renamed from: a */
-        void mo6139a(int i);
+        void updateContent12(int i);
     }
 
     /* compiled from: LandscapeMediaHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.d$d */
     /* loaded from: classes.dex */
-    public interface InterfaceC1268d {
+    public interface ActionCallback5 {
         /* renamed from: a */
-        void mo6136a(Bitmap bitmap);
+        void handleBitmap6(Bitmap bitmap);
     }
 
     /* compiled from: LandscapeMediaHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.d$e */
     /* loaded from: classes.dex */
-    public interface InterfaceC1269e {
+    public interface ActionCallback6 {
         /* renamed from: a */
-        void mo6135a(int[] iArr);
+        void handleIntArray(int[] iArr);
     }
 
     public LandscapeMediaHelper(Context context) {
-        this.f4569l = new LyricProvider(context, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LandscapeData.m6332d(), context.getResources().getDisplayMetrics()), LandscapeData.m6334b());
-        Scheduler.m6112a().m6109a(this, 10);
+        this.lyricProvider = new LyricProvider(context, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, LandscapeData.getStateValue3(), context.getResources().getDisplayMetrics()), LandscapeData.getStateValue());
+        Scheduler.getScheduler().handleInterfaceC1275a(this, 10);
     }
 
     /* renamed from: a */
-    public void m6157a(MediaItem mediaItem, int i) {
+    public void handleMediaItem(MediaItem mediaItem, int i) {
         if (mediaItem != null) {
             synchronized (this) {
-                this.f4559b = true;
-                this.f4560c = true;
-                this.f4561d = mediaItem;
-                this.f4562e = true;
-                if (this.f4564g != -1) {
-                    if (i == this.f4564g) {
-                        this.f4563f = 12;
-                    } else if (i > this.f4564g) {
-                        this.f4563f = 11;
+                this.isEnabled9 = true;
+                this.isEnabled10 = true;
+                this.mediaItem = mediaItem;
+                this.isEnabled11 = true;
+                if (this.stateValue != -1) {
+                    if (i == this.stateValue) {
+                        this.stateValue2 = 12;
+                    } else if (i > this.stateValue) {
+                        this.stateValue2 = 11;
                     } else {
-                        this.f4563f = 10;
+                        this.stateValue2 = 10;
                     }
                 }
-                this.f4564g = i;
+                this.stateValue = i;
             }
         }
     }
 
     /* renamed from: a */
-    public void m6159a(Bitmap bitmap) {
+    public void handleBitmap(Bitmap bitmap) {
         synchronized (this) {
-            if (bitmap != this.f4566i) {
-                this.f4565h = true;
-                this.f4566i = bitmap;
+            if (bitmap != this.bitmap) {
+                this.isEnabled12 = true;
+                this.bitmap = bitmap;
             }
         }
     }
 
     /* renamed from: a */
-    public void m6158a(Lyric lyric) {
-        this.f4569l.m6126a(lyric);
+    public void handleLyric2(Lyric lyric) {
+        this.lyricProvider.handleLyric(lyric);
     }
 
     /* renamed from: a */
-    public void m6160a(long j) {
+    public void updateContent3(long j) {
         synchronized (this) {
-            this.f4567j = true;
-            this.f4568k = j;
+            this.isEnabled13 = true;
+            this.timeMs2 = j;
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.Scheduler.InterfaceC1275a
     /* renamed from: a */
-    public void mo6105a(float f) {
-        Scene m6118b = SceneManager.m6121a().m6118b();
+    public void handleRatio13(float f) {
+        Scene getScene = SceneManager.getSceneManager().getScene();
         synchronized (this) {
-            if (this.f4559b && (m6118b instanceof InterfaceC1265a)) {
-                ((InterfaceC1265a) m6118b).mo6148d();
-                this.f4559b = false;
+            if (this.isEnabled9 && (getScene instanceof ActionCallback2)) {
+                ((ActionCallback2) getScene).performAction24();
+                this.isEnabled9 = false;
             }
-            if (this.f4560c && (m6118b instanceof InterfaceC1266b)) {
-                ((InterfaceC1266b) m6118b).mo6144a(this.f4561d.getTitle(), this.f4561d.getArtist());
-                this.f4560c = false;
+            if (this.isEnabled10 && (getScene instanceof ActionCallback3)) {
+                ((ActionCallback3) getScene).updateContent13(this.mediaItem.getTitle(), this.mediaItem.getArtist());
+                this.isEnabled10 = false;
             }
-            if (this.f4562e && (m6118b instanceof InterfaceC1267c)) {
-                ((InterfaceC1267c) m6118b).mo6139a(this.f4563f);
-                this.f4562e = false;
+            if (this.isEnabled11 && (getScene instanceof ActionCallback4)) {
+                ((ActionCallback4) getScene).updateContent12(this.stateValue2);
+                this.isEnabled11 = false;
             }
-            if (this.f4565h && (m6118b instanceof InterfaceC1268d)) {
-                ((InterfaceC1268d) m6118b).mo6136a(this.f4566i);
-                this.f4565h = false;
+            if (this.isEnabled12 && (getScene instanceof ActionCallback5)) {
+                ((ActionCallback5) getScene).handleBitmap6(this.bitmap);
+                this.isEnabled12 = false;
             }
-            if (this.f4567j && (m6118b instanceof LyricProvider.InterfaceC1273a)) {
-                if (this.f4569l.m6130a() == null) {
-                    this.f4569l.m6128a((LyricProvider.InterfaceC1273a) m6118b);
+            if (this.isEnabled13 && (getScene instanceof LyricProvider.ActionCallback10)) {
+                if (this.lyricProvider.getActionCallback10() == null) {
+                    this.lyricProvider.setActionCallback10((LyricProvider.ActionCallback10) getScene);
                 }
-                this.f4569l.m6129a(this.f4568k);
-                this.f4567j = false;
+                this.lyricProvider.updateContent2(this.timeMs2);
+                this.isEnabled13 = false;
             }
-            if (m6118b instanceof InterfaceC1269e) {
-                if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING && SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentFreq(this.f4558a, 64)) {
-                    ((InterfaceC1269e) m6118b).mo6135a(this.f4558a);
+            if (getScene instanceof ActionCallback6) {
+                if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING && SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentFreq(this.intArray, 64)) {
+                    ((ActionCallback6) getScene).handleIntArray(this.intArray);
                 } else {
-                    ((InterfaceC1269e) m6118b).mo6135a(null);
+                    ((ActionCallback6) getScene).handleIntArray(null);
                 }
             }
         }

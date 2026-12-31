@@ -7,39 +7,39 @@ import java.util.ArrayList;
 public abstract class Animator implements Cloneable {
 
     /* renamed from: a */
-    ArrayList<InterfaceC1283a> f4625a = null;
+    ArrayList<ActionCallback> interfaceC1283aList = null;
 
     /* compiled from: Animator.java */
     /* renamed from: com.sds.android.ttpod.component.lockscreen.a.a.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1283a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5692a(Animator animator);
+        void handleAnimator3(Animator animator);
 
         /* renamed from: b */
-        void mo5691b(Animator animator);
+        void executePlayLocalRandom(Animator animator);
 
         /* renamed from: c */
-        void mo5690c(Animator animator);
+        void handleAnimator2(Animator animator);
 
         /* renamed from: d */
-        void mo5689d(Animator animator);
+        void handleAnimator(Animator animator);
     }
 
     /* renamed from: a */
-    public void mo6004a() {
+    public void performAction5() {
     }
 
     /* renamed from: b */
-    public void mo5992b() {
+    public void performAction4() {
     }
 
     /* renamed from: a */
-    public void m6088a(InterfaceC1283a interfaceC1283a) {
-        if (this.f4625a == null) {
-            this.f4625a = new ArrayList<>();
+    public void handleInterfaceC1283a(ActionCallback interfaceC1283a) {
+        if (this.interfaceC1283aList == null) {
+            this.interfaceC1283aList = new ArrayList<>();
         }
-        this.f4625a.add(interfaceC1283a);
+        this.interfaceC1283aList.add(interfaceC1283a);
     }
 
     @Override // 
@@ -47,12 +47,12 @@ public abstract class Animator implements Cloneable {
     public Animator clone() {
         try {
             Animator animator = (Animator) super.clone();
-            if (this.f4625a != null) {
-                ArrayList<InterfaceC1283a> arrayList = this.f4625a;
-                animator.f4625a = new ArrayList<>();
+            if (this.interfaceC1283aList != null) {
+                ArrayList<ActionCallback> arrayList = this.interfaceC1283aList;
+                animator.interfaceC1283aList = new ArrayList<>();
                 int size = arrayList.size();
                 for (int i = 0; i < size; i++) {
-                    animator.f4625a.add(arrayList.get(i));
+                    animator.interfaceC1283aList.add(arrayList.get(i));
                 }
             }
             return animator;

@@ -13,108 +13,108 @@ import android.os.Message;
 public class ShakeManager implements SensorEventListener {
 
     /* renamed from: g */
-    private float[] f5905g;
+    private float[] floatArray;
 
     /* renamed from: o */
-    private boolean f5913o;
+    private boolean isEnabled;
 
     /* renamed from: s */
-    private SensorManager f5917s;
+    private SensorManager sensorManager2;
 
     /* renamed from: t */
-    private OnShakeListener f5918t;
+    private OnShakeListener onShakeListener;
 
     /* renamed from: u */
-    private int f5919u;
+    private int stateValue;
 
     /* renamed from: v */
-    private int f5920v;
+    private int stateValue2;
 
     /* renamed from: w */
-    private int f5921w;
+    private int stateValue3;
 
     /* renamed from: a */
-    private float f5899a = -12.0f;
+    private float ratio = -12.0f;
 
     /* renamed from: b */
-    private float f5900b = 12.0f;
+    private float ratio2 = 12.0f;
 
     /* renamed from: c */
-    private float f5901c = -12.0f;
+    private float ratio3 = -12.0f;
 
     /* renamed from: d */
-    private float f5902d = 12.0f;
+    private float ratio4 = 12.0f;
 
     /* renamed from: e */
-    private float f5903e = -12.0f;
+    private float ratio5 = -12.0f;
 
     /* renamed from: f */
-    private float f5904f = 12.0f;
+    private float ratio6 = 12.0f;
 
     /* renamed from: h */
-    private float f5906h = 0.0f;
+    private float ratio7 = 0.0f;
 
     /* renamed from: i */
-    private float f5907i = 0.0f;
+    private float ratio8 = 0.0f;
 
     /* renamed from: j */
-    private float f5908j = 0.0f;
+    private float ratio9 = 0.0f;
 
     /* renamed from: k */
-    private boolean f5909k = false;
+    private boolean isEnabled2 = false;
 
     /* renamed from: l */
-    private boolean f5910l = false;
+    private boolean isEnabled3 = false;
 
     /* renamed from: m */
-    private boolean f5911m = false;
+    private boolean isEnabled4 = false;
 
     /* renamed from: n */
-    private boolean f5912n = false;
+    private boolean isEnabled5 = false;
 
     /* renamed from: p */
-    private long f5914p = 0;
+    private long timeMs = 0;
 
     /* renamed from: q */
-    private long f5915q = 0;
+    private long timeMs2 = 0;
 
     /* renamed from: r */
-    private long f5916r = 0;
+    private long timeMs3 = 0;
 
     /* renamed from: x */
-    private Handler f5922x = new Handler() { // from class: com.sds.android.ttpod.framework.modules.core.b.a.a.1
+    private Handler handler = new Handler() { // from class: com.sds.android.ttpod.framework.modules.core.b.a.a.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             switch (message.what) {
                 case 0:
-                    if (ShakeManager.this.f5918t != null) {
-                        if (ShakeManager.this.f5906h > 0.0f) {
-                            ShakeManager.this.f5918t.onShakeX(1);
+                    if (ShakeManager.this.onShakeListener != null) {
+                        if (ShakeManager.this.ratio7 > 0.0f) {
+                            ShakeManager.this.onShakeListener.onShakeX(1);
                         } else {
-                            ShakeManager.this.f5918t.onShakeX(2);
+                            ShakeManager.this.onShakeListener.onShakeX(2);
                         }
                     }
-                    ShakeManager.this.f5909k = false;
+                    ShakeManager.this.isEnabled2 = false;
                     return;
                 case 1:
-                    if (ShakeManager.this.f5918t != null) {
-                        if (ShakeManager.this.f5907i > 0.0f) {
-                            ShakeManager.this.f5918t.onShakeY(1);
+                    if (ShakeManager.this.onShakeListener != null) {
+                        if (ShakeManager.this.ratio8 > 0.0f) {
+                            ShakeManager.this.onShakeListener.onShakeY(1);
                         } else {
-                            ShakeManager.this.f5918t.onShakeY(2);
+                            ShakeManager.this.onShakeListener.onShakeY(2);
                         }
                     }
-                    ShakeManager.this.f5910l = false;
+                    ShakeManager.this.isEnabled3 = false;
                     return;
                 case 2:
-                    if (ShakeManager.this.f5918t != null) {
-                        if (ShakeManager.this.f5908j > 0.0f) {
-                            ShakeManager.this.f5918t.onShakeZ(1);
+                    if (ShakeManager.this.onShakeListener != null) {
+                        if (ShakeManager.this.ratio9 > 0.0f) {
+                            ShakeManager.this.onShakeListener.onShakeZ(1);
                         } else {
-                            ShakeManager.this.f5918t.onShakeZ(2);
+                            ShakeManager.this.onShakeListener.onShakeZ(2);
                         }
                     }
-                    ShakeManager.this.f5911m = false;
+                    ShakeManager.this.isEnabled4 = false;
                     return;
                 default:
                     return;
@@ -137,18 +137,18 @@ public class ShakeManager implements SensorEventListener {
     }
 
     public ShakeManager(Context context, boolean z, int i) {
-        this.f5913o = false;
-        this.f5917s = (SensorManager) context.getSystemService("sensor");
+        this.isEnabled = false;
+        this.sensorManager2 = (SensorManager) context.getSystemService("sensor");
         if (-2 == i) {
-            this.f5919u = 3;
-            this.f5921w = 1000;
-            this.f5913o = false;
+            this.stateValue = 3;
+            this.stateValue3 = 1000;
+            this.isEnabled = false;
         } else {
-            this.f5919u = i;
-            this.f5921w = 800;
-            this.f5913o = z;
+            this.stateValue = i;
+            this.stateValue3 = 800;
+            this.isEnabled = z;
         }
-        this.f5920v = 1;
+        this.stateValue2 = 1;
     }
 
     /* renamed from: a */
@@ -161,43 +161,43 @@ public class ShakeManager implements SensorEventListener {
     /* renamed from: a */
     private void setAxisThresholds(float f, float f2, float f3, float f4, float f5, float f6) {
         if (0.0f != f) {
-            this.f5899a = f;
+            this.ratio = f;
         }
         if (0.0f != f2) {
-            this.f5900b = f2;
+            this.ratio2 = f2;
         }
         if (0.0f != f3) {
-            this.f5901c = f3;
+            this.ratio3 = f3;
         }
         if (0.0f != f4) {
-            this.f5902d = f4;
+            this.ratio4 = f4;
         }
         if (0.0f != f5) {
-            this.f5903e = f5;
+            this.ratio5 = f5;
         }
         if (0.0f != f6) {
-            this.f5904f = f6;
+            this.ratio6 = f6;
         }
     }
 
     /* renamed from: a */
     public void setOnShakeListener(OnShakeListener interfaceC1857a) {
         if (interfaceC1857a != null) {
-            this.f5918t = interfaceC1857a;
-            if (!this.f5912n) {
-                this.f5917s.registerListener(this, this.f5917s.getDefaultSensor(1), this.f5919u);
-                this.f5912n = true;
+            this.onShakeListener = interfaceC1857a;
+            if (!this.isEnabled5) {
+                this.sensorManager2.registerListener(this, this.sensorManager2.getDefaultSensor(1), this.stateValue);
+                this.isEnabled5 = true;
             }
         }
     }
 
     /* renamed from: a */
     public void unregister() {
-        if (this.f5912n) {
-            this.f5917s.unregisterListener(this);
-            this.f5912n = false;
+        if (this.isEnabled5) {
+            this.sensorManager2.unregisterListener(this);
+            this.isEnabled5 = false;
         }
-        this.f5918t = null;
+        this.onShakeListener = null;
     }
 
     /* renamed from: a */
@@ -207,78 +207,78 @@ public class ShakeManager implements SensorEventListener {
 
     /* renamed from: a */
     private void checkAxisX(float f) {
-        if (f < this.f5899a || f > this.f5900b) {
+        if (f < this.ratio || f > this.ratio2) {
             long currentTimeMillis = System.currentTimeMillis();
-            if (this.f5913o) {
-                if (this.f5909k) {
-                    this.f5906h = maxAbs(this.f5906h, f);
-                } else if (currentTimeMillis - this.f5914p > this.f5921w) {
-                    this.f5909k = true;
-                    this.f5906h = f;
-                    this.f5922x.sendEmptyMessageDelayed(0, 500L);
+            if (this.isEnabled) {
+                if (this.isEnabled2) {
+                    this.ratio7 = maxAbs(this.ratio7, f);
+                } else if (currentTimeMillis - this.timeMs > this.stateValue3) {
+                    this.isEnabled2 = true;
+                    this.ratio7 = f;
+                    this.handler.sendEmptyMessageDelayed(0, 500L);
                 }
-            } else if (currentTimeMillis - this.f5914p > this.f5921w && this.f5918t != null) {
-                this.f5918t.onShakeX(this.f5920v);
+            } else if (currentTimeMillis - this.timeMs > this.stateValue3 && this.onShakeListener != null) {
+                this.onShakeListener.onShakeX(this.stateValue2);
             }
-            this.f5914p = currentTimeMillis;
+            this.timeMs = currentTimeMillis;
         }
     }
 
     /* renamed from: b */
     private void checkAxisY(float f) {
-        if (f < this.f5901c || f > this.f5902d) {
+        if (f < this.ratio3 || f > this.ratio4) {
             long currentTimeMillis = System.currentTimeMillis();
-            if (this.f5913o) {
-                if (this.f5910l) {
-                    this.f5907i = maxAbs(this.f5907i, f);
-                } else if (currentTimeMillis - this.f5915q > this.f5921w) {
-                    this.f5910l = true;
-                    this.f5907i = f;
-                    this.f5922x.sendEmptyMessageDelayed(1, 500L);
+            if (this.isEnabled) {
+                if (this.isEnabled3) {
+                    this.ratio8 = maxAbs(this.ratio8, f);
+                } else if (currentTimeMillis - this.timeMs2 > this.stateValue3) {
+                    this.isEnabled3 = true;
+                    this.ratio8 = f;
+                    this.handler.sendEmptyMessageDelayed(1, 500L);
                 }
-            } else if (currentTimeMillis - this.f5915q > this.f5921w && this.f5918t != null) {
-                this.f5918t.onShakeY(this.f5920v);
+            } else if (currentTimeMillis - this.timeMs2 > this.stateValue3 && this.onShakeListener != null) {
+                this.onShakeListener.onShakeY(this.stateValue2);
             }
-            this.f5915q = currentTimeMillis;
+            this.timeMs2 = currentTimeMillis;
         }
     }
 
     /* renamed from: c */
     private void checkAxisZ(float f) {
-        if (f < this.f5903e || f > this.f5904f) {
+        if (f < this.ratio5 || f > this.ratio6) {
             long currentTimeMillis = System.currentTimeMillis();
-            if (this.f5913o) {
-                if (this.f5911m) {
-                    this.f5908j = maxAbs(this.f5908j, f);
-                } else if (currentTimeMillis - this.f5916r > this.f5921w) {
-                    this.f5911m = true;
-                    this.f5908j = f;
-                    this.f5922x.sendEmptyMessageDelayed(2, 500L);
+            if (this.isEnabled) {
+                if (this.isEnabled4) {
+                    this.ratio9 = maxAbs(this.ratio9, f);
+                } else if (currentTimeMillis - this.timeMs3 > this.stateValue3) {
+                    this.isEnabled4 = true;
+                    this.ratio9 = f;
+                    this.handler.sendEmptyMessageDelayed(2, 500L);
                 }
-            } else if (currentTimeMillis - this.f5916r > this.f5921w && this.f5918t != null) {
-                this.f5918t.onShakeZ(this.f5920v);
+            } else if (currentTimeMillis - this.timeMs3 > this.stateValue3 && this.onShakeListener != null) {
+                this.onShakeListener.onShakeZ(this.stateValue2);
             }
-            this.f5916r = currentTimeMillis;
+            this.timeMs3 = currentTimeMillis;
         }
     }
 
     @Override // android.hardware.SensorEventListener
     public void onSensorChanged(SensorEvent sensorEvent) {
         if (sensorEvent.sensor.getType() == 1) {
-            if (this.f5905g == null) {
-                this.f5905g = new float[3];
-                this.f5905g[0] = sensorEvent.values[0];
-                this.f5905g[1] = sensorEvent.values[1];
-                this.f5905g[2] = sensorEvent.values[2];
+            if (this.floatArray == null) {
+                this.floatArray = new float[3];
+                this.floatArray[0] = sensorEvent.values[0];
+                this.floatArray[1] = sensorEvent.values[1];
+                this.floatArray[2] = sensorEvent.values[2];
                 return;
             }
             float[] fArr = sensorEvent.values;
-            float f = fArr[0] - this.f5905g[0];
-            float f2 = fArr[1] - this.f5905g[1];
-            float f3 = fArr[2] - this.f5905g[2];
-            this.f5905g[0] = sensorEvent.values[0];
-            this.f5905g[1] = sensorEvent.values[1];
-            this.f5905g[2] = sensorEvent.values[2];
+            float f = fArr[0] - this.floatArray[0];
+            float f2 = fArr[1] - this.floatArray[1];
+            float f3 = fArr[2] - this.floatArray[2];
+            this.floatArray[0] = sensorEvent.values[0];
+            this.floatArray[1] = sensorEvent.values[1];
+            this.floatArray[2] = sensorEvent.values[2];
             checkAxisX(f);
             checkAxisY(f2);
             checkAxisZ(f3);

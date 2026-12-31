@@ -25,11 +25,11 @@ public abstract class ActionBarThemeListFragment extends OnlineThemeFragment {
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, android.support.v4.app.Fragment
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.mRootView = View.inflate(getActivity(), R.layout.activity_actionbar, null);
-        this.mActionBarController = ActionBarController.m7197a(this.mRootView.findViewById(R.id.action_bar_controller));
-        this.mActionBarController.m7196a(new ActionBarController.InterfaceC1073c() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.ActionBarThemeListFragment.1
+        this.mActionBarController = ActionBarController.getActionBarControllerValue(this.mRootView.findViewById(R.id.action_bar_controller));
+        this.mActionBarController.setActionCallback2(new ActionBarController.ActionCallback2() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.ActionBarThemeListFragment.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1073c
             /* renamed from: a */
-            public void mo5380a(ActionBarController actionBarController) {
+            public void handleActionBarController(ActionBarController actionBarController) {
                 ActionBarThemeListFragment.this.onTitleClicked();
             }
         });
@@ -49,7 +49,7 @@ public abstract class ActionBarThemeListFragment extends OnlineThemeFragment {
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        this.mActionBarController.m7193a((CharSequence) getTitle());
+        this.mActionBarController.updateContent20((CharSequence) getTitle());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

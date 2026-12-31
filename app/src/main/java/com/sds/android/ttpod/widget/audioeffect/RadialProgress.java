@@ -11,40 +11,40 @@ import android.view.ViewParent;
 public class RadialProgress extends RadialProgressWidget {
 
     /* renamed from: l */
-    private boolean f8127l;
+    private boolean isEnabled;
 
     /* renamed from: m */
-    private boolean f8128m;
+    private boolean isEnabled2;
 
     /* renamed from: n */
-    private int f8129n;
+    private int stateValue;
 
     /* renamed from: o */
-    private final float f8130o;
+    private final float ratio;
 
     /* renamed from: p */
-    private final int f8131p;
+    private final int stateValue2;
 
     /* renamed from: q */
-    private final int f8132q;
+    private final int stateValue3;
 
     /* renamed from: r */
-    private int f8133r;
+    private int stateValue4;
 
     /* renamed from: s */
-    private final int f8134s;
+    private final int stateValue5;
 
     /* renamed from: t */
-    private int f8135t;
+    private int stateValue6;
 
     /* renamed from: u */
-    private int f8136u;
+    private int stateValue7;
 
     /* renamed from: v */
-    private int f8137v;
+    private int stateValue8;
 
     /* renamed from: w */
-    private boolean f8138w;
+    private boolean isEnabled3;
 
     public RadialProgress(Context context) {
         this(context, null);
@@ -56,116 +56,116 @@ public class RadialProgress extends RadialProgressWidget {
 
     public RadialProgress(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8127l = false;
-        this.f8128m = false;
-        this.f8129n = 100;
-        this.f8130o = getResources().getDisplayMetrics().density;
-        this.f8131p = (int) (this.f8130o * 4.0f);
-        this.f8132q = (int) (this.f8130o * 20.0f);
-        this.f8133r = 1;
-        this.f8134s = (int) (this.f8130o * 280.0f);
-        this.f8135t = 0;
-        this.f8136u = 0;
-        this.f8137v = 100;
-        this.f8138w = false;
-        m1410a();
+        this.isEnabled = false;
+        this.isEnabled2 = false;
+        this.stateValue = 100;
+        this.ratio = getResources().getDisplayMetrics().density;
+        this.stateValue2 = (int) (this.ratio * 4.0f);
+        this.stateValue3 = (int) (this.ratio * 20.0f);
+        this.stateValue4 = 1;
+        this.stateValue5 = (int) (this.ratio * 280.0f);
+        this.stateValue6 = 0;
+        this.stateValue7 = 0;
+        this.stateValue8 = 100;
+        this.isEnabled3 = false;
+        performAction4();
     }
 
     /* renamed from: a */
-    private void m1408a(MotionEvent motionEvent) {
-        this.f8168f = (int) motionEvent.getX();
-        this.f8169g = (int) motionEvent.getY();
-        if (this.f8167e != null) {
-            this.f8167e.m1400a();
+    private void handleMotionEvent(MotionEvent motionEvent) {
+        this.ratio6 = (int) motionEvent.getX();
+        this.ratio7 = (int) motionEvent.getY();
+        if (this.actionCallback != null) {
+            this.actionCallback.performAction3();
         }
-        if (m1406a((int) this.f8168f, (int) this.f8169g)) {
-            this.f8127l = true;
+        if (checkCondition2((int) this.ratio6, (int) this.ratio7)) {
+            this.isEnabled = true;
         } else {
-            this.f8127l = false;
+            this.isEnabled = false;
             ViewParent parent = getParent();
             if (parent != null) {
                 parent.requestDisallowInterceptTouchEvent(true);
             }
         }
-        this.f8138w = false;
+        this.isEnabled3 = false;
     }
 
     /* renamed from: a */
-    private void m1410a() {
-        if (this.f8130o * 10.0f == 10.0f) {
-            this.f8135t = 50;
-            this.f8133r = 1;
-            this.f8137v = 78;
-        } else if (this.f8130o * 10.0f == 15.0f) {
-            this.f8135t = 110;
-            this.f8133r = 0;
-        } else if (this.f8130o * 10.0f == 20.0f) {
-            this.f8135t = 240;
-            this.f8133r = 2;
-            this.f8137v = 100;
-        } else if (this.f8130o * 10.0f == 30.0f) {
-            this.f8135t = 300;
-            this.f8133r = 3;
-            this.f8137v = 400;
+    private void performAction4() {
+        if (this.ratio * 10.0f == 10.0f) {
+            this.stateValue6 = 50;
+            this.stateValue4 = 1;
+            this.stateValue8 = 78;
+        } else if (this.ratio * 10.0f == 15.0f) {
+            this.stateValue6 = 110;
+            this.stateValue4 = 0;
+        } else if (this.ratio * 10.0f == 20.0f) {
+            this.stateValue6 = 240;
+            this.stateValue4 = 2;
+            this.stateValue8 = 100;
+        } else if (this.ratio * 10.0f == 30.0f) {
+            this.stateValue6 = 300;
+            this.stateValue4 = 3;
+            this.stateValue8 = 400;
         } else {
-            this.f8135t = 0;
-            this.f8133r = 0;
+            this.stateValue6 = 0;
+            this.stateValue4 = 0;
         }
     }
 
     @Override // com.sds.android.ttpod.widget.audioeffect.RadialProgressWidget, android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int i = 0;
-        if (this.f8166d) {
+        if (this.isEnabled6) {
             switch (motionEvent.getAction()) {
                 case 0:
-                    m1408a(motionEvent);
+                    handleMotionEvent(motionEvent);
                     return true;
                 case 1:
-                    if (this.f8167e != null) {
-                        this.f8167e.m1398c();
+                    if (this.actionCallback != null) {
+                        this.actionCallback.performAction();
                     }
-                    this.f8172j = 0.0f;
-                    this.f8173k = 0.0f;
-                    this.f8127l = false;
-                    this.f8128m = false;
-                    this.f8138w = false;
+                    this.ratio10 = 0.0f;
+                    this.ratio11 = 0.0f;
+                    this.isEnabled = false;
+                    this.isEnabled2 = false;
+                    this.isEnabled3 = false;
                     return true;
                 case 2:
-                    if (this.f8167e != null) {
-                        this.f8167e.m1399b();
+                    if (this.actionCallback != null) {
+                        this.actionCallback.performAction2();
                     }
-                    if (this.f8127l) {
+                    if (this.isEnabled) {
                         return true;
                     }
-                    if (m1406a((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        this.f8128m = true;
-                        this.f8136u = this.f8134s;
+                    if (checkCondition2((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        this.isEnabled2 = true;
+                        this.stateValue7 = this.stateValue5;
                     } else {
-                        this.f8128m = false;
-                        this.f8136u = this.f8135t;
+                        this.isEnabled2 = false;
+                        this.stateValue7 = this.stateValue6;
                     }
-                    int abs = Math.abs(((int) motionEvent.getX()) - ((int) this.f8168f));
-                    int abs2 = Math.abs(((int) motionEvent.getY()) - ((int) this.f8169g));
+                    int abs = Math.abs(((int) motionEvent.getX()) - ((int) this.ratio6));
+                    int abs2 = Math.abs(((int) motionEvent.getY()) - ((int) this.ratio7));
                     if (Math.sqrt((abs * abs) + (abs2 * abs2)) >= 20.0d) {
-                        this.f8170h = motionEvent.getX() - this.f8172j;
-                        this.f8171i = motionEvent.getY() - this.f8173k;
-                        int sqrt = (int) (Math.sqrt((this.f8170h * this.f8170h) + (this.f8171i * this.f8171i)) * 100.0d);
-                        if (sqrt != 0 && this.f8138w) {
-                            int m1409a = m1409a(new Point((int) this.f8172j, (int) this.f8173k), new Point(this.f8163a / 2, this.f8164b / 2), new Point((int) motionEvent.getX(), (int) motionEvent.getY()));
-                            int i2 = m1409a / this.f8129n;
-                            if ((i2 >= this.f8133r && Math.abs(m1409a) > this.f8136u) || (m1409a > 0 && i2 == 0 && sqrt > this.f8137v)) {
+                        this.ratio8 = motionEvent.getX() - this.ratio10;
+                        this.ratio9 = motionEvent.getY() - this.ratio11;
+                        int sqrt = (int) (Math.sqrt((this.ratio8 * this.ratio8) + (this.ratio9 * this.ratio9)) * 100.0d);
+                        if (sqrt != 0 && this.isEnabled3) {
+                            int computeValue4 = computeValue4(new Point((int) this.ratio10, (int) this.ratio11), new Point(this.width / 2, this.height / 2), new Point((int) motionEvent.getX(), (int) motionEvent.getY()));
+                            int i2 = computeValue4 / this.stateValue;
+                            if ((i2 >= this.stateValue4 && Math.abs(computeValue4) > this.stateValue7) || (computeValue4 > 0 && i2 == 0 && sqrt > this.stateValue8)) {
                                 i = 1;
-                            } else if ((i2 <= (-this.f8133r) && Math.abs(m1409a) > this.f8136u) || (m1409a < 0 && i2 == 0 && sqrt > this.f8137v)) {
+                            } else if ((i2 <= (-this.stateValue4) && Math.abs(computeValue4) > this.stateValue7) || (computeValue4 < 0 && i2 == 0 && sqrt > this.stateValue8)) {
                                 i = -1;
                             }
                             if (i != 0) {
-                                m1407a(i + this.f8165c);
+                                updateContent(i + this.stateValue17);
                             }
                         }
-                        this.f8172j = motionEvent.getX();
-                        this.f8173k = motionEvent.getY();
-                        this.f8138w = true;
+                        this.ratio10 = motionEvent.getX();
+                        this.ratio11 = motionEvent.getY();
+                        this.isEnabled3 = true;
                         return true;
                     }
                     return true;
@@ -177,7 +177,7 @@ public class RadialProgress extends RadialProgressWidget {
     }
 
     /* renamed from: a */
-    private int m1409a(Point point, Point point2, Point point3) {
+    private int computeValue4(Point point, Point point2, Point point3) {
         Point point4 = new Point(point2.x - point.x, point2.y - point.y);
         Point point5 = new Point(point2.x - point3.x, point2.y - point3.y);
         return (point4.x * point5.y) - (point4.y * point5.x);

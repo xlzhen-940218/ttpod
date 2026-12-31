@@ -48,19 +48,19 @@ public final class MediaScanner {
     private int count;
 
     /* renamed from: b */
-    private volatile MediaScanTask f5983b;
+    private volatile MediaScanTask mediaScanTask;
 
     /* renamed from: c */
     private ScanCallback scanCallback;
 
     /* renamed from: d */
-    private boolean f5985d;
+    private boolean isEnabled2;
 
     /* renamed from: e */
-    private String f5986e;
+    private String filePath2;
 
     /* renamed from: f */
-    private String f5987f;
+    private String text;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MediaScanner.java */
@@ -92,36 +92,36 @@ public final class MediaScanner {
     public void startScan(Collection<String> collection, String str) {
         if (collection == null || collection.size() == 0) {
             collection = Arrays.asList(getDefaultExcludeDirs());
-            this.f5985d = true;
+            this.isEnabled2 = true;
         }
-        if (this.f5983b != null) {
+        if (this.mediaScanTask != null) {
             cancelScan();
             LogUtils.warning("MediaScanner", "is scanning, canceled!");
         }
-        this.f5983b = new MediaScanTask(collection, str);
-        this.f5983b.execute(new Object[0]);
+        this.mediaScanTask = new MediaScanTask(collection, str);
+        this.mediaScanTask.execute(new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
     public void cancelScan() {
-        if (this.f5983b != null) {
-            this.f5983b.m4199d();
-            this.f5983b = null;
+        if (this.mediaScanTask != null) {
+            this.mediaScanTask.performAction();
+            this.mediaScanTask = null;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
     public Integer getScanProgress() {
-        return Integer.valueOf(this.f5983b != null ? this.f5983b.getProgress().intValue() : 100);
+        return Integer.valueOf(this.mediaScanTask != null ? this.mediaScanTask.getProgress().intValue() : 100);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
     public String getCurrentScanPath() {
-        if (this.f5983b != null) {
-            return this.f5983b.m4219a();
+        if (this.mediaScanTask != null) {
+            return this.mediaScanTask.getFilePath();
         }
         return null;
     }
@@ -129,7 +129,7 @@ public final class MediaScanner {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: d */
     public Integer getScannedFileCount() {
-        return Integer.valueOf(this.f5983b != null ? this.f5983b.getScannedCount().intValue() : 0);
+        return Integer.valueOf(this.mediaScanTask != null ? this.mediaScanTask.getScannedCount().intValue() : 0);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x002d  */
@@ -177,13 +177,13 @@ public final class MediaScanner {
         String m8467b = EnvironmentUtils.StorageConfig.getSdcardPath();
         String m8460d = EnvironmentUtils.StorageConfig.getSecondarySdcardPath(BaseApplication.getApplication());
         ArrayList arrayList = new ArrayList();
-        if (StringUtils.isEmpty(m8460d) || StringUtils.isEmpty(this.f5987f) || StringUtils.equals(this.f5987f, this.f5986e)) {
+        if (StringUtils.isEmpty(m8460d) || StringUtils.isEmpty(this.text) || StringUtils.equals(this.text, this.filePath2)) {
             return new String[]{m8467b};
         }
         arrayList.add(m8467b);
         arrayList.add(m8460d);
         if (SDKVersionUtils.sdkThan19()) {
-            arrayList.add(getOldMediaStorePath(this.f5987f));
+            arrayList.add(getOldMediaStorePath(this.text));
         }
         return (String[]) arrayList.toArray(new String[arrayList.size()]);
     }
@@ -192,18 +192,18 @@ public final class MediaScanner {
     private void initExcludeDirs() {
         String sdcardPath = EnvironmentUtils.StorageConfig.getSdcardPath();
         String m8460d = EnvironmentUtils.StorageConfig.getSecondarySdcardPath(BaseApplication.getApplication());
-        this.f5986e = sdcardPath;
-        this.f5987f = m8460d;
+        this.filePath2 = sdcardPath;
+        this.text = m8460d;
         try {
             if (StringUtils.isEmpty(m8460d) || sdcardPath.equals(m8460d) || !isDirectoryWritable(sdcardPath) || !isDirectoryWritable(m8460d)) {
-                this.f5987f = "";
+                this.text = "";
             } else if (SDKVersionUtils.sdkThan9() && Environment.isExternalStorageRemovable() && FileUtils.testDirPermissions(EnvironmentUtils.StorageConfig.getSdcardPath(), Environment.getExternalStorageDirectory().getCanonicalPath())) {
-                this.f5986e = EnvironmentUtils.StorageConfig.getSecondarySdcardPath(BaseApplication.getApplication());
-                this.f5987f = EnvironmentUtils.StorageConfig.getSdcardPath();
+                this.filePath2 = EnvironmentUtils.StorageConfig.getSecondarySdcardPath(BaseApplication.getApplication());
+                this.text = EnvironmentUtils.StorageConfig.getSdcardPath();
             }
         } catch (Exception e) {
-            this.f5986e = EnvironmentUtils.StorageConfig.getSdcardPath();
-            this.f5987f = "";
+            this.filePath2 = EnvironmentUtils.StorageConfig.getSdcardPath();
+            this.text = "";
             e.printStackTrace();
         }
     }
@@ -223,7 +223,7 @@ public final class MediaScanner {
     /* renamed from: b */
     private String getOldMediaStorePath(String str) {
         String str2 = str + File.separator + MediaStoreOld.AUTHORITY;
-        if (SDKVersionUtils.sdkThan19() && this.f5987f.equals(str) && !this.f5987f.equals(EnvironmentUtils.StorageConfig.getSdcardPath())) {
+        if (SDKVersionUtils.sdkThan19() && this.text.equals(str) && !this.text.equals(EnvironmentUtils.StorageConfig.getSdcardPath())) {
             str2 = EnvironmentUtils.StorageConfig.getDataPath(BaseApplication.getApplication(), EnvironmentUtils.StorageConfig.SdcardType.SECOND_SD_CARD);
         }
         if (!FileUtils.isDir(str2)) {
@@ -239,43 +239,43 @@ public final class MediaScanner {
     public class MediaScanTask extends AsyncTask<Object, Object, Void> {
 
         /* renamed from: d */
-        private final String f5991d;
+        private final String text2;
 
         /* renamed from: e */
-        private boolean f5992e;
+        private boolean isEnabled3;
 
         /* renamed from: h */
         private volatile String filePath;
 
         /* renamed from: m */
-        private List<String> f6000m;
+        private List<String> stringList5;
 
         /* renamed from: n */
-        private boolean f6001n;
+        private boolean isEnabled4;
 
         /* renamed from: b */
         private MediaTag mediaTag = new MediaTag();
 
         /* renamed from: c */
-        private final Collection<String> f5990c = new HashSet();
+        private final Collection<String> stringList6 = new HashSet();
 
         /* renamed from: f */
-        private List<MediaItem> f5993f = new ArrayList();
+        private List<MediaItem> mediaItemList = new ArrayList();
 
         /* renamed from: g */
-        private List<MediaItem> f5994g = new ArrayList();
+        private List<MediaItem> mediaItemList2 = new ArrayList();
 
         /* renamed from: i */
-        private AtomicInteger f5996i = new AtomicInteger(0);
+        private AtomicInteger atomicInteger = new AtomicInteger(0);
 
         /* renamed from: j */
-        private AtomicInteger f5997j = new AtomicInteger(0);
+        private AtomicInteger atomicInteger2 = new AtomicInteger(0);
 
         /* renamed from: k */
-        private List<String> f5998k = new LinkedList();
+        private List<String> stringList7 = new LinkedList();
 
         /* renamed from: l */
-        private List<String> f5999l = new LinkedList();
+        private List<String> stringList8 = new LinkedList();
 
         /* renamed from: o */
         private FileMatcher fileMatcher = new FileMatcher(new FileMatcher.CallBack() { // from class: com.sds.android.ttpod.framework.modules.core.d.b.b.1
@@ -293,23 +293,23 @@ public final class MediaScanner {
         MediaScanTask(Collection<String> collection, String str) {
             for (String str2 : collection) {
                 try {
-                    this.f5990c.add(new File(str2).getCanonicalPath());
+                    this.stringList6.add(new File(str2).getCanonicalPath());
                 } catch (IOException e) {
-                    this.f5990c.add(str2);
+                    this.stringList6.add(str2);
                 }
             }
-            this.f5991d = str;
-            this.f6001n = str.equals(MediaStorage.GROUP_ID_ALL_LOCAL);
+            this.text2 = str;
+            this.isEnabled4 = str.equals(MediaStorage.GROUP_ID_ALL_LOCAL);
         }
 
         /* renamed from: a */
-        String m4219a() {
+        String getFilePath() {
             return this.filePath;
         }
 
         /* renamed from: b */
         Integer getProgress() {
-            int intValue = ((getScannedCount().intValue() + this.f5997j.get()) * 100) / MediaScanner.this.count;
+            int intValue = ((getScannedCount().intValue() + this.atomicInteger2.get()) * 100) / MediaScanner.this.count;
             if (intValue >= 95) {
                 intValue = 100;
             }
@@ -318,11 +318,11 @@ public final class MediaScanner {
 
         /* renamed from: c */
         Integer getScannedCount() {
-            return Integer.valueOf(this.f5996i.get());
+            return Integer.valueOf(this.atomicInteger.get());
         }
 
         /* renamed from: d */
-        void m4199d() {
+        void performAction() {
             cancel(true);
             this.fileMatcher.stop();
         }
@@ -332,19 +332,19 @@ public final class MediaScanner {
         /* renamed from: a */
         public Void doInBackground(Object... objArr) {
             LogUtils.error("mediaScan", "doInBackground");
-            for (String str : this.f5990c) {
+            for (String str : this.stringList6) {
                 LogUtils.error("scan_path", str);
             }
-            Collection<String> filterScanPaths = filterScanPaths(this.f5990c);
+            Collection<String> filterScanPaths = filterScanPaths(this.stringList6);
             for (String str2 : filterScanPaths) {
                 LogUtils.error("merged_scan_path", str2);
             }
             for (String str3 : filterScanPaths) {
                 if (FileUtils.isDir(str3)) {
-                    this.f5998k.addAll(MediaStorage.queryMediaIDsUnderFolder(BaseApplication.getApplication(), str3, Preferences.getSortOrderPrefix(this.f5991d)));
+                    this.stringList7.addAll(MediaStorage.queryMediaIDsUnderFolder(BaseApplication.getApplication(), str3, Preferences.getSortOrderPrefix(this.text2)));
                 }
             }
-            this.f6000m = MediaStorage.queryMediaIDs(BaseApplication.getApplication(), this.f5991d, Preferences.getSortOrderPrefix(this.f5991d));
+            this.stringList5 = MediaStorage.queryMediaIDs(BaseApplication.getApplication(), this.text2, Preferences.getSortOrderPrefix(this.text2));
             StringBuilder sb = new StringBuilder("|");
             Iterator<String> it = Preferences.getMediaScanExcludeFolderSet().iterator();
             while (it.hasNext()) {
@@ -355,27 +355,27 @@ public final class MediaScanner {
                     sb.append(next + "|");
                 }
             }
-            this.f5992e = Preferences.durationLessThan60();
+            this.isEnabled3 = Preferences.durationLessThan60();
             String str4 = !Preferences.excludeAmrMid() ? "|mp3|wma|aac|m4a|ape|flac|ogg|wma|cue|wav|amr|mid|midi|" : "|mp3|wma|aac|m4a|ape|flac|ogg|wma|cue|wav|";
-            for (String str5 : this.f5990c) {
+            for (String str5 : this.stringList6) {
                 LogUtils.error("scaning", str5);
                 scanDirectory(str5, sb, str4);
             }
             flushScannedItems();
-            if (MediaScanner.this.f5985d && this.f6001n && !this.f5990c.contains(EnvironmentUtils.StorageConfig.getSdcardPath()) && this.f5996i.get() == 0) {
+            if (MediaScanner.this.isEnabled2 && this.isEnabled4 && !this.stringList6.contains(EnvironmentUtils.StorageConfig.getSdcardPath()) && this.atomicInteger.get() == 0) {
                 scanDirectory(EnvironmentUtils.StorageConfig.getSdcardPath(), sb, str4);
                 flushScannedItems();
             }
-            if (this.f5998k.size() > 0) {
-                MediaStorage.deleteMediaItemList(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.f5998k);
-                this.f5998k.clear();
+            if (this.stringList7.size() > 0) {
+                MediaStorage.deleteMediaItemList(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.stringList7);
+                this.stringList7.clear();
             }
-            if (this.f5999l.size() > 0) {
-                MediaStorage.deleteMediaItemList(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.f5999l);
-                this.f5999l.clear();
+            if (this.stringList8.size() > 0) {
+                MediaStorage.deleteMediaItemList(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.stringList8);
+                this.stringList8.clear();
             }
-            this.f6000m = null;
-            MediaScanner.this.f5983b = null;
+            this.stringList5 = null;
+            MediaScanner.this.mediaScanTask = null;
             CommandCenter.getInstance().executeOnModule(new Command(CommandID.SCAN_FINISHED, getScannedCount()), ModuleID.MEDIA_SCAN);
             return null;
         }
@@ -418,10 +418,10 @@ public final class MediaScanner {
         public void onPostExecute(Void r5) {
             super.onPostExecute(r5);
             this.fileMatcher.release();
-            if (!isCancelled() && MediaScanner.this.scanCallback != null && (MediaScanner.this.f5983b == null || MediaScanner.this.f5983b == this)) {
+            if (!isCancelled() && MediaScanner.this.scanCallback != null && (MediaScanner.this.mediaScanTask == null || MediaScanner.this.mediaScanTask == this)) {
                 MediaScanner.this.scanCallback.onScanFinished();
             }
-            if (StringUtils.equals(Preferences.getLocalGroupId(), this.f5991d)) {
+            if (StringUtils.equals(Preferences.getLocalGroupId(), this.text2)) {
                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SYNC_PLAYING_GROUP, new Object[0]));
             }
         }
@@ -465,7 +465,7 @@ public final class MediaScanner {
                     addMediaItem(new MediaItem(null, null, str, FileUtils.getParentPath(str), this.mediaTag.getTitle(), this.mediaTag.getArtist(), this.mediaTag.getAlbum(), this.mediaTag.getGenre(), null, FileUtils.getSuffix(str), 0, Integer.valueOf(this.mediaTag.duration()), Integer.valueOf(this.mediaTag.track()), Integer.valueOf(this.mediaTag.year()), null, Integer.valueOf(this.mediaTag.bitRate()), Integer.valueOf(this.mediaTag.sampleRate()), Integer.valueOf(this.mediaTag.channels()), this.mediaTag.getComment(), 0, 0, Long.valueOf(currentTimeMillis), Long.valueOf(currentTimeMillis), 0L, false, null, null));
                     incrementScannedCount();
                 } else {
-                    this.f5997j.set(this.f5997j.get() + 1);
+                    this.atomicInteger2.set(this.atomicInteger2.get() + 1);
                 }
             } else {
                 long currentTimeMillis2 = System.currentTimeMillis();
@@ -490,7 +490,7 @@ public final class MediaScanner {
             }
             if (cDRWinSheetParser != null) {
                 if (cDRWinSheetParser.hasNext() && (fromLocalFile = MediaItemUtils.fromLocalFile((getAlbumPerformer = cDRWinSheetParser.getAlbumPerformer()))) != null) {
-                    this.f5999l.add(fromLocalFile.getID());
+                    this.stringList8.add(fromLocalFile.getID());
                     int intValue = fromLocalFile.getBitRate().intValue();
                     int intValue2 = fromLocalFile.getSampleRate().intValue();
                     int intValue3 = fromLocalFile.getChannels().intValue();
@@ -537,41 +537,41 @@ public final class MediaScanner {
 
         /* renamed from: e */
         private void incrementScannedCount() {
-            this.f5996i.set(this.f5996i.get() + 1);
+            this.atomicInteger.set(this.atomicInteger.get() + 1);
         }
 
         /* renamed from: a */
         private boolean isDurationAccepted(long j) {
-            return !this.f5992e || j > 60000;
+            return !this.isEnabled3 || j > 60000;
         }
 
         /* renamed from: a */
         private void addMediaItem(MediaItem mediaItem) {
             SecurityUtils.MD5Hex.stringToMD5Hex("xxx_yyy");
             SecurityUtils.MD5Hex.stringToMD5Hex("xxx/yyy");
-            if (!this.f5998k.contains(mediaItem.getID())) {
-                this.f5993f.add(mediaItem);
+            if (!this.stringList7.contains(mediaItem.getID())) {
+                this.mediaItemList.add(mediaItem);
             } else {
-                this.f5998k.remove(mediaItem.getID());
+                this.stringList7.remove(mediaItem.getID());
             }
-            if (!this.f6001n && !this.f6000m.contains(mediaItem.getID())) {
-                this.f5994g.add(mediaItem);
+            if (!this.isEnabled4 && !this.stringList5.contains(mediaItem.getID())) {
+                this.mediaItemList2.add(mediaItem);
             }
-            if (this.f5993f.size() > 40 || this.f5994g.size() > 40) {
+            if (this.mediaItemList.size() > 40 || this.mediaItemList2.size() > 40) {
                 flushScannedItems();
             }
         }
 
         /* renamed from: f */
         private void flushScannedItems() {
-            if (!this.f5993f.isEmpty()) {
-                MediaStorage.insertMediaItems(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.f5993f);
-                MediaStorage.insertMediaItems(BaseApplication.getApplication(), MediaStorage.GROUP_ID_RECENTLY_ADD, this.f5993f);
-                this.f5993f.clear();
+            if (!this.mediaItemList.isEmpty()) {
+                MediaStorage.insertMediaItems(BaseApplication.getApplication(), MediaStorage.GROUP_ID_ALL_LOCAL, this.mediaItemList);
+                MediaStorage.insertMediaItems(BaseApplication.getApplication(), MediaStorage.GROUP_ID_RECENTLY_ADD, this.mediaItemList);
+                this.mediaItemList.clear();
             }
-            if (!this.f5994g.isEmpty()) {
-                MediaStorage.insertMediaItems(BaseApplication.getApplication(), this.f5991d, this.f5994g);
-                this.f5994g.clear();
+            if (!this.mediaItemList2.isEmpty()) {
+                MediaStorage.insertMediaItems(BaseApplication.getApplication(), this.text2, this.mediaItemList2);
+                this.mediaItemList2.clear();
             }
         }
     }

@@ -51,7 +51,7 @@ public class MediaScanActivity extends SlidingClosableActivity {
         setContentView(R.layout.activity_mediascan);
         setPage(SPage.PAGE_SCAN_MUSIC);
         setTitle(R.string.media_scan);
-        getActionBarController().m7179d();
+        getActionBarController().performAction12();
         this.mCustomView = findViewById(R.id.button_mediascan_custom);
         this.mCustomView.setOnClickListener(this.mOnClickListener);
         this.mWifiView = findViewById(R.id.button_mediascan_wifi);

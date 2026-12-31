@@ -23,18 +23,18 @@ import java.io.File;
 public class StormPlayer implements VideoPlayerInterface {
 
     /* renamed from: a */
-    private static String f4889a;
+    private static String text2;
 
     public StormPlayer() {
     }
 
     public StormPlayer(String str) {
-        f4889a = str;
+        text2 = str;
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: a */
-    public void mo5782a(Context context, String str, String str2) {
+    public void handleContext(Context context, String str, String str2) {
         Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage("com.storm.smart");
         if (launchIntentForPackage != null) {
             launchIntentForPackage.setData(Uri.parse(str));
@@ -49,27 +49,27 @@ public class StormPlayer implements VideoPlayerInterface {
     }
 
     /* renamed from: a */
-    public static boolean m5787a(Context context) {
-        return m5786a(context, "com.storm.smart") >= 60;
+    public static boolean checkCondition(Context context) {
+        return computeValue(context, "com.storm.smart") >= 60;
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: a */
-    public void mo5783a() {
-        String m5784b = m5784b();
-        if (!StringUtils.isEmpty(m5784b)) {
-            m5785a(m5784b);
+    public void executeAddDownloadTask2() {
+        String buildText = buildText();
+        if (!StringUtils.isEmpty(buildText)) {
+            executeAddDownloadTask(buildText);
         }
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: c */
-    public String mo5781c() {
+    public String buildText2() {
         return "com.storm.smart";
     }
 
     /* renamed from: b */
-    private static String m5784b() {
+    private static String buildText() {
         if (EnvironmentUtils.CPU.cpuFamily() != 1) {
             return "";
         }
@@ -80,15 +80,15 @@ public class StormPlayer implements VideoPlayerInterface {
     }
 
     /* renamed from: a */
-    private static void m5785a(String str) {
-        if (!StringUtils.isEmpty(f4889a)) {
-            String replace = f4889a.replace("AndroidStorm_", "AndroidStorm_" + str);
+    private static void executeAddDownloadTask(String str) {
+        if (!StringUtils.isEmpty(text2)) {
+            String replace = text2.replace("AndroidStorm_", "AndroidStorm_" + str);
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, DownloadUtils.createDownloadTaskInfo(replace, TTPodConfig.getAppPath() + File.separator + FileUtils.getFilename(replace), 0L, "StormPlugin", DownloadTaskInfo.TYPE_APP, true, "stormvideo")));
         }
     }
 
     /* renamed from: a */
-    private static int m5786a(Context context, String str) {
+    private static int computeValue(Context context, String str) {
         int i;
         Exception e;
         String str2 = null;

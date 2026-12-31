@@ -65,12 +65,12 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        getActionBarController().m7189b(R.string.musiccircle_notice);
+        getActionBarController().updateContent18(R.string.musiccircle_notice);
         View inflate = layoutInflater.inflate(R.layout.musiccircle_message_layout, viewGroup, false);
         this.mStateView = (StateView) inflate.findViewById(R.id.musiccircle_message_loading_view);
         this.mListView = (DragUpdateListView) this.mStateView.findViewById(R.id.dragupdate_listview);
         this.mListView.setOnItemClickListener(this);
-        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.1
+        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.1
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 NoticeFragment.this.requestNewFollowerNotices();
@@ -108,23 +108,23 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
         this.mNewFollowerName = (TextView) this.mNewFollowerView.findViewById(R.id.tv_followers);
         resetFollowerLayout(false);
         this.mNoticeAdapter = new NoticeAdapter(getActivity(), this.mRepostNotices);
-        this.mNoticeAdapter.m7545a(new SubPostDetailFragment.InterfaceC0795a() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.4
+        this.mNoticeAdapter.setInterfaceC0795a2(new SubPostDetailFragment.ActionCallback30() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.4
             @Override // com.sds.android.ttpod.activities.musiccircle.SubPostDetailFragment.InterfaceC0795a
             /* renamed from: a */
-            public void mo7918a(Post post) {
+            public void openTargetFragment4(Post post) {
                 NoticeFragment.this.launchFragment(SubPostDetailFragment.createByPost(post, "new_follower_notice"));
             }
         });
-        this.mNoticeAdapter.m7543a(new WrapUserPostListFragment.InterfaceC1704a() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.5
+        this.mNoticeAdapter.setInterfaceC1704a2(new WrapUserPostListFragment.ActionCallback43() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.5
             @Override // com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.InterfaceC1704a
             /* renamed from: a */
-            public void mo5428a(TTPodUser tTPodUser) {
+            public void openTargetFragment2(TTPodUser tTPodUser) {
                 NoticeFragment.this.launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(tTPodUser, "new_follower_notice"));
             }
         });
         this.mListView.setAdapter((ListAdapter) this.mNoticeAdapter);
         requestNewFollowerNotices();
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         this.mRequestCode = getArguments().getInt("id");
         this.mResultCode = 0;
         return inflate;
@@ -178,10 +178,10 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
             if (this.mNewFollowerses.isEmpty() && this.mRepostNotices.isEmpty()) {
                 toggleFailedView();
             } else {
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             }
             this.mIsRefreshing = false;
-            this.mListView.m1336b();
+            this.mListView.performAction();
         }
     }
 
@@ -193,23 +193,23 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
     private void loadNoDataView() {
         View inflate = View.inflate(getActivity(), R.layout.musiccircle_message_empty, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         ((TextView) inflate.findViewById(R.id.note2)).setVisibility(View.VISIBLE);
     }
 
     private void loadNetworkErrorView() {
         View inflate = View.inflate(getActivity(), R.layout.loadingview_failed, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         inflate.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.7
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    NoticeFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    NoticeFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     NoticeFragment.this.requestNewFollowerNotices();
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
     }
@@ -274,10 +274,10 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
         int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mNoticeAdapter.getCount());
         if (getDataPosition > -1) {
             final Notice item = this.mNoticeAdapter.getItem(getDataPosition);
-            PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(1, 0, "删除")}, "消息", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.8
+            PopupsUtils.getListDialog(getActivity(), new ActionItem[]{new ActionItem(1, 0, "删除")}, "消息", new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.message.NoticeFragment.8
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
-                public void mo5409a(ActionItem actionItem, int i2) {
+                public void savePreferenceValue5(ActionItem actionItem, int i2) {
                     TTPodUser getUserInfo = Preferences.getUserInfo();
                     if (getUserInfo != null) {
                         final Request<BaseResult> deleteNotice = NoticeAPI.deleteNotice(getUserInfo.getAccessToken(), item.getNoticeId());
@@ -301,7 +301,7 @@ public class NoticeFragment extends SlidingClosableFragment implements AdapterVi
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestFailure(BaseResult baseResult) {
                                 //ErrorStatistic.m5232g(deleteNotice.getFinalUri());
-                                PopupsUtils.m6721a("删除失败");
+                                PopupsUtils.showPopup2("删除失败");
                             }
                         });
                     }

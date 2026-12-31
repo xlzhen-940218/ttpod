@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class SongSearchFragment extends OnlineMediaListFragment implements SearchFragment.InterfaceC1490a, SearchResultFragment.InterfaceC1501a {
+public class SongSearchFragment extends OnlineMediaListFragment implements SearchFragment.ActionCallback37, SearchResultFragment.ActionCallback38 {
     private static final int DEFAULT_SEARCH_PAGE = 1;
     private static final int DEFAULT_SEARCH_SIZE = 50;
     private static final String TAG = "SongSearchFragment";
@@ -153,7 +153,7 @@ public class SongSearchFragment extends OnlineMediaListFragment implements Searc
         if (getOrigin() != null) {
             //StatisticUtils.m4907a(getModule(), "menu", getOrigin(), 0L, //OnlineMediaStatistic.m5029f(), //SearchStatistic.m4938c(), //SearchStatistic.m4950a());
         }
-        new DownloadMenuHandler(getActivity()).m6927a(mediaItem, getDownloadOrigin());
+        new DownloadMenuHandler(getActivity()).savePreferenceValue(mediaItem, getDownloadOrigin());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

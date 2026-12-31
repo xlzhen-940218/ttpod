@@ -14,27 +14,27 @@ import java.util.List;
 
 /* renamed from: com.sds.android.ttpod.adapter.a.a */
 /* loaded from: classes.dex */
-public abstract class ApShareBaseAdapter extends BaseAdapter implements ShareItemViewHolder.InterfaceC0961a {
+public abstract class ApShareBaseAdapter extends BaseAdapter implements ShareItemViewHolder.ActionCallback {
 
     /* renamed from: a */
-    protected ArrayList<TransmittableMediaItem> f3159a = new ArrayList<>();
+    protected ArrayList<TransmittableMediaItem> transmittableMediaItemList = new ArrayList<>();
 
     /* renamed from: b */
-    private Context f3160b;
+    private Context context;
 
     /* renamed from: a */
-    protected abstract void mo7642a(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem);
+    protected abstract void handleShareItemViewHolder(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem);
 
     /* renamed from: b */
-    protected abstract int mo7641b();
+    protected abstract int computeValue25();
 
     public ApShareBaseAdapter(Context context) {
-        this.f3160b = context;
+        this.context = context;
     }
 
     /* renamed from: a */
-    public Context m7660a() {
-        return this.f3160b;
+    public Context getContextValue() {
+        return this.context;
     }
 
     @Override // android.widget.Adapter
@@ -45,72 +45,72 @@ public abstract class ApShareBaseAdapter extends BaseAdapter implements ShareIte
     @Override // android.widget.Adapter
     /* renamed from: a */
     public TransmittableMediaItem getItem(int i) {
-        return this.f3159a.get(i);
+        return this.transmittableMediaItemList.get(i);
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        return this.f3159a.size();
+        return this.transmittableMediaItemList.size();
     }
 
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         ShareItemViewHolder shareItemViewHolder;
         if (view == null) {
-            view = LayoutInflater.from(this.f3160b).inflate(R.layout.apshare_media_list_item, (ViewGroup) null);
-            shareItemViewHolder = new ShareItemViewHolder(view, mo7641b(), this);
+            view = LayoutInflater.from(this.context).inflate(R.layout.apshare_media_list_item, (ViewGroup) null);
+            shareItemViewHolder = new ShareItemViewHolder(view, computeValue25(), this);
             view.setTag(shareItemViewHolder);
         } else {
             shareItemViewHolder = (ShareItemViewHolder) view.getTag();
         }
-        mo7642a(shareItemViewHolder, getItem(i));
+        handleShareItemViewHolder(shareItemViewHolder, getItem(i));
         return view;
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ShareItemViewHolder.InterfaceC0961a
     /* renamed from: a */
-    public void mo7629a(boolean z, TransmittableMediaItem transmittableMediaItem) {
+    public void updateContent45(boolean z, TransmittableMediaItem transmittableMediaItem) {
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ShareItemViewHolder.InterfaceC0961a
     /* renamed from: a */
-    public void mo7630a(TransmittableMediaItem transmittableMediaItem) {
+    public void executeDeleteMediaItem(TransmittableMediaItem transmittableMediaItem) {
     }
 
     /* renamed from: b */
-    public void m7658b(TransmittableMediaItem transmittableMediaItem) {
+    public void refreshListData11(TransmittableMediaItem transmittableMediaItem) {
         if (transmittableMediaItem != null) {
-            Iterator<TransmittableMediaItem> it = this.f3159a.iterator();
+            Iterator<TransmittableMediaItem> it = this.transmittableMediaItemList.iterator();
             while (it.hasNext()) {
-                if (transmittableMediaItem.m5766b().equals(it.next().m5766b())) {
+                if (transmittableMediaItem.getText4().equals(it.next().getText4())) {
                     return;
                 }
             }
-            this.f3159a.add(transmittableMediaItem);
+            this.transmittableMediaItemList.add(transmittableMediaItem);
             notifyDataSetChanged();
         }
     }
 
     /* renamed from: c */
-    public void m7657c(TransmittableMediaItem transmittableMediaItem) {
+    public void refreshListData10(TransmittableMediaItem transmittableMediaItem) {
         if (transmittableMediaItem != null) {
-            Iterator<TransmittableMediaItem> it = this.f3159a.iterator();
+            Iterator<TransmittableMediaItem> it = this.transmittableMediaItemList.iterator();
             while (it.hasNext()) {
-                if (transmittableMediaItem.m5766b().equals(it.next().m5766b())) {
+                if (transmittableMediaItem.getText4().equals(it.next().getText4())) {
                     return;
                 }
             }
-            this.f3159a.add(0, transmittableMediaItem);
+            this.transmittableMediaItemList.add(0, transmittableMediaItem);
             notifyDataSetChanged();
         }
     }
 
     /* renamed from: a */
-    public void mo7656a(List<TransmittableMediaItem> list) {
-        this.f3159a.clear();
+    public void refreshListData13(List<TransmittableMediaItem> list) {
+        this.transmittableMediaItemList.clear();
         if (list != null) {
             for (TransmittableMediaItem transmittableMediaItem : list) {
-                this.f3159a.add(transmittableMediaItem);
+                this.transmittableMediaItemList.add(transmittableMediaItem);
             }
         }
         notifyDataSetChanged();

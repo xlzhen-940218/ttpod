@@ -52,7 +52,7 @@ public class FindPasswordActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onStop() {
-        PopupsUtils.m6723a(this.mAutoCompleteView);
+        PopupsUtils.dismissPopup2(this.mAutoCompleteView);
         super.onStop();
     }
 
@@ -60,13 +60,13 @@ public class FindPasswordActivity extends SlidingClosableActivity {
         this.mUserNameEditText = (EditText) findViewById(R.id.edittext_username);
         this.mAutoCompleteView = new AutoCompleteView(this);
         MyTextWatcher myTextWatcher = new MyTextWatcher(this, this.mUserNameEditText, this.mAutoCompleteView);
-        this.mAutoCompleteView.m1437a(new AutoCompleteView.InterfaceC2253a() { // from class: com.sds.android.ttpod.activities.user.FindPasswordActivity.2
+        this.mAutoCompleteView.setActionCallback3(new AutoCompleteView.ActionCallback3() { // from class: com.sds.android.ttpod.activities.user.FindPasswordActivity.2
             @Override // com.sds.android.ttpod.widget.AutoCompleteView.InterfaceC2253a
             /* renamed from: a */
-            public void mo1426a(String str) {
+            public void updateContent40(String str) {
                 FindPasswordActivity.this.mUserNameEditText.setText(str);
                 FindPasswordActivity.this.mUserNameEditText.setSelection(str.length());
-                FindPasswordActivity.this.mAutoCompleteView.m1431c();
+                FindPasswordActivity.this.mAutoCompleteView.performAction();
             }
         });
         this.mUserNameEditText.addTextChangedListener(myTextWatcher);
@@ -82,25 +82,25 @@ public class FindPasswordActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void processFindPassword(String str, View view) {
-        if (ValidateUtil.m7704a(str, R.string.use_name_hint_text, R.string.email_format, view, R.anim.shake, ValidateUtil.f3111a)) {
+        if (ValidateUtil.checkCondition(str, R.string.use_name_hint_text, R.string.email_format, view, R.anim.shake, ValidateUtil.CONST_ACTION_CALLBACK)) {
             if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                PopupsUtils.m6760a((int) R.string.network_unavailable);
+                PopupsUtils.updateContent((int) R.string.network_unavailable);
                 return;
             }
-            PopupsUtils.m6748a(this, (int) R.string.find_password_waiting);
+            PopupsUtils.showActionPopup9(this, (int) R.string.find_password_waiting);
             CommandCenter.getInstance().execute(new Command(CommandID.FIND_PASSWORD, str));
         }
     }
 
     public void findPasswordFinished(CommonResult commonResult) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
             startActivity(new Intent(this, FindPasswordCompleteActivity.class));
             finish();
             return;
         }
-        PopupsUtils.m6760a((int) R.string.find_password_error);
+        PopupsUtils.updateContent((int) R.string.find_password_error);
     }
 }

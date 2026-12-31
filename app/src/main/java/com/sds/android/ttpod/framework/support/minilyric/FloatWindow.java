@@ -85,7 +85,7 @@ public class FloatWindow {
     private WeakReference<View> anchorViewRef;
 
     /* renamed from: x */
-    private ViewTreeObserver.OnScrollChangedListener f7181x;
+    private ViewTreeObserver.OnScrollChangedListener onScrollChangedListener;
 
     /* renamed from: y */
     private Runnable showRunnable;
@@ -97,7 +97,7 @@ public class FloatWindow {
     /* loaded from: classes.dex */
     public interface OnWindowStateChangeListener {
         /* renamed from: a */
-        void m2345a();
+        void performAction();
     }
 
     public FloatWindow(Context context, AttributeSet attributeSet) {
@@ -107,7 +107,7 @@ public class FloatWindow {
         this.clippingEnabled = true;
         this.handler = new Handler(Looper.getMainLooper());
         this.isAboveAnchor = false;
-        this.f7181x = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.1
+        this.onScrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.1
             @Override // android.view.ViewTreeObserver.OnScrollChangedListener
             public void onScrollChanged() {
                 if (((View) FloatWindow.this.anchorViewRef.get()) != null && FloatWindow.this.popupView != null) {
@@ -147,7 +147,7 @@ public class FloatWindow {
         this.clippingEnabled = true;
         this.handler = new Handler(Looper.getMainLooper());
         this.isAboveAnchor = false;
-        this.f7181x = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.1
+        this.onScrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.sds.android.ttpod.framework.support.minilyric.FloatWindow.1
             @Override // android.view.ViewTreeObserver.OnScrollChangedListener
             public void onScrollChanged() {
                 if (((View) FloatWindow.this.anchorViewRef.get()) != null && FloatWindow.this.popupView != null) {
@@ -222,7 +222,7 @@ public class FloatWindow {
 
     /* renamed from: d */
     @SuppressLint("WrongConstant")
-    private WindowManager.LayoutParams m2350d() {
+    private WindowManager.LayoutParams getLayoutParamsValue() {
         WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
         layoutParams.gravity = 83;
         this.lastWidth = this.width;
@@ -268,19 +268,19 @@ public class FloatWindow {
     public void doShow() {
         if (!isShowing() && this.floatWindow != null) {
             this.isShowing = true;
-            WindowManager.LayoutParams m2350d = m2350d();
+            WindowManager.LayoutParams getLayoutParamsValue = getLayoutParamsValue();
             this.popupView = this.floatWindow;
             if (this.showGravity == 0) {
                 this.showGravity = 83;
             }
-            m2350d.gravity = this.showGravity;
-            m2350d.x = this.showX;
-            m2350d.y = this.showY;
+            getLayoutParamsValue.gravity = this.showGravity;
+            getLayoutParamsValue.x = this.showX;
+            getLayoutParamsValue.y = this.showY;
             if (this.popupView.getParent() != null) {
                 this.windowManager.removeView(this.popupView);
             }
             try {
-                this.windowManager.addView(this.popupView, m2350d);
+                this.windowManager.addView(this.popupView, getLayoutParamsValue);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -301,7 +301,7 @@ public class FloatWindow {
             this.popupView = null;
             this.isShowing = false;
             if (this.windowStateChangeListener != null) {
-                this.windowStateChangeListener.m2345a();
+                this.windowStateChangeListener.performAction();
             }
         }
     }
@@ -376,7 +376,7 @@ public class FloatWindow {
         WeakReference<View> weakReference = this.anchorViewRef;
         View view = weakReference != null ? weakReference.get() : null;
         if (view != null) {
-            view.getViewTreeObserver().removeOnScrollChangedListener(this.f7181x);
+            view.getViewTreeObserver().removeOnScrollChangedListener(this.onScrollChangedListener);
         }
         this.anchorViewRef = null;
     }

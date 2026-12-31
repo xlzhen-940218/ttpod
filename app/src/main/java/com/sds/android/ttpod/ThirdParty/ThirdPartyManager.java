@@ -11,40 +11,40 @@ import com.sds.android.ttpod.ThirdParty.update.VersionUpdateData;
 /* loaded from: classes.dex */
 public class ThirdPartyManager {
     /* renamed from: a */
-    public static boolean m8316a(Context context, VersionUpdateData versionUpdateData, UpdateCallback updateCallback) {
+    public static boolean checkCondition(Context context, VersionUpdateData versionUpdateData, UpdateCallback updateCallback) {
         return SmartUpdate.check(context, versionUpdateData, updateCallback);
     }
 
     /* renamed from: a */
-    public static void m8314a(boolean z, UpdateCallback updateCallback) {
+    public static void updateContent(boolean z, UpdateCallback updateCallback) {
         SmartUpdate.update(z, updateCallback);
     }
 
     /* renamed from: a */
-    public static void m8315a(DownloadProgressListener downloadProgressListener) {
+    public static void handleDownloadProgressListener(DownloadProgressListener downloadProgressListener) {
         SmartUpdate.setDownloadProgressListener(downloadProgressListener);
     }
 
     /* renamed from: a */
-    public static void m8318a() {
+    public static void performAction3() {
         SmartUpdate.cancelUpdate();
     }
 
     /* renamed from: b */
-    public static void m8313b() {
+    public static void performAction2() {
         SmartUpdate.onDestroy();
     }
 
     /* renamed from: c */
-    public static void m8312c() {
+    public static void performAction() {
         SmartUpdate.onResume();
     }
 
     /* renamed from: a */
-    public static void m8317a(Context context, App360Callback app360Callback) {
-        App360Interface app360Interface = (App360Interface) InstanceUtils.m8328a("com.sds.android.ttpod.ThirdParty.liangdian.App360Manager");
+    public static void handleContext(Context context, App360Callback app360Callback) {
+        App360Interface app360Interface = (App360Interface) InstanceUtils.getT("com.sds.android.ttpod.ThirdParty.liangdian.App360Manager");
         if (app360Interface != null) {
-            app360Interface.m8327a(context, app360Callback);
+            app360Interface.handleContext(context, app360Callback);
         }
     }
 }

@@ -66,7 +66,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        ThirdPartyManager.m8315a(this);
+        ThirdPartyManager.handleDownloadProgressListener(this);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -90,7 +90,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
             cancelUpdateProgress();
             return;
         }
-        ThirdPartyManager.m8318a();
+        ThirdPartyManager.performAction3();
     }
 
     private void cancelUpdateProgress() {
@@ -135,7 +135,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
             }
 
             private void thirdUpdate(VersionUpdateData versionUpdateData) {
-                if (!ThirdPartyManager.m8316a(VersionUpdateModule.sContext, versionUpdateData, VersionUpdateModule.this.mUpdateCallback)) {
+                if (!ThirdPartyManager.checkCondition(VersionUpdateModule.sContext, versionUpdateData, VersionUpdateModule.this.mUpdateCallback)) {
                     notify(VersionUpdateConst.MESSAGE_COMMON_UPGRADE, versionUpdateData, 1);
                 }
             }
@@ -211,7 +211,7 @@ public final class VersionUpdateModule extends BaseModule implements DownloadPro
     }
 
     public void startSmartUpgrade(Boolean bool) {
-        ThirdPartyManager.m8314a(bool.booleanValue(), this.mUpdateCallback);
+        ThirdPartyManager.updateContent(bool.booleanValue(), this.mUpdateCallback);
     }
 
     public void startCommonUpgrade(String str) {

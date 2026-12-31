@@ -6,17 +6,17 @@ import com.sds.android.ttpod.fragment.apshare.TransmittableMediaItem;
 /* loaded from: classes.dex */
 public interface DataTransferListener {
     /* renamed from: a */
-    void mo7108a(TransmittableMediaItem transmittableMediaItem, long j);
+    void refreshListData6(TransmittableMediaItem transmittableMediaItem, long j);
 
     /* renamed from: d */
-    void mo7107d(TransmittableMediaItem transmittableMediaItem);
+    void handleTransmittableMediaItem(TransmittableMediaItem transmittableMediaItem);
 
     /* renamed from: e */
-    void mo7106e(TransmittableMediaItem transmittableMediaItem);
+    void refreshListData5(TransmittableMediaItem transmittableMediaItem);
 
     /* renamed from: f */
-    void mo7105f(TransmittableMediaItem transmittableMediaItem);
+    void refreshListData4(TransmittableMediaItem transmittableMediaItem);
 
     /* renamed from: g */
-    void mo7104g(TransmittableMediaItem transmittableMediaItem);
+    void refreshListData3(TransmittableMediaItem transmittableMediaItem);
 }

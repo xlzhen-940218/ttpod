@@ -7,9 +7,9 @@ import org.json.JSONObject;
 /* loaded from: classes.dex */
 public class CaiLingFuctionOpenAndCancel {
     /* renamed from: a */
-    public static BaseDeviceGetInfo m7330a() {
+    public static BaseDeviceGetInfo getBaseDeviceGetInfo3() {
         try {
-            return m7329a(BaseNameValue.m7333a("http://open.ttpod.com/api/cl/query", BaseNameValue.m7335a(), "/1.0/crbt/open"));
+            return getBaseDeviceGetInfo2(BaseNameValue.buildText("http://open.ttpod.com/api/cl/query", BaseNameValue.getNameValuePairList3(), "/1.0/crbt/open"));
         } catch (Exception e) {
             e.printStackTrace();
             return new BaseDeviceGetInfo();
@@ -17,9 +17,9 @@ public class CaiLingFuctionOpenAndCancel {
     }
 
     /* renamed from: b */
-    public static BaseDeviceGetInfo m7328b() {
+    public static BaseDeviceGetInfo getBaseDeviceGetInfo() {
         try {
-            return m7329a(BaseNameValue.m7333a("http://open.ttpod.com/api/cl/query", BaseNameValue.m7335a(), "/1.0/crbt/open/check"));
+            return getBaseDeviceGetInfo2(BaseNameValue.buildText("http://open.ttpod.com/api/cl/query", BaseNameValue.getNameValuePairList3(), "/1.0/crbt/open/check"));
         } catch (Exception e) {
             e.printStackTrace();
             return new BaseDeviceGetInfo();
@@ -27,7 +27,7 @@ public class CaiLingFuctionOpenAndCancel {
     }
 
     /* renamed from: a */
-    private static BaseDeviceGetInfo m7329a(String str) {
+    private static BaseDeviceGetInfo getBaseDeviceGetInfo2(String str) {
         try {
             JSONObject jSONObject = new JSONObject(str);
             return new BaseDeviceGetInfo(jSONObject.getString("resCode"), jSONObject.getString("resMsg"), "5");

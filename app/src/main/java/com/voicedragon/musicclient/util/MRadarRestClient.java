@@ -37,7 +37,7 @@ public class MRadarRestClient {
         if (urlParams != null) {
             url = AsyncHttpClient.getUrlWithQueryString(true, url, urlParams);
         }
-        Logger.m2e(TAG, String.valueOf(url) + " " + postParams.toString());
+        Logger.updateContent3(TAG, String.valueOf(url) + " " + postParams.toString());
         client.post(url, postParams, responseHandler);
     }
 

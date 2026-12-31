@@ -21,15 +21,15 @@ public class SingerCategoryFragment extends GridViewFragment<SingerCategory> {
     private static final int ID_HOT = 110;
     private static final int ID_TOP100 = 54;
     private int mId;
-    private NetworkLoadView.InterfaceC2206b mOnStartLoadingListener;
+    private NetworkLoadView.ActionCallback17 mOnStartLoadingListener;
     private String mTitle;
 
     public SingerCategoryFragment(String str, int i) {
-        super(new C1569a());
-        this.mOnStartLoadingListener = new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.findsong.SingerCategoryFragment.1
+        super(new ListItemAdapter22());
+        this.mOnStartLoadingListener = new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.findsong.SingerCategoryFragment.1
             @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
             /* renamed from: a */
-            public void mo1678a() {
+            public void performAction64() {
                 SingerCategoryFragment.this.requestDataList();
             }
         };
@@ -74,28 +74,28 @@ public class SingerCategoryFragment extends GridViewFragment<SingerCategory> {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.SingerCategoryFragment$a */
     /* loaded from: classes.dex */
-    private static class C1569a extends GridListAdapter<SingerCategory> {
-        private C1569a() {
+    private static class ListItemAdapter22 extends GridListAdapter<SingerCategory> {
+        private ListItemAdapter22() {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.GridListAdapter
         /* renamed from: a */
-        public String mo5568b(SingerCategory singerCategory) {
+        public String buildText3(SingerCategory singerCategory) {
             return singerCategory.getTitle();
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.GridListAdapter
         /* renamed from: b  reason: avoid collision after fix types in other method */
-        public String mo5566c(SingerCategory singerCategory) {
+        public String buildText2(SingerCategory singerCategory) {
             return this.context.getString(R.string.count_of_singers, Integer.valueOf(singerCategory.getCount()));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.GridListAdapter
         /* renamed from: c  reason: avoid collision after fix types in other method */
-        public String mo5565d(SingerCategory singerCategory) {
+        public String buildText(SingerCategory singerCategory) {
             return singerCategory.getPicUrl();
         }
 

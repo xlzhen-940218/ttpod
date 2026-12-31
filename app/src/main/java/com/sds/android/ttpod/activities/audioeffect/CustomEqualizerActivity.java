@@ -63,7 +63,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
     private View.OnClickListener mOnClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.1
 
         /* renamed from: b */
-        private EditTextDialog f2578b = null;
+        private EditTextDialog editTextDialog = null;
 
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
@@ -73,7 +73,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
                 //AudioEffectStatistic.m5267e();
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_EQULIZER_DEFAULT, SPage.PAGE_AUDIO_EQUALIZER, SPage.PAGE_NONE);
             } else if (id == R.id.textview_effect_custom_save) {
-                m8149a();
+                executeSaveCustomEqualizer3();
                 //AudioEffectStatistic.m5262j();
                 //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_EQULIZER_NEW, SPage.PAGE_AUDIO_EQUALIZER, SPage.PAGE_NONE);
             } else if (id == R.id.textview_effect_custom_reset) {
@@ -87,48 +87,48 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
         }
 
         /* renamed from: a */
-        private void m8149a() {
-            this.f2578b = new EditTextDialog(CustomEqualizerActivity.this, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, "", CustomEqualizerActivity.this.getNewCustomEqualizerName(), CustomEqualizerActivity.this.getString(R.string.effect_custom_equalizer_input_name))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.1.1
+        private void executeSaveCustomEqualizer3() {
+            this.editTextDialog = new EditTextDialog(CustomEqualizerActivity.this, new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(1, "", CustomEqualizerActivity.this.getNewCustomEqualizerName(), CustomEqualizerActivity.this.getString(R.string.effect_custom_equalizer_input_name))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.1.1
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog) {
-                    EditTextDialog.C1144a m6902c;
+                    EditTextDialog.ItemHolder getItemHolder2;
                     String str = "";
-                    if (editTextDialog != null && (m6902c = editTextDialog.m6902c(1)) != null) {
-                        str = m6902c.m6896d().toString();
+                    if (editTextDialog != null && (getItemHolder2 = editTextDialog.getItemHolder2(1)) != null) {
+                        str = getItemHolder2.getText2().toString();
                     }
                     if (!StringUtils.isEmpty(str)) {
                         String validateFileName = CustomEqualizerActivity.validateFileName(str);
                         if (!validateFileName.equals(str)) {
-                            f2578b.setAutoDismiss(false);
-                            PopupsUtils.m6760a((int) R.string.effect_custom_equalizer_input_name_invalid);
+                            editTextDialog.setAutoDismiss(false);
+                            PopupsUtils.updateContent((int) R.string.effect_custom_equalizer_input_name_invalid);
                             return;
                         }
-                        f2578b.setAutoDismiss(true);
+                        editTextDialog.setAutoDismiss(true);
                         TTEqualizer.Settings settings = new TTEqualizer.Settings(validateFileName, (short) CustomEqualizerActivity.this.mCustomData.length, CustomEqualizerActivity.this.mCustomData);
                         CustomEqualizerActivity.this.mCustomEqualizerMap.put(str, settings);
                         CommandCenter.getInstance().execute(new Command(CommandID.SAVE_CUSTOM_EQUALIZER, settings));
-                        PopupsUtils.m6760a((int) R.string.save_successfully);
+                        PopupsUtils.updateContent((int) R.string.save_successfully);
                         //SUserUtils.m4953a("PAGE_CLICK", SAction.ACTION_EFFECT_EQULIZER_NEW_OK, SPage.PAGE_AUDIO_EQUALIZER, SPage.PAGE_NONE);
                         //AudioEffectStatistic.m5261k();
                         return;
                     }
-                    f2578b.setAutoDismiss(false);
-                    PopupsUtils.m6760a((int) R.string.effect_custom_equalizer_input_name);
+                    editTextDialog.setAutoDismiss(false);
+                    PopupsUtils.updateContent((int) R.string.effect_custom_equalizer_input_name);
                 }
             }, null);
-            this.f2578b.setTitle(R.string.save);
-            this.f2578b.show();
+            this.editTextDialog.setTitle(R.string.save);
+            this.editTextDialog.show();
         }
     };
-    private TTSeekBar.InterfaceC2262a mProgressEvent = new TTSeekBar.InterfaceC2262a() { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.2
+    private TTSeekBar.ActionCallback mProgressEvent = new TTSeekBar.ActionCallback() { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.2
 
         /* renamed from: b */
-        private int f2581b;
+        private int stateValue35;
 
         @Override // com.sds.android.ttpod.widget.audioeffect.TTSeekBar.InterfaceC2262a
         /* renamed from: a */
-        public void mo1368a(TTSeekBar tTSeekBar, int i) {
+        public void handleTtSeekBar2(TTSeekBar tTSeekBar, int i) {
             int i2 = 0;
             while (true) {
                 if (i2 >= 10) {
@@ -136,19 +136,19 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
                 } else if (CustomEqualizerActivity.this.mSeekBars[i2] != tTSeekBar) {
                     i2++;
                 } else {
-                    this.f2581b = i2;
+                    this.stateValue35 = i2;
                     CustomEqualizerActivity.this.mSeekBarIndicators[i2].setPressed(true);
                     break;
                 }
             }
-            CustomEqualizerActivity.this.mWaveView.mo1411a(this.f2581b, CustomEqualizerActivity.this.mCustomData[this.f2581b]);
+            CustomEqualizerActivity.this.mWaveView.updateContent(this.stateValue35, CustomEqualizerActivity.this.mCustomData[this.stateValue35]);
         }
 
         @Override // com.sds.android.ttpod.widget.audioeffect.TTSeekBar.InterfaceC2262a
         /* renamed from: b */
-        public void mo1367b(TTSeekBar tTSeekBar, int i) {
-            CustomEqualizerActivity.this.mCustomData[this.f2581b] = (short) ((15 - i) * 100);
-            CustomEqualizerActivity.this.mWaveView.mo1411a(this.f2581b, CustomEqualizerActivity.this.mCustomData[this.f2581b]);
+        public void savePreferenceValue6(TTSeekBar tTSeekBar, int i) {
+            CustomEqualizerActivity.this.mCustomData[this.stateValue35] = (short) ((15 - i) * 100);
+            CustomEqualizerActivity.this.mWaveView.updateContent(this.stateValue35, CustomEqualizerActivity.this.mCustomData[this.stateValue35]);
             Preferences.setEffectIsEdit(true);
             CustomEqualizerActivity.this.setEqualizer();
             ((Vibrator) CustomEqualizerActivity.this.getSystemService(Context.VIBRATOR_SERVICE)).vibrate(20L);
@@ -156,9 +156,9 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
 
         @Override // com.sds.android.ttpod.widget.audioeffect.TTSeekBar.InterfaceC2262a
         /* renamed from: c */
-        public void mo1366c(TTSeekBar tTSeekBar, int i) {
+        public void handleTtSeekBar(TTSeekBar tTSeekBar, int i) {
             CustomEqualizerActivity.this.mWaveView.invalidate();
-            CustomEqualizerActivity.this.mSeekBarIndicators[this.f2581b].setPressed(false);
+            CustomEqualizerActivity.this.mSeekBarIndicators[this.stateValue35].setPressed(false);
         }
     };
 
@@ -185,7 +185,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
         View findViewById2 = findViewById(R.id.layout_equ_edit);
         findViewById.setBackgroundColor(color);
         getRootView().setBackgroundColor(color);
-        ActionBarUtils.m8130a(getActionBarController());
+        ActionBarUtils.handleActionBarController2(getActionBarController());
         findViewById2.setBackgroundColor(color);
         this.mEqualizerStyeName = (TextView) findViewById(R.id.textview_effect_equalizer);
         this.mEqualizerStyeName.setText(settings.getName());
@@ -298,7 +298,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
         this.mViewScrollBlock.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.3
 
             /* renamed from: b */
-            private float f2583b = 0.0f;
+            private float ratio21 = 0.0f;
 
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
@@ -306,14 +306,14 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
                 float x = motionEvent.getX();
                 switch (action) {
                     case 0:
-                        this.f2583b = x;
+                        this.ratio21 = x;
                         return true;
                     case 1:
                     case 3:
-                        this.f2583b = 0.0f;
+                        this.ratio21 = 0.0f;
                         return true;
                     case 2:
-                        m8146a(x - this.f2583b);
+                        handleRatio17(x - this.ratio21);
                         return true;
                     default:
                         return false;
@@ -321,7 +321,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
             }
 
             /* renamed from: a */
-            private void m8146a(float f) {
+            private void handleRatio17(float f) {
                 CustomEqualizerActivity.this.mScrollView.scrollBy((int) (CustomEqualizerActivity.this.mWidthScrollContent * (f / CustomEqualizerActivity.this.mWidthWaveView)), 0);
             }
         });
@@ -338,30 +338,30 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
         this.mScrollView = new HorizontalScrollView(this) { // from class: com.sds.android.ttpod.activities.audioeffect.CustomEqualizerActivity.4
 
             /* renamed from: b */
-            private int[] f2585b = {0, 0};
+            private int[] intArray3 = {0, 0};
 
             @Override // android.view.View
             protected void onScrollChanged(int i, int i2, int i3, int i4) {
-                if (this.f2585b[0] != i || this.f2585b[1] != i3) {
-                    this.f2585b[0] = i;
-                    this.f2585b[1] = i3;
+                if (this.intArray3[0] != i || this.intArray3[1] != i3) {
+                    this.intArray3[0] = i;
+                    this.intArray3[1] = i3;
                     if (i != 0) {
                         if (i == CustomEqualizerActivity.this.mWidthScrollContent - CustomEqualizerActivity.this.mWidthScrollView) {
-                            m8145a(100);
+                            updateContent63(100);
                             return;
                         } else if (i != i3) {
-                            m8144b((int) (((i - i3) / CustomEqualizerActivity.this.mWidthScrollContent) * CustomEqualizerActivity.this.mWidthWaveView));
+                            updateContent62((int) (((i - i3) / CustomEqualizerActivity.this.mWidthScrollContent) * CustomEqualizerActivity.this.mWidthWaveView));
                             return;
                         } else {
                             return;
                         }
                     }
-                    m8145a(0);
+                    updateContent63(0);
                 }
             }
 
             /* renamed from: a */
-            private void m8145a(int i) {
+            private void updateContent63(int i) {
                 int i2;
                 int i3 = 0;
                 if (i == 0) {
@@ -377,7 +377,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
             }
 
             /* renamed from: b */
-            private void m8144b(int i) {
+            private void updateContent62(int i) {
                 int left = CustomEqualizerActivity.this.mViewScrollBlock.getLeft() + i;
                 int right = CustomEqualizerActivity.this.mViewScrollBlock.getRight() + i;
                 int paddingLeft = CustomEqualizerActivity.this.mWaveView.getPaddingLeft();
@@ -411,7 +411,7 @@ public class CustomEqualizerActivity extends ActionBarActivity implements ThemeM
             this.mViewScrollContent.addView(inflate, 0, new ViewGroup.LayoutParams(i, -1));
             this.mSeekBars[i2] = (TTSeekBar) inflate.findViewById(R.id.ttseekbar_effect_custom_equalizer);
             this.mSeekBars[i2].setKnob(R.drawable.xml_background_ttseekbar_knob);
-            this.mSeekBars[i2].m1371a(26, KNOB_HEIGHT);
+            this.mSeekBars[i2].updateContent(26, KNOB_HEIGHT);
             this.mSeekBars[i2].setOffset(25);
             this.mSeekBars[i2].setProgressMax(30);
             this.mSeekBars[i2].setProgressEvent(this.mProgressEvent);

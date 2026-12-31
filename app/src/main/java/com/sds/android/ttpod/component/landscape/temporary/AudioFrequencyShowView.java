@@ -13,40 +13,40 @@ import android.view.View;
 public class AudioFrequencyShowView extends View {
 
     /* renamed from: a */
-    private float f4606a;
+    private float ratio;
 
     /* renamed from: b */
-    private int f4607b;
+    private int stateValue;
 
     /* renamed from: c */
-    private int f4608c;
+    private int stateValue2;
 
     /* renamed from: d */
-    private int[] f4609d;
+    private int[] intArray;
 
     /* renamed from: e */
-    private int f4610e;
+    private int stateValue3;
 
     /* renamed from: f */
-    private int f4611f;
+    private int stateValue4;
 
     /* renamed from: g */
-    private int f4612g;
+    private int stateValue5;
 
     /* renamed from: h */
-    private InterfaceC1278a f4613h;
+    private ActionCallback actionCallback;
 
     /* renamed from: i */
-    private boolean f4614i;
+    private boolean isEnabled;
 
     /* renamed from: j */
-    private Handler f4615j;
+    private Handler handler;
 
     /* renamed from: com.sds.android.ttpod.component.landscape.temporary.AudioFrequencyShowView$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1278a {
+    public interface ActionCallback {
         /* renamed from: a */
-        int[] m6095a();
+        int[] getIntArray();
     }
 
     public AudioFrequencyShowView(Context context, AttributeSet attributeSet) {
@@ -55,19 +55,19 @@ public class AudioFrequencyShowView extends View {
 
     public AudioFrequencyShowView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f4610e = 512;
-        this.f4612g = 32;
-        this.f4615j = new Handler() { // from class: com.sds.android.ttpod.component.landscape.temporary.AudioFrequencyShowView.1
+        this.stateValue3 = 512;
+        this.stateValue5 = 32;
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.component.landscape.temporary.AudioFrequencyShowView.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
                     case 12:
-                        if (AudioFrequencyShowView.this.f4613h != null) {
-                            AudioFrequencyShowView.this.f4609d = AudioFrequencyShowView.this.f4613h.m6095a();
+                        if (AudioFrequencyShowView.this.actionCallback != null) {
+                            AudioFrequencyShowView.this.intArray = AudioFrequencyShowView.this.actionCallback.getIntArray();
                             AudioFrequencyShowView.this.invalidate();
                         }
-                        if (AudioFrequencyShowView.this.f4614i) {
-                            AudioFrequencyShowView.this.f4615j.sendEmptyMessageDelayed(12, 40L);
+                        if (AudioFrequencyShowView.this.isEnabled) {
+                            AudioFrequencyShowView.this.handler.sendEmptyMessageDelayed(12, 40L);
                             return;
                         }
                         return;
@@ -78,22 +78,22 @@ public class AudioFrequencyShowView extends View {
         };
     }
 
-    public void setAudioFrequencyProvider(InterfaceC1278a interfaceC1278a) {
-        this.f4613h = interfaceC1278a;
+    public void setAudioFrequencyProvider(ActionCallback interfaceC1278a) {
+        this.actionCallback = interfaceC1278a;
     }
 
     @Override // android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.f4615j.removeMessages(12);
+        this.handler.removeMessages(12);
     }
 
     @Override // android.view.View
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        this.f4607b = i;
-        this.f4608c = i2;
-        this.f4606a = this.f4608c / 100.0f;
+        this.stateValue = i;
+        this.stateValue2 = i2;
+        this.ratio = this.stateValue2 / 100.0f;
     }
 
     @Override // android.view.View
@@ -101,30 +101,30 @@ public class AudioFrequencyShowView extends View {
         int i = 0;
         super.draw(canvas);
         Paint paint = new Paint();
-        if (this.f4609d != null) {
+        if (this.intArray != null) {
             paint.setColor(-16711936);
-            this.f4610e = this.f4609d.length >= this.f4610e ? this.f4610e : this.f4609d.length;
-            this.f4611f = this.f4611f < this.f4610e ? this.f4611f : this.f4610e - 1;
-            this.f4612g = this.f4611f + this.f4612g <= this.f4610e ? this.f4612g : this.f4610e - this.f4611f;
-            float f = this.f4607b / this.f4610e;
+            this.stateValue3 = this.intArray.length >= this.stateValue3 ? this.stateValue3 : this.intArray.length;
+            this.stateValue4 = this.stateValue4 < this.stateValue3 ? this.stateValue4 : this.stateValue3 - 1;
+            this.stateValue5 = this.stateValue4 + this.stateValue5 <= this.stateValue3 ? this.stateValue5 : this.stateValue3 - this.stateValue4;
+            float f = this.stateValue / this.stateValue3;
             float f2 = 0.0f;
-            float f3 = this.f4608c;
+            float f3 = this.stateValue2;
             int i2 = 0;
             while (true) {
                 int i3 = i;
                 float f4 = f2;
-                if (i2 < this.f4610e) {
+                if (i2 < this.stateValue3) {
                     f2 = f4 + f;
-                    canvas.drawRect(f4, f3 - (this.f4609d[i2] * this.f4606a), f2, f3, paint);
-                    if (i2 >= this.f4611f && i2 < this.f4611f + this.f4612g) {
-                        i3 += this.f4609d[i2];
+                    canvas.drawRect(f4, f3 - (this.intArray[i2] * this.ratio), f2, f3, paint);
+                    if (i2 >= this.stateValue4 && i2 < this.stateValue4 + this.stateValue5) {
+                        i3 += this.intArray[i2];
                     }
                     i = i3;
                     i2++;
                 } else {
                     paint.setColor(SupportMenu.CATEGORY_MASK);
-                    float f5 = f3 - ((i3 * this.f4606a) / this.f4612g);
-                    canvas.drawLine(this.f4611f * f, f5, (this.f4611f + this.f4612g) * f, f5, paint);
+                    float f5 = f3 - ((i3 * this.ratio) / this.stateValue5);
+                    canvas.drawLine(this.stateValue4 * f, f5, (this.stateValue4 + this.stateValue5) * f, f5, paint);
                     return;
                 }
             }

@@ -74,16 +74,16 @@ public class PlayerMediaListFragment extends PlayingFragment {
     public View getMediaItemView(MediaItem mediaItem, View view, ViewGroup viewGroup, int i) {
         if (view == null) {
             view = getLayoutInflater(null).inflate(R.layout.player_media_list_item, (ViewGroup) null);
-            view.setTag(new C1669a(view));
+            view.setTag(new CustomThemeObserver4(view));
         }
-        bindView((C1669a) view.getTag(), mediaItem);
+        bindView((CustomThemeObserver4) view.getTag(), mediaItem);
         return view;
     }
 
-    private void bindView(C1669a c1669a, MediaItem mediaItem) {
-        c1669a.m5450b().setText(mediaItem.getTitle());
-        c1669a.m5449c().setText(mediaItem.getArtist());
-        c1669a.m5451a(StringUtils.equals(this.mGroupID, Preferences.getLocalGroupId()) && StringUtils.equals(Preferences.getMediaId(), mediaItem.getID()), this.mPlayStatus);
+    private void bindView(CustomThemeObserver4 c1669a, MediaItem mediaItem) {
+        c1669a.getTitleView4().setText(mediaItem.getTitle());
+        c1669a.getMediaItemSinger().setText(mediaItem.getArtist());
+        c1669a.updateContent47(StringUtils.equals(this.mGroupID, Preferences.getLocalGroupId()) && StringUtils.equals(Preferences.getMediaId(), mediaItem.getID()), this.mPlayStatus);
         c1669a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
     }
 
@@ -100,69 +100,69 @@ public class PlayerMediaListFragment extends PlayingFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.list.PlayerMediaListFragment$a */
     /* loaded from: classes.dex */
-    public class C1669a extends ThemeManager.ThemeObserver {
+    public class CustomThemeObserver4 extends ThemeManager.ThemeObserver {
 
         /* renamed from: b */
-        private View f5408b;
+        private View view18;
 
         /* renamed from: c */
-        private TextView f5409c;
+        private TextView titleView4;
 
         /* renamed from: d */
-        private TextView f5410d;
+        private TextView mediaItemSinger;
 
         /* renamed from: e */
-        private AnimationImageView f5411e;
+        private AnimationImageView playIcon;
 
-        public C1669a(View view) {
-            this.f5408b = view;
-            this.f5409c = (TextView) view.findViewById(R.id.title_view);
-            this.f5410d = (TextView) view.findViewById(R.id.media_item_singer);
-            this.f5411e = (AnimationImageView) view.findViewById(R.id.play_icon);
+        public CustomThemeObserver4(View view) {
+            this.view18 = view;
+            this.titleView4 = (TextView) view.findViewById(R.id.title_view);
+            this.mediaItemSinger = (TextView) view.findViewById(R.id.media_item_singer);
+            this.playIcon = (AnimationImageView) view.findViewById(R.id.play_icon);
         }
 
         /* renamed from: b */
-        public TextView m5450b() {
-            return this.f5409c;
+        public TextView getTitleView4() {
+            return this.titleView4;
         }
 
         /* renamed from: c */
-        public TextView m5449c() {
-            return this.f5410d;
+        public TextView getMediaItemSinger() {
+            return this.mediaItemSinger;
         }
 
         /* renamed from: a */
-        public void m5451a(boolean z, PlayStatus playStatus) {
-            this.f5408b.setSelected(z);
+        public void updateContent47(boolean z, PlayStatus playStatus) {
+            this.view18.setSelected(z);
             if (z) {
-                this.f5411e.setVisibility(View.VISIBLE);
+                this.playIcon.setVisibility(View.VISIBLE);
                 AnimationDrawable createSpectrumAnimationDrawable = ThemeUtils.createSpectrumAnimationDrawable();
                 if (createSpectrumAnimationDrawable.getNumberOfFrames() == 0) {
                     createSpectrumAnimationDrawable = (AnimationDrawable) PlayerMediaListFragment.this.getResources().getDrawable(R.drawable.xml_spectrum_animation);
                     int dimensionPixelSize = PlayerMediaListFragment.this.getResources().getDimensionPixelSize(R.dimen.spectrum_padding);
-                    this.f5411e.setPadding(dimensionPixelSize, dimensionPixelSize, dimensionPixelSize, dimensionPixelSize);
+                    this.playIcon.setPadding(dimensionPixelSize, dimensionPixelSize, dimensionPixelSize, dimensionPixelSize);
                 } else {
-                    this.f5411e.setPadding(0, 0, 0, 0);
+                    this.playIcon.setPadding(0, 0, 0, 0);
                 }
-                this.f5411e.setAnimationDrawable(createSpectrumAnimationDrawable);
+                this.playIcon.setAnimationDrawable(createSpectrumAnimationDrawable);
                 boolean z2 = playStatus == PlayStatus.STATUS_PLAYING;
-                this.f5411e.startAnim();
+                this.playIcon.startAnim();
                 if (!z2) {
-                    this.f5411e.stopAnim();
+                    this.playIcon.stopAnim();
                     return;
                 }
                 return;
             }
-            this.f5411e.setVisibility(View.INVISIBLE);
-            this.f5411e.stopAnim();
+            this.playIcon.setVisibility(View.INVISIBLE);
+            this.playIcon.stopAnim();
         }
 
         @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
         public void onThemeLoaded() {
-            ThemeManager.applyTheme(this.f5408b, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND);
-            ThemeManager.applyTheme(this.f5409c, ThemeElement.PLAYER_MUSIC_LIST_TEXT);
-            ThemeManager.applyTheme(this.f5410d, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT);
+            ThemeManager.applyTheme(this.view18, ThemeElement.PLAYER_MUSIC_LIST_BACKGROUND);
+            ThemeManager.applyTheme(this.titleView4, ThemeElement.PLAYER_MUSIC_LIST_TEXT);
+            ThemeManager.applyTheme(this.mediaItemSinger, ThemeElement.PLAYER_MUSIC_LIST_SUB_TEXT);
         }
     }
 }

@@ -14,82 +14,82 @@ import java.util.List;
 public class ApShareChooseAdapter extends ApShareBaseAdapter {
 
     /* renamed from: b */
-    private HashMap<String, MediaItem> f3161b;
+    private HashMap<String, MediaItem> mediaItemMap;
 
     /* renamed from: c */
-    private InterfaceC0954a f3162c;
+    private ActionCallback12 actionCallback12;
 
     /* renamed from: d */
-    private boolean f3163d;
+    private boolean isEnabled27;
 
     /* compiled from: ApShareChooseAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.a.b$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0954a {
+    public interface ActionCallback12 {
         void onChooseAmountChanged();
     }
 
-    public ApShareChooseAdapter(Context context, InterfaceC0954a interfaceC0954a) {
+    public ApShareChooseAdapter(Context context, ActionCallback12 interfaceC0954a) {
         super(context);
-        this.f3161b = new HashMap<>();
-        this.f3163d = false;
-        this.f3162c = interfaceC0954a;
+        this.mediaItemMap = new HashMap<>();
+        this.isEnabled27 = false;
+        this.actionCallback12 = interfaceC0954a;
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: b */
-    protected int mo7641b() {
+    protected int computeValue25() {
         return 1;
     }
 
     /* renamed from: c */
-    public boolean m7654c() {
-        return this.f3159a.size() <= this.f3161b.size();
+    public boolean checkCondition19() {
+        return this.transmittableMediaItemList.size() <= this.mediaItemMap.size();
     }
 
     /* renamed from: d */
-    public int m7653d() {
-        return this.f3161b.size();
+    public int computeValue21() {
+        return this.mediaItemMap.size();
     }
 
     /* renamed from: a */
-    public void m7655a(boolean z) {
+    public void refreshListData9(boolean z) {
         if (z) {
-            Iterator<TransmittableMediaItem> it = this.f3159a.iterator();
+            Iterator<TransmittableMediaItem> it = this.transmittableMediaItemList.iterator();
             while (it.hasNext()) {
-                MediaItem m5772a = it.next().m5772a();
-                if (!this.f3161b.containsKey(m5772a.getID())) {
-                    this.f3161b.put(m5772a.getID(), m5772a);
+                MediaItem getMediaItem = it.next().getMediaItem();
+                if (!this.mediaItemMap.containsKey(getMediaItem.getID())) {
+                    this.mediaItemMap.put(getMediaItem.getID(), getMediaItem);
                 }
             }
         } else {
-            this.f3161b.clear();
+            this.mediaItemMap.clear();
         }
         notifyDataSetChanged();
     }
 
     /* renamed from: d */
-    public void m7652d(TransmittableMediaItem transmittableMediaItem) {
-        MediaItem m5772a = transmittableMediaItem.m5772a();
-        String id = m5772a.getID();
-        if (this.f3161b.containsKey(id)) {
-            this.f3161b.remove(id);
+    public void refreshListData8(TransmittableMediaItem transmittableMediaItem) {
+        MediaItem getMediaItem = transmittableMediaItem.getMediaItem();
+        String id = getMediaItem.getID();
+        if (this.mediaItemMap.containsKey(id)) {
+            this.mediaItemMap.remove(id);
         } else {
-            this.f3161b.put(id, m5772a);
+            this.mediaItemMap.put(id, getMediaItem);
         }
         notifyDataSetChanged();
     }
 
     /* renamed from: e */
-    public ArrayList<MediaItem> m7651e() {
-        ArrayList<MediaItem> arrayList = new ArrayList<>(this.f3161b.size());
-        Iterator<TransmittableMediaItem> it = this.f3159a.iterator();
+    public ArrayList<MediaItem> getMediaItemList2() {
+        ArrayList<MediaItem> arrayList = new ArrayList<>(this.mediaItemMap.size());
+        Iterator<TransmittableMediaItem> it = this.transmittableMediaItemList.iterator();
         while (it.hasNext()) {
-            MediaItem m5772a = it.next().m5772a();
-            if (this.f3161b.containsKey(m5772a.getID())) {
-                arrayList.add(m5772a);
-                if (m5772a.getSize() <= 0) {
-                    m5772a.setSize(FileUtils.getFolderSize(m5772a.getLocalDataSource()));
+            MediaItem getMediaItem = it.next().getMediaItem();
+            if (this.mediaItemMap.containsKey(getMediaItem.getID())) {
+                arrayList.add(getMediaItem);
+                if (getMediaItem.getSize() <= 0) {
+                    getMediaItem.setSize(FileUtils.getFolderSize(getMediaItem.getLocalDataSource()));
                 }
             }
         }
@@ -97,37 +97,37 @@ public class ApShareChooseAdapter extends ApShareBaseAdapter {
     }
 
     /* renamed from: f */
-    public void m7650f() {
-        this.f3163d = true;
+    public void refreshListData7() {
+        this.isEnabled27 = true;
         notifyDataSetChanged();
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: a */
-    public void mo7656a(List<TransmittableMediaItem> list) {
-        super.mo7656a(list);
-        m7655a(true);
+    public void refreshListData13(List<TransmittableMediaItem> list) {
+        super.refreshListData13(list);
+        refreshListData9(true);
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: a */
-    protected void mo7642a(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem) {
-        if (this.f3163d) {
-            shareItemViewHolder.m7640a();
+    protected void handleShareItemViewHolder(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem) {
+        if (this.isEnabled27) {
+            shareItemViewHolder.performAction();
         }
-        shareItemViewHolder.m7636a(transmittableMediaItem, this.f3161b.containsKey(transmittableMediaItem.m5772a().getID()));
+        shareItemViewHolder.handleTransmittableMediaItem6(transmittableMediaItem, this.mediaItemMap.containsKey(transmittableMediaItem.getMediaItem().getID()));
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter, com.sds.android.ttpod.adapter.p069a.ShareItemViewHolder.InterfaceC0961a
     /* renamed from: a */
-    public void mo7629a(boolean z, TransmittableMediaItem transmittableMediaItem) {
-        super.mo7629a(z, transmittableMediaItem);
-        MediaItem m5772a = transmittableMediaItem.m5772a();
+    public void updateContent45(boolean z, TransmittableMediaItem transmittableMediaItem) {
+        super.updateContent45(z, transmittableMediaItem);
+        MediaItem getMediaItem = transmittableMediaItem.getMediaItem();
         if (z) {
-            this.f3161b.put(m5772a.getID(), m5772a);
+            this.mediaItemMap.put(getMediaItem.getID(), getMediaItem);
         } else {
-            this.f3161b.remove(m5772a.getID());
+            this.mediaItemMap.remove(getMediaItem.getID());
         }
-        this.f3162c.onChooseAmountChanged();
+        this.actionCallback12.onChooseAmountChanged();
     }
 }

@@ -83,11 +83,11 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
             if (ListViewUtils.isNearBottom(i, i2, i3) && !RecommandAudioEffectFragment.this.mIsLoading) {
                 if (RecommandAudioEffectFragment.this.mPager.getCurrentPage() >= RecommandAudioEffectFragment.this.mPager.getLastPage()) {
-                    RecommandAudioEffectFragment.this.mFooterView.m1873c();
+                    RecommandAudioEffectFragment.this.mFooterView.performAction2();
                     return;
                 }
                 RecommandAudioEffectFragment.this.mIsLoading = true;
-                RecommandAudioEffectFragment.this.mFooterView.m1877a();
+                RecommandAudioEffectFragment.this.mFooterView.performAction4();
                 RecommandAudioEffectFragment.this.requestRecommendsEffect(Integer.valueOf(RecommandAudioEffectFragment.this.mPager.getNextPage()));
                 RecommandAudioEffectFragment.this.mPager.setCurrentPage(RecommandAudioEffectFragment.this.mPager.getNextPage());
             }
@@ -134,7 +134,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     }
 
     public void updateManualSettingEffect() {
-        ((C1411a) this.mAdapter).m5730a(-1);
+        ((ListItemAdapter14) this.mAdapter).setStateValue41(-1);
         this.mAdapter.notifyDataSetChanged();
     }
 
@@ -178,25 +178,25 @@ public class RecommandAudioEffectFragment extends BaseFragment {
             int allPage = audioEffectItemResult.getAllPage();
             List<AudioEffectItem> effectList = audioEffectItemResult.getEffectList();
             if (effectList.size() == 0) {
-                this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
+                this.mStateView.setState(StateView.ResultStatus.NO_DATA);
                 this.mListView.setVisibility(View.INVISIBLE);
             } else {
                 this.mListView.setVisibility(View.VISIBLE);
                 this.mPager.setTotalPages(allPage);
                 if (this.mPager.getCurrentPage() > 1) {
                     this.mDatas.addAll(effectList);
-                    this.mFooterView.m1873c();
+                    this.mFooterView.performAction2();
                 } else {
                     this.mPickedHashMap.clear();
                     this.mDatas = effectList;
                 }
                 this.mAdapter.notifyDataSetChanged();
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             }
         } else {
-            PopupsUtils.m6721a(getString(R.string.string_effect_net_error));
+            PopupsUtils.showPopup2(getString(R.string.string_effect_net_error));
             if (this.mDatas == null || this.mDatas.size() == 0) {
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
             }
         }
         this.mIsLoading = false;
@@ -205,7 +205,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     public void updatePickEffect(AudioEffectCommResult audioEffectCommResult, String str) {
         if (audioEffectCommResult.getCode() == 1) {
             EffectPickUtils.showPickAnimation();
-            PopupsUtils.m6721a(getString(R.string.string_effect_Liked));
+            PopupsUtils.showPopup2(getString(R.string.string_effect_Liked));
             int i = 0;
             while (true) {
                 int i2 = i;
@@ -222,9 +222,9 @@ public class RecommandAudioEffectFragment extends BaseFragment {
             }
             this.mAdapter.notifyDataSetChanged();
         } else if (audioEffectCommResult.getCode() == 20001) {
-            PopupsUtils.m6721a("已经点过赞了.");
+            PopupsUtils.showPopup2("已经点过赞了.");
         } else {
-            PopupsUtils.m6721a(getString(R.string.string_effect_unliked));
+            PopupsUtils.showPopup2(getString(R.string.string_effect_unliked));
         }
     }
 
@@ -235,10 +235,10 @@ public class RecommandAudioEffectFragment extends BaseFragment {
             this.mListView.setAdapter((ListAdapter) this.mAdapter);
             this.mPager.setCurrentPage(1);
             this.mIsLoading = true;
-            ((C1411a) this.mAdapter).m5730a(-1);
+            ((ListItemAdapter14) this.mAdapter).setStateValue41(-1);
             this.mAdapter.notifyDataSetChanged();
         }
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         requestRecommendsEffect(1);
     }
 
@@ -252,7 +252,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         if (!m3225N.isNull()) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.QUERY_EFFECT, m3225N, num, num2));
         } else {
-            this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
+            this.mStateView.setState(StateView.ResultStatus.NO_DATA);
         }
     }
 
@@ -269,7 +269,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         this.mFooterView.setBackgroundResource(R.color.effect_dialog_background);
         this.mFooterView.setTextColor(Color.parseColor("#4f5051"));
         this.mListView.addFooterView(this.mFooterView);
-        this.mAdapter = new C1411a();
+        this.mAdapter = new ListItemAdapter14();
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         this.mListView.setOnScrollListener(this.mOnScrollListener);
     }
@@ -278,7 +278,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     public void hit(int i) {
         int headerViewsCount = i + this.mListView.getHeaderViewsCount();
         this.mIsItemClicked = true;
-        ((C1411a) this.mAdapter).m5730a(i);
+        ((ListItemAdapter14) this.mAdapter).setStateValue41(i);
         this.mAdapter.notifyDataSetChanged();
         performPlayClick(headerViewsCount, true);
         performSaveClick(i);
@@ -294,13 +294,13 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.audioeffect.RecommandAudioEffectFragment$a */
     /* loaded from: classes.dex */
-    public class C1411a extends BaseAdapter {
+    public class ListItemAdapter14 extends BaseAdapter {
 
         /* renamed from: b */
-        private int f4987b;
+        private int stateValue41;
 
-        private C1411a() {
-            this.f4987b = -1;
+        private ListItemAdapter14() {
+            this.stateValue41 = -1;
         }
 
         @Override // android.widget.Adapter
@@ -325,37 +325,37 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = View.inflate(RecommandAudioEffectFragment.this.getActivity(), R.layout.effect_recommend_item_new, null);
-                view.setTag(new C1412b(view));
+                view.setTag(new ViewHolder12(view));
             }
-            C1412b c1412b = (C1412b) view.getTag();
+            ViewHolder12 c1412b = (ViewHolder12) view.getTag();
             AudioEffectItem audioEffectItem = (AudioEffectItem) RecommandAudioEffectFragment.this.mDatas.get(i);
-            ImageCacheUtils.displayImage(c1412b.f4989b, audioEffectItem.getPic(), DisplayUtils.dp2px(40), DisplayUtils.dp2px(40), (int) R.drawable.img_avatar_default);
-            c1412b.f4990c.setText(audioEffectItem.getNickName());
-            c1412b.f4991d.setImageResource(EffectLevelItemHelper.m7148a(audioEffectItem.getTotal()).m7164b());
-            c1412b.f4992e.setText(audioEffectItem.getPickCount() + "");
+            ImageCacheUtils.displayImage(c1412b.imageviewAvatar, audioEffectItem.getPic(), DisplayUtils.dp2px(40), DisplayUtils.dp2px(40), (int) R.drawable.img_avatar_default);
+            c1412b.textviewNickname.setText(audioEffectItem.getNickName());
+            c1412b.imageviewLevel.setImageResource(EffectLevelItemHelper.getEffectLevelItem(audioEffectItem.getTotal()).getStateValue());
+            c1412b.textviewPickcount.setText(audioEffectItem.getPickCount() + "");
             if (!RecommandAudioEffectFragment.this.mIsItemClicked) {
                 AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
                 if (getAudioEffectParam != null && StringUtils.equals(audioEffectItem.getID(), getAudioEffectParam.getEffectId()) && getAudioEffectParam.getStyle() != 0 && getAudioEffectParam.getStyle() != 4) {
-                    this.f4987b = i;
+                    this.stateValue41 = i;
                 } else {
-                    this.f4987b = -1;
+                    this.stateValue41 = -1;
                 }
             }
-            c1412b.f4995h.setValue(RadialProgressWidget.m1404b(audioEffectItem.getDataBass()));
-            c1412b.f4996i.setValue(RadialProgressWidget.m1404b(audioEffectItem.getDataTreble()));
-            c1412b.f4997j.setValue(RadialProgressWidget.m1404b(audioEffectItem.getDataVirtualizer()));
-            c1412b.f4993f.setOnClickListener(RecommandAudioEffectFragment.this.mOnClickListener);
-            c1412b.f4993f.setTag(Integer.valueOf(i));
-            EqualizerWaveViewHelper.m7147a(c1412b.f4994g, audioEffectItem.getDataEqualizer());
-            c1412b.f4998k.setSelected(i == this.f4987b);
-            c1412b.f4999l.setTag(Integer.valueOf(i));
-            c1412b.f5000m.setTag(Integer.valueOf(i));
+            c1412b.rotatebuttonBassBoost2.setValue(RadialProgressWidget.computeValue2(audioEffectItem.getDataBass()));
+            c1412b.rotatebuttonTrebleBoost2.setValue(RadialProgressWidget.computeValue2(audioEffectItem.getDataTreble()));
+            c1412b.rotatebuttonSurround2.setValue(RadialProgressWidget.computeValue2(audioEffectItem.getDataVirtualizer()));
+            c1412b.layoutPlay.setOnClickListener(RecommandAudioEffectFragment.this.mOnClickListener);
+            c1412b.layoutPlay.setTag(Integer.valueOf(i));
+            EqualizerWaveViewHelper.handleEqualizerAnimationWaveView(c1412b.waveviewEffectEqualizerEqu2, audioEffectItem.getDataEqualizer());
+            c1412b.rootHit.setSelected(i == this.stateValue41);
+            c1412b.recommandLeft.setTag(Integer.valueOf(i));
+            c1412b.recommandMiddle.setTag(Integer.valueOf(i));
             return view;
         }
 
         /* renamed from: a */
-        public void m5730a(int i) {
-            this.f4987b = i;
+        public void setStateValue41(int i) {
+            this.stateValue41 = i;
         }
     }
 
@@ -369,13 +369,13 @@ public class RecommandAudioEffectFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void performPickClick(int i) {
         if (Preferences.getUserInfo() == null) {
-            PopupsUtils.m6721a(getString(R.string.string_effect_unlogin));
+            PopupsUtils.showPopup2(getString(R.string.string_effect_unlogin));
             startActivity(new Intent(getActivity(), LoginActivity.class));
             return;
         }
         AudioEffectItem audioEffectItem = this.mDatas.get(i);
         if (Boolean.TRUE.equals(this.mPickedHashMap.get(audioEffectItem.getID()))) {
-            PopupsUtils.m6721a(getString(R.string.string_effect_already_liked));
+            PopupsUtils.showPopup2(getString(R.string.string_effect_already_liked));
         } else {
             EffectPickUtils.pickEffect(audioEffectItem.getID());
             this.mPickedHashMap.put(audioEffectItem.getID(), true);
@@ -395,7 +395,7 @@ public class RecommandAudioEffectFragment extends BaseFragment {
         if (!Preferences.isCloudAudioEffectEnabled()) {
             Preferences.setCloudAudioEffectEnabled(true);
         }
-        PopupsUtils.m6721a(getString(R.string.cloud_effect_use_sucess));
+        PopupsUtils.showPopup2(getString(R.string.cloud_effect_use_sucess));
     }
 
     private void saveCloudAudioEffect(AudioEffectItem audioEffectItem) {
@@ -436,62 +436,62 @@ public class RecommandAudioEffectFragment extends BaseFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.audioeffect.RecommandAudioEffectFragment$b */
     /* loaded from: classes.dex */
-    private class C1412b {
+    private class ViewHolder12 {
 
         /* renamed from: b */
-        private ImageView f4989b;
+        private ImageView imageviewAvatar;
 
         /* renamed from: c */
-        private TextView f4990c;
+        private TextView textviewNickname;
 
         /* renamed from: d */
-        private ImageView f4991d;
+        private ImageView imageviewLevel;
 
         /* renamed from: e */
-        private TextView f4992e;
+        private TextView textviewPickcount;
 
         /* renamed from: f */
-        private View f4993f;
+        private View layoutPlay;
 
         /* renamed from: g */
-        private EqualizerAnimationWaveView f4994g;
+        private EqualizerAnimationWaveView waveviewEffectEqualizerEqu2;
 
         /* renamed from: h */
-        private CircularProgress f4995h;
+        private CircularProgress rotatebuttonBassBoost2;
 
         /* renamed from: i */
-        private CircularProgress f4996i;
+        private CircularProgress rotatebuttonTrebleBoost2;
 
         /* renamed from: j */
-        private CircularProgress f4997j;
+        private CircularProgress rotatebuttonSurround2;
 
         /* renamed from: k */
-        private RelativeLayout f4998k;
+        private RelativeLayout rootHit;
 
         /* renamed from: l */
-        private RelativeLayout f4999l;
+        private RelativeLayout recommandLeft;
 
         /* renamed from: m */
-        private RelativeLayout f5000m;
+        private RelativeLayout recommandMiddle;
 
-        public C1412b(View view) {
-            this.f4989b = (ImageView) view.findViewById(R.id.imageview_avatar);
-            this.f4990c = (TextView) view.findViewById(R.id.textview_nickname);
-            this.f4991d = (ImageView) view.findViewById(R.id.imageview_level);
-            this.f4992e = (TextView) view.findViewById(R.id.textview_pickcount);
-            this.f4993f = view.findViewById(R.id.layout_play);
-            this.f4994g = (EqualizerAnimationWaveView) view.findViewById(R.id.waveview_effect_equalizer_equ);
-            this.f4995h = (CircularProgress) view.findViewById(R.id.rotatebutton_bass_boost);
-            this.f4995h.setPaintText(VersionUpdateConst.KEY_BAIDU_UPDATE_CATEGORY);
-            this.f4996i = (CircularProgress) view.findViewById(R.id.rotatebutton_treble_boost);
-            this.f4996i.setPaintText("T");
-            this.f4997j = (CircularProgress) view.findViewById(R.id.rotatebutton_surround);
-            this.f4997j.setPaintText("S");
-            this.f4999l = (RelativeLayout) view.findViewById(R.id.recommand_left);
-            this.f5000m = (RelativeLayout) view.findViewById(R.id.recommand_middle);
-            this.f4999l.setOnClickListener(RecommandAudioEffectFragment.this.mListener);
-            this.f5000m.setOnClickListener(RecommandAudioEffectFragment.this.mListener);
-            this.f4998k = (RelativeLayout) view.findViewById(R.id.root_hit);
+        public ViewHolder12(View view) {
+            this.imageviewAvatar = (ImageView) view.findViewById(R.id.imageview_avatar);
+            this.textviewNickname = (TextView) view.findViewById(R.id.textview_nickname);
+            this.imageviewLevel = (ImageView) view.findViewById(R.id.imageview_level);
+            this.textviewPickcount = (TextView) view.findViewById(R.id.textview_pickcount);
+            this.layoutPlay = view.findViewById(R.id.layout_play);
+            this.waveviewEffectEqualizerEqu2 = (EqualizerAnimationWaveView) view.findViewById(R.id.waveview_effect_equalizer_equ);
+            this.rotatebuttonBassBoost2 = (CircularProgress) view.findViewById(R.id.rotatebutton_bass_boost);
+            this.rotatebuttonBassBoost2.setPaintText(VersionUpdateConst.KEY_BAIDU_UPDATE_CATEGORY);
+            this.rotatebuttonTrebleBoost2 = (CircularProgress) view.findViewById(R.id.rotatebutton_treble_boost);
+            this.rotatebuttonTrebleBoost2.setPaintText("T");
+            this.rotatebuttonSurround2 = (CircularProgress) view.findViewById(R.id.rotatebutton_surround);
+            this.rotatebuttonSurround2.setPaintText("S");
+            this.recommandLeft = (RelativeLayout) view.findViewById(R.id.recommand_left);
+            this.recommandMiddle = (RelativeLayout) view.findViewById(R.id.recommand_middle);
+            this.recommandLeft.setOnClickListener(RecommandAudioEffectFragment.this.mListener);
+            this.recommandMiddle.setOnClickListener(RecommandAudioEffectFragment.this.mListener);
+            this.rootHit = (RelativeLayout) view.findViewById(R.id.root_hit);
         }
     }
 }

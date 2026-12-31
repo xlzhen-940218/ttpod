@@ -48,10 +48,10 @@ public class ThemeManagementActivity extends ThemeManagementBaseActivity impleme
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
-    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list) {
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.recommend, 0, new ThemeRecommendFragment()));
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.category_tab, 0, new ThemeCategoryFragment()));
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.my, 0, new MyThemeFragment()));
+    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.ItemHolder> list) {
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.recommend, 0, new ThemeRecommendFragment()));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.category_tab, 0, new ThemeCategoryFragment()));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(2L, (int) R.string.my, 0, new MyThemeFragment()));
     }
 
     @Override // com.sds.android.ttpod.component.soundsearch.EditModeToggle

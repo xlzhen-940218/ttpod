@@ -50,7 +50,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 
-@ObserverCommandID(m4563a = {CommandID.DOWNLOAD_STATE_CHANGED, CommandID.NET_WORK_TYPE_CHANGED})
+@ObserverCommandID(getCommandIDArray = {CommandID.DOWNLOAD_STATE_CHANGED, CommandID.NET_WORK_TYPE_CHANGED})
 /* renamed from: com.sds.android.ttpod.framework.modules.core.a.a */
 /* loaded from: classes.dex */
 public final class DownloadManagerModule extends BaseModule {
@@ -58,37 +58,37 @@ public final class DownloadManagerModule extends BaseModule {
     public static final int ONLY_UNCOMPLETED_TASKS = 1;
 
     /* renamed from: d */
-    private static final ReentrantLock f5790d = new ReentrantLock();
+    private static final ReentrantLock CONST_REENTRANT_LOCK2 = new ReentrantLock();
 
     /* renamed from: f */
-    private static int f5791f = -1;
+    private static int stateValue2 = -1;
 
     /* renamed from: c */
-    private int f5794c;
+    private int stateValue3;
 
     /* renamed from: a */
-    private final List<DownloadTaskInfo> f5792a = new ArrayList();
+    private final List<DownloadTaskInfo> downloadTaskInfoList = new ArrayList();
 
     /* renamed from: b */
-    private ConcurrentHashMap<String, ConcurrentHashMap<MediaItem, DownloadTaskInfo>> f5793b = new ConcurrentHashMap<>();
+    private ConcurrentHashMap<String, ConcurrentHashMap<MediaItem, DownloadTaskInfo>> downloadTaskInfoMap = new ConcurrentHashMap<>();
 
     /* renamed from: e */
-    private SupportCallback f5795e = new SupportCallback() { // from class: com.sds.android.ttpod.framework.modules.core.a.a.1
+    private SupportCallback supportCallback = new SupportCallback() { // from class: com.sds.android.ttpod.framework.modules.core.a.a.1
         @Override // com.sds.android.ttpod.framework.support.SupportCallback
         /* renamed from: a */
         public void onServiceConnected() {
-            DownloadManagerModule.f5790d.lock();
-            DownloadManagerModule.this.f5792a.clear();
-            DownloadManagerModule.this.f5792a.addAll(SupportFactory.getInstance(DownloadManagerModule.sContext).getDownloadTaskListByTypes(new int[]{DownloadTaskInfo.TYPE_AUDIO.intValue()}));
-            for (DownloadTaskInfo downloadTaskInfo : DownloadManagerModule.this.f5792a) {
-                if (!DownloadManagerModule.this.f5793b.containsKey(downloadTaskInfo.getGroupId())) {
-                    DownloadManagerModule.this.f5793b.put(downloadTaskInfo.getGroupId(), new ConcurrentHashMap());
+            DownloadManagerModule.CONST_REENTRANT_LOCK2.lock();
+            DownloadManagerModule.this.downloadTaskInfoList.clear();
+            DownloadManagerModule.this.downloadTaskInfoList.addAll(SupportFactory.getInstance(DownloadManagerModule.sContext).getDownloadTaskListByTypes(new int[]{DownloadTaskInfo.TYPE_AUDIO.intValue()}));
+            for (DownloadTaskInfo downloadTaskInfo : DownloadManagerModule.this.downloadTaskInfoList) {
+                if (!DownloadManagerModule.this.downloadTaskInfoMap.containsKey(downloadTaskInfo.getGroupId())) {
+                    DownloadManagerModule.this.downloadTaskInfoMap.put(downloadTaskInfo.getGroupId(), new ConcurrentHashMap());
                 }
                 if (downloadTaskInfo.getTag() != null) {
-                    ((ConcurrentHashMap) DownloadManagerModule.this.f5793b.get(downloadTaskInfo.getGroupId())).put((MediaItem) downloadTaskInfo.getTag(), downloadTaskInfo);
+                    ((ConcurrentHashMap) DownloadManagerModule.this.downloadTaskInfoMap.get(downloadTaskInfo.getGroupId())).put((MediaItem) downloadTaskInfo.getTag(), downloadTaskInfo);
                 }
             }
-            DownloadManagerModule.f5790d.unlock();
+            DownloadManagerModule.CONST_REENTRANT_LOCK2.unlock();
             DownloadManagerModule.this.refreshPendingTasksByNetwork();
         }
     };
@@ -102,9 +102,9 @@ public final class DownloadManagerModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        SupportFactory.getInstance(sContext).bindSupportService(this.f5795e);
+        SupportFactory.getInstance(sContext).bindSupportService(this.supportCallback);
         refreshPendingTasksByNetwork();
-        this.f5794c = 0;
+        this.stateValue3 = 0;
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -136,17 +136,17 @@ public final class DownloadManagerModule extends BaseModule {
     public void refreshPendingTasksByNetwork() {
         final int m8476d = EnvironmentUtils.DeviceConfig.getNetworkType();
         LogUtils.error("DownloadManagerModule", "handleNetWorkState = " + m8476d);
-        if (f5791f != m8476d) {
-            f5791f = m8476d;
+        if (stateValue2 != m8476d) {
+            stateValue2 = m8476d;
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.a.a.3
                 @Override // java.lang.Runnable
                 public void run() {
                     if (m8476d != 2) {
-                        DownloadManagerModule.f5790d.lock();
-                        for (int size = DownloadManagerModule.this.f5792a.size() - 1; size >= 0; size--) {
-                            DownloadManagerModule.this.cancelDownloadTask((DownloadTaskInfo) DownloadManagerModule.this.f5792a.get(size));
+                        DownloadManagerModule.CONST_REENTRANT_LOCK2.lock();
+                        for (int size = DownloadManagerModule.this.downloadTaskInfoList.size() - 1; size >= 0; size--) {
+                            DownloadManagerModule.this.cancelDownloadTask((DownloadTaskInfo) DownloadManagerModule.this.downloadTaskInfoList.get(size));
                         }
-                        DownloadManagerModule.f5790d.unlock();
+                        DownloadManagerModule.CONST_REENTRANT_LOCK2.unlock();
                         return;
                     }
                     List<DownloadTaskInfo> taskListWithState = DownloadManagerModule.this.getTaskListWithState(1);
@@ -165,14 +165,14 @@ public final class DownloadManagerModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onPreDestroy() {
         super.onPreDestroy();
-        SupportFactory.getInstance(sContext).unbindSupportService(this.f5795e);
-        this.f5792a.clear();
+        SupportFactory.getInstance(sContext).unbindSupportService(this.supportCallback);
+        this.downloadTaskInfoList.clear();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onDestroy() {
         super.onDestroy();
-        this.f5794c = 0;
+        this.stateValue3 = 0;
     }
 
     public Long getTotalEvaluatedDownloadFileSizeInByte(List<MediaItem> list, AudioQuality audioQuality) {
@@ -236,28 +236,28 @@ public final class DownloadManagerModule extends BaseModule {
 
     /* renamed from: b */
     private void addTaskToQueue(DownloadTaskInfo downloadTaskInfo) {
-        f5790d.lock();
-        if (!this.f5792a.contains(downloadTaskInfo)) {
+        CONST_REENTRANT_LOCK2.lock();
+        if (!this.downloadTaskInfoList.contains(downloadTaskInfo)) {
             downloadTaskInfo.setGroupId(downloadTaskInfo.getGroupId() != null ? downloadTaskInfo.getGroupId() : MediaStorage.GROUP_ID_DOWNLOAD);
             downloadTaskInfo.setState(0);
-            this.f5792a.add(downloadTaskInfo);
+            this.downloadTaskInfoList.add(downloadTaskInfo);
             if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType())) {
-                if (this.f5793b.get(downloadTaskInfo.getGroupId()) == null) {
-                    this.f5793b.put(downloadTaskInfo.getGroupId(), new ConcurrentHashMap<>());
+                if (this.downloadTaskInfoMap.get(downloadTaskInfo.getGroupId()) == null) {
+                    this.downloadTaskInfoMap.put(downloadTaskInfo.getGroupId(), new ConcurrentHashMap<>());
                 }
                 if (downloadTaskInfo.getTag() != null) {
-                    this.f5793b.get(downloadTaskInfo.getGroupId()).put((MediaItem) downloadTaskInfo.getTag(), downloadTaskInfo);
+                    this.downloadTaskInfoMap.get(downloadTaskInfo.getGroupId()).put((MediaItem) downloadTaskInfo.getTag(), downloadTaskInfo);
                 }
             }
             SupportFactory.getInstance(sContext).addDownloadTask(downloadTaskInfo);
             LogUtils.error("DownloadManagerModule", "addTask");
             notifyTaskStateChanged(downloadTaskInfo);
         }
-        f5790d.unlock();
+        CONST_REENTRANT_LOCK2.unlock();
     }
 
     public Map queryDownloadTaskInfoByGroup(String str) {
-        return this.f5793b.containsKey(str) ? new ConcurrentHashMap(this.f5793b.get(str)) : new ConcurrentHashMap();
+        return this.downloadTaskInfoMap.containsKey(str) ? new ConcurrentHashMap(this.downloadTaskInfoMap.get(str)) : new ConcurrentHashMap();
     }
 
     public void asynAddDownloadTaskList(final List<DownloadTaskInfo> list, final Boolean bool) {
@@ -322,13 +322,13 @@ public final class DownloadManagerModule extends BaseModule {
 
     public void cancelDownloadTask(DownloadTaskInfo downloadTaskInfo) {
         MediaItem mediaItem;
-        f5790d.lock();
+        CONST_REENTRANT_LOCK2.lock();
         LogUtils.error("DownloadManagerModule", "cancelDownloadTask");
-        this.f5792a.remove(downloadTaskInfo);
-        if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (mediaItem = (MediaItem) downloadTaskInfo.getTag()) != null && this.f5793b.containsKey(mediaItem.getGroupID())) {
-            this.f5793b.get(mediaItem.getGroupID()).remove(mediaItem);
+        this.downloadTaskInfoList.remove(downloadTaskInfo);
+        if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (mediaItem = (MediaItem) downloadTaskInfo.getTag()) != null && this.downloadTaskInfoMap.containsKey(mediaItem.getGroupID())) {
+            this.downloadTaskInfoMap.get(mediaItem.getGroupID()).remove(mediaItem);
         }
-        f5790d.unlock();
+        CONST_REENTRANT_LOCK2.unlock();
         DownloadTaskInfo cancelDownloadTask = SupportFactory.getInstance(sContext).cancelDownloadTask(downloadTaskInfo);
         if (cancelDownloadTask != null) {
             syncTaskState(cancelDownloadTask, downloadTaskInfo);
@@ -341,13 +341,13 @@ public final class DownloadManagerModule extends BaseModule {
         if (downloadTaskInfo.getState() != null && 4 != downloadTaskInfo.getState().intValue()) {
             SupportFactory.getInstance(sContext).removeDownloadTask(downloadTaskInfo);
         }
-        f5790d.lock();
+        CONST_REENTRANT_LOCK2.lock();
         LogUtils.error("DownloadManagerModule", "cancelDownloadTask");
-        this.f5792a.remove(downloadTaskInfo);
-        if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (mediaItem = (MediaItem) downloadTaskInfo.getTag()) != null && this.f5793b.containsKey(mediaItem.getGroupID())) {
-            this.f5793b.get(mediaItem.getGroupID()).remove(mediaItem);
+        this.downloadTaskInfoList.remove(downloadTaskInfo);
+        if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType()) && (mediaItem = (MediaItem) downloadTaskInfo.getTag()) != null && this.downloadTaskInfoMap.containsKey(mediaItem.getGroupID())) {
+            this.downloadTaskInfoMap.get(mediaItem.getGroupID()).remove(mediaItem);
         }
-        f5790d.unlock();
+        CONST_REENTRANT_LOCK2.unlock();
         if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType())) {
             updateDownloadNotification((TaskInfo) downloadTaskInfo);
         }
@@ -406,30 +406,30 @@ public final class DownloadManagerModule extends BaseModule {
                     }
                 }
                 NotificationUtils.cancel(15121730);
-                DownloadManagerModule.this.f5794c = 0;
+                DownloadManagerModule.this.stateValue3 = 0;
             }
         });
     }
 
     public void clearCompleteCount() {
-        this.f5794c = 0;
+        this.stateValue3 = 0;
     }
 
     public void downloadStateChanged(DownloadTaskInfo downloadTaskInfo, Task.ErrorCodeType enumC0579b) {
         DownloadTaskInfo findTaskBySavePath = findTaskBySavePath(downloadTaskInfo.getSavePath());
         if (findTaskBySavePath != null) {
             syncTaskState(downloadTaskInfo, findTaskBySavePath);
-            f5790d.lock();
+            CONST_REENTRANT_LOCK2.lock();
             if (4 == findTaskBySavePath.getState().intValue()) {
-                this.f5792a.remove(findTaskBySavePath);
+                this.downloadTaskInfoList.remove(findTaskBySavePath);
                 if (findTaskBySavePath.getTag() != null && DownloadTaskInfo.TYPE_AUDIO == findTaskBySavePath.getType()) {
-                    this.f5793b.get(findTaskBySavePath.getGroupId()).remove(findTaskBySavePath.getTag());
+                    this.downloadTaskInfoMap.get(findTaskBySavePath.getGroupId()).remove(findTaskBySavePath.getTag());
                 }
             } else if (findTaskBySavePath.getState().intValue() == 5 && enumC0579b != null) {
                 CommandCenter.getInstance().executeOnModule(new Command(CommandID.DOWNLOAD_TASK_FAILED, findTaskBySavePath, enumC0579b), ModuleID.DOWNLOAD_MANAGER);
-                this.f5792a.remove(findTaskBySavePath);
+                this.downloadTaskInfoList.remove(findTaskBySavePath);
                 if (findTaskBySavePath.getTag() != null && DownloadTaskInfo.TYPE_AUDIO == findTaskBySavePath.getType()) {
-                    this.f5793b.get(findTaskBySavePath.getGroupId()).remove(findTaskBySavePath.getTag());
+                    this.downloadTaskInfoMap.get(findTaskBySavePath.getGroupId()).remove(findTaskBySavePath.getTag());
                 }
                 if (DownloadTaskInfo.TYPE_AUDIO.equals(findTaskBySavePath.getType()) && ((enumC0579b == Task.ErrorCodeType.URL_REQUEST_FAILED || enumC0579b == Task.ErrorCodeType.URL_RESPONED_FAILED) && !findTaskBySavePath.isUrlUpdated())) {
                     if (enumC0579b == Task.ErrorCodeType.URL_RESPONED_FAILED) {
@@ -442,7 +442,7 @@ public final class DownloadManagerModule extends BaseModule {
                     refreshDownloadUrl(findTaskBySavePath);
                 }
             }
-            f5790d.unlock();
+            CONST_REENTRANT_LOCK2.unlock();
             notifyTaskStateChanged(findTaskBySavePath);
         }
         if (4 == downloadTaskInfo.getState().intValue()) {
@@ -466,7 +466,7 @@ public final class DownloadManagerModule extends BaseModule {
         Comparator<DownloadTaskInfo> comparator;
         List<DownloadTaskInfo> queryByType = SqliteDb.queryByType(sContext, num);
         Iterator<DownloadTaskInfo> it = queryByType.iterator();
-        f5790d.lock();
+        CONST_REENTRANT_LOCK2.lock();
         while (it.hasNext()) {
             DownloadTaskInfo next = it.next();
             if (next.getState().intValue() == 4) {
@@ -475,7 +475,7 @@ public final class DownloadManagerModule extends BaseModule {
                 } else if (next.getCompleteTime() == null) {
                     next.setCompleteTime(Long.valueOf(next.getAddTime().longValue()));
                 }
-            } else if (i == 0 || ((this.f5792a.contains(next) && num == null) || next.getType().equals(num))) {
+            } else if (i == 0 || ((this.downloadTaskInfoList.contains(next) && num == null) || next.getType().equals(num))) {
                 it.remove();
             } else if (next.getState().intValue() == 0 && i == 1) {
                 next.setState(3);
@@ -484,9 +484,9 @@ public final class DownloadManagerModule extends BaseModule {
         }
         if (i == 1) {
             if (num == null) {
-                queryByType.addAll(this.f5792a);
+                queryByType.addAll(this.downloadTaskInfoList);
             } else {
-                for (DownloadTaskInfo downloadTaskInfo : this.f5792a) {
+                for (DownloadTaskInfo downloadTaskInfo : this.downloadTaskInfoList) {
                     if (downloadTaskInfo.getType().equals(num)) {
                         queryByType.add(downloadTaskInfo);
                     }
@@ -508,7 +508,7 @@ public final class DownloadManagerModule extends BaseModule {
                 }
             };
         }
-        f5790d.unlock();
+        CONST_REENTRANT_LOCK2.unlock();
         Collections.sort(queryByType, comparator);
         return queryByType;
     }
@@ -558,7 +558,7 @@ public final class DownloadManagerModule extends BaseModule {
 
     /* renamed from: a */
     private DownloadTaskInfo findTaskBySavePath(String str) {
-        for (DownloadTaskInfo downloadTaskInfo : this.f5792a) {
+        for (DownloadTaskInfo downloadTaskInfo : this.downloadTaskInfoList) {
             if (str.equals(downloadTaskInfo.getSavePath())) {
                 return downloadTaskInfo;
             }
@@ -607,8 +607,8 @@ public final class DownloadManagerModule extends BaseModule {
     private void showAllTasksCompletedNotification() {
         Context context = sContext;
         int i = R.string.notification_task_completed;
-        int i2 = this.f5794c + 1;
-        this.f5794c = i2;
+        int i2 = this.stateValue3 + 1;
+        this.stateValue3 = i2;
         Notification createDownloadNotification = createDownloadNotification(context.getString(i, Integer.valueOf(i2)), sContext.getString(R.string.notification_download_click_hint), System.currentTimeMillis(), 0);
         createDownloadNotification.flags |= 16;
         NotificationUtils.notify(15121730, createDownloadNotification);
@@ -658,16 +658,16 @@ public final class DownloadManagerModule extends BaseModule {
 
     /* renamed from: g */
     private int getDownloadingTaskCount() {
-        f5790d.lock();
-        int size = this.f5792a.size();
-        Iterator<DownloadTaskInfo> it = this.f5792a.iterator();
+        CONST_REENTRANT_LOCK2.lock();
+        int size = this.downloadTaskInfoList.size();
+        Iterator<DownloadTaskInfo> it = this.downloadTaskInfoList.iterator();
         while (true) {
             int i = size;
             if (it.hasNext()) {
                 DownloadTaskInfo next = it.next();
                 size = i - ((DownloadTaskInfo.TYPE_SKIN == next.getType() || DownloadTaskInfo.TYPE_PLUGIN == next.getType()) ? 1 : 0);
             } else {
-                f5790d.unlock();
+                CONST_REENTRANT_LOCK2.unlock();
                 return i;
             }
         }

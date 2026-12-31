@@ -37,7 +37,7 @@ public abstract class MVListFragment extends ListLoadingFragment<MVOnlineData> {
 
     @Override // android.widget.AdapterView.OnItemLongClickListener
     public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
-        ((AbstractView$OnClickListenerC1592a) this.mListAdapter).m5543a((MVOnlineData) view.getTag(R.id.view_bind_data), getActivity());
+        ((AbstractView$OnClickListenerC1592a) this.mListAdapter).showActionPopup14((MVOnlineData) view.getTag(R.id.view_bind_data), getActivity());
         return true;
     }
 
@@ -77,24 +77,24 @@ public abstract class MVListFragment extends ListLoadingFragment<MVOnlineData> {
     protected static abstract class AbstractView$OnClickListenerC1592a extends BaseListAdapter<MVOnlineData> implements View.OnClickListener {
 
         /* renamed from: e */
-        protected Activity f5263e;
+        protected Activity activity3;
 
         /* renamed from: a */
-        protected abstract void mo5542a(ActionItem actionItem, int i, MVOnlineData mVOnlineData);
+        protected abstract void handleActionItem2(ActionItem actionItem, int i, MVOnlineData mVOnlineData);
 
         /* renamed from: a */
-        protected abstract ActionItem[] mo5544a(MVOnlineData mVOnlineData);
+        protected abstract ActionItem[] getActionItemArray3(MVOnlineData mVOnlineData);
 
         /* renamed from: a */
-        public void m5546a(Activity activity) {
-            this.f5263e = activity;
+        public void setActivity3(Activity activity) {
+            this.activity3 = activity;
         }
 
         @Override // com.sds.android.ttpod.adapter.BaseListAdapter
         /* renamed from: a */
         protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             View inflate = this.layoutInflater.inflate(R.layout.mv_list_item, viewGroup, false);
-            inflate.setTag(new C1594a(inflate));
+            inflate.setTag(new ViewHolder19(inflate));
             return inflate;
         }
 
@@ -106,16 +106,16 @@ public abstract class MVListFragment extends ListLoadingFragment<MVOnlineData> {
             if (this.dataList != null) {
                 MVOnlineData mVOnlineData2 = (MVOnlineData) this.dataList.get(i);
                 view.setTag(R.id.view_bind_data, mVOnlineData2);
-                C1594a c1594a = (C1594a) view.getTag();
-                c1594a.f5268c.setText(mVOnlineData2.getName());
-                c1594a.f5269d.setText(mVOnlineData2.getSinger());
-                c1594a.f5266a.setTag(R.id.view_bind_data, mVOnlineData2);
-                c1594a.f5266a.setOnClickListener(this);
-                ImageCacheUtils.displayImage(c1594a.f5270e, mVOnlineData2.getPicUrl(), this.f5263e.getResources().getDimensionPixelSize(R.dimen.mv_thumbnail_width), this.f5263e.getResources().getDimensionPixelSize(R.dimen.mv_thumbnail_height), (int) R.drawable.img_mv_default_image);
-                ThemeManager.applyTheme(c1594a.f5268c, ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.applyTheme(c1594a.f5269d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeManager.applyTheme(c1594a.f5267b, ThemeElement.SONG_LIST_ITEM_MENU_IMAGE);
-                ThemeUtils.applyIconText(c1594a.f5267b, (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ViewHolder19 c1594a = (ViewHolder19) view.getTag();
+                c1594a.mvName.setText(mVOnlineData2.getName());
+                c1594a.mvDescription.setText(mVOnlineData2.getSinger());
+                c1594a.menuView.setTag(R.id.view_bind_data, mVOnlineData2);
+                c1594a.menuView.setOnClickListener(this);
+                ImageCacheUtils.displayImage(c1594a.mvImg, mVOnlineData2.getPicUrl(), this.activity3.getResources().getDimensionPixelSize(R.dimen.mv_thumbnail_width), this.activity3.getResources().getDimensionPixelSize(R.dimen.mv_thumbnail_height), (int) R.drawable.img_mv_default_image);
+                ThemeManager.applyTheme(c1594a.mvName, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(c1594a.mvDescription, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(c1594a.menuIconImage, ThemeElement.SONG_LIST_ITEM_MENU_IMAGE);
+                ThemeUtils.applyIconText(c1594a.menuIconImage, (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
             }
         }
 
@@ -123,18 +123,18 @@ public abstract class MVListFragment extends ListLoadingFragment<MVOnlineData> {
         public void onClick(View view) {
             MVOnlineData mVOnlineData = (MVOnlineData) view.getTag(R.id.view_bind_data);
             if (mVOnlineData != null) {
-                m5543a(mVOnlineData, this.f5263e);
+                showActionPopup14(mVOnlineData, this.activity3);
                 //MVStatistic.m5070d();
             }
         }
 
         /* renamed from: a */
-        public void m5543a(final MVOnlineData mVOnlineData, Context context) {
-            PopupsUtils.m6725a(context, mo5544a(mVOnlineData), context.getString(R.string.mv_download) + " : " + mVOnlineData.getName(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.a.1
+        public void showActionPopup14(final MVOnlineData mVOnlineData, Context context) {
+            PopupsUtils.getListDialog(context, getActionItemArray3(mVOnlineData), context.getString(R.string.mv_download) + " : " + mVOnlineData.getName(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.a.1
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
-                public void mo5409a(ActionItem actionItem, int i) {
-                    AbstractView$OnClickListenerC1592a.this.mo5542a(actionItem, i, mVOnlineData);
+                public void savePreferenceValue5(ActionItem actionItem, int i) {
+                    AbstractView$OnClickListenerC1592a.this.handleActionItem2(actionItem, i, mVOnlineData);
                 }
             });
         }
@@ -142,55 +142,55 @@ public abstract class MVListFragment extends ListLoadingFragment<MVOnlineData> {
         /* JADX INFO: Access modifiers changed from: protected */
         /* renamed from: com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment$a$a */
         /* loaded from: classes.dex */
-        public static class C1594a {
+        public static class ViewHolder19 {
 
             /* renamed from: a */
-            private View f5266a;
+            private View menuView;
 
             /* renamed from: b */
-            private IconTextView f5267b;
+            private IconTextView menuIconImage;
 
             /* renamed from: c */
-            private TextView f5268c;
+            private TextView mvName;
 
             /* renamed from: d */
-            private TextView f5269d;
+            private TextView mvDescription;
 
             /* renamed from: e */
-            private ModifyFitCenterImageView f5270e;
+            private ModifyFitCenterImageView mvImg;
 
-            public C1594a(View view) {
-                this.f5268c = (TextView) view.findViewById(R.id.mv_name);
-                this.f5270e = (ModifyFitCenterImageView) view.findViewById(R.id.mv_img);
-                this.f5269d = (TextView) view.findViewById(R.id.mv_description);
-                this.f5266a = view.findViewById(R.id.menu_view);
-                this.f5267b = (IconTextView) view.findViewById(R.id.menu_icon_image);
-                this.f5267b.setText(R.string.icon_arrow_down);
+            public ViewHolder19(View view) {
+                this.mvName = (TextView) view.findViewById(R.id.mv_name);
+                this.mvImg = (ModifyFitCenterImageView) view.findViewById(R.id.mv_img);
+                this.mvDescription = (TextView) view.findViewById(R.id.mv_description);
+                this.menuView = view.findViewById(R.id.menu_view);
+                this.menuIconImage = (IconTextView) view.findViewById(R.id.menu_icon_image);
+                this.menuIconImage.setText(R.string.icon_arrow_down);
             }
 
             /* renamed from: a */
-            public View m5541a() {
-                return this.f5266a;
+            public View getMenuView() {
+                return this.menuView;
             }
 
             /* renamed from: b */
-            public IconTextView m5539b() {
-                return this.f5267b;
+            public IconTextView getMenuIconImage() {
+                return this.menuIconImage;
             }
 
             /* renamed from: c */
-            public TextView m5537c() {
-                return this.f5268c;
+            public TextView getMvName() {
+                return this.mvName;
             }
 
             /* renamed from: d */
-            public TextView m5535d() {
-                return this.f5269d;
+            public TextView getMvDescription() {
+                return this.mvDescription;
             }
 
             /* renamed from: e */
-            public ImageView m5533e() {
-                return this.f5270e;
+            public ImageView getMvImg() {
+                return this.mvImg;
             }
         }
     }

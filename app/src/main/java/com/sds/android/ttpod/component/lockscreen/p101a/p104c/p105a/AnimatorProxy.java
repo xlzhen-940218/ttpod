@@ -15,70 +15,70 @@ import java.util.WeakHashMap;
 public final class AnimatorProxy extends Animation {
 
     /* renamed from: a */
-    public static final boolean f4718a;
+    public static final boolean CONST_ENABLED;
 
     /* renamed from: b */
-    private static final WeakHashMap<View, AnimatorProxy> f4719b;
+    private static final WeakHashMap<View, AnimatorProxy> CONST_WEAK_HASH_MAP;
 
     /* renamed from: c */
-    private final WeakReference<View> f4720c;
+    private final WeakReference<View> viewRef;
 
     /* renamed from: e */
-    private boolean f4722e;
+    private boolean isEnabled;
 
     /* renamed from: g */
-    private float f4724g;
+    private float ratio;
 
     /* renamed from: h */
-    private float f4725h;
+    private float ratio2;
 
     /* renamed from: i */
-    private float f4726i;
+    private float ratio3;
 
     /* renamed from: j */
-    private float f4727j;
+    private float ratio4;
 
     /* renamed from: k */
-    private float f4728k;
+    private float ratio5;
 
     /* renamed from: n */
-    private float f4731n;
+    private float ratio6;
 
     /* renamed from: o */
-    private float f4732o;
+    private float ratio7;
 
     /* renamed from: d */
-    private final Camera f4721d = new Camera();
+    private final Camera camera = new Camera();
 
     /* renamed from: f */
-    private float f4723f = 1.0f;
+    private float ratio8 = 1.0f;
 
     /* renamed from: l */
-    private float f4729l = 1.0f;
+    private float ratio9 = 1.0f;
 
     /* renamed from: m */
-    private float f4730m = 1.0f;
+    private float ratio10 = 1.0f;
 
     /* renamed from: p */
-    private final RectF f4733p = new RectF();
+    private final RectF rectF = new RectF();
 
     /* renamed from: q */
-    private final RectF f4734q = new RectF();
+    private final RectF rectF2 = new RectF();
 
     /* renamed from: r */
-    private final Matrix f4735r = new Matrix();
+    private final Matrix matrix = new Matrix();
 
     static {
-        f4718a = Integer.valueOf(Build.VERSION.SDK).intValue() < 11;
-        f4719b = new WeakHashMap<>();
+        CONST_ENABLED = Integer.valueOf(Build.VERSION.SDK).intValue() < 11;
+        CONST_WEAK_HASH_MAP = new WeakHashMap<>();
     }
 
     /* renamed from: a */
-    public static AnimatorProxy m5956a(View view) {
-        AnimatorProxy animatorProxy = f4719b.get(view);
+    public static AnimatorProxy getAnimatorProxy(View view) {
+        AnimatorProxy animatorProxy = CONST_WEAK_HASH_MAP.get(view);
         if (animatorProxy == null || animatorProxy != view.getAnimation()) {
             AnimatorProxy animatorProxy2 = new AnimatorProxy(view);
-            f4719b.put(view, animatorProxy2);
+            CONST_WEAK_HASH_MAP.put(view, animatorProxy2);
             return animatorProxy2;
         }
         return animatorProxy;
@@ -88,19 +88,19 @@ public final class AnimatorProxy extends Animation {
         setDuration(0L);
         setFillAfter(true);
         view.setAnimation(this);
-        this.f4720c = new WeakReference<>(view);
+        this.viewRef = new WeakReference<>(view);
     }
 
     /* renamed from: a */
-    public float m5961a() {
-        return this.f4723f;
+    public float getRatio8() {
+        return this.ratio8;
     }
 
     /* renamed from: a */
-    public void m5960a(float f) {
-        if (this.f4723f != f) {
-            this.f4723f = f;
-            View view = this.f4720c.get();
+    public void handleRatio12(float f) {
+        if (this.ratio8 != f) {
+            this.ratio8 = f;
+            View view = this.viewRef.get();
             if (view != null) {
                 view.invalidate();
             }
@@ -108,108 +108,108 @@ public final class AnimatorProxy extends Animation {
     }
 
     /* renamed from: b */
-    public float m5955b() {
-        return this.f4724g;
+    public float getRatio() {
+        return this.ratio;
     }
 
     /* renamed from: b */
-    public void m5954b(float f) {
-        if (!this.f4722e || this.f4724g != f) {
-            m5930o();
-            this.f4722e = true;
-            this.f4724g = f;
-            m5929p();
+    public void handleRatio11(float f) {
+        if (!this.isEnabled || this.ratio != f) {
+            performAction2();
+            this.isEnabled = true;
+            this.ratio = f;
+            performAction();
         }
     }
 
     /* renamed from: c */
-    public float m5952c() {
-        return this.f4725h;
+    public float getRatio2() {
+        return this.ratio2;
     }
 
     /* renamed from: c */
-    public void m5951c(float f) {
-        if (!this.f4722e || this.f4725h != f) {
-            m5930o();
-            this.f4722e = true;
-            this.f4725h = f;
-            m5929p();
+    public void handleRatio10(float f) {
+        if (!this.isEnabled || this.ratio2 != f) {
+            performAction2();
+            this.isEnabled = true;
+            this.ratio2 = f;
+            performAction();
         }
     }
 
     /* renamed from: d */
-    public float m5950d() {
-        return this.f4728k;
+    public float getRatio5() {
+        return this.ratio5;
     }
 
     /* renamed from: d */
-    public void m5949d(float f) {
-        if (this.f4728k != f) {
-            m5930o();
-            this.f4728k = f;
-            m5929p();
+    public void handleRatio9(float f) {
+        if (this.ratio5 != f) {
+            performAction2();
+            this.ratio5 = f;
+            performAction();
         }
     }
 
     /* renamed from: e */
-    public float m5948e() {
-        return this.f4726i;
+    public float getRatio3() {
+        return this.ratio3;
     }
 
     /* renamed from: e */
-    public void m5947e(float f) {
-        if (this.f4726i != f) {
-            m5930o();
-            this.f4726i = f;
-            m5929p();
+    public void handleRatio8(float f) {
+        if (this.ratio3 != f) {
+            performAction2();
+            this.ratio3 = f;
+            performAction();
         }
     }
 
     /* renamed from: f */
-    public float m5946f() {
-        return this.f4727j;
+    public float getRatio4() {
+        return this.ratio4;
     }
 
     /* renamed from: f */
-    public void m5945f(float f) {
-        if (this.f4727j != f) {
-            m5930o();
-            this.f4727j = f;
-            m5929p();
+    public void handleRatio7(float f) {
+        if (this.ratio4 != f) {
+            performAction2();
+            this.ratio4 = f;
+            performAction();
         }
     }
 
     /* renamed from: g */
-    public float m5944g() {
-        return this.f4729l;
+    public float getRatio9() {
+        return this.ratio9;
     }
 
     /* renamed from: g */
-    public void m5943g(float f) {
-        if (this.f4729l != f) {
-            m5930o();
-            this.f4729l = f;
-            m5929p();
+    public void handleRatio6(float f) {
+        if (this.ratio9 != f) {
+            performAction2();
+            this.ratio9 = f;
+            performAction();
         }
     }
 
     /* renamed from: h */
-    public float m5942h() {
-        return this.f4730m;
+    public float getRatio10() {
+        return this.ratio10;
     }
 
     /* renamed from: h */
-    public void m5941h(float f) {
-        if (this.f4730m != f) {
-            m5930o();
-            this.f4730m = f;
-            m5929p();
+    public void handleRatio5(float f) {
+        if (this.ratio10 != f) {
+            performAction2();
+            this.ratio10 = f;
+            performAction();
         }
     }
 
     /* renamed from: i */
-    public int m5940i() {
-        View view = this.f4720c.get();
+    public int computeValue4() {
+        View view = this.viewRef.get();
         if (view == null) {
             return 0;
         }
@@ -217,16 +217,16 @@ public final class AnimatorProxy extends Animation {
     }
 
     /* renamed from: a */
-    public void m5959a(int i) {
-        View view = this.f4720c.get();
+    public void updateContent2(int i) {
+        View view = this.viewRef.get();
         if (view != null) {
             view.scrollTo(i, view.getScrollY());
         }
     }
 
     /* renamed from: j */
-    public int m5938j() {
-        View view = this.f4720c.get();
+    public int computeValue3() {
+        View view = this.viewRef.get();
         if (view == null) {
             return 0;
         }
@@ -234,101 +234,101 @@ public final class AnimatorProxy extends Animation {
     }
 
     /* renamed from: b */
-    public void m5953b(int i) {
-        View view = this.f4720c.get();
+    public void updateContent(int i) {
+        View view = this.viewRef.get();
         if (view != null) {
             view.scrollTo(view.getScrollX(), i);
         }
     }
 
     /* renamed from: k */
-    public float m5936k() {
-        return this.f4731n;
+    public float getRatio6() {
+        return this.ratio6;
     }
 
     /* renamed from: i */
-    public void m5939i(float f) {
-        if (this.f4731n != f) {
-            m5930o();
-            this.f4731n = f;
-            m5929p();
+    public void handleRatio4(float f) {
+        if (this.ratio6 != f) {
+            performAction2();
+            this.ratio6 = f;
+            performAction();
         }
     }
 
     /* renamed from: l */
-    public float m5934l() {
-        return this.f4732o;
+    public float getRatio7() {
+        return this.ratio7;
     }
 
     /* renamed from: j */
-    public void m5937j(float f) {
-        if (this.f4732o != f) {
-            m5930o();
-            this.f4732o = f;
-            m5929p();
+    public void handleRatio3(float f) {
+        if (this.ratio7 != f) {
+            performAction2();
+            this.ratio7 = f;
+            performAction();
         }
     }
 
     /* renamed from: m */
-    public float m5932m() {
-        View view = this.f4720c.get();
+    public float computeValue2() {
+        View view = this.viewRef.get();
         if (view == null) {
             return 0.0f;
         }
-        return view.getLeft() + this.f4731n;
+        return view.getLeft() + this.ratio6;
     }
 
     /* renamed from: k */
-    public void m5935k(float f) {
-        View view = this.f4720c.get();
+    public void handleRatio2(float f) {
+        View view = this.viewRef.get();
         if (view != null) {
-            m5939i(f - view.getLeft());
+            handleRatio4(f - view.getLeft());
         }
     }
 
     /* renamed from: n */
-    public float m5931n() {
-        View view = this.f4720c.get();
+    public float computeValue() {
+        View view = this.viewRef.get();
         if (view == null) {
             return 0.0f;
         }
-        return view.getTop() + this.f4732o;
+        return view.getTop() + this.ratio7;
     }
 
     /* renamed from: l */
-    public void m5933l(float f) {
-        View view = this.f4720c.get();
+    public void handleRatio(float f) {
+        View view = this.viewRef.get();
         if (view != null) {
-            m5937j(f - view.getTop());
+            handleRatio3(f - view.getTop());
         }
     }
 
     /* renamed from: o */
-    private void m5930o() {
-        View view = this.f4720c.get();
+    private void performAction2() {
+        View view = this.viewRef.get();
         if (view != null) {
-            m5957a(this.f4733p, view);
+            handleRectF(this.rectF, view);
         }
     }
 
     /* renamed from: p */
-    private void m5929p() {
-        View view = this.f4720c.get();
+    private void performAction() {
+        View view = this.viewRef.get();
         if (view != null && view.getParent() != null) {
-            RectF rectF = this.f4734q;
-            m5957a(rectF, view);
-            rectF.union(this.f4733p);
+            RectF rectF = this.rectF2;
+            handleRectF(rectF, view);
+            rectF.union(this.rectF);
             ((View) view.getParent()).invalidate((int) Math.floor(rectF.left), (int) Math.floor(rectF.top), (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
         }
     }
 
     /* renamed from: a */
-    private void m5957a(RectF rectF, View view) {
+    private void handleRectF(RectF rectF, View view) {
         rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        Matrix matrix = this.f4735r;
+        Matrix matrix = this.matrix;
         matrix.reset();
-        m5958a(matrix, view);
-        this.f4735r.mapRect(rectF);
+        handleMatrix(matrix, view);
+        this.matrix.mapRect(rectF);
         rectF.offset(view.getLeft(), view.getTop());
         if (rectF.right < rectF.left) {
             float f = rectF.right;
@@ -343,17 +343,17 @@ public final class AnimatorProxy extends Animation {
     }
 
     /* renamed from: a */
-    private void m5958a(Matrix matrix, View view) {
+    private void handleMatrix(Matrix matrix, View view) {
         float width = view.getWidth();
         float height = view.getHeight();
-        boolean z = this.f4722e;
-        float f = z ? this.f4724g : width / 2.0f;
-        float f2 = z ? this.f4725h : height / 2.0f;
-        float f3 = this.f4726i;
-        float f4 = this.f4727j;
-        float f5 = this.f4728k;
+        boolean z = this.isEnabled;
+        float f = z ? this.ratio : width / 2.0f;
+        float f2 = z ? this.ratio2 : height / 2.0f;
+        float f3 = this.ratio3;
+        float f4 = this.ratio4;
+        float f5 = this.ratio5;
         if (f3 != 0.0f || f4 != 0.0f || f5 != 0.0f) {
-            Camera camera = this.f4721d;
+            Camera camera = this.camera;
             camera.save();
             camera.rotateX(f3);
             camera.rotateY(f4);
@@ -363,21 +363,21 @@ public final class AnimatorProxy extends Animation {
             matrix.preTranslate(-f, -f2);
             matrix.postTranslate(f, f2);
         }
-        float f6 = this.f4729l;
-        float f7 = this.f4730m;
+        float f6 = this.ratio9;
+        float f7 = this.ratio10;
         if (f6 != 1.0f || f7 != 1.0f) {
             matrix.postScale(f6, f7);
             matrix.postTranslate((-(f / width)) * ((f6 * width) - width), (-(f2 / height)) * ((f7 * height) - height));
         }
-        matrix.postTranslate(this.f4731n, this.f4732o);
+        matrix.postTranslate(this.ratio6, this.ratio7);
     }
 
     @Override // android.view.animation.Animation
     protected void applyTransformation(float f, Transformation transformation) {
-        View view = this.f4720c.get();
+        View view = this.viewRef.get();
         if (view != null) {
-            transformation.setAlpha(this.f4723f);
-            m5958a(transformation.getMatrix(), view);
+            transformation.setAlpha(this.ratio8);
+            handleMatrix(transformation.getMatrix(), view);
         }
     }
 }

@@ -84,7 +84,7 @@ public class SlidingPagerFragment extends Fragment {
         this.mDotListLayout = (LinearLayout) inflate.findViewById(R.id.layout_dotlist);
         initDotList();
         this.mViewPager = (ViewPager) inflate.findViewById(R.id.pager);
-        this.mViewPager.setAdapter(new C1350a());
+        this.mViewPager.setAdapter(new ListItemAdapter());
         this.mViewPager.setOnPageChangeListener(this.mOnPageChangeListener);
         this.mViewPager.setCurrentItem(this.mSize * 100);
         return inflate;
@@ -142,8 +142,8 @@ public class SlidingPagerFragment extends Fragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.SlidingPagerFragment$a */
     /* loaded from: classes.dex */
-    class C1350a extends PagerAdapter {
-        C1350a() {
+    class ListItemAdapter extends PagerAdapter {
+        ListItemAdapter() {
         }
 
         @Override // android.support.v4.view.PagerAdapter

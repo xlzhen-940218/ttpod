@@ -23,12 +23,12 @@ public class ContactUsActivity extends SlidingClosableActivity {
     private static final int ID_SERVICE_MAIL = 5;
     private static final int ID_WECHAT = 3;
     private static final int ID_WEIBO = 2;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.ContactUsActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.ContactUsActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
             ContactUsActivity contactUsActivity = ContactUsActivity.this;
-            switch (actionItem.m7005e()) {
+            switch (actionItem.getStateValue()) {
                 case 1:
                     ContactUsActivity.startupExternalBrowser(contactUsActivity, "http://quan.dongting.com");
                     return;
@@ -66,8 +66,8 @@ public class ContactUsActivity extends SlidingClosableActivity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.activity_setting_main);
-        SettingUtils.m7778a(this);
-        ((LinearLayout) findViewById(R.id.setting_card_container)).addView(buildContactCard().m6992e());
+        SettingUtils.handleActionBarActivity(this);
+        ((LinearLayout) findViewById(R.id.setting_card_container)).addView(buildContactCard().getViewValue());
     }
 
     private Card buildContactCard() {

@@ -33,7 +33,7 @@ import java.util.List;
 public class SlidingClosableRelativeLayout extends RelativeLayout {
 
     /* renamed from: c */
-    private static final Interpolator f7946c = new Interpolator() { // from class: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.1
+    private static final Interpolator CONST_INTERPOLATOR = new Interpolator() { // from class: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.1
         @Override // android.animation.TimeInterpolator
         public float getInterpolation(float f) {
             float f2 = f - 1.0f;
@@ -42,109 +42,109 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     };
 
     /* renamed from: A */
-    private int f7947A;
+    private int stateValue;
 
     /* renamed from: B */
-    private int f7948B;
+    private int stateValue2;
 
     /* renamed from: C */
-    private boolean f7949C;
+    private boolean isEnabled;
 
     /* renamed from: D */
-    private InterfaceC2238b f7950D;
+    private ActionCallback actionCallback;
 
     /* renamed from: E */
-    private OnSlidingCloseListener f7951E;
+    private OnSlidingCloseListener onSlidingCloseListener;
 
     /* renamed from: F */
-    private InterfaceC2239c f7952F;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: G */
-    private Bitmap f7953G;
+    private Bitmap bitmap;
 
     /* renamed from: H */
-    private Rect f7954H;
+    private Rect rect;
 
     /* renamed from: I */
-    private boolean f7955I;
+    private boolean isEnabled2;
 
     /* renamed from: J */
-    private List<Rect> f7956J;
+    private List<Rect> rectList;
 
     /* renamed from: a */
-    protected int f7957a;
+    protected int stateValue3;
 
     /* renamed from: b */
-    private boolean f7958b;
+    private boolean isEnabled3;
 
     /* renamed from: d */
-    private int f7959d;
+    private int stateValue4;
 
     /* renamed from: e */
-    private boolean f7960e;
+    private boolean isEnabled4;
 
     /* renamed from: f */
-    private boolean f7961f;
+    private boolean isEnabled5;
 
     /* renamed from: g */
-    private int f7962g;
+    private int stateValue5;
 
     /* renamed from: h */
-    private float f7963h;
+    private float ratio;
 
     /* renamed from: i */
-    private float f7964i;
+    private float ratio2;
 
     /* renamed from: j */
-    private Scroller f7965j;
+    private Scroller scroller;
 
     /* renamed from: k */
-    private boolean f7966k;
+    private boolean isEnabled6;
 
     /* renamed from: l */
-    private boolean f7967l;
+    private boolean isEnabled7;
 
     /* renamed from: m */
-    private int f7968m;
+    private int stateValue6;
 
     /* renamed from: n */
-    private float f7969n;
+    private float ratio3;
 
     /* renamed from: o */
-    private float f7970o;
+    private float ratio4;
 
     /* renamed from: p */
-    private VelocityTracker f7971p;
+    private VelocityTracker velocityTracker;
 
     /* renamed from: q */
-    private int f7972q;
+    private int stateValue7;
 
     /* renamed from: r */
-    private int f7973r;
+    private int stateValue8;
 
     /* renamed from: s */
-    private int f7974s;
+    private int stateValue9;
 
     /* renamed from: t */
-    private int f7975t;
+    private int stateValue10;
 
     /* renamed from: u */
-    private Drawable f7976u;
+    private Drawable drawable;
 
     /* renamed from: v */
-    private Drawable f7977v;
+    private Drawable drawable2;
 
     /* renamed from: w */
-    private Drawable f7978w;
+    private Drawable drawable3;
 
     /* renamed from: x */
-    private Drawable f7979x;
+    private Drawable drawable4;
 
     /* renamed from: y */
-    private int f7980y;
+    private int stateValue11;
 
     /* renamed from: z */
-    private int f7981z;
+    private int stateValue12;
 
     /* renamed from: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout$a */
     /* loaded from: classes.dex */
@@ -155,72 +155,72 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
 
     /* renamed from: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2238b {
+    public interface ActionCallback {
         /* renamed from: a */
-        void m1482a();
+        void performAction();
     }
 
     /* renamed from: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC2239c {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo1481a();
+        void performAction63();
 
         /* renamed from: b */
-        void mo1480b();
+        void performAction62();
     }
 
     public SlidingClosableRelativeLayout(Context context) {
         super(context);
-        this.f7958b = false;
-        this.f7959d = 0;
-        this.f7967l = true;
-        this.f7968m = 3;
-        this.f7957a = -1;
-        this.f7947A = 0;
-        this.f7948B = 0;
-        this.f7949C = true;
-        this.f7954H = new Rect();
-        this.f7955I = true;
-        this.f7956J = new ArrayList();
-        m1529a(context, (AttributeSet) null);
+        this.isEnabled3 = false;
+        this.stateValue4 = 0;
+        this.isEnabled7 = true;
+        this.stateValue6 = 3;
+        this.stateValue3 = -1;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.isEnabled = true;
+        this.rect = new Rect();
+        this.isEnabled2 = true;
+        this.rectList = new ArrayList();
+        handleContext(context, (AttributeSet) null);
     }
 
     public SlidingClosableRelativeLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7958b = false;
-        this.f7959d = 0;
-        this.f7967l = true;
-        this.f7968m = 3;
-        this.f7957a = -1;
-        this.f7947A = 0;
-        this.f7948B = 0;
-        this.f7949C = true;
-        this.f7954H = new Rect();
-        this.f7955I = true;
-        this.f7956J = new ArrayList();
-        m1529a(context, attributeSet);
+        this.isEnabled3 = false;
+        this.stateValue4 = 0;
+        this.isEnabled7 = true;
+        this.stateValue6 = 3;
+        this.stateValue3 = -1;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.isEnabled = true;
+        this.rect = new Rect();
+        this.isEnabled2 = true;
+        this.rectList = new ArrayList();
+        handleContext(context, attributeSet);
     }
 
     public SlidingClosableRelativeLayout(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7958b = false;
-        this.f7959d = 0;
-        this.f7967l = true;
-        this.f7968m = 3;
-        this.f7957a = -1;
-        this.f7947A = 0;
-        this.f7948B = 0;
-        this.f7949C = true;
-        this.f7954H = new Rect();
-        this.f7955I = true;
-        this.f7956J = new ArrayList();
-        m1529a(context, attributeSet);
+        this.isEnabled3 = false;
+        this.stateValue4 = 0;
+        this.isEnabled7 = true;
+        this.stateValue6 = 3;
+        this.stateValue3 = -1;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.isEnabled = true;
+        this.rect = new Rect();
+        this.isEnabled2 = true;
+        this.rectList = new ArrayList();
+        handleContext(context, attributeSet);
     }
 
     /* renamed from: a */
     @SuppressLint("ResourceType")
-    void m1529a(Context context, AttributeSet attributeSet) {
+    void handleContext(Context context, AttributeSet attributeSet) {
         if (attributeSet != null) {
             TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.SlidingClosableRelativeLayout);
             setInitSlidingOpenState(obtainStyledAttributes.getBoolean(R.styleable.SlidingClosableRelativeLayout_open_state, true));
@@ -230,74 +230,74 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
         setWillNotDraw(true);
         setDescendantFocusability(AccessibilityEventCompat.TYPE_GESTURE_DETECTION_START);
         setFocusable(true);
-        this.f7965j = new Scroller(context, f7946c);
+        this.scroller = new Scroller(context, CONST_INTERPOLATOR);
         ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-        this.f7962g = ViewConfigurationCompat.getScaledPagingTouchSlop(viewConfiguration);
-        this.f7972q = viewConfiguration.getScaledMinimumFlingVelocity();
-        this.f7973r = viewConfiguration.getScaledMaximumFlingVelocity();
+        this.stateValue5 = ViewConfigurationCompat.getScaledPagingTouchSlop(viewConfiguration);
+        this.stateValue7 = viewConfiguration.getScaledMinimumFlingVelocity();
+        this.stateValue8 = viewConfiguration.getScaledMaximumFlingVelocity();
         float f = context.getResources().getDisplayMetrics().density;
-        this.f7974s = (int) (80.0f * f);
-        this.f7975t = (int) (2.0f * f);
-        this.f7980y = (int) (5.0f * f);
-        this.f7981z = (int) (f * 5.0f);
+        this.stateValue9 = (int) (80.0f * f);
+        this.stateValue10 = (int) (2.0f * f);
+        this.stateValue11 = (int) (5.0f * f);
+        this.stateValue12 = (int) (f * 5.0f);
         if (ViewCompat.getImportantForAccessibility(this) == ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_AUTO) {
             ViewCompat.setImportantForAccessibility(this, ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_YES);
         }
     }
 
     /* renamed from: a */
-    public void m1530a(int i, int i2, int i3, int i4) {
-        this.f7954H.set(i, i2, i3, i4);
+    public void updateContent6(int i, int i2, int i3, int i4) {
+        this.rect.set(i, i2, i3, i4);
     }
 
     public void setEnableScrollingMask(boolean z) {
-        this.f7967l = z;
+        this.isEnabled7 = z;
     }
 
-    public void setOnSlidingOpenListener(InterfaceC2238b interfaceC2238b) {
-        this.f7950D = interfaceC2238b;
+    public void setOnSlidingOpenListener(ActionCallback interfaceC2238b) {
+        this.actionCallback = interfaceC2238b;
     }
 
     public void setOnSlidingCloseListener(OnSlidingCloseListener interfaceC2237a) {
-        this.f7951E = interfaceC2237a;
+        this.onSlidingCloseListener = interfaceC2237a;
     }
 
     public void setEnableMarginOpen(boolean z) {
-        this.f7955I = z;
+        this.isEnabled2 = z;
     }
 
-    public void setOnSlidingScrollListener(InterfaceC2239c interfaceC2239c) {
-        this.f7952F = interfaceC2239c;
+    public void setOnSlidingScrollListener(ActionCallback2 interfaceC2239c) {
+        this.actionCallback2 = interfaceC2239c;
     }
 
     /* renamed from: a */
-    private void m1525a(MotionEvent motionEvent, int i) {
+    private void handleMotionEvent3(MotionEvent motionEvent, int i) {
         int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, i);
-        this.f7969n = MotionEventCompat.getX(motionEvent, findPointerIndex);
-        this.f7970o = MotionEventCompat.getY(motionEvent, findPointerIndex);
+        this.ratio3 = MotionEventCompat.getX(motionEvent, findPointerIndex);
+        this.ratio4 = MotionEventCompat.getY(motionEvent, findPointerIndex);
     }
 
     /* renamed from: i */
-    private void m1493i() {
-        this.f7963h = this.f7969n;
-        this.f7964i = this.f7970o;
+    private void performAction11() {
+        this.ratio = this.ratio3;
+        this.ratio2 = this.ratio4;
     }
 
     private void setScrollState(int i) {
-        if (this.f7959d != i) {
-            this.f7959d = i;
+        if (this.stateValue4 != i) {
+            this.stateValue4 = i;
         }
     }
 
     private void setMotionState(int i) {
-        if (this.f7947A != i) {
-            this.f7947A = i;
+        if (this.stateValue != i) {
+            this.stateValue = i;
         }
     }
 
     /* renamed from: a */
-    public boolean m1534a() {
-        return this.f7947A == 1;
+    public boolean checkCondition23() {
+        return this.stateValue == 1;
     }
 
     public void setSlidingCloseMode(int i) {
@@ -305,41 +305,41 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
         int i3;
         int i4;
         int i5 = 0;
-        this.f7968m = i;
-        if (this.f7980y <= 0) {
-            this.f7976u = null;
-            this.f7978w = null;
-            this.f7977v = null;
-            this.f7979x = null;
+        this.stateValue6 = i;
+        if (this.stateValue11 <= 0) {
+            this.drawable = null;
+            this.drawable3 = null;
+            this.drawable2 = null;
+            this.drawable4 = null;
             return;
         }
-        if (!m1519b()) {
+        if (!checkCondition17()) {
             i2 = 0;
             i3 = 0;
-        } else if (this.f7976u == null || this.f7978w == null) {
+        } else if (this.drawable == null || this.drawable3 == null) {
             i3 = R.drawable.xml_shadow_left;
             i2 = R.drawable.xml_shadow_right;
         } else {
             return;
         }
-        if (!m1511c()) {
+        if (!checkCondition12()) {
             i4 = 0;
-        } else if (this.f7977v == null || this.f7979x == null) {
+        } else if (this.drawable2 == null || this.drawable4 == null) {
             i4 = R.drawable.xml_shadow_top;
             i5 = R.drawable.xml_shadow_bottom;
         } else {
             return;
         }
-        m1504d(i3, i4, i2, i5);
+        updateContent3(i3, i4, i2, i5);
     }
 
     @Override // android.view.View
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (i == 4 || i == 8) {
-            m1527a((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+            handleDrawable((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
         } else {
-            setSlidingCloseMode(this.f7968m);
+            setSlidingCloseMode(this.stateValue6);
         }
     }
 
@@ -347,27 +347,27 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (z && i3 - i > 0 && i4 - i2 > 0) {
-            if (this.f7948B == 2) {
-                if (!m1507c(false)) {
-                    m1487o();
+            if (this.stateValue2 == 2) {
+                if (!checkCondition9(false)) {
+                    performAction5();
                 }
-            } else if (this.f7948B == 1 && !m1499e(false)) {
-                m1488n();
+            } else if (this.stateValue2 == 1 && !checkCondition5(false)) {
+                performAction6();
             }
-            this.f7948B = -1;
+            this.stateValue2 = -1;
         }
     }
 
     /* renamed from: a */
-    public void m1528a(Rect rect) {
-        this.f7956J.add(rect);
+    public void handleRect(Rect rect) {
+        this.rectList.add(rect);
     }
 
     /* renamed from: b */
-    public boolean m1516b(Rect rect) {
-        for (Rect rect2 : this.f7956J) {
+    public boolean checkCondition14(Rect rect) {
+        for (Rect rect2 : this.rectList) {
             if (rect2 == rect) {
-                this.f7956J.remove(rect2);
+                this.rectList.remove(rect2);
                 return true;
             }
         }
@@ -375,8 +375,8 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: a */
-    private boolean m1526a(MotionEvent motionEvent) {
-        for (Rect rect : this.f7956J) {
+    private boolean checkCondition20(MotionEvent motionEvent) {
+        for (Rect rect : this.rectList) {
             if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                 return true;
             }
@@ -388,88 +388,88 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction() & 255;
         if (action == 3 || action == 1) {
-            this.f7960e = false;
-            this.f7961f = false;
-            this.f7957a = -1;
-            m1489m();
+            this.isEnabled4 = false;
+            this.isEnabled5 = false;
+            this.stateValue3 = -1;
+            performAction7();
             return false;
         }
         if (action != 0) {
-            if (this.f7960e) {
+            if (this.isEnabled4) {
                 return true;
             }
-            if (this.f7961f) {
+            if (this.isEnabled5) {
                 return false;
             }
         }
         switch (action) {
             case 0:
-                if (!m1503d(motionEvent)) {
+                if (!checkCondition7(motionEvent)) {
                     return super.onInterceptTouchEvent(motionEvent);
                 }
-                if (m1526a(motionEvent)) {
+                if (checkCondition20(motionEvent)) {
                     return super.onInterceptTouchEvent(motionEvent);
                 }
-                this.f7957a = MotionEventCompat.getPointerId(motionEvent, 0);
-                m1525a(motionEvent, this.f7957a);
-                m1493i();
-                this.f7961f = false;
-                this.f7965j.computeScrollOffset();
-                if (this.f7959d == 2 && m1509c(this.f7965j.getCurrX(), this.f7965j.getCurrY(), this.f7965j.getFinalX(), this.f7965j.getFinalY())) {
-                    this.f7965j.abortAnimation();
-                    this.f7960e = true;
+                this.stateValue3 = MotionEventCompat.getPointerId(motionEvent, 0);
+                handleMotionEvent3(motionEvent, this.stateValue3);
+                performAction11();
+                this.isEnabled5 = false;
+                this.scroller.computeScrollOffset();
+                if (this.stateValue4 == 2 && checkCondition10(this.scroller.getCurrX(), this.scroller.getCurrY(), this.scroller.getFinalX(), this.scroller.getFinalY())) {
+                    this.scroller.abortAnimation();
+                    this.isEnabled4 = true;
                     setScrollState(1);
                     break;
                 } else {
-                    m1486p();
-                    this.f7960e = false;
+                    performAction4();
+                    this.isEnabled4 = false;
                     break;
                 }
             case 2:
-                int i = this.f7957a;
+                int i = this.stateValue3;
                 if (i != -1) {
                     int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, i);
                     float x = MotionEventCompat.getX(motionEvent, findPointerIndex);
                     float y = MotionEventCompat.getY(motionEvent, findPointerIndex);
-                    float f = x - this.f7969n;
-                    float f2 = y - this.f7970o;
-                    if (m1518b(f, f2) || (m1510c(f, f2) && m1522a(this, false, (int) f, (int) f2, (int) x, (int) y))) {
-                        this.f7969n = x;
-                        this.f7970o = y;
-                        m1493i();
-                        this.f7961f = true;
+                    float f = x - this.ratio3;
+                    float f2 = y - this.ratio4;
+                    if (checkCondition16(f, f2) || (checkCondition11(f, f2) && checkCondition18(this, false, (int) f, (int) f2, (int) x, (int) y))) {
+                        this.ratio3 = x;
+                        this.ratio4 = y;
+                        performAction11();
+                        this.isEnabled5 = true;
                         return false;
                     }
-                    if (m1533a(f, f2)) {
-                        m1505d(x, y);
+                    if (checkCondition22(f, f2)) {
+                        handleRatio(x, y);
                     }
-                    if (this.f7960e && m1497f(x, y)) {
+                    if (this.isEnabled4 && checkCondition3(x, y)) {
                         ViewCompat.postInvalidateOnAnimation(this);
                         break;
                     }
                 }
                 break;
             case 6:
-                m1508c(motionEvent);
+                handleMotionEvent(motionEvent);
                 break;
             default:
-                m1490l();
+                performAction8();
                 break;
         }
-        m1515b(motionEvent);
-        return this.f7960e;
+        handleMotionEvent2(motionEvent);
+        return this.isEnabled4;
     }
 
     public void setCacheEnable(boolean z) {
-        this.f7958b = z;
+        this.isEnabled3 = z;
     }
 
     private void setScrollingCacheEnabled(boolean z) {
         boolean z2;
-        if (this.f7966k != z) {
-            this.f7966k = z;
-            this.f7953G = null;
-            if (this.f7958b) {
+        if (this.isEnabled6 != z) {
+            this.isEnabled6 = z;
+            this.bitmap = null;
+            if (this.isEnabled3) {
                 int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     View childAt = getChildAt(i);
@@ -493,10 +493,10 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: j */
-    private void m1492j() {
-        this.f7960e = true;
-        m1485q();
-        if (this.f7959d == 3) {
+    private void performAction10() {
+        this.isEnabled4 = true;
+        performAction3();
+        if (this.stateValue4 == 3) {
             setMotionState(1);
         }
         setScrollState(1);
@@ -504,72 +504,72 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: d */
-    private void m1505d(float f, float f2) {
-        this.f7969n = m1500e(f, this.f7963h);
-        this.f7970o = m1500e(f2, this.f7964i);
-        m1492j();
+    private void handleRatio(float f, float f2) {
+        this.ratio3 = computeValue(f, this.ratio);
+        this.ratio4 = computeValue(f2, this.ratio2);
+        performAction10();
     }
 
     /* renamed from: k */
-    private void m1491k() {
-        this.f7960e = false;
-        this.f7961f = false;
-        this.f7957a = -1;
-        m1489m();
+    private void performAction9() {
+        this.isEnabled4 = false;
+        this.isEnabled5 = false;
+        this.stateValue3 = -1;
+        performAction7();
     }
 
     /* renamed from: l */
-    private void m1490l() {
-        m1491k();
+    private void performAction8() {
+        performAction9();
         int scrollX = getScrollX();
         int scrollY = getScrollY();
         if (scrollX != 0 || scrollY != 0) {
             if (Math.abs(scrollX) > (getWidth() >> 1) || Math.abs(scrollY) > (getHeight() >> 1)) {
-                m1502d(true);
+                updateContent2(true);
             } else {
                 setScrollState(2);
-                this.f7965j.startScroll(scrollX, scrollY, -scrollX, -scrollY, 600);
+                this.scroller.startScroll(scrollX, scrollY, -scrollX, -scrollY, 600);
                 ViewCompat.postInvalidateOnAnimation(this);
             }
         } else {
             setScrollState(0);
-            m1484r();
+            performAction2();
         }
-        this.f7953G = null;
+        this.bitmap = null;
     }
 
     /* renamed from: m */
-    private void m1489m() {
-        if (this.f7971p != null) {
-            this.f7971p.recycle();
-            this.f7971p = null;
+    private void performAction7() {
+        if (this.velocityTracker != null) {
+            this.velocityTracker.recycle();
+            this.velocityTracker = null;
         }
     }
 
     /* renamed from: b */
-    private void m1515b(MotionEvent motionEvent) {
-        if (this.f7971p == null) {
-            this.f7971p = VelocityTracker.obtain();
+    private void handleMotionEvent2(MotionEvent motionEvent) {
+        if (this.velocityTracker == null) {
+            this.velocityTracker = VelocityTracker.obtain();
         }
-        if (this.f7971p != null) {
-            this.f7971p.addMovement(motionEvent);
+        if (this.velocityTracker != null) {
+            this.velocityTracker.addMovement(motionEvent);
         }
     }
 
     /* renamed from: c */
-    private void m1508c(MotionEvent motionEvent) {
+    private void handleMotionEvent(MotionEvent motionEvent) {
         int actionIndex = MotionEventCompat.getActionIndex(motionEvent);
-        if (MotionEventCompat.getPointerId(motionEvent, actionIndex) == this.f7957a) {
-            this.f7957a = MotionEventCompat.getPointerId(motionEvent, actionIndex == 0 ? 1 : 0);
-            m1525a(motionEvent, this.f7957a);
+        if (MotionEventCompat.getPointerId(motionEvent, actionIndex) == this.stateValue3) {
+            this.stateValue3 = MotionEventCompat.getPointerId(motionEvent, actionIndex == 0 ? 1 : 0);
+            handleMotionEvent3(motionEvent, this.stateValue3);
         }
     }
 
     /* renamed from: d */
-    private boolean m1503d(MotionEvent motionEvent) {
+    private boolean checkCondition7(MotionEvent motionEvent) {
         boolean z = true;
-        if (this.f7959d != 3) {
-            if (this.f7968m == 0 || getChildCount() <= 0) {
+        if (this.stateValue4 != 3) {
+            if (this.stateValue6 == 0 || getChildCount() <= 0) {
                 z = false;
             }
             return z;
@@ -578,11 +578,11 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
         float y = motionEvent.getY();
         int width = getWidth();
         int height = getHeight();
-        if (!this.f7954H.contains((int) motionEvent.getRawX(), (int) motionEvent.getRawY())) {
-            if (!this.f7955I) {
+        if (!this.rect.contains((int) motionEvent.getRawX(), (int) motionEvent.getRawY())) {
+            if (!this.isEnabled2) {
                 return false;
             }
-            if ((!m1506d() || x >= this.f7981z) && ((!m1501e() || x >= width || x <= width - this.f7981z) && ((!m1498f() || y >= this.f7981z) && (!m1495g() || y >= height || y <= height - this.f7981z)))) {
+            if ((!checkCondition8() || x >= this.stateValue12) && ((!checkCondition6() || x >= width || x <= width - this.stateValue12) && ((!checkCondition4() || y >= this.stateValue12) && (!checkCondition2() || y >= height || y <= height - this.stateValue12)))) {
                 return false;
             }
         }
@@ -592,71 +592,71 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
         boolean z = false;
-        if (!m1503d(motionEvent)) {
-            m1489m();
+        if (!checkCondition7(motionEvent)) {
+            performAction7();
             return super.onTouchEvent(motionEvent);
         } else if (motionEvent.getAction() != 0 || motionEvent.getEdgeFlags() == 0) {
-            m1515b(motionEvent);
+            handleMotionEvent2(motionEvent);
             switch (motionEvent.getAction() & 255) {
                 case 0:
-                    this.f7965j.abortAnimation();
-                    m1492j();
-                    this.f7957a = MotionEventCompat.getPointerId(motionEvent, 0);
-                    m1525a(motionEvent, this.f7957a);
-                    m1493i();
+                    this.scroller.abortAnimation();
+                    performAction10();
+                    this.stateValue3 = MotionEventCompat.getPointerId(motionEvent, 0);
+                    handleMotionEvent3(motionEvent, this.stateValue3);
+                    performAction11();
                     break;
                 case 1:
-                    int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, this.f7957a);
+                    int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, this.stateValue3);
                     float x = MotionEventCompat.getX(motionEvent, findPointerIndex);
                     float y = MotionEventCompat.getY(motionEvent, findPointerIndex);
-                    if (this.f7960e) {
-                        VelocityTracker velocityTracker = this.f7971p;
-                        velocityTracker.computeCurrentVelocity(1000, this.f7973r);
-                        int xVelocity = (int) VelocityTrackerCompat.getXVelocity(velocityTracker, this.f7957a);
-                        int yVelocity = (int) VelocityTrackerCompat.getYVelocity(velocityTracker, this.f7957a);
-                        int i = (int) (x - this.f7963h);
-                        int i2 = (int) (y - this.f7964i);
-                        if (this.f7954H.contains((int) motionEvent.getRawX(), (int) motionEvent.getRawY()) && !this.f7949C) {
-                            m1512b(true);
-                            m1491k();
+                    if (this.isEnabled4) {
+                        VelocityTracker velocityTracker = this.velocityTracker;
+                        velocityTracker.computeCurrentVelocity(1000, this.stateValue8);
+                        int xVelocity = (int) VelocityTrackerCompat.getXVelocity(velocityTracker, this.stateValue3);
+                        int yVelocity = (int) VelocityTrackerCompat.getYVelocity(velocityTracker, this.stateValue3);
+                        int i = (int) (x - this.ratio);
+                        int i2 = (int) (y - this.ratio2);
+                        if (this.rect.contains((int) motionEvent.getRawX(), (int) motionEvent.getRawY()) && !this.isEnabled) {
+                            updateContent4(true);
+                            performAction9();
                             break;
-                        } else if (m1517b(xVelocity, yVelocity, i, i2)) {
-                            m1491k();
+                        } else if (checkCondition15(xVelocity, yVelocity, i, i2)) {
+                            performAction9();
                             break;
                         } else {
-                            m1490l();
+                            performAction8();
                             break;
                         }
                     }
                     break;
                 case 2:
-                    if (!this.f7960e) {
-                        int findPointerIndex2 = MotionEventCompat.findPointerIndex(motionEvent, this.f7957a);
+                    if (!this.isEnabled4) {
+                        int findPointerIndex2 = MotionEventCompat.findPointerIndex(motionEvent, this.stateValue3);
                         float x2 = MotionEventCompat.getX(motionEvent, findPointerIndex2);
                         float y2 = MotionEventCompat.getY(motionEvent, findPointerIndex2);
-                        if (m1533a(Math.abs(x2 - this.f7969n), Math.abs(y2 - this.f7970o))) {
-                            m1505d(x2, y2);
+                        if (checkCondition22(Math.abs(x2 - this.ratio3), Math.abs(y2 - this.ratio4))) {
+                            handleRatio(x2, y2);
                         }
                     }
-                    if (this.f7960e) {
-                        int findPointerIndex3 = MotionEventCompat.findPointerIndex(motionEvent, this.f7957a);
-                        z = m1497f(MotionEventCompat.getX(motionEvent, findPointerIndex3), MotionEventCompat.getY(motionEvent, findPointerIndex3));
+                    if (this.isEnabled4) {
+                        int findPointerIndex3 = MotionEventCompat.findPointerIndex(motionEvent, this.stateValue3);
+                        z = checkCondition3(MotionEventCompat.getX(motionEvent, findPointerIndex3), MotionEventCompat.getY(motionEvent, findPointerIndex3));
                         break;
                     }
                     break;
                 case 3:
-                    if (this.f7960e) {
-                        m1490l();
+                    if (this.isEnabled4) {
+                        performAction8();
                         break;
                     }
                     break;
                 case 5:
-                    this.f7957a = MotionEventCompat.getPointerId(motionEvent, MotionEventCompat.getActionIndex(motionEvent));
-                    m1525a(motionEvent, this.f7957a);
+                    this.stateValue3 = MotionEventCompat.getPointerId(motionEvent, MotionEventCompat.getActionIndex(motionEvent));
+                    handleMotionEvent3(motionEvent, this.stateValue3);
                     break;
                 case 6:
-                    m1508c(motionEvent);
-                    m1525a(motionEvent, this.f7957a);
+                    handleMotionEvent(motionEvent);
+                    handleMotionEvent3(motionEvent, this.stateValue3);
                     break;
             }
             if (z) {
@@ -669,89 +669,89 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: e */
-    private float m1500e(float f, float f2) {
-        return f - f2 > 0.0f ? this.f7962g + f2 : f2 - this.f7962g;
+    private float computeValue(float f, float f2) {
+        return f - f2 > 0.0f ? this.stateValue5 + f2 : f2 - this.stateValue5;
     }
 
     @Override // android.view.View
     public void computeScroll() {
-        if (!this.f7965j.isFinished() && this.f7965j.computeScrollOffset()) {
-            scrollTo(this.f7965j.getCurrX(), this.f7965j.getCurrY());
+        if (!this.scroller.isFinished() && this.scroller.computeScrollOffset()) {
+            scrollTo(this.scroller.getCurrX(), this.scroller.getCurrY());
             ViewCompat.postInvalidateOnAnimation(this);
             return;
         }
-        m1486p();
+        performAction4();
     }
 
     /* renamed from: n */
-    private void m1488n() {
+    private void performAction6() {
         setScrollState(0);
-        if (!this.f7949C) {
-            this.f7949C = true;
-            if (this.f7947A == 1 && this.f7950D != null) {
-                this.f7950D.m1482a();
+        if (!this.isEnabled) {
+            this.isEnabled = true;
+            if (this.stateValue == 1 && this.actionCallback != null) {
+                this.actionCallback.performAction();
             }
         }
     }
 
     /* renamed from: o */
-    private void m1487o() {
+    private void performAction5() {
         setScrollState(3);
-        if (this.f7949C) {
-            this.f7949C = false;
-            if (this.f7951E != null) {
-                this.f7951E.close();
+        if (this.isEnabled) {
+            this.isEnabled = false;
+            if (this.onSlidingCloseListener != null) {
+                this.onSlidingCloseListener.close();
             }
         }
     }
 
     /* renamed from: p */
-    private void m1486p() {
-        if (this.f7959d == 2) {
+    private void performAction4() {
+        if (this.stateValue4 == 2) {
             setScrollingCacheEnabled(false);
-            this.f7965j.abortAnimation();
-            if (this.f7947A == 2 || Math.abs(getScrollX()) >= getWidth() || Math.abs(getScrollY()) >= getHeight()) {
-                m1487o();
+            this.scroller.abortAnimation();
+            if (this.stateValue == 2 || Math.abs(getScrollX()) >= getWidth() || Math.abs(getScrollY()) >= getHeight()) {
+                performAction5();
             } else {
-                m1488n();
+                performAction6();
             }
             setMotionState(0);
-            m1484r();
+            performAction2();
         }
     }
 
     /* renamed from: f */
-    private boolean m1497f(float f, float f2) {
-        this.f7969n = f;
-        this.f7970o = f2;
-        return m1531a((int) (f - this.f7969n), (int) (f2 - this.f7970o));
+    private boolean checkCondition3(float f, float f2) {
+        this.ratio3 = f;
+        this.ratio4 = f2;
+        return checkCondition21((int) (f - this.ratio3), (int) (f2 - this.ratio4));
     }
 
     /* renamed from: a */
-    private boolean m1522a(View view, boolean z, int i, int i2, int i3, int i4) {
+    private boolean checkCondition18(View view, boolean z, int i, int i2, int i3, int i4) {
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
             int scrollX = i3 + view.getScrollX();
             int scrollY = i4 + view.getScrollY();
             for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
                 View childAt = viewGroup.getChildAt(childCount);
-                if (scrollX >= childAt.getLeft() && scrollX < childAt.getRight() && scrollY >= childAt.getTop() && scrollY < childAt.getBottom() && m1522a(childAt, true, i, i2, scrollX - childAt.getLeft(), scrollY - childAt.getTop())) {
+                if (scrollX >= childAt.getLeft() && scrollX < childAt.getRight() && scrollY >= childAt.getTop() && scrollY < childAt.getBottom() && checkCondition18(childAt, true, i, i2, scrollX - childAt.getLeft(), scrollY - childAt.getTop())) {
                     return true;
                 }
             }
         }
-        return z && m1524a(view, i, i2);
+        return z && checkCondition19(view, i, i2);
     }
 
     /* renamed from: b */
-    protected boolean m1517b(int i, int i2, int i3, int i4) {
-        boolean z = Math.abs(i3) > this.f7974s;
-        boolean z2 = Math.abs(i4) > this.f7974s;
-        if ((z && m1506d() && i < (-this.f7972q)) || ((z && m1501e() && i > this.f7972q) || ((z2 && m1498f() && i2 < (-this.f7972q)) || (z2 && m1495g() && i2 > this.f7972q)))) {
-            m1502d(true);
+    protected boolean checkCondition15(int i, int i2, int i3, int i4) {
+        boolean z = Math.abs(i3) > this.stateValue9;
+        boolean z2 = Math.abs(i4) > this.stateValue9;
+        if ((z && checkCondition8() && i < (-this.stateValue7)) || ((z && checkCondition6() && i > this.stateValue7) || ((z2 && checkCondition4() && i2 < (-this.stateValue7)) || (z2 && checkCondition2() && i2 > this.stateValue7)))) {
+            updateContent2(true);
             return true;
-        } else if ((z && m1519b() && Math.abs(i) > this.f7972q) || (z2 && m1511c() && Math.abs(i2) > this.f7972q)) {
-            m1496f(true);
+        } else if ((z && checkCondition17() && Math.abs(i) > this.stateValue7) || (z2 && checkCondition12() && Math.abs(i2) > this.stateValue7)) {
+            updateContent(true);
             return true;
         } else {
             return false;
@@ -759,13 +759,13 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: a */
-    protected boolean m1531a(int i, int i2) {
+    protected boolean checkCondition21(int i, int i2) {
         int scrollX = getScrollX() - i;
         int scrollY = getScrollY() - i2;
-        if ((!m1506d() && scrollX > 0) || ((!m1501e() && scrollX < 0) || !m1519b())) {
+        if ((!checkCondition8() && scrollX > 0) || ((!checkCondition6() && scrollX < 0) || !checkCondition17())) {
             i = 0;
         }
-        if ((!m1498f() && scrollY > 0) || ((!m1495g() && scrollY < 0) || !m1511c())) {
+        if ((!checkCondition4() && scrollY > 0) || ((!checkCondition2() && scrollY < 0) || !checkCondition12())) {
             i2 = 0;
         }
         if (i == 0 && i2 == 0) {
@@ -776,26 +776,26 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: c */
-    protected boolean m1509c(int i, int i2, int i3, int i4) {
-        return m1519b() ? Math.abs(i3 - i) > this.f7975t : Math.abs(i4 - i2) > this.f7975t;
+    protected boolean checkCondition10(int i, int i2, int i3, int i4) {
+        return checkCondition17() ? Math.abs(i3 - i) > this.stateValue10 : Math.abs(i4 - i2) > this.stateValue10;
     }
 
     /* renamed from: a */
-    protected boolean m1533a(float f, float f2) {
-        return (this.f7959d == 3 && (Math.abs(f) > ((float) this.f7962g) || Math.abs(f2) > ((float) this.f7962g))) || (m1506d() && f < ((float) (-this.f7962g))) || ((m1501e() && f > ((float) this.f7962g)) || ((m1498f() && f2 < ((float) (-this.f7962g))) || (m1495g() && f2 > ((float) this.f7962g))));
+    protected boolean checkCondition22(float f, float f2) {
+        return (this.stateValue4 == 3 && (Math.abs(f) > ((float) this.stateValue5) || Math.abs(f2) > ((float) this.stateValue5))) || (checkCondition8() && f < ((float) (-this.stateValue5))) || ((checkCondition6() && f > ((float) this.stateValue5)) || ((checkCondition4() && f2 < ((float) (-this.stateValue5))) || (checkCondition2() && f2 > ((float) this.stateValue5))));
     }
 
     /* renamed from: b */
-    protected boolean m1518b(float f, float f2) {
+    protected boolean checkCondition16(float f, float f2) {
         boolean z = false;
-        boolean m1519b = m1519b();
-        boolean m1511c = m1511c();
-        if (m1519b && !m1511c) {
-            return Math.abs(f2) > ((float) this.f7962g);
-        } else if (!m1519b && m1511c) {
-            return Math.abs(f) > ((float) this.f7962g);
+        boolean checkCondition17 = checkCondition17();
+        boolean checkCondition12 = checkCondition12();
+        if (checkCondition17 && !checkCondition12) {
+            return Math.abs(f2) > ((float) this.stateValue5);
+        } else if (!checkCondition17 && checkCondition12) {
+            return Math.abs(f) > ((float) this.stateValue5);
         } else {
-            if (!m1519b || !m1511c) {
+            if (!checkCondition17 || !checkCondition12) {
                 z = true;
             }
             return z;
@@ -803,81 +803,81 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: c */
-    protected boolean m1510c(float f, float f2) {
-        return m1519b() ? f != 0.0f : m1511c() && f2 != 0.0f;
+    protected boolean checkCondition11(float f, float f2) {
+        return checkCondition17() ? f != 0.0f : checkCondition12() && f2 != 0.0f;
     }
 
     /* renamed from: a */
-    protected boolean m1524a(View view, int i, int i2) {
-        if (m1519b()) {
+    protected boolean checkCondition19(View view, int i, int i2) {
+        if (checkCondition17()) {
             return ViewCompat.canScrollHorizontally(view, -i);
         }
-        return m1511c() && ViewCompat.canScrollVertically(view, -i2);
+        return checkCondition12() && ViewCompat.canScrollVertically(view, -i2);
     }
 
     public int getSlidingCloseMode() {
-        return this.f7968m;
+        return this.stateValue6;
     }
 
     /* renamed from: b */
-    public boolean m1519b() {
-        return m1506d() || m1501e();
+    public boolean checkCondition17() {
+        return checkCondition8() || checkCondition6();
     }
 
     /* renamed from: c */
-    public boolean m1511c() {
-        return m1495g() || m1498f();
+    public boolean checkCondition12() {
+        return checkCondition2() || checkCondition4();
     }
 
     /* renamed from: d */
-    public boolean m1506d() {
-        return (this.f7968m & 1) == 1;
+    public boolean checkCondition8() {
+        return (this.stateValue6 & 1) == 1;
     }
 
     /* renamed from: e */
-    public boolean m1501e() {
-        return (this.f7968m & 2) == 2;
+    public boolean checkCondition6() {
+        return (this.stateValue6 & 2) == 2;
     }
 
     /* renamed from: f */
-    public boolean m1498f() {
-        return (this.f7968m & 4) == 4;
+    public boolean checkCondition4() {
+        return (this.stateValue6 & 4) == 4;
     }
 
     /* renamed from: g */
-    public boolean m1495g() {
-        return (this.f7968m & 8) == 8;
+    public boolean checkCondition2() {
+        return (this.stateValue6 & 8) == 8;
     }
 
     /* renamed from: h */
-    public boolean m1494h() {
-        return this.f7948B != 2 && this.f7949C;
+    public boolean checkCondition() {
+        return this.stateValue2 != 2 && this.isEnabled;
     }
 
     /* renamed from: a */
-    public void m1520a(final boolean z) {
+    public void updateContent5(final boolean z) {
         setMotionState(2);
         post(new Runnable() { // from class: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.2
             @Override // java.lang.Runnable
             public void run() {
-                SlidingClosableRelativeLayout.this.m1502d(z);
+                SlidingClosableRelativeLayout.this.updateContent2(z);
             }
         });
     }
 
     /* renamed from: c */
-    private boolean m1507c(boolean z) {
+    private boolean checkCondition9(boolean z) {
         int i;
         int i2;
         int i3;
         int i4;
         int width = getWidth();
         int height = getHeight();
-        if (m1511c()) {
-            i = m1498f() ? height : -height;
+        if (checkCondition12()) {
+            i = checkCondition4() ? height : -height;
             i2 = 0;
-        } else if (m1519b()) {
-            i2 = m1501e() ? -width : width;
+        } else if (checkCondition17()) {
+            i2 = checkCondition6() ? -width : width;
             i = 0;
         } else {
             i = 0;
@@ -899,7 +899,7 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
             return false;
         }
         if (z && isShown()) {
-            this.f7965j.startScroll(scrollX, scrollY, i3, i4, 600);
+            this.scroller.startScroll(scrollX, scrollY, i3, i4, 600);
             ViewCompat.postInvalidateOnAnimation(this);
             return true;
         }
@@ -909,31 +909,31 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public void m1502d(boolean z) {
-        boolean z2 = this.f7959d == 1;
+    public void updateContent2(boolean z) {
+        boolean z2 = this.stateValue4 == 1;
         setScrollState(2);
-        if (m1507c(z)) {
+        if (checkCondition9(z)) {
             if (!z2) {
-                m1485q();
+                performAction3();
                 return;
             }
             return;
         }
-        m1486p();
+        performAction4();
     }
 
     public void setInitSlidingOpenState(boolean z) {
-        if (this.f7948B >= 0) {
-            this.f7948B = z ? 1 : 2;
+        if (this.stateValue2 >= 0) {
+            this.stateValue2 = z ? 1 : 2;
         }
     }
 
     /* renamed from: e */
-    private boolean m1499e(boolean z) {
+    private boolean checkCondition5(boolean z) {
         int scrollX = getScrollX();
         int scrollY = getScrollY();
         if (z && isShown()) {
-            this.f7965j.startScroll(scrollX, scrollY, -scrollX, -scrollY, 600);
+            this.scroller.startScroll(scrollX, scrollY, -scrollX, -scrollY, 600);
             ViewCompat.postInvalidateOnAnimation(this);
             return true;
         }
@@ -942,64 +942,64 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: b */
-    public void m1512b(final boolean z) {
+    public void updateContent4(final boolean z) {
         setMotionState(1);
         post(new Runnable() { // from class: com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.3
             @Override // java.lang.Runnable
             public void run() {
-                SlidingClosableRelativeLayout.this.m1496f(z);
+                SlidingClosableRelativeLayout.this.updateContent(z);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: f */
-    public void m1496f(boolean z) {
-        boolean z2 = this.f7959d == 1;
+    public void updateContent(boolean z) {
+        boolean z2 = this.stateValue4 == 1;
         setScrollState(2);
-        if (m1499e(z)) {
+        if (checkCondition5(z)) {
             if (!z2) {
-                m1485q();
+                performAction3();
                 return;
             }
             return;
         }
-        m1486p();
+        performAction4();
     }
 
     /* renamed from: q */
-    private void m1485q() {
-        if (this.f7952F != null) {
-            this.f7952F.mo1481a();
+    private void performAction3() {
+        if (this.actionCallback2 != null) {
+            this.actionCallback2.performAction63();
         }
     }
 
     /* renamed from: r */
-    private void m1484r() {
-        if (this.f7952F != null) {
-            this.f7952F.mo1480b();
+    private void performAction2() {
+        if (this.actionCallback2 != null) {
+            this.actionCallback2.performAction62();
         }
     }
 
     /* renamed from: a */
-    public void m1527a(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        this.f7976u = drawable;
-        this.f7977v = drawable2;
-        this.f7978w = drawable3;
-        this.f7979x = drawable4;
+    public void handleDrawable(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        this.drawable = drawable;
+        this.drawable2 = drawable2;
+        this.drawable3 = drawable3;
+        this.drawable4 = drawable4;
     }
 
     /* renamed from: d */
-    public void m1504d(int i, int i2, int i3, int i4) {
-        m1527a(m1532a(i), m1532a(i2), m1532a(i3), m1532a(i4));
+    public void updateContent3(int i, int i2, int i3, int i4) {
+        handleDrawable(getDrawableValue(i), getDrawableValue(i2), getDrawableValue(i3), getDrawableValue(i4));
     }
 
     public void setShadowWidth(int i) {
-        this.f7980y = i;
+        this.stateValue11 = i;
     }
 
     /* renamed from: a */
-    private Drawable m1532a(int i) {
+    private Drawable getDrawableValue(int i) {
         if (i == 0) {
             return null;
         }
@@ -1014,11 +1014,11 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     protected void dispatchDraw(Canvas canvas) {
         float width;
         float min;
-        if (this.f7968m != 0 && this.f7959d != 0 && this.f7980y > 0 && getChildCount() == 1) {
+        if (this.stateValue6 != 0 && this.stateValue4 != 0 && this.stateValue11 > 0 && getChildCount() == 1) {
             View childAt = getChildAt(0);
             if (childAt.getVisibility() == View.VISIBLE) {
-                if (this.f7967l) {
-                    if (m1511c()) {
+                if (this.isEnabled7) {
+                    if (checkCondition12()) {
                         width = getHeight();
                         min = Math.min(Math.abs(getScrollY()), width);
                     } else {
@@ -1029,8 +1029,8 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
                         canvas.drawARGB((int) (176.0f - ((min * 176.0f) / width)), 0, 0, 0);
                     }
                 }
-                m1523a(childAt, canvas);
-                if (m1514b(childAt, canvas)) {
+                handleView(childAt, canvas);
+                if (checkCondition13(childAt, canvas)) {
                     return;
                 }
             }
@@ -1039,11 +1039,11 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: b */
-    private boolean m1514b(View view, Canvas canvas) {
-        if (this.f7953G == null) {
-            this.f7953G = view.getDrawingCache();
+    private boolean checkCondition13(View view, Canvas canvas) {
+        if (this.bitmap == null) {
+            this.bitmap = view.getDrawingCache();
         }
-        Bitmap bitmap = this.f7953G;
+        Bitmap bitmap = this.bitmap;
         if (bitmap == null || bitmap.isRecycled()) {
             return false;
         }
@@ -1052,33 +1052,33 @@ public class SlidingClosableRelativeLayout extends RelativeLayout {
     }
 
     /* renamed from: a */
-    public void m1523a(View view, Canvas canvas) {
+    public void handleView(View view, Canvas canvas) {
         int left = view.getLeft();
         int top = view.getTop();
         int right = view.getRight();
         int bottom = view.getBottom();
-        int i = left - this.f7980y;
-        int i2 = this.f7980y + right;
-        int i3 = top - this.f7980y;
-        int i4 = this.f7980y + bottom;
-        if (m1519b()) {
-            if (this.f7976u != null) {
-                this.f7976u.setBounds(i, top, left, bottom);
-                this.f7976u.draw(canvas);
+        int i = left - this.stateValue11;
+        int i2 = this.stateValue11 + right;
+        int i3 = top - this.stateValue11;
+        int i4 = this.stateValue11 + bottom;
+        if (checkCondition17()) {
+            if (this.drawable != null) {
+                this.drawable.setBounds(i, top, left, bottom);
+                this.drawable.draw(canvas);
             }
-            if (this.f7978w != null) {
-                this.f7978w.setBounds(right, top, i2, bottom);
-                this.f7978w.draw(canvas);
+            if (this.drawable3 != null) {
+                this.drawable3.setBounds(right, top, i2, bottom);
+                this.drawable3.draw(canvas);
             }
         }
-        if (m1511c()) {
-            if (this.f7977v != null) {
-                this.f7977v.setBounds(left, i3, right, top);
-                this.f7977v.draw(canvas);
+        if (checkCondition12()) {
+            if (this.drawable2 != null) {
+                this.drawable2.setBounds(left, i3, right, top);
+                this.drawable2.draw(canvas);
             }
-            if (this.f7979x != null) {
-                this.f7979x.setBounds(left, bottom, right, i4);
-                this.f7979x.draw(canvas);
+            if (this.drawable4 != null) {
+                this.drawable4.setBounds(left, bottom, right, i4);
+                this.drawable4.draw(canvas);
             }
         }
     }

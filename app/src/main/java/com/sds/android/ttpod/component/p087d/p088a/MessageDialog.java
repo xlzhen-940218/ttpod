@@ -10,30 +10,30 @@ import com.sds.android.ttpod.R;
 public class MessageDialog extends ScrollableDialog {
 
     /* renamed from: a */
-    private TextView f3963a;
+    private TextView textView2;
 
     public MessageDialog(Context context, int i, int i2, OnClickListener<MessageDialog> onClickListener) {
         super(context);
-        this.f3963a.setText(i);
+        this.textView2.setText(i);
         setMiddleButton(i2, onClickListener);
     }
 
     public MessageDialog(Context context, String str, int i, OnClickListener<MessageDialog> onClickListener) {
         super(context);
-        this.f3963a.setText(str);
+        this.textView2.setText(str);
         setMiddleButton(i, onClickListener);
         setMiddleButtonHighlight(true);
     }
 
     public MessageDialog(Context context, int i, int i2, OnClickListener<MessageDialog> onClickListener, int i3, OnClickListener<MessageDialog> onClickListener2) {
         super(context);
-        this.f3963a.setText(i);
+        this.textView2.setText(i);
         setOKCancelButton(i2, onClickListener, i3, onClickListener2);
     }
 
     public MessageDialog(Context context, CharSequence charSequence, int i, OnClickListener<MessageDialog> onClickListener, int i2, OnClickListener<MessageDialog> onClickListener2) {
         super(context);
-        this.f3963a.setText(charSequence);
+        this.textView2.setText(charSequence);
         setOKCancelButton(i, onClickListener, i2, onClickListener2);
     }
 
@@ -43,15 +43,15 @@ public class MessageDialog extends ScrollableDialog {
 
     public MessageDialog(Context context, String str, OnClickListener<MessageDialog> onClickListener, OnClickListener<MessageDialog> onClickListener2) {
         super(context);
-        this.f3963a.setText(str);
+        this.textView2.setText(str);
         setOKCancelButton(R.string.ok, onClickListener, R.string.cancel, onClickListener2);
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.ScrollableDialog
     /* renamed from: b */
-    protected View mo6793b(Context context) {
-        this.f3963a = (TextView) View.inflate(context, R.layout.dialog_body_message, null);
-        return this.f3963a;
+    protected View getViewValue(Context context) {
+        this.textView2 = (TextView) View.inflate(context, R.layout.dialog_body_message, null);
+        return this.textView2;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

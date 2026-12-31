@@ -14,11 +14,11 @@ public class SondContentArrayPut {
         try {
             for (SondContentInfo sondContentInfo : list) {
                 HashMap<String, String> hashMap = new HashMap<>();
-                hashMap.put("resource_name", sondContentInfo.m7342a());
-                hashMap.put("resource_songer", sondContentInfo.m7341b());
-                hashMap.put("zhenling_id", sondContentInfo.m7339d());
-                hashMap.put("cailing_id", sondContentInfo.m7340c());
-                hashMap.put("music_id", sondContentInfo.m7338e());
+                hashMap.put("resource_name", sondContentInfo.getTextValue());
+                hashMap.put("resource_songer", sondContentInfo.getText2());
+                hashMap.put("zhenling_id", sondContentInfo.getText4());
+                hashMap.put("cailing_id", sondContentInfo.getText3());
+                hashMap.put("music_id", sondContentInfo.getText5());
                 arrayList.add(hashMap);
             }
             return arrayList;

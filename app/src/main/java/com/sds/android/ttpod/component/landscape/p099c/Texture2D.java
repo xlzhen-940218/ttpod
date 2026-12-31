@@ -11,23 +11,23 @@ import com.sds.android.ttpod.component.landscape.p100d.SizeF;
 public class Texture2D extends Texture {
     public Texture2D(String str) {
         super(str);
-        this.f4547b = 0;
-        this.f4548c = new SizeF();
-        this.f4549d = new Size();
-        this.f4550e = 0.0f;
-        this.f4551f = 0.0f;
+        this.stateValue = 0;
+        this.sizeF = new SizeF();
+        this.size = new Size();
+        this.ratio = 0.0f;
+        this.ratio2 = 0.0f;
     }
 
     /* renamed from: b */
-    public void m6167b(Bitmap bitmap, boolean z) {
+    public void handleBitmap2(Bitmap bitmap, boolean z) {
         Bitmap createBitmap;
         if (bitmap == null) {
             return;
         }
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
-        int a = m6173a(width);
-        int a2 = m6173a(height);
+        int a = computeValue(width);
+        int a2 = computeValue(height);
         if (width != a || height != a2) {
             try {
                 try {
@@ -66,12 +66,12 @@ public class Texture2D extends Texture {
             z = true;
             bitmap = createBitmap;
         }
-        m6172a(bitmap, z);
-        this.f4548c.m6140a(width);
-        this.f4548c.m6137b(height);
-        this.f4549d.m6145a(a);
-        this.f4549d.m6142b(a2);
-        this.f4550e = width / a;
-        this.f4551f = height / a2;
+        handleBitmap3(bitmap, z);
+        this.sizeF.setRatio(width);
+        this.sizeF.setRatio2(height);
+        this.size.setStateValue(a);
+        this.size.setStateValue2(a2);
+        this.ratio = width / a;
+        this.ratio2 = height / a2;
     }
 }

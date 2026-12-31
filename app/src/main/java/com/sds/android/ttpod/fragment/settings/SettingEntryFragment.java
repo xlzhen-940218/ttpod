@@ -66,19 +66,19 @@ public class SettingEntryFragment extends BaseFragment {
     private static final int TYPE_LOCK_SCREEN_LYRIC_NOT_FULL_SCREEN = 1;
     private SettingCard mBaseSettingCard;
     private HashMap<ShakeSensitivityType, Integer> mSensitivityTextResIdMap = new HashMap<>(ShakeSensitivityType.values().length);
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
-            CharSequence m7006d = actionItem.m7006d();
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
+            CharSequence getNameValue = actionItem.getNameValue();
             FragmentActivity activity = SettingEntryFragment.this.getActivity();
             boolean z = false;
             if (actionItem instanceof Checkable) {
                 z = ((Checkable) actionItem).isChecked();
             }
-            switch (actionItem.m7005e()) {
+            switch (actionItem.getStateValue()) {
                 case 0:
-                    SettingUtils.m7779a(activity, DesktopLyricSettingActivity.class, m7006d);
+                    SettingUtils.openTargetActivity(activity, DesktopLyricSettingActivity.class, getNameValue);
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_MENU_DESK_LYRIC, SPage.PAGE_DESKTOP_LYRIC);
                     return;
                 case 1:
@@ -90,11 +90,11 @@ public class SettingEntryFragment extends BaseFragment {
                     //SUserUtils.m4956a(SAction.ACTION_OPEN_MENU_OF_SHAKE_CHANGE_SONG, SPage.PAGE_NONE);
                     return;
                 case 3:
-                    SettingUtils.m7779a(activity, HeadsetControlActivity.class, m7006d);
+                    SettingUtils.openTargetActivity(activity, HeadsetControlActivity.class, getNameValue);
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_HEADSET_CONTROL, SPage.PAGE_HEADSET_CONTROL);
                     return;
                 case 4:
-                    SettingUtils.m7779a(activity, MoreSettingActivity.class, m7006d);
+                    SettingUtils.openTargetActivity(activity, MoreSettingActivity.class, getNameValue);
                     //LocalStatistic.m5088r();
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_MORE, SPage.PAGE_SETTING_MORE);
                     return;
@@ -104,16 +104,16 @@ public class SettingEntryFragment extends BaseFragment {
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_ONLY_WIFI, z);
                     return;
                 case 6:
-                    SettingUtils.m7779a(activity, AuditionAndDownloadQualityActivity.class, m7006d);
+                    SettingUtils.openTargetActivity(activity, AuditionAndDownloadQualityActivity.class, getNameValue);
                     //LocalStatistic.m5088r();
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_PLAY_DOWNLOAD_QUILITY, SPage.PAGE_AUDITION_AND_DOWNLOAD_QUALITY);
                     return;
                 case 7:
-                    SettingUtils.m7779a(activity, DownloadLocationActivity.class, "歌曲存储位置设置");
+                    SettingUtils.openTargetActivity(activity, DownloadLocationActivity.class, "歌曲存储位置设置");
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_MUSIC_SAVE_PATH, SPage.PAGE_DOWNLOAD_LOCATION);
                     return;
                 case 8:
-                    SettingUtils.m7779a(activity, LyricPictureSettingActivity.class, m7006d);
+                    SettingUtils.openTargetActivity(activity, LyricPictureSettingActivity.class, getNameValue);
                     //LocalStatistic.m5088r();
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_MUSIC_PIC, SPage.PAGE_LYRIC_AND_PICTURE);
                     return;
@@ -123,7 +123,7 @@ public class SettingEntryFragment extends BaseFragment {
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_CLEAR_CACHE, SPage.PAGE_NONE);
                     return;
                 case 10:
-                    SettingUtils.m7779a(activity, AboutActivity.class, m7006d);
+                    SettingUtils.openTargetActivity(activity, AboutActivity.class, getNameValue);
                     //LocalStatistic.m5088r();
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_ABOUT, SPage.PAGE_ABOUT_TTPOD);
                     return;
@@ -154,13 +154,13 @@ public class SettingEntryFragment extends BaseFragment {
         this.mSensitivityTextResIdMap.put(ShakeSensitivityType.EXTREME_SHAKE, Integer.valueOf((int) R.string.shake_play_extreme));
         LinearLayout linearLayout = (LinearLayout) view.findViewById(R.id.setting_card_container_main);
         this.mBaseSettingCard = (SettingCard) buildBaseSettingCard();
-        ((LinearLayout) linearLayout.findViewById(R.id.setting_card_container_base_setting)).addView(this.mBaseSettingCard.m6992e());
-        ((LinearLayout) linearLayout.findViewById(R.id.setting_card_container_download_setting)).addView(buildDownloadSettingCard().m6992e());
-        ((LinearLayout) linearLayout.findViewById(R.id.setting_card_container_about)).addView(buildAboutSettingCard().m6992e());
+        ((LinearLayout) linearLayout.findViewById(R.id.setting_card_container_base_setting)).addView(this.mBaseSettingCard.getViewValue());
+        ((LinearLayout) linearLayout.findViewById(R.id.setting_card_container_download_setting)).addView(buildDownloadSettingCard().getViewValue());
+        ((LinearLayout) linearLayout.findViewById(R.id.setting_card_container_about)).addView(buildAboutSettingCard().getViewValue());
     }
 
     private Card buildBaseSettingCard() {
-        return new SettingCard(getActivity(), new SettingItem[]{new SettingItem(0, 0, (int) R.string.setting_desktop_lyric, 0, (int) R.string.icon_arrow_right, true), (SettingItem) new SettingItem(1, 0, (int) R.string.setting_lockscreen_lyric, 0, (int) R.string.icon_arrow_right, true).m7008b(getLockScreenLyricSettingText()), (SettingItem) new SettingItem(2, 0, (int) R.string.setting_shake_play, 0, (int) R.string.icon_arrow_right, true).m7008b(getSensitivitySettingText()), new SettingItem(3, 0, (int) R.string.setting_headset, 0, (int) R.string.icon_arrow_right, true), new SettingItem(4, 0, (int) R.string.more, 0, (int) R.string.icon_arrow_right, true)}, R.string.base_setting, this.mOnItemClickListener);
+        return new SettingCard(getActivity(), new SettingItem[]{new SettingItem(0, 0, (int) R.string.setting_desktop_lyric, 0, (int) R.string.icon_arrow_right, true), (SettingItem) new SettingItem(1, 0, (int) R.string.setting_lockscreen_lyric, 0, (int) R.string.icon_arrow_right, true).getT2(getLockScreenLyricSettingText()), (SettingItem) new SettingItem(2, 0, (int) R.string.setting_shake_play, 0, (int) R.string.icon_arrow_right, true).getT2(getSensitivitySettingText()), new SettingItem(3, 0, (int) R.string.setting_headset, 0, (int) R.string.icon_arrow_right, true), new SettingItem(4, 0, (int) R.string.more, 0, (int) R.string.icon_arrow_right, true)}, R.string.base_setting, this.mOnItemClickListener);
     }
 
     private Card buildDownloadSettingCard() {
@@ -174,26 +174,26 @@ public class SettingEntryFragment extends BaseFragment {
     }
 
     private void setLatestUpdateVersionDot(SettingCard settingCard) {
-        View m7801a = settingCard.m7801a(10);
-        if (m7801a != null) {
-            m7801a.setVisibility(VersionUpdateModule.hasNewVersion() ? View.VISIBLE : View.GONE);
+        View getViewValue5 = settingCard.getViewValue5(10);
+        if (getViewValue5 != null) {
+            getViewValue5.setVisibility(VersionUpdateModule.hasNewVersion() ? View.VISIBLE : View.GONE);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showLockScreenLyricSetting(final ActionItem actionItem, final int i) {
-        PopupsUtils.m6735a(getActivity(), actionItem.m7006d(), new CheckableActionItem[]{new CheckableActionItem(0, R.string.setting_close), new CheckableActionItem(1, R.string.setting_not_full_screen), new CheckableActionItem(2, R.string.setting_full_screen)}, getLockScreenLyricCheckedId(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.2
+        PopupsUtils.getSingleChoiceListDialog(getActivity(), actionItem.getNameValue(), new CheckableActionItem[]{new CheckableActionItem(0, R.string.setting_close), new CheckableActionItem(1, R.string.setting_not_full_screen), new CheckableActionItem(2, R.string.setting_full_screen)}, getLockScreenLyricCheckedId(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.2
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem2, int i2) {
+            public void savePreferenceValue5(ActionItem actionItem2, int i2) {
                 if (i2 == 0) {
-                    actionItem.m7010a(actionItem2.m7006d());
-                    SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
+                    actionItem.getT4(actionItem2.getNameValue());
+                    SettingEntryFragment.this.mBaseSettingCard.handleSettingItem6((SettingItem) actionItem, i);
                     Preferences.setShowLockScreenEnabled(false);
                 } else {
                     Preferences.setShowLockScreenEnabled(true);
-                    actionItem.m7010a(actionItem2.m7006d());
-                    SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
+                    actionItem.getT4(actionItem2.getNameValue());
+                    SettingEntryFragment.this.mBaseSettingCard.handleSettingItem6((SettingItem) actionItem, i);
                     if (i2 == 1) {
                         Preferences.setHideNoticeBarWhileLockscreenEnabled(false);
                     } else {
@@ -232,13 +232,13 @@ public class SettingEntryFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showSensitivitySetting(final ActionItem actionItem, final int i) {
-        PopupsUtils.m6735a(getActivity(), actionItem.m7006d(), new CheckableActionItem[]{new CheckableActionItem(0, R.string.setting_close), new CheckableActionItem(ShakeSensitivityType.SMOOTH_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.SMOOTH_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.EASY_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.EASY_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.NORMAL_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.NORMAL_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.HARD_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.HARD_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.EXTREME_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.EXTREME_SHAKE).intValue())}, getSensitivitySettingCheckedId(), new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.4
+        PopupsUtils.getSingleChoiceListDialog(getActivity(), actionItem.getNameValue(), new CheckableActionItem[]{new CheckableActionItem(0, R.string.setting_close), new CheckableActionItem(ShakeSensitivityType.SMOOTH_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.SMOOTH_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.EASY_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.EASY_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.NORMAL_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.NORMAL_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.HARD_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.HARD_SHAKE).intValue()), new CheckableActionItem(ShakeSensitivityType.EXTREME_SHAKE.ordinal() + 1, this.mSensitivityTextResIdMap.get(ShakeSensitivityType.EXTREME_SHAKE).intValue())}, getSensitivitySettingCheckedId(), new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.4
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem2, int i2) {
+            public void savePreferenceValue5(ActionItem actionItem2, int i2) {
                 if (i2 == 0) {
-                    actionItem.m7010a(actionItem2.m7006d());
-                    SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
+                    actionItem.getT4(actionItem2.getNameValue());
+                    SettingEntryFragment.this.mBaseSettingCard.handleSettingItem6((SettingItem) actionItem, i);
                     Preferences.setShakeSwitchSongEnabled(false);
                     CommandCenter.getInstance().execute(new Command(CommandID.SET_SHAKE_SWITCH_SONG_ENABLED, false));
                 } else {
@@ -246,9 +246,9 @@ public class SettingEntryFragment extends BaseFragment {
                         Preferences.setShakeSwitchSongEnabled(true);
                         CommandCenter.getInstance().execute(new Command(CommandID.SET_SHAKE_SWITCH_SONG_ENABLED, true));
                     }
-                    ShakeSensitivityType shakeSensitivityType = ShakeSensitivityType.values()[actionItem2.m7005e() - 1];
-                    actionItem.m7008b(((Integer) SettingEntryFragment.this.mSensitivityTextResIdMap.get(shakeSensitivityType)).intValue());
-                    SettingEntryFragment.this.mBaseSettingCard.m7799a((SettingItem) actionItem, i);
+                    ShakeSensitivityType shakeSensitivityType = ShakeSensitivityType.values()[actionItem2.getStateValue() - 1];
+                    actionItem.getT2(((Integer) SettingEntryFragment.this.mSensitivityTextResIdMap.get(shakeSensitivityType)).intValue());
+                    SettingEntryFragment.this.mBaseSettingCard.handleSettingItem6((SettingItem) actionItem, i);
                     CommandCenter.getInstance().execute(new Command(CommandID.SET_SHAKE_SWITCH_SONG_SENSITIVITY, shakeSensitivityType));
                 }
                 //new SUserEvent("PAGE_CLICK", SAction.ACTION_OPEN_MENU_OF_SHAKE_CHANGE_SONG_SELECT.getValue(), SPage.PAGE_SETTING_PAGE.getValue(), 0).append("type", Integer.valueOf(i2)).post();
@@ -274,7 +274,7 @@ public class SettingEntryFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void cleanCache() {
-        PopupsUtils.m6744a((Context) getActivity(), (int) R.string.cache_size_calculating, false, false);
+        PopupsUtils.showActionPopup7((Context) getActivity(), (int) R.string.cache_size_calculating, false, false);
         TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Void, String[]>(null) { // from class: com.sds.android.ttpod.fragment.settings.SettingEntryFragment.6
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
@@ -288,8 +288,8 @@ public class SettingEntryFragment extends BaseFragment {
             /* renamed from: a */
             public void postExecute(String[] strArr) {
                 if (SettingEntryFragment.this.getActivity() != null && SettingEntryFragment.this.isResumeState()) {
-                    PopupsUtils.m6761a();
-                    PopupsUtils.m6724a(SettingEntryFragment.this.getActivity(), strArr, SettingEntryFragment.this.isResumeState());
+                    PopupsUtils.performAction();
+                    PopupsUtils.showActionPopup3(SettingEntryFragment.this.getActivity(), strArr, SettingEntryFragment.this.isResumeState());
                 }
             }
         });

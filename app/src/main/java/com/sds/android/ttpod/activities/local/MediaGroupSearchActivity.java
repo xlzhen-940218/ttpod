@@ -29,7 +29,7 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class MediaGroupSearchActivity extends BaseSearchActivity {
     private static final String TAG = "MediaGroupSearchActivity";
-    private C0734a mAdapter;
+    private ListItemAdapter2 mAdapter;
     private GroupType mGroupType;
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -55,7 +55,7 @@ public class MediaGroupSearchActivity extends BaseSearchActivity {
 
     @Override // com.sds.android.ttpod.activities.local.BaseSearchActivity
     protected BaseSearchAdapter onCreateAdapter() {
-        this.mAdapter = new C0734a(this);
+        this.mAdapter = new ListItemAdapter2(this);
         return this.mAdapter;
     }
 
@@ -72,7 +72,7 @@ public class MediaGroupSearchActivity extends BaseSearchActivity {
         objArr[1] = Integer.valueOf(list != null ? list.size() : -1);
         LogUtils.debug(TAG, "updateGroupList groupType=%s, size=%d", objArr);
         if (this.mGroupType.equals(groupType)) {
-            this.mAdapter.m8078a(list);
+            this.mAdapter.refreshListData34(list);
             onLoadDataFinished();
         }
     }
@@ -83,42 +83,42 @@ public class MediaGroupSearchActivity extends BaseSearchActivity {
 
     @Override // com.sds.android.ttpod.activities.local.BaseSearchActivity
     public void onItemClicked(AdapterView<?> adapterView, View view, int i, long j) {
-        GroupItem m8072a = this.mAdapter.getItem(i).m8072a();
-        setResult(-1, new Intent().putExtra(AbsMediaListFragment.KEY_GROUP_ID, m8072a.getGroupID()).putExtra("title", m8072a.getName()));
+        GroupItem getGroupItem = this.mAdapter.getItem(i).getGroupItem();
+        setResult(-1, new Intent().putExtra(AbsMediaListFragment.KEY_GROUP_ID, getGroupItem.getGroupID()).putExtra("title", getGroupItem.getName()));
         finish();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.local.MediaGroupSearchActivity$a */
     /* loaded from: classes.dex */
-    public class C0734a extends BaseSearchAdapter {
-        public C0734a(Activity activity) {
+    public class ListItemAdapter2 extends BaseSearchAdapter {
+        public ListItemAdapter2(Activity activity) {
             super(activity);
         }
 
         /* renamed from: a */
-        public void m8078a(List<GroupItem> list) {
+        public void refreshListData34(List<GroupItem> list) {
             if (list == null) {
                 throw new IllegalArgumentException("datas must not be null");
             }
             for (GroupItem groupItem : list) {
-                this.f3229f.add(new C0735a(groupItem));
+                this.interfaceC0967aList.add(new ItemHolder5(groupItem));
             }
-            f3225c = "";
-            f3226d = "";
-            this.f3231h = this.f3229f;
+            text = "";
+            text2 = "";
+            this.interfaceC0967aList3 = this.interfaceC0967aList;
             notifyDataSetChanged();
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            return this.f3231h.size();
+            return this.interfaceC0967aList3.size();
         }
 
         @Override // android.widget.Adapter
         /* renamed from: a */
-        public C0735a getItem(int i) {
-            return (C0735a) this.f3231h.get(i);
+        public ItemHolder5 getItem(int i) {
+            return (ItemHolder5) this.interfaceC0967aList3.get(i);
         }
 
         @Override // android.widget.Adapter
@@ -129,72 +129,72 @@ public class MediaGroupSearchActivity extends BaseSearchActivity {
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
-                view = View.inflate(this.f3228b, R.layout.media_group_item, null);
-                view.setTag(new MediaGroupListAdapter.C0969a(view));
+                view = View.inflate(this.activity, R.layout.media_group_item, null);
+                view.setTag(new MediaGroupListAdapter.CustomThemeObserver(view));
             }
-            m8079a((MediaGroupListAdapter.C0969a) view.getTag(), getItem(i));
+            handleCustomThemeObserver((MediaGroupListAdapter.CustomThemeObserver) view.getTag(), getItem(i));
             return view;
         }
 
         /* renamed from: a */
-        private void m8079a(MediaGroupListAdapter.C0969a c0969a, C0735a c0735a) {
-            c0969a.m7574e().setVisibility(View.GONE);
-            c0969a.m7576c().setText(c0735a.m8071b());
-            c0969a.m7575d().setText(this.f3228b.getString(R.string.count_of_media, new Object[]{c0735a.m8072a().getCount()}));
+        private void handleCustomThemeObserver(MediaGroupListAdapter.CustomThemeObserver c0969a, ItemHolder5 c0735a) {
+            c0969a.getMenuView2().setVisibility(View.GONE);
+            c0969a.getTitleView2().setText(c0735a.resolveResult6());
+            c0969a.getSubtitleView().setText(this.activity.getString(R.string.count_of_media, new Object[]{c0735a.getGroupItem().getCount()}));
             c0969a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         }
 
         /* renamed from: com.sds.android.ttpod.activities.local.MediaGroupSearchActivity$a$a */
         /* loaded from: classes.dex */
-        public class C0735a implements BaseSearchAdapter.InterfaceC0967a {
+        public class ItemHolder5 implements BaseSearchAdapter.ActionCallback {
 
             /* renamed from: b */
-            private GroupItem f2665b;
+            private GroupItem groupItem;
 
             /* renamed from: c */
-            private PinyinUtils.Pinyin f2666c;
+            private PinyinUtils.Pinyin pinyin;
 
             /* renamed from: d */
-            private PinyinUtils.Pinyin f2667d;
+            private PinyinUtils.Pinyin pinyin2;
 
             /* renamed from: a */
-            public GroupItem m8072a() {
-                return this.f2665b;
+            public GroupItem getGroupItem() {
+                return this.groupItem;
             }
 
             /* renamed from: b */
-            public CharSequence m8071b() {
-                if (TextUtils.isEmpty(C0734a.f3226d) || this.f2667d == null) {
-                    return this.f2665b.getName();
+            public CharSequence resolveResult6() {
+                if (TextUtils.isEmpty(ListItemAdapter2.text2) || this.pinyin2 == null) {
+                    return this.groupItem.getName();
                 }
                 int[] iArr = {0, 0, 0};
-                if (!C0734a.this.m7589a(this.f2666c, iArr) && !C0734a.this.m7589a(this.f2667d, iArr)) {
-                    C0734a.this.m7587a(this.f2665b.getName(), iArr);
+                if (!ListItemAdapter2.this.checkCondition3(this.pinyin, iArr) && !ListItemAdapter2.this.checkCondition3(this.pinyin2, iArr)) {
+                    ListItemAdapter2.this.checkCondition2(this.groupItem.getName(), iArr);
                 }
                 if (iArr[2] > 0) {
-                    SpannableString spannableString = new SpannableString(this.f2665b.getName());
-                    spannableString.setSpan(C0734a.f3227e, iArr[1], iArr[2] + iArr[1], 33);
+                    SpannableString spannableString = new SpannableString(this.groupItem.getName());
+                    spannableString.setSpan(ListItemAdapter2.foregroundColorSpan, iArr[1], iArr[2] + iArr[1], 33);
                     return spannableString;
                 }
-                return this.f2665b.getName();
+                return this.groupItem.getName();
             }
 
-            public C0735a(GroupItem groupItem) {
-                this.f2665b = groupItem;
-                PinyinUtils.Pinyin[] twoKindOfPinyin = PinyinUtils.getTwoKindOfPinyin(this.f2665b.getName());
+            public ItemHolder5(GroupItem groupItem) {
+                this.groupItem = groupItem;
+                PinyinUtils.Pinyin[] twoKindOfPinyin = PinyinUtils.getTwoKindOfPinyin(this.groupItem.getName());
                 if (twoKindOfPinyin != null) {
-                    this.f2666c = twoKindOfPinyin[0];
-                    this.f2667d = twoKindOfPinyin[1];
+                    this.pinyin = twoKindOfPinyin[0];
+                    this.pinyin2 = twoKindOfPinyin[1];
                 }
             }
 
             @Override // com.sds.android.ttpod.adapter.p072d.BaseSearchAdapter.InterfaceC0967a
             /* renamed from: c */
-            public int[] mo7583c() {
+            public int[] getIntArray2() {
                 int[] iArr = {0, 0, 0};
-                boolean a = C0734a.this.m7589a(this.f2666c, iArr);
-                if (!a && !(a = C0734a.this.m7589a(this.f2667d, iArr))) {
-                    a = C0734a.this.m7587a(this.f2665b.getName(), iArr);
+                boolean a = ListItemAdapter2.this.checkCondition3(this.pinyin, iArr);
+                if (!a && !(a = ListItemAdapter2.this.checkCondition3(this.pinyin2, iArr))) {
+                    a = ListItemAdapter2.this.checkCondition2(this.groupItem.getName(), iArr);
                 }
                 if (a) {
                     return iArr;

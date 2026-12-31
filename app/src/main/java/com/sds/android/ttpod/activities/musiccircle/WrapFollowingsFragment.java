@@ -23,7 +23,7 @@ public class WrapFollowingsFragment extends SlidingClosableFragment {
         FollowingsFragment followingsFragment = new FollowingsFragment();
         followingsFragment.setArguments(getArguments());
         getChildFragmentManager().beginTransaction().replace(R.id.musiccircle_followings, followingsFragment).commitAllowingStateLoss();
-        getActionBarController().m7193a("我的关注");
+        getActionBarController().updateContent20("我的关注");
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment

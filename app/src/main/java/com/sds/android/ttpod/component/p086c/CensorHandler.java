@@ -23,59 +23,59 @@ import java.util.List;
 public class CensorHandler {
 
     /* renamed from: a */
-    private Context f3854a;
+    private Context context;
 
     /* renamed from: b */
-    private MediaItem f3855b;
+    private MediaItem mediaItem;
 
     public CensorHandler(Context context, MediaItem mediaItem) {
         if (context == null || mediaItem == null) {
             throw new IllegalArgumentException("Context or MediaItem can NOT be null!!");
         }
-        this.f3854a = context;
-        this.f3855b = mediaItem;
+        this.context = context;
+        this.mediaItem = mediaItem;
     }
 
     /* renamed from: a */
-    public void m6949a() {
-        List<ActionItem> m6946a = m6946a(this.f3855b);
-        switch (this.f3855b.getCensorLevel()) {
+    public void performAction3() {
+        List<ActionItem> getActionItemList = getActionItemList(this.mediaItem);
+        switch (this.mediaItem.getCensorLevel()) {
             case 1:
-                m6942d();
+                showPopup();
                 return;
             case 2:
             default:
-                m6945a(m6946a);
+                handleActionItemList(getActionItemList);
                 return;
             case 3:
-                m6943c();
+                performAction();
                 return;
             case 4:
-                m6944b();
+                performAction2();
                 return;
         }
     }
 
     /* renamed from: b */
-    private void m6944b() {
+    private void performAction2() {
     }
 
     /* renamed from: c */
-    private void m6943c() {
-        ArrayList<OnlineMediaItem.OutListItem> outList = this.f3855b.getOutList();
+    private void performAction() {
+        ArrayList<OnlineMediaItem.OutListItem> outList = this.mediaItem.getOutList();
         if (!ListUtils.isEmpty(outList)) {
-            m6948a(outList.get(0));
+            openTargetActivity(outList.get(0));
         }
     }
 
     /* renamed from: a */
-    private void m6945a(List<ActionItem> list) {
-        final NoCopyrightDialog noCopyrightDialog = new NoCopyrightDialog(this.f3854a, list, this.f3855b);
-        noCopyrightDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.component.c.a.1
+    private void handleActionItemList(List<ActionItem> list) {
+        final NoCopyrightDialog noCopyrightDialog = new NoCopyrightDialog(this.context, list, this.mediaItem);
+        noCopyrightDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.component.c.a.1
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
-                CensorHandler.this.m6948a((OnlineMediaItem.OutListItem) actionItem.m7004f());
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
+                CensorHandler.this.openTargetActivity((OnlineMediaItem.OutListItem) actionItem.getDataValue());
                 noCopyrightDialog.dismiss();
             }
         });
@@ -83,24 +83,24 @@ public class CensorHandler {
     }
 
     /* renamed from: d */
-    private void m6942d() {
-        new NoCopyrightDialog(this.f3854a, new ArrayList(), this.f3855b).show();
+    private void showPopup() {
+        new NoCopyrightDialog(this.context, new ArrayList(), this.mediaItem).show();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m6948a(OnlineMediaItem.OutListItem outListItem) {
-        Intent intent = new Intent(this.f3854a, WebActivity.class);
+    public void openTargetActivity(OnlineMediaItem.OutListItem outListItem) {
+        Intent intent = new Intent(this.context, WebActivity.class);
         intent.setData(Uri.parse(outListItem.getUrl()));
         intent.putExtra(WebFragment.EXTRA_TITLE, outListItem.getName());
         intent.putExtra(WebFragment.EXTRA_ENABLE_SLIDING_CLOSABLE, false);
-        this.f3854a.startActivity(intent);
+        this.context.startActivity(intent);
         //SearchStatistic.m4941b(this.f3855b);
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_OUT_LIST.getValue(), String.valueOf(SPage.PAGE_DIALOG_COPYRIGHT.getValue()), outListItem.getName()).post();
     }
 
     /* renamed from: a */
-    private List<ActionItem> m6946a(MediaItem mediaItem) {
+    private List<ActionItem> getActionItemList(MediaItem mediaItem) {
         ArrayList<OnlineMediaItem.OutListItem> outList = mediaItem.getOutList();
         if (ListUtils.isEmpty(outList)) {
             return null;
@@ -115,8 +115,8 @@ public class CensorHandler {
             OnlineMediaItem.OutListItem outListItem = outList.get(i2);
             if (!StringUtils.isEmpty(outListItem.getUrl())) {
                 ActionItem actionItem = new ActionItem(i2, (int) R.drawable.img_setting_right_arrow, outListItem.getName());
-                actionItem.m7011a(ActionItem.EnumC1134a.RIGHT_ICON);
-                actionItem.m7009a(outListItem);
+                actionItem.setStateType2(ActionItem.StateType2.RIGHT_ICON);
+                actionItem.getT3(outListItem);
                 arrayList.add(actionItem);
             }
             i = i2 + 1;

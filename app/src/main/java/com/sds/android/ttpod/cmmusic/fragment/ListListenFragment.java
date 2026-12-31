@@ -57,9 +57,9 @@ public class ListListenFragment extends BaseMusicFragment implements View.OnClic
                 @Override // java.lang.Runnable
                 public void run() {
                     ListListenFragment.this.mItemInfoListTemp = new ArrayList();
-                    List<SondContentInfo> m7326a = HotActivityContentJson.m7326a("tag_2");
+                    List<SondContentInfo> getSondContentInfoList3 = HotActivityContentJson.getSondContentInfoList3("tag_2");
                     if (ListListenFragment.this.isViewAccessAble()) {
-                        ListListenFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7326a));
+                        ListListenFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList3));
                         ListListenFragment.this.refresh();
                     }
                 }
@@ -73,9 +73,9 @@ public class ListListenFragment extends BaseMusicFragment implements View.OnClic
     protected void onScrollAddData(int i) {
         try {
             this.mItemInfoListTemp = new ArrayList<>();
-            List<SondContentInfo> m7325a = HotActivityContentJson.m7325a("tag_2", Integer.valueOf(i));
+            List<SondContentInfo> getSondContentInfoList2 = HotActivityContentJson.getSondContentInfoList2("tag_2", Integer.valueOf(i));
             if (isViewAccessAble()) {
-                this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7325a));
+                this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList2));
             }
         } catch (Exception e) {
             e.printStackTrace();

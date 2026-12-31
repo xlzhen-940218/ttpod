@@ -40,19 +40,19 @@ public class WebSlidingClosableFragment extends SlidingClosableFragment {
         final String string = arguments.getString(WebFragment.EXTRA_TITLE);
         final String string2 = arguments.getString(WebFragment.EXTRA_URL);
         final String string3 = arguments.getString(EXTRA_PIC_URL);
-        getActionBarController().m7193a((CharSequence) (StringUtils.isEmpty(string) ? "" : string));
+        getActionBarController().updateContent20((CharSequence) (StringUtils.isEmpty(string) ? "" : string));
         this.mWebFragment = (WebFragment) Fragment.instantiate(getActivity(), WebFragment.class.getName(), arguments);
-        ActionBarController.C1070a m7199a = getActionBarController().m7199a((Drawable) null);
-        ThemeUtils.bindActionBarItemText(m7199a, (int) R.string.icon_share_action_bar, ThemeElement.TOP_BAR_TEXT);
-        m7199a.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.WebSlidingClosableFragment.1
+        ActionBarController.ViewHolder getViewHolder4 = getActionBarController().getViewHolder4((Drawable) null);
+        ThemeUtils.bindActionBarItemText(getViewHolder4, (int) R.string.icon_share_action_bar, ThemeElement.TOP_BAR_TEXT);
+        getViewHolder4.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.WebSlidingClosableFragment.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 if (!StringUtils.isEmpty(string3)) {
-                    PopupsUtils.m6753a((Activity) WebSlidingClosableFragment.this.getActivity(), WebSlidingClosableFragment.this.buildShareInfo(string, string2, string3));
+                    PopupsUtils.handleActivity3((Activity) WebSlidingClosableFragment.this.getActivity(), WebSlidingClosableFragment.this.buildShareInfo(string, string2, string3));
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.can_not_share);
+                PopupsUtils.updateContent((int) R.string.can_not_share);
             }
         });
         getChildFragmentManager().beginTransaction().replace(R.id.container, this.mWebFragment).commitAllowingStateLoss();
@@ -86,11 +86,11 @@ public class WebSlidingClosableFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public ShareInfo buildShareInfo(String str, String str2, String str3) {
         ShareInfo shareInfo = new ShareInfo();
-        shareInfo.m1961c(true);
-        shareInfo.m1957e(str);
-        shareInfo.m1962c(str3);
-        shareInfo.m1951h(str2);
-        shareInfo.m1959d(getString(R.string.from_ttpod));
+        shareInfo.setIsEnabled3(true);
+        shareInfo.setText4(str);
+        shareInfo.setTextValue(str3);
+        shareInfo.setText9(str2);
+        shareInfo.setText3(getString(R.string.from_ttpod));
         return shareInfo;
     }
 

@@ -32,76 +32,76 @@ import java.util.List;
 public final class WifiAPManager {
 
     /* renamed from: a */
-    public static final String f3783a = "TTPODShare-" + Build.MODEL;
+    public static final String CONST_TEXT = "TTPODShare-" + Build.MODEL;
 
     /* renamed from: b */
-    public static final int f3784b;
+    public static final int CONST_VALUE;
 
     /* renamed from: c */
-    public static final int f3785c;
+    public static final int CONST_VALUE2;
 
     /* renamed from: d */
-    public static final int f3786d;
+    public static final int CONST_VALUE3;
 
     /* renamed from: e */
-    public static final int f3787e;
+    public static final int CONST_VALUE4;
 
     /* renamed from: f */
-    public static final int f3788f;
+    public static final int CONST_VALUE5;
 
     /* renamed from: g */
-    public static final String f3789g;
+    public static final String CONST_TEXT2;
 
     /* renamed from: h */
-    public static final String f3790h;
+    public static final String CONST_TEXT3;
 
     /* renamed from: i */
-    public static final String f3791i;
+    public static final String CONST_TEXT4;
 
     /* renamed from: j */
-    private static int f3792j;
+    private static int stateValue;
 
     /* renamed from: k */
-    private static int f3793k;
+    private static int stateValue2;
 
     /* renamed from: l */
-    private static int f3794l;
+    private static int stateValue3;
 
     /* renamed from: m */
-    private static int f3795m;
+    private static int stateValue4;
 
     /* renamed from: n */
-    private static int f3796n;
+    private static int stateValue5;
 
     /* renamed from: o */
-    private static String f3797o;
+    private static String text;
 
     /* renamed from: p */
-    private static String f3798p;
+    private static String text2;
 
     /* renamed from: q */
-    private static String f3799q;
+    private static String text3;
 
     /* renamed from: w */
-    private static WifiAPManager f3800w;
+    private static WifiAPManager wifiAPManager;
 
     /* renamed from: r */
-    private WifiManager f3801r;
+    private WifiManager wifiManager;
 
     /* renamed from: s */
-    private ConnectivityManager f3802s;
+    private ConnectivityManager connectivityManager;
 
     /* renamed from: t */
-    private InterfaceC1132a f3803t;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: u */
-    private WifiManager.WifiLock f3804u;
+    private WifiManager.WifiLock wifiLock;
 
     /* renamed from: v */
-    private Context f3805v;
+    private Context context;
 
     /* renamed from: x */
-    private BroadcastReceiver f3806x = new BroadcastReceiver() { // from class: com.sds.android.ttpod.component.apshare.j.1
+    private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() { // from class: com.sds.android.ttpod.component.apshare.j.1
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
@@ -110,37 +110,37 @@ public final class WifiAPManager {
 
                     return;
                 }
-                List<ScanResult> m7039b = WifiAPManager.this.m7039b(WifiAPManager.this.f3801r.getScanResults());
-                if (WifiAPManager.this.f3803t != null) {
-                    WifiAPManager.this.f3803t.mo7017a(m7039b);
+                List<ScanResult> getScanResultList2 = WifiAPManager.this.getScanResultList2(WifiAPManager.this.wifiManager.getScanResults());
+                if (WifiAPManager.this.actionCallback2 != null) {
+                    WifiAPManager.this.actionCallback2.handleScanResultList(getScanResultList2);
                 }
             } else if ("android.net.wifi.RSSI_CHANGED".equals(action)) {
-                if (WifiAPManager.this.f3803t != null) {
-                    WifiAPManager.this.f3803t.mo7025a(intent.getIntExtra("newRssi", 0));
+                if (WifiAPManager.this.actionCallback2 != null) {
+                    WifiAPManager.this.actionCallback2.updateContent8(intent.getIntExtra("newRssi", 0));
                 }
             } else if ("android.net.wifi.STATE_CHANGE".equals(action)) {
                 NetworkInfo networkInfo = (NetworkInfo) intent.getParcelableExtra("networkInfo");
                 WifiInfo wifiInfo = (WifiInfo) intent.getParcelableExtra("wifiInfo");
-                if (WifiAPManager.this.f3803t != null) {
+                if (WifiAPManager.this.actionCallback2 != null) {
                     if (!networkInfo.isAvailable() || !networkInfo.isConnected() || wifiInfo == null) {
-                        WifiAPManager.this.f3803t.mo7022a(networkInfo);
+                        WifiAPManager.this.actionCallback2.handleNetworkInfo2(networkInfo);
                     } else {
-                        WifiAPManager.this.f3803t.mo7021a(networkInfo, wifiInfo);
+                        WifiAPManager.this.actionCallback2.handleNetworkInfo(networkInfo, wifiInfo);
                     }
                 }
             } else if ("android.net.wifi.supplicant.CONNECTION_CHANGE".equals(action)) {
-                if (WifiAPManager.this.f3803t != null) {
-                    WifiAPManager.this.f3803t.mo7016a(intent.getBooleanExtra("connected", false));
+                if (WifiAPManager.this.actionCallback2 != null) {
+                    WifiAPManager.this.actionCallback2.updateContent5(intent.getBooleanExtra("connected", false));
                 }
             } else if ("android.net.wifi.supplicant.STATE_CHANGE".equals(action)) {
-                if (WifiAPManager.this.f3803t != null) {
-                    WifiAPManager.this.f3803t.mo7020a((SupplicantState) intent.getParcelableExtra("newState"), intent.getIntExtra("supplicantError", 1));
+                if (WifiAPManager.this.actionCallback2 != null) {
+                    WifiAPManager.this.actionCallback2.handleSupplicantState((SupplicantState) intent.getParcelableExtra("newState"), intent.getIntExtra("supplicantError", 1));
                 }
-            } else if ("android.net.wifi.WIFI_STATE_CHANGED".equals(action) && WifiAPManager.this.f3803t != null) {
-                WifiAPManager.this.f3803t.mo7024a(intent.getIntExtra("wifi_state", 4), intent.getIntExtra("previous_wifi_state", 4));
+            } else if ("android.net.wifi.WIFI_STATE_CHANGED".equals(action) && WifiAPManager.this.actionCallback2 != null) {
+                WifiAPManager.this.actionCallback2.updateContent7(intent.getIntExtra("wifi_state", 4), intent.getIntExtra("previous_wifi_state", 4));
             }
-            if (WifiAPManager.f3789g.equals(action) && WifiAPManager.this.f3803t != null) {
-                WifiAPManager.this.f3803t.mo7019a(WifiAPManager.this, intent.getIntExtra(WifiAPManager.f3790h, WifiAPManager.f3788f));
+            if (WifiAPManager.CONST_TEXT2.equals(action) && WifiAPManager.this.actionCallback2 != null) {
+                WifiAPManager.this.actionCallback2.handleWifiAPManager(WifiAPManager.this, intent.getIntExtra(WifiAPManager.CONST_TEXT3, WifiAPManager.CONST_VALUE5));
             }
         }
     };
@@ -148,82 +148,82 @@ public final class WifiAPManager {
     /* compiled from: WifiAPManager.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.j$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1132a {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo7025a(int i);
+        void updateContent8(int i);
 
         /* renamed from: a */
-        void mo7024a(int i, int i2);
+        void updateContent7(int i, int i2);
 
         /* renamed from: a */
-        void mo7022a(NetworkInfo networkInfo);
+        void handleNetworkInfo2(NetworkInfo networkInfo);
 
         /* renamed from: a */
-        void mo7021a(NetworkInfo networkInfo, WifiInfo wifiInfo);
+        void handleNetworkInfo(NetworkInfo networkInfo, WifiInfo wifiInfo);
 
         /* renamed from: a */
-        void mo7020a(SupplicantState supplicantState, int i);
+        void handleSupplicantState(SupplicantState supplicantState, int i);
 
         /* renamed from: a */
-        void mo7019a(WifiAPManager wifiAPManager, int i);
+        void handleWifiAPManager(WifiAPManager wifiAPManager, int i);
 
         /* renamed from: a */
-        void mo7018a(String str);
+        void updateContent6(String str);
 
         /* renamed from: a */
-        void mo7017a(List<ScanResult> list);
+        void handleScanResultList(List<ScanResult> list);
 
         /* renamed from: a */
-        void mo7016a(boolean z);
+        void updateContent5(boolean z);
 
         /* renamed from: a */
-        void mo7015a(boolean z, String str);
+        void updateContent4(boolean z, String str);
     }
 
     static {
         try {
-            f3792j = WifiManager.class.getField("WIFI_AP_STATE_DISABLED").getInt(WifiManager.class);
-            f3793k = WifiManager.class.getField("WIFI_AP_STATE_DISABLING").getInt(WifiManager.class);
-            f3794l = WifiManager.class.getField("WIFI_AP_STATE_ENABLED").getInt(WifiManager.class);
-            f3795m = WifiManager.class.getField("WIFI_AP_STATE_ENABLING").getInt(WifiManager.class);
-            f3796n = WifiManager.class.getField("WIFI_AP_STATE_FAILED").getInt(WifiManager.class);
-            f3797o = (String) WifiManager.class.getField("WIFI_AP_STATE_CHANGED_ACTION").get(WifiManager.class);
-            f3798p = (String) WifiManager.class.getField("EXTRA_WIFI_AP_STATE").get(WifiManager.class);
-            f3799q = (String) WifiManager.class.getField("EXTRA_PREVIOUS_WIFI_AP_STATE").get(WifiManager.class);
+            stateValue = WifiManager.class.getField("WIFI_AP_STATE_DISABLED").getInt(WifiManager.class);
+            stateValue2 = WifiManager.class.getField("WIFI_AP_STATE_DISABLING").getInt(WifiManager.class);
+            stateValue3 = WifiManager.class.getField("WIFI_AP_STATE_ENABLED").getInt(WifiManager.class);
+            stateValue4 = WifiManager.class.getField("WIFI_AP_STATE_ENABLING").getInt(WifiManager.class);
+            stateValue5 = WifiManager.class.getField("WIFI_AP_STATE_FAILED").getInt(WifiManager.class);
+            text = (String) WifiManager.class.getField("WIFI_AP_STATE_CHANGED_ACTION").get(WifiManager.class);
+            text2 = (String) WifiManager.class.getField("EXTRA_WIFI_AP_STATE").get(WifiManager.class);
+            text3 = (String) WifiManager.class.getField("EXTRA_PREVIOUS_WIFI_AP_STATE").get(WifiManager.class);
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
         }
-        f3784b = f3792j;
-        f3785c = f3793k;
-        f3786d = f3794l;
-        f3787e = f3795m;
-        f3788f = f3796n;
-        f3789g = f3797o;
-        f3790h = f3798p;
-        f3791i = f3799q;
-        f3800w = null;
+        CONST_VALUE = stateValue;
+        CONST_VALUE2 = stateValue2;
+        CONST_VALUE3 = stateValue3;
+        CONST_VALUE4 = stateValue4;
+        CONST_VALUE5 = stateValue5;
+        CONST_TEXT2 = text;
+        CONST_TEXT3 = text2;
+        CONST_TEXT4 = text3;
+        wifiAPManager = null;
     }
 
     /* renamed from: a */
-    public static synchronized WifiAPManager m7053a(Context context) {
-        WifiAPManager wifiAPManager;
+    public static synchronized WifiAPManager getWifiAPManager(Context context) {
+        WifiAPManager instance;
         synchronized (WifiAPManager.class) {
-            if (f3800w == null) {
+            if (wifiAPManager == null) {
                 if (context == null) {
                     throw new IllegalArgumentException("Create WifiAPManager instances. context can NOT be null");
                 }
-                f3800w = new WifiAPManager(context, null);
+                wifiAPManager = new WifiAPManager(context, null);
             }
-            wifiAPManager = f3800w;
+            instance = wifiAPManager;
         }
-        return wifiAPManager;
+        return instance;
     }
 
-    private WifiAPManager(Context context, InterfaceC1132a interfaceC1132a) {
-        this.f3801r = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
-        this.f3802s = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        this.f3803t = interfaceC1132a;
-        this.f3804u = this.f3801r.createWifiLock(3, "TTPODShare-");
+    private WifiAPManager(Context context, ActionCallback2 interfaceC1132a) {
+        this.wifiManager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
+        this.connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        this.actionCallback2 = interfaceC1132a;
+        this.wifiLock = this.wifiManager.createWifiLock(3, "TTPODShare-");
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.net.wifi.SCAN_RESULTS");
         intentFilter.addAction("android.net.wifi.RSSI_CHANGED");
@@ -233,22 +233,22 @@ public final class WifiAPManager {
         intentFilter.addAction("android.net.wifi.supplicant.STATE_CHANGE");
         intentFilter.addAction("android.net.wifi.WIFI_STATE_CHANGED");
         intentFilter.addAction("android.net.wifi.PICK_WIFI_NETWORK");
-        if (!TextUtils.isEmpty(f3789g)) {
-            intentFilter.addAction(f3789g);
+        if (!TextUtils.isEmpty(CONST_TEXT2)) {
+            intentFilter.addAction(CONST_TEXT2);
         }
-        this.f3805v = context;
-        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, this.f3806x, intentFilter);
+        this.context = context;
+        com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, this.broadcastReceiver, intentFilter);
     }
 
     /* renamed from: a */
-    public void m7049a(InterfaceC1132a interfaceC1132a) {
-        this.f3803t = interfaceC1132a;
+    public void setActionCallback2(ActionCallback2 interfaceC1132a) {
+        this.actionCallback2 = interfaceC1132a;
     }
 
     /* renamed from: a */
-    public boolean m7054a() {
+    public boolean checkCondition8() {
         try {
-            return ((Boolean) this.f3802s.getClass().getMethod("getMobileDataEnabled", new Class[0]).invoke(this.f3802s, new Object[0])).booleanValue();
+            return ((Boolean) this.connectivityManager.getClass().getMethod("getMobileDataEnabled", new Class[0]).invoke(this.connectivityManager, new Object[0])).booleanValue();
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
             return false;
@@ -256,10 +256,10 @@ public final class WifiAPManager {
     }
 
     /* renamed from: a */
-    public void m7044a(boolean z) {
+    public void updateContent2(boolean z) {
         try {
-            if (z != m7054a()) {
-                this.f3802s.getClass().getMethod("setMobileDataEnabled", Boolean.TYPE).invoke(this.f3802s, Boolean.valueOf(z));
+            if (z != checkCondition8()) {
+                this.connectivityManager.getClass().getMethod("setMobileDataEnabled", Boolean.TYPE).invoke(this.connectivityManager, Boolean.valueOf(z));
             }
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
@@ -267,18 +267,18 @@ public final class WifiAPManager {
     }
 
     /* renamed from: a */
-    public boolean m7050a(WifiConfiguration wifiConfiguration, boolean z) {
+    public boolean checkCondition6(WifiConfiguration wifiConfiguration, boolean z) {
         if (z) {
             try {
-                this.f3801r.setWifiEnabled(false);
+                this.wifiManager.setWifiEnabled(false);
             } catch (Exception e) {
                 LogUtils.error("WifiAPManager", e.getMessage(), e);
                 return false;
             }
         }
-        LogUtils.info("WifiAPManager", "set wifi ap configuration: " + m7042b(wifiConfiguration));
+        LogUtils.info("WifiAPManager", "set wifi ap configuration: " + checkCondition5(wifiConfiguration));
         try {
-            return ((Boolean) this.f3801r.getClass().getMethod("setWifiApEnabled", WifiConfiguration.class, Boolean.TYPE).invoke(this.f3801r, wifiConfiguration, Boolean.valueOf(z))).booleanValue();
+            return ((Boolean) this.wifiManager.getClass().getMethod("setWifiApEnabled", WifiConfiguration.class, Boolean.TYPE).invoke(this.wifiManager, wifiConfiguration, Boolean.valueOf(z))).booleanValue();
         } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         } catch (InvocationTargetException e) {
@@ -289,9 +289,9 @@ public final class WifiAPManager {
     }
 
     /* renamed from: b */
-    public WifiConfiguration m7043b() {
+    public WifiConfiguration getWifiConfiguration() {
         try {
-            return (WifiConfiguration) this.f3801r.getClass().getMethod("getWifiApConfiguration", new Class[0]).invoke(this.f3801r, new Object[0]);
+            return (WifiConfiguration) this.wifiManager.getClass().getMethod("getWifiApConfiguration", new Class[0]).invoke(this.wifiManager, new Object[0]);
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
             return null;
@@ -299,9 +299,9 @@ public final class WifiAPManager {
     }
 
     /* renamed from: b */
-    private boolean m7042b(WifiConfiguration wifiConfiguration) {
+    private boolean checkCondition5(WifiConfiguration wifiConfiguration) {
         try {
-            return ((Boolean) this.f3801r.getClass().getMethod("setWifiApConfiguration", WifiConfiguration.class).invoke(this.f3801r, wifiConfiguration)).booleanValue();
+            return ((Boolean) this.wifiManager.getClass().getMethod("setWifiApConfiguration", WifiConfiguration.class).invoke(this.wifiManager, wifiConfiguration)).booleanValue();
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
             return false;
@@ -309,9 +309,9 @@ public final class WifiAPManager {
     }
 
     /* renamed from: c */
-    public boolean m7038c() {
+    public boolean checkCondition4() {
         try {
-            return ((Boolean) this.f3801r.getClass().getMethod("isWifiApEnabled", new Class[0]).invoke(this.f3801r, new Object[0])).booleanValue();
+            return ((Boolean) this.wifiManager.getClass().getMethod("isWifiApEnabled", new Class[0]).invoke(this.wifiManager, new Object[0])).booleanValue();
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
             return false;
@@ -319,58 +319,58 @@ public final class WifiAPManager {
     }
 
     /* renamed from: d */
-    public boolean m7036d() {
-        return this.f3801r.getWifiState() == 3;
+    public boolean checkCondition3() {
+        return this.wifiManager.getWifiState() == 3;
     }
 
     /* renamed from: e */
-    public boolean m7034e() {
-        return m7026m();
+    public boolean checkCondition2() {
+        return checkCondition();
     }
 
     /* renamed from: f */
-    public void m7033f() {
-        m7027l();
-        if (this.f3804u.isHeld()) {
-            this.f3804u.release();
+    public void performAction4() {
+        performAction();
+        if (this.wifiLock.isHeld()) {
+            this.wifiLock.release();
         }
     }
 
     /* renamed from: g */
-    public void m7032g() {
-        if (this.f3801r.isWifiEnabled()) {
-            this.f3801r.setWifiEnabled(false);
+    public void performAction3() {
+        if (this.wifiManager.isWifiEnabled()) {
+            this.wifiManager.setWifiEnabled(false);
         }
     }
 
     /* renamed from: h */
-    public void m7031h() {
-        if (!this.f3801r.isWifiEnabled()) {
-            this.f3801r.setWifiEnabled(true);
+    public void performAction2() {
+        if (!this.wifiManager.isWifiEnabled()) {
+            this.wifiManager.setWifiEnabled(true);
         }
     }
 
     /* renamed from: l */
-    private void m7027l() {
-        if (m7038c()) {
-            m7050a(m7043b(), false);
+    private void performAction() {
+        if (checkCondition4()) {
+            checkCondition6(getWifiConfiguration(), false);
         }
     }
 
     /* renamed from: m */
-    private boolean m7026m() {
-        m7032g();
-        m7027l();
-        this.f3804u.acquire();
+    private boolean checkCondition() {
+        performAction3();
+        performAction();
+        this.wifiLock.acquire();
         WifiConfiguration wifiConfiguration = new WifiConfiguration();
-        wifiConfiguration.SSID = f3783a;
+        wifiConfiguration.SSID = CONST_TEXT;
         wifiConfiguration.preSharedKey = "ttpod_apshare";
-        m7037c(wifiConfiguration);
-        return m7050a(wifiConfiguration, true);
+        handleWifiConfiguration2(wifiConfiguration);
+        return checkCondition6(wifiConfiguration, true);
     }
 
     /* renamed from: c */
-    private void m7037c(WifiConfiguration wifiConfiguration) {
+    private void handleWifiConfiguration2(WifiConfiguration wifiConfiguration) {
         wifiConfiguration.hiddenSSID = false;
         wifiConfiguration.status = 2;
         wifiConfiguration.allowedAuthAlgorithms.set(0);
@@ -381,17 +381,17 @@ public final class WifiAPManager {
         wifiConfiguration.allowedKeyManagement.set(1);
         wifiConfiguration.allowedProtocols.set(0);
         wifiConfiguration.allowedProtocols.set(1);
-        m7035d(wifiConfiguration);
+        handleWifiConfiguration(wifiConfiguration);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public List<ScanResult> m7039b(List<ScanResult> list) {
-        return m7045a(list);
+    public List<ScanResult> getScanResultList2(List<ScanResult> list) {
+        return getScanResultList3(list);
     }
 
     /* renamed from: a */
-    public List<ScanResult> m7045a(List<ScanResult> list) {
+    public List<ScanResult> getScanResultList3(List<ScanResult> list) {
         if (list != null) {
             ArrayList arrayList = new ArrayList();
             for (ScanResult scanResult : list) {
@@ -405,27 +405,27 @@ public final class WifiAPManager {
     }
 
     /* renamed from: a */
-    public boolean m7052a(ScanResult scanResult) {
+    public boolean checkCondition7(ScanResult scanResult) {
         if (scanResult == null) {
             return false;
         }
-        if (this.f3803t != null) {
-            this.f3803t.mo7018a(scanResult.SSID);
+        if (this.actionCallback2 != null) {
+            this.actionCallback2.updateContent6(scanResult.SSID);
         }
-        m7040b("TTPODShare-");
-        if (!scanResult.SSID.equals(this.f3801r.getConnectionInfo().getSSID())) {
-            this.f3801r.disconnect();
+        updateContent("TTPODShare-");
+        if (!scanResult.SSID.equals(this.wifiManager.getConnectionInfo().getSSID())) {
+            this.wifiManager.disconnect();
         }
         if (ActivityCompat.checkSelfPermission(TTPodApplication.getApplication(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
 
             return false;
         }
-        List<WifiConfiguration> configuredNetworks = this.f3801r.getConfiguredNetworks();
+        List<WifiConfiguration> configuredNetworks = this.wifiManager.getConfiguredNetworks();
         if (configuredNetworks != null) {
             for (WifiConfiguration wifiConfiguration : configuredNetworks) {
                 if (!wifiConfiguration.SSID.equals(scanResult.SSID)) {
                     wifiConfiguration.priority = 0;
-                    this.f3801r.updateNetwork(wifiConfiguration);
+                    this.wifiManager.updateNetwork(wifiConfiguration);
                 }
             }
         }
@@ -433,38 +433,38 @@ public final class WifiAPManager {
         wifiConfiguration2.SSID = "\"" + scanResult.SSID + "\"";
         wifiConfiguration2.preSharedKey = "\"ttpod_apshare\"";
         wifiConfiguration2.BSSID = scanResult.BSSID;
-        m7037c(wifiConfiguration2);
+        handleWifiConfiguration2(wifiConfiguration2);
         try {
             Field field = wifiConfiguration2.getClass().getField("ipAssignment");
             field.set(wifiConfiguration2, Enum.valueOf( (Class<Enum>)field.getType().asSubclass(Enum.class), "DHCP"));
         } catch (Exception e) {
             LogUtils.error("WifiAPManager", e.getMessage(), e);
         }
-        boolean enableNetwork = this.f3801r.enableNetwork(this.f3801r.addNetwork(wifiConfiguration2), true);
-        this.f3801r.saveConfiguration();
-        this.f3801r.reconnect();
-        if (this.f3803t != null) {
-            this.f3803t.mo7015a(enableNetwork, scanResult.SSID);
+        boolean enableNetwork = this.wifiManager.enableNetwork(this.wifiManager.addNetwork(wifiConfiguration2), true);
+        this.wifiManager.saveConfiguration();
+        this.wifiManager.reconnect();
+        if (this.actionCallback2 != null) {
+            this.actionCallback2.updateContent4(enableNetwork, scanResult.SSID);
             return enableNetwork;
         }
         return enableNetwork;
     }
 
     /* renamed from: a */
-    public void m7046a(String str) {
+    public void updateContent3(String str) {
         if (ActivityCompat.checkSelfPermission(TTPodApplication.getApplication(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
 
             return;
         }
-        List<WifiConfiguration> configuredNetworks = this.f3801r.getConfiguredNetworks();
+        List<WifiConfiguration> configuredNetworks = this.wifiManager.getConfiguredNetworks();
         if (!StringUtils.isEmpty(str) && configuredNetworks != null) {
             String str2 = "\"" + str + "\"";
             for (WifiConfiguration wifiConfiguration : configuredNetworks) {
                 if (wifiConfiguration != null && wifiConfiguration.SSID.equals(str2)) {
-                    this.f3801r.enableNetwork(wifiConfiguration.networkId, false);
-                    this.f3801r.saveConfiguration();
-                    this.f3801r.reconnect();
-                    this.f3801r.reassociate();
+                    this.wifiManager.enableNetwork(wifiConfiguration.networkId, false);
+                    this.wifiManager.saveConfiguration();
+                    this.wifiManager.reconnect();
+                    this.wifiManager.reassociate();
                     return;
                 }
             }
@@ -472,23 +472,23 @@ public final class WifiAPManager {
     }
 
     /* renamed from: i */
-    public List<ScanResult> m7030i() {
-        m7027l();
-        m7031h();
+    public List<ScanResult> getScanResultList() {
+        performAction();
+        performAction2();
         try {
-            this.f3804u.acquire();
-            this.f3801r.startScan();
+            this.wifiLock.acquire();
+            this.wifiManager.startScan();
             if (ActivityCompat.checkSelfPermission(TTPodApplication.getApplication(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 return null;
             }
-            return m7045a(this.f3801r.getScanResults());
+            return getScanResultList3(this.wifiManager.getScanResults());
         } finally {
-            this.f3804u.release();
+            this.wifiLock.release();
         }
     }
 
     /* renamed from: d */
-    private void m7035d(WifiConfiguration wifiConfiguration) {
+    private void handleWifiConfiguration(WifiConfiguration wifiConfiguration) {
         if (wifiConfiguration != null) {
             try {
                 Field declaredField = WifiConfiguration.class.getDeclaredField("mWifiApProfile");
@@ -528,7 +528,7 @@ public final class WifiAPManager {
     }
 
     /* renamed from: a */
-    public void m7051a(WifiConfiguration wifiConfiguration) {
+    public void handleWifiConfiguration3(WifiConfiguration wifiConfiguration) {
         if (wifiConfiguration != null) {
             if (TextUtils.isEmpty(wifiConfiguration.SSID) || TextUtils.isEmpty(wifiConfiguration.BSSID)) {
                 try {
@@ -560,30 +560,30 @@ public final class WifiAPManager {
     }
 
     /* renamed from: j */
-    public WifiManager m7029j() {
-        return this.f3801r;
+    public WifiManager getWifiManager() {
+        return this.wifiManager;
     }
 
     /* renamed from: k */
-    public WifiInfo m7028k() {
-        return this.f3801r.getConnectionInfo();
+    public WifiInfo getWifiInfo() {
+        return this.wifiManager.getConnectionInfo();
     }
 
     /* renamed from: b */
-    public void m7040b(String str) {
+    public void updateContent(String str) {
         if (ActivityCompat.checkSelfPermission(TTPodApplication.getApplication(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        List<WifiConfiguration> configuredNetworks = this.f3801r.getConfiguredNetworks();
+        List<WifiConfiguration> configuredNetworks = this.wifiManager.getConfiguredNetworks();
         if (configuredNetworks != null && str != null) {
             for (WifiConfiguration wifiConfiguration : configuredNetworks) {
                 if (wifiConfiguration != null && wifiConfiguration.SSID != null && wifiConfiguration.SSID.contains(str)) {
                     LogUtils.info("WifiAPManager", "disable: " + wifiConfiguration.SSID);
-                    this.f3801r.disableNetwork(wifiConfiguration.networkId);
-                    this.f3801r.removeNetwork(wifiConfiguration.networkId);
+                    this.wifiManager.disableNetwork(wifiConfiguration.networkId);
+                    this.wifiManager.removeNetwork(wifiConfiguration.networkId);
                 }
             }
         }
-        this.f3801r.saveConfiguration();
+        this.wifiManager.saveConfiguration();
     }
 }

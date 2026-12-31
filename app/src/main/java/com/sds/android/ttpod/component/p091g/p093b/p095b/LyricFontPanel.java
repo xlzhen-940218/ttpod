@@ -110,7 +110,7 @@ public class LyricFontPanel extends PopupWindow {
     }
 
     /* renamed from: a */
-    public void m6494a(LyricFontPanelCallback interfaceC1229a) {
+    public void setLyricFontPanelCallback(LyricFontPanelCallback interfaceC1229a) {
         this.lyricFontPanelCallback = interfaceC1229a;
     }
 

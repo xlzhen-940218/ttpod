@@ -60,102 +60,102 @@ import java.util.Map;
 public class ShareSelectDialog extends BaseDialog {
 
     /* renamed from: f */
-    private static BaseApi f7394f;
+    private static BaseApi baseApi2;
 
     /* renamed from: n */
-    private static Map<ShareType, Integer> f7395n = new ArrayMap();
+    private static Map<ShareType, Integer> integerMap = new ArrayMap();
 
     /* renamed from: o */
-    private static Map<ShareType, Integer> f7396o = new ArrayMap();
+    private static Map<ShareType, Integer> integerMap2 = new ArrayMap();
 
     /* renamed from: p */
-    private static Map<ShareType, Integer> f7397p = new ArrayMap();
+    private static Map<ShareType, Integer> integerMap3 = new ArrayMap();
 
     /* renamed from: a */
-    protected Map<ShareType, Integer> f7398a;
+    protected Map<ShareType, Integer> integerMap4;
 
     /* renamed from: b */
-    protected Map<ShareType, SAction> f7399b;
+    protected Map<ShareType, SAction> sActionMap;
 
     /* renamed from: c */
-    private GridView f7400c;
+    private GridView gridviewShareSelect;
 
     /* renamed from: d */
-    private ShareSelectAdapter f7401d;
+    private ShareSelectAdapter shareSelectAdapter;
 
     /* renamed from: e */
-    private List<ShareSelectAdapter.C1000a> f7402e;
+    private List<ShareSelectAdapter.ItemHolder> itemHolderList;
 
     /* renamed from: g */
-    private Activity f7403g;
+    private Activity activity;
 
     /* renamed from: h */
-    private String f7404h;
+    private String filePath;
 
     /* renamed from: i */
-    private ShareWaitingDialog f7405i;
+    private ShareWaitingDialog shareWaitingDialog;
 
     /* renamed from: j */
-    private AuthHandler f7406j;
+    private AuthHandler authHandler;
 
     /* renamed from: k */
-    private ShareType f7407k;
+    private ShareType shareType2;
 
     /* renamed from: l */
-    private ShareInfo f7408l;
+    private ShareInfo shareInfo2;
 
     /* renamed from: m */
-    private IShareAction f7409m;
+    private IShareAction iShareAction;
 
     /* renamed from: q */
-    private ApiCallback f7410q;
+    private ApiCallback apiCallback2;
 
     /* renamed from: r */
-    private AuthCallback f7411r;
+    private AuthCallback authCallback;
 
     /* renamed from: s */
-    private Handler f7412s;
+    private Handler handler;
 
     static {
-        f7395n.put(ShareType.SINA_WEIBO, Integer.valueOf((int) R.string.sina_weibo_accredit_fail));
-        f7395n.put(ShareType.QQ_WEIBO, Integer.valueOf((int) R.string.qq_weibo_accredit_fail));
-        f7395n.put(ShareType.QZONE, Integer.valueOf((int) R.string.qzone_accredit_fail));
-        f7396o.put(ShareType.SINA_WEIBO, Integer.valueOf((int) R.string.sina_weibo_share_success));
-        f7396o.put(ShareType.QQ_WEIBO, Integer.valueOf((int) R.string.qq_weibo_share_success));
-        f7396o.put(ShareType.QZONE, Integer.valueOf((int) R.string.qzone_share_success));
-        f7397p.put(ShareType.SINA_WEIBO, Integer.valueOf((int) R.string.sina_weibo_share_fail));
-        f7397p.put(ShareType.QQ_WEIBO, Integer.valueOf((int) R.string.qq_weibo_share_fail));
-        f7397p.put(ShareType.QZONE, Integer.valueOf((int) R.string.qzone_share_fail));
+        integerMap.put(ShareType.SINA_WEIBO, Integer.valueOf((int) R.string.sina_weibo_accredit_fail));
+        integerMap.put(ShareType.QQ_WEIBO, Integer.valueOf((int) R.string.qq_weibo_accredit_fail));
+        integerMap.put(ShareType.QZONE, Integer.valueOf((int) R.string.qzone_accredit_fail));
+        integerMap2.put(ShareType.SINA_WEIBO, Integer.valueOf((int) R.string.sina_weibo_share_success));
+        integerMap2.put(ShareType.QQ_WEIBO, Integer.valueOf((int) R.string.qq_weibo_share_success));
+        integerMap2.put(ShareType.QZONE, Integer.valueOf((int) R.string.qzone_share_success));
+        integerMap3.put(ShareType.SINA_WEIBO, Integer.valueOf((int) R.string.sina_weibo_share_fail));
+        integerMap3.put(ShareType.QQ_WEIBO, Integer.valueOf((int) R.string.qq_weibo_share_fail));
+        integerMap3.put(ShareType.QZONE, Integer.valueOf((int) R.string.qzone_share_fail));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: l */
-    public boolean m2000l() {
-        if (f7394f.mo2083e()) {
-            AccessTokenUtil.m1941a(getContext(), f7394f.mo2084d());
-            m1995q();
+    public boolean checkCondition8() {
+        if (baseApi2.checkCondition6()) {
+            AccessTokenUtil.savePreferenceValue3(getContext(), baseApi2.buildText3());
+            performAction11();
             return true;
         }
         return false;
     }
 
     /* renamed from: a */
-    public void m2032a(IShareAction iShareAction) {
-        this.f7409m = iShareAction;
+    public void setIShareAction(IShareAction iShareAction) {
+        this.iShareAction = iShareAction;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m2033a(Bundle bundle) {
+    public void handleBundle(Bundle bundle) {
         if (getContext() != null) {
-            f7394f.m2112a(getContext(), bundle);
-            m1997o();
+            baseApi2.handleContext2(getContext(), bundle);
+            performAction13();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m2021a(Integer num) {
+    public void showPopup(Integer num) {
         if (num != null && num.intValue() > 0) {
             Toast.makeText(getContext(), num.intValue(), Toast.LENGTH_SHORT).show();
         }
@@ -163,65 +163,65 @@ public class ShareSelectDialog extends BaseDialog {
 
     public ShareSelectDialog(Activity activity, ShareInfo shareInfo) {
         super(activity);
-        this.f7407k = ShareType.NONE;
-        this.f7398a = new ArrayMap();
-        this.f7399b = new ArrayMap();
-        this.f7410q = new ApiCallback() { // from class: com.sds.android.ttpod.share.c.c.1
+        this.shareType2 = ShareType.NONE;
+        this.integerMap4 = new ArrayMap();
+        this.sActionMap = new ArrayMap();
+        this.apiCallback2 = new ApiCallback() { // from class: com.sds.android.ttpod.share.c.c.1
             @Override // com.sds.android.ttpod.share.p136a.ApiCallback
             /* renamed from: a */
-            public void mo1987a(ShareResult shareResult) {
-                if (shareResult.m2092a()) {
-                    LogUtils.debug("ShareSelectDialog", "share success: " + shareResult.m2089b());
-                    ShareSelectDialog.this.m2021a((Integer) ShareSelectDialog.f7396o.get(ShareSelectDialog.this.f7407k));
+            public void handleShareResult(ShareResult shareResult) {
+                if (shareResult.checkCondition()) {
+                    LogUtils.debug("ShareSelectDialog", "share success: " + shareResult.getTextValue());
+                    ShareSelectDialog.this.showPopup((Integer) ShareSelectDialog.integerMap2.get(ShareSelectDialog.this.shareType2));
                 } else {
-                    LogUtils.debug("ShareSelectDialog", "share failed: " + shareResult.m2089b());
-                    if (!ShareSelectDialog.this.m2000l()) {
-                        ShareSelectDialog.this.m2021a((Integer) ShareSelectDialog.f7397p.get(ShareSelectDialog.this.f7407k));
+                    LogUtils.debug("ShareSelectDialog", "share failed: " + shareResult.getTextValue());
+                    if (!ShareSelectDialog.this.checkCondition8()) {
+                        ShareSelectDialog.this.showPopup((Integer) ShareSelectDialog.integerMap3.get(ShareSelectDialog.this.shareType2));
                     }
                 }
-                if (ShareSelectDialog.this.f7409m != null) {
-                    ShareSelectDialog.this.f7409m.mo2116a(ShareSelectDialog.this.f7407k, ShareSelectDialog.this.f7408l, shareResult);
+                if (ShareSelectDialog.this.iShareAction != null) {
+                    ShareSelectDialog.this.iShareAction.handleShareType(ShareSelectDialog.this.shareType2, ShareSelectDialog.this.shareInfo2, shareResult);
                 }
             }
         };
-        this.f7411r = new AuthCallback() { // from class: com.sds.android.ttpod.share.c.c.6
+        this.authCallback = new AuthCallback() { // from class: com.sds.android.ttpod.share.c.c.6
             @Override // com.sds.android.ttpod.share.p137b.AuthCallback
             /* renamed from: a */
             public void onSuccess(Bundle bundle) {
-                ShareSelectDialog.this.m2035a(0, bundle);
+                ShareSelectDialog.this.updateContent7(0, bundle);
             }
 
             @Override // com.sds.android.ttpod.share.p137b.AuthCallback
             /* renamed from: a */
             public void onError(String errorMessage) {
-                ShareSelectDialog.this.m2035a(1, errorMessage);
+                ShareSelectDialog.this.updateContent7(1, errorMessage);
             }
         };
-        this.f7412s = new Handler() { // from class: com.sds.android.ttpod.share.c.c.7
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.share.c.c.7
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
                     case 0:
                         LogUtils.debug("ShareSelectDialog", "auth success");
-                        ShareSelectDialog.this.m2033a((Bundle) message.obj);
+                        ShareSelectDialog.this.handleBundle((Bundle) message.obj);
                         return;
                     case 1:
                         LogUtils.debug("ShareSelectDialog", "auth failed");
-                        ShareSelectDialog.this.m2021a((Integer) ShareSelectDialog.f7395n.get(ShareSelectDialog.this.f7407k));
+                        ShareSelectDialog.this.showPopup((Integer) ShareSelectDialog.integerMap.get(ShareSelectDialog.this.shareType2));
                         return;
                     case 2:
-                        ShareSelectDialog.this.m2021a(Integer.valueOf((int) R.string.share_no_network));
+                        ShareSelectDialog.this.showPopup(Integer.valueOf((int) R.string.share_no_network));
                         return;
                     case 3:
-                        ShareSelectDialog.this.m2021a(Integer.valueOf((int) R.string.no_wechat));
+                        ShareSelectDialog.this.showPopup(Integer.valueOf((int) R.string.no_wechat));
                         ShareSelectDialog.this.dismiss();
                         return;
                     case 4:
-                        ShareSelectDialog.this.m2021a(Integer.valueOf((int) R.string.wechat_not_support_friend));
+                        ShareSelectDialog.this.showPopup(Integer.valueOf((int) R.string.wechat_not_support_friend));
                         return;
                     case 5:
                     case 6:
-                        ShareSelectDialog.this.m2021a(Integer.valueOf((int) R.string.local_song_no_share));
+                        ShareSelectDialog.this.showPopup(Integer.valueOf((int) R.string.local_song_no_share));
                         ShareSelectDialog.this.dismiss();
                         return;
                     default:
@@ -230,17 +230,17 @@ public class ShareSelectDialog extends BaseDialog {
             }
         };
         if (activity != null && !activity.isFinishing() && shareInfo != null) {
-            this.f7403g = activity;
-            this.f7408l = shareInfo;
-            this.f7404h = EnvironmentUtils.StorageConfig.getCacheDirPath(activity);
-            m1988x();
-            this.f7401d.m7414a(this.f7402e);
-            this.f7401d.notifyDataSetChanged();
+            this.activity = activity;
+            this.shareInfo2 = shareInfo;
+            this.filePath = EnvironmentUtils.StorageConfig.getCacheDirPath(activity);
+            performAction6();
+            this.shareSelectAdapter.setC1000aList(this.itemHolderList);
+            this.shareSelectAdapter.notifyDataSetChanged();
             setTitle(R.string.share_to);
             setButton(2, 8, 0, (OnClickListener) null);
             setButton(0, 8, 0, (OnClickListener) null);
-            m2010e();
-            mo2016c();
+            performAction15();
+            performAction5();
         }
     }
 
@@ -248,39 +248,39 @@ public class ShareSelectDialog extends BaseDialog {
     /* renamed from: a */
     protected View inflate(Context context) {
         View inflate = View.inflate(context, R.layout.dialog_share_select, null);
-        this.f7401d = new ShareSelectAdapter(getContext());
-        this.f7400c = (GridView) inflate.findViewById(R.id.gridview_share_select);
-        this.f7400c.setAdapter((ListAdapter) this.f7401d);
-        this.f7400c.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.share.c.c.8
+        this.shareSelectAdapter = new ShareSelectAdapter(getContext());
+        this.gridviewShareSelect = (GridView) inflate.findViewById(R.id.gridview_share_select);
+        this.gridviewShareSelect.setAdapter((ListAdapter) this.shareSelectAdapter);
+        this.gridviewShareSelect.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.share.c.c.8
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-                ShareSelectDialog.this.m2015c(i);
+                ShareSelectDialog.this.updateContent6(i);
             }
         });
         return inflate;
     }
 
     /* renamed from: e */
-    protected void m2010e() {
-        this.f7398a.put(ShareType.WECHAT, 272);
-        this.f7398a.put(ShareType.WECHAT_FRIENDS, 273);
-        this.f7398a.put(ShareType.QQ, 270);
-        this.f7398a.put(ShareType.QZONE, 271);
-        this.f7398a.put(ShareType.SINA_WEIBO, 274);
-        this.f7398a.put(ShareType.QQ_WEIBO, 275);
-        this.f7398a.put(ShareType.OTHER, 276);
-        this.f7398a.put(ShareType.FRIEND, 269);
+    protected void performAction15() {
+        this.integerMap4.put(ShareType.WECHAT, 272);
+        this.integerMap4.put(ShareType.WECHAT_FRIENDS, 273);
+        this.integerMap4.put(ShareType.QQ, 270);
+        this.integerMap4.put(ShareType.QZONE, 271);
+        this.integerMap4.put(ShareType.SINA_WEIBO, 274);
+        this.integerMap4.put(ShareType.QQ_WEIBO, 275);
+        this.integerMap4.put(ShareType.OTHER, 276);
+        this.integerMap4.put(ShareType.FRIEND, 269);
     }
 
     /* renamed from: c */
-    protected void mo2016c() {
-        this.f7399b.put(ShareType.WECHAT, SAction.ACTION_SONG_SHARE_TO_WECHAT);
-        this.f7399b.put(ShareType.WECHAT_FRIENDS, SAction.ACTION_SONG_SHARE_TO_WECHAT_FRIEND_CIRCLE);
-        this.f7399b.put(ShareType.QQ, SAction.ACTION_SONG_SHARE_TO_QQ_FRIEND);
-        this.f7399b.put(ShareType.QZONE, SAction.ACTION_SONG_SHARE_TO_QQ_ZONE);
-        this.f7399b.put(ShareType.SINA_WEIBO, SAction.ACTION_SONG_SHARE_TO_SINA_WEIBO);
-        this.f7399b.put(ShareType.QQ_WEIBO, SAction.ACTION_SONG_SHARE_TO_TENCENT_WEIBO);
-        this.f7399b.put(ShareType.OTHER, SAction.ACTION_SONG_SHARE_TO_OTHER);
+    protected void performAction5() {
+        this.sActionMap.put(ShareType.WECHAT, SAction.ACTION_SONG_SHARE_TO_WECHAT);
+        this.sActionMap.put(ShareType.WECHAT_FRIENDS, SAction.ACTION_SONG_SHARE_TO_WECHAT_FRIEND_CIRCLE);
+        this.sActionMap.put(ShareType.QQ, SAction.ACTION_SONG_SHARE_TO_QQ_FRIEND);
+        this.sActionMap.put(ShareType.QZONE, SAction.ACTION_SONG_SHARE_TO_QQ_ZONE);
+        this.sActionMap.put(ShareType.SINA_WEIBO, SAction.ACTION_SONG_SHARE_TO_SINA_WEIBO);
+        this.sActionMap.put(ShareType.QQ_WEIBO, SAction.ACTION_SONG_SHARE_TO_TENCENT_WEIBO);
+        this.sActionMap.put(ShareType.OTHER, SAction.ACTION_SONG_SHARE_TO_OTHER);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -291,86 +291,86 @@ public class ShareSelectDialog extends BaseDialog {
     }
 
     /* renamed from: a */
-    public void m2036a(int i, int i2, Intent intent) {
-        if (this.f7406j != null) {
-            this.f7406j.mo2065a(i, i2, intent);
-            this.f7406j = null;
+    public void updateContent8(int i, int i2, Intent intent) {
+        if (this.authHandler != null) {
+            this.authHandler.updateContent(i, i2, intent);
+            this.authHandler = null;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m2035a(int i, Object obj) {
+    public void updateContent7(int i, Object obj) {
         Message obtain = Message.obtain();
         obtain.what = i;
         obtain.obj = obj;
-        this.f7412s.sendMessage(obtain);
+        this.handler.sendMessage(obtain);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: ShareSelectDialog.java */
     /* renamed from: com.sds.android.ttpod.share.c.c$a */
     /* loaded from: classes.dex */
-    public static class RunnableC2156a implements Runnable {
+    public static class ActionRunnable implements Runnable {
 
         /* renamed from: a */
-        private Activity f7432a;
+        private Activity activity2;
 
         /* renamed from: b */
-        private String f7433b;
+        private String text6;
 
-        public RunnableC2156a(Activity activity, String str) {
-            this.f7432a = activity;
-            this.f7433b = str;
+        public ActionRunnable(Activity activity, String str) {
+            this.activity2 = activity;
+            this.text6 = str;
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            if (this.f7432a != null) {
-                Intent intent = new Intent(this.f7432a, ApShareEntryActivity.class);
-                intent.putExtra("key_media_id", this.f7433b);
-                this.f7432a.startActivity(intent);
+            if (this.activity2 != null) {
+                Intent intent = new Intent(this.activity2, ApShareEntryActivity.class);
+                intent.putExtra("key_media_id", this.text6);
+                this.activity2.startActivity(intent);
             }
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m2015c(int i) {
-        this.f7407k = this.f7402e.get(i).m7413a();
-        f7394f = ShareApiFactory.m2057a(this.f7407k, this.f7403g);
-        mo2022a(this.f7407k);
-        if (this.f7407k == ShareType.OTHER) {
-            this.f7408l.m1959d((this.f7408l.m1942p() ? this.f7408l.m1958e() : ShareContentUtil.m1935a(this.f7408l, this.f7407k)) + " " + getContext().getString(R.string.share_text_tail_info));
-            if (this.f7409m != null) {
-                this.f7409m.mo2117a(this.f7407k, this.f7408l);
+    public void updateContent6(int i) {
+        this.shareType2 = this.itemHolderList.get(i).getShareType();
+        baseApi2 = ShareApiFactory.getBaseApi(this.shareType2, this.activity);
+        handleShareType(this.shareType2);
+        if (this.shareType2 == ShareType.OTHER) {
+            this.shareInfo2.setText3((this.shareInfo2.isEnabled3() ? this.shareInfo2.getText3() : ShareContentUtil.buildText4(this.shareInfo2, this.shareType2)) + " " + getContext().getString(R.string.share_text_tail_info));
+            if (this.iShareAction != null) {
+                this.iShareAction.handleShareType2(this.shareType2, this.shareInfo2);
             }
-            f7394f.mo2096a(this.f7408l, this.f7410q);
+            baseApi2.handleShareInfo(this.shareInfo2, this.apiCallback2);
             dismiss();
-        } else if (this.f7407k == ShareType.FRIEND && !this.f7408l.m1942p()) {
-            this.f7400c.postDelayed(new RunnableC2156a(this.f7403g, this.f7408l.m1973a()), 500L);
+        } else if (this.shareType2 == ShareType.FRIEND && !this.shareInfo2.isEnabled3()) {
+            this.gridviewShareSelect.postDelayed(new ActionRunnable(this.activity, this.shareInfo2.getText8()), 500L);
             dismiss();
         } else if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            this.f7412s.sendEmptyMessage(2);
+            this.handler.sendEmptyMessage(2);
         } else {
-            if (this.f7409m != null) {
-                this.f7409m.mo2117a(this.f7407k, this.f7408l);
+            if (this.iShareAction != null) {
+                this.iShareAction.handleShareType2(this.shareType2, this.shareInfo2);
             }
-            switch (this.f7407k) {
+            switch (this.shareType2) {
                 case WECHAT:
                 case WECHAT_FRIENDS:
-                    m1992t();
+                    performAction8();
                     break;
                 case MUSIC_CYCLE:
-                    m1999m();
+                    performAction14();
                     break;
                 case QQ:
                 case QZONE:
-                    m1994r();
+                    performAction10();
                     break;
                 case SINA_WEIBO:
                 case QQ_WEIBO:
-                    m1996p();
+                    performAction12();
                     break;
             }
             hide();
@@ -378,17 +378,17 @@ public class ShareSelectDialog extends BaseDialog {
     }
 
     /* renamed from: a */
-    protected void mo2022a(ShareType shareType) {
-        if (this.f7408l != null && shareType != null) {
+    protected void handleShareType(ShareType shareType) {
+        if (this.shareInfo2 != null && shareType != null) {
             //new SUserEvent("PAGE_CLICK", m2017b(shareType), SPage.PAGE_SHARE_DIALOG.getValue(), SPage.PAGE_NONE.getValue()).append("song_id", this.f7408l.m1952h()).post();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public int m2017b(ShareType shareType) {
-        Integer num = this.f7398a.get(shareType);
-        SAction sAction = this.f7399b.get(shareType);
+    public int computeValue(ShareType shareType) {
+        Integer num = this.integerMap4.get(shareType);
+        SAction sAction = this.sActionMap.get(shareType);
         if (num != null && num.intValue() > 0) {
             //StatisticUtils.m4917a(num.intValue(), (int) 65537, 1L);
         }
@@ -396,172 +396,172 @@ public class ShareSelectDialog extends BaseDialog {
     }
 
     /* renamed from: m */
-    private void m1999m() {
+    private void performAction14() {
         dismiss();
-        mo2020b();
+        openTargetActivity2();
     }
 
     /* renamed from: n */
-    private boolean m1998n() {
-        String m1960d="";
-        final String str = m1991u() + m1960d.hashCode() + ".jpg";
-        if (!StringUtils.isEmpty(this.f7408l.m1960d())) {
+    private boolean checkCondition7() {
+        String buildText="";
+        final String str = buildText3() + buildText.hashCode() + ".jpg";
+        if (!StringUtils.isEmpty(this.shareInfo2.buildText())) {
             if (FileUtils.exists(str)) {
-                this.f7408l.m1966b(str);
-                m2011d(this.f7408l.m1956f());
+                this.shareInfo2.setText2(str);
+                updateContent4(this.shareInfo2.getText4());
             } else {
-                m2023a(new ShareLoadListener<String>() { // from class: com.sds.android.ttpod.share.c.c.9
+                handleShareLoadListener(new ShareLoadListener<String>() { // from class: com.sds.android.ttpod.share.c.c.9
                     @Override // com.sds.android.ttpod.share.ShareLoadListener
                     /* renamed from: a  reason: avoid collision after fix types in other method */
-                    public void mo1924a(String str2) {
-                        ShareSelectDialog.this.m1989w();
+                    public void updateContent9(String str2) {
+                        ShareSelectDialog.this.dismissPopup();
                         if (!StringUtils.isEmpty(str2)) {
-                            ShareSelectDialog.this.f7408l.m1966b(str);
+                            ShareSelectDialog.this.shareInfo2.setText2(str);
                         }
-                        ShareSelectDialog.this.m2011d(ShareSelectDialog.this.f7408l.m1956f());
+                        ShareSelectDialog.this.updateContent4(ShareSelectDialog.this.shareInfo2.getText4());
                     }
-                }, str, this.f7408l.m1960d());
+                }, str, this.shareInfo2.buildText());
             }
         } else {
-            m2011d(this.f7408l.m1956f());
+            updateContent4(this.shareInfo2.getText4());
         }
-        return this.f7408l.m1942p();
+        return this.shareInfo2.isEnabled3();
     }
 
     /* renamed from: o */
-    private void m1997o() {
-        if (!m1998n()) {
-            final String string = getContext().getString(ShareType.getShareContentDialogTitle(this.f7407k));
-            if (this.f7408l.m1952h().longValue() > 0) {
-                m1990v();
-                m2024a(new ShareLoadListener<ShareInfo>() { // from class: com.sds.android.ttpod.share.c.c.10
+    private void performAction13() {
+        if (!checkCondition7()) {
+            final String string = getContext().getString(ShareType.getShareContentDialogTitle(this.shareType2));
+            if (this.shareInfo2.getFieldVal().longValue() > 0) {
+                performAction7();
+                handleShareLoadListener2(new ShareLoadListener<ShareInfo>() { // from class: com.sds.android.ttpod.share.c.c.10
                     @Override // com.sds.android.ttpod.share.ShareLoadListener
                     /* renamed from: a  reason: avoid collision after fix types in other method */
-                    public void mo1924a(ShareInfo shareInfo) {
-                        ShareSelectDialog.this.m1989w();
-                        ShareSelectDialog.this.m2011d(string);
+                    public void updateContent9(ShareInfo shareInfo) {
+                        ShareSelectDialog.this.dismissPopup();
+                        ShareSelectDialog.this.updateContent4(string);
                     }
                 });
                 return;
             }
-            m2011d(string);
+            updateContent4(string);
         }
     }
 
     /* renamed from: p */
-    private void m1996p() {
-        f7394f.m2113a(getContext());
-        if (f7394f.m2109c()) {
-            m1995q();
+    private void performAction12() {
+        baseApi2.handleContext3(getContext());
+        if (baseApi2.checkCondition4()) {
+            performAction11();
         } else {
-            m1997o();
+            performAction13();
         }
     }
 
     /* renamed from: q */
-    private void m1995q() {
-        this.f7406j = ShareApiFactory.m2056b(this.f7407k, this.f7403g);
-        this.f7406j.m2072a(this.f7411r);
+    private void performAction11() {
+        this.authHandler = ShareApiFactory.getAuthHandler(this.shareType2, this.activity);
+        this.authHandler.handleAuthCallback3(this.authCallback);
     }
 
     /* renamed from: r */
-    private void m1994r() {
-        if (this.f7408l.m1942p()) {
-            m1993s();
-        } else if (this.f7408l.m1952h().longValue() > 0) {
-            m2024a(new ShareLoadListener<ShareInfo>() { // from class: com.sds.android.ttpod.share.c.c.11
+    private void performAction10() {
+        if (this.shareInfo2.isEnabled3()) {
+            performAction9();
+        } else if (this.shareInfo2.getFieldVal().longValue() > 0) {
+            handleShareLoadListener2(new ShareLoadListener<ShareInfo>() { // from class: com.sds.android.ttpod.share.c.c.11
                 @Override // com.sds.android.ttpod.share.ShareLoadListener
                 /* renamed from: a  reason: avoid collision after fix types in other method */
-                public void mo1924a(ShareInfo shareInfo) {
-                    ShareSelectDialog.this.m1993s();
+                public void updateContent9(ShareInfo shareInfo) {
+                    ShareSelectDialog.this.performAction9();
                 }
             });
         } else {
-            this.f7412s.sendEmptyMessage(5);
+            this.handler.sendEmptyMessage(5);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: s */
-    public void m1993s() {
-        f7394f.mo2096a(this.f7408l, this.f7410q);
-        if ((f7394f instanceof WeChatApi) && !this.f7403g.isFinishing()) {
-            WXEntryActivity.m1132a(this.f7410q);
+    public void performAction9() {
+        baseApi2.handleShareInfo(this.shareInfo2, this.apiCallback2);
+        if ((baseApi2 instanceof WeChatApi) && !this.activity.isFinishing()) {
+            WXEntryActivity.setApiCallback(this.apiCallback2);
         }
         dismiss();
     }
 
     /* renamed from: a */
-    public void m2025a(ShareInfo shareInfo) {
-        if (StringUtils.isEmpty(shareInfo.m1960d())) {
-            this.f7408l.m1962c(ShareContentUtil.m1938a(shareInfo.m1950i()));
+    public void handleShareInfo(ShareInfo shareInfo) {
+        if (StringUtils.isEmpty(shareInfo.buildText())) {
+            this.shareInfo2.setTextValue(ShareContentUtil.buildText7(shareInfo.getTimeMs()));
         }
     }
 
     /* renamed from: a */
-    private void m2024a(final ShareLoadListener<ShareInfo> shareLoadListener) {
-        m1990v();
-        OnlineMediaItemAPI.getDownloadSongs(this.f7408l.m1952h()).executeAsync(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.share.c.c.12
+    private void handleShareLoadListener2(final ShareLoadListener<ShareInfo> shareLoadListener) {
+        performAction7();
+        OnlineMediaItemAPI.getDownloadSongs(this.shareInfo2.getFieldVal()).executeAsync(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.share.c.c.12
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
                 ArrayList<OnlineMediaItem> dataList = onlineMediaItemsResult.getDataList();
                 if (dataList == null || dataList.isEmpty()) {
-                    ShareSelectDialog.this.m1989w();
-                    ShareSelectDialog.this.f7412s.sendEmptyMessage(6);
+                    ShareSelectDialog.this.dismissPopup();
+                    ShareSelectDialog.this.handler.sendEmptyMessage(6);
                     return;
                 }
                 OnlineMediaItem onlineMediaItem = dataList.get(0);
-                String m1937a = ShareContentUtil.m1937a(onlineMediaItem);
+                String buildText6 = ShareContentUtil.buildText6(onlineMediaItem);
                 if (onlineMediaItem != null) {
-                    ShareSelectDialog.this.f7408l.m1955f(m1937a);
-                    ShareSelectDialog.this.f7408l.m1972a(onlineMediaItem.getArtistId());
-                    ShareSelectDialog.this.m2025a(ShareSelectDialog.this.f7408l);
-                    shareLoadListener.mo1924a(ShareSelectDialog.this.f7408l);
+                    ShareSelectDialog.this.shareInfo2.setText6(buildText6);
+                    ShareSelectDialog.this.shareInfo2.setTimeMs(onlineMediaItem.getArtistId());
+                    ShareSelectDialog.this.handleShareInfo(ShareSelectDialog.this.shareInfo2);
+                    shareLoadListener.updateContent9(ShareSelectDialog.this.shareInfo2);
                 }
             }
 
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(OnlineMediaItemsResult onlineMediaItemsResult) {
-                ShareSelectDialog.this.m1989w();
-                ShareSelectDialog.this.f7412s.sendEmptyMessage(6);
+                ShareSelectDialog.this.dismissPopup();
+                ShareSelectDialog.this.handler.sendEmptyMessage(6);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public void mo2020b() {
+    public void openTargetActivity2() {
     }
 
     /* renamed from: t */
-    private void m1992t() {
-        if (f7394f instanceof WeChatApi) {
-            WeChatApi weChatApi = (WeChatApi) f7394f;
-            if (!weChatApi.m2075g()) {
-                this.f7412s.sendEmptyMessage(3);
-            } else if (!weChatApi.mo2073f()) {
-                this.f7412s.sendEmptyMessage(4);
-            } else if (this.f7408l.m1942p()) {
-                m2013c(this.f7408l.m1960d());
-            } else if (this.f7408l.m1952h().longValue() > 0) {
-                m2024a(new ShareLoadListener<ShareInfo>() { // from class: com.sds.android.ttpod.share.c.c.13
+    private void performAction8() {
+        if (baseApi2 instanceof WeChatApi) {
+            WeChatApi weChatApi = (WeChatApi) baseApi2;
+            if (!weChatApi.checkCondition()) {
+                this.handler.sendEmptyMessage(3);
+            } else if (!weChatApi.checkCondition5()) {
+                this.handler.sendEmptyMessage(4);
+            } else if (this.shareInfo2.isEnabled3()) {
+                updateContent5(this.shareInfo2.buildText());
+            } else if (this.shareInfo2.getFieldVal().longValue() > 0) {
+                handleShareLoadListener2(new ShareLoadListener<ShareInfo>() { // from class: com.sds.android.ttpod.share.c.c.13
                     @Override // com.sds.android.ttpod.share.ShareLoadListener
                     /* renamed from: a  reason: avoid collision after fix types in other method */
-                    public void mo1924a(ShareInfo shareInfo) {
-                        ShareSelectDialog.this.m2013c(ShareSelectDialog.this.f7408l.m1960d());
+                    public void updateContent9(ShareInfo shareInfo) {
+                        ShareSelectDialog.this.updateContent5(ShareSelectDialog.this.shareInfo2.buildText());
                     }
                 });
             } else {
-                this.f7412s.sendEmptyMessage(5);
+                this.handler.sendEmptyMessage(5);
             }
         }
     }
 
     /* renamed from: u */
-    private String m1991u() {
-        String str = this.f7404h + File.separator + "image" + File.separator;
+    private String buildText3() {
+        String str = this.filePath + File.separator + "image" + File.separator;
         if (!new File(str).exists()) {
             FileUtils.createFolder(str);
         }
@@ -569,8 +569,8 @@ public class ShareSelectDialog extends BaseDialog {
     }
 
     /* renamed from: a */
-    private void m2023a(final ShareLoadListener<String> shareLoadListener, final String str, String str2) {
-        m1990v();
+    private void handleShareLoadListener(final ShareLoadListener<String> shareLoadListener, final String str, String str2) {
+        performAction7();
         TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<String, String>(str2) { // from class: com.sds.android.ttpod.share.c.c.2
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
@@ -602,63 +602,63 @@ public class ShareSelectDialog extends BaseDialog {
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: b  reason: avoid collision after fix types in other method */
             public void postExecute(String str3) {
-                ShareSelectDialog.this.m1989w();
-                shareLoadListener.mo1924a(str3);
+                ShareSelectDialog.this.dismissPopup();
+                shareLoadListener.updateContent9(str3);
             }
         });
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m2013c(String str) {
+    public void updateContent5(String str) {
         if (!StringUtils.isEmpty(str)) {
-            final String str2 = m1991u() + str.hashCode() + ".jpg";
+            final String str2 = buildText3() + str.hashCode() + ".jpg";
             if (new File(str2).exists()) {
-                this.f7408l.m1966b(str2);
-                m1993s();
+                this.shareInfo2.setText2(str2);
+                performAction9();
                 return;
             }
-            m2023a(new ShareLoadListener<String>() { // from class: com.sds.android.ttpod.share.c.c.3
+            handleShareLoadListener(new ShareLoadListener<String>() { // from class: com.sds.android.ttpod.share.c.c.3
                 @Override // com.sds.android.ttpod.share.ShareLoadListener
                 /* renamed from: a  reason: avoid collision after fix types in other method */
-                public void mo1924a(String str3) {
-                    ShareSelectDialog.this.m1989w();
+                public void updateContent9(String str3) {
+                    ShareSelectDialog.this.dismissPopup();
                     if (!StringUtils.isEmpty(str3)) {
-                        ShareSelectDialog.this.f7408l.m1966b(str2);
+                        ShareSelectDialog.this.shareInfo2.setText2(str2);
                     }
-                    ShareSelectDialog.this.m1993s();
+                    ShareSelectDialog.this.performAction9();
                 }
             }, str2, str);
             return;
         }
-        m1993s();
+        performAction9();
     }
 
     /* renamed from: v */
-    private void m1990v() {
-        if (this.f7405i == null && this.f7403g != null && !this.f7403g.isFinishing()) {
-            this.f7405i = new ShareWaitingDialog(this.f7403g);
-            this.f7405i.setMessage((CharSequence) this.f7403g.getString(R.string.share_message));
-            this.f7405i.show();
+    private void performAction7() {
+        if (this.shareWaitingDialog == null && this.activity != null && !this.activity.isFinishing()) {
+            this.shareWaitingDialog = new ShareWaitingDialog(this.activity);
+            this.shareWaitingDialog.setMessage((CharSequence) this.activity.getString(R.string.share_message));
+            this.shareWaitingDialog.show();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: w */
-    public void m1989w() {
-        if (this.f7405i != null) {
-            this.f7405i.dismiss();
-            this.f7405i = null;
+    public void dismissPopup() {
+        if (this.shareWaitingDialog != null) {
+            this.shareWaitingDialog.dismiss();
+            this.shareWaitingDialog = null;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public void m2011d(String str) {
-        if (this.f7403g != null && !this.f7403g.isFinishing()) {
-            ShareContentDialog shareContentDialog = new ShareContentDialog(this.f7403g, f7394f, this.f7410q);
+    public void updateContent4(String str) {
+        if (this.activity != null && !this.activity.isFinishing()) {
+            ShareContentDialog shareContentDialog = new ShareContentDialog(this.activity, baseApi2, this.apiCallback2);
             shareContentDialog.setTitle(str);
-            shareContentDialog.m2046a(this.f7407k, this.f7408l);
+            shareContentDialog.handleShareType2(this.shareType2, this.shareInfo2);
             shareContentDialog.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.sds.android.ttpod.share.c.c.4
                 @Override // android.content.DialogInterface.OnDismissListener
                 public void onDismiss(DialogInterface dialogInterface) {
@@ -670,31 +670,31 @@ public class ShareSelectDialog extends BaseDialog {
     }
 
     /* renamed from: x */
-    private void m1988x() {
-        this.f7402e = new ArrayList(8);
-        if (this.f7408l.m1968b()) {
-            this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.share_friend, R.drawable.icon_share_sns_friend, ShareType.FRIEND));
+    private void performAction6() {
+        this.itemHolderList = new ArrayList(8);
+        if (this.shareInfo2.isEnabled2()) {
+            this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.share_friend, R.drawable.icon_share_sns_friend, ShareType.FRIEND));
         }
-        if (this.f7408l != null && this.f7408l.m1948j()) {
-            this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.music_circle, R.drawable.icon_share_sns_music_circle, ShareType.MUSIC_CYCLE));
+        if (this.shareInfo2 != null && this.shareInfo2.isEnabledState()) {
+            this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.music_circle, R.drawable.icon_share_sns_music_circle, ShareType.MUSIC_CYCLE));
         }
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.qq, R.drawable.icon_share_sns_qq, ShareType.QQ));
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.qq_zone, R.drawable.icon_share_sns_qzone, ShareType.QZONE));
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.wechat, R.drawable.icon_share_sns_weixin, ShareType.WECHAT));
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.wechat_friend, R.drawable.icon_share_sns_weixinfriend, ShareType.WECHAT_FRIENDS));
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.sina_weibo, R.drawable.icon_share_sns_sina, ShareType.SINA_WEIBO));
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.qq_weibo, R.drawable.icon_share_sns_tencent, ShareType.QQ_WEIBO));
-        this.f7402e.add(new ShareSelectAdapter.C1000a(R.string.other, R.drawable.icon_share_sns_other, ShareType.OTHER));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.qq, R.drawable.icon_share_sns_qq, ShareType.QQ));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.qq_zone, R.drawable.icon_share_sns_qzone, ShareType.QZONE));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.wechat, R.drawable.icon_share_sns_weixin, ShareType.WECHAT));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.wechat_friend, R.drawable.icon_share_sns_weixinfriend, ShareType.WECHAT_FRIENDS));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.sina_weibo, R.drawable.icon_share_sns_sina, ShareType.SINA_WEIBO));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.qq_weibo, R.drawable.icon_share_sns_tencent, ShareType.QQ_WEIBO));
+        this.itemHolderList.add(new ShareSelectAdapter.ItemHolder(R.string.other, R.drawable.icon_share_sns_other, ShareType.OTHER));
     }
 
     /* renamed from: g */
-    public ShareType m2006g() {
-        return this.f7407k;
+    public ShareType getShareType2() {
+        return this.shareType2;
     }
 
     /* renamed from: h */
-    public BaseApi m2004h() {
-        return f7394f;
+    public BaseApi getBaseApi2() {
+        return baseApi2;
     }
 
     @Override // android.app.Dialog

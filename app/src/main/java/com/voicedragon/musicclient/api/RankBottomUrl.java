@@ -4,21 +4,21 @@ package com.voicedragon.musicclient.api;
 public class RankBottomUrl {
 
     /* renamed from: ID */
-    public static final String f1051ID = "id";
+    public static final String ID = "id";
     public static final String TITLE = "title";
     public static final String URL = "url";
 
     /* renamed from: id */
-    private String f1052id;
+    private String text;
     private String title;
     private String url;
 
     public String getId() {
-        return this.f1052id;
+        return this.text;
     }
 
     public void setId(String id) {
-        this.f1052id = id;
+        this.text = id;
     }
 
     public String getTitle() {

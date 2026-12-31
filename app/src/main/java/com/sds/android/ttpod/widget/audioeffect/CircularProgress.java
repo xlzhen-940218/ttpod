@@ -24,22 +24,22 @@ public class CircularProgress extends View {
     private int background_resource;
 
     /* renamed from: c */
-    private int f8094c;
+    private int stateValue;
 
     /* renamed from: d */
-    private float f8095d;
+    private float ratio;
 
     /* renamed from: e */
-    private RectF f8096e;
+    private RectF rectF;
 
     /* renamed from: f */
-    private Paint f8097f;
+    private Paint paint;
 
     /* renamed from: g */
     private float border_width;
 
     /* renamed from: h */
-    private float f8099h;
+    private float ratio2;
 
     /* renamed from: i */
     private float text_size;
@@ -48,13 +48,13 @@ public class CircularProgress extends View {
     private int border_color;
 
     /* renamed from: k */
-    private float f8102k;
+    private float ratio3;
 
     /* renamed from: l */
     private int text_color;
 
     /* renamed from: m */
-    private Rect f8104m;
+    private Rect rect;
 
     /* renamed from: n */
     private String paint_text;
@@ -63,26 +63,26 @@ public class CircularProgress extends View {
     private boolean show_text;
 
     /* renamed from: p */
-    private Rect f8107p;
+    private Rect rect2;
 
     @Override // android.view.View
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i > i2) {
-            this.f8094c = i2;
-            this.f8095d = (this.f8094c / 2) - (getPaddingTop() + getPaddingBottom());
+            this.stateValue = i2;
+            this.ratio = (this.stateValue / 2) - (getPaddingTop() + getPaddingBottom());
         } else {
-            this.f8094c = i;
-            this.f8095d = (this.f8094c / 2) - (getPaddingLeft() + getPaddingRight());
+            this.stateValue = i;
+            this.ratio = (this.stateValue / 2) - (getPaddingLeft() + getPaddingRight());
         }
         if (this.backgroundBitmap != null) {
-            this.f8107p = new Rect(((getWidth() / 2) - (this.backgroundBitmap.getWidth() / 2)) + getPaddingLeft(), ((getWidth() / 2) - (this.backgroundBitmap.getHeight() / 2)) + getPaddingTop(), ((getWidth() / 2) + (this.backgroundBitmap.getWidth() / 2)) - getPaddingRight(), ((getWidth() / 2) + (this.backgroundBitmap.getHeight() / 2)) - getPaddingBottom());
-            this.f8096e = new RectF(this.f8107p);
+            this.rect2 = new Rect(((getWidth() / 2) - (this.backgroundBitmap.getWidth() / 2)) + getPaddingLeft(), ((getWidth() / 2) - (this.backgroundBitmap.getHeight() / 2)) + getPaddingTop(), ((getWidth() / 2) + (this.backgroundBitmap.getWidth() / 2)) - getPaddingRight(), ((getWidth() / 2) + (this.backgroundBitmap.getHeight() / 2)) - getPaddingBottom());
+            this.rectF = new RectF(this.rect2);
         }
     }
 
     /* renamed from: a */
-    private void m1418a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
         if (attributeSet != null) {
             TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.CircularProgress, i, 0);
             this.background_resource = obtainStyledAttributes.getResourceId(R.styleable.CircularProgress_background_resource, R.drawable.effect_circle_green_small);
@@ -107,27 +107,27 @@ public class CircularProgress extends View {
     public CircularProgress(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.background_resource = R.drawable.effect_circle_green_small;
-        this.f8097f = new Paint(1);
+        this.paint = new Paint(1);
         this.border_color = 0xff000000;
-        this.f8102k = 0.0f;
+        this.ratio3 = 0.0f;
         this.text_color = Color.parseColor("#FFFFFF");
-        this.f8104m = new Rect();
+        this.rect = new Rect();
         this.paint_text = "";
         this.show_text = true;
-        m1418a(context, attributeSet, 0);
+        handleContext(context, attributeSet, 0);
     }
 
     public CircularProgress(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.background_resource = R.drawable.effect_circle_green_small;
-        this.f8097f = new Paint(1);
+        this.paint = new Paint(1);
         this.border_color = 0xff000000;
-        this.f8102k = 0.0f;
+        this.ratio3 = 0.0f;
         this.text_color = Color.parseColor("#FFFFFF");
-        this.f8104m = new Rect();
+        this.rect = new Rect();
         this.paint_text = "";
         this.show_text = true;
-        m1418a(context, attributeSet, i);
+        handleContext(context, attributeSet, i);
     }
 
     @Override // android.view.View
@@ -136,24 +136,24 @@ public class CircularProgress extends View {
         if (this.backgroundBitmap != null) {
             canvas.drawBitmap(this.backgroundBitmap, (getWidth() / 2) - (this.backgroundBitmap.getWidth() / 2), (getWidth() / 2) - (this.backgroundBitmap.getHeight() / 2), (Paint) null);
         }
-        this.f8097f.setStrokeWidth(this.border_width * getResources().getDisplayMetrics().density);
-        this.f8097f.setColor(this.border_color);
-        this.f8097f.setStyle(Paint.Style.STROKE);
-        canvas.drawArc(this.f8096e, 90.0f, (int) (this.f8102k - 360.0f), false, this.f8097f);
-        this.f8097f.setColor(this.text_color);
-        this.f8097f.setTextSize(this.text_size * getResources().getDisplayMetrics().density);
-        this.f8097f.setStrokeWidth(this.f8099h * getResources().getDisplayMetrics().density);
-        this.f8097f.setStyle(Paint.Style.FILL);
-        String valueOf = String.valueOf((((int) this.f8102k) * 50) / 360);
+        this.paint.setStrokeWidth(this.border_width * getResources().getDisplayMetrics().density);
+        this.paint.setColor(this.border_color);
+        this.paint.setStyle(Paint.Style.STROKE);
+        canvas.drawArc(this.rectF, 90.0f, (int) (this.ratio3 - 360.0f), false, this.paint);
+        this.paint.setColor(this.text_color);
+        this.paint.setTextSize(this.text_size * getResources().getDisplayMetrics().density);
+        this.paint.setStrokeWidth(this.ratio2 * getResources().getDisplayMetrics().density);
+        this.paint.setStyle(Paint.Style.FILL);
+        String valueOf = String.valueOf((((int) this.ratio3) * 50) / 360);
         if (this.show_text) {
             if ("".equals(this.paint_text)) {
                 this.paint_text = valueOf;
             }
-            this.f8097f.getTextBounds(this.paint_text, 0, 1, this.f8104m);
-            int width = this.f8104m.width();
-            int height = this.f8104m.height();
-            if (this.f8107p != null) {
-                canvas.drawText(this.paint_text, (this.f8107p.left + (this.f8107p.width() / 2)) - (width / 2), (height / 2) + this.f8107p.top + (this.f8107p.height() / 2), this.f8097f);
+            this.paint.getTextBounds(this.paint_text, 0, 1, this.rect);
+            int width = this.rect.width();
+            int height = this.rect.height();
+            if (this.rect2 != null) {
+                canvas.drawText(this.paint_text, (this.rect2.left + (this.rect2.width() / 2)) - (width / 2), (height / 2) + this.rect2.top + (this.rect2.height() / 2), this.paint);
             }
         }
     }
@@ -168,7 +168,7 @@ public class CircularProgress extends View {
     }
 
     public void setValue(int i) {
-        this.f8102k = Math.min((i * 360) / 50, 360);
+        this.ratio3 = Math.min((i * 360) / 50, 360);
         invalidate();
     }
 

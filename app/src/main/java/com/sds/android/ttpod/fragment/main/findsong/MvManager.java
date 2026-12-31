@@ -30,12 +30,12 @@ import java.util.List;
 public class MvManager {
 
     /* renamed from: a */
-    private static boolean f5246a;
+    private static boolean isEnabled;
 
     /* renamed from: a */
-    public static void m5561a(final Context context, final MvPopupDialogCallBack mvPopupDialogCallBack, final int i) {
-        if (f5246a) {
-            m5554d(context, mvPopupDialogCallBack, i);
+    public static void handleContext2(final Context context, final MvPopupDialogCallBack mvPopupDialogCallBack, final int i) {
+        if (isEnabled) {
+            handleContext(context, mvPopupDialogCallBack, i);
             return;
         }
         int i2 = i == 0 ? R.string.play_mv_warning : R.string.download_mv_warning;
@@ -44,9 +44,9 @@ public class MvManager {
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MessageDialog messageDialog2) {
-                boolean unused = MvManager.f5246a = true;
+                boolean unused = MvManager.isEnabled = true;
                 messageDialog2.dismiss();
-                MvManager.m5554d(context, mvPopupDialogCallBack, i);
+                MvManager.handleContext(context, mvPopupDialogCallBack, i);
             }
         }, (BaseDialog.OnClickListener<MessageDialog>) null);
         messageDialog.setOKButtonText(i3);
@@ -56,23 +56,23 @@ public class MvManager {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public static void m5554d(Context context, MvPopupDialogCallBack mvPopupDialogCallBack, int i) {
+    public static void handleContext(Context context, MvPopupDialogCallBack mvPopupDialogCallBack, int i) {
         if (1 == i && UnicomFlowUtil.isUnicomSimCard()) {
-            m5562a(context, mvPopupDialogCallBack);
+            savePreferenceValue2(context, mvPopupDialogCallBack);
         } else {
             mvPopupDialogCallBack.onSuccess();
         }
     }
 
     /* renamed from: a */
-    private static void m5562a(final Context context, final MvPopupDialogCallBack mvPopupDialogCallBack) {
+    private static void savePreferenceValue2(final Context context, final MvPopupDialogCallBack mvPopupDialogCallBack) {
         if (!Preferences.isUnicomFlow2g3gMvDialog()) {
             mvPopupDialogCallBack.onSuccess();
         }
     }
 
     /* renamed from: e */
-    private static void m5553e(Context context, final MvPopupDialogCallBack mvPopupDialogCallBack, final int i) {
+    private static void savePreferenceValue(Context context, final MvPopupDialogCallBack mvPopupDialogCallBack, final int i) {
         if (i == 2 ? !Preferences.isUnicomFlowSongMvDialog() : !Preferences.isUnicomFlowProxyMvDialog()) {
             mvPopupDialogCallBack.onSuccess();
             return;
@@ -81,36 +81,36 @@ public class MvManager {
 
     /* renamed from: b */
     public static void showMv(Context context, MvPopupDialogCallBack mvPopupDialogCallBack, int i) {
-        m5560a(context, mvPopupDialogCallBack, i, 2);
+        showActionPopup(context, mvPopupDialogCallBack, i, 2);
     }
 
     /* renamed from: a */
-    public static void m5560a(Context context, MvPopupDialogCallBack mvPopupDialogCallBack, int i, int i2) {
+    public static void showActionPopup(Context context, MvPopupDialogCallBack mvPopupDialogCallBack, int i, int i2) {
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6721a(context.getString(R.string.cannot_play_for_network_error));
+            PopupsUtils.showPopup2(context.getString(R.string.cannot_play_for_network_error));
         } else if (2 == EnvironmentUtils.DeviceConfig.getNetworkType()) {
             mvPopupDialogCallBack.onSuccess();
         } else if (UnicomFlowUtil.isUnicomSimCard() && HttpRequest.isProxy()) {
             if (i == 0) {
-                m5553e(context, mvPopupDialogCallBack, i2);
+                savePreferenceValue(context, mvPopupDialogCallBack, i2);
             } else {
                 mvPopupDialogCallBack.onSuccess();
             }
         } else {
-            m5561a(context, mvPopupDialogCallBack, i);
+            handleContext2(context, mvPopupDialogCallBack, i);
         }
     }
 
     /* renamed from: a */
-    public static void m5559a(MediaItem mediaItem) {
-        String m5556b = m5556b(mediaItem);
-        DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(m5556b, TTPodConfig.getMvPath() + File.separator + (mediaItem.getArtist() + " - " + mediaItem.getTitle()) + ("." + FileUtils.getSuffix(FileUtils.getFilename(m5556b))), 0L, mediaItem.getTitle(), DownloadTaskInfo.TYPE_VIDEO, true, "mv_channel");
-        createDownloadTaskInfo.setTag(m5556b);
+    public static void executeAddDownloadTask(MediaItem mediaItem) {
+        String buildText = buildText(mediaItem);
+        DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(buildText, TTPodConfig.getMvPath() + File.separator + (mediaItem.getArtist() + " - " + mediaItem.getTitle()) + ("." + FileUtils.getSuffix(FileUtils.getFilename(buildText))), 0L, mediaItem.getTitle(), DownloadTaskInfo.TYPE_VIDEO, true, "mv_channel");
+        createDownloadTaskInfo.setTag(buildText);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, createDownloadTaskInfo));
     }
 
     /* renamed from: b */
-    public static String m5556b(MediaItem mediaItem) {
+    public static String buildText(MediaItem mediaItem) {
         OnlineMediaItem onlineMediaItem;
         List<OnlineMediaItem.Url> mVUrls;
         if (mediaItem == null || (onlineMediaItem = (OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class)) == null || (mVUrls = onlineMediaItem.getMVUrls()) == null || mVUrls.isEmpty()) {

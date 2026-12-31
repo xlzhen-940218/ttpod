@@ -11,30 +11,30 @@ import java.net.Socket;
 public class SocketClient {
 
     /* renamed from: a */
-    private Socket f3777a;
+    private Socket socket;
 
     /* compiled from: SocketClient.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.h$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1126a {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo7059a(InputStream inputStream);
+        void handleInputStream3(InputStream inputStream);
     }
 
     /* compiled from: SocketClient.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.h$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1127b {
+    public interface ActionCallback3 {
         /* renamed from: a */
-        void mo5773a(OutputStream outputStream);
+        void handleOutputStream2(OutputStream outputStream);
     }
 
     public SocketClient(String str, int i) {
         try {
-            this.f3777a = new Socket(str, i);
-            this.f3777a.setSoTimeout(360000);
-            this.f3777a.setSendBufferSize(32768);
-            this.f3777a.setReceiveBufferSize(32768);
+            this.socket = new Socket(str, i);
+            this.socket.setSoTimeout(360000);
+            this.socket.setSendBufferSize(32768);
+            this.socket.setReceiveBufferSize(32768);
             LogUtils.debug("SocketClient", "connected to server: " + str);
         } catch (IOException e) {
             LogUtils.error("SocketClient", e.getMessage(), e);
@@ -42,18 +42,18 @@ public class SocketClient {
     }
 
     /* renamed from: a */
-    public boolean m7063a() {
-        if (this.f3777a != null) {
-            return this.f3777a.isClosed();
+    public boolean checkCondition() {
+        if (this.socket != null) {
+            return this.socket.isClosed();
         }
         return true;
     }
 
     /* renamed from: b */
-    public void m7060b() {
+    public void performAction() {
         try {
-            if (this.f3777a != null && !this.f3777a.isClosed()) {
-                this.f3777a.close();
+            if (this.socket != null && !this.socket.isClosed()) {
+                this.socket.close();
                 LogUtils.debug("SocketClient", "client socket is closed");
             }
         } catch (IOException e) {
@@ -62,10 +62,10 @@ public class SocketClient {
     }
 
     /* renamed from: a */
-    public void m7061a(InterfaceC1127b interfaceC1127b) {
-        if (this.f3777a != null && this.f3777a.isConnected() && interfaceC1127b != null) {
+    public void handleInterfaceC1127b(ActionCallback3 interfaceC1127b) {
+        if (this.socket != null && this.socket.isConnected() && interfaceC1127b != null) {
             try {
-                interfaceC1127b.mo5773a(this.f3777a.getOutputStream());
+                interfaceC1127b.handleOutputStream2(this.socket.getOutputStream());
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -73,10 +73,10 @@ public class SocketClient {
     }
 
     /* renamed from: a */
-    public void m7062a(InterfaceC1126a interfaceC1126a) {
-        if (this.f3777a != null && this.f3777a.isConnected() && interfaceC1126a != null) {
+    public void handleInterfaceC1126a(ActionCallback2 interfaceC1126a) {
+        if (this.socket != null && this.socket.isConnected() && interfaceC1126a != null) {
             try {
-                interfaceC1126a.mo7059a(this.f3777a.getInputStream());
+                interfaceC1126a.handleInputStream3(this.socket.getInputStream());
             } catch (IOException e) {
                 e.printStackTrace();
             }

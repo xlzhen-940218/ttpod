@@ -9,88 +9,88 @@ import java.util.Iterator;
 public final class Scheduler {
 
     /* renamed from: a */
-    private static Scheduler f4599a = null;
+    private static Scheduler scheduler = null;
 
     /* renamed from: b */
-    private ArrayList<C1276b> f4600b = new ArrayList<>(5);
+    private ArrayList<ItemHolder> c1276bList = new ArrayList<>(5);
 
     /* renamed from: c */
-    private ArrayList<C1276b> f4601c = new ArrayList<>(5);
+    private ArrayList<ItemHolder> c1276bList2 = new ArrayList<>(5);
 
     /* renamed from: d */
-    private ArrayList<C1276b> f4602d = new ArrayList<>(5);
+    private ArrayList<ItemHolder> c1276bList3 = new ArrayList<>(5);
 
     /* compiled from: Scheduler.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.i$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1275a {
+    public interface ActionCallback11 {
         /* renamed from: a */
-        void mo6105a(float f);
+        void handleRatio13(float f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: Scheduler.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.i$b */
     /* loaded from: classes.dex */
-    public class C1276b {
+    public class ItemHolder {
 
         /* renamed from: b */
-        private InterfaceC1275a f4604b;
+        private ActionCallback11 actionCallback11;
 
         /* renamed from: c */
-        private int f4605c;
+        private int stateValue7;
 
-        private C1276b() {
+        private ItemHolder() {
         }
     }
 
     /* renamed from: a */
-    public static Scheduler m6112a() {
-        if (f4599a == null) {
-            f4599a = new Scheduler();
+    public static Scheduler getScheduler() {
+        if (scheduler == null) {
+            scheduler = new Scheduler();
         }
-        return f4599a;
+        return scheduler;
     }
 
     private Scheduler() {
     }
 
     /* renamed from: b */
-    public void m6107b() {
-        Iterator<C1276b> it = this.f4600b.iterator();
+    public void performAction() {
+        Iterator<ItemHolder> it = this.c1276bList.iterator();
         while (it.hasNext()) {
-            InterfaceC1275a interfaceC1275a = it.next().f4604b;
+            ActionCallback11 interfaceC1275a = it.next().actionCallback11;
             if (interfaceC1275a instanceof Scene) {
-                ((Scene) interfaceC1275a).mo6188a();
+                ((Scene) interfaceC1275a).performAction27();
             }
         }
-        this.f4600b.clear();
-        Iterator<C1276b> it2 = this.f4601c.iterator();
+        this.c1276bList.clear();
+        Iterator<ItemHolder> it2 = this.c1276bList2.iterator();
         while (it2.hasNext()) {
-            InterfaceC1275a interfaceC1275a2 = it2.next().f4604b;
+            ActionCallback11 interfaceC1275a2 = it2.next().actionCallback11;
             if (interfaceC1275a2 instanceof Scene) {
-                ((Scene) interfaceC1275a2).mo6188a();
+                ((Scene) interfaceC1275a2).performAction27();
             }
         }
-        this.f4601c.clear();
-        Iterator<C1276b> it3 = this.f4602d.iterator();
+        this.c1276bList2.clear();
+        Iterator<ItemHolder> it3 = this.c1276bList3.iterator();
         while (it3.hasNext()) {
-            InterfaceC1275a interfaceC1275a3 = it3.next().f4604b;
+            ActionCallback11 interfaceC1275a3 = it3.next().actionCallback11;
             if (interfaceC1275a3 instanceof Scene) {
-                ((Scene) interfaceC1275a3).mo6188a();
+                ((Scene) interfaceC1275a3).performAction27();
             }
         }
-        this.f4602d.clear();
-        f4599a = null;
+        this.c1276bList3.clear();
+        scheduler = null;
     }
 
     /* renamed from: b */
-    private C1276b m6106b(InterfaceC1275a interfaceC1275a) {
-        if (this.f4600b != null) {
-            Iterator<C1276b> it = this.f4600b.iterator();
+    private ItemHolder getItemHolder(ActionCallback11 interfaceC1275a) {
+        if (this.c1276bList != null) {
+            Iterator<ItemHolder> it = this.c1276bList.iterator();
             while (it.hasNext()) {
-                C1276b next = it.next();
-                if (next.f4604b == interfaceC1275a) {
+                ItemHolder next = it.next();
+                if (next.actionCallback11 == interfaceC1275a) {
                     return next;
                 }
             }
@@ -99,51 +99,51 @@ public final class Scheduler {
     }
 
     /* renamed from: a */
-    public void m6109a(InterfaceC1275a interfaceC1275a, int i) {
-        C1276b m6106b = m6106b(interfaceC1275a);
-        if (m6106b != null) {
-            if (m6106b.f4605c != i) {
-                synchronized (this.f4602d) {
-                    this.f4602d.add(m6106b);
+    public void handleInterfaceC1275a(ActionCallback11 interfaceC1275a, int i) {
+        ItemHolder getItemHolder = getItemHolder(interfaceC1275a);
+        if (getItemHolder != null) {
+            if (getItemHolder.stateValue7 != i) {
+                synchronized (this.c1276bList3) {
+                    this.c1276bList3.add(getItemHolder);
                 }
-                C1276b c1276b = new C1276b();
-                c1276b.f4604b = interfaceC1275a;
-                c1276b.f4605c = i;
-                synchronized (this.f4601c) {
-                    this.f4601c.add(c1276b);
+                ItemHolder c1276b = new ItemHolder();
+                c1276b.actionCallback11 = interfaceC1275a;
+                c1276b.stateValue7 = i;
+                synchronized (this.c1276bList2) {
+                    this.c1276bList2.add(c1276b);
                 }
                 return;
             }
             return;
         }
-        C1276b c1276b2 = new C1276b();
-        c1276b2.f4604b = interfaceC1275a;
-        c1276b2.f4605c = i;
-        synchronized (this.f4601c) {
-            this.f4601c.add(c1276b2);
+        ItemHolder c1276b2 = new ItemHolder();
+        c1276b2.actionCallback11 = interfaceC1275a;
+        c1276b2.stateValue7 = i;
+        synchronized (this.c1276bList2) {
+            this.c1276bList2.add(c1276b2);
         }
     }
 
     /* renamed from: a */
-    public void m6110a(InterfaceC1275a interfaceC1275a) {
-        C1276b m6106b;
-        if (interfaceC1275a != null && (m6106b = m6106b(interfaceC1275a)) != null) {
-            synchronized (this.f4602d) {
-                this.f4602d.add(m6106b);
+    public void handleInterfaceC1275a2(ActionCallback11 interfaceC1275a) {
+        ItemHolder getItemHolder;
+        if (interfaceC1275a != null && (getItemHolder = getItemHolder(interfaceC1275a)) != null) {
+            synchronized (this.c1276bList3) {
+                this.c1276bList3.add(getItemHolder);
             }
         }
     }
 
     /* renamed from: a */
-    private void m6108a(C1276b c1276b) {
+    private void handleC1276b(ItemHolder c1276b) {
         boolean z = false;
-        Iterator<C1276b> it = this.f4600b.iterator();
+        Iterator<ItemHolder> it = this.c1276bList.iterator();
         int i = 0;
         while (true) {
             if (!it.hasNext()) {
                 break;
-            } else if (it.next().f4605c < c1276b.f4605c) {
-                this.f4600b.add(i, c1276b);
+            } else if (it.next().stateValue7 < c1276b.stateValue7) {
+                this.c1276bList.add(i, c1276b);
                 z = true;
                 break;
             } else {
@@ -151,32 +151,32 @@ public final class Scheduler {
             }
         }
         if (!z) {
-            this.f4600b.add(c1276b);
+            this.c1276bList.add(c1276b);
         }
     }
 
     /* renamed from: a */
-    public void m6111a(float f) {
-        Iterator<C1276b> it = this.f4600b.iterator();
+    public void handleRatio(float f) {
+        Iterator<ItemHolder> it = this.c1276bList.iterator();
         while (it.hasNext()) {
-            it.next().f4604b.mo6105a(f);
+            it.next().actionCallback11.handleRatio13(f);
         }
-        synchronized (this.f4602d) {
-            if (this.f4602d.size() > 0) {
-                Iterator<C1276b> it2 = this.f4602d.iterator();
+        synchronized (this.c1276bList3) {
+            if (this.c1276bList3.size() > 0) {
+                Iterator<ItemHolder> it2 = this.c1276bList3.iterator();
                 while (it2.hasNext()) {
-                    this.f4600b.remove(it2.next());
+                    this.c1276bList.remove(it2.next());
                 }
-                this.f4602d.clear();
+                this.c1276bList3.clear();
             }
         }
-        synchronized (this.f4601c) {
-            if (this.f4601c.size() > 0) {
-                Iterator<C1276b> it3 = this.f4601c.iterator();
+        synchronized (this.c1276bList2) {
+            if (this.c1276bList2.size() > 0) {
+                Iterator<ItemHolder> it3 = this.c1276bList2.iterator();
                 while (it3.hasNext()) {
-                    m6108a(it3.next());
+                    handleC1276b(it3.next());
                 }
-                this.f4601c.clear();
+                this.c1276bList2.clear();
             }
         }
     }

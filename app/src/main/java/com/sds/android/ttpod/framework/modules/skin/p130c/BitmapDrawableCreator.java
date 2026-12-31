@@ -13,29 +13,29 @@ import android.graphics.drawable.NinePatchDrawable;
 public class BitmapDrawableCreator extends DrawableCreator {
 
     /* renamed from: a */
-    private Bitmap f6509a;
+    private Bitmap bitmap;
 
     /* renamed from: b */
-    private int f6510b = -1;
+    private int stateValue = -1;
 
     /* renamed from: c */
-    private int f6511c = -1;
+    private int stateValue2 = -1;
 
     public BitmapDrawableCreator(Bitmap bitmap) {
-        this.f6509a = bitmap;
+        this.bitmap = bitmap;
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.DrawableCreator
     /* renamed from: a */
     public Drawable getDrawable(Resources resources) {
-        Bitmap bitmap = this.f6509a;
+        Bitmap bitmap = this.bitmap;
         if (bitmap != null) {
             byte[] ninePatchChunk = bitmap.getNinePatchChunk();
             if (ninePatchChunk != null && NinePatch.isNinePatchChunk(ninePatchChunk)) {
                 return new NinePatchDrawable(resources, bitmap, ninePatchChunk, NinePatchChunk.deserialize(ninePatchChunk).getPadding(), null);
             }
             BitmapDrawable bitmapDrawable = new BitmapDrawable(resources, bitmap);
-            bitmapDrawable.setTileModeXY(m3760a(this.f6510b), m3760a(this.f6511c));
+            bitmapDrawable.setTileModeXY(getTileMode(this.stateValue), getTileMode(this.stateValue2));
             return bitmapDrawable;
         }
         return null;
@@ -43,17 +43,17 @@ public class BitmapDrawableCreator extends DrawableCreator {
 
     /* renamed from: a */
     public Bitmap getBitmap() {
-        return this.f6509a;
+        return this.bitmap;
     }
 
     /* renamed from: a */
     public void setTargetSize(int i, int i2) {
-        this.f6510b = i;
-        this.f6511c = i2;
+        this.stateValue = i;
+        this.stateValue2 = i2;
     }
 
     /* renamed from: a */
-    private static Shader.TileMode m3760a(int i) {
+    private static Shader.TileMode getTileMode(int i) {
         switch (i) {
             case 1:
                 return Shader.TileMode.CLAMP;

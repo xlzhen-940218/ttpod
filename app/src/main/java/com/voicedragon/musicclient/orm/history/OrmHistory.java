@@ -13,7 +13,7 @@ public class OrmHistory {
     public static final String DURATION = "duration";
 
     /* renamed from: ID */
-    public static final String f1059ID = "_id";
+    public static final String ID = "_id";
     public static final String IS_UPLOADING = "isUploading";
     public static final String MARK = "mark";
     public static final String MD5 = "md5";

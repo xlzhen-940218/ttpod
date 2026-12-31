@@ -89,7 +89,7 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
         public void onClick(View view) {
             int id = view.getId();
             if (id == R.id.imageview_soundsearch_download) {
-                new DownloadMenuHandler(SoundSearchResultActivity.this).m6927a(SoundSearchResultActivity.this.mMediaItem, "search");
+                new DownloadMenuHandler(SoundSearchResultActivity.this).savePreferenceValue(SoundSearchResultActivity.this.mMediaItem, "search");
             } else if (id == R.id.imageview_soundsearch_play) {
                 if (Cache.getInstance().getCurrentPlayMediaItem().getID().equals(SoundSearchResultActivity.this.mMediaItem.getID())) {
                     if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED) {
@@ -132,11 +132,11 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setTitle(R.string.search_sound_search);
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7179d();
-        actionBarController.m7178d(R.drawable.img_actionitem_history).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchResultActivity.3
+        actionBarController.performAction12();
+        actionBarController.getViewHolder2(R.drawable.img_actionitem_history).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchResultActivity.3
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 SoundSearchResultActivity.this.startActivity(new Intent(SoundSearchResultActivity.this, SoundSearchHistoryActivity.class));
             }
         });
@@ -194,7 +194,7 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
                 case SEARCH_LOCAL_FINISHED:
                 case SEARCH_DOWNLOAD_FINISHED:
                     this.mLyricView.setLyric(lyric);
-                    this.mLyricOffset = this.mSoundSearchInfo != null ? this.mSoundSearchInfo.m5825d() : 0L;
+                    this.mLyricOffset = this.mSoundSearchInfo != null ? this.mSoundSearchInfo.getOffset() : 0L;
                     this.mLyricView.setPlayingTime(this.mLyricOffset);
                     tryToRefreshLyricWhileNoPlay();
                     return;
@@ -240,7 +240,7 @@ public class SoundSearchResultActivity extends SlidingClosableActivity {
     private void initData() {
         String album = "";
         this.mSoundSearchInfo = (SoundSearchInfo) getIntent().getParcelableExtra(SoundSearchActivity.EXTRA_RECOGNIZE_RESULT);
-        this.mMediaItem = this.mSoundSearchInfo.m5823f();
+        this.mMediaItem = this.mSoundSearchInfo.getMediaItem();
         if (this.mMediaItem != null) {
             this.mTitle.setText(this.mMediaItem.getTitle());
             String artist = this.mMediaItem.getArtist();

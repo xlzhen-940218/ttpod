@@ -79,7 +79,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.SoundSearchActivity$a */
     /* loaded from: classes.dex */
-    public enum EnumC0680a {
+    public enum StateType3 {
         RECOGNIZE_IDLE,
         RECOGNIZING,
         RECOGNIZE_SUCCESSFUL,
@@ -94,11 +94,11 @@ public class SoundSearchActivity extends SlidingClosableActivity {
         setContentView(R.layout.activity_soundsearch);
         setTitle(R.string.search_sound_search);
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7179d();
-        actionBarController.m7178d(R.drawable.img_actionitem_history).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.SoundSearchActivity.3
+        actionBarController.performAction12();
+        actionBarController.getViewHolder2(R.drawable.img_actionitem_history).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.SoundSearchActivity.3
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 SoundSearchActivity.this.startActivity(new Intent(SoundSearchActivity.this, SoundSearchHistoryActivity.class));
                 //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_SOUND_RECOGNIZE_HISTORY, SPage.PAGE_RECOGNIZE, SPage.PAGE_SOUND_RECOGNIZE_HISTORY);
             }
@@ -158,9 +158,9 @@ public class SoundSearchActivity extends SlidingClosableActivity {
     public void searchRecognizeError(SoundRecognizer.RecognizerStatus enumC1975a) {
         LogUtils.debug(TAG, "searchRecognizeError: " + enumC1975a);
         if (enumC1975a == SoundRecognizer.RecognizerStatus.NOT_CONNECT) {
-            updateUI(EnumC0680a.RECOGNIZE_NOT_CONNECT);
+            updateUI(StateType3.RECOGNIZE_NOT_CONNECT);
         } else {
-            updateUI(EnumC0680a.RECOGNIZE_FAIL);
+            updateUI(StateType3.RECOGNIZE_FAIL);
         }
     }
 
@@ -176,7 +176,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
             processResults(soundSearchInfoArr);
             return;
         }
-        updateUI(EnumC0680a.RECOGNIZE_FAIL);
+        updateUI(StateType3.RECOGNIZE_FAIL);
     }
 
     private void processResults(SoundSearchInfo[] soundSearchInfoArr) {
@@ -192,17 +192,17 @@ public class SoundSearchActivity extends SlidingClosableActivity {
                 }
                 ArrayList arrayList = new ArrayList();
                 for (SoundSearchInfo soundSearchInfo : soundSearchInfoArr2) {
-                    OnlineMediaItemsResult m8531f = OnlineMediaSearchAPI.searchSongs(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c(), 1, 50).execute();
+                    OnlineMediaItemsResult m8531f = OnlineMediaSearchAPI.searchSongs(soundSearchInfo.getNameValue() + " " + soundSearchInfo.getArtist(), 1, 50).execute();
                     if (m8531f != null) {
                         ArrayList<OnlineMediaItem> dataList = m8531f.getDataList();
                         if (dataList != null && !dataList.isEmpty()) {
                             SoundSearchActivity.this.chooseSuitableMediaItem(soundSearchInfo, dataList);
                             arrayList.add(soundSearchInfo);
                         } else {
-                            OnlineMediaSearchAPI.reportSearchError(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c()).executeAsync((RequestCallback<BaseResult>) null);
+                            OnlineMediaSearchAPI.reportSearchError(soundSearchInfo.getNameValue() + " " + soundSearchInfo.getArtist()).executeAsync((RequestCallback<BaseResult>) null);
                         }
                     } else {
-                        OnlineMediaSearchAPI.reportSearchError(soundSearchInfo.m5824e() + " " + soundSearchInfo.m5826c()).executeAsync((RequestCallback<BaseResult>) null);
+                        OnlineMediaSearchAPI.reportSearchError(soundSearchInfo.getNameValue() + " " + soundSearchInfo.getArtist()).executeAsync((RequestCallback<BaseResult>) null);
                     }
                 }
                 if (arrayList.isEmpty()) {
@@ -220,7 +220,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
                 LogUtils.debug(SoundSearchActivity.TAG, "search end, cost time: " + (System.currentTimeMillis() - SoundSearchActivity.this.mStartTime) + "ms");
                 LogUtils.debug(SoundSearchActivity.TAG, "search end, result: " + Arrays.toString(soundSearchInfoArr2));
                 if (soundSearchInfoArr2 == null) {
-                    SoundSearchActivity.this.updateUI(EnumC0680a.RECOGNIZE_FAIL);
+                    SoundSearchActivity.this.updateUI(StateType3.RECOGNIZE_FAIL);
                     return;
                 }
                 if (soundSearchInfoArr2.length == 1) {
@@ -228,7 +228,7 @@ public class SoundSearchActivity extends SlidingClosableActivity {
                 } else {
                     SoundSearchActivity.this.startActivity(new Intent(SoundSearchActivity.this, SoundSearchMultiResultActivity.class).putExtra(SoundSearchActivity.EXTRA_RECOGNIZE_RESULT, soundSearchInfoArr2));
                 }
-                SoundSearchActivity.this.updateUI(EnumC0680a.RECOGNIZE_IDLE);
+                SoundSearchActivity.this.updateUI(StateType3.RECOGNIZE_IDLE);
             }
         });
     }
@@ -243,21 +243,21 @@ public class SoundSearchActivity extends SlidingClosableActivity {
                 break;
             }
             onlineMediaItem = it.next();
-            if (onlineMediaItem.getTitle().equals(soundSearchInfo.m5824e()) && onlineMediaItem.getArtist().equals(soundSearchInfo.m5826c())) {
+            if (onlineMediaItem.getTitle().equals(soundSearchInfo.getNameValue()) && onlineMediaItem.getArtist().equals(soundSearchInfo.getArtist())) {
                 break;
             }
         }
         if (onlineMediaItem == null) {
             onlineMediaItem = list.get(0);
         }
-        soundSearchInfo.m5828a(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
+        soundSearchInfo.setMediaItem(MediaItemUtils.fromOnlineMediaItem(onlineMediaItem));
         this.mRecognizerHistory.addRecord(soundSearchInfo);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void startSoundSearch() {
         CommandCenter.getInstance().execute(new Command(CommandID.START_SEARCH_RECOGNIZE, new Object[0]));
-        updateUI(EnumC0680a.RECOGNIZING);
+        updateUI(StateType3.RECOGNIZING);
         this.mHandler.postDelayed(this.mTimeOutRunnable, 15000L);
         this.mHandler.sendEmptyMessage(0);
     }
@@ -270,17 +270,17 @@ public class SoundSearchActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: private */
     public void cancelSoundSearch() {
         CommandCenter.getInstance().execute(new Command(CommandID.CANCEL_SEARCH_RECOGNIZE, new Object[0]));
-        updateUI(EnumC0680a.RECOGNIZE_IDLE);
+        updateUI(StateType3.RECOGNIZE_IDLE);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void updateUI(EnumC0680a enumC0680a) {
+    public void updateUI(StateType3 enumC0680a) {
         String obj;
         String obj2;
         int i = R.drawable.img_imageview_soundsearch_state_fail;
         if (!isFinishing()) {
             LogUtils.debug(TAG, "updateUI mState: " + enumC0680a);
-            boolean z = enumC0680a == EnumC0680a.RECOGNIZING;
+            boolean z = enumC0680a == StateType3.RECOGNIZING;
             switch (enumC0680a) {
                 case RECOGNIZING:
                     obj = getText(R.string.soundsearch_state_regoznizing_title).toString();

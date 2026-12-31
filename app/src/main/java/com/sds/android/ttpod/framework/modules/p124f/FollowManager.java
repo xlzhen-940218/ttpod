@@ -12,25 +12,25 @@ import java.util.Iterator;
 public final class FollowManager {
 
     /* renamed from: a */
-    private static FollowManager f6127a = new FollowManager();
+    private static FollowManager followManager = new FollowManager();
 
     /* renamed from: c */
-    private long f6129c;
+    private long timeMs;
 
     /* renamed from: d */
-    private long f6130d;
+    private long timeMs2;
 
     /* renamed from: e */
-    private boolean f6131e;
+    private boolean isEnabled;
 
     /* renamed from: b */
-    private LongSparseArray<Long> f6128b = new LongSparseArray<>();
+    private LongSparseArray<Long> longSparseArray = new LongSparseArray<>();
 
     /* renamed from: f */
-    private Object f6132f = new Object();
+    private Object data = new Object();
 
     /* renamed from: g */
-    private long f6133g = 0;
+    private long timeMs3 = 0;
 
     /* compiled from: FollowManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.f.b$a */
@@ -45,7 +45,7 @@ public final class FollowManager {
 
     /* renamed from: a */
     public static FollowManager getInstance() {
-        return f6127a;
+        return followManager;
     }
 
     /* renamed from: a */
@@ -53,8 +53,8 @@ public final class FollowManager {
         syncFollowings((OnSyncFollowListener) null);
         BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(FriendsAPI.addFriend(Preferences.getUserInfo().getAccessToken(), j));
         if (1 == executeSyncRequest.getCode()) {
-            synchronized (this.f6132f) {
-                this.f6128b.put(j, Long.valueOf(j));
+            synchronized (this.data) {
+                this.longSparseArray.put(j, Long.valueOf(j));
             }
         }
         return executeSyncRequest;
@@ -65,8 +65,8 @@ public final class FollowManager {
         syncFollowings((OnSyncFollowListener) null);
         BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(FriendsAPI.deleteFriend(Preferences.getUserInfo().getAccessToken(), j));
         if (1 == executeSyncRequest.getCode()) {
-            synchronized (this.f6132f) {
-                this.f6128b.remove(j);
+            synchronized (this.data) {
+                this.longSparseArray.remove(j);
             }
         }
         return executeSyncRequest;
@@ -74,27 +74,27 @@ public final class FollowManager {
 
     /* renamed from: c */
     public boolean isFollowing(long j) {
-        return this.f6128b.get(j) != null;
+        return this.longSparseArray.get(j) != null;
     }
 
     /* renamed from: a */
     public void syncFollowings(OnSyncFollowListener interfaceC1901a) {
-        if (this.f6130d != this.f6129c) {
-            this.f6130d = this.f6129c;
-            this.f6128b.clear();
-            this.f6131e = false;
+        if (this.timeMs2 != this.timeMs) {
+            this.timeMs2 = this.timeMs;
+            this.longSparseArray.clear();
+            this.isEnabled = false;
         }
-        if (!this.f6131e && System.currentTimeMillis() - this.f6133g > 10000) {
-            synchronized (this.f6132f) {
-                if (!this.f6131e) {
-                    this.f6133g = System.currentTimeMillis();
-                    IdListResult idListResult = (IdListResult) MusicCircleModule.executeSyncRequest(FriendsAPI.getFollowingIds(this.f6130d));
+        if (!this.isEnabled && System.currentTimeMillis() - this.timeMs3 > 10000) {
+            synchronized (this.data) {
+                if (!this.isEnabled) {
+                    this.timeMs3 = System.currentTimeMillis();
+                    IdListResult idListResult = (IdListResult) MusicCircleModule.executeSyncRequest(FriendsAPI.getFollowingIds(this.timeMs2));
                     if (idListResult.isSuccess()) {
-                        this.f6131e = true;
+                        this.isEnabled = true;
                         Iterator<Long> it = idListResult.getDataList().iterator();
                         while (it.hasNext()) {
                             long longValue = it.next().longValue();
-                            this.f6128b.put(longValue, Long.valueOf(longValue));
+                            this.longSparseArray.put(longValue, Long.valueOf(longValue));
                         }
                         if (interfaceC1901a != null) {
                             interfaceC1901a.onSyncFollowFinished();
@@ -110,6 +110,6 @@ public final class FollowManager {
         if (j <= 0) {
             throw new IllegalArgumentException("invalid loginUid");
         }
-        this.f6129c = j;
+        this.timeMs = j;
     }
 }

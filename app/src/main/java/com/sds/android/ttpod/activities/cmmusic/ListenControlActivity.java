@@ -29,22 +29,22 @@ public class ListenControlActivity extends SlidingClosableActivity {
 
     private void initActionBar() {
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7179d();
-        actionBarController.m7180c(true);
-        actionBarController.m7178d(R.drawable.cmmusic_img_mine).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenControlActivity.1
+        actionBarController.performAction12();
+        actionBarController.updateContent15(true);
+        actionBarController.getViewHolder2(R.drawable.cmmusic_img_mine).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenControlActivity.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                CmmusicStatistic.m7304f(ListenControlActivity.this.mPageCode, 5);
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                CmmusicStatistic.updateContent(ListenControlActivity.this.mPageCode, 5);
                 ListenControlActivity.this.mFragmentManager.beginTransaction().replace(R.id.layout_controlpage, new PersonalListenControlFragment()).commit();
                 ListenControlActivity.this.mPageCode = 5;
             }
         });
-        actionBarController.m7178d(R.drawable.cmmusic_search).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenControlActivity.2
+        actionBarController.getViewHolder2(R.drawable.cmmusic_search).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenControlActivity.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                CmmusicStatistic.m7305e(ListenControlActivity.this.mPageCode, 6);
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                CmmusicStatistic.updateContent2(ListenControlActivity.this.mPageCode, 6);
                 ListenControlActivity.this.mFragmentManager.beginTransaction().replace(R.id.layout_controlpage, new SearchListenFragment()).commit();
                 ListenControlActivity.this.mPageCode = 6;
             }

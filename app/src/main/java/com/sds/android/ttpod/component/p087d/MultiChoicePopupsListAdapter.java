@@ -17,15 +17,15 @@ public class MultiChoicePopupsListAdapter extends PopupsListAdapter<CheckableAct
 
     @Override // com.sds.android.ttpod.component.p087d.PopupsListAdapter
     /* renamed from: a */
-    protected int mo6685a() {
+    protected int computeValue() {
         return R.layout.popups_list_item;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.p087d.PopupsListAdapter
     /* renamed from: a  reason: avoid collision after fix types in other method */
-    public void mo6684a(PopupsListAdapter.C1171a c1171a, CheckableActionItem checkableActionItem) {
-        c1171a.m6763e().setVisibility(View.VISIBLE);
-        c1171a.m6763e().setImageResource(checkableActionItem.isChecked() ? R.drawable.icon_setting_menu_choice : R.drawable.icon_setting_menu_unchoice);
+    public void handleC1171a(PopupsListAdapter.ViewHolder c1171a, CheckableActionItem checkableActionItem) {
+        c1171a.getIconRight().setVisibility(View.VISIBLE);
+        c1171a.getIconRight().setImageResource(checkableActionItem.isChecked() ? R.drawable.icon_setting_menu_choice : R.drawable.icon_setting_menu_unchoice);
     }
 }

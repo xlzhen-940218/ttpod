@@ -21,41 +21,41 @@ import java.util.List;
 public class AlbumListAdapter extends BaseAdapter {
 
     /* renamed from: a */
-    private List<AlbumItem> f3386a;
+    private List<AlbumItem> albumItemList;
 
     /* renamed from: b */
-    private Context f3387b;
+    private Context context;
 
     public AlbumListAdapter(Context context) {
-        this.f3387b = context;
+        this.context = context;
     }
 
     /* renamed from: a */
-    public List<AlbumItem> m7425a() {
-        return this.f3386a;
+    public List<AlbumItem> getAlbumItemList() {
+        return this.albumItemList;
     }
 
     /* renamed from: a */
-    public void m7423a(List<AlbumItem> list) {
-        this.f3386a = list;
+    public void setAlbumItemList(List<AlbumItem> list) {
+        this.albumItemList = list;
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        if (this.f3386a == null) {
+        if (this.albumItemList == null) {
             return 0;
         }
-        return this.f3386a.size();
+        return this.albumItemList.size();
     }
 
     @Override // android.widget.Adapter
     /* renamed from: a */
     public AlbumItem getItem(int i) {
         int count = getCount();
-        if (!ListUtils.isNotEmpty(this.f3386a) || i >= count) {
+        if (!ListUtils.isNotEmpty(this.albumItemList) || i >= count) {
             return null;
         }
-        return this.f3386a.get(i);
+        return this.albumItemList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -66,14 +66,14 @@ public class AlbumListAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = View.inflate(this.f3387b, R.layout.album_list_item, null);
-            view.setTag(new C0999a(view));
+            view = View.inflate(this.context, R.layout.album_list_item, null);
+            view.setTag(new CustomThemeObserver2(view));
         }
-        C0999a c0999a = (C0999a) view.getTag();
-        AlbumItem albumItem = this.f3386a.get(i);
-        ImageCacheUtils.displayImage(c0999a.f3389b, albumItem.getPic200(), DisplayUtils.dp2px(50), DisplayUtils.dp2px(50), (int) R.drawable.img_album_list_item_cover_default);
-        c0999a.f3390c.setText((i + 1) + "." + albumItem.getName());
-        c0999a.f3391d.setText(albumItem.getSingerName() + " " + albumItem.getPublishTime());
+        CustomThemeObserver2 c0999a = (CustomThemeObserver2) view.getTag();
+        AlbumItem albumItem = this.albumItemList.get(i);
+        ImageCacheUtils.displayImage(c0999a.imageAlbumCover, albumItem.getPic200(), DisplayUtils.dp2px(50), DisplayUtils.dp2px(50), (int) R.drawable.img_album_list_item_cover_default);
+        c0999a.titleView3.setText((i + 1) + "." + albumItem.getName());
+        c0999a.subtitleView2.setText(albumItem.getSingerName() + " " + albumItem.getPublishTime());
         c0999a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         return view;
     }
@@ -81,33 +81,33 @@ public class AlbumListAdapter extends BaseAdapter {
     /* compiled from: AlbumListAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.f.a$a */
     /* loaded from: classes.dex */
-    private static class C0999a extends ThemeManager.ThemeObserver {
+    private static class CustomThemeObserver2 extends ThemeManager.ThemeObserver {
 
         /* renamed from: a */
-        private View f3388a;
+        private View view2;
 
         /* renamed from: b */
-        private ImageView f3389b;
+        private ImageView imageAlbumCover;
 
         /* renamed from: c */
-        private TextView f3390c;
+        private TextView titleView3;
 
         /* renamed from: d */
-        private TextView f3391d;
+        private TextView subtitleView2;
 
-        public C0999a(View view) {
-            this.f3388a = view;
-            this.f3389b = (ImageView) view.findViewById(R.id.image_album_cover);
-            this.f3390c = (TextView) view.findViewById(R.id.title_view);
-            this.f3391d = (TextView) view.findViewById(R.id.subtitle_view);
+        public CustomThemeObserver2(View view) {
+            this.view2 = view;
+            this.imageAlbumCover = (ImageView) view.findViewById(R.id.image_album_cover);
+            this.titleView3 = (TextView) view.findViewById(R.id.title_view);
+            this.subtitleView2 = (TextView) view.findViewById(R.id.subtitle_view);
         }
 
         @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
         protected void onThemeLoaded() {
-            ThemeManager.applyTheme(this.f3390c, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.applyTheme(this.f3391d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.applyTheme(this.f3388a, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+            ThemeManager.applyTheme(this.titleView3, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.subtitleView2, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(this.view2, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         }
     }
 }

@@ -14,110 +14,110 @@ import java.util.TimerTask;
 public class SignalView extends View {
 
     /* renamed from: a */
-    private boolean f7909a;
+    private boolean isEnabled;
 
     /* renamed from: b */
-    private final int f7910b;
+    private final int stateValue;
 
     /* renamed from: c */
-    private int f7911c;
+    private int color;
 
     /* renamed from: d */
-    private int f7912d;
+    private int color2;
 
     /* renamed from: e */
-    private final int f7913e;
+    private final int stateValue2;
 
     /* renamed from: f */
-    private int f7914f;
+    private int sizePx;
 
     /* renamed from: g */
-    private int[] f7915g;
+    private int[] intArray;
 
     /* renamed from: h */
-    private int f7916h;
+    private int stateValue3;
 
     /* renamed from: i */
-    private int f7917i;
+    private int stateValue4;
 
     /* renamed from: j */
-    private int f7918j;
+    private int stateValue5;
 
     /* renamed from: k */
-    private TimerTask f7919k;
+    private TimerTask timerTask;
 
     /* renamed from: l */
-    private Timer f7920l;
+    private Timer timer;
 
     public void setLoop(boolean z) {
-        this.f7909a = z;
+        this.isEnabled = z;
     }
 
     public SignalView(Context context) {
         super(context);
-        this.f7910b = 2;
-        this.f7911c = Color.parseColor("#7ccded");
-        this.f7912d = Color.parseColor("#F5FDFD");
-        this.f7913e = 4;
-        m1552a(context);
+        this.stateValue = 2;
+        this.color = Color.parseColor("#7ccded");
+        this.color2 = Color.parseColor("#F5FDFD");
+        this.stateValue2 = 4;
+        handleContext(context);
     }
 
     public SignalView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7910b = 2;
-        this.f7911c = Color.parseColor("#7ccded");
-        this.f7912d = Color.parseColor("#F5FDFD");
-        this.f7913e = 4;
-        m1552a(context);
+        this.stateValue = 2;
+        this.color = Color.parseColor("#7ccded");
+        this.color2 = Color.parseColor("#F5FDFD");
+        this.stateValue2 = 4;
+        handleContext(context);
     }
 
     public SignalView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7910b = 2;
-        this.f7911c = Color.parseColor("#7ccded");
-        this.f7912d = Color.parseColor("#F5FDFD");
-        this.f7913e = 4;
-        m1552a(context);
+        this.stateValue = 2;
+        this.color = Color.parseColor("#7ccded");
+        this.color2 = Color.parseColor("#F5FDFD");
+        this.stateValue2 = 4;
+        handleContext(context);
     }
 
     /* renamed from: a */
-    private void m1553a() {
-        int i = this.f7916h / 3;
+    private void performAction2() {
+        int i = this.stateValue3 / 3;
         for (int i2 = 0; i2 < 4; i2++) {
-            this.f7915g[i2] = -(i * i2);
+            this.intArray[i2] = -(i * i2);
         }
     }
 
     @Override // android.view.View
     protected void onDetachedFromWindow() {
-        if (this.f7920l != null) {
-            this.f7920l.cancel();
+        if (this.timer != null) {
+            this.timer.cancel();
         }
         super.onDetachedFromWindow();
     }
 
     /* renamed from: a */
-    private void m1552a(Context context) {
-        this.f7914f = DisplayUtils.dp2px(60);
-        this.f7916h = 20;
-        this.f7915g = new int[4];
-        m1553a();
-        this.f7909a = true;
-        m1549b();
+    private void handleContext(Context context) {
+        this.sizePx = DisplayUtils.dp2px(60);
+        this.stateValue3 = 20;
+        this.intArray = new int[4];
+        performAction2();
+        this.isEnabled = true;
+        performAction();
     }
 
     /* renamed from: b */
-    private void m1549b() {
-        this.f7919k = new TimerTask() { // from class: com.sds.android.ttpod.widget.SignalView.1
+    private void performAction() {
+        this.timerTask = new TimerTask() { // from class: com.sds.android.ttpod.widget.SignalView.1
             @Override // java.util.TimerTask, java.lang.Runnable
             public void run() {
-                if (SignalView.this.f7909a) {
+                if (SignalView.this.isEnabled) {
                     SignalView.this.postInvalidate();
                 }
             }
         };
-        this.f7920l = new Timer();
-        this.f7920l.schedule(this.f7919k, 50L, 50L);
+        this.timer = new Timer();
+        this.timer.schedule(this.timerTask, 50L, 50L);
     }
 
     @Override // android.view.View
@@ -125,41 +125,41 @@ public class SignalView extends View {
         super.onDraw(canvas);
         int height = getHeight();
         int width = getWidth();
-        this.f7918j = height >> 1;
-        this.f7917i = width >> 1;
+        this.stateValue5 = height >> 1;
+        this.stateValue4 = width >> 1;
         Paint paint = new Paint();
         paint.setAntiAlias(true);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(2.0f);
-        paint.setColor(this.f7911c);
-        int min = ((Math.min(width, height) >> 1) - this.f7914f) / this.f7916h;
+        paint.setColor(this.color);
+        int min = ((Math.min(width, height) >> 1) - this.sizePx) / this.stateValue3;
         for (int i = 0; i < 4; i++) {
-            m1551a(canvas, paint, i, min);
+            handleCanvas(canvas, paint, i, min);
         }
-        if (this.f7915g[3] > this.f7916h) {
-            m1553a();
-            this.f7920l.cancel();
-            m1549b();
+        if (this.intArray[3] > this.stateValue3) {
+            performAction2();
+            this.timer.cancel();
+            performAction();
         }
     }
 
     /* renamed from: a */
-    private void m1551a(Canvas canvas, Paint paint, int i, int i2) {
+    private void handleCanvas(Canvas canvas, Paint paint, int i, int i2) {
         int i3;
-        int i4 = this.f7915g[i];
-        if (i4 <= this.f7916h) {
+        int i4 = this.intArray[i];
+        if (i4 <= this.stateValue3) {
             if (i4 > 0) {
-                int i5 = (i2 * i4) + this.f7914f;
-                int i6 = this.f7916h >> 1;
+                int i5 = (i2 * i4) + this.sizePx;
+                int i6 = this.stateValue3 >> 1;
                 if (i4 <= i6) {
                     i3 = (int) ((i4 * 255.0f) / i6);
                 } else {
-                    i3 = (int) (((this.f7916h - i4) * 255.0f) / i6);
+                    i3 = (int) (((this.stateValue3 - i4) * 255.0f) / i6);
                 }
                 paint.setAlpha(i3);
-                canvas.drawCircle(this.f7917i, this.f7918j, i5, paint);
+                canvas.drawCircle(this.stateValue4, this.stateValue5, i5, paint);
             }
-            int[] iArr = this.f7915g;
+            int[] iArr = this.intArray;
             iArr[i] = iArr[i] + 1;
         }
     }

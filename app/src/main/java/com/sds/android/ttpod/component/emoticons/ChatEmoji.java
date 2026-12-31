@@ -5,36 +5,36 @@ package com.sds.android.ttpod.component.emoticons;
 public class ChatEmoji {
 
     /* renamed from: a */
-    private String f4115a;
+    private String text;
 
     /* renamed from: b */
-    private String f4116b;
+    private String text2;
 
     /* renamed from: c */
-    private int f4117c;
+    private int stateValue;
 
     /* renamed from: a */
-    public String m6651a() {
-        return this.f4115a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public int m6648b() {
-        return this.f4117c;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: a */
-    public void m6649a(String str) {
-        this.f4115a = str;
+    public void setTextValue(String str) {
+        this.text = str;
     }
 
     /* renamed from: b */
-    public void m6647b(String str) {
-        this.f4116b = str;
+    public void setText2(String str) {
+        this.text2 = str;
     }
 
     /* renamed from: a */
-    public void m6650a(int i) {
-        this.f4117c = i;
+    public void setStateValue(int i) {
+        this.stateValue = i;
     }
 }

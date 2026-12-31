@@ -17,75 +17,75 @@ import android.widget.TextView;
 public class OutlineTextView extends TextView {
 
     /* renamed from: a */
-    private TextPaint f7840a;
+    private TextPaint textPaint;
 
     /* renamed from: b */
-    private TextPaint f7841b;
+    private TextPaint textPaint2;
 
     /* renamed from: c */
-    private String f7842c;
+    private String text;
 
     /* renamed from: d */
-    private int f7843d;
+    private int stateValue;
 
     /* renamed from: e */
-    private float f7844e;
+    private float ratio;
 
     /* renamed from: f */
-    private int f7845f;
+    private int stateValue2;
 
     /* renamed from: g */
-    private int f7846g;
+    private int stateValue3;
 
     /* renamed from: h */
-    private float f7847h;
+    private float ratio2;
 
     /* renamed from: i */
-    private float f7848i;
+    private float ratio3;
 
     /* renamed from: j */
-    private boolean f7849j;
+    private boolean isEnabled;
 
     public OutlineTextView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7842c = "";
-        this.f7843d = 0;
-        this.f7847h = 1.0f;
-        this.f7848i = 0.0f;
-        this.f7849j = true;
-        m1592a();
+        this.text = "";
+        this.stateValue = 0;
+        this.ratio2 = 1.0f;
+        this.ratio3 = 0.0f;
+        this.isEnabled = true;
+        performAction();
     }
 
     public OutlineTextView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7842c = "";
-        this.f7843d = 0;
-        this.f7847h = 1.0f;
-        this.f7848i = 0.0f;
-        this.f7849j = true;
-        m1592a();
+        this.text = "";
+        this.stateValue = 0;
+        this.ratio2 = 1.0f;
+        this.ratio3 = 0.0f;
+        this.isEnabled = true;
+        performAction();
     }
 
     /* renamed from: a */
-    private void m1592a() {
-        this.f7840a = new TextPaint();
-        this.f7840a.setAntiAlias(true);
-        this.f7840a.setTextSize(getTextSize());
-        this.f7840a.setColor(this.f7846g);
-        this.f7840a.setStyle(Paint.Style.FILL);
-        this.f7840a.setTypeface(getTypeface());
-        this.f7841b = new TextPaint();
-        this.f7841b.setAntiAlias(true);
-        this.f7841b.setTextSize(getTextSize());
-        this.f7841b.setColor(this.f7845f);
-        this.f7841b.setStyle(Paint.Style.STROKE);
-        this.f7841b.setTypeface(getTypeface());
-        this.f7841b.setStrokeWidth(this.f7844e);
+    private void performAction() {
+        this.textPaint = new TextPaint();
+        this.textPaint.setAntiAlias(true);
+        this.textPaint.setTextSize(getTextSize());
+        this.textPaint.setColor(this.stateValue3);
+        this.textPaint.setStyle(Paint.Style.FILL);
+        this.textPaint.setTypeface(getTypeface());
+        this.textPaint2 = new TextPaint();
+        this.textPaint2.setAntiAlias(true);
+        this.textPaint2.setTextSize(getTextSize());
+        this.textPaint2.setColor(this.stateValue2);
+        this.textPaint2.setStyle(Paint.Style.STROKE);
+        this.textPaint2.setTypeface(getTypeface());
+        this.textPaint2.setStrokeWidth(this.ratio);
     }
 
     public void setText(String str) {
         super.setText((CharSequence) str);
-        this.f7842c = str.toString();
+        this.text = str.toString();
         requestLayout();
         invalidate();
     }
@@ -95,25 +95,25 @@ public class OutlineTextView extends TextView {
         super.setTextSize(f);
         requestLayout();
         invalidate();
-        m1592a();
+        performAction();
     }
 
     @Override // android.widget.TextView
     public void setTextColor(int i) {
         super.setTextColor(i);
-        this.f7846g = i;
+        this.stateValue3 = i;
         invalidate();
-        m1592a();
+        performAction();
     }
 
     @Override // android.widget.TextView
     public void setShadowLayer(float f, float f2, float f3, int i) {
         super.setShadowLayer(f, f2, f3, i);
-        this.f7844e = f;
-        this.f7845f = i;
+        this.ratio = f;
+        this.stateValue2 = i;
         requestLayout();
         invalidate();
-        m1592a();
+        performAction();
     }
 
     @Override // android.widget.TextView
@@ -121,7 +121,7 @@ public class OutlineTextView extends TextView {
         super.setTypeface(typeface, i);
         requestLayout();
         invalidate();
-        m1592a();
+        performAction();
     }
 
     @Override // android.widget.TextView
@@ -129,40 +129,40 @@ public class OutlineTextView extends TextView {
         super.setTypeface(typeface);
         requestLayout();
         invalidate();
-        m1592a();
+        performAction();
     }
 
     @Override // android.widget.TextView, android.view.View
     protected void onDraw(Canvas canvas) {
-        new StaticLayout(getText(), this.f7841b, getWidth(), Layout.Alignment.ALIGN_CENTER, this.f7847h, this.f7848i, this.f7849j).draw(canvas);
-        new StaticLayout(getText(), this.f7840a, getWidth(), Layout.Alignment.ALIGN_CENTER, this.f7847h, this.f7848i, this.f7849j).draw(canvas);
+        new StaticLayout(getText(), this.textPaint2, getWidth(), Layout.Alignment.ALIGN_CENTER, this.ratio2, this.ratio3, this.isEnabled).draw(canvas);
+        new StaticLayout(getText(), this.textPaint, getWidth(), Layout.Alignment.ALIGN_CENTER, this.ratio2, this.ratio3, this.isEnabled).draw(canvas);
     }
 
     @Override // android.widget.TextView, android.view.View
     protected void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = new StaticLayout(getText(), this.f7841b, m1591a(i), Layout.Alignment.ALIGN_CENTER, this.f7847h, this.f7848i, this.f7849j);
-        int i3 = (int) ((this.f7844e * 2.0f) + 1.0f);
-        setMeasuredDimension(m1591a(i) + i3, (staticLayout.getLineCount() * m1590b(i2)) + i3);
+        StaticLayout staticLayout = new StaticLayout(getText(), this.textPaint2, computeValue2(i), Layout.Alignment.ALIGN_CENTER, this.ratio2, this.ratio3, this.isEnabled);
+        int i3 = (int) ((this.ratio * 2.0f) + 1.0f);
+        setMeasuredDimension(computeValue2(i) + i3, (staticLayout.getLineCount() * computeValue(i2)) + i3);
     }
 
     /* renamed from: a */
-    private int m1591a(int i) {
+    private int computeValue2(int i) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
         if (mode != 1073741824) {
-            int measureText = ((int) this.f7841b.measureText(this.f7842c)) + getPaddingLeft() + getPaddingRight();
+            int measureText = ((int) this.textPaint2.measureText(this.text)) + getPaddingLeft() + getPaddingRight();
             return mode == Integer.MIN_VALUE ? Math.min(measureText, size) : measureText;
         }
         return size;
     }
 
     /* renamed from: b */
-    private int m1590b(int i) {
+    private int computeValue(int i) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
-        this.f7843d = (int) this.f7841b.ascent();
+        this.stateValue = (int) this.textPaint2.ascent();
         if (mode != 1073741824) {
-            int descent = ((int) ((-this.f7843d) + this.f7841b.descent())) + getPaddingTop() + getPaddingBottom();
+            int descent = ((int) ((-this.stateValue) + this.textPaint2.descent())) + getPaddingTop() + getPaddingBottom();
             return mode == Integer.MIN_VALUE ? Math.min(descent, size) : descent;
         }
         return size;

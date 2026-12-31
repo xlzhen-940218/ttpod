@@ -13,9 +13,9 @@ import org.apache.http.util.EntityUtils;
 /* loaded from: classes.dex */
 public class HotActivityContentJson {
     /* renamed from: a */
-    public static List<SondContentInfo> m7326a(String str) {
+    public static List<SondContentInfo> getSondContentInfoList3(String str) {
         try {
-            return m7324b("http://open.ttpod.com/api/cailing/get/" + str);
+            return getSondContentInfoList("http://open.ttpod.com/api/cailing/get/" + str);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -23,10 +23,10 @@ public class HotActivityContentJson {
     }
 
     /* renamed from: a */
-    public static List<SondContentInfo> m7325a(String str, Integer num) {
+    public static List<SondContentInfo> getSondContentInfoList2(String str, Integer num) {
         ArrayList arrayList = new ArrayList();
         try {
-            return m7324b("http://open.ttpod.com/api/cailing/get/" + str + "/" + num);
+            return getSondContentInfoList("http://open.ttpod.com/api/cailing/get/" + str + "/" + num);
         } catch (Exception e) {
             e.printStackTrace();
             return arrayList;
@@ -34,13 +34,13 @@ public class HotActivityContentJson {
     }
 
     /* renamed from: b */
-    private static List<SondContentInfo> m7324b(String str) {
+    private static List<SondContentInfo> getSondContentInfoList(String str) {
         try {
             HttpResponse execute = new DefaultHttpClient().execute(new HttpPost(str));
             if (execute.getStatusLine().getStatusCode() != 200) {
                 return null;
             }
-            return BaseNameValue.m7334a(EntityUtils.toString(execute.getEntity()));
+            return BaseNameValue.getSondContentInfoList(EntityUtils.toString(execute.getEntity()));
         } catch (Exception e) {
             e.printStackTrace();
             return null;

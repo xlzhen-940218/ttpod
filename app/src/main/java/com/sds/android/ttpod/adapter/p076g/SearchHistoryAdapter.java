@@ -18,27 +18,27 @@ import com.sds.android.ttpod.utils.ThemeUtils;
 public class SearchHistoryAdapter extends BaseAdapter {
 
     /* renamed from: a */
-    private SearchHistory f3414a;
+    private SearchHistory searchHistory;
 
     /* renamed from: b */
-    private InterfaceC1006a f3415b;
+    private ActionCallback actionCallback;
 
     /* compiled from: SearchHistoryAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.g.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1006a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5679a(String str);
+        void updateContent44(String str);
     }
 
     public SearchHistoryAdapter(SearchHistory searchHistory) {
-        this.f3414a = searchHistory;
+        this.searchHistory = searchHistory;
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        if (this.f3414a != null) {
-            return this.f3414a.getHistoryCount();
+        if (this.searchHistory != null) {
+            return this.searchHistory.getHistoryCount();
         }
         return 0;
     }
@@ -46,7 +46,7 @@ public class SearchHistoryAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     /* renamed from: a */
     public String getItem(int i) {
-        return this.f3414a.getHistoryList().get(i);
+        return this.searchHistory.getHistoryList().get(i);
     }
 
     @Override // android.widget.Adapter
@@ -70,13 +70,13 @@ public class SearchHistoryAdapter extends BaseAdapter {
         searchHistoryViewHolder.clear.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.g.a.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                if (SearchHistoryAdapter.this.f3415b != null) {
-                    SearchHistoryAdapter.this.f3415b.mo5679a((String) view2.getTag());
+                if (SearchHistoryAdapter.this.actionCallback != null) {
+                    SearchHistoryAdapter.this.actionCallback.updateContent44((String) view2.getTag());
                 }
             }
         });
-        searchHistoryViewHolder.clear.setTag(this.f3414a.getHistoryList().get(i));
-        searchHistoryViewHolder.title.setText(this.f3414a.getHistoryList().get(i));
+        searchHistoryViewHolder.clear.setTag(this.searchHistory.getHistoryList().get(i));
+        searchHistoryViewHolder.title.setText(this.searchHistory.getHistoryList().get(i));
         ThemeManager.applyTheme(searchHistoryViewHolder.title, ThemeElement.SONG_LIST_ITEM_TEXT);
         ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         ThemeUtils.applyIconTextColor(searchHistoryViewHolder.clearIc, ThemeElement.SONG_LIST_ITEM_TEXT);
@@ -105,7 +105,7 @@ public class SearchHistoryAdapter extends BaseAdapter {
     }
 
     /* renamed from: a */
-    public void m7390a(InterfaceC1006a interfaceC1006a) {
-        this.f3415b = interfaceC1006a;
+    public void setActionCallback(ActionCallback interfaceC1006a) {
+        this.actionCallback = interfaceC1006a;
     }
 }

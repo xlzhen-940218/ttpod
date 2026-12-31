@@ -57,42 +57,42 @@ public final class SoundSearchInfo implements Parcelable, Serializable {
     };
 
     /* renamed from: a */
-    public String m5829a() {
+    public String getMd5() {
         return this.md5;
     }
 
     /* renamed from: b */
-    public double m5827b() {
+    public double getRating() {
         return this.rating;
     }
 
     /* renamed from: c */
-    public String m5826c() {
+    public String getArtist() {
         return this.artist;
     }
 
     /* renamed from: d */
-    public long m5825d() {
+    public long getOffset() {
         return this.offset;
     }
 
     /* renamed from: e */
-    public String m5824e() {
+    public String getNameValue() {
         return this.name;
     }
 
     /* renamed from: a */
-    public void m5828a(MediaItem mediaItem) {
+    public void setMediaItem(MediaItem mediaItem) {
         this.mediaItem = mediaItem;
     }
 
     /* renamed from: f */
-    public MediaItem m5823f() {
+    public MediaItem getMediaItem() {
         return this.mediaItem;
     }
 
     public boolean equals(Object obj) {
-        return (obj instanceof SoundSearchInfo) && this.md5.equals(((SoundSearchInfo) obj).m5829a());
+        return (obj instanceof SoundSearchInfo) && this.md5.equals(((SoundSearchInfo) obj).getMd5());
     }
 
     public int hashCode() {

@@ -107,10 +107,10 @@ public class VersionUpgradeActivity extends BaseActivity {
                     if (VersionUpdateData.UpdateState.NEED == versionUpdateData.getUpdateState()) {
                         CommandCenter.getInstance().execute(new Command(CommandID.START_SMART_UPGRADE, versionUpdateData.getAppstoreInstalled()));
                     } else if (VersionUpdateData.UpdateState.NO_NEED == versionUpdateData.getUpdateState()) {
-                        PopupsUtils.m6721a("没有发现新的版本");
+                        PopupsUtils.showPopup2("没有发现新的版本");
                         VersionUpgradeActivity.this.finish();
                     } else {
-                        PopupsUtils.m6721a("检测更新失败");
+                        PopupsUtils.showPopup2("检测更新失败");
                         VersionUpgradeActivity.this.finish();
                     }
                 }

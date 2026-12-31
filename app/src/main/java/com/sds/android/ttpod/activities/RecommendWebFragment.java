@@ -47,14 +47,14 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class RecommendWebFragment extends SlidingClosableFragment implements TTWebViewClient.InterfaceC2289a {
+public class RecommendWebFragment extends SlidingClosableFragment implements TTWebViewClient.ActionCallback28 {
     private static final String KEY_APP_NAME = "appName";
     private static final int MAX_PROGRESS = 100;
     private static final int PADING_BOTTON_SIZE = 50;
     public static final String PROTOCOL_TAOBAO = "taoappcenter://";
     private static List<DownloadTaskInfo> mTasks = new ArrayList();
     private String mAppName;
-    private ActionBarController.C1070a mDownloadAction;
+    private ActionBarController.ViewHolder mDownloadAction;
     private View mErrorPageView;
     private FrameLayout mFrameLayoutWebView;
     private ProgressBar mProgressBar;
@@ -74,7 +74,7 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.layout_web_page, viewGroup, false);
-        getActionBarController().m7189b(R.string.market_app);
+        getActionBarController().updateContent18(R.string.market_app);
         this.mFrameLayoutWebView = (FrameLayout) inflate.findViewById(R.id.web_view);
         this.mWebView = new TTWebView(getActivity());
         this.mFrameLayoutWebView.addView(this.mWebView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -118,11 +118,11 @@ public class RecommendWebFragment extends SlidingClosableFragment implements TTW
             }
         });
         this.mWebView.setDownloadListener(this.mDownloadListener);
-        this.mDownloadAction = getActionBarController().m7178d(Preferences.isShowAppDownloadHighlight() ? R.drawable.img_download_highlight : R.drawable.img_download_normal);
-        this.mDownloadAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.RecommendWebFragment.3
+        this.mDownloadAction = getActionBarController().getViewHolder2(Preferences.isShowAppDownloadHighlight() ? R.drawable.img_download_highlight : R.drawable.img_download_normal);
+        this.mDownloadAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.RecommendWebFragment.3
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 Bundle bundle = new Bundle(1);
                 bundle.putInt(DownloadManagerFragment.DOWNLOAD_TYPE, DownloadTaskInfo.TYPE_APP.intValue());
                 DownloadManagerFragment downloadManagerFragment = new DownloadManagerFragment();

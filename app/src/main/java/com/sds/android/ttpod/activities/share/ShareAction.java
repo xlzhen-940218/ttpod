@@ -16,37 +16,37 @@ import java.io.File;
 public class ShareAction implements IShareAction {
 
     /* renamed from: a */
-    private static final String f3018a = TTPodConfig.getCacheTmpPath() + File.separator + "Player.jpg";
+    private static final String CONST_TEXT = TTPodConfig.getCacheTmpPath() + File.separator + "Player.jpg";
 
     /* renamed from: b */
-    private static Activity f3019b;
+    private static Activity activity;
 
     /* renamed from: c */
-    private static String f3020c;
+    private static String text;
 
     public ShareAction(Activity activity, String str) {
-        f3019b = activity;
-        f3020c = str;
+        activity = activity;
+        text = str;
     }
 
     @Override // com.sds.android.ttpod.share.IShareAction
     /* renamed from: a */
-    public void mo2117a(ShareType shareType, ShareInfo shareInfo) {
-        int m7776a;
-     if ((ShareType.QQ_WEIBO == shareType || ShareType.SINA_WEIBO == shareType || ShareType.OTHER == shareType) && StringUtils.isEmpty(shareInfo.m1964c())) {
-            ScreenShotUtils.captureActivity(f3019b, f3018a);
-            shareInfo.m1966b(f3018a);
+    public void handleShareType2(ShareType shareType, ShareInfo shareInfo) {
+        int computeValue;
+     if ((ShareType.QQ_WEIBO == shareType || ShareType.SINA_WEIBO == shareType || ShareType.OTHER == shareType) && StringUtils.isEmpty(shareInfo.getText2())) {
+            ScreenShotUtils.captureActivity(activity, CONST_TEXT);
+            shareInfo.setText2(CONST_TEXT);
         }
     }
 
     @Override // com.sds.android.ttpod.share.IShareAction
     /* renamed from: a */
-    public void mo2116a(ShareType shareType, ShareInfo shareInfo, ShareResult shareResult) {
+    public void handleShareType(ShareType shareType, ShareInfo shareInfo, ShareResult shareResult) {
         //StatisticUtils.m4907a("share", "share", shareType.name().toLowerCase(), shareResult.m2092a() ? 1 : -1, shareInfo.m1942p() ? 1 : 0, shareInfo.m1956f(), shareInfo.m1942p() ? shareInfo.m1958e() : shareInfo.m1954g());
     }
 
     /* renamed from: a */
-    private static int m7776a(ShareType shareType) {
+    private static int computeValue(ShareType shareType) {
         switch (shareType) {
             case MUSIC_CYCLE:
                 return 261;

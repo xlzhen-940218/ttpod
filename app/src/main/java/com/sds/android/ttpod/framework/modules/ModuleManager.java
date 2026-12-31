@@ -55,7 +55,7 @@ public final class ModuleManager {
     private Map<ModuleID, Long> moduleIdTimeMaps = new EnumMap(ModuleID.class);
 
     /* renamed from: d */
-    private Handler f6096d = new Handler() { // from class: com.sds.android.ttpod.framework.modules.d.1
+    private Handler handler = new Handler() { // from class: com.sds.android.ttpod.framework.modules.d.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             long currentTimeMillis = System.currentTimeMillis();
@@ -68,9 +68,9 @@ public final class ModuleManager {
             for (ModuleID moduleID2 : hashSet) {
                 ModuleManager.this.loadModule(moduleID2);
             }
-            ModuleManager.this.f6096d.removeMessages(1);
+            ModuleManager.this.handler.removeMessages(1);
             if (!ModuleManager.this.moduleIdTimeMaps.isEmpty()) {
-                ModuleManager.this.f6096d.sendEmptyMessageDelayed(1, 15000L);
+                ModuleManager.this.handler.sendEmptyMessageDelayed(1, 15000L);
             }
         }
     };
@@ -107,12 +107,12 @@ public final class ModuleManager {
 
     /* renamed from: e */
     private static void initLazyModules() {
-        CommandID[] m4563a;
+        CommandID[] getCommandIDArray;
         try {
             for (ModuleID moduleID : moduleIdClassMaps.keySet()) {
                 ObserverCommandID observerCommandID = (ObserverCommandID) moduleIdClassMaps.get(moduleID).getAnnotation(ObserverCommandID.class);
                 if (observerCommandID != null) {
-                    for (CommandID commandID : observerCommandID.m4563a()) {
+                    for (CommandID commandID : observerCommandID.getCommandIDArray()) {
                         if (EnvironmentUtils.AppConfig.getTestMode() && commandID.getCommandType() != CommandType.FROM_MODULE) {
                             throw new IllegalArgumentException("ObserverCommandID must contain command with CommandType = FROM_MODULE");
                         }
@@ -170,8 +170,8 @@ public final class ModuleManager {
             this.moduleIdModuleMaps.put(moduleID, module);
             if (module.timeOutInMills() != Long.MIN_VALUE) {
                 this.moduleIdTimeMaps.put(moduleID, Long.valueOf(System.currentTimeMillis()));
-                if (!this.f6096d.hasMessages(1)) {
-                    this.f6096d.sendEmptyMessageDelayed(1, 15000L);
+                if (!this.handler.hasMessages(1)) {
+                    this.handler.sendEmptyMessageDelayed(1, 15000L);
                 }
             }
         }
@@ -221,7 +221,7 @@ public final class ModuleManager {
     /* renamed from: c */
     public void unInitModule() {
         DebugUtils.assertDebug();
-        this.f6096d.removeMessages(1);
+        this.handler.removeMessages(1);
         LogUtils.debug("ModuleManager", "unInitModule search lookLyricPic");
         for (BaseModule baseModule : this.moduleIdModuleMaps.values()) {
             baseModule.onDestroy();

@@ -12,18 +12,18 @@ public class NoneAuthHandler extends AuthHandler {
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: a */
-    public String mo2066a() {
+    public String buildText3() {
         return null;
     }
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: c */
-    public void mo2059c(AuthCallback authCallback) {
-        m2070a(authCallback, "ssoAuth() not support");
+    public void showToastMessage(AuthCallback authCallback) {
+        handleAuthCallback(authCallback, "ssoAuth() not support");
     }
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: a */
-    public void mo2065a(int i, int i2, Intent intent) {
+    public void updateContent(int i, int i2, Intent intent) {
     }
 }

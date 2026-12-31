@@ -20,15 +20,15 @@ public class HeadsetControlActivity extends SlidingClosableActivity {
     private static final int ID_EXTRACT_TO_STOP = 1;
     private static final int ID_HEADSET_CONTROL_ENABLE = 3;
     private static final int ID_INSERT_TO_PLAY = 2;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.HeadsetControlActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.HeadsetControlActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
             boolean z = false;
             if (actionItem instanceof Checkable) {
                 z = ((Checkable) actionItem).isChecked();
             }
-            switch (actionItem.m7005e()) {
+            switch (actionItem.getStateValue()) {
                 case 1:
                     Preferences.setHeadsetUnplugAutoStopEnabled(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_HEADSET_PAUSE, z);
@@ -57,10 +57,10 @@ public class HeadsetControlActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setPage(SPage.PAGE_HEADSET_CONTROL);
         setContentView(R.layout.activity_setting_main);
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         LinearLayout linearLayout = (LinearLayout) findViewById(R.id.setting_card_container);
-        linearLayout.addView(buildPlugHeadsetCard().m6992e());
-        linearLayout.addView(buildHeadSetControlCard().m6992e());
+        linearLayout.addView(buildPlugHeadsetCard().getViewValue());
+        linearLayout.addView(buildHeadSetControlCard().getViewValue());
         linearLayout.addView(buildHeadSetControlDescription());
     }
 

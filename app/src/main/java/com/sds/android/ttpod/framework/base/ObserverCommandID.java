@@ -12,5 +12,5 @@ import java.lang.annotation.Target;
 /* loaded from: classes.dex */
 public @interface ObserverCommandID {
     /* renamed from: a */
-    CommandID[] m4563a();
+    CommandID[] getCommandIDArray();
 }

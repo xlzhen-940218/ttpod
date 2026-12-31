@@ -20,7 +20,7 @@ public class GlobalAPI {
             /* renamed from: a */
             public String preprocess(String str) {
                 if (str != null && str.startsWith("538ab")) {
-                    return SecurityUtils.RC4.decrypt(str);
+                    return SecurityUtils.ItemHolder.decrypt(str);
                 }
                 return str;
             }

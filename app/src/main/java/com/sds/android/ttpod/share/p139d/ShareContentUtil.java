@@ -19,63 +19,63 @@ import java.util.List;
 public class ShareContentUtil {
 
     /* renamed from: a */
-    private static boolean f7451a;
+    private static boolean isEnabled;
 
     static {
-        f7451a = false;
+        isEnabled = false;
         try {
-            f7451a = new Date().before(new SimpleDateFormat("yyyy-MM-dd").parse("2014-10-15"));
+            isEnabled = new Date().before(new SimpleDateFormat("yyyy-MM-dd").parse("2014-10-15"));
         } catch (ParseException e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: a */
-    public static String m1936a(ShareInfo shareInfo) {
+    public static String buildText5(ShareInfo shareInfo) {
         String str = "";
-        if (m1934a(shareInfo.m1954g())) {
-            str = shareInfo.m1954g() + " - ";
+        if (checkCondition(shareInfo.getText5())) {
+            str = shareInfo.getText5() + " - ";
         }
-        if (!TextUtils.isEmpty(shareInfo.m1956f())) {
-            return str + shareInfo.m1956f();
+        if (!TextUtils.isEmpty(shareInfo.getText4())) {
+            return str + shareInfo.getText4();
         }
         return str;
     }
 
     /* renamed from: b */
-    public static String m1932b(ShareInfo shareInfo) {
-        if (shareInfo.m1952h().longValue() > 0) {
-            return "http://www.dongting.com/?song_id=" + shareInfo.m1952h();
+    public static String buildText2(ShareInfo shareInfo) {
+        if (shareInfo.getFieldVal().longValue() > 0) {
+            return "http://www.dongting.com/?song_id=" + shareInfo.getFieldVal();
         }
-        return "http://www.dongting.com/#a=searchlist&q=" + URLEncoder.encode(shareInfo.m1956f());
+        return "http://www.dongting.com/#a=searchlist&q=" + URLEncoder.encode(shareInfo.getText4());
     }
 
     /* renamed from: a */
-    public static String m1938a(long j) {
+    public static String buildText7(long j) {
         return "http://pic.ttpod.cn/singerpic" + "/" + (j / 255) + "/" + (j / 7) + "/" + j + "_320.jpg";
     }
 
     /* renamed from: a */
-    public static String m1935a(ShareInfo shareInfo, ShareType shareType) {
-        String m1936a = m1936a(shareInfo);
-        if (shareInfo.m1948j()) {
-            return shareInfo.m1956f() + BaseApplication.getApplication().getString(R.string.share_audition) + shareInfo.m1946l();
+    public static String buildText4(ShareInfo shareInfo, ShareType shareType) {
+        String buildText5 = buildText5(shareInfo);
+        if (shareInfo.isEnabledState()) {
+            return shareInfo.getText4() + BaseApplication.getApplication().getString(R.string.share_audition) + shareInfo.getText7();
         }
-        return BaseApplication.getApplication().getString(R.string.share_info_prefix) + m1936a + BaseApplication.getApplication().getString(R.string.share_info_end) + m1931b(shareInfo, shareType);
+        return BaseApplication.getApplication().getString(R.string.share_info_prefix) + buildText5 + BaseApplication.getApplication().getString(R.string.share_info_end) + buildText(shareInfo, shareType);
     }
 
     /* renamed from: b */
-    public static String m1931b(ShareInfo shareInfo, ShareType shareType) {
+    public static String buildText(ShareInfo shareInfo, ShareType shareType) {
         StringBuffer stringBuffer = new StringBuffer();
-        String m1932b = m1932b(shareInfo);
-        if (shareType == ShareType.SINA_WEIBO && shareInfo.m1952h().longValue() <= 0) {
-            m1932b = URLEncoder.encode(m1932b);
+        String buildText2 = buildText2(shareInfo);
+        if (shareType == ShareType.SINA_WEIBO && shareInfo.getFieldVal().longValue() <= 0) {
+            buildText2 = URLEncoder.encode(buildText2);
         }
-        if (!StringUtils.isEmpty(m1932b)) {
-            stringBuffer.append(BaseApplication.getApplication().getString(R.string.share_audition) + m1932b);
+        if (!StringUtils.isEmpty(buildText2)) {
+            stringBuffer.append(BaseApplication.getApplication().getString(R.string.share_audition) + buildText2);
         }
         if (shareType == ShareType.SINA_WEIBO) {
-            if (f7451a) {
+            if (isEnabled) {
                 stringBuffer.append(BaseApplication.getApplication().getString(R.string.share_china_voice_message));
             } else {
                 stringBuffer.append(BaseApplication.getApplication().getString(R.string.share_download_message));
@@ -85,22 +85,22 @@ public class ShareContentUtil {
     }
 
     /* renamed from: a */
-    public static String m1933a(String str, String str2, ShareInfo shareInfo, ShareType shareType) {
+    public static String buildText3(String str, String str2, ShareInfo shareInfo, ShareType shareType) {
         StringBuilder sb = new StringBuilder();
         if (!StringUtils.isEmpty(str)) {
             sb.append(str);
             sb.append(" //");
         }
-        sb.append(m1935a(shareInfo, shareType));
+        sb.append(buildText4(shareInfo, shareType));
         sb.append(" ");
-        if (!f7451a) {
+        if (!isEnabled) {
             sb.append(str2);
         }
         return sb.toString();
     }
 
     /* renamed from: a */
-    public static String m1937a(OnlineMediaItem onlineMediaItem) {
+    public static String buildText6(OnlineMediaItem onlineMediaItem) {
         List<OnlineMediaItem.Url> downloadUrls;
         if (onlineMediaItem == null || (downloadUrls = onlineMediaItem.getDownloadUrls()) == null || downloadUrls.size() <= 0) {
             return "";
@@ -109,7 +109,7 @@ public class ShareContentUtil {
     }
 
     /* renamed from: a */
-    public static boolean m1934a(String str) {
+    public static boolean checkCondition(String str) {
         return (TextUtils.isEmpty(str) || "<unknown>".equalsIgnoreCase(str) || "<unknown>".equalsIgnoreCase(str)) ? false : true;
     }
 }

@@ -10,15 +10,15 @@ import java.util.List;
 public class EmoticonsPagerAdapter extends PagerAdapter {
 
     /* renamed from: a */
-    private List<View> f4126a;
+    private List<View> viewList;
 
     public EmoticonsPagerAdapter(List<View> list) {
-        this.f4126a = list;
+        this.viewList = list;
     }
 
     @Override // android.support.v4.view.PagerAdapter
     public int getCount() {
-        return this.f4126a.size();
+        return this.viewList.size();
     }
 
     @Override // android.support.v4.view.PagerAdapter
@@ -33,12 +33,12 @@ public class EmoticonsPagerAdapter extends PagerAdapter {
 
     @Override // android.support.v4.view.PagerAdapter
     public void destroyItem(View view, int i, Object obj) {
-        ((ViewPager) view).removeView(this.f4126a.get(i));
+        ((ViewPager) view).removeView(this.viewList.get(i));
     }
 
     @Override // android.support.v4.view.PagerAdapter
     public Object instantiateItem(View view, int i) {
-        ((ViewPager) view).addView(this.f4126a.get(i));
-        return this.f4126a.get(i);
+        ((ViewPager) view).addView(this.viewList.get(i));
+        return this.viewList.get(i);
     }
 }

@@ -21,44 +21,44 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 public class NetworkLoadView extends FrameLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
-    private View f7744a;
+    private View networkLoadingFrame;
 
     /* renamed from: b */
-    private View f7745b;
+    private View networkErrorFrame;
 
     /* renamed from: c */
-    private ImageView f7746c;
+    private ImageView onlineRefreshAnimation;
 
     /* renamed from: d */
-    private TextView f7747d;
+    private TextView onlineRefreshText;
 
     /* renamed from: e */
-    private TextView f7748e;
+    private TextView textviewLoadFailed;
 
     /* renamed from: f */
-    private Animation f7749f;
+    private Animation animation2;
 
     /* renamed from: g */
-    private InterfaceC2206b f7750g;
+    private ActionCallback17 actionCallback17;
 
     /* renamed from: h */
-    private EnumC2205a f7751h;
+    private StateType stateType;
 
     /* renamed from: i */
-    private int f7752i;
+    private int stateValue24;
 
     /* renamed from: j */
-    private boolean f7753j;
+    private boolean isShowing;
 
     /* renamed from: k */
-    private boolean f7754k;
+    private boolean isShowing2;
 
     /* renamed from: l */
-    private View.OnClickListener f7755l;
+    private View.OnClickListener onClickListener9;
 
     /* renamed from: com.sds.android.ttpod.widget.NetworkLoadView$a */
     /* loaded from: classes.dex */
-    public enum EnumC2205a {
+    public enum StateType {
         LOADING,
         IDLE,
         FAILED
@@ -66,91 +66,91 @@ public class NetworkLoadView extends FrameLayout implements ThemeManager.OnTheme
 
     /* renamed from: com.sds.android.ttpod.widget.NetworkLoadView$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2206b {
+    public interface ActionCallback17 {
         /* renamed from: a */
-        void mo1678a();
+        void performAction64();
     }
 
     public NetworkLoadView(Context context) {
         super(context);
-        this.f7750g = null;
-        this.f7751h = EnumC2205a.IDLE;
-        this.f7752i = 4;
-        this.f7753j = false;
-        this.f7754k = false;
-        this.f7755l = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NetworkLoadView.1
+        this.actionCallback17 = null;
+        this.stateType = StateType.IDLE;
+        this.stateValue24 = 4;
+        this.isShowing = false;
+        this.isShowing2 = false;
+        this.onClickListener9 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NetworkLoadView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                NetworkLoadView.this.setLoadState(EnumC2205a.LOADING);
+                NetworkLoadView.this.setLoadState(StateType.LOADING);
             }
         };
-        m1682a(context);
+        initLoadingViewLayout(context);
     }
 
     public NetworkLoadView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7750g = null;
-        this.f7751h = EnumC2205a.IDLE;
-        this.f7752i = 4;
-        this.f7753j = false;
-        this.f7754k = false;
-        this.f7755l = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NetworkLoadView.1
+        this.actionCallback17 = null;
+        this.stateType = StateType.IDLE;
+        this.stateValue24 = 4;
+        this.isShowing = false;
+        this.isShowing2 = false;
+        this.onClickListener9 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NetworkLoadView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                NetworkLoadView.this.setLoadState(EnumC2205a.LOADING);
+                NetworkLoadView.this.setLoadState(StateType.LOADING);
             }
         };
-        m1682a(context);
+        initLoadingViewLayout(context);
     }
 
     public NetworkLoadView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7750g = null;
-        this.f7751h = EnumC2205a.IDLE;
-        this.f7752i = 4;
-        this.f7753j = false;
-        this.f7754k = false;
-        this.f7755l = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NetworkLoadView.1
+        this.actionCallback17 = null;
+        this.stateType = StateType.IDLE;
+        this.stateValue24 = 4;
+        this.isShowing = false;
+        this.isShowing2 = false;
+        this.onClickListener9 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NetworkLoadView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                NetworkLoadView.this.setLoadState(EnumC2205a.LOADING);
+                NetworkLoadView.this.setLoadState(StateType.LOADING);
             }
         };
-        m1682a(context);
+        initLoadingViewLayout(context);
     }
 
     /* renamed from: a */
-    protected void m1682a(Context context) {
+    protected void initLoadingViewLayout(Context context) {
         LayoutInflater.from(context).inflate(R.layout.loading_view_layout, (ViewGroup) this, true);
-        this.f7744a = findViewById(R.id.network_loading_frame);
-        this.f7745b = findViewById(R.id.network_error_frame);
-        this.f7746c = (ImageView) findViewById(R.id.online_refresh_animation);
-        this.f7747d = (TextView) this.f7744a.findViewById(R.id.online_refresh_text);
-        this.f7748e = (TextView) this.f7745b.findViewById(R.id.textview_load_failed);
-        this.f7749f = AnimationUtils.loadAnimation(context, R.anim.rotate);
-        this.f7745b.setOnClickListener(this.f7755l);
+        this.networkLoadingFrame = findViewById(R.id.network_loading_frame);
+        this.networkErrorFrame = findViewById(R.id.network_error_frame);
+        this.onlineRefreshAnimation = (ImageView) findViewById(R.id.online_refresh_animation);
+        this.onlineRefreshText = (TextView) this.networkLoadingFrame.findViewById(R.id.online_refresh_text);
+        this.textviewLoadFailed = (TextView) this.networkErrorFrame.findViewById(R.id.textview_load_failed);
+        this.animation2 = AnimationUtils.loadAnimation(context, R.anim.rotate);
+        this.networkErrorFrame.setOnClickListener(this.onClickListener9);
     }
 
-    public void setOnStartLoadingListener(InterfaceC2206b interfaceC2206b) {
-        this.f7750g = interfaceC2206b;
+    public void setOnStartLoadingListener(ActionCallback17 interfaceC2206b) {
+        this.actionCallback17 = interfaceC2206b;
     }
 
-    public void setLoadState(EnumC2205a enumC2205a) {
-        this.f7751h = enumC2205a;
-        LogUtils.debug("NetworkLoadView", "NetworkLoadView.setLoadState-----> " + this.f7751h + " mOnStartLoadingListener: " + this.f7750g);
-        switch (this.f7751h) {
+    public void setLoadState(StateType enumC2205a) {
+        this.stateType = enumC2205a;
+        LogUtils.debug("NetworkLoadView", "NetworkLoadView.setLoadState-----> " + this.stateType + " mOnStartLoadingListener: " + this.actionCallback17);
+        switch (this.stateType) {
             case IDLE:
-                m1679d();
+                performAction40();
                 return;
             case LOADING:
-                m1683a();
-                if (this.f7750g != null) {
-                    this.f7750g.mo1678a();
+                performAction43();
+                if (this.actionCallback17 != null) {
+                    this.actionCallback17.performAction64();
                     return;
                 }
                 return;
             case FAILED:
-                m1680c();
+                performAction41();
                 return;
             default:
                 return;
@@ -160,72 +160,72 @@ public class NetworkLoadView extends FrameLayout implements ThemeManager.OnTheme
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
-        if (getColorStateList != null && this.f7748e != null && this.f7747d != null) {
-            this.f7748e.setTextColor(getColorStateList);
-            this.f7747d.setTextColor(getColorStateList);
+        if (getColorStateList != null && this.textviewLoadFailed != null && this.onlineRefreshText != null) {
+            this.textviewLoadFailed.setTextColor(getColorStateList);
+            this.onlineRefreshText.setTextColor(getColorStateList);
         }
         Drawable getDrawable = ThemeManager.getDrawable("BackgroundMaskColor");
         ThemeManager.setBackgroundDrawable(this, getDrawable);
-        ThemeManager.setBackgroundDrawable(this.f7744a, getDrawable);
-        ThemeManager.setBackgroundDrawable(this.f7745b, getDrawable);
+        ThemeManager.setBackgroundDrawable(this.networkLoadingFrame, getDrawable);
+        ThemeManager.setBackgroundDrawable(this.networkErrorFrame, getDrawable);
     }
 
     @Override // android.view.View
     protected void onWindowVisibilityChanged(int i) {
         super.onWindowVisibilityChanged(i);
         LogUtils.debug("NetworkLoadView", "NetworkLoadView.onWindowVisibilityChanged----->visibility " + i);
-        if (getVisibility() == View.VISIBLE && this.f7751h == EnumC2205a.LOADING) {
-            m1683a();
+        if (getVisibility() == View.VISIBLE && this.stateType == StateType.LOADING) {
+            performAction43();
         } else {
-            setLoadState(this.f7751h);
+            setLoadState(this.stateType);
         }
     }
 
     /* renamed from: a */
-    public void m1683a() {
+    public void performAction43() {
         LogUtils.debug("NetworkLoadView", "NetworkLoadView.showLoadingAnimView-----> ");
         setVisibility(View.VISIBLE);
-        this.f7744a.setVisibility(View.VISIBLE);
-        this.f7745b.setVisibility(View.INVISIBLE);
-        m1681b();
+        this.networkLoadingFrame.setVisibility(View.VISIBLE);
+        this.networkErrorFrame.setVisibility(View.INVISIBLE);
+        performAction42();
     }
 
     /* renamed from: b */
-    private void m1681b() {
-        if ((!this.f7753j || this.f7754k) && this.f7744a.getVisibility() == View.VISIBLE && this.f7751h == EnumC2205a.LOADING) {
-            this.f7746c.clearAnimation();
-            this.f7746c.startAnimation(this.f7749f);
+    private void performAction42() {
+        if ((!this.isShowing || this.isShowing2) && this.networkLoadingFrame.getVisibility() == View.VISIBLE && this.stateType == StateType.LOADING) {
+            this.onlineRefreshAnimation.clearAnimation();
+            this.onlineRefreshAnimation.startAnimation(this.animation2);
         }
     }
 
     /* renamed from: c */
-    private void m1680c() {
+    private void performAction41() {
         LogUtils.debug("NetworkLoadView", "NetworkLoadView.showLoadingFailedView-----> ");
         setVisibility(View.VISIBLE);
-        this.f7744a.setVisibility(View.INVISIBLE);
-        this.f7745b.setVisibility(View.VISIBLE);
-        this.f7746c.clearAnimation();
+        this.networkLoadingFrame.setVisibility(View.INVISIBLE);
+        this.networkErrorFrame.setVisibility(View.VISIBLE);
+        this.onlineRefreshAnimation.clearAnimation();
     }
 
     public void setStartAnimationUntilVisibleToUser(boolean z) {
-        this.f7753j = z;
+        this.isShowing = z;
     }
 
     public void setIsVisibleToUser(boolean z) {
-        this.f7754k = z;
+        this.isShowing2 = z;
         if (z) {
-            m1681b();
+            performAction42();
         }
     }
 
     public void setHideStyle(int i) {
-        this.f7752i = i;
+        this.stateValue24 = i;
     }
 
     /* renamed from: d */
-    private void m1679d() {
+    private void performAction40() {
         LogUtils.debug("NetworkLoadView", "NetworkLoadView.hideAllView-----> ");
-        setVisibility(this.f7752i);
-        this.f7746c.clearAnimation();
+        setVisibility(this.stateValue24);
+        this.onlineRefreshAnimation.clearAnimation();
     }
 }

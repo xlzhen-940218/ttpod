@@ -11,73 +11,73 @@ import java.util.Arrays;
 public class KeyframeSet {
 
     /* renamed from: a */
-    int f4640a;
+    int stateValue4;
 
     /* renamed from: b */
-    Keyframe f4641b;
+    Keyframe keyframe;
 
     /* renamed from: c */
-    Keyframe f4642c;
+    Keyframe keyframe2;
 
     /* renamed from: d */
-    Interpolator f4643d;
+    Interpolator interpolator;
 
     /* renamed from: e */
-    ArrayList<Keyframe> f4644e = new ArrayList<>();
+    ArrayList<Keyframe> keyframeList = new ArrayList<>();
 
     /* renamed from: f */
-    TypeEvaluator f4645f;
+    TypeEvaluator typeEvaluator;
 
     public KeyframeSet(Keyframe... keyframeArr) {
-        this.f4640a = keyframeArr.length;
-        this.f4644e.addAll(Arrays.asList(keyframeArr));
-        this.f4641b = this.f4644e.get(0);
-        this.f4642c = this.f4644e.get(this.f4640a - 1);
-        this.f4643d = this.f4642c.m6074d();
+        this.stateValue4 = keyframeArr.length;
+        this.keyframeList.addAll(Arrays.asList(keyframeArr));
+        this.keyframe = this.keyframeList.get(0);
+        this.keyframe2 = this.keyframeList.get(this.stateValue4 - 1);
+        this.interpolator = this.keyframe2.getInterpolatorValue();
     }
 
     /* renamed from: a */
-    public static KeyframeSet m6063a(int... iArr) {
+    public static KeyframeSet getKeyframeSet(int... iArr) {
         int length = iArr.length;
-        Keyframe.C1285b[] c1285bArr = new Keyframe.C1285b[Math.max(length, 2)];
+        Keyframe.CustomKeyframe2[] c1285bArr = new Keyframe.CustomKeyframe2[Math.max(length, 2)];
         if (length == 1) {
-            c1285bArr[0] = (Keyframe.C1285b) Keyframe.m6080a(0.0f);
-            c1285bArr[1] = (Keyframe.C1285b) Keyframe.m6078a(1.0f, iArr[0]);
+            c1285bArr[0] = (Keyframe.CustomKeyframe2) Keyframe.getKeyframe4(0.0f);
+            c1285bArr[1] = (Keyframe.CustomKeyframe2) Keyframe.getKeyframe2(1.0f, iArr[0]);
         } else {
-            c1285bArr[0] = (Keyframe.C1285b) Keyframe.m6078a(0.0f, iArr[0]);
+            c1285bArr[0] = (Keyframe.CustomKeyframe2) Keyframe.getKeyframe2(0.0f, iArr[0]);
             for (int i = 1; i < length; i++) {
-                c1285bArr[i] = (Keyframe.C1285b) Keyframe.m6078a(i / (length - 1), iArr[i]);
+                c1285bArr[i] = (Keyframe.CustomKeyframe2) Keyframe.getKeyframe2(i / (length - 1), iArr[i]);
             }
         }
         return new IntKeyframeSet(c1285bArr);
     }
 
     /* renamed from: a */
-    public static KeyframeSet m6064a(float... fArr) {
+    public static KeyframeSet getKeyframeSet2(float... fArr) {
         int length = fArr.length;
-        Keyframe.C1284a[] c1284aArr = new Keyframe.C1284a[Math.max(length, 2)];
+        Keyframe.CustomKeyframe[] c1284aArr = new Keyframe.CustomKeyframe[Math.max(length, 2)];
         if (length == 1) {
-            c1284aArr[0] = (Keyframe.C1284a) Keyframe.m6076b(0.0f);
-            c1284aArr[1] = (Keyframe.C1284a) Keyframe.m6079a(1.0f, fArr[0]);
+            c1284aArr[0] = (Keyframe.CustomKeyframe) Keyframe.getKeyframe(0.0f);
+            c1284aArr[1] = (Keyframe.CustomKeyframe) Keyframe.getKeyframe3(1.0f, fArr[0]);
         } else {
-            c1284aArr[0] = (Keyframe.C1284a) Keyframe.m6079a(0.0f, fArr[0]);
+            c1284aArr[0] = (Keyframe.CustomKeyframe) Keyframe.getKeyframe3(0.0f, fArr[0]);
             for (int i = 1; i < length; i++) {
-                c1284aArr[i] = (Keyframe.C1284a) Keyframe.m6079a(i / (length - 1), fArr[i]);
+                c1284aArr[i] = (Keyframe.CustomKeyframe) Keyframe.getKeyframe3(i / (length - 1), fArr[i]);
             }
         }
         return new FloatKeyframeSet(c1284aArr);
     }
 
     /* renamed from: a */
-    public void m6065a(TypeEvaluator typeEvaluator) {
-        this.f4645f = typeEvaluator;
+    public void setTypeEvaluator(TypeEvaluator typeEvaluator) {
+        this.typeEvaluator = typeEvaluator;
     }
 
     @Override // 
     /* renamed from: b */
     public KeyframeSet clone() {
-        ArrayList<Keyframe> arrayList = this.f4644e;
-        int size = this.f4644e.size();
+        ArrayList<Keyframe> arrayList = this.keyframeList;
+        int size = this.keyframeList.size();
         Keyframe[] keyframeArr = new Keyframe[size];
         for (int i = 0; i < size; i++) {
             keyframeArr[i] = arrayList.get(i).clone();
@@ -86,54 +86,54 @@ public class KeyframeSet {
     }
 
     /* renamed from: a */
-    public Object mo6066a(float f) {
-        if (this.f4640a == 2) {
-            if (this.f4643d != null) {
-                f = this.f4643d.getInterpolation(f);
+    public Object resolveResult(float f) {
+        if (this.stateValue4 == 2) {
+            if (this.interpolator != null) {
+                f = this.interpolator.getInterpolation(f);
             }
-            return this.f4645f.mo6005a(f, this.f4641b.mo6070b(), this.f4642c.mo6070b());
+            return this.typeEvaluator.getFloat(f, this.keyframe.resolveResult(), this.keyframe2.resolveResult());
         } else if (f <= 0.0f) {
-            Keyframe keyframe = this.f4644e.get(1);
-            Interpolator m6074d = keyframe.m6074d();
-            if (m6074d != null) {
-                f = m6074d.getInterpolation(f);
+            Keyframe keyframe = this.keyframeList.get(1);
+            Interpolator getInterpolatorValue = keyframe.getInterpolatorValue();
+            if (getInterpolatorValue != null) {
+                f = getInterpolatorValue.getInterpolation(f);
             }
-            float m6075c = this.f4641b.m6075c();
-            return this.f4645f.mo6005a((f - m6075c) / (keyframe.m6075c() - m6075c), this.f4641b.mo6070b(), keyframe.mo6070b());
+            float getRatio = this.keyframe.getRatio();
+            return this.typeEvaluator.getFloat((f - getRatio) / (keyframe.getRatio() - getRatio), this.keyframe.resolveResult(), keyframe.resolveResult());
         } else if (f >= 1.0f) {
-            Keyframe keyframe2 = this.f4644e.get(this.f4640a - 2);
-            Interpolator m6074d2 = this.f4642c.m6074d();
+            Keyframe keyframe2 = this.keyframeList.get(this.stateValue4 - 2);
+            Interpolator m6074d2 = this.keyframe2.getInterpolatorValue();
             if (m6074d2 != null) {
                 f = m6074d2.getInterpolation(f);
             }
-            float m6075c2 = keyframe2.m6075c();
-            return this.f4645f.mo6005a((f - m6075c2) / (this.f4642c.m6075c() - m6075c2), keyframe2.mo6070b(), this.f4642c.mo6070b());
+            float m6075c2 = keyframe2.getRatio();
+            return this.typeEvaluator.getFloat((f - m6075c2) / (this.keyframe2.getRatio() - m6075c2), keyframe2.resolveResult(), this.keyframe2.resolveResult());
         } else {
-            Keyframe keyframe3 = this.f4641b;
+            Keyframe keyframe3 = this.keyframe;
             int i = 1;
-            while (i < this.f4640a) {
-                Keyframe keyframe4 = this.f4644e.get(i);
-                if (f >= keyframe4.m6075c()) {
+            while (i < this.stateValue4) {
+                Keyframe keyframe4 = this.keyframeList.get(i);
+                if (f >= keyframe4.getRatio()) {
                     i++;
                     keyframe3 = keyframe4;
                 } else {
-                    Interpolator m6074d3 = keyframe4.m6074d();
+                    Interpolator m6074d3 = keyframe4.getInterpolatorValue();
                     if (m6074d3 != null) {
                         f = m6074d3.getInterpolation(f);
                     }
-                    float m6075c3 = keyframe3.m6075c();
-                    return this.f4645f.mo6005a((f - m6075c3) / (keyframe4.m6075c() - m6075c3), keyframe3.mo6070b(), keyframe4.mo6070b());
+                    float m6075c3 = keyframe3.getRatio();
+                    return this.typeEvaluator.getFloat((f - m6075c3) / (keyframe4.getRatio() - m6075c3), keyframe3.resolveResult(), keyframe4.resolveResult());
                 }
             }
-            return this.f4642c.mo6070b();
+            return this.keyframe2.resolveResult();
         }
     }
 
     public String toString() {
         String str = " ";
         int i = 0;
-        while (i < this.f4640a) {
-            String str2 = str + this.f4644e.get(i).mo6070b() + "  ";
+        while (i < this.stateValue4) {
+            String str2 = str + this.keyframeList.get(i).resolveResult() + "  ";
             i++;
             str = str2;
         }

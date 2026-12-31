@@ -40,13 +40,13 @@ public class ShareSelectActivity extends BaseActivity {
             return;
         }
         if (this.mShareSelectDialog != null) {
-            this.mShareSelectDialog.m2032a(mShareAction);
+            this.mShareSelectDialog.setIShareAction(mShareAction);
         }
         this.mShareSelectDialog.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.sds.android.ttpod.activities.share.ShareSelectActivity.1
             @Override // android.content.DialogInterface.OnDismissListener
             public void onDismiss(DialogInterface dialogInterface) {
-                if (ShareSelectActivity.this.mShareSelectDialog != null && ShareSelectActivity.this.mShareSelectDialog.m2006g() == ShareType.SINA_WEIBO && !Preferences.isFollowedTtpodSinaWeibo()) {
-                    ShareSelectActivity.this.showFollowTTPodOfficialSinaWeiboDialog((SinaWeiboApi) ShareSelectActivity.this.mShareSelectDialog.m2004h());
+                if (ShareSelectActivity.this.mShareSelectDialog != null && ShareSelectActivity.this.mShareSelectDialog.getShareType2() == ShareType.SINA_WEIBO && !Preferences.isFollowedTtpodSinaWeibo()) {
+                    ShareSelectActivity.this.showFollowTTPodOfficialSinaWeiboDialog((SinaWeiboApi) ShareSelectActivity.this.mShareSelectDialog.getBaseApi2());
                     Preferences.setFollowedTtpodSinaWeibo(true);
                     return;
                 }
@@ -70,7 +70,7 @@ public class ShareSelectActivity extends BaseActivity {
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MessageDialog messageDialog2) {
-                sinaWeiboApi.m2082f();
+                sinaWeiboApi.performAction();
             }
         }, (int) R.string.cancel, (BaseDialog.OnClickListener<MessageDialog>) null);
         messageDialog.setTitle(R.string.share_follow_official_weibo_title);
@@ -88,7 +88,7 @@ public class ShareSelectActivity extends BaseActivity {
     public void onActivityResult(int i, int i2, Intent intent) {
         super.onActivityResult(i, i2, intent);
         if (this.mShareSelectDialog != null) {
-            this.mShareSelectDialog.m2036a(i, i2, intent);
+            this.mShareSelectDialog.updateContent8(i, i2, intent);
         }
     }
 }

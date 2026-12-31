@@ -89,7 +89,7 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
     public void onDestroyView() {
         super.onDestroyView();
         if (this.mPagerAdapter != null) {
-            this.mPagerAdapter.m7428a();
+            this.mPagerAdapter.performAction();
         }
         this.mTabHost.setOnPageChangeListener(null);
     }
@@ -99,11 +99,11 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.fragment_downloadmanager, viewGroup, false);
         this.mTopView = inflate;
-        getActionBarController().m7189b(R.string.mine_my_download);
-        getActionBarController().m7175e(R.string.delete_all_download).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.2
+        getActionBarController().updateContent18(R.string.mine_my_download);
+        getActionBarController().getViewHolder(R.string.delete_all_download).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 if (DownloadManagerFragment.this.mCurrentItem == 0) {
                     Fragment item = DownloadManagerFragment.this.mPagerAdapter.getItem(DownloadManagerFragment.this.mCurrentItem);
                     if (!(item instanceof LocalMVCompletedFragment)) {
@@ -130,13 +130,13 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void deleteDownloadedAudio() {
-        PopupsUtils.m6746a(getActivity(), (int) R.string.download_remove_file_message, BaseApplication.getApplication().getString(R.string.delete_all_download), BaseApplication.getApplication().getString(R.string.download_remove_all_confirm_hint), new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.3
+        PopupsUtils.getOptionalDialog(getActivity(), (int) R.string.download_remove_file_message, BaseApplication.getApplication().getString(R.string.delete_all_download), BaseApplication.getApplication().getString(R.string.download_remove_all_confirm_hint), new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.3
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(OptionalDialog optionalDialog) {
                 //SUserUtils.m4956a(SAction.ACTION_MY_DOWNLOAD_DELETE_ALL_SURE, SPage.PAGE_NONE);
                 //LocalStatistic.m5152aB();
-                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_ALL_FINISHED_DOWNLOAD_TASK, DownloadManagerFragment.this.mDownloadType, Boolean.valueOf(optionalDialog.m6808b())));
+                CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_ALL_FINISHED_DOWNLOAD_TASK, DownloadManagerFragment.this.mDownloadType, Boolean.valueOf(optionalDialog.checkCondition())));
             }
         }, (BaseDialog.OnClickListener<OptionalDialog>) null);
     }
@@ -181,10 +181,10 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
         NotificationUtils.cancel(15121740);
     }
 
-    private List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {
+    private List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.download_completed, 0, getCompletedDownloadFragment()));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.download_running, 0, getUncompletedDownloadFragment()));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.download_completed, 0, getCompletedDownloadFragment()));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.download_running, 0, getUncompletedDownloadFragment()));
         return arrayList;
     }
 
@@ -200,10 +200,10 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
         bundle.putInt(DOWNLOAD_TYPE, this.mDownloadType.intValue());
         DownloadTaskListFragment downloadTaskListFragment = (DownloadTaskListFragment) Fragment.instantiate(getActivity(), CompletedDownloadFragment.class.getName(), bundle);
         downloadTaskListFragment.setPage(SPage.PAGE_MY_DOWNLOAD_DOWNLOADED);
-        downloadTaskListFragment.setOnTaskCountChangeListener(new DownloadTaskListFragment.InterfaceC1436b() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.4
+        downloadTaskListFragment.setOnTaskCountChangeListener(new DownloadTaskListFragment.ActionCallback35() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.4
             @Override // com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.InterfaceC1436b
             /* renamed from: a */
-            public void mo5633a(int i) {
+            public void updateContent68(int i) {
                 DownloadManagerFragment.this.updateTabTitleAt(0, i == 0 ? DownloadManagerFragment.this.getString(R.string.download_completed) : DownloadManagerFragment.this.getString(R.string.download_completed_with_count, Integer.valueOf(i)));
             }
         });
@@ -215,10 +215,10 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
         bundle.putInt(DOWNLOAD_TYPE, this.mDownloadType.intValue());
         DownloadTaskListFragment downloadTaskListFragment = (DownloadTaskListFragment) Fragment.instantiate(getActivity(), UncompletedDownloadFragment.class.getName(), bundle);
         downloadTaskListFragment.setPage(SPage.PAGE_MY_DOWNLOAD_DOWNLOADING);
-        downloadTaskListFragment.setOnTaskCountChangeListener(new DownloadTaskListFragment.InterfaceC1436b() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.5
+        downloadTaskListFragment.setOnTaskCountChangeListener(new DownloadTaskListFragment.ActionCallback35() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadManagerFragment.5
             @Override // com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.InterfaceC1436b
             /* renamed from: a */
-            public void mo5633a(int i) {
+            public void updateContent68(int i) {
                 if (DownloadManagerFragment.this.getActivity() != null) {
                     DownloadManagerFragment.this.updateTabTitleAt(1, i == 0 ? DownloadManagerFragment.this.getString(R.string.download_running) : DownloadManagerFragment.this.getString(R.string.download_running_with_count, Integer.valueOf(i)));
                 }
@@ -229,7 +229,7 @@ public class DownloadManagerFragment extends SlidingClosableFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void updateTabTitleAt(int i, CharSequence charSequence) {
-        this.mTabHost.m1475a(i, charSequence);
+        this.mTabHost.updateContent9(i, charSequence);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

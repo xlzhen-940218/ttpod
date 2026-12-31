@@ -66,7 +66,7 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
         this.mActiveChannelId = -1;
         this.mActiveChannelTitle = "";
         this.mCurrentChannelState = 1;
-        setAdapter(new C1550a());
+        setAdapter(new ListItemAdapter21());
         this.mTitle = str;
     }
 
@@ -79,7 +79,7 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
             this.mRadioCategoryChannel = (RadioCategoryChannel) arguments.getSerializable("data");
         }
         this.mActiveChannelTitle = Preferences.getOnlineMediaListGroupName();
-        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.m6909b(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
+        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.checkCondition(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
             this.mCurrentChannelState = 2;
         }
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
@@ -143,12 +143,12 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.DoubleItemGridSectionListFragment
-    protected ArrayList<FindSongGridSectionListAdapter.C0963a<RadioCategoryChannel>> convertDataList(ArrayList arrayList) {
+    protected ArrayList<FindSongGridSectionListAdapter.ItemHolder<RadioCategoryChannel>> convertDataList(ArrayList arrayList) {
         int size = arrayList.size();
-        ArrayList<FindSongGridSectionListAdapter.C0963a<RadioCategoryChannel>> arrayList2 = new ArrayList<>(size);
+        ArrayList<FindSongGridSectionListAdapter.ItemHolder<RadioCategoryChannel>> arrayList2 = new ArrayList<>(size);
         for (int i = 0; i < size; i++) {
             RadioCategory radioCategory = (RadioCategory) arrayList.get(i);
-            arrayList2.add(new FindSongGridSectionListAdapter.C0963a<>(radioCategory.getRadioCategoryName(), 0, 0L, radioCategory.getRadioCategoryChannels()));
+            arrayList2.add(new FindSongGridSectionListAdapter.ItemHolder<>(radioCategory.getRadioCategoryName(), 0, 0L, radioCategory.getRadioCategoryChannels()));
         }
         return arrayList2;
     }
@@ -161,7 +161,7 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
     public void updateRadioChannelMusicList(ArrayList<MediaItem> arrayList) {
         if (isViewAccessAble()) {
             if (arrayList == null || arrayList.size() == 0) {
-                PopupsUtils.m6760a((int) R.string.network_unavailable);
+                PopupsUtils.updateContent((int) R.string.network_unavailable);
                 return;
             }
             LogUtils.debug(TAG, "RadioCategoryFragment.updateRadioChannelMusicList---musicList.size: " + arrayList.size() + " mNetMusicListNeedSynced: " + this.mNetMusicListNeedSynced);
@@ -269,8 +269,8 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.RadioCategoryFragment$a */
     /* loaded from: classes.dex */
-    private class C1550a extends FindSongGridSectionListAdapter<RadioCategoryChannel> {
-        private C1550a() {
+    private class ListItemAdapter21 extends FindSongGridSectionListAdapter<RadioCategoryChannel> {
+        private ListItemAdapter21() {
         }
 
         @Override // com.sds.android.ttpod.adapter.FindSongGridSectionListAdapter, com.sds.android.ttpod.adapter.SectionListAdapter
@@ -284,28 +284,28 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.FindSongGridSectionListAdapter
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public String mo5603a(RadioCategoryChannel radioCategoryChannel) {
+        public String buildText5(RadioCategoryChannel radioCategoryChannel) {
             return RadioCategoryFragment.this.getString(R.string.radio_mhz, radioCategoryChannel.getCategoryChannelName());
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.FindSongGridSectionListAdapter
         /* renamed from: b  reason: avoid collision after fix types in other method */
-        public String mo5600b(RadioCategoryChannel radioCategoryChannel) {
+        public String buildText4(RadioCategoryChannel radioCategoryChannel) {
             return RadioCategoryFragment.this.getString(R.string.count_of_media, Integer.valueOf(radioCategoryChannel.getCount()));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.FindSongGridSectionListAdapter
         /* renamed from: c  reason: avoid collision after fix types in other method */
-        public void mo5598c(RadioCategoryChannel radioCategoryChannel) {
+        public void handleRadioCategoryChannel(RadioCategoryChannel radioCategoryChannel) {
             RadioCategoryFragment.this.performItemClick(radioCategoryChannel);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.FindSongGridSectionListAdapter
         /* renamed from: a */
-        public void mo5601b(GridListAdapter.GridViewHolder c0966a, RadioCategoryChannel radioCategoryChannel) {
+        public void applyThemeStyle9(GridListAdapter.GridViewHolder c0966a, RadioCategoryChannel radioCategoryChannel) {
             AnimationImageView m7596e = c0966a.getPlayIcon();
             MovementImage movementImage = (MovementImage) c0966a.getImageView();
             ImageView m7595f = c0966a.getPlayIconBack();
@@ -324,8 +324,8 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
                     movementImage.setMoveMentBitmap(RadioCategoryFragment.this.mArtistBitmap);
                     movementImage.setMoveSpeed(DisplayUtils.dp2px(1));
                     movementImage.setAlpha(RadioCategoryFragment.ALPHA);
-                    movementImage.m1216a(movementImage.getWidth(), movementImage.getHeight());
-                    movementImage.m1217a();
+                    movementImage.updateContent(movementImage.getWidth(), movementImage.getHeight());
+                    movementImage.performAction2();
                     return;
                 }
                 return;
@@ -335,13 +335,13 @@ public class RadioCategoryFragment extends DoubleItemGridSectionListFragment<Rad
             m7596e.stopAnim();
             ThemeManager.applyTheme(c0966a.getMask(), ThemeElement.TILE_BACKGROUND);
             movementImage.setMoveMentBitmap(null);
-            movementImage.m1211b();
+            movementImage.performAction();
             movementImage.setVisibility(View.INVISIBLE);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public boolean isPlayingItem(RadioCategoryChannel radioCategoryChannel) {
-        return StringUtils.equals(this.mActiveChannelTitle, OnlinePlayingGroupUtils.m6915a(radioCategoryChannel));
+        return StringUtils.equals(this.mActiveChannelTitle, OnlinePlayingGroupUtils.buildText4(radioCategoryChannel));
     }
 }

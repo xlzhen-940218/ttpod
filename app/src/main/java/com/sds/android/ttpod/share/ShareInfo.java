@@ -7,255 +7,255 @@ import java.io.Serializable;
 public class ShareInfo implements Serializable {
 
     /* renamed from: a */
-    private String f7434a;
+    private String text;
 
     /* renamed from: b */
-    private String f7435b;
+    private String text2;
 
     /* renamed from: c */
-    private String f7436c;
+    private String text3;
 
     /* renamed from: d */
-    private String f7437d;
+    private String text4;
 
     /* renamed from: e */
-    private String f7438e;
+    private String text5;
 
     /* renamed from: f */
-    private Long f7439f;
+    private Long fieldVal;
 
     /* renamed from: g */
-    private long f7440g;
+    private long timeMs;
 
     /* renamed from: h */
-    private boolean f7441h;
+    private boolean isEnabled;
 
     /* renamed from: i */
-    private String f7442i;
+    private String text6;
 
     /* renamed from: j */
-    private String f7443j;
+    private String text7;
 
     /* renamed from: k */
-    private boolean f7444k;
+    private boolean isEnabled2;
 
     /* renamed from: l */
-    private String f7445l;
+    private String text8;
 
     /* renamed from: m */
-    private boolean f7446m;
+    private boolean isEnabled3;
 
     /* renamed from: n */
-    private String f7447n;
+    private String text9;
 
     /* renamed from: o */
-    private String f7448o;
+    private String text10;
 
     /* renamed from: p */
-    private long f7449p;
+    private long timeMs2;
 
     /* renamed from: q */
-    private long f7450q;
+    private long timeMs3;
 
     public ShareInfo() {
-        this.f7434a = "";
-        this.f7435b = "";
-        this.f7436c = "";
-        this.f7437d = "";
-        this.f7438e = "";
-        this.f7439f = 0L;
-        this.f7440g = 0L;
-        this.f7442i = "";
-        this.f7443j = "";
-        this.f7445l = "";
-        this.f7447n = "";
-        this.f7448o = "";
+        this.text = "";
+        this.text2 = "";
+        this.text3 = "";
+        this.text4 = "";
+        this.text5 = "";
+        this.fieldVal = 0L;
+        this.timeMs = 0L;
+        this.text6 = "";
+        this.text7 = "";
+        this.text8 = "";
+        this.text9 = "";
+        this.text10 = "";
     }
 
     public ShareInfo(String str, String str2, Long l) {
-        this.f7434a = "";
-        this.f7435b = "";
-        this.f7436c = "";
-        this.f7437d = "";
-        this.f7438e = "";
-        this.f7439f = 0L;
-        this.f7440g = 0L;
-        this.f7442i = "";
-        this.f7443j = "";
-        this.f7445l = "";
-        this.f7447n = "";
-        this.f7448o = "";
-        this.f7437d = str;
-        this.f7438e = str2;
-        this.f7444k = true;
-        m1971a(l);
+        this.text = "";
+        this.text2 = "";
+        this.text3 = "";
+        this.text4 = "";
+        this.text5 = "";
+        this.fieldVal = 0L;
+        this.timeMs = 0L;
+        this.text6 = "";
+        this.text7 = "";
+        this.text8 = "";
+        this.text9 = "";
+        this.text10 = "";
+        this.text4 = str;
+        this.text5 = str2;
+        this.isEnabled2 = true;
+        handleLong(l);
     }
 
     /* renamed from: a */
-    public String m1973a() {
-        return this.f7445l;
+    public String getText8() {
+        return this.text8;
     }
 
     /* renamed from: a */
-    public void m1970a(String str) {
-        this.f7445l = str;
+    public void setText8(String str) {
+        this.text8 = str;
     }
 
     /* renamed from: b */
-    public boolean m1968b() {
-        return this.f7444k;
+    public boolean isEnabled2() {
+        return this.isEnabled2;
     }
 
     /* renamed from: a */
-    public void m1969a(boolean z) {
-        this.f7444k = z;
+    public void setIsEnabled2(boolean z) {
+        this.isEnabled2 = z;
     }
 
     /* renamed from: c */
-    public String m1964c() {
-        return this.f7435b;
+    public String getText2() {
+        return this.text2;
     }
 
     /* renamed from: b */
-    public void m1966b(String str) {
-        this.f7435b = str;
+    public void setText2(String str) {
+        this.text2 = str;
     }
 
     /* renamed from: d */
-    public String m1960d() {
-        return this.f7434a == null ? "" : this.f7434a;
+    public String buildText() {
+        return this.text == null ? "" : this.text;
     }
 
     /* renamed from: c */
-    public void m1962c(String str) {
-        this.f7434a = str;
+    public void setTextValue(String str) {
+        this.text = str;
     }
 
     /* renamed from: e */
-    public String m1958e() {
-        return this.f7436c;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: d */
-    public void m1959d(String str) {
-        this.f7436c = str;
+    public void setText3(String str) {
+        this.text3 = str;
     }
 
     /* renamed from: f */
-    public String m1956f() {
-        return this.f7437d;
+    public String getText4() {
+        return this.text4;
     }
 
     /* renamed from: e */
-    public void m1957e(String str) {
-        this.f7437d = str;
+    public void setText4(String str) {
+        this.text4 = str;
     }
 
     /* renamed from: g */
-    public String m1954g() {
-        return this.f7438e;
+    public String getText5() {
+        return this.text5;
     }
 
     /* renamed from: h */
-    public Long m1952h() {
-        return this.f7439f;
+    public Long getFieldVal() {
+        return this.fieldVal;
     }
 
     /* renamed from: a */
-    public void m1971a(Long l) {
+    public void handleLong(Long l) {
         if (l == null) {
-            this.f7439f = 0L;
+            this.fieldVal = 0L;
         } else {
-            this.f7439f = l;
+            this.fieldVal = l;
         }
     }
 
     /* renamed from: i */
-    public long m1950i() {
-        return this.f7440g;
+    public long getTimeMs() {
+        return this.timeMs;
     }
 
     /* renamed from: a */
-    public void m1972a(long j) {
-        this.f7440g = j;
+    public void setTimeMs(long j) {
+        this.timeMs = j;
     }
 
     /* renamed from: j */
-    public boolean m1948j() {
-        return this.f7441h;
+    public boolean isEnabledState() {
+        return this.isEnabled;
     }
 
     /* renamed from: b */
-    public void m1965b(boolean z) {
-        this.f7441h = z;
+    public void setIsEnabled(boolean z) {
+        this.isEnabled = z;
     }
 
     /* renamed from: k */
-    public String m1947k() {
-        return this.f7442i;
+    public String getText6() {
+        return this.text6;
     }
 
     /* renamed from: f */
-    public void m1955f(String str) {
-        this.f7442i = str;
+    public void setText6(String str) {
+        this.text6 = str;
     }
 
     /* renamed from: l */
-    public String m1946l() {
-        return this.f7443j;
+    public String getText7() {
+        return this.text7;
     }
 
     /* renamed from: g */
-    public void m1953g(String str) {
-        this.f7443j = str;
+    public void setText7(String str) {
+        this.text7 = str;
     }
 
     /* renamed from: m */
-    public long m1945m() {
-        return this.f7450q;
+    public long getTimeMs3() {
+        return this.timeMs3;
     }
 
     /* renamed from: b */
-    public void m1967b(long j) {
-        this.f7450q = j;
+    public void setTimeMs3(long j) {
+        this.timeMs3 = j;
     }
 
     /* renamed from: n */
-    public long m1944n() {
-        return this.f7449p;
+    public long getTimeMs2() {
+        return this.timeMs2;
     }
 
     /* renamed from: c */
-    public void m1963c(long j) {
-        this.f7449p = j;
+    public void setTimeMs2(long j) {
+        this.timeMs2 = j;
     }
 
     /* renamed from: o */
-    public String m1943o() {
-        return this.f7447n;
+    public String getText9() {
+        return this.text9;
     }
 
     /* renamed from: h */
-    public void m1951h(String str) {
-        this.f7447n = str;
+    public void setText9(String str) {
+        this.text9 = str;
     }
 
     /* renamed from: i */
-    public void m1949i(String str) {
-        this.f7448o = str;
+    public void setText10(String str) {
+        this.text10 = str;
     }
 
     /* renamed from: p */
-    public boolean m1942p() {
-        return this.f7446m;
+    public boolean isEnabled3() {
+        return this.isEnabled3;
     }
 
     /* renamed from: c */
-    public void m1961c(boolean z) {
-        this.f7446m = z;
+    public void setIsEnabled3(boolean z) {
+        this.isEnabled3 = z;
     }
 
     public String toString() {
-        return "ShareInfo{mImageUrl='" + this.f7434a + "', mMessage='" + this.f7436c + "'}";
+        return "ShareInfo{mImageUrl='" + this.text + "', mMessage='" + this.text3 + "'}";
     }
 }

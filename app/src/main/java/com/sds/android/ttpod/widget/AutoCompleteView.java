@@ -21,102 +21,102 @@ import java.util.List;
 public class AutoCompleteView extends PopupWindow {
 
     /* renamed from: a */
-    private static final int f8063a = DisplayUtils.dp2px(240);
+    private static final int CONST_VALUE = DisplayUtils.dp2px(240);
 
     /* renamed from: b */
-    private ViewGroup f8064b;
+    private ViewGroup containerview;
 
     /* renamed from: c */
-    private Context f8065c;
+    private Context context;
 
     /* renamed from: d */
-    private InterfaceC2253a f8066d;
+    private ActionCallback3 actionCallback3;
 
     /* renamed from: e */
-    private final ViewGroup f8067e;
+    private final ViewGroup scrollContainer;
 
     /* renamed from: f */
-    private int f8068f;
+    private int stateValue;
 
     /* renamed from: g */
-    private int f8069g;
+    private int stateValue2;
 
     /* renamed from: h */
-    private int f8070h;
+    private int stateValue3;
 
     /* renamed from: i */
-    private Drawable f8071i;
+    private Drawable drawable;
 
     /* renamed from: j */
-    private int f8072j;
+    private int height;
 
     /* renamed from: k */
-    private Handler f8073k;
+    private Handler handler;
 
     /* renamed from: l */
-    private View.OnClickListener f8074l;
+    private View.OnClickListener onClickListener;
 
     /* compiled from: AutoCompleteView.java */
     /* renamed from: com.sds.android.ttpod.widget.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2253a {
+    public interface ActionCallback3 {
         /* renamed from: a */
-        void mo1426a(String str);
+        void updateContent40(String str);
     }
 
     /* renamed from: a */
-    public void m1440a(int i, int i2) {
-        this.f8068f = i;
-        this.f8069g = i2;
+    public void updateContent(int i, int i2) {
+        this.stateValue = i;
+        this.stateValue2 = i2;
     }
 
     /* renamed from: a */
-    public void m1439a(Drawable drawable) {
+    public void handleDrawable(Drawable drawable) {
         if (drawable != null) {
-            this.f8072j = drawable.getIntrinsicHeight();
+            this.height = drawable.getIntrinsicHeight();
         } else {
-            this.f8072j = 0;
+            this.height = 0;
         }
-        this.f8071i = drawable;
+        this.drawable = drawable;
     }
 
     /* renamed from: a */
-    public void m1441a(int i) {
-        this.f8072j = i;
+    public void setHeight(int i) {
+        this.height = i;
     }
 
     /* renamed from: b */
-    public void m1432b(int i) {
-        this.f8070h = i;
+    public void setStateValue3(int i) {
+        this.stateValue3 = i;
     }
 
     public AutoCompleteView(Context context) {
         super(context);
-        this.f8068f = 4;
-        this.f8069g = this.f8068f << 1;
-        this.f8070h = 10;
-        this.f8073k = new Handler() { // from class: com.sds.android.ttpod.widget.a.1
+        this.stateValue = 4;
+        this.stateValue2 = this.stateValue << 1;
+        this.stateValue3 = 10;
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.a.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 if (message.what == 1) {
-                    AutoCompleteView.this.m1431c();
+                    AutoCompleteView.this.performAction();
                 }
             }
         };
-        this.f8074l = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.a.2
+        this.onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.a.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 String obj = ((TextView) view).getText().toString();
-                if (AutoCompleteView.this.f8066d != null) {
-                    AutoCompleteView.this.f8066d.mo1426a(obj);
+                if (AutoCompleteView.this.actionCallback3 != null) {
+                    AutoCompleteView.this.actionCallback3.updateContent40(obj);
                 }
             }
         };
-        this.f8065c = context;
+        this.context = context;
         View inflate = LayoutInflater.from(context).inflate(R.layout.dialog_auto_complete, (ViewGroup) null);
         setContentView(inflate);
-        this.f8064b = (ViewGroup) inflate.findViewById(R.id.containerView);
-        this.f8067e = (ViewGroup) inflate.findViewById(R.id.scroll_container);
+        this.containerview = (ViewGroup) inflate.findViewById(R.id.containerView);
+        this.scrollContainer = (ViewGroup) inflate.findViewById(R.id.scroll_container);
         setBackgroundDrawable(new ColorDrawable(0));
         setAnimationStyle(R.style.auto_complete_popup);
         setTouchable(true);
@@ -124,71 +124,71 @@ public class AutoCompleteView extends PopupWindow {
     }
 
     /* renamed from: a */
-    public void m1435a(String str) {
-        boolean z = this.f8072j > 0 && this.f8071i != null;
+    public void setupClickListeners(String str) {
+        boolean z = this.height > 0 && this.drawable != null;
         if (z) {
-            View view = new View(this.f8065c);
-            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, this.f8072j);
-            view.setBackground(this.f8071i);
-            this.f8064b.addView(view, layoutParams);
+            View view = new View(this.context);
+            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, this.height);
+            view.setBackground(this.drawable);
+            this.containerview.addView(view, layoutParams);
         }
-        TextView textView = new TextView(this.f8065c);
+        TextView textView = new TextView(this.context);
         textView.setText(str);
         textView.setBackgroundResource(R.drawable.xml_listselector_item_default);
         textView.setTextColor(Color.parseColor("#666666"));
         textView.setTextSize(15.0f);
-        textView.setPadding(10, this.f8070h, 0, this.f8070h);
+        textView.setPadding(10, this.stateValue3, 0, this.stateValue3);
         textView.setGravity(16);
         textView.setClickable(true);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
-        textView.setOnClickListener(this.f8074l);
-        if (this.f8064b.getChildCount() > (z ? 6 : 0) + 6 && this.f8067e.getTag() == null) {
-            ViewGroup.LayoutParams layoutParams3 = this.f8067e.getLayoutParams();
-            layoutParams3.height = f8063a;
+        textView.setOnClickListener(this.onClickListener);
+        if (this.containerview.getChildCount() > (z ? 6 : 0) + 6 && this.scrollContainer.getTag() == null) {
+            ViewGroup.LayoutParams layoutParams3 = this.scrollContainer.getLayoutParams();
+            layoutParams3.height = CONST_VALUE;
             if (z) {
-                layoutParams3.height += this.f8072j * 6;
+                layoutParams3.height += this.height * 6;
             }
-            this.f8067e.setTag(Integer.valueOf(layoutParams3.height));
-            this.f8067e.setLayoutParams(layoutParams3);
+            this.scrollContainer.setTag(Integer.valueOf(layoutParams3.height));
+            this.scrollContainer.setLayoutParams(layoutParams3);
         }
-        if (this.f8064b.getTag() != null) {
-            ViewGroup.LayoutParams layoutParams4 = this.f8067e.getLayoutParams();
+        if (this.containerview.getTag() != null) {
+            ViewGroup.LayoutParams layoutParams4 = this.scrollContainer.getLayoutParams();
             layoutParams4.height = -2;
-            this.f8067e.setLayoutParams(layoutParams4);
-            this.f8067e.setTag(null);
+            this.scrollContainer.setLayoutParams(layoutParams4);
+            this.scrollContainer.setTag(null);
         }
-        this.f8064b.addView(textView, layoutParams2);
+        this.containerview.addView(textView, layoutParams2);
     }
 
     /* renamed from: a */
-    public void m1442a() {
-        if (this.f8064b.getChildCount() > 0) {
-            this.f8064b.removeAllViews();
+    public void performAction3() {
+        if (this.containerview.getChildCount() > 0) {
+            this.containerview.removeAllViews();
         }
     }
 
     /* renamed from: a */
-    public void m1434a(List<String> list, boolean z) {
+    public void handleStringList(List<String> list, boolean z) {
         if (!z) {
-            m1442a();
+            performAction3();
         }
         int size = list != null ? list.size() : 0;
         for (int i = 0; i < size; i++) {
-            m1435a(list.get(i));
+            setupClickListeners(list.get(i));
         }
     }
 
     /* renamed from: a */
-    public void m1437a(InterfaceC2253a interfaceC2253a) {
-        this.f8066d = interfaceC2253a;
+    public void setActionCallback3(ActionCallback3 interfaceC2253a) {
+        this.actionCallback3 = interfaceC2253a;
     }
 
     @Override // android.widget.PopupWindow
     public void showAsDropDown(View view) {
-        setWidth(view.getWidth() - this.f8068f);
+        setWidth(view.getWidth() - this.stateValue);
         setHeight(-2);
         try {
-            super.showAsDropDown(view, this.f8068f, -this.f8069g);
+            super.showAsDropDown(view, this.stateValue, -this.stateValue2);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -196,16 +196,16 @@ public class AutoCompleteView extends PopupWindow {
 
     @Override // android.widget.PopupWindow
     public void dismiss() {
-        this.f8073k.sendEmptyMessageDelayed(1, 200L);
+        this.handler.sendEmptyMessageDelayed(1, 200L);
     }
 
     /* renamed from: b */
-    public void m1433b() {
-        this.f8073k.removeMessages(1);
+    public void performAction2() {
+        this.handler.removeMessages(1);
     }
 
     /* renamed from: c */
-    public void m1431c() {
+    public void performAction() {
         if (isShowing()) {
             try {
                 super.dismiss();
@@ -216,9 +216,9 @@ public class AutoCompleteView extends PopupWindow {
     }
 
     /* renamed from: a */
-    public void m1438a(View view) {
-        if (this.f8064b.getChildCount() == 0) {
-            m1431c();
+    public void handleView(View view) {
+        if (this.containerview.getChildCount() == 0) {
+            performAction();
         } else if (!isShowing()) {
             showAsDropDown(view);
         }

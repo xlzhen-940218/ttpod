@@ -44,7 +44,7 @@ public class ThemeRankFragment extends ActionBarThemeListFragment {
             }
             return;
         }
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment

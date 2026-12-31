@@ -7,113 +7,113 @@ import androidx.core.internal.view.SupportMenu;
 public class Directives {
 
     /* renamed from: a */
-    private int f4154a = 0;
+    private int stateValue = 0;
 
     /* renamed from: b */
-    private int[] f4155b;
+    private int[] intArray;
 
     public Directives(int[] iArr) {
-        this.f4155b = iArr;
+        this.intArray = iArr;
     }
 
     /* renamed from: a */
-    public boolean m6584a() {
-        return this.f4154a < this.f4155b.length && this.f4155b[this.f4154a] != -1;
+    public boolean checkCondition3() {
+        return this.stateValue < this.intArray.length && this.intArray[this.stateValue] != -1;
     }
 
     /* renamed from: a */
-    public void m6583a(C1217a c1217a) {
-        c1217a.m6577a(this.f4154a);
-        this.f4154a += c1217a.m6570f();
+    public void handleC1217a2(ItemHolder c1217a) {
+        c1217a.updateContent(this.stateValue);
+        this.stateValue += c1217a.computeValue();
     }
 
     /* renamed from: b */
-    public C1217a m6580b() {
-        return new C1217a();
+    public ItemHolder getItemHolder() {
+        return new ItemHolder();
     }
 
     /* renamed from: a */
-    public void m6582a(C1217a c1217a, int i) {
-        c1217a.m6577a(i);
+    public void handleC1217a(ItemHolder c1217a, int i) {
+        c1217a.updateContent(i);
     }
 
     /* renamed from: c */
-    public void m6579c() {
-        this.f4154a = 0;
+    public void performAction() {
+        this.stateValue = 0;
     }
 
     /* compiled from: Directives.java */
     /* renamed from: com.sds.android.ttpod.component.g.a.b$a */
     /* loaded from: classes.dex */
-    public final class C1217a {
+    public final class ItemHolder {
 
         /* renamed from: b */
-        private int f4157b;
+        private int stateValue2;
 
         /* renamed from: c */
-        private int f4158c;
+        private int stateValue3;
 
         /* renamed from: d */
-        private int f4159d;
+        private int stateValue4;
 
         /* renamed from: e */
-        private int f4160e;
+        private int stateValue5;
 
-        private C1217a() {
+        private ItemHolder() {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m6577a(int i) {
+        public void updateContent(int i) {
             int i2;
-            this.f4159d = i;
+            this.stateValue4 = i;
             int i3 = i + 1;
-            this.f4157b = Directives.this.f4155b[i];
-            if (this.f4157b != 0 && this.f4157b != -1 && i3 < Directives.this.f4155b.length) {
+            this.stateValue2 = Directives.this.intArray[i];
+            if (this.stateValue2 != 0 && this.stateValue2 != -1 && i3 < Directives.this.intArray.length) {
                 i2 = i3 + 1;
-                this.f4158c = Directives.this.f4155b[i3];
+                this.stateValue3 = Directives.this.intArray[i3];
             } else {
-                this.f4158c = 0;
+                this.stateValue3 = 0;
                 i2 = i3;
             }
-            this.f4160e = i2;
+            this.stateValue5 = i2;
         }
 
         /* renamed from: a */
-        public boolean m6578a() {
-            return this.f4160e < this.f4159d + m6570f() && this.f4160e < Directives.this.f4155b.length;
+        public boolean checkCondition2() {
+            return this.stateValue5 < this.stateValue4 + computeValue() && this.stateValue5 < Directives.this.intArray.length;
         }
 
         /* renamed from: b */
-        public int m6574b() {
-            int[] iArr = Directives.this.f4155b;
-            int i = this.f4160e;
-            this.f4160e = i + 1;
+        public int computeValue2() {
+            int[] iArr = Directives.this.intArray;
+            int i = this.stateValue5;
+            this.stateValue5 = i + 1;
             return iArr[i];
         }
 
         /* renamed from: c */
-        public boolean m6573c() {
-            return (this.f4157b & SupportMenu.CATEGORY_MASK) != 0;
+        public boolean checkCondition() {
+            return (this.stateValue2 & SupportMenu.CATEGORY_MASK) != 0;
         }
 
         /* renamed from: d */
-        public int m6572d() {
-            return this.f4157b;
+        public int getStateValue2() {
+            return this.stateValue2;
         }
 
         /* renamed from: e */
-        public int m6571e() {
-            return this.f4159d;
+        public int getStateValue4() {
+            return this.stateValue4;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: f */
-        public int m6570f() {
-            if (this.f4157b == 0) {
+        public int computeValue() {
+            if (this.stateValue2 == 0) {
                 return 1;
             }
-            return this.f4158c + 2;
+            return this.stateValue3 + 2;
         }
     }
 }

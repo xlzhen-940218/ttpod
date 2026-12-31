@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class SingerDetailFragmentNew extends SingerTabFragment implements AbstractExpandableListAdapter.InterfaceC2279a {
+public class SingerDetailFragmentNew extends SingerTabFragment implements AbstractExpandableListAdapter.ActionCallback25 {
     private static final int DEFAULT_PAGE_SIZE = 10;
     private static final int DELAY_REQUEST_SINGER_IMAGE = 200;
     private static final int TAB_ALBUM = 1;
@@ -70,7 +70,7 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
         if (this.mSingerData != null) {
             setPage(this.mSingerData.getName());
         }
-        this.mSongAdapter.m7407a(new SongListAdapter.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerDetailFragmentNew.1
+        this.mSongAdapter.setOnItemClickListener(new SongListAdapter.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.singer.SingerDetailFragmentNew.1
             @Override // com.sds.android.ttpod.adapter.p075f.SongListAdapter.InterfaceC1003a
             /* renamed from: a */
             public void onItemClick(MediaItem mediaItem, View view, MediaItemMenuHolder mediaItemMenuHolder, int position) {
@@ -93,13 +93,13 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7193a((CharSequence) this.mSingerName);
+        getActionBarController().updateContent20((CharSequence) this.mSingerName);
         this.mListView.setItemExpandCollapseListener(this);
     }
 
     private void updateMediaItemView(MediaItemViewHolder mediaItemViewHolder, int i, boolean z) {
         if (z && i < this.mSongAdapter.getCount()) {
-            ((MediaItemMenuHolder) mediaItemViewHolder.getExpandable().getTag()).m6977a(this.mSongAdapter.getItem(i));
+            ((MediaItemMenuHolder) mediaItemViewHolder.getExpandable().getTag()).handleMediaItem2(this.mSongAdapter.getItem(i));
         }
         mediaItemViewHolder.getMenuView().setText(z ? R.string.icon_arrow_top : R.string.icon_arrow_down);
     }
@@ -133,7 +133,7 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
         if (isViewAccessAble()) {
             ArrayList<MediaItem> getDataList = mediaItemListResult.getDataList();
             updateStateView(0, mediaItemListResult.getCode(), getDataList, mediaItemListResult.getExtra().getAllPage());
-            if (getState(mediaItemListResult.getCode(), getDataList) == StateView.EnumC2248b.SUCCESS) {
+            if (getState(mediaItemListResult.getCode(), getDataList) == StateView.ResultStatus.SUCCESS) {
                 if (getPager(0).getCurrentPage() > 1) {
                     this.mSongAdapter.getMediaItems().addAll(getDataList);
                     LogUtils.debug(TAG, "updateMediaList SYNC_NET_TEMPORARY_GROUP " + this.mSongAdapter.getMediaItems());
@@ -155,11 +155,11 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
     public void updateSearchAlbum(AlbumItemsResult albumItemsResult) {
         if (isViewAccessAble()) {
             updateStateView(1, albumItemsResult.getCode(), albumItemsResult.getDataList(), albumItemsResult.getAllPage());
-            if (getState(albumItemsResult.getCode(), albumItemsResult.getDataList()) == StateView.EnumC2248b.SUCCESS) {
+            if (getState(albumItemsResult.getCode(), albumItemsResult.getDataList()) == StateView.ResultStatus.SUCCESS) {
                 if (getPager(1).getCurrentPage() > 1) {
-                    this.mAlbumAdapter.m7425a().addAll(albumItemsResult.getDataList());
+                    this.mAlbumAdapter.getAlbumItemList().addAll(albumItemsResult.getDataList());
                 } else {
-                    this.mAlbumAdapter.m7423a(albumItemsResult.getDataList());
+                    this.mAlbumAdapter.setAlbumItemList(albumItemsResult.getDataList());
                 }
                 if (1 == this.mTab) {
                     this.mAlbumAdapter.notifyDataSetChanged();
@@ -200,10 +200,10 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment
-    protected List<TabPagerAdapter.C1004a> onBuildTabBinders() {
+    protected List<TabPagerAdapter.ItemHolder2> onBuildTabBinders() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new TabPagerAdapter.C1004a(0L, R.string.singer_tab_songs, 0));
-        arrayList.add(new TabPagerAdapter.C1004a(1L, R.string.singer_tab_albums, 0));
+        arrayList.add(new TabPagerAdapter.ItemHolder2(0L, R.string.singer_tab_songs, 0));
+        arrayList.add(new TabPagerAdapter.ItemHolder2(1L, R.string.singer_tab_albums, 0));
         return arrayList;
     }
 
@@ -236,8 +236,8 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
 
     private void onSongItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         ListViewUtils.collapseActionViewDelayed(this.mListView);
-        this.mSongAdapter.m7408a(i, onListStatistic());
-        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6914a(this.mSingerData));
+        this.mSongAdapter.executeResume2(i, onListStatistic());
+        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.buildText3(this.mSingerData));
         MediaItem item = this.mSongAdapter.getItem(i);
         if (this.mSingerData != null && item != null) {
             //MusicLibraryStatistic.m5068a(this.mSingerData.getId(), this.mSingerData.getName());
@@ -289,7 +289,7 @@ public class SingerDetailFragmentNew extends SingerTabFragment implements Abstra
     public void showLastPageFooterText() {
         super.showLastPageFooterText();
         if (this.mTab == 1 && this.mFooterView != null) {
-            this.mFooterView.m1875a(getString(R.string.count_of_album, Integer.valueOf(this.mAlbumAdapter.getCount())));
+            this.mFooterView.updateContent(getString(R.string.count_of_album, Integer.valueOf(this.mAlbumAdapter.getCount())));
         }
     }
 }

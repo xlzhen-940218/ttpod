@@ -9,7 +9,7 @@ import android.widget.ImageView;
 public class ModifyFitCenterImageView extends android.widget.ImageView {
 
     /* renamed from: a */
-    private boolean f6826a;
+    private boolean isEnabled;
 
     public ModifyFitCenterImageView(Context context) {
         super(context);
@@ -24,14 +24,14 @@ public class ModifyFitCenterImageView extends android.widget.ImageView {
     }
 
     public void setScaleByHeight(boolean z) {
-        this.f6826a = z;
+        this.isEnabled = z;
     }
 
     @Override // android.widget.ImageView, android.view.View
     protected void onMeasure(int i, int i2) {
         Drawable drawable;
         super.onMeasure(i, i2);
-        if (this.f6826a) {
+        if (this.isEnabled) {
             Drawable drawable2 = getDrawable();
             if (drawable2 != null) {
                 int intrinsicWidth = drawable2.getIntrinsicWidth();

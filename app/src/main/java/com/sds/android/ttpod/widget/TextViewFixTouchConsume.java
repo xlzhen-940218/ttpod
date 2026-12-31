@@ -15,32 +15,32 @@ import android.widget.TextView;
 public class TextViewFixTouchConsume extends TextView {
 
     /* renamed from: a */
-    private boolean f8056a;
+    private boolean isEnabled;
 
     /* renamed from: b */
-    private boolean f8057b;
+    private boolean isEnabled2;
 
     public TextViewFixTouchConsume(Context context) {
         super(context);
-        this.f8056a = true;
+        this.isEnabled = true;
     }
 
     public TextViewFixTouchConsume(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f8056a = true;
+        this.isEnabled = true;
     }
 
     public TextViewFixTouchConsume(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8056a = true;
+        this.isEnabled = true;
     }
 
     @Override // android.widget.TextView, android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        this.f8057b = false;
+        this.isEnabled2 = false;
         boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (this.f8056a) {
-            return this.f8057b;
+        if (this.isEnabled) {
+            return this.isEnabled2;
         }
         return onTouchEvent;
     }
@@ -52,17 +52,17 @@ public class TextViewFixTouchConsume extends TextView {
 
     /* renamed from: com.sds.android.ttpod.widget.TextViewFixTouchConsume$a */
     /* loaded from: classes.dex */
-    public static class C2250a extends LinkMovementMethod {
+    public static class CustomLinkMovementMethod extends LinkMovementMethod {
 
         /* renamed from: a */
-        private static C2250a f8058a;
+        private static CustomLinkMovementMethod customLinkMovementMethod;
 
         /* renamed from: a */
-        public static C2250a m1445a() {
-            if (f8058a == null) {
-                f8058a = new C2250a();
+        public static CustomLinkMovementMethod getCustomLinkMovementMethod() {
+            if (customLinkMovementMethod == null) {
+                customLinkMovementMethod = new CustomLinkMovementMethod();
             }
-            return f8058a;
+            return customLinkMovementMethod;
         }
 
         @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
@@ -83,7 +83,7 @@ public class TextViewFixTouchConsume extends TextView {
                         Selection.setSelection(spannable, spannable.getSpanStart(objArr[0]), spannable.getSpanEnd(objArr[0]));
                     }
                     if (textView instanceof TextViewFixTouchConsume) {
-                        ((TextViewFixTouchConsume) textView).f8057b = true;
+                        ((TextViewFixTouchConsume) textView).isEnabled2 = true;
                     }
                     return true;
                 }

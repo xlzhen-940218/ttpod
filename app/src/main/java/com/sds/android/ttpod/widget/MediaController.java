@@ -25,73 +25,73 @@ import com.sds.android.ttpod.framework.modules.skin.p130c.DateTimeUtils;
 public class MediaController extends FrameLayout {
 
     /* renamed from: a */
-    private InterfaceC2200b f7717a;
+    private ActionCallback14 actionCallback14;
 
     /* renamed from: b */
-    private Context f7718b;
+    private Context context4;
 
     /* renamed from: c */
-    private PopupWindow f7719c;
+    private PopupWindow popupWindow2;
 
     /* renamed from: d */
-    private int f7720d;
+    private int stateValue23;
 
     /* renamed from: e */
-    private View f7721e;
+    private View view3;
 
     /* renamed from: f */
-    private View f7722f;
+    private View view4;
 
     /* renamed from: g */
-    private ProgressBar f7723g;
+    private ProgressBar mediacontrollerSeekbar;
 
     /* renamed from: h */
-    private ProgressBar f7724h;
+    private ProgressBar volumeSeekbar;
 
     /* renamed from: i */
-    private TextView f7725i;
+    private TextView mediacontrollerTime;
 
     /* renamed from: j */
-    private OutlineTextView f7726j;
+    private OutlineTextView outlineTextView;
 
     /* renamed from: k */
-    private long f7727k;
+    private long timeMs7;
 
     /* renamed from: l */
-    private boolean f7728l;
+    private boolean isEnabled33;
 
     /* renamed from: m */
-    private boolean f7729m;
+    private boolean isEnabled34;
 
     /* renamed from: n */
-    private boolean f7730n;
+    private boolean isEnabled35;
 
     /* renamed from: o */
-    private boolean f7731o;
+    private boolean isEnabled36;
 
     /* renamed from: p */
-    private ImageButton f7732p;
+    private ImageButton mediacontrollerPlayPause;
 
     /* renamed from: q */
-    private AudioManager f7733q;
+    private AudioManager audioManager2;
 
     /* renamed from: r */
-    private LapseChangedListener f7734r;
+    private LapseChangedListener lapseChangedListener2;
 
     /* renamed from: s */
-    private InterfaceC2202d f7735s;
+    private ActionCallback16 actionCallback16;
 
     /* renamed from: t */
-    private InterfaceC2201c f7736t;
+    private ActionCallback15 actionCallback15;
 
     /* renamed from: u */
-    private Handler f7737u;
+    private Handler handler3;
 
     /* renamed from: v */
-    private View.OnClickListener f7738v;
+    private View.OnClickListener onClickListener8;
 
     /* renamed from: w */
-    private SeekBar.OnSeekBarChangeListener f7739w;
+    private SeekBar.OnSeekBarChangeListener onSeekBarChangeListener;
 
     /* renamed from: com.sds.android.ttpod.widget.MediaController$a */
     /* loaded from: classes.dex */
@@ -101,21 +101,21 @@ public class MediaController extends FrameLayout {
 
     /* renamed from: com.sds.android.ttpod.widget.MediaController$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2200b {
+    public interface ActionCallback14 {
         /* renamed from: a */
-        void mo1690a(long j);
+        void updateContent42(long j);
 
         /* renamed from: b */
-        void mo1689b();
+        void performAction66();
 
         /* renamed from: c */
-        void mo1688c();
+        void performAction65();
 
         /* renamed from: e */
-        boolean mo1687e();
+        boolean checkCondition22();
 
         /* renamed from: f */
-        boolean mo1686f();
+        boolean isEnabled29();
 
         int getBufferPercentage();
 
@@ -126,254 +126,254 @@ public class MediaController extends FrameLayout {
 
     /* renamed from: com.sds.android.ttpod.widget.MediaController$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC2201c {
+    public interface ActionCallback15 {
         /* renamed from: a */
-        void m1685a();
+        void performAction45();
     }
 
     /* renamed from: com.sds.android.ttpod.widget.MediaController$d */
     /* loaded from: classes.dex */
-    public interface InterfaceC2202d {
+    public interface ActionCallback16 {
         /* renamed from: a */
-        void m1684a();
+        void performAction44();
     }
 
     public MediaController(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7730n = true;
-        this.f7731o = false;
-        this.f7737u = new Handler() { // from class: com.sds.android.ttpod.widget.MediaController.2
+        this.isEnabled35 = true;
+        this.isEnabled36 = false;
+        this.handler3 = new Handler() { // from class: com.sds.android.ttpod.widget.MediaController.2
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
                     case 1:
-                        MediaController.this.m1706e();
+                        MediaController.this.performAction50();
                         return;
                     case 2:
-                        MediaController.this.m1700h();
+                        MediaController.this.computeValue15();
                         removeMessages(2);
                         sendMessageDelayed(obtainMessage(2), 500L);
-                        if (!MediaController.this.f7729m && MediaController.this.f7728l) {
-                            MediaController.this.m1698i();
+                        if (!MediaController.this.isEnabled34 && MediaController.this.isEnabled33) {
+                            MediaController.this.performAction47();
                             return;
                         }
                         return;
                     case 3:
-                        MediaController.this.f7724h.setProgress(MediaController.this.getVolumeProgressValue());
+                        MediaController.this.volumeSeekbar.setProgress(MediaController.this.getVolumeProgressValue());
                         return;
                     default:
                         return;
                 }
             }
         };
-        this.f7738v = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.MediaController.3
+        this.onClickListener8 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.MediaController.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                MediaController.this.m1696j();
-                MediaController.this.m1718a(3000, true);
+                MediaController.this.performAction46();
+                MediaController.this.updateContent34(3000, true);
             }
         };
-        this.f7739w = new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.widget.MediaController.4
+        this.onSeekBarChangeListener = new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.widget.MediaController.4
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onStartTrackingTouch(SeekBar seekBar) {
-                MediaController.this.f7729m = true;
-                MediaController.this.m1718a(3600000, false);
-                if (MediaController.this.f7730n) {
-                    MediaController.this.f7733q.setStreamMute(3, true);
+                MediaController.this.isEnabled34 = true;
+                MediaController.this.updateContent34(3600000, false);
+                if (MediaController.this.isEnabled35) {
+                    MediaController.this.audioManager2.setStreamMute(3, true);
                 }
-                if (MediaController.this.f7726j != null) {
-                    MediaController.this.f7726j.setText("");
-                    MediaController.this.f7726j.setVisibility(View.VISIBLE);
+                if (MediaController.this.outlineTextView != null) {
+                    MediaController.this.outlineTextView.setText("");
+                    MediaController.this.outlineTextView.setVisibility(View.VISIBLE);
                 }
             }
 
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onProgressChanged(SeekBar seekBar, int i, boolean z) {
                 if (z) {
-                    long j = (MediaController.this.f7727k * i) / 1000;
+                    long j = (MediaController.this.timeMs7 * i) / 1000;
                     String formatMillisWithPattern = DateTimeUtils.formatMillisWithPattern(j, ":");
-                    if (MediaController.this.f7730n) {
-                        MediaController.this.f7717a.mo1690a(j);
+                    if (MediaController.this.isEnabled35) {
+                        MediaController.this.actionCallback14.updateContent42(j);
                     }
-                    if (MediaController.this.f7726j != null) {
-                        MediaController.this.f7726j.setText(formatMillisWithPattern);
+                    if (MediaController.this.outlineTextView != null) {
+                        MediaController.this.outlineTextView.setText(formatMillisWithPattern);
                     }
-                    MediaController.this.f7725i.setText(formatMillisWithPattern + "/" + DateTimeUtils.formatMillisWithPattern(MediaController.this.f7727k, ":"));
+                    MediaController.this.mediacontrollerTime.setText(formatMillisWithPattern + "/" + DateTimeUtils.formatMillisWithPattern(MediaController.this.timeMs7, ":"));
                 }
             }
 
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onStopTrackingTouch(SeekBar seekBar) {
-                if (!MediaController.this.f7730n) {
-                    MediaController.this.f7717a.mo1690a((MediaController.this.f7727k * seekBar.getProgress()) / 1000);
+                if (!MediaController.this.isEnabled35) {
+                    MediaController.this.actionCallback14.updateContent42((MediaController.this.timeMs7 * seekBar.getProgress()) / 1000);
                 }
-                if (MediaController.this.f7726j != null) {
-                    MediaController.this.f7726j.setText("");
-                    MediaController.this.f7726j.setVisibility(View.GONE);
+                if (MediaController.this.outlineTextView != null) {
+                    MediaController.this.outlineTextView.setText("");
+                    MediaController.this.outlineTextView.setVisibility(View.GONE);
                 }
-                MediaController.this.m1718a(3000, true);
-                MediaController.this.f7733q.setStreamMute(3, false);
-                MediaController.this.f7729m = false;
-                MediaController.this.f7737u.removeMessages(2);
-                MediaController.this.f7737u.sendEmptyMessageDelayed(2, 500L);
+                MediaController.this.updateContent34(3000, true);
+                MediaController.this.audioManager2.setStreamMute(3, false);
+                MediaController.this.isEnabled34 = false;
+                MediaController.this.handler3.removeMessages(2);
+                MediaController.this.handler3.sendEmptyMessageDelayed(2, 500L);
             }
         };
-        this.f7722f = this;
-        this.f7731o = true;
-        m1717a(context);
+        this.view4 = this;
+        this.isEnabled36 = true;
+        checkCondition17(context);
     }
 
     public MediaController(Context context) {
         super(context);
-        this.f7730n = true;
-        this.f7731o = false;
-        this.f7737u = new Handler() { // from class: com.sds.android.ttpod.widget.MediaController.2
+        this.isEnabled35 = true;
+        this.isEnabled36 = false;
+        this.handler3 = new Handler() { // from class: com.sds.android.ttpod.widget.MediaController.2
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
                     case 1:
-                        MediaController.this.m1706e();
+                        MediaController.this.performAction50();
                         return;
                     case 2:
-                        MediaController.this.m1700h();
+                        MediaController.this.computeValue15();
                         removeMessages(2);
                         sendMessageDelayed(obtainMessage(2), 500L);
-                        if (!MediaController.this.f7729m && MediaController.this.f7728l) {
-                            MediaController.this.m1698i();
+                        if (!MediaController.this.isEnabled34 && MediaController.this.isEnabled33) {
+                            MediaController.this.performAction47();
                             return;
                         }
                         return;
                     case 3:
-                        MediaController.this.f7724h.setProgress(MediaController.this.getVolumeProgressValue());
+                        MediaController.this.volumeSeekbar.setProgress(MediaController.this.getVolumeProgressValue());
                         return;
                     default:
                         return;
                 }
             }
         };
-        this.f7738v = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.MediaController.3
+        this.onClickListener8 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.MediaController.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                MediaController.this.m1696j();
-                MediaController.this.m1718a(3000, true);
+                MediaController.this.performAction46();
+                MediaController.this.updateContent34(3000, true);
             }
         };
-        this.f7739w = new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.widget.MediaController.4
+        this.onSeekBarChangeListener = new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.widget.MediaController.4
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onStartTrackingTouch(SeekBar seekBar) {
-                MediaController.this.f7729m = true;
-                MediaController.this.m1718a(3600000, false);
-                if (MediaController.this.f7730n) {
-                    MediaController.this.f7733q.setStreamMute(3, true);
+                MediaController.this.isEnabled34 = true;
+                MediaController.this.updateContent34(3600000, false);
+                if (MediaController.this.isEnabled35) {
+                    MediaController.this.audioManager2.setStreamMute(3, true);
                 }
-                if (MediaController.this.f7726j != null) {
-                    MediaController.this.f7726j.setText("");
-                    MediaController.this.f7726j.setVisibility(View.VISIBLE);
+                if (MediaController.this.outlineTextView != null) {
+                    MediaController.this.outlineTextView.setText("");
+                    MediaController.this.outlineTextView.setVisibility(View.VISIBLE);
                 }
             }
 
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onProgressChanged(SeekBar seekBar, int i, boolean z) {
                 if (z) {
-                    long j = (MediaController.this.f7727k * i) / 1000;
+                    long j = (MediaController.this.timeMs7 * i) / 1000;
                     String formatMillisWithPattern = DateTimeUtils.formatMillisWithPattern(j, ":");
-                    if (MediaController.this.f7730n) {
-                        MediaController.this.f7717a.mo1690a(j);
+                    if (MediaController.this.isEnabled35) {
+                        MediaController.this.actionCallback14.updateContent42(j);
                     }
-                    if (MediaController.this.f7726j != null) {
-                        MediaController.this.f7726j.setText(formatMillisWithPattern);
+                    if (MediaController.this.outlineTextView != null) {
+                        MediaController.this.outlineTextView.setText(formatMillisWithPattern);
                     }
-                    MediaController.this.f7725i.setText(formatMillisWithPattern + "/" + DateTimeUtils.formatMillisWithPattern(MediaController.this.f7727k, ":"));
+                    MediaController.this.mediacontrollerTime.setText(formatMillisWithPattern + "/" + DateTimeUtils.formatMillisWithPattern(MediaController.this.timeMs7, ":"));
                 }
             }
 
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onStopTrackingTouch(SeekBar seekBar) {
-                if (!MediaController.this.f7730n) {
-                    MediaController.this.f7717a.mo1690a((MediaController.this.f7727k * seekBar.getProgress()) / 1000);
+                if (!MediaController.this.isEnabled35) {
+                    MediaController.this.actionCallback14.updateContent42((MediaController.this.timeMs7 * seekBar.getProgress()) / 1000);
                 }
-                if (MediaController.this.f7726j != null) {
-                    MediaController.this.f7726j.setText("");
-                    MediaController.this.f7726j.setVisibility(View.GONE);
+                if (MediaController.this.outlineTextView != null) {
+                    MediaController.this.outlineTextView.setText("");
+                    MediaController.this.outlineTextView.setVisibility(View.GONE);
                 }
-                MediaController.this.m1718a(3000, true);
-                MediaController.this.f7733q.setStreamMute(3, false);
-                MediaController.this.f7729m = false;
-                MediaController.this.f7737u.removeMessages(2);
-                MediaController.this.f7737u.sendEmptyMessageDelayed(2, 500L);
+                MediaController.this.updateContent34(3000, true);
+                MediaController.this.audioManager2.setStreamMute(3, false);
+                MediaController.this.isEnabled34 = false;
+                MediaController.this.handler3.removeMessages(2);
+                MediaController.this.handler3.sendEmptyMessageDelayed(2, 500L);
             }
         };
-        if (!this.f7731o && m1717a(context)) {
-            m1704f();
+        if (!this.isEnabled36 && checkCondition17(context)) {
+            performAction49();
         }
     }
 
     public void setLapseChangedListener(LapseChangedListener lapseChangedListener) {
-        this.f7734r = lapseChangedListener;
+        this.lapseChangedListener2 = lapseChangedListener;
     }
 
     /* renamed from: a */
-    private boolean m1717a(Context context) {
-        this.f7718b = context;
-        this.f7733q = (AudioManager) this.f7718b.getSystemService("audio");
+    private boolean checkCondition17(Context context) {
+        this.context4 = context;
+        this.audioManager2 = (AudioManager) this.context4.getSystemService("audio");
         return true;
     }
 
     @Override // android.view.View
     public void onFinishInflate() {
-        if (this.f7722f != null) {
-            m1716a(this.f7722f);
+        if (this.view4 != null) {
+            bindViews4(this.view4);
         }
     }
 
     /* renamed from: f */
-    private void m1704f() {
-        this.f7719c = new PopupWindow(this.f7718b);
-        this.f7719c.setFocusable(false);
-        this.f7719c.setBackgroundDrawable(null);
-        this.f7719c.setOutsideTouchable(true);
-        this.f7720d = 16973824;
+    private void performAction49() {
+        this.popupWindow2 = new PopupWindow(this.context4);
+        this.popupWindow2.setFocusable(false);
+        this.popupWindow2.setBackgroundDrawable(null);
+        this.popupWindow2.setOutsideTouchable(true);
+        this.stateValue23 = 16973824;
     }
 
     public void setAnchorView(View view) {
-        this.f7721e = view;
-        if (!this.f7731o) {
+        this.view3 = view;
+        if (!this.isEnabled36) {
             removeAllViews();
-            this.f7722f = m1719a();
-            this.f7719c.setContentView(this.f7722f);
-            this.f7719c.setWidth(-1);
-            this.f7719c.setHeight(-2);
+            this.view4 = inflateMediaController();
+            this.popupWindow2.setContentView(this.view4);
+            this.popupWindow2.setWidth(-1);
+            this.popupWindow2.setHeight(-2);
         }
-        m1716a(this.f7722f);
+        bindViews4(this.view4);
     }
 
     /* renamed from: a */
-    protected View m1719a() {
-        return ((LayoutInflater) this.f7718b.getSystemService("layout_inflater")).inflate(R.layout.media_controller, this);
+    protected View inflateMediaController() {
+        return ((LayoutInflater) this.context4.getSystemService("layout_inflater")).inflate(R.layout.media_controller, this);
     }
 
     /* renamed from: a */
-    private void m1716a(View view) {
-        this.f7732p = (ImageButton) view.findViewById(R.id.mediacontroller_play_pause);
-        if (this.f7732p != null) {
-            this.f7732p.requestFocus();
-            this.f7732p.setOnClickListener(this.f7738v);
+    private void bindViews4(View view) {
+        this.mediacontrollerPlayPause = (ImageButton) view.findViewById(R.id.mediacontroller_play_pause);
+        if (this.mediacontrollerPlayPause != null) {
+            this.mediacontrollerPlayPause.requestFocus();
+            this.mediacontrollerPlayPause.setOnClickListener(this.onClickListener8);
         }
-        this.f7723g = (ProgressBar) view.findViewById(R.id.mediacontroller_seekbar);
-        if (this.f7723g != null) {
-            if (this.f7723g instanceof SeekBar) {
-                SeekBar seekBar = (SeekBar) this.f7723g;
-                seekBar.setOnSeekBarChangeListener(this.f7739w);
+        this.mediacontrollerSeekbar = (ProgressBar) view.findViewById(R.id.mediacontroller_seekbar);
+        if (this.mediacontrollerSeekbar != null) {
+            if (this.mediacontrollerSeekbar instanceof SeekBar) {
+                SeekBar seekBar = (SeekBar) this.mediacontrollerSeekbar;
+                seekBar.setOnSeekBarChangeListener(this.onSeekBarChangeListener);
                 seekBar.setThumbOffset(1);
             }
-            this.f7723g.setMax(1000);
+            this.mediacontrollerSeekbar.setMax(1000);
         }
-        this.f7725i = (TextView) view.findViewById(R.id.mediacontroller_time);
-        this.f7724h = (ProgressBar) view.findViewById(R.id.volume_seekbar);
-        this.f7724h.setMax(1000);
-        this.f7724h.setProgress(getVolumeProgressValue());
-        if (this.f7724h instanceof SeekBar) {
-            ((SeekBar) this.f7724h).setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.widget.MediaController.1
+        this.mediacontrollerTime = (TextView) view.findViewById(R.id.mediacontroller_time);
+        this.volumeSeekbar = (ProgressBar) view.findViewById(R.id.volume_seekbar);
+        this.volumeSeekbar.setMax(1000);
+        this.volumeSeekbar.setProgress(getVolumeProgressValue());
+        if (this.volumeSeekbar instanceof SeekBar) {
+            ((SeekBar) this.volumeSeekbar).setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.widget.MediaController.1
                 @Override // android.widget.SeekBar.OnSeekBarChangeListener
                 public void onProgressChanged(SeekBar seekBar2, int i, boolean z) {
                     MediaController.this.setVolume(i);
@@ -388,49 +388,49 @@ public class MediaController extends FrameLayout {
                 }
             });
         }
-        this.f7737u.removeMessages(2);
-        this.f7737u.sendEmptyMessageDelayed(2, 500L);
+        this.handler3.removeMessages(2);
+        this.handler3.sendEmptyMessageDelayed(2, 500L);
     }
 
     /* renamed from: b */
-    public void m1712b() {
-        this.f7737u.removeMessages(3);
-        this.f7737u.sendEmptyMessage(3);
+    public void performAction52() {
+        this.handler3.removeMessages(3);
+        this.handler3.sendEmptyMessage(3);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setVolume(int i) {
-        this.f7733q.setStreamVolume(3, ((this.f7733q.getStreamMaxVolume(3) * i) + 500) / 1000, 0);
+        this.audioManager2.setStreamVolume(3, ((this.audioManager2.getStreamMaxVolume(3) * i) + 500) / 1000, 0);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getVolumeProgressValue() {
-        return (this.f7733q.getStreamVolume(3) * 1000) / this.f7733q.getStreamMaxVolume(3);
+        return (this.audioManager2.getStreamVolume(3) * 1000) / this.audioManager2.getStreamMaxVolume(3);
     }
 
-    public void setMediaPlayer(InterfaceC2200b interfaceC2200b) {
-        this.f7717a = interfaceC2200b;
-        m1698i();
+    public void setMediaPlayer(ActionCallback14 interfaceC2200b) {
+        this.actionCallback14 = interfaceC2200b;
+        performAction47();
     }
 
     public void setInstantSeeking(boolean z) {
-        this.f7730n = z;
+        this.isEnabled35 = z;
     }
 
     /* renamed from: c */
-    public void m1710c() {
-        m1718a(3000, true);
+    public void performAction51() {
+        updateContent34(3000, true);
     }
 
     public void setInfoView(OutlineTextView outlineTextView) {
-        this.f7726j = outlineTextView;
+        this.outlineTextView = outlineTextView;
     }
 
     /* renamed from: g */
-    private void m1702g() {
+    private void performAction48() {
         try {
-            if (this.f7732p != null && this.f7717a != null && !this.f7717a.mo1686f()) {
-                this.f7732p.setEnabled(false);
+            if (this.mediacontrollerPlayPause != null && this.actionCallback14 != null && !this.actionCallback14.isEnabled29()) {
+                this.mediacontrollerPlayPause.setEnabled(false);
             }
         } catch (IncompatibleClassChangeError e) {
             e.printStackTrace();
@@ -438,90 +438,90 @@ public class MediaController extends FrameLayout {
     }
 
     public void setAnimationStyle(int i) {
-        this.f7720d = i;
+        this.stateValue23 = i;
     }
 
     /* renamed from: a */
-    public void m1718a(int i, boolean z) {
-        if (!this.f7728l && this.f7721e != null && this.f7721e.getWindowToken() != null) {
-            if (this.f7732p != null) {
-                this.f7732p.requestFocus();
+    public void updateContent34(int i, boolean z) {
+        if (!this.isEnabled33 && this.view3 != null && this.view3.getWindowToken() != null) {
+            if (this.mediacontrollerPlayPause != null) {
+                this.mediacontrollerPlayPause.requestFocus();
             }
-            m1702g();
-            if (this.f7731o) {
+            performAction48();
+            if (this.isEnabled36) {
                 setVisibility(View.VISIBLE);
             } else {
                 int[] iArr = new int[2];
-                this.f7721e.getLocationOnScreen(iArr);
-                Rect rect = new Rect(iArr[0], iArr[1], iArr[0] + this.f7721e.getWidth(), iArr[1] + this.f7721e.getHeight());
-                this.f7719c.setAnimationStyle(this.f7720d);
-                this.f7719c.showAtLocation(this.f7721e, 0, rect.left, rect.bottom);
+                this.view3.getLocationOnScreen(iArr);
+                Rect rect = new Rect(iArr[0], iArr[1], iArr[0] + this.view3.getWidth(), iArr[1] + this.view3.getHeight());
+                this.popupWindow2.setAnimationStyle(this.stateValue23);
+                this.popupWindow2.showAtLocation(this.view3, 0, rect.left, rect.bottom);
             }
-            this.f7728l = true;
-            if (this.f7735s != null) {
-                this.f7735s.m1684a();
+            this.isEnabled33 = true;
+            if (this.actionCallback16 != null) {
+                this.actionCallback16.performAction44();
             }
         }
-        m1698i();
+        performAction47();
         if (i != 0) {
-            this.f7737u.removeMessages(1);
-            this.f7737u.sendMessageDelayed(this.f7737u.obtainMessage(1), i);
+            this.handler3.removeMessages(1);
+            this.handler3.sendMessageDelayed(this.handler3.obtainMessage(1), i);
         }
         if (z) {
-            m1712b();
+            performAction52();
         }
     }
 
     /* renamed from: d */
-    public boolean m1708d() {
-        return this.f7728l;
+    public boolean isEnabled33() {
+        return this.isEnabled33;
     }
 
     /* renamed from: e */
-    public void m1706e() {
-        if (this.f7721e != null && this.f7728l) {
+    public void performAction50() {
+        if (this.view3 != null && this.isEnabled33) {
             try {
-                if (this.f7731o) {
+                if (this.isEnabled36) {
                     setVisibility(View.GONE);
                 } else {
-                    this.f7719c.dismiss();
+                    this.popupWindow2.dismiss();
                 }
             } catch (IllegalArgumentException e) {
                 e.printStackTrace();
             }
-            this.f7728l = false;
-            if (this.f7736t != null) {
-                this.f7736t.m1685a();
+            this.isEnabled33 = false;
+            if (this.actionCallback15 != null) {
+                this.actionCallback15.performAction45();
             }
         }
     }
 
-    public void setOnShownListener(InterfaceC2202d interfaceC2202d) {
-        this.f7735s = interfaceC2202d;
+    public void setOnShownListener(ActionCallback16 interfaceC2202d) {
+        this.actionCallback16 = interfaceC2202d;
     }
 
-    public void setOnHiddenListener(InterfaceC2201c interfaceC2201c) {
-        this.f7736t = interfaceC2201c;
+    public void setOnHiddenListener(ActionCallback15 interfaceC2201c) {
+        this.actionCallback15 = interfaceC2201c;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: h */
-    public long m1700h() {
-        if (this.f7717a == null || this.f7729m) {
+    public long computeValue15() {
+        if (this.actionCallback14 == null || this.isEnabled34) {
             return 0L;
         }
-        long currentPosition = this.f7717a.getCurrentPosition();
-        long duration = this.f7717a.getDuration();
-        if (this.f7723g != null) {
+        long currentPosition = this.actionCallback14.getCurrentPosition();
+        long duration = this.actionCallback14.getDuration();
+        if (this.mediacontrollerSeekbar != null) {
             if (duration > 0) {
-                this.f7723g.setProgress((int) ((1000 * currentPosition) / duration));
+                this.mediacontrollerSeekbar.setProgress((int) ((1000 * currentPosition) / duration));
             }
-            this.f7723g.setSecondaryProgress(this.f7717a.getBufferPercentage() * 10);
+            this.mediacontrollerSeekbar.setSecondaryProgress(this.actionCallback14.getBufferPercentage() * 10);
         }
-        this.f7727k = duration;
-        this.f7725i.setText(DateTimeUtils.formatMillisWithPattern(currentPosition, ":") + "/" + DateTimeUtils.formatMillisWithPattern(this.f7727k, ":"));
-        if (this.f7734r != null) {
-            this.f7734r.onLapseChanged(null);
+        this.timeMs7 = duration;
+        this.mediacontrollerTime.setText(DateTimeUtils.formatMillisWithPattern(currentPosition, ":") + "/" + DateTimeUtils.formatMillisWithPattern(this.timeMs7, ":"));
+        if (this.lapseChangedListener2 != null) {
+            this.lapseChangedListener2.onLapseChanged(null);
             return currentPosition;
         }
         return currentPosition;
@@ -529,13 +529,13 @@ public class MediaController extends FrameLayout {
 
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        m1718a(3000, true);
+        updateContent34(3000, true);
         return true;
     }
 
     @Override // android.view.View
     public boolean onTrackballEvent(MotionEvent motionEvent) {
-        m1718a(3000, true);
+        updateContent34(3000, true);
         return false;
     }
 
@@ -543,57 +543,57 @@ public class MediaController extends FrameLayout {
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         int keyCode = keyEvent.getKeyCode();
         if (keyEvent.getRepeatCount() == 0 && (keyCode == 79 || keyCode == 85 || keyCode == 62)) {
-            m1696j();
-            m1718a(3000, true);
-            if (this.f7732p != null) {
-                this.f7732p.requestFocus();
+            performAction46();
+            updateContent34(3000, true);
+            if (this.mediacontrollerPlayPause != null) {
+                this.mediacontrollerPlayPause.requestFocus();
                 return true;
             }
             return true;
         } else if (keyCode == 86) {
-            if (this.f7717a.mo1687e()) {
-                this.f7717a.mo1688c();
-                m1698i();
+            if (this.actionCallback14.checkCondition22()) {
+                this.actionCallback14.performAction65();
+                performAction47();
                 return true;
             }
             return true;
         } else if (keyCode == 4 || keyCode == 82) {
-            m1706e();
+            performAction50();
             return true;
         } else {
-            m1718a(3000, true);
+            updateContent34(3000, true);
             return super.dispatchKeyEvent(keyEvent);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: i */
-    public void m1698i() {
-        if (this.f7722f != null && this.f7732p != null) {
-            this.f7732p.setImageResource(this.f7717a.mo1687e() ? R.drawable.img_media_controller_pause : R.drawable.img_media_controller_play);
+    public void performAction47() {
+        if (this.view4 != null && this.mediacontrollerPlayPause != null) {
+            this.mediacontrollerPlayPause.setImageResource(this.actionCallback14.checkCondition22() ? R.drawable.img_media_controller_pause : R.drawable.img_media_controller_play);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: j */
-    public void m1696j() {
-        if (this.f7717a.mo1687e()) {
-            this.f7717a.mo1688c();
+    public void performAction46() {
+        if (this.actionCallback14.checkCondition22()) {
+            this.actionCallback14.performAction65();
         } else {
-            this.f7717a.mo1689b();
+            this.actionCallback14.performAction66();
         }
-        m1698i();
+        performAction47();
     }
 
     @Override // android.view.View
     public void setEnabled(boolean z) {
-        if (this.f7732p != null) {
-            this.f7732p.setEnabled(z);
+        if (this.mediacontrollerPlayPause != null) {
+            this.mediacontrollerPlayPause.setEnabled(z);
         }
-        if (this.f7723g != null) {
-            this.f7723g.setEnabled(z);
+        if (this.mediacontrollerSeekbar != null) {
+            this.mediacontrollerSeekbar.setEnabled(z);
         }
-        m1702g();
+        performAction48();
         super.setEnabled(z);
     }
 }

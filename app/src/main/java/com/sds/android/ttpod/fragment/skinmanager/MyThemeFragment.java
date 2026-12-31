@@ -31,9 +31,9 @@ import java.util.Map;
 import java.util.Queue;
 
 /* loaded from: classes.dex */
-public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable, IThemeEditable.InterfaceC1333a {
-    private IThemeEditable.InterfaceC1333a mEditRequestListener;
-    private IThemeEditable.InterfaceC1333a mParentEditRequestListener;
+public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable, IThemeEditable.ActionCallback2 {
+    private IThemeEditable.ActionCallback2 mEditRequestListener;
+    private IThemeEditable.ActionCallback2 mParentEditRequestListener;
     private Map<Integer, SkinItem> mSelectItemHashMap = new LinkedHashMap();
     private Queue<SkinItem> mReadOnlyItems = new LinkedList();
 
@@ -60,7 +60,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
         this.mEditRequestListener = this;
         FragmentActivity activity = getActivity();
         if (activity instanceof ThemeManagementActivity) {
-            this.mParentEditRequestListener = (IThemeEditable.InterfaceC1333a) activity;
+            this.mParentEditRequestListener = (IThemeEditable.ActionCallback2) activity;
         }
     }
 
@@ -94,10 +94,10 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
     }
 
     public void onLoadSkinError() {
-        PopupsUtils.m6760a((int) R.string.load_theme_error_tip);
-        BaseThemeFragment.C1761a adapter = getAdapter();
+        PopupsUtils.updateContent((int) R.string.load_theme_error_tip);
+        BaseThemeFragment.ListItemAdapter34 adapter = getAdapter();
         if (adapter != null) {
-            adapter.m5350a();
+            adapter.checkCondition27();
             adapter.notifyDataSetChanged();
         }
     }
@@ -130,7 +130,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
                 tryNotifySelectedCountChanged();
                 return;
             }
-            PopupsUtils.m6760a((int) R.string.in_edit_mode);
+            PopupsUtils.updateContent((int) R.string.in_edit_mode);
             return;
         }
         checkSkinItem(skinItem);
@@ -160,7 +160,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
     /* JADX INFO: Access modifiers changed from: private */
     public void deleteItem(SkinItem skinItem) {
         if (deleteSkin(skinItem.getPath(), skinItem.getType()).booleanValue()) {
-            this.mThemeAdapter.m5331c(skinItem);
+            this.mThemeAdapter.refreshListData14(skinItem);
             performSkinItemStateChange(skinItem.getTitle(), 4);
         }
         performSkinDeleted(skinItem);
@@ -172,14 +172,14 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     protected void initThemeAdapter() {
-        this.mThemeAdapter = new C1743a();
+        this.mThemeAdapter = new ItemViewHolder7();
     }
 
     @Override // com.sds.android.ttpod.component.soundsearch.IThemeEditable
     public void selectAll() {
-        ArrayList<SkinItem> m5332c = this.mThemeAdapter.m5332c();
+        ArrayList<SkinItem> getSkinItemList = this.mThemeAdapter.getSkinItemList();
         this.mSelectItemHashMap.clear();
-        Iterator<SkinItem> it = m5332c.iterator();
+        Iterator<SkinItem> it = getSkinItemList.iterator();
         while (it.hasNext()) {
             SkinItem next = it.next();
             if (isLocalUnSelectedSkinItem(next)) {
@@ -198,14 +198,14 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
     }
 
     public void startEdit() {
-        PopupsUtils.m6743a(getActivity(), getView(), this.mEditRequestListener);
+        PopupsUtils.bindViews2(getActivity(), getView(), this.mEditRequestListener);
         ((ViewGroup.MarginLayoutParams) this.mThemeListView.getLayoutParams()).bottomMargin = getResources().getDimensionPixelSize(R.dimen.playcontrol_bar_height);
         notifyDataSetChanged();
     }
 
     public void stopEdit() {
         if (isViewAccessAble()) {
-            PopupsUtils.m6706c();
+            PopupsUtils.dismissPopup();
             ((ViewGroup.MarginLayoutParams) this.mThemeListView.getLayoutParams()).bottomMargin = 0;
             this.mSelectItemHashMap.clear();
             notifyDataSetChanged();
@@ -227,7 +227,7 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
 
     private int getLocalItemCount() {
         int i = 0;
-        Iterator<SkinItem> it = this.mThemeAdapter.m5332c().iterator();
+        Iterator<SkinItem> it = this.mThemeAdapter.getSkinItemList().iterator();
         while (true) {
             int i2 = i;
             if (it.hasNext()) {
@@ -275,42 +275,42 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
 
     /* renamed from: com.sds.android.ttpod.fragment.skinmanager.MyThemeFragment$a */
     /* loaded from: classes.dex */
-    private class C1743a extends BaseThemeFragment.C1761a {
-        private C1743a() {
+    private class ItemViewHolder7 extends BaseThemeFragment.ListItemAdapter34 {
+        private ItemViewHolder7() {
             super();
         }
 
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.C1761a
         /* renamed from: a */
-        protected void mo5325a(SkinItem skinItem, ImageView imageView) {
-            Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(skinItem.getPath(), this.f5552b, this.f5553c);
+        protected void handleSkinItem6(SkinItem skinItem, ImageView imageView) {
+            Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(skinItem.getPath(), this.stateValue48, this.stateValue49);
             if (getCachedBitmap != null) {
                 imageView.setImageBitmap(getCachedBitmap);
                 return;
             }
             imageView.setImageResource(R.drawable.img_skin_default_thumbnail);
-            m5393d(skinItem);
+            executeDecodeSkinThumbnail(skinItem);
         }
 
         /* renamed from: d */
-        private void m5393d(SkinItem skinItem) {
+        private void executeDecodeSkinThumbnail(SkinItem skinItem) {
             CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DECODE_SKIN_THUMBNAIL, skinItem));
         }
 
         @SuppressLint("WrongConstant")
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.C1761a
         /* renamed from: b */
-        protected void mo5336b(SkinItem skinItem, ImageView imageView) {
+        protected void handleSkinItem7(SkinItem skinItem, ImageView imageView) {
             int i = 0;
             if (imageView != null && skinItem != null) {
-                if (!this.f5555e.equals(skinItem.getPath())) {
+                if (!this.text17.equals(skinItem.getPath())) {
                     if (!MyThemeFragment.this.mInEditMode) {
                         i = 4;
                     } else if (MyThemeFragment.this.mSelectItemHashMap.get(Integer.valueOf(skinItem.hashCode())) == null) {
                         i = 4;
                     }
                 } else {
-                    this.f5554d = skinItem;
+                    this.skinItem = skinItem;
                 }
                 imageView.setVisibility(i);
             }
@@ -335,13 +335,13 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
         if (this.mThemeData == null) {
             return false;
         }
-        if (this.mThemeAdapter.m5326e() > this.mInternalThemeCount + 1) {
+        if (this.mThemeAdapter.computeValue26() > this.mInternalThemeCount + 1) {
             return true;
         }
         Iterator<SkinItem> it = this.mThemeData.iterator();
         while (it.hasNext()) {
             SkinItem next = it.next();
-            if (next.getType() != 1 && !this.mThemeAdapter.m5344a(next)) {
+            if (next.getType() != 1 && !this.mThemeAdapter.checkCondition26(next)) {
                 return true;
             }
         }
@@ -361,10 +361,10 @@ public class MyThemeFragment extends BaseThemeFragment implements IThemeEditable
         for (int i = 0; i < this.mInternalThemeCount; i++) {
             this.mReadOnlyItems.offer(this.mThemeData.remove(0));
         }
-        SkinItem m5328d = this.mThemeAdapter.m5328d();
-        if (!this.mReadOnlyItems.contains(m5328d)) {
-            this.mThemeData.remove(m5328d);
-            this.mReadOnlyItems.offer(m5328d);
+        SkinItem getSkinItem = this.mThemeAdapter.getSkinItem();
+        if (!this.mReadOnlyItems.contains(getSkinItem)) {
+            this.mThemeData.remove(getSkinItem);
+            this.mReadOnlyItems.offer(getSkinItem);
         }
     }
 

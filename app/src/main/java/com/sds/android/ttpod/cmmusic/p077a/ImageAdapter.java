@@ -23,26 +23,26 @@ import java.util.List;
 public class ImageAdapter extends PagerAdapter {
 
     /* renamed from: a */
-    private ArrayList<HashMap<String, String>> f3453a;
+    private ArrayList<HashMap<String, String>> stringList;
 
     /* renamed from: b */
-    private List<View> f3454b;
+    private List<View> viewList;
 
     /* renamed from: c */
-    private Context f3455c;
+    private Context context;
 
     /* renamed from: d */
-    private AsyncImageLoader f3456d = new AsyncImageLoader();
+    private AsyncImageLoader asyncImageLoader = new AsyncImageLoader();
 
     public ImageAdapter(ArrayList<HashMap<String, String>> arrayList, List<View> list, Context context) {
-        this.f3454b = list;
-        this.f3453a = arrayList;
-        this.f3455c = context;
+        this.viewList = list;
+        this.stringList = arrayList;
+        this.context = context;
     }
 
     @Override // android.support.v4.view.PagerAdapter
     public int getCount() {
-        return this.f3454b.size();
+        return this.viewList.size();
     }
 
     @Override // android.support.v4.view.PagerAdapter
@@ -52,11 +52,11 @@ public class ImageAdapter extends PagerAdapter {
 
     @Override // android.support.v4.view.PagerAdapter
     public Object instantiateItem(ViewGroup viewGroup, final int i) {
-        final ImageView imageView = (ImageView) this.f3454b.get(i).findViewById(R.id.image);
-        this.f3456d.m7301a(this.f3453a.get(i).get("img"), new AsyncImageLoader.InterfaceC1029a() { // from class: com.sds.android.ttpod.cmmusic.a.b.1
+        final ImageView imageView = (ImageView) this.viewList.get(i).findViewById(R.id.image);
+        this.asyncImageLoader.getDrawableValue(this.stringList.get(i).get("img"), new AsyncImageLoader.ActionCallback() { // from class: com.sds.android.ttpod.cmmusic.a.b.1
             @Override // com.sds.android.ttpod.cmmusic.p081e.AsyncImageLoader.InterfaceC1029a
             /* renamed from: a */
-            public void mo7300a(Drawable drawable, String str) {
+            public void setupClickListeners(Drawable drawable, String str) {
                 imageView.setBackground(drawable);
                 imageView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.cmmusic.a.b.1.1
                     @Override // android.view.View.OnClickListener
@@ -64,25 +64,25 @@ public class ImageAdapter extends PagerAdapter {
                         Intent intent = new Intent();
                         Bundle bundle = new Bundle();
                         bundle.putString("pagename", "AdSeatContent");
-                        String str2 = (String) ((HashMap) ImageAdapter.this.f3453a.get(i)).get("href");
+                        String str2 = (String) ((HashMap) ImageAdapter.this.stringList.get(i)).get("href");
                         if (StringUtils.equals(str2, "ttlink:a1")) {
-                            CmmusicStatistic.m7313a("tag_6");
+                            CmmusicStatistic.updateContent10("tag_6");
                             intent.setAction("com.sds.android.ttpod.cmmusic.listen_control");
                             bundle.putString("href", "tag_6");
                         } else if (StringUtils.equals(str2, "ttlink:a2")) {
-                            CmmusicStatistic.m7313a("tag_7");
+                            CmmusicStatistic.updateContent10("tag_7");
                             intent.setAction("com.sds.android.ttpod.cmmusic.listen_control");
                             bundle.putString("href", "tag_7");
                         } else if (StringUtils.equals(str2, "ttlink:a3")) {
-                            CmmusicStatistic.m7313a("tag_8");
+                            CmmusicStatistic.updateContent10("tag_8");
                             intent.setAction("com.sds.android.ttpod.cmmusic.listen_control");
                             bundle.putString("href", "tag_8");
                         } else if (StringUtils.equals(str2, "ttlink:a4")) {
-                            CmmusicStatistic.m7313a("tag_9");
+                            CmmusicStatistic.updateContent10("tag_9");
                             intent.setAction("com.sds.android.ttpod.cmmusic.listen_control");
                             bundle.putString("href", "tag_9");
                         } else if (StringUtils.equals(str2, "ttlink:a5")) {
-                            CmmusicStatistic.m7313a("tag_10");
+                            CmmusicStatistic.updateContent10("tag_10");
                             intent.setAction("com.sds.android.ttpod.cmmusic.listen_control");
                             bundle.putString("href", "tag_10");
                         } else if (str2 != null && !str2.equals("")) {
@@ -90,18 +90,18 @@ public class ImageAdapter extends PagerAdapter {
                             bundle.putString("href", str2);
                         }
                         intent.putExtras(bundle);
-                        ImageAdapter.this.f3455c.startActivity(intent);
+                        ImageAdapter.this.context.startActivity(intent);
                     }
                 });
             }
         });
-        viewGroup.removeView(this.f3454b.get(i));
-        viewGroup.addView(this.f3454b.get(i));
-        return this.f3454b.get(i);
+        viewGroup.removeView(this.viewList.get(i));
+        viewGroup.addView(this.viewList.get(i));
+        return this.viewList.get(i);
     }
 
     @Override // android.support.v4.view.PagerAdapter
     public void destroyItem(ViewGroup viewGroup, int i, Object obj) {
-        viewGroup.removeView(this.f3454b.get(i));
+        viewGroup.removeView(this.viewList.get(i));
     }
 }

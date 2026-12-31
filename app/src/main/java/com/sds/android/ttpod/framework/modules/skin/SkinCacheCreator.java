@@ -11,34 +11,34 @@ import com.sds.android.ttpod.framework.storage.p133a.Cache;
 public class SkinCacheCreator extends SkinReader implements Runnable {
 
     /* renamed from: a */
-    private String f6654a;
+    private String text;
 
     /* renamed from: c */
-    private String f6655c;
+    private String text2;
 
     /* renamed from: d */
-    private CommandID f6656d;
+    private CommandID commandID;
 
     public SkinCacheCreator(String str, String str2, CommandID commandID) {
-        this.f6654a = str;
-        this.f6655c = str2;
-        this.f6656d = commandID;
+        this.text = str;
+        this.text2 = str2;
+        this.commandID = commandID;
     }
 
     @Override // java.lang.Runnable
     public void run() {
-        SkinCache createSkinCache = createSkinCache(this.f6654a);
+        SkinCache createSkinCache = createSkinCache(this.text);
         if (createSkinCache != null) {
-            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_SKIN_PROTOCOL_PATH, this.f6654a));
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_SKIN_PROTOCOL_PATH, this.text));
             Cache.getInstance().setSkinCache(createSkinCache);
-            CommandCenter.getInstance().executeOnModule(new Command(this.f6656d, createSkinCache), ModuleID.SKIN);
-        } else if (this.f6655c != null) {
+            CommandCenter.getInstance().executeOnModule(new Command(this.commandID, createSkinCache), ModuleID.SKIN);
+        } else if (this.text2 != null) {
             CommandCenter.getInstance().executeOnModule(new Command(CommandID.LOAD_SKIN_ERROR, new Object[0]), ModuleID.SKIN);
-            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_SKIN_PROTOCOL_PATH, this.f6655c));
-            SkinCache m3577a2 = createSkinCache(this.f6655c);
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_SKIN_PROTOCOL_PATH, this.text2));
+            SkinCache m3577a2 = createSkinCache(this.text2);
             if (m3577a2 != null) {
                 Cache.getInstance().setSkinCache(m3577a2);
-                CommandCenter.getInstance().executeOnModule(new Command(this.f6656d, m3577a2), ModuleID.SKIN);
+                CommandCenter.getInstance().executeOnModule(new Command(this.commandID, m3577a2), ModuleID.SKIN);
             }
         }
     }

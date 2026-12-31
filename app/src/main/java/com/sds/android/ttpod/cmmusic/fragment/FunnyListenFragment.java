@@ -57,9 +57,9 @@ public class FunnyListenFragment extends BaseMusicFragment implements View.OnCli
                 @Override // java.lang.Runnable
                 public void run() {
                     FunnyListenFragment.this.mItemListTemp = new ArrayList();
-                    List<SondContentInfo> m7326a = HotActivityContentJson.m7326a("tag_3");
+                    List<SondContentInfo> getSondContentInfoList3 = HotActivityContentJson.getSondContentInfoList3("tag_3");
                     if (FunnyListenFragment.this.isViewAccessAble()) {
-                        FunnyListenFragment.this.mItemListTemp.addAll(SondContentArrayPut.m7272a(m7326a));
+                        FunnyListenFragment.this.mItemListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList3));
                         FunnyListenFragment.this.refresh();
                     }
                 }
@@ -73,9 +73,9 @@ public class FunnyListenFragment extends BaseMusicFragment implements View.OnCli
     protected void onScrollAddData(int i) {
         this.mItemListTemp = new ArrayList<>();
         try {
-            List<SondContentInfo> m7325a = HotActivityContentJson.m7325a("tag_3", Integer.valueOf(i));
+            List<SondContentInfo> getSondContentInfoList2 = HotActivityContentJson.getSondContentInfoList2("tag_3", Integer.valueOf(i));
             if (isViewAccessAble()) {
-                this.mItemListTemp.addAll(SondContentArrayPut.m7272a(m7325a));
+                this.mItemListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList2));
             }
         } catch (Exception e) {
             e.printStackTrace();

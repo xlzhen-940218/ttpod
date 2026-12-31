@@ -46,13 +46,13 @@ import java.util.Map;
 
 /* loaded from: classes.dex */
 public class LocalMVCompletedFragment extends MVListFragment {
-    private static DownloadTaskListFragment.InterfaceC1436b mListener;
+    private static DownloadTaskListFragment.ActionCallback35 mListener;
     private static SparseArrayCompat<String> mMvFilePath = new SparseArrayCompat<>();
     private static StateView mStateView;
     private View mFailedView;
 
-    public LocalMVCompletedFragment(DownloadTaskListFragment.InterfaceC1436b interfaceC1436b) {
-        super(null, null, new C1524a());
+    public LocalMVCompletedFragment(DownloadTaskListFragment.ActionCallback35 interfaceC1436b) {
+        super(null, null, new InnerHolder());
         mListener = interfaceC1436b;
     }
 
@@ -76,13 +76,13 @@ public class LocalMVCompletedFragment extends MVListFragment {
         this.mFailedView = onCreateFailedView(getLayoutInflater(null));
         mStateView.setFailedView(this.mFailedView);
         setSlidingCloseMode(0);
-        mStateView.setState(StateView.EnumC2248b.LOADING);
+        mStateView.setState(StateView.ResultStatus.LOADING);
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7180c(false);
+        getActionBarController().updateContent15(false);
     }
 
     protected View onCreateFailedView(LayoutInflater layoutInflater) {
@@ -106,7 +106,7 @@ public class LocalMVCompletedFragment extends MVListFragment {
     }
 
     public void updateMVThumbnail(String str, Bitmap bitmap) {
-        ((C1524a) this.mListAdapter).m5637a(str, bitmap);
+        ((InnerHolder) this.mListAdapter).refreshListData25(str, bitmap);
     }
 
     public void updateTaskState(DownloadTaskInfo downloadTaskInfo) {
@@ -138,15 +138,15 @@ public class LocalMVCompletedFragment extends MVListFragment {
         ArrayList<MVOnlineData> readDownloadMvList = readDownloadMvList();
         this.mListAdapter.setDataList((List) readDownloadMvList);
         this.mListView.setAdapter(this.mListAdapter);
-        ((C1524a) this.mListAdapter).m5546a((Activity) getActivity());
+        ((InnerHolder) this.mListAdapter).setActivity3((Activity) getActivity());
         if (mListener != null) {
-            mListener.mo5633a(readDownloadMvList.size());
+            mListener.updateContent68(readDownloadMvList.size());
         }
         configNoDataView((IconTextView) this.mFailedView.findViewById(R.id.no_media_icon), (TextView) this.mFailedView.findViewById(R.id.textview_load_failed), (TextView) this.mFailedView.findViewById(R.id.no_data_action_view));
         if (this.mListAdapter.isEmpty()) {
-            mStateView.setState(StateView.EnumC2248b.FAILED);
+            mStateView.setState(StateView.ResultStatus.FAILED);
         } else {
-            mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            mStateView.setState(StateView.ResultStatus.SUCCESS);
         }
     }
 
@@ -164,7 +164,7 @@ public class LocalMVCompletedFragment extends MVListFragment {
     }
 
     public void deleteAllCompleted() {
-        PopupsUtils.m6741a(getActivity(), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.main.findsong.LocalMVCompletedFragment.1
+        PopupsUtils.handleContext3(getActivity(), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.main.findsong.LocalMVCompletedFragment.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MessageDialog messageDialog) {
@@ -185,7 +185,7 @@ public class LocalMVCompletedFragment extends MVListFragment {
                     }
                 }
                 m7662b.clear();
-                mStateView.setState(StateView.EnumC2248b.FAILED);
+                mStateView.setState(StateView.ResultStatus.FAILED);
             }
             if (this.mListAdapter != null) {
                 this.mListAdapter.notifyDataSetChanged();
@@ -236,7 +236,7 @@ public class LocalMVCompletedFragment extends MVListFragment {
             file = null;
         }
         if (file != null && file.exists()) {
-            VideoPlayManager.m5814a(activity, Uri.fromFile(file).toString(), mVOnlineData.getName());
+            VideoPlayManager.showActionPopup(activity, Uri.fromFile(file).toString(), mVOnlineData.getName());
         }
     }
 
@@ -256,18 +256,18 @@ public class LocalMVCompletedFragment extends MVListFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.LocalMVCompletedFragment$a */
     /* loaded from: classes.dex */
-    public static class C1524a extends MVListFragment.AbstractView$OnClickListenerC1592a {
+    public static class InnerHolder extends MVListFragment.AbstractView$OnClickListenerC1592a {
 
         /* renamed from: a */
-        private HashMap<String, Bitmap> f5163a;
+        private HashMap<String, Bitmap> bitmapMap;
 
-        private C1524a() {
-            this.f5163a = new HashMap<>();
+        private InnerHolder() {
+            this.bitmapMap = new HashMap<>();
         }
 
         /* renamed from: a */
-        public void m5637a(String str, Bitmap bitmap) {
-            this.f5163a.put(str, bitmap);
+        public void refreshListData25(String str, Bitmap bitmap) {
+            this.bitmapMap.put(str, bitmap);
             notifyDataSetChanged();
         }
 
@@ -279,46 +279,46 @@ public class LocalMVCompletedFragment extends MVListFragment {
             if (this.dataList != null) {
                 MVOnlineData mVOnlineData2 = (MVOnlineData) this.dataList.get(i);
                 view.setTag(R.id.view_bind_data, mVOnlineData2);
-                MVListFragment.AbstractView$OnClickListenerC1592a.C1594a c1594a = (MVListFragment.AbstractView$OnClickListenerC1592a.C1594a) view.getTag();
-                c1594a.m5537c().setText(mVOnlineData2.getName());
-                c1594a.m5535d().setText(mVOnlineData2.getSinger());
-                c1594a.m5541a().setTag(R.id.view_bind_data, mVOnlineData2);
-                c1594a.m5541a().setOnClickListener(this);
-                ImageView m5533e = c1594a.m5533e();
-                m5533e.setImageResource(R.drawable.img_mv_default_image);
+                MVListFragment.AbstractView$OnClickListenerC1592a.ViewHolder19 c1594a = (MVListFragment.AbstractView$OnClickListenerC1592a.ViewHolder19) view.getTag();
+                c1594a.getMvName().setText(mVOnlineData2.getName());
+                c1594a.getMvDescription().setText(mVOnlineData2.getSinger());
+                c1594a.getMenuView().setTag(R.id.view_bind_data, mVOnlineData2);
+                c1594a.getMenuView().setOnClickListener(this);
+                ImageView getMvImg = c1594a.getMvImg();
+                getMvImg.setImageResource(R.drawable.img_mv_default_image);
                 String str = (String) LocalMVCompletedFragment.mMvFilePath.get(mVOnlineData2.hashCode());
                 if (str != null) {
-                    if (this.f5163a.containsKey(str)) {
-                        Bitmap bitmap = this.f5163a.get(str);
+                    if (this.bitmapMap.containsKey(str)) {
+                        Bitmap bitmap = this.bitmapMap.get(str);
                         if (bitmap != null) {
-                            m5533e.setImageDrawable(new BitmapDrawable(bitmap));
+                            getMvImg.setImageDrawable(new BitmapDrawable(bitmap));
                         }
                     } else {
                         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.GET_MV_THUMBNAIL, str));
                     }
                 }
-                ThemeManager.applyTheme(c1594a.m5537c(), ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.applyTheme(c1594a.m5535d(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeManager.applyTheme(c1594a.m5539b(), ThemeElement.SONG_LIST_ITEM_MENU_IMAGE);
-                ThemeUtils.applyIconText(c1594a.m5539b(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(c1594a.getMvName(), ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(c1594a.getMvDescription(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(c1594a.getMenuIconImage(), ThemeElement.SONG_LIST_ITEM_MENU_IMAGE);
+                ThemeUtils.applyIconText(c1594a.getMenuIconImage(), (int) R.string.icon_arrow_down, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
             }
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.AbstractView$OnClickListenerC1592a
         /* renamed from: a */
-        protected ActionItem[] mo5544a(MVOnlineData mVOnlineData) {
+        protected ActionItem[] getActionItemArray3(MVOnlineData mVOnlineData) {
             return new ActionItem[]{new ActionItem(100, 0, (int) R.string.watch_mv), new ActionItem((int) ApShareReceiveFragment.WHAT_GET_SHARED_LIST_COMPLETE, 0, (int) R.string.delete_mv)};
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.AbstractView$OnClickListenerC1592a
         /* renamed from: a */
-        protected void mo5542a(ActionItem actionItem, int i, MVOnlineData mVOnlineData) {
-            switch (actionItem.m7005e()) {
+        protected void handleActionItem2(ActionItem actionItem, int i, MVOnlineData mVOnlineData) {
+            switch (actionItem.getStateValue()) {
                 case 100:
-                    m5636b(mVOnlineData);
+                    handleMvOnlineData(mVOnlineData);
                     return;
                 case ApShareReceiveFragment.WHAT_GET_SHARED_LIST_COMPLETE /* 101 */:
-                    m5635c(mVOnlineData);
+                    refreshListData24(mVOnlineData);
                     return;
                 default:
                     throw new UnsupportedOperationException("this id not defined in the dialog");
@@ -326,27 +326,27 @@ public class LocalMVCompletedFragment extends MVListFragment {
         }
 
         /* renamed from: b */
-        protected void m5636b(MVOnlineData mVOnlineData) {
-            LocalMVCompletedFragment.playLocalMv(mVOnlineData, this.f5263e);
+        protected void handleMvOnlineData(MVOnlineData mVOnlineData) {
+            LocalMVCompletedFragment.playLocalMv(mVOnlineData, this.activity3);
         }
 
         /* renamed from: c */
-        protected void m5635c(final MVOnlineData mVOnlineData) {
+        protected void refreshListData24(final MVOnlineData mVOnlineData) {
             final File downloadFile = LocalMVCompletedFragment.getDownloadFile(mVOnlineData);
             if (downloadFile != null) {
-                new MessageDialog(this.f5263e, this.f5263e.getString(R.string.remove_confirm, new Object[]{FileUtils.getFilename(downloadFile.getPath())}), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.main.findsong.LocalMVCompletedFragment.a.1
+                new MessageDialog(this.activity3, this.activity3.getString(R.string.remove_confirm, new Object[]{FileUtils.getFilename(downloadFile.getPath())}), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.main.findsong.LocalMVCompletedFragment.a.1
                     @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                     /* renamed from: a  reason: avoid collision after fix types in other method */
                     public void onClick(MessageDialog messageDialog) {
                         downloadFile.delete();
-                        C1524a.this.dataList.remove(mVOnlineData);
-                        C1524a.this.notifyDataSetChanged();
-                        int count = C1524a.this.getCount();
+                        InnerHolder.this.dataList.remove(mVOnlineData);
+                        InnerHolder.this.notifyDataSetChanged();
+                        int count = InnerHolder.this.getCount();
                         if (count == 0) {
-                            LocalMVCompletedFragment.mStateView.setState(StateView.EnumC2248b.FAILED);
+                            LocalMVCompletedFragment.mStateView.setState(StateView.ResultStatus.FAILED);
                         }
                         if (LocalMVCompletedFragment.mListener != null) {
-                            LocalMVCompletedFragment.mListener.mo5633a(count);
+                            LocalMVCompletedFragment.mListener.updateContent68(count);
                         }
                     }
                 }, (BaseDialog.OnClickListener<MessageDialog>) null).show();

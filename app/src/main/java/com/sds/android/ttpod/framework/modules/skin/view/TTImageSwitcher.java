@@ -27,7 +27,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
 
     private static final int RESET_SWITCH = 1;
     /* renamed from: a */
-    private boolean f6914a;
+    private boolean isEnabled;
 
     /* renamed from: b */
     private boolean visible;
@@ -53,7 +53,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
     private int index;
 
     /* renamed from: i */
-    private Drawable f6922i;
+    private Drawable drawable;
 
     /* renamed from: j */
     private Handler handler;
@@ -84,7 +84,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
                     LogUtils.debug("TTImageSwitcher", "handleMessage lookLyricPic USE_SINGLE_BITMAP bitmap width=%d height=%d", Integer.valueOf(bitmap != null ? bitmap.getWidth() : -1), Integer.valueOf(bitmap != null ? bitmap.getHeight() : -1));
                     View nextView = TTImageSwitcher.this.getNextView();
                     if (bitmap == null) {
-                        nextView.setBackground(TTImageSwitcher.this.f6922i);
+                        nextView.setBackground(TTImageSwitcher.this.drawable);
                     } else {
                         nextView.setBackground(new ClipBitmapDrawable(TTImageSwitcher.this.getResources(), bitmap));
                     }
@@ -126,13 +126,13 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
     /* renamed from: a */
     public void startSwitchIfReady() {
         boolean z = this.visible && this.userPresent && this.resetSwitch && this.allowStart;
-        if (z != this.f6914a) {
+        if (z != this.isEnabled) {
             if (z) {
                 scheduleNextSwitch();
             } else {
                 this.handler.removeMessages(2);
             }
-            this.f6914a = z;
+            this.isEnabled = z;
         }
     }
 
@@ -148,7 +148,7 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
         if (this.index < size) {
             nextView.setBackground(new ClipBitmapDrawable(getResources(), this.bitmapArrayList.get(this.index)));
         } else {
-            nextView.setBackground(this.f6922i);
+            nextView.setBackground(this.drawable);
         }
         showNext();
     }
@@ -227,9 +227,9 @@ public class TTImageSwitcher extends ImageSwitcher implements ViewSwitcher.ViewF
 
     public void setDefaultImageDrawable(Drawable drawable) {
         if (drawable instanceof BitmapDrawable) {
-            this.f6922i = new ClipBitmapDrawable(getResources(), ((BitmapDrawable) drawable).getBitmap());
+            this.drawable = new ClipBitmapDrawable(getResources(), ((BitmapDrawable) drawable).getBitmap());
         } else {
-            this.f6922i = drawable;
+            this.drawable = drawable;
         }
     }
 

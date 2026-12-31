@@ -30,7 +30,7 @@ public abstract class BaseEffectListFragment extends BaseFragment implements Ada
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         this.mListView = (ListView) view.findViewById(R.id.listview_effect);
-        this.mAdapter = new C1383a();
+        this.mAdapter = new ListItemAdapter13();
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         this.mListView.setOnItemClickListener(this);
     }
@@ -55,8 +55,8 @@ public abstract class BaseEffectListFragment extends BaseFragment implements Ada
 
     /* renamed from: com.sds.android.ttpod.fragment.audioeffect.BaseEffectListFragment$a */
     /* loaded from: classes.dex */
-    private class C1383a extends BaseAdapter {
-        private C1383a() {
+    private class ListItemAdapter13 extends BaseAdapter {
+        private ListItemAdapter13() {
         }
 
         @Override // android.widget.Adapter

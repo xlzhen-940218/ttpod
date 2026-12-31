@@ -56,34 +56,34 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        getActionBarController().m7189b(R.string.musiccircle_comment);
+        getActionBarController().updateContent18(R.string.musiccircle_comment);
         View inflate = layoutInflater.inflate(R.layout.musiccircle_message_layout, viewGroup, false);
         this.mStateView = (StateView) inflate.findViewById(R.id.musiccircle_message_loading_view);
         this.mListView = (DragUpdateListView) this.mStateView.findViewById(R.id.dragupdate_listview);
         this.mListView.setOnItemClickListener(this);
-        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.1
+        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.1
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 MyCommentsFragment.this.requestComments();
             }
         });
         this.mCommentAdapter = new CommentAdapter(getActivity(), this.mNotices);
-        this.mCommentAdapter.m7561a(new SubPostDetailFragment.InterfaceC0795a() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.2
+        this.mCommentAdapter.setInterfaceC0795a(new SubPostDetailFragment.ActionCallback30() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.2
             @Override // com.sds.android.ttpod.activities.musiccircle.SubPostDetailFragment.InterfaceC0795a
             /* renamed from: a */
-            public void mo7918a(Post post) {
+            public void openTargetFragment4(Post post) {
                 MyCommentsFragment.this.launchFragment(SubPostDetailFragment.createByPost(post, "comment_notice"));
             }
         });
-        this.mCommentAdapter.m7559a(new WrapUserPostListFragment.InterfaceC1704a() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.3
+        this.mCommentAdapter.setInterfaceC1704a(new WrapUserPostListFragment.ActionCallback43() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.3
             @Override // com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.InterfaceC1704a
             /* renamed from: a */
-            public void mo5428a(TTPodUser tTPodUser) {
+            public void openTargetFragment2(TTPodUser tTPodUser) {
                 MyCommentsFragment.this.launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(tTPodUser, "comment_notice"));
             }
         });
         this.mListView.setAdapter((ListAdapter) this.mCommentAdapter);
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         requestComments();
         this.mRequestCode = getArguments().getInt("id");
         this.mResultCode = 0;
@@ -126,21 +126,21 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    MyCommentsFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    MyCommentsFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     MyCommentsFragment.this.requestComments();
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
     }
 
     private void loadNoDataView() {
         View inflate = View.inflate(getActivity(), R.layout.musiccircle_message_empty, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         ((TextView) inflate.findViewById(R.id.note2)).setVisibility(View.VISIBLE);
     }
 
@@ -159,7 +159,7 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
                 showFailedView();
             } else {
                 this.mRequestState = RequestState.REQUESTED_SUCCESS;
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 this.mNotices = dataList;
                 this.mCommentAdapter.setDataList((List) dataList);
                 final Request<BaseResult> clearUnread = NoticeAPI.clearUnread(Preferences.getUserInfo().getAccessToken(), NoticeType.COMMENT.value());
@@ -174,7 +174,7 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
                     }
                 });
             }
-            this.mListView.m1336b();
+            this.mListView.performAction();
         }
     }
 
@@ -189,11 +189,11 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
         int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mCommentAdapter.getCount());
         if (getDataPosition > -1) {
             final Notice item = this.mCommentAdapter.getItem(getDataPosition);
-            PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(0, 0, "回复"), new ActionItem(1, 0, "查看原内容"), new ActionItem(2, 0, "删除")}, "消息", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.6
+            PopupsUtils.getListDialog(getActivity(), new ActionItem[]{new ActionItem(0, 0, "回复"), new ActionItem(1, 0, "查看原内容"), new ActionItem(2, 0, "删除")}, "消息", new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MyCommentsFragment.6
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
-                public void mo5409a(ActionItem actionItem, int i2) {
-                    switch (actionItem.m7005e()) {
+                public void savePreferenceValue5(ActionItem actionItem, int i2) {
+                    switch (actionItem.getStateValue()) {
                         case 0:
                         case 1:
                             if (item.getOriginPost() != null) {
@@ -236,7 +236,7 @@ public class MyCommentsFragment extends SlidingClosableFragment implements Adapt
 
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 public void onRequestFailure(BaseResult baseResult) {
-                    PopupsUtils.m6721a("删除失败");
+                    PopupsUtils.showPopup2("删除失败");
                     //ErrorStatistic.m5232g(deleteNotice.getFinalUri());
                 }
             });

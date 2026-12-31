@@ -28,7 +28,7 @@ import java.util.Date;
 import java.util.Map;
 import java.util.UUID;
 
-@ObserverCommandID(m4563a = {CommandID.NET_WORK_TYPE_CHANGED})
+@ObserverCommandID(getCommandIDArray = {CommandID.NET_WORK_TYPE_CHANGED})
 /* renamed from: com.sds.android.ttpod.framework.modules.h.c */
 /* loaded from: classes.dex */
 public class UnicomFlowModule extends BaseModule {

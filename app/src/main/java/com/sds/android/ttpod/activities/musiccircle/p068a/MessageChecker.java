@@ -12,13 +12,13 @@ import com.sds.android.ttpod.framework.storage.environment.Preferences;
 /* loaded from: classes.dex */
 public final class MessageChecker extends Checker {
     /* JADX INFO: Access modifiers changed from: protected */
-    public MessageChecker(Checker.InterfaceC0796a interfaceC0796a) {
+    public MessageChecker(Checker.ActionCallback interfaceC0796a) {
         super(interfaceC0796a);
     }
 
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker
     /* renamed from: e */
-    protected void mo7935e() {
+    protected void savePreferenceValue() {
         TTPodUser getUserInfo = Preferences.getUserInfo();
         if (getUserInfo != null) {
             NoticeAPI.getNoticeTips(getUserInfo.getAccessToken()).executeAsync((RequestCallback<NewNoticeCountResult>) this);
@@ -27,7 +27,7 @@ public final class MessageChecker extends Checker {
 
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.Checker
     /* renamed from: a */
-    protected boolean mo7936a(BaseResult baseResult) {
+    protected boolean checkCondition(BaseResult baseResult) {
         NewNoticeCount data = ((NewNoticeCountResult) baseResult).getData();
         return data != null && data.getNewMessageTotalCount() > 0;
     }

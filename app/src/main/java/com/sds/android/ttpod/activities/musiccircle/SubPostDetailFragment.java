@@ -19,9 +19,9 @@ public class SubPostDetailFragment extends SlidingClosableFragment {
 
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.SubPostDetailFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0795a {
+    public interface ActionCallback30 {
         /* renamed from: a */
-        void mo7918a(Post post);
+        void openTargetFragment4(Post post);
     }
 
     public SubPostDetailFragment(PostDetailFragment postDetailFragment) {

@@ -7,42 +7,42 @@ import java.text.NumberFormat;
 public class Velocity {
 
     /* renamed from: a */
-    private double f3188a;
+    private double amount;
 
     /* renamed from: b */
-    private long f3189b;
+    private long timeMs;
 
     /* renamed from: c */
-    private long f3190c;
+    private long timeMs2;
 
     /* renamed from: d */
-    private double f3191d = 0.0d;
+    private double amount2 = 0.0d;
 
     public Velocity(long j) {
-        this.f3189b = j;
+        this.timeMs = j;
     }
 
     /* renamed from: a */
-    public String m7626a(long j, long j2) {
-        this.f3190c = j2 - this.f3189b;
-        this.f3188a = j;
-        if (this.f3190c != 0) {
-            this.f3191d = (((this.f3188a / 1024.0d) / 1024.0d) / this.f3190c) * 1000.0d;
+    public String buildText(long j, long j2) {
+        this.timeMs2 = j2 - this.timeMs;
+        this.amount = j;
+        if (this.timeMs2 != 0) {
+            this.amount2 = (((this.amount / 1024.0d) / 1024.0d) / this.timeMs2) * 1000.0d;
         }
-        return m7627a(this.f3191d, 2);
+        return buildText2(this.amount2, 2);
     }
 
     /* renamed from: a */
-    public String m7628a() {
-        return m7627a(this.f3191d, 2) + "MB/s";
+    public String buildText3() {
+        return buildText2(this.amount2, 2) + "MB/s";
     }
 
     public String toString() {
-        return "transfer: " + this.f3188a + ", duaring: " + this.f3190c + ", speed: " + m7628a() + "MB/s";
+        return "transfer: " + this.amount + ", duaring: " + this.timeMs2 + ", speed: " + buildText3() + "MB/s";
     }
 
     /* renamed from: a */
-    private String m7627a(double d, int i) {
+    private String buildText2(double d, int i) {
         NumberFormat numberInstance = NumberFormat.getNumberInstance();
         numberInstance.setMaximumIntegerDigits(i);
         return numberInstance.format(d);

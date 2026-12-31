@@ -49,7 +49,7 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
 
     private void initSubCategoryData(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
         this.mSubCategoryData = subCategoryData;
-        setPlayingGroupName(OnlinePlayingGroupUtils.m6913a(this.mSubCategoryData));
+        setPlayingGroupName(OnlinePlayingGroupUtils.buildText2(this.mSubCategoryData));
         //MusicLibraryStatistic.m5067a("category-detail_" + this.mSubCategoryData.getName() + "_" + //MusicLibraryStatistic.m5069a());
         updateStatisticListenInfo();
         updatePage(onLoadTitleText());
@@ -76,10 +76,10 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
     public void updateCategoryDetailResult(MediaItemListResult mediaItemListResult, String str) {
         if (str != null && str.equals(getRequestId())) {
             this.mResult = mediaItemListResult;
-            ResultHelper.m5665a(this, mediaItemListResult, new ResultHelper.InterfaceC1510a<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.SongCategoryDetailFragment.1
+            ResultHelper.handleILoadFinished(this, mediaItemListResult, new ResultHelper.ActionCallback<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.SongCategoryDetailFragment.1
                 @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
-                public void mo5564a(MediaItemListResult mediaItemListResult2) {
+                public void handleFindSongModuleResult(MediaItemListResult mediaItemListResult2) {
                     SongCategoryDetailFragment.this.updateCategoryDetailView(mediaItemListResult2);
                 }
             });
@@ -95,7 +95,7 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
                     RadioChannel radioChannel = (RadioChannel) it.next();
                     if (this.mId == radioChannel.getChannelId()) {
                         initSubCategoryData(convert(radioChannel));
-                        getDetailHeader().m5488a(this.mSubCategoryData);
+                        getDetailHeader().handleSubCategoryData(this.mSubCategoryData);
                         setTitle(onLoadTitleText());
                     }
                 }
@@ -128,7 +128,7 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
             int getAllPage = getExtra == null ? 1 : getExtra.getAllPage();
             this.mOnlineMediaListFragment.clearMediaList();
             if (getDetailHeader() != null) {
-                getDetailHeader().m5484c();
+                getDetailHeader().performAction();
             }
             updateData(getDataList, Integer.valueOf(getAllPage));
             removeSecondLoadView();
@@ -140,7 +140,7 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     public void doStatisticMediaClick(MediaItem mediaItem) {
         super.doStatisticMediaClick(mediaItem);
-        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6913a(this.mSubCategoryData));
+        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.buildText2(this.mSubCategoryData));
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
@@ -151,7 +151,7 @@ public class SongCategoryDetailFragment extends SceneRecommendFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SceneRecommendFragment
     protected Bundle buildForwardIntroductionArguments() {
         if (this.mSubCategoryData == null) {
-            PopupsUtils.m6760a((int) R.string.post_no_description);
+            PopupsUtils.updateContent((int) R.string.post_no_description);
         }
         Bundle bundle = new Bundle();
         bundle.putString("name", this.mSubCategoryData.getName());

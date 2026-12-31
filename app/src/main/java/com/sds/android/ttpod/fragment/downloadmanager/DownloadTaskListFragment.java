@@ -44,8 +44,8 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
     private View mRightActionView;
     private View mRootView;
     private StateView mStateView;
-    protected C1432a mTaskAdapter;
-    private InterfaceC1436b mTaskCountChangeListener;
+    protected ListItemAdapter15 mTaskAdapter;
+    private ActionCallback35 mTaskCountChangeListener;
     protected ListView mTaskListView;
     protected View mTopActionPanel;
     protected List<DownloadTaskInfo> mTasks = new ArrayList();
@@ -54,9 +54,9 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1436b {
+    public interface ActionCallback35 {
         /* renamed from: a */
-        void mo5633a(int i);
+        void updateContent68(int i);
     }
 
     public abstract void onDropDownMenuClicked(int i);
@@ -106,7 +106,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         this.mTaskListView = (ListView) view.findViewById(R.id.task_list);
         this.mTopActionPanel = getLayoutInflater(bundle).inflate(R.layout.download_list_header, (ViewGroup) this.mTaskListView, false);
         this.mTaskListView.addHeaderView(this.mTopActionPanel);
-        this.mTaskAdapter = new C1432a(getLayoutInflater(bundle));
+        this.mTaskAdapter = new ListItemAdapter15(getLayoutInflater(bundle));
         updateStateViews();
         this.mTasks = readTaskList();
         updateListVisibility();
@@ -154,7 +154,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         ((ImageView) this.mTopActionPanel.findViewById(R.id.right_action_icon)).setImageResource(i2);
     }
 
-    public void setOnTaskCountChangeListener(InterfaceC1436b interfaceC1436b) {
+    public void setOnTaskCountChangeListener(ActionCallback35 interfaceC1436b) {
         this.mTaskCountChangeListener = interfaceC1436b;
     }
 
@@ -195,29 +195,29 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     public final void notifyTaskListChanged() {
         if (this.mTaskCountChangeListener != null) {
-            this.mTaskCountChangeListener.mo5633a(this.mTasks.size());
+            this.mTaskCountChangeListener.updateContent68(this.mTasks.size());
         }
-        this.mTaskAdapter.m5708a(this.mTasks);
+        this.mTaskAdapter.refreshListData26(this.mTasks);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void updateStateViews() {
         if (needFailedState()) {
             if (this.mTasks == null) {
-                this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                this.mStateView.setState(StateView.ResultStatus.LOADING);
                 return;
             } else if (this.mTasks.size() == 0) {
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
                 configFailedView(this.mFailedView);
                 return;
             } else if (this.mTasks.size() > 0) {
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 return;
             } else {
                 return;
             }
         }
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
     }
 
     protected boolean needFailedState() {
@@ -246,39 +246,39 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment$a */
     /* loaded from: classes.dex */
-    public class C1432a extends BaseAdapter {
+    public class ListItemAdapter15 extends BaseAdapter {
 
         /* renamed from: c */
-        private final LayoutInflater f5023c;
+        private final LayoutInflater layoutInflater;
 
         /* renamed from: b */
-        private SparseArray f5022b = new SparseArray();
+        private SparseArray sparseArray = new SparseArray();
 
         /* renamed from: d */
-        private List<DownloadTaskInfo> f5024d = new ArrayList();
+        private List<DownloadTaskInfo> downloadTaskInfoList = new ArrayList();
 
-        public C1432a(LayoutInflater layoutInflater) {
-            this.f5023c = layoutInflater;
-            this.f5022b.append(3, DownloadTaskListFragment.this.getString(R.string.download_paused));
-            this.f5022b.append(5, DownloadTaskListFragment.this.getString(R.string.download_failed));
-            this.f5022b.append(0, DownloadTaskListFragment.this.getString(R.string.download_waiting));
+        public ListItemAdapter15(LayoutInflater layoutInflater) {
+            this.layoutInflater = layoutInflater;
+            this.sparseArray.append(3, DownloadTaskListFragment.this.getString(R.string.download_paused));
+            this.sparseArray.append(5, DownloadTaskListFragment.this.getString(R.string.download_failed));
+            this.sparseArray.append(0, DownloadTaskListFragment.this.getString(R.string.download_waiting));
         }
 
         /* renamed from: a */
-        public void m5708a(List<DownloadTaskInfo> list) {
+        public void refreshListData26(List<DownloadTaskInfo> list) {
             DownloadTaskListFragment.this.updateStateViews();
-            this.f5024d = list;
+            this.downloadTaskInfoList = list;
             DownloadTaskListFragment.this.mTaskAdapter.notifyDataSetChanged();
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            return this.f5024d.size();
+            return this.downloadTaskInfoList.size();
         }
 
         @Override // android.widget.Adapter
         public Object getItem(int i) {
-            return this.f5024d.get(i);
+            return this.downloadTaskInfoList.get(i);
         }
 
         @Override // android.widget.Adapter
@@ -288,35 +288,35 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
 
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
-            C1435a c1435a;
+            CustomThemeObserver3 c1435a;
             View view2;
             if (view == null) {
-                view2 = this.f5023c.inflate(R.layout.download_list_item, viewGroup, false);
-                C1435a c1435a2 = new C1435a((ViewGroup) view2);
+                view2 = this.layoutInflater.inflate(R.layout.download_list_item, viewGroup, false);
+                CustomThemeObserver3 c1435a2 = new CustomThemeObserver3((ViewGroup) view2);
                 view2.setTag(c1435a2);
                 c1435a = c1435a2;
             } else {
-                c1435a = (C1435a) view.getTag();
+                c1435a = (CustomThemeObserver3) view.getTag();
                 view2 = view;
             }
-            m5714a(i, c1435a);
+            executeDeleteDownloadTask(i, c1435a);
             return view2;
         }
 
         /* renamed from: a */
-        private void m5714a(int i, C1435a c1435a) {
+        private void executeDeleteDownloadTask(int i, CustomThemeObserver3 c1435a) {
             final DownloadTaskInfo downloadTaskInfo = (DownloadTaskInfo) getItem(i);
-            m5712a(c1435a, downloadTaskInfo);
+            handleC1435a(c1435a, downloadTaskInfo);
             if (!StringUtils.isEmpty(downloadTaskInfo.getAudioQuality())) {
-                m5713a(c1435a.f5034g, downloadTaskInfo);
+                handleIconTextView(c1435a.flagQualityView2, downloadTaskInfo);
             } else {
-                c1435a.f5034g.setVisibility(View.GONE);
+                c1435a.flagQualityView2.setVisibility(View.GONE);
             }
-            c1435a.f5035h.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.a.1
+            c1435a.downloadDelete.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
                     //SUserUtils.m4956a(SAction.ACTION_DOWNING_SINGLE_CLICK_DELETE, SPage.PAGE_NONE);
-                    PopupsUtils.m6733a(DownloadTaskListFragment.this.getActivity(), C1432a.this.m5710a(downloadTaskInfo), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.a.1.1
+                    PopupsUtils.handleContext2(DownloadTaskListFragment.this.getActivity(), ListItemAdapter15.this.buildText7(downloadTaskInfo), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment.a.1.1
                         @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                         /* renamed from: a  reason: avoid collision after fix types in other method */
                         public void onClick(MessageDialog messageDialog) {
@@ -327,18 +327,18 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
                     });
                 }
             });
-            m5709a(downloadTaskInfo, c1435a);
+            executeGetTaskDownloadedLength(downloadTaskInfo, c1435a);
             c1435a.notifyThemeChanged(ThemeUtils.getSkinProtocolPath());
         }
 
         /* renamed from: a */
-        private void m5712a(C1435a c1435a, DownloadTaskInfo downloadTaskInfo) {
-            c1435a.f5030c.setText(m5710a(downloadTaskInfo));
+        private void handleC1435a(CustomThemeObserver3 c1435a, DownloadTaskInfo downloadTaskInfo) {
+            c1435a.textviewDownloadItemFilename.setText(buildText7(downloadTaskInfo));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public String m5710a(DownloadTaskInfo downloadTaskInfo) {
+        public String buildText7(DownloadTaskInfo downloadTaskInfo) {
             String m8401k = FileUtils.getFilenameWithoutExtension(downloadTaskInfo.getSavePath());
             if (DownloadTaskInfo.TYPE_AUDIO.equals(downloadTaskInfo.getType())) {
                 List<String> m8335c = StringUtils.stringToArray(m8401k, "-");
@@ -348,7 +348,7 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         }
 
         /* renamed from: a */
-        private void m5709a(DownloadTaskInfo downloadTaskInfo, C1435a c1435a) {
+        private void executeGetTaskDownloadedLength(DownloadTaskInfo downloadTaskInfo, CustomThemeObserver3 c1435a) {
             int i;
             int i2;
             Integer fileLength = downloadTaskInfo.getFileLength();
@@ -367,21 +367,21 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
                     break;
             }
             if (i == 0) {
-                c1435a.f5031d.setProgress(downloadTaskInfo.getDownloadProgress().intValue());
+                c1435a.progressbarDownloadItem.setProgress(downloadTaskInfo.getDownloadProgress().intValue());
             }
-            c1435a.f5031d.setVisibility(i);
-            c1435a.f5033f.setText((String) this.f5022b.get(downloadTaskInfo.getState().intValue()));
-            c1435a.f5033f.setVisibility(8 == i ? View.VISIBLE : View.GONE);
+            c1435a.progressbarDownloadItem.setVisibility(i);
+            c1435a.textviewDownloadItemHintInfo.setText((String) this.sparseArray.get(downloadTaskInfo.getState().intValue()));
+            c1435a.textviewDownloadItemHintInfo.setVisibility(8 == i ? View.VISIBLE : View.GONE);
             if (fileLength == null || fileLength.intValue() <= 0) {
-                c1435a.f5032e.setVisibility(View.GONE);
+                c1435a.textivewDownloadItemProgress.setVisibility(View.GONE);
                 return;
             }
-            c1435a.f5032e.setText(DownloadTaskListFragment.this.getString(R.string.download_size_ratio, String.format("%.1f", Float.valueOf((i2 >> 16) / 16.0f)), String.format("%.1f", Float.valueOf((fileLength.intValue() >> 16) / 16.0f))));
-            c1435a.f5032e.setVisibility(View.VISIBLE);
+            c1435a.textivewDownloadItemProgress.setText(DownloadTaskListFragment.this.getString(R.string.download_size_ratio, String.format("%.1f", Float.valueOf((i2 >> 16) / 16.0f)), String.format("%.1f", Float.valueOf((fileLength.intValue() >> 16) / 16.0f))));
+            c1435a.textivewDownloadItemProgress.setVisibility(View.VISIBLE);
         }
 
         /* renamed from: a */
-        private void m5713a(IconTextView iconTextView, DownloadTaskInfo downloadTaskInfo) {
+        private void handleIconTextView(IconTextView iconTextView, DownloadTaskInfo downloadTaskInfo) {
             AudioQuality valueOf = AudioQuality.valueOf(downloadTaskInfo.getAudioQuality());
             if (valueOf.ordinal() >= AudioQuality.SUPER.ordinal()) {
                 iconTextView.setVisibility(View.VISIBLE);
@@ -395,48 +395,48 @@ public abstract class DownloadTaskListFragment extends BaseFragment {
         /* JADX INFO: Access modifiers changed from: package-private */
         /* renamed from: com.sds.android.ttpod.fragment.downloadmanager.DownloadTaskListFragment$a$a */
         /* loaded from: classes.dex */
-        public final class C1435a extends ThemeManager.ThemeObserver {
+        public final class CustomThemeObserver3 extends ThemeManager.ThemeObserver {
 
             /* renamed from: b */
-            private View f5029b;
+            private View view14;
 
             /* renamed from: c */
-            private TextView f5030c;
+            private TextView textviewDownloadItemFilename;
 
             /* renamed from: d */
-            private ProgressBar f5031d;
+            private ProgressBar progressbarDownloadItem;
 
             /* renamed from: e */
-            private TextView f5032e;
+            private TextView textivewDownloadItemProgress;
 
             /* renamed from: f */
-            private TextView f5033f;
+            private TextView textviewDownloadItemHintInfo;
 
             /* renamed from: g */
-            private IconTextView f5034g;
+            private IconTextView flagQualityView2;
 
             /* renamed from: h */
-            private IconTextView f5035h;
+            private IconTextView downloadDelete;
 
-            private C1435a(ViewGroup viewGroup) {
-                this.f5029b = viewGroup;
-                this.f5030c = (TextView) viewGroup.findViewById(R.id.textview_download_item_filename);
-                this.f5031d = (ProgressBar) viewGroup.findViewById(R.id.progressbar_download_item);
-                this.f5032e = (TextView) viewGroup.findViewById(R.id.textivew_download_item_progress);
-                this.f5033f = (TextView) viewGroup.findViewById(R.id.textview_download_item_hint_info);
-                this.f5034g = (IconTextView) viewGroup.findViewById(R.id.flag_quality_view);
-                this.f5035h = (IconTextView) viewGroup.findViewById(R.id.download_delete);
+            private CustomThemeObserver3(ViewGroup viewGroup) {
+                this.view14 = viewGroup;
+                this.textviewDownloadItemFilename = (TextView) viewGroup.findViewById(R.id.textview_download_item_filename);
+                this.progressbarDownloadItem = (ProgressBar) viewGroup.findViewById(R.id.progressbar_download_item);
+                this.textivewDownloadItemProgress = (TextView) viewGroup.findViewById(R.id.textivew_download_item_progress);
+                this.textviewDownloadItemHintInfo = (TextView) viewGroup.findViewById(R.id.textview_download_item_hint_info);
+                this.flagQualityView2 = (IconTextView) viewGroup.findViewById(R.id.flag_quality_view);
+                this.downloadDelete = (IconTextView) viewGroup.findViewById(R.id.download_delete);
             }
 
             @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
             /* renamed from: a */
             protected void onThemeLoaded() {
-                ThemeManager.applyTheme(this.f5029b, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-                ThemeManager.applyTheme(this.f5031d, ThemeElement.COMMON_PROGRESS_BAR);
-                ThemeManager.applyTheme(this.f5030c, ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.applyTheme(this.f5032e, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeManager.applyTheme(this.f5033f, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-                ThemeUtils.applyIconTextColor(this.f5035h, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(this.view14, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+                ThemeManager.applyTheme(this.progressbarDownloadItem, ThemeElement.COMMON_PROGRESS_BAR);
+                ThemeManager.applyTheme(this.textviewDownloadItemFilename, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(this.textivewDownloadItemProgress, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeManager.applyTheme(this.textviewDownloadItemHintInfo, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ThemeUtils.applyIconTextColor(this.downloadDelete, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
             }
         }
     }

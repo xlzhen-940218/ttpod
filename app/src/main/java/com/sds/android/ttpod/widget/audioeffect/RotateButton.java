@@ -20,144 +20,144 @@ import com.sds.android.ttpod.framework.p106a.BitmapUtils;
 public class RotateButton extends View {
 
     /* renamed from: a */
-    static final /* synthetic */ boolean f8189a;
+    static final /* synthetic */ boolean CONST_ENABLED;
 
     /* renamed from: l */
-    private static final double[] f8190l;
+    private static final double[] CONST_DOUBLE_ARRAY;
 
     /* renamed from: m */
-    private static final float[] f8191m;
+    private static final float[] CONST_FLOAT_ARRAY;
 
     /* renamed from: b */
-    private Bitmap f8192b;
+    private Bitmap bitmap;
 
     /* renamed from: c */
-    private Bitmap f8193c;
+    private Bitmap bitmap2;
 
     /* renamed from: d */
-    private Bitmap f8194d;
+    private Bitmap bitmap3;
 
     /* renamed from: e */
-    private Bitmap f8195e;
+    private Bitmap bitmap4;
 
     /* renamed from: f */
-    private Bitmap f8196f;
+    private Bitmap bitmap5;
 
     /* renamed from: g */
-    private Bitmap f8197g;
+    private Bitmap bitmap6;
 
     /* renamed from: h */
-    private Bitmap f8198h;
+    private Bitmap bitmap7;
 
     /* renamed from: i */
-    private Bitmap f8199i;
+    private Bitmap bitmap8;
 
     /* renamed from: j */
-    private Bitmap f8200j;
+    private Bitmap bitmap9;
 
     /* renamed from: k */
-    private Paint f8201k;
+    private Paint paint;
 
     /* renamed from: n */
-    private Point[] f8202n;
+    private Point[] pointArray;
 
     /* renamed from: o */
-    private int f8203o;
+    private int stateValue;
 
     /* renamed from: p */
-    private InterfaceC2261b f8204p;
+    private ActionCallback actionCallback;
 
     /* renamed from: q */
-    private float f8205q;
+    private float ratio;
 
     /* renamed from: r */
-    private boolean f8206r;
+    private boolean isEnabled;
 
     /* renamed from: s */
-    private Point f8207s;
+    private Point point;
 
     /* renamed from: t */
-    private String f8208t;
+    private String text;
 
     /* renamed from: u */
-    private String f8209u;
+    private String text2;
 
     /* renamed from: v */
-    private float f8210v;
+    private float ratio2;
 
     /* renamed from: w */
-    private boolean f8211w;
+    private boolean isEnabled2;
 
     /* renamed from: x */
-    private Bitmap f8212x;
+    private Bitmap bitmap10;
 
     /* renamed from: y */
-    private int f8213y;
+    private int stateValue2;
 
     /* renamed from: com.sds.android.ttpod.widget.audioeffect.RotateButton$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2261b {
+    public interface ActionCallback {
         /* renamed from: a */
-        void m1375a(RotateButton rotateButton, int i, int i2);
+        void handleRotateButton(RotateButton rotateButton, int i, int i2);
     }
 
     static {
-        f8189a = !RotateButton.class.desiredAssertionStatus();
-        f8190l = new double[]{225.0d, 198.0d, 171.0d, 144.0d, 117.0d, 90.0d, 63.0d, 36.0d, 9.0d, 342.0d, 315.0d, 288.0d, 261.0d, 234.0d, 207.0d};
-        f8191m = new float[]{225.0f, 252.0f, 279.0f, 306.0f, 333.0f, 360.0f, 27.0f, 54.0f, 81.0f, 108.0f, 135.0f};
+        CONST_ENABLED = !RotateButton.class.desiredAssertionStatus();
+        CONST_DOUBLE_ARRAY = new double[]{225.0d, 198.0d, 171.0d, 144.0d, 117.0d, 90.0d, 63.0d, 36.0d, 9.0d, 342.0d, 315.0d, 288.0d, 261.0d, 234.0d, 207.0d};
+        CONST_FLOAT_ARRAY = new float[]{225.0f, 252.0f, 279.0f, 306.0f, 333.0f, 360.0f, 27.0f, 54.0f, 81.0f, 108.0f, 135.0f};
     }
 
     public void setLeftText(String str) {
-        this.f8208t = str;
+        this.text = str;
     }
 
     public void setRightText(String str) {
-        this.f8209u = str;
+        this.text2 = str;
     }
 
-    public void setOnRotateChangeListener(InterfaceC2261b interfaceC2261b) {
-        this.f8204p = interfaceC2261b;
+    public void setOnRotateChangeListener(ActionCallback interfaceC2261b) {
+        this.actionCallback = interfaceC2261b;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1394a(int i, int i2) {
-        float m1377b = C2259a.m1377b(new Point(i, i2));
-        if (m1377b <= f8191m[f8191m.length - 1] || m1377b >= 210.0f) {
-            this.f8205q = m1377b;
+    public void updateContent(int i, int i2) {
+        float computeValue2 = ItemHolder.computeValue2(new Point(i, i2));
+        if (computeValue2 <= CONST_FLOAT_ARRAY[CONST_FLOAT_ARRAY.length - 1] || computeValue2 >= 210.0f) {
+            this.ratio = computeValue2;
         }
     }
 
     /* renamed from: a */
-    public void m1393a(Bitmap bitmap, Bitmap bitmap2) {
-        this.f8192b = bitmap;
-        this.f8193c = bitmap2;
+    public void handleBitmap3(Bitmap bitmap, Bitmap bitmap2) {
+        this.bitmap = bitmap;
+        this.bitmap2 = bitmap2;
         invalidate();
     }
 
     /* renamed from: b */
-    public void m1387b(Bitmap bitmap, Bitmap bitmap2) {
-        this.f8194d = bitmap;
-        this.f8195e = bitmap2;
-        if (this.f8194d != null) {
-            m1395a(Math.min(this.f8194d.getWidth() / 2, this.f8194d.getHeight() / 2) - (this.f8213y * this.f8210v));
+    public void handleBitmap2(Bitmap bitmap, Bitmap bitmap2) {
+        this.bitmap3 = bitmap;
+        this.bitmap4 = bitmap2;
+        if (this.bitmap3 != null) {
+            handleRatio(Math.min(this.bitmap3.getWidth() / 2, this.bitmap3.getHeight() / 2) - (this.stateValue2 * this.ratio2));
         }
         invalidate();
     }
 
     public void setHalfReference(Bitmap bitmap) {
-        this.f8212x = bitmap;
+        this.bitmap10 = bitmap;
     }
 
     /* renamed from: c */
-    public void m1384c(Bitmap bitmap, Bitmap bitmap2) {
-        this.f8196f = bitmap;
-        this.f8197g = bitmap2;
+    public void handleBitmap(Bitmap bitmap, Bitmap bitmap2) {
+        this.bitmap5 = bitmap;
+        this.bitmap6 = bitmap2;
         invalidate();
     }
 
     public void setLeftRightBalance(boolean z) {
-        this.f8211w = z;
+        this.isEnabled2 = z;
     }
 
     public int getNumberOfCalibration() {
@@ -165,38 +165,38 @@ public class RotateButton extends View {
     }
 
     public void setCalibration(int i) {
-        if (!f8189a && f8191m.length != 11) {
+        if (!CONST_ENABLED && CONST_FLOAT_ARRAY.length != 11) {
             throw new AssertionError();
         }
         if (i >= 0 && i < 11) {
-            this.f8205q = f8191m[i];
-            this.f8203o = i;
+            this.ratio = CONST_FLOAT_ARRAY[i];
+            this.stateValue = i;
             postInvalidate();
         }
     }
 
     public RotateButton(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
-        this.f8192b = null;
-        this.f8193c = null;
-        this.f8194d = null;
-        this.f8195e = null;
-        this.f8196f = null;
-        this.f8197g = null;
-        this.f8198h = null;
-        this.f8199i = null;
-        this.f8200j = null;
-        this.f8201k = null;
-        this.f8202n = new Point[14];
-        this.f8203o = 5;
-        this.f8204p = null;
-        this.f8205q = 360.0f;
-        this.f8206r = false;
-        this.f8207s = new Point();
-        this.f8208t = null;
-        this.f8209u = null;
-        this.f8210v = getResources().getDisplayMetrics().density;
-        this.f8212x = null;
+        this.bitmap = null;
+        this.bitmap2 = null;
+        this.bitmap3 = null;
+        this.bitmap4 = null;
+        this.bitmap5 = null;
+        this.bitmap6 = null;
+        this.bitmap7 = null;
+        this.bitmap8 = null;
+        this.bitmap9 = null;
+        this.paint = null;
+        this.pointArray = new Point[14];
+        this.stateValue = 5;
+        this.actionCallback = null;
+        this.ratio = 360.0f;
+        this.isEnabled = false;
+        this.point = new Point();
+        this.text = null;
+        this.text2 = null;
+        this.ratio2 = getResources().getDisplayMetrics().density;
+        this.bitmap10 = null;
         setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.widget.audioeffect.RotateButton.1
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
@@ -206,28 +206,28 @@ public class RotateButton extends View {
                         if (parent != null) {
                             parent.requestDisallowInterceptTouchEvent(true);
                         }
-                        RotateButton.this.f8206r = true;
+                        RotateButton.this.isEnabled = true;
                         RotateButton.this.postInvalidate();
                         ((Vibrator) RotateButton.this.getContext().getSystemService("vibrator")).vibrate(50L);
                         break;
                     case 1:
-                        if (RotateButton.this.f8204p != null) {
-                            RotateButton.this.f8204p.m1375a(RotateButton.this, RotateButton.this.f8203o, 10);
+                        if (RotateButton.this.actionCallback != null) {
+                            RotateButton.this.actionCallback.handleRotateButton(RotateButton.this, RotateButton.this.stateValue, 10);
                         }
-                        RotateButton.this.f8206r = false;
+                        RotateButton.this.isEnabled = false;
                         RotateButton.this.postInvalidate();
-                        RotateButton.this.setCalibration(RotateButton.this.f8203o);
+                        RotateButton.this.setCalibration(RotateButton.this.stateValue);
                         break;
                     case 2:
-                        RotateButton.this.m1394a((int) (motionEvent.getX() - RotateButton.this.f8207s.x), (int) (-(motionEvent.getY() - RotateButton.this.f8207s.y)));
-                        RotateButton.this.f8203o = RotateButton.this.m1396a();
+                        RotateButton.this.updateContent((int) (motionEvent.getX() - RotateButton.this.point.x), (int) (-(motionEvent.getY() - RotateButton.this.point.y)));
+                        RotateButton.this.stateValue = RotateButton.this.computeValue3();
                         RotateButton.this.postInvalidate();
-                        RotateButton.this.setCalibration(RotateButton.this.f8203o);
+                        RotateButton.this.setCalibration(RotateButton.this.stateValue);
                         break;
                     case 3:
-                        RotateButton.this.f8206r = false;
+                        RotateButton.this.isEnabled = false;
                         RotateButton.this.postInvalidate();
-                        RotateButton.this.setCalibration(RotateButton.this.f8203o);
+                        RotateButton.this.setCalibration(RotateButton.this.stateValue);
                         break;
                 }
                 return true;
@@ -237,80 +237,80 @@ public class RotateButton extends View {
         BitmapUtils c1780b = new BitmapUtils();
         c1780b.setNewSDK(false);
         Resources resources = getResources();
-        m1387b(c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_normal), c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_pressed));
-        m1393a(c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_indicator_normal), c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_indicator_pressed));
-        m1384c(c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_graduation_normal), c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_graduation_pressed));
-        this.f8208t = "-";
-        this.f8209u = "+";
-        this.f8213y = 2;
-        this.f8198h = c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_up);
-        this.f8199i = c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_down);
-        this.f8200j = c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_ring);
-        this.f8201k = new Paint();
-        this.f8201k.setAntiAlias(true);
-        this.f8201k.setStyle(Paint.Style.FILL);
-        this.f8201k.setStrokeWidth(4.0f);
-        this.f8201k.setColor(Color.parseColor("#1f2223"));
+        handleBitmap2(c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_normal), c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_pressed));
+        handleBitmap3(c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_indicator_normal), c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_indicator_pressed));
+        handleBitmap(c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_graduation_normal), c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_graduation_pressed));
+        this.text = "-";
+        this.text2 = "+";
+        this.stateValue2 = 2;
+        this.bitmap7 = c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_up);
+        this.bitmap8 = c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_down);
+        this.bitmap9 = c1780b.decodeResource(resources, R.drawable.img_background_effect_rotatebutton_ring);
+        this.paint = new Paint();
+        this.paint.setAntiAlias(true);
+        this.paint.setStyle(Paint.Style.FILL);
+        this.paint.setStrokeWidth(4.0f);
+        this.paint.setColor(Color.parseColor("#1f2223"));
     }
 
     /* renamed from: a */
-    private void m1395a(float f) {
+    private void handleRatio(float f) {
         for (int i = 0; i < 14; i++) {
-            double cos = Math.cos(Math.toRadians(f8190l[i])) * f;
-            double sin = Math.sin(Math.toRadians(f8190l[i])) * f;
-            this.f8202n[i] = null;
-            this.f8202n[i] = new Point(((int) cos) + this.f8207s.x, this.f8207s.y - ((int) sin));
+            double cos = Math.cos(Math.toRadians(CONST_DOUBLE_ARRAY[i])) * f;
+            double sin = Math.sin(Math.toRadians(CONST_DOUBLE_ARRAY[i])) * f;
+            this.pointArray[i] = null;
+            this.pointArray[i] = new Point(((int) cos) + this.point.x, this.point.y - ((int) sin));
         }
     }
 
     @Override // android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        this.f8207s.x = ((i3 - i) + 1) / 2;
-        this.f8207s.y = ((i4 - i2) + 1) / 2;
-        if (this.f8194d != null) {
-            m1395a(Math.min(this.f8194d.getWidth() / 2, this.f8194d.getHeight() / 2) - (this.f8213y * this.f8210v));
+        this.point.x = ((i3 - i) + 1) / 2;
+        this.point.y = ((i4 - i2) + 1) / 2;
+        if (this.bitmap3 != null) {
+            handleRatio(Math.min(this.bitmap3.getWidth() / 2, this.bitmap3.getHeight() / 2) - (this.stateValue2 * this.ratio2));
         }
     }
 
     public void setRadiusOffset(int i) {
-        this.f8213y = i;
+        this.stateValue2 = i;
     }
 
     /* renamed from: a */
-    private void m1392a(Canvas canvas) {
-        if (this.f8194d != null && this.f8195e != null) {
+    private void handleCanvas5(Canvas canvas) {
+        if (this.bitmap3 != null && this.bitmap4 != null) {
             canvas.save();
-            if (this.f8206r) {
-                canvas.drawBitmap(this.f8195e, this.f8207s.x - (this.f8195e.getWidth() / 2), this.f8207s.y - (this.f8195e.getHeight() / 2), (Paint) null);
+            if (this.isEnabled) {
+                canvas.drawBitmap(this.bitmap4, this.point.x - (this.bitmap4.getWidth() / 2), this.point.y - (this.bitmap4.getHeight() / 2), (Paint) null);
             } else {
-                canvas.drawBitmap(this.f8194d, this.f8207s.x - (this.f8194d.getWidth() / 2), this.f8207s.y - (this.f8194d.getHeight() / 2), (Paint) null);
+                canvas.drawBitmap(this.bitmap3, this.point.x - (this.bitmap3.getWidth() / 2), this.point.y - (this.bitmap3.getHeight() / 2), (Paint) null);
             }
             canvas.restore();
         }
     }
 
     /* renamed from: b */
-    private void m1386b(Canvas canvas) {
-        if (this.f8200j != null) {
+    private void handleCanvas4(Canvas canvas) {
+        if (this.bitmap9 != null) {
             canvas.save();
-            int width = this.f8207s.x - (this.f8200j.getWidth() / 2);
-            int height = this.f8207s.y - (this.f8200j.getHeight() / 2);
-            canvas.drawBitmap(this.f8200j, width, height, (Paint) null);
-            canvas.drawArc(new RectF(width - 2, height - 2, width + this.f8200j.getWidth() + 4, height + this.f8200j.getHeight() + 4), 30.0f, (this.f8203o * 24) - 240, true, this.f8201k);
+            int width = this.point.x - (this.bitmap9.getWidth() / 2);
+            int height = this.point.y - (this.bitmap9.getHeight() / 2);
+            canvas.drawBitmap(this.bitmap9, width, height, (Paint) null);
+            canvas.drawArc(new RectF(width - 2, height - 2, width + this.bitmap9.getWidth() + 4, height + this.bitmap9.getHeight() + 4), 30.0f, (this.stateValue * 24) - 240, true, this.paint);
             canvas.restore();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public int m1396a() {
+    public int computeValue3() {
         int i = 0;
         while (true) {
             if (i >= 14) {
                 i = 0;
                 break;
-            } else if (Math.abs(this.f8205q - (360.0d - f8190l[i])) < 13.5d || 360.0d - Math.abs(this.f8205q - (360.0d - f8190l[i])) < 13.5d) {
+            } else if (Math.abs(this.ratio - (360.0d - CONST_DOUBLE_ARRAY[i])) < 13.5d || 360.0d - Math.abs(this.ratio - (360.0d - CONST_DOUBLE_ARRAY[i])) < 13.5d) {
                 break;
             } else {
                 i++;
@@ -327,22 +327,22 @@ public class RotateButton extends View {
     }
 
     /* renamed from: c */
-    private void m1383c(Canvas canvas) {
-        if (this.f8212x != null) {
+    private void handleCanvas3(Canvas canvas) {
+        if (this.bitmap10 != null) {
             canvas.save();
-            canvas.drawBitmap(this.f8212x, this.f8207s.x - (this.f8212x.getWidth() / 2), 0, (Paint) null);
+            canvas.drawBitmap(this.bitmap10, this.point.x - (this.bitmap10.getWidth() / 2), 0, (Paint) null);
             canvas.restore();
         }
     }
 
     /* renamed from: d */
-    private void m1381d(Canvas canvas) {
-        if (this.f8192b != null && this.f8193c != null) {
+    private void handleCanvas2(Canvas canvas) {
+        if (this.bitmap != null && this.bitmap2 != null) {
             canvas.save();
-            canvas.rotate(this.f8205q, this.f8207s.x, this.f8207s.y);
-            Bitmap bitmap = this.f8206r ? this.f8193c : this.f8192b;
-            int width = this.f8207s.x - ((bitmap.getWidth() + 1) / 2);
-            int height = this.f8207s.y - ((bitmap.getHeight() + 1) / 2);
+            canvas.rotate(this.ratio, this.point.x, this.point.y);
+            Bitmap bitmap = this.isEnabled ? this.bitmap2 : this.bitmap;
+            int width = this.point.x - ((bitmap.getWidth() + 1) / 2);
+            int height = this.point.y - ((bitmap.getHeight() + 1) / 2);
             Paint paint = new Paint();
             paint.setFilterBitmap(true);
             canvas.drawBitmap(bitmap, width, height, paint);
@@ -351,13 +351,13 @@ public class RotateButton extends View {
     }
 
     /* renamed from: e */
-    private void m1379e(Canvas canvas) {
-        if (this.f8198h != null || this.f8199i != null) {
+    private void handleCanvas(Canvas canvas) {
+        if (this.bitmap7 != null || this.bitmap8 != null) {
             canvas.save();
             float left = getLeft();
-            float bottom = (getBottom() - this.f8199i.getHeight()) - (10.0f * this.f8210v);
-            canvas.drawBitmap(this.f8199i, left, bottom, (Paint) null);
-            canvas.drawBitmap(this.f8198h, (getWidth() - this.f8198h.getWidth()) - left, bottom, (Paint) null);
+            float bottom = (getBottom() - this.bitmap8.getHeight()) - (10.0f * this.ratio2);
+            canvas.drawBitmap(this.bitmap8, left, bottom, (Paint) null);
+            canvas.drawBitmap(this.bitmap7, (getWidth() - this.bitmap7.getWidth()) - left, bottom, (Paint) null);
             canvas.restore();
         }
     }
@@ -365,22 +365,22 @@ public class RotateButton extends View {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        m1386b(canvas);
-        m1392a(canvas);
-        m1383c(canvas);
-        m1381d(canvas);
-        m1379e(canvas);
+        handleCanvas4(canvas);
+        handleCanvas5(canvas);
+        handleCanvas3(canvas);
+        handleCanvas2(canvas);
+        handleCanvas(canvas);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.widget.audioeffect.RotateButton$a */
     /* loaded from: classes.dex */
-    public static class C2259a {
+    public static class ItemHolder {
 
         /* JADX INFO: Access modifiers changed from: package-private */
         /* renamed from: com.sds.android.ttpod.widget.audioeffect.RotateButton$a$a */
         /* loaded from: classes.dex */
-        public enum EnumC2260a {
+        public enum StateType {
             QUAD_NONE,
             QUAD_ONE,
             QUAD_TWO,
@@ -389,34 +389,34 @@ public class RotateButton extends View {
         }
 
         /* renamed from: a */
-        public static EnumC2260a m1378a(Point point) {
+        public static StateType getStateType(Point point) {
             if (point.x == 0 || point.y == 0) {
-                return EnumC2260a.QUAD_NONE;
+                return StateType.QUAD_NONE;
             }
             if (point.x > 0) {
                 if (point.y > 0) {
-                    return EnumC2260a.QUAD_ONE;
+                    return StateType.QUAD_ONE;
                 }
-                return EnumC2260a.QUAD_TWO;
+                return StateType.QUAD_TWO;
             } else if (point.y < 0) {
-                return EnumC2260a.QUAD_THREE;
+                return StateType.QUAD_THREE;
             } else {
-                return EnumC2260a.QUAD_FOUR;
+                return StateType.QUAD_FOUR;
             }
         }
 
         /* renamed from: b */
-        public static int m1377b(Point point) {
-            return (int) (m1376c(point) * 57.295780490442965d);
+        public static int computeValue2(Point point) {
+            return (int) (computeValue(point) * 57.295780490442965d);
         }
 
         /* renamed from: c */
-        private static double m1376c(Point point) {
+        private static double computeValue(Point point) {
             if (point.x == 0 && point.y == 0) {
                 return 0.0d;
             }
             double asin = Math.asin(point.x / Math.sqrt((point.x * point.x) + (point.y * point.y)));
-            switch (m1378a(point)) {
+            switch (getStateType(point)) {
                 case QUAD_ONE:
                     return asin;
                 case QUAD_TWO:
@@ -447,10 +447,10 @@ public class RotateButton extends View {
     protected void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
-        if (this.f8194d != null) {
-            size = this.f8194d.getWidth();
-            size2 = this.f8194d.getHeight();
+        if (this.bitmap3 != null) {
+            size = this.bitmap3.getWidth();
+            size2 = this.bitmap3.getHeight();
         }
-        setMeasuredDimension((int) (size + (this.f8210v * 20.0f)), (int) (size2 + (this.f8210v * 20.0f)));
+        setMeasuredDimension((int) (size + (this.ratio2 * 20.0f)), (int) (size2 + (this.ratio2 * 20.0f)));
     }
 }

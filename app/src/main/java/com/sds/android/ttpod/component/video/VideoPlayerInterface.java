@@ -6,11 +6,11 @@ import android.content.Context;
 /* loaded from: classes.dex */
 public interface VideoPlayerInterface {
     /* renamed from: a */
-    void mo5783a();
+    void executeAddDownloadTask2();
 
     /* renamed from: a */
-    void mo5782a(Context context, String str, String str2);
+    void handleContext(Context context, String str, String str2);
 
     /* renamed from: c */
-    String mo5781c();
+    String buildText2();
 }

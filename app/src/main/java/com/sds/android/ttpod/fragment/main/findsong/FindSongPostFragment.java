@@ -20,7 +20,7 @@ public class FindSongPostFragment extends FindSongBaseViewFragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         if (this.mFindSongPostView == null) {
             this.mFindSongPostView = createPostGallery();
-            this.mFindSongPostView.m1586a((ArrayList<RecommendData>) getModuleData().getDataList());
+            this.mFindSongPostView.handleRecommendDataList((ArrayList<RecommendData>) getModuleData().getDataList());
             this.mFindSongPostView.setEnableAutoScroll(true);
         }
         return this.mFindSongPostView;
@@ -32,10 +32,10 @@ public class FindSongPostFragment extends FindSongBaseViewFragment {
         int m7229a = DisplayUtils.dp2px(4);
         layoutParams.setMargins(m7229a, m7229a, m7229a, m7229a);
         posterGallery.setLayoutParams(layoutParams);
-        posterGallery.setPosterCallback(new PosterGallery.InterfaceC2222a() { // from class: com.sds.android.ttpod.fragment.main.findsong.FindSongPostFragment.1
+        posterGallery.setPosterCallback(new PosterGallery.ActionCallback18() { // from class: com.sds.android.ttpod.fragment.main.findsong.FindSongPostFragment.1
             @Override // com.sds.android.ttpod.widget.PosterGallery.InterfaceC2222a
             /* renamed from: a */
-            public View.OnClickListener mo1583a(int i) {
+            public View.OnClickListener getOnClickListener(int i) {
                 return FindSongPostFragment.this.createItemOnClickListener(i);
             }
         });

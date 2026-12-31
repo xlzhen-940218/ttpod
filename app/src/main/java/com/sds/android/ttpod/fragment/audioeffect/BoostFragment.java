@@ -38,7 +38,7 @@ public class BoostFragment extends BaseFragment {
     private static int mTreble;
     private static int mVirtualizer;
     private TextView mBassText;
-    private RunnableC1387a mBoostCommandRunable;
+    private ActionRunnable5 mBoostCommandRunable;
     private RadialProgressWidget mButtonBass;
     private RadialProgressWidget mButtonTreble;
     private RadialProgressWidget mButtonVirtualizer;
@@ -50,9 +50,9 @@ public class BoostFragment extends BaseFragment {
     private TextView mTrebleText;
     private TextView mVirtualizerText;
     private static Handler mHandler = new Handler(Looper.getMainLooper());
-    private static LinkedList<RunnableC1387a> mBassQueue = new LinkedList<>();
-    private static LinkedList<RunnableC1387a> mVirtualizerQueue = new LinkedList<>();
-    private static LinkedList<RunnableC1387a> mTrebleQueue = new LinkedList<>();
+    private static LinkedList<ActionRunnable5> mBassQueue = new LinkedList<>();
+    private static LinkedList<ActionRunnable5> mVirtualizerQueue = new LinkedList<>();
+    private static LinkedList<ActionRunnable5> mTrebleQueue = new LinkedList<>();
     private boolean mBoostAjust = false;
     private float mBalance = -1.0f;
     private View.OnClickListener mOnClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.audioeffect.BoostFragment.1
@@ -69,10 +69,10 @@ public class BoostFragment extends BaseFragment {
             }
         }
     };
-    private RadialProgressWidget.InterfaceC2256b mOnRotateChangeListener = new RadialProgressWidget.InterfaceC2256b() { // from class: com.sds.android.ttpod.fragment.audioeffect.BoostFragment.2
+    private RadialProgressWidget.ActionCallback2 mOnRotateChangeListener = new RadialProgressWidget.ActionCallback2() { // from class: com.sds.android.ttpod.fragment.audioeffect.BoostFragment.2
         @Override // com.sds.android.ttpod.widget.audioeffect.RadialProgressWidget.InterfaceC2256b
         /* renamed from: a */
-        public void mo1397a(RadialProgressWidget radialProgressWidget, int i) {
+        public void handleRadialProgressWidget(RadialProgressWidget radialProgressWidget, int i) {
             if (radialProgressWidget == BoostFragment.this.mButtonBass) {
                 BoostFragment.this.setBassValue(i);
             } else if (radialProgressWidget == BoostFragment.this.mButtonTreble) {
@@ -108,32 +108,32 @@ public class BoostFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.audioeffect.BoostFragment$a */
     /* loaded from: classes.dex */
-    public static class RunnableC1387a implements Runnable {
+    public static class ActionRunnable5 implements Runnable {
 
         /* renamed from: a */
-        private CommandID f4944a;
+        private CommandID commandID;
 
         /* renamed from: b */
-        private int f4945b;
+        private int stateValue39;
 
-        public RunnableC1387a(CommandID commandID, int i) {
-            this.f4944a = commandID;
-            this.f4945b = i;
+        public ActionRunnable5(CommandID commandID, int i) {
+            this.commandID = commandID;
+            this.stateValue39 = i;
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            CommandCenter.getInstance().postInvokeResult(new Command(this.f4944a, Integer.valueOf(RadialProgressWidget.m1402c(this.f4945b))));
-            if (this.f4944a == CommandID.SET_BASSBOOST) {
-                int unused = BoostFragment.mBass = this.f4945b;
+            CommandCenter.getInstance().postInvokeResult(new Command(this.commandID, Integer.valueOf(RadialProgressWidget.computeValue(this.stateValue39))));
+            if (this.commandID == CommandID.SET_BASSBOOST) {
+                int unused = BoostFragment.mBass = this.stateValue39;
                 BoostFragment.mBassQueue.remove(this);
             }
-            if (this.f4944a == CommandID.SET_TREBLEBOOST) {
-                int unused2 = BoostFragment.mTreble = this.f4945b;
+            if (this.commandID == CommandID.SET_TREBLEBOOST) {
+                int unused2 = BoostFragment.mTreble = this.stateValue39;
                 BoostFragment.mTrebleQueue.remove(this);
             }
-            if (this.f4944a == CommandID.SET_VIRTUALIZER) {
-                int unused3 = BoostFragment.mVirtualizer = this.f4945b;
+            if (this.commandID == CommandID.SET_VIRTUALIZER) {
+                int unused3 = BoostFragment.mVirtualizer = this.stateValue39;
                 BoostFragment.mVirtualizerQueue.remove(this);
             }
         }
@@ -208,19 +208,19 @@ public class BoostFragment extends BaseFragment {
 
     public void updateView(AudioEffectParam audioEffectParam) {
         if (audioEffectParam != null) {
-            int m1404b = RadialProgressWidget.m1404b(audioEffectParam.getBass());
-            if (mBass != m1404b) {
-                mBass = m1404b;
-                this.mButtonBass.setCurrentValue(m1404b);
-                this.mBassText.setText(String.valueOf(m1404b));
+            int computeValue2 = RadialProgressWidget.computeValue2(audioEffectParam.getBass());
+            if (mBass != computeValue2) {
+                mBass = computeValue2;
+                this.mButtonBass.setCurrentValue(computeValue2);
+                this.mBassText.setText(String.valueOf(computeValue2));
             }
-            int m1404b2 = RadialProgressWidget.m1404b(audioEffectParam.getTreble());
+            int m1404b2 = RadialProgressWidget.computeValue2(audioEffectParam.getTreble());
             if (mTreble != m1404b2) {
                 mTreble = m1404b2;
                 this.mButtonTreble.setCurrentValue(m1404b2);
                 this.mTrebleText.setText(String.valueOf(m1404b2));
             }
-            int m1404b3 = RadialProgressWidget.m1404b(audioEffectParam.getVirtualizer());
+            int m1404b3 = RadialProgressWidget.computeValue2(audioEffectParam.getVirtualizer());
             if (mVirtualizer != m1404b3) {
                 mVirtualizer = m1404b3;
                 this.mButtonVirtualizer.setCurrentValue(m1404b3);
@@ -251,7 +251,7 @@ public class BoostFragment extends BaseFragment {
         if (mVirtualizerQueue.size() > 0) {
             mHandler.removeCallbacks(mVirtualizerQueue.remove(0));
         }
-        this.mBoostCommandRunable = new RunnableC1387a(CommandID.SET_VIRTUALIZER, i);
+        this.mBoostCommandRunable = new ActionRunnable5(CommandID.SET_VIRTUALIZER, i);
         mVirtualizerQueue.add(this.mBoostCommandRunable);
         this.mVirtualizerText.setText(String.valueOf(i));
     }
@@ -266,7 +266,7 @@ public class BoostFragment extends BaseFragment {
         if (mTrebleQueue.size() > 0) {
             mHandler.removeCallbacks(mTrebleQueue.remove(0));
         }
-        this.mBoostCommandRunable = new RunnableC1387a(CommandID.SET_TREBLEBOOST, i);
+        this.mBoostCommandRunable = new ActionRunnable5(CommandID.SET_TREBLEBOOST, i);
         mTrebleQueue.add(this.mBoostCommandRunable);
         this.mTrebleText.setText(String.valueOf(i));
     }
@@ -281,7 +281,7 @@ public class BoostFragment extends BaseFragment {
         if (mBassQueue.size() > 0) {
             mHandler.removeCallbacks(mBassQueue.remove(0));
         }
-        this.mBoostCommandRunable = new RunnableC1387a(CommandID.SET_BASSBOOST, i);
+        this.mBoostCommandRunable = new ActionRunnable5(CommandID.SET_BASSBOOST, i);
         mBassQueue.add(this.mBoostCommandRunable);
         this.mBassText.setText(String.valueOf(i));
     }

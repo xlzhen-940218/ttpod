@@ -5,38 +5,38 @@ package com.sds.android.ttpod.component.landscape.p100d;
 public final class SizeF {
 
     /* renamed from: a */
-    private float f4576a;
+    private float ratio;
 
     /* renamed from: b */
-    private float f4577b;
+    private float ratio2;
 
     public SizeF() {
-        this.f4576a = 0.0f;
-        this.f4577b = 0.0f;
+        this.ratio = 0.0f;
+        this.ratio2 = 0.0f;
     }
 
     public SizeF(float f, float f2) {
-        this.f4576a = f;
-        this.f4577b = f2;
+        this.ratio = f;
+        this.ratio2 = f2;
     }
 
     /* renamed from: a */
-    public float m6141a() {
-        return this.f4576a;
+    public float getRatio() {
+        return this.ratio;
     }
 
     /* renamed from: a */
-    public void m6140a(float f) {
-        this.f4576a = f;
+    public void setRatio(float f) {
+        this.ratio = f;
     }
 
     /* renamed from: b */
-    public float m6138b() {
-        return this.f4577b;
+    public float getRatio2() {
+        return this.ratio2;
     }
 
     /* renamed from: b */
-    public void m6137b(float f) {
-        this.f4577b = f;
+    public void setRatio2(float f) {
+        this.ratio2 = f;
     }
 }

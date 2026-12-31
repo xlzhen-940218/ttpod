@@ -19,101 +19,101 @@ import java.util.BitSet;
 public abstract class AbstractExpandableListAdapter extends WrapperListAdapterImpl {
 
     /* renamed from: a */
-    private View f8310a;
+    private View view10;
 
     /* renamed from: c */
-    private int f8311c;
+    private int stateValue32;
 
     /* renamed from: d */
-    private int f8312d;
+    private int stateValue33;
 
     /* renamed from: e */
-    private BitSet f8313e;
+    private BitSet bitSet;
 
     /* renamed from: f */
-    private final SparseIntArray f8314f;
+    private final SparseIntArray sparseIntArray;
 
     /* renamed from: g */
-    private ViewGroup f8315g;
+    private ViewGroup viewGroup3;
 
     /* renamed from: h */
-    private InterfaceC2279a f8316h;
+    private ActionCallback25 actionCallback252;
 
     /* renamed from: com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2279a {
+    public interface ActionCallback25 {
         void onCollapse(View view, int i);
 
         void onExpand(View view, int i);
     }
 
     /* renamed from: a */
-    public abstract View mo1258a(View view);
+    public abstract View getViewValue6(View view);
 
     /* renamed from: b */
-    public abstract View mo1257b(View view);
+    public abstract View getViewValue5(View view);
 
     public AbstractExpandableListAdapter(ListAdapter listAdapter) {
         super(listAdapter);
-        this.f8310a = null;
-        this.f8311c = -1;
-        this.f8312d = 200;
-        this.f8313e = new BitSet();
-        this.f8314f = new SparseIntArray(10);
+        this.view10 = null;
+        this.stateValue32 = -1;
+        this.stateValue33 = 200;
+        this.bitSet = new BitSet();
+        this.sparseIntArray = new SparseIntArray(10);
     }
 
     /* renamed from: a */
-    public void m1283a(InterfaceC2279a interfaceC2279a) {
-        this.f8316h = interfaceC2279a;
+    public void setActionCallback252(ActionCallback25 interfaceC2279a) {
+        this.actionCallback252 = interfaceC2279a;
     }
 
     /* renamed from: a */
-    public int m1292a() {
-        return this.f8311c;
+    public int getStateValue32() {
+        return this.stateValue32;
     }
 
     /* renamed from: a */
-    private void m1291a(int i, View view, int i2) {
-        if (this.f8316h != null) {
+    private void updateContent28(int i, View view, int i2) {
+        if (this.actionCallback252 != null) {
             if (i == 0) {
-                this.f8316h.onExpand(view, i2);
+                this.actionCallback252.onExpand(view, i2);
             } else if (i == 1) {
-                this.f8316h.onCollapse(view, i2);
+                this.actionCallback252.onCollapse(view, i2);
             }
         }
     }
 
     @Override // com.sds.android.ttpod.widget.expandablelist.WrapperListAdapterImpl, android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
-        this.f8315g = viewGroup;
-        View view2 = this.f8340b.getView(i, view, viewGroup);
-        m1287a(view2, i);
+        this.viewGroup3 = viewGroup;
+        View view2 = this.listAdapter.getView(i, view, viewGroup);
+        handleView13(view2, i);
         return view2;
     }
 
     /* renamed from: b */
-    public int m1279b() {
-        return this.f8312d;
+    public int getStateValue33() {
+        return this.stateValue33;
     }
 
     /* renamed from: c */
-    public boolean m1274c() {
-        return this.f8311c != -1;
+    public boolean checkCondition15() {
+        return this.stateValue32 != -1;
     }
 
     /* renamed from: a */
-    private void m1287a(View view, int i) {
-        View mo1258a = mo1258a(view);
-        View mo1257b = mo1257b(view);
-        if (mo1258a != null && mo1257b != null) {
-            mo1257b.measure(view.getWidth(), view.getHeight());
-            m1275b(mo1258a, mo1257b, i);
-            mo1257b.requestLayout();
+    private void handleView13(View view, int i) {
+        View getViewValue6 = getViewValue6(view);
+        View getViewValue5 = getViewValue5(view);
+        if (getViewValue6 != null && getViewValue5 != null) {
+            getViewValue5.measure(view.getWidth(), view.getHeight());
+            setupClickListeners2(getViewValue6, getViewValue5, i);
+            getViewValue5.requestLayout();
         }
     }
 
     /* renamed from: a */
-    private void m1286a(final View view, View view2, int i) {
+    private void handleView12(final View view, View view2, int i) {
         Animation animation = view2.getAnimation();
         if (animation != null && animation.hasStarted() && !animation.hasEnded()) {
             animation.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter.1
@@ -135,31 +135,31 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
         view2.setAnimation(null);
         int i2 = view2.getVisibility() == View.VISIBLE ? 1 : 0;
         if (i2 == 0) {
-            this.f8313e.set(i, true);
+            this.bitSet.set(i, true);
         } else {
-            this.f8313e.set(i, false);
+            this.bitSet.set(i, false);
         }
         if (i2 == 0) {
-            if (this.f8311c != -1 && this.f8311c != i) {
-                if (this.f8310a != null) {
-                    m1276b(this.f8310a, 1);
-                    m1291a(1, this.f8310a, this.f8311c);
+            if (this.stateValue32 != -1 && this.stateValue32 != i) {
+                if (this.view10 != null) {
+                    handleView10(this.view10, 1);
+                    updateContent28(1, this.view10, this.stateValue32);
                 }
-                this.f8313e.set(this.f8311c, false);
+                this.bitSet.set(this.stateValue32, false);
             }
-            this.f8310a = view2;
-            this.f8311c = i;
-        } else if (this.f8311c == i) {
-            this.f8311c = -1;
+            this.view10 = view2;
+            this.stateValue32 = i;
+        } else if (this.stateValue32 == i) {
+            this.stateValue32 = -1;
         }
-        m1276b(view2, i2);
-        m1291a(i2, view2, i);
+        handleView10(view2, i2);
+        updateContent28(i2, view2, i);
     }
 
     /* renamed from: b */
-    private void m1276b(final View view, final int i) {
+    private void handleView10(final View view, final int i) {
         ExpandCollapseAnimation expandCollapseAnimation = new ExpandCollapseAnimation(view, i);
-        expandCollapseAnimation.setDuration(m1279b());
+        expandCollapseAnimation.setDuration(getStateValue33());
         expandCollapseAnimation.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter.2
             @Override // android.view.animation.Animation.AnimationListener
             public void onAnimationStart(Animation animation) {
@@ -171,17 +171,17 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
 
             @Override // android.view.animation.Animation.AnimationListener
             public void onAnimationEnd(Animation animation) {
-                if (i == 0 && (AbstractExpandableListAdapter.this.f8315g instanceof ListView)) {
-                    ListView listView = (ListView) AbstractExpandableListAdapter.this.f8315g;
+                if (i == 0 && (AbstractExpandableListAdapter.this.viewGroup3 instanceof ListView)) {
+                    ListView listView = (ListView) AbstractExpandableListAdapter.this.viewGroup3;
                     int bottom = view.getBottom();
                     Rect rect = new Rect();
                     boolean globalVisibleRect = view.getGlobalVisibleRect(rect);
                     Rect rect2 = new Rect();
                     listView.getGlobalVisibleRect(rect2);
                     if (!globalVisibleRect) {
-                        listView.smoothScrollBy(bottom, AbstractExpandableListAdapter.this.m1279b());
+                        listView.smoothScrollBy(bottom, AbstractExpandableListAdapter.this.getStateValue33());
                     } else if (rect2.bottom == rect.bottom) {
-                        listView.smoothScrollBy(bottom, AbstractExpandableListAdapter.this.m1279b());
+                        listView.smoothScrollBy(bottom, AbstractExpandableListAdapter.this.getStateValue33());
                     }
                 }
             }
@@ -190,78 +190,78 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
     }
 
     /* renamed from: c */
-    private void m1273c(View view, int i) {
+    private void handleView9(View view, int i) {
         int i2 = view.getVisibility() == View.VISIBLE ? 1 : 0;
         if (i2 == 0) {
-            this.f8313e.set(i, true);
+            this.bitSet.set(i, true);
         } else {
-            this.f8313e.set(i, false);
+            this.bitSet.set(i, false);
         }
         if (i2 == 0) {
-            if (this.f8311c != -1 && this.f8311c != i) {
-                if (this.f8310a != null) {
-                    m1271e(this.f8310a, 1);
-                    m1291a(1, this.f8310a, this.f8311c);
+            if (this.stateValue32 != -1 && this.stateValue32 != i) {
+                if (this.view10 != null) {
+                    handleView7(this.view10, 1);
+                    updateContent28(1, this.view10, this.stateValue32);
                 }
-                this.f8313e.set(this.f8311c, false);
+                this.bitSet.set(this.stateValue32, false);
             }
-            this.f8310a = view;
-            this.f8311c = i;
-        } else if (this.f8311c == i) {
-            this.f8311c = -1;
+            this.view10 = view;
+            this.stateValue32 = i;
+        } else if (this.stateValue32 == i) {
+            this.stateValue32 = -1;
         }
-        m1271e(view, i2);
-        m1291a(i2, view, i);
+        handleView7(view, i2);
+        updateContent28(i2, view, i);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1285a(View view, View view2, int i, boolean z) {
+    public void handleView11(View view, View view2, int i, boolean z) {
         if (z) {
-            m1286a(view, view2, i);
+            handleView12(view, view2, i);
         } else {
-            m1273c(view2, i);
+            handleView9(view2, i);
         }
     }
 
     /* renamed from: b */
-    private void m1275b(View view, final View view2, final int i) {
-        if (view2 == this.f8310a && i != this.f8311c) {
-            this.f8310a = null;
+    private void setupClickListeners2(View view, final View view2, final int i) {
+        if (view2 == this.view10 && i != this.stateValue32) {
+            this.view10 = null;
         }
-        if (i == this.f8311c) {
-            this.f8310a = view2;
+        if (i == this.stateValue32) {
+            this.view10 = view2;
         }
-        if (this.f8314f.get(i, -1) == -1) {
-            this.f8314f.put(i, view2.getMeasuredHeight());
-            m1272d(view2, i);
+        if (this.sparseIntArray.get(i, -1) == -1) {
+            this.sparseIntArray.put(i, view2.getMeasuredHeight());
+            handleView8(view2, i);
         } else {
-            m1272d(view2, i);
+            handleView8(view2, i);
         }
         if (!(view instanceof IconTextView) || !((CustomClickIconTextView) view).isOnClickEventCustomized()) {
             view.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter.3
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view3) {
-                    AbstractExpandableListAdapter.this.m1285a(view3, view2, i, false);
+                    AbstractExpandableListAdapter.this.handleView11(view3, view2, i, false);
                 }
             });
         }
     }
 
     /* renamed from: d */
-    private void m1272d(View view, int i) {
+    private void handleView8(View view, int i) {
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
-        if (this.f8313e.get(i)) {
+        if (this.bitSet.get(i)) {
             view.setVisibility(View.VISIBLE);
             layoutParams.bottomMargin = 0;
             return;
         }
         view.setVisibility(View.GONE);
-        layoutParams.bottomMargin = 0 - this.f8314f.get(i);
+        layoutParams.bottomMargin = 0 - this.sparseIntArray.get(i);
     }
 
     /* renamed from: e */
-    private void m1271e(View view, int i) {
+    private void handleView7(View view, int i) {
         int measuredHeight = view.getMeasuredHeight();
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
         if (i == 0) {
@@ -271,8 +271,8 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
             view.setVisibility(View.GONE);
             layoutParams.bottomMargin = -measuredHeight;
         }
-        if (i == 0 && (this.f8315g instanceof ListView)) {
-            ListView listView = (ListView) this.f8315g;
+        if (i == 0 && (this.viewGroup3 instanceof ListView)) {
+            ListView listView = (ListView) this.viewGroup3;
             Rect rect = new Rect();
             ((View) view.getParent()).getGlobalVisibleRect(rect);
             Rect rect2 = new Rect();
@@ -285,43 +285,43 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
     }
 
     /* renamed from: a */
-    public boolean m1280a(boolean z) {
-        if (m1274c()) {
-            if (this.f8310a != null) {
+    public boolean checkCondition16(boolean z) {
+        if (checkCondition15()) {
+            if (this.view10 != null) {
                 if (z) {
-                    m1276b(this.f8310a, 1);
+                    handleView10(this.view10, 1);
                 } else {
-                    m1271e(this.f8310a, 1);
+                    handleView7(this.view10, 1);
                 }
             }
-            this.f8313e.set(this.f8311c, false);
-            m1291a(1, this.f8310a, this.f8311c);
-            this.f8311c = -1;
+            this.bitSet.set(this.stateValue32, false);
+            updateContent28(1, this.view10, this.stateValue32);
+            this.stateValue32 = -1;
             return true;
         }
         return false;
     }
 
     /* renamed from: a */
-    public Parcelable m1288a(Parcelable parcelable) {
+    public Parcelable getParcelable(Parcelable parcelable) {
         SavedState savedState = new SavedState(parcelable);
-        savedState.f8326b = this.f8311c;
-        savedState.f8325a = this.f8313e;
+        savedState.stateValue34 = this.stateValue32;
+        savedState.bitSet2 = this.bitSet;
         return savedState;
     }
 
     /* renamed from: a */
-    public void m1284a(SavedState savedState) {
+    public void handleSavedState(SavedState savedState) {
         if (savedState == null) {
             return;
         }
-        this.f8311c = savedState.f8326b;
-        this.f8313e = savedState.f8325a;
+        this.stateValue32 = savedState.stateValue34;
+        this.bitSet = savedState.bitSet2;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static BitSet m1278b(Parcel parcel) {
+    public static BitSet getBitSet(Parcel parcel) {
         BitSet bitSet = new BitSet();
         if (parcel != null) {
             int readInt = parcel.readInt();
@@ -334,7 +334,7 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public static void m1277b(Parcel parcel, BitSet bitSet) {
+    public static void handleParcel(Parcel parcel, BitSet bitSet) {
         if (parcel != null && bitSet != null) {
             parcel.writeInt(bitSet.cardinality());
             int i = -1;
@@ -367,30 +367,30 @@ public abstract class AbstractExpandableListAdapter extends WrapperListAdapterIm
         };
 
         /* renamed from: a */
-        private BitSet f8325a;
+        private BitSet bitSet2;
 
         /* renamed from: b */
-        private int f8326b;
+        private int stateValue34;
 
         SavedState(Parcelable parcelable) {
             super(parcelable);
-            this.f8325a = null;
-            this.f8326b = -1;
+            this.bitSet2 = null;
+            this.stateValue34 = -1;
         }
 
         private SavedState(Parcel parcel) {
             super(parcel);
-            this.f8325a = null;
-            this.f8326b = -1;
-            this.f8326b = parcel.readInt();
-            this.f8325a = AbstractExpandableListAdapter.m1278b(parcel);
+            this.bitSet2 = null;
+            this.stateValue34 = -1;
+            this.stateValue34 = parcel.readInt();
+            this.bitSet2 = AbstractExpandableListAdapter.getBitSet(parcel);
         }
 
         @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
-            parcel.writeInt(this.f8326b);
-            AbstractExpandableListAdapter.m1277b(parcel, this.f8325a);
+            parcel.writeInt(this.stateValue34);
+            AbstractExpandableListAdapter.handleParcel(parcel, this.bitSet2);
         }
     }
 }

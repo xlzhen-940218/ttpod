@@ -36,7 +36,7 @@ public class RepostInputActivity extends BaseInputActivity {
             return;
         }
         onSendFail();
-        PopupsUtils.m6721a("转发失败");
+        PopupsUtils.showPopup2("转发失败");
     }
 
     @Override // com.sds.android.ttpod.activities.musiccircle.BaseInputActivity

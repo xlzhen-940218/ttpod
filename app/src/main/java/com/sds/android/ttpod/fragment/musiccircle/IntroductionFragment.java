@@ -34,7 +34,7 @@ public class IntroductionFragment extends SlidingClosableFragment {
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         super.onCreateContentView(layoutInflater, viewGroup, bundle);
         this.mContent = layoutInflater.inflate(R.layout.fragment_post_introduction, (ViewGroup) null);
-        getActionBarController().m7193a((CharSequence) getArguments().getString("name"));
+        getActionBarController().updateContent20((CharSequence) getArguments().getString("name"));
         initTweetView(getArguments().getString("desc"));
         initHeaderImage(getArguments().getString(User.KEY_AVATAR));
         initTagView(getArguments().getString("tags"));

@@ -36,9 +36,9 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
     private static final String TAG = "ActionBarFragment";
     private ActionBarController mActionBarController;
     private ListPopupWindow mDropDownMenu;
-    private ActionBarController.C1070a mMenuAction;
+    private ActionBarController.ViewHolder mMenuAction;
     private View mRootView;
-    private ActionBarController.C1070a mSearchAction;
+    private ActionBarController.ViewHolder mSearchAction;
     private View mShadowView;
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -51,31 +51,31 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
     @Override // androidx.fragment.app.Fragment
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.mRootView = View.inflate(getActivity(), R.layout.activity_actionbar, null);
-        this.mActionBarController = ActionBarController.m7197a(this.mRootView.findViewById(R.id.action_bar_controller));
-        this.mActionBarController.m7196a(new ActionBarController.InterfaceC1073c() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.1
+        this.mActionBarController = ActionBarController.getActionBarControllerValue(this.mRootView.findViewById(R.id.action_bar_controller));
+        this.mActionBarController.setActionCallback2(new ActionBarController.ActionCallback2() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1073c
             /* renamed from: a */
-            public void mo5380a(ActionBarController actionBarController) {
+            public void handleActionBarController(ActionBarController actionBarController) {
                 ActionBarFragment.this.onTitleClicked();
             }
         });
         addCustomActions();
         if (needSearchAction()) {
-            this.mSearchAction = this.mActionBarController.m7198a(getResources().getDrawable(R.drawable.cmmusic_search), "searchAction");
-            this.mSearchAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.2
+            this.mSearchAction = this.mActionBarController.getViewHolder3(getResources().getDrawable(R.drawable.cmmusic_search), "searchAction");
+            this.mSearchAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.2
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */
-                public void mo5433a(ActionBarController.C1070a c1070a) {
+                public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                     ActionBarFragment.this.onSearchActionClicked();
                 }
             });
         }
         if (needMenuAction()) {
-            this.mMenuAction = this.mActionBarController.m7198a((Drawable) null, "menuAction");
-            this.mMenuAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.3
+            this.mMenuAction = this.mActionBarController.getViewHolder3((Drawable) null, "menuAction");
+            this.mMenuAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.3
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */
-                public void mo5433a(ActionBarController.C1070a c1070a) {
+                public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                     ActionBarFragment.this.onToggleMenuView(true);
                 }
             });
@@ -110,26 +110,26 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
     /* JADX INFO: Access modifiers changed from: protected */
     public void hideFixedAction() {
         if (needMenuAction()) {
-            this.mMenuAction.m7172a();
+            this.mMenuAction.performAction11();
         }
         if (needSearchAction()) {
-            this.mSearchAction.m7172a();
+            this.mSearchAction.performAction11();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void showFixedAction() {
         if (needMenuAction()) {
-            this.mMenuAction.m7163b();
+            this.mMenuAction.performAction10();
         }
         if (needSearchAction()) {
-            this.mSearchAction.m7163b();
+            this.mSearchAction.performAction10();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void hideActionBar() {
-        this.mActionBarController.m7180c(false);
+        this.mActionBarController.updateContent15(false);
         setActivityBodyMarginTop(0);
         if (this.mShadowView != null) {
             this.mShadowView.setVisibility(View.GONE);
@@ -137,7 +137,7 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
     }
 
     protected void showActionBar() {
-        this.mActionBarController.m7180c(true);
+        this.mActionBarController.updateContent15(true);
         setActivityBodyMarginTop(getResources().getDimensionPixelOffset(R.dimen.dialog_header_height));
         if (this.mShadowView != null) {
             this.mShadowView.setVisibility(View.VISIBLE);
@@ -174,13 +174,13 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
     public void onDestroyView() {
         super.onDestroyView();
         if (this.mActionBarController != null) {
-            this.mActionBarController.m7196a((ActionBarController.InterfaceC1073c) null);
+            this.mActionBarController.setActionCallback2((ActionBarController.ActionCallback2) null);
         }
         if (this.mSearchAction != null) {
-            this.mSearchAction.m7167a((ActionBarController.InterfaceC1072b) null);
+            this.mSearchAction.setActionCallback((ActionBarController.ActionCallback) null);
         }
         if (this.mMenuAction != null) {
-            this.mMenuAction.m7167a((ActionBarController.InterfaceC1072b) null);
+            this.mMenuAction.setActionCallback((ActionBarController.ActionCallback) null);
         }
     }
 
@@ -232,7 +232,7 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
         final ArrayAdapter<ActionItem> arrayAdapter = new ArrayAdapter<ActionItem>(activity, R.layout.dialog_page_choice_item, R.id.txt_title) { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.4
             @Override // android.widget.ArrayAdapter, android.widget.Adapter
             public long getItemId(int i) {
-                return getItem(i).m7005e();
+                return getItem(i).getStateValue();
             }
         };
         if (collection != null && !collection.isEmpty()) {
@@ -244,8 +244,8 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
                 }
             }
         }
-        listPopupWindow.m1338a(arrayAdapter);
-        listPopupWindow.m1339a(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.5
+        listPopupWindow.handleListAdapter(arrayAdapter);
+        listPopupWindow.handleOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.5
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
                 listPopupWindow.dismiss();
@@ -285,7 +285,7 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
         final ArrayAdapter<ActionItem> arrayAdapter = new ArrayAdapter<ActionItem>(activity, i3, i4) { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.6
             @Override // android.widget.ArrayAdapter, android.widget.Adapter
             public long getItemId(int i5) {
-                return getItem(i5).m7005e();
+                return getItem(i5).getStateValue();
             }
         };
         if (collection != null && !collection.isEmpty()) {
@@ -297,8 +297,8 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
                 }
             }
         }
-        listPopupWindow.m1338a(arrayAdapter);
-        listPopupWindow.m1339a(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.7
+        listPopupWindow.handleListAdapter(arrayAdapter);
+        listPopupWindow.handleOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.base.ActionBarFragment.7
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i5, long j) {
                 listPopupWindow.dismiss();
@@ -330,7 +330,7 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
         if (this.mDropDownMenu != null && this.mDropDownMenu.isShowing()) {
             this.mDropDownMenu.dismiss();
             this.mDropDownMenu = null;
-        } else if (needMenuAction() && this.mMenuAction.m7157c() && (onCreateDropDownMenu = onCreateDropDownMenu()) != null && !onCreateDropDownMenu.isEmpty()) {
+        } else if (needMenuAction() && this.mMenuAction.checkCondition8() && (onCreateDropDownMenu = onCreateDropDownMenu()) != null && !onCreateDropDownMenu.isEmpty()) {
             this.mDropDownMenu = popupMenu(getActivity(), onCreateDropDownMenu, z, this);
         }
         //LocalStatistic.m5126ag();
@@ -339,6 +339,6 @@ public abstract class ActionBarFragment extends BaseFragment implements OnDropdo
     @Override // androidx.fragment.app.Fragment
     public void onStop() {
         super.onStop();
-        PopupsUtils.m6723a(this.mDropDownMenu);
+        PopupsUtils.dismissPopup2(this.mDropDownMenu);
     }
 }

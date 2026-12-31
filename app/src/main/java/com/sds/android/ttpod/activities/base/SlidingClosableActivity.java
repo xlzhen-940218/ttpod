@@ -53,7 +53,7 @@ public class SlidingClosableActivity extends ActionBarActivity {
     public void finish() {
         if (this.mSlidingClosableRelativeLayout != null && needFinishAnimation()) {
             setSlidingCloseMode(2);
-            this.mSlidingClosableRelativeLayout.m1520a(true);
+            this.mSlidingClosableRelativeLayout.updateContent5(true);
             return;
         }
         super.finish();

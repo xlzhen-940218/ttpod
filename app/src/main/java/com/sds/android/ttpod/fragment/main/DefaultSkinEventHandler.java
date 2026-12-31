@@ -42,7 +42,7 @@ import java.io.File;
 public class DefaultSkinEventHandler implements SkinEventHandler {
 
     /* renamed from: a */
-    private Integer f5127a;
+    private Integer integer;
 
     /* renamed from: b */
     private ViewController viewController;
@@ -60,7 +60,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.SkinEventHandler
     /* renamed from: a */
-    public boolean mo3717a(int actionId, Object obj) {
+    public boolean requestSetPosition(int actionId, Object obj) {
         LogUtils.debug("DefaultSkinEventHandler", "actionId:" + actionId);
         final MediaItem currentPlayMediaItem = Cache.getInstance().getCurrentPlayMediaItem();
         switch (actionId) {
@@ -84,25 +84,25 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
             default:
                 return false;
             case 4:
-                CommandCenter.getInstance().execute(new Command(CommandID.SET_POSITION, this.f5127a));
-                this.f5127a = null;
+                CommandCenter.getInstance().execute(new Command(CommandID.SET_POSITION, this.integer));
+                this.integer = null;
                 break;
             case 5:
                 if (((Boolean) CommandCenter.getInstance().syncExecute(new Command(CommandID.IS_SLEEP_MODE_ENABLED, new Object[0]), Boolean.class)).booleanValue()) {
                     CommandCenter.getInstance().execute(new Command(CommandID.STOP_SLEEP_MODE, new Object[0]));
-                    PopupsUtils.m6721a(this.activity.getString(R.string.cancel_sleep_mode));
+                    PopupsUtils.showPopup2(this.activity.getString(R.string.cancel_sleep_mode));
                     break;
                 } else {
-                    PopupsUtils.m6713b(this.activity, (BaseDialog.OnClickListener<EditTextDialog>) null);
+                    PopupsUtils.executeStartSleepMode(this.activity, (BaseDialog.OnClickListener<EditTextDialog>) null);
                     break;
                 }
             case 6:
                 CommandCenter.getInstance().execute(new Command(CommandID.SWITCH_PLAY_MODE, new Object[0]));
-                m5668f();
+                savePreferenceValue();
                 break;
             case 10:
                 if (obj instanceof Number) {
-                    m5675a(((Number) obj).intValue());
+                    updateContent(((Number) obj).intValue());
                     break;
                 }
                 break;
@@ -123,7 +123,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                             break;
                         }
                     } else {
-                        PopupsUtils.m6721a("第三方无法歌曲不能收藏！");
+                        PopupsUtils.showPopup2("第三方无法歌曲不能收藏！");
                         break;
                     }
                 }
@@ -134,12 +134,12 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                     throw new IllegalArgumentException("actionData must be Integer");
                 }
                 if (actionId == 15) {
-                    this.f5127a = Integer.valueOf((this.f5127a == null ? SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition() : this.f5127a).intValue() + ((Number) obj).intValue());
-                    this.f5127a = Integer.valueOf(Math.min(Math.max(0, this.f5127a.intValue()), Cache.getInstance().getCurrentPlayMediaItem().getDuration().intValue()));
+                    this.integer = Integer.valueOf((this.integer == null ? SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition() : this.integer).intValue() + ((Number) obj).intValue());
+                    this.integer = Integer.valueOf(Math.min(Math.max(0, this.integer.intValue()), Cache.getInstance().getCurrentPlayMediaItem().getDuration().intValue()));
                 } else {
-                    this.f5127a = Integer.valueOf(((Number) obj).intValue());
+                    this.integer = Integer.valueOf(((Number) obj).intValue());
                 }
-                this.viewController.mo6459a(this.f5127a.intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
+                this.viewController.updateContent14(this.integer.intValue(), SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent());
                 break;
             case 18:
                 if (SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PAUSED) {
@@ -168,30 +168,30 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                 this.activity.startActivity(new Intent(this.activity, AudioEffectFragmentActivity.class));
                 break;
             case 23:
-                m5672b();
+                savePreferenceValue2();
                 break;
             case 24:
                 if (Cache.getInstance().getCurrentPlayMediaItem().isOnline()) {
-                    PopupsUtils.m6721a("网络歌曲不能添加到自定义列表");
+                    PopupsUtils.showPopup2("网络歌曲不能添加到自定义列表");
                     break;
                 } else {
-                    PopupsUtils.m6729a(this.activity, Cache.getInstance().getCustomGroupItems(), Cache.getInstance().getCurrentPlayMediaItem(), (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
+                    PopupsUtils.handleContext(this.activity, Cache.getInstance().getCustomGroupItems(), Cache.getInstance().getCurrentPlayMediaItem(), (ActionItem.ActionCallback) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
                     break;
                 }
             case 25:
-                m5676a();
+                showActionPopup();
                 //LocalStatistic.m5159X();
                 break;
             case 26:
-                m5670d();
+                performAction();
                 break;
             case 27:
                 if (!currentPlayMediaItem.isNull()) {
-                    PopupsUtils.m6747a(this.activity, (int) R.string.remove_option, this.activity.getString(R.string.media_delete_title), this.activity.getString(R.string.media_delete_single, new Object[]{currentPlayMediaItem.getTitle()}), new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.fragment.main.a.1
+                    PopupsUtils.getOptionalDialog2(this.activity, (int) R.string.remove_option, this.activity.getString(R.string.media_delete_title), this.activity.getString(R.string.media_delete_single, new Object[]{currentPlayMediaItem.getTitle()}), new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.fragment.main.a.1
                         @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                         /* renamed from: a  reason: avoid collision after fix types in other method */
                         public void onClick(OptionalDialog optionalDialog) {
-                            CommandCenter.getInstance().execute(new Command(CommandID.DELETE_MEDIA_ITEM, currentPlayMediaItem.getGroupID(), currentPlayMediaItem, Boolean.valueOf(optionalDialog.m6808b())));
+                            CommandCenter.getInstance().execute(new Command(CommandID.DELETE_MEDIA_ITEM, currentPlayMediaItem.getGroupID(), currentPlayMediaItem, Boolean.valueOf(optionalDialog.checkCondition())));
                         }
                     });
                     break;
@@ -199,7 +199,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
                 break;
             case 28:
                 if (!currentPlayMediaItem.isNull()) {
-                    PopupsUtils.m6740a((Context) this.activity, currentPlayMediaItem);
+                    PopupsUtils.getListDialog4((Context) this.activity, currentPlayMediaItem);
                     break;
                 }
                 break;
@@ -214,25 +214,25 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
     }
 
     /* renamed from: f */
-    private void m5668f() {
+    private void savePreferenceValue() {
         int[] iArr = {R.string.repeat_play, R.string.repeat_one_play, R.string.sequence_play, R.string.shuffle_play};
         int ordinal = Preferences.getPlayMode().ordinal();
-        PopupsUtils.m6760a(iArr[ordinal]);
+        PopupsUtils.updateContent(iArr[ordinal]);
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_PLAY_MODE.getValue(), SPage.PAGE_PORTRAIT_PLAYER.getValue(), SPage.PAGE_NONE.getValue()).append("status", Integer.valueOf(ordinal + 1)).post();
     }
 
     /* renamed from: a */
-    public void m5675a(int i) {
-        m5669e().setStreamVolume(3, i, 0);
+    public void updateContent(int i) {
+        getAudioManager().setStreamVolume(3, i, 0);
     }
 
     /* renamed from: a */
-    public void m5674a(ViewController viewController) {
+    public void setViewController(ViewController viewController) {
         this.viewController = viewController;
     }
 
     /* renamed from: a */
-    public void m5676a() {
+    public void showActionPopup() {
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull()) {
             PopupsUtils.shareMediaItem(this.activity, m3225N);
@@ -240,39 +240,39 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
     }
 
     /* renamed from: b */
-    public void m5672b() {
+    public void savePreferenceValue2() {
         final MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull()) {
             if (FileUtils.exists(m3225N.getLocalDataSource())) {
-                PopupsUtils.m6755a(this.activity, m3225N, (DialogInterface.OnDismissListener) null, new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.a.2
+                PopupsUtils.handleActivity5(this.activity, m3225N, (DialogInterface.OnDismissListener) null, new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.a.2
                     @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                     /* renamed from: a */
-                    public void mo5409a(ActionItem actionItem, int i) {
-                        PopupsUtils.m6738a(DefaultSkinEventHandler.this.activity, m3225N, Preferences.getLocalGroupId(), (BaseDialog.OnClickListener<MoreOptionalDialog>) null);
+                    public void savePreferenceValue5(ActionItem actionItem, int i) {
+                        PopupsUtils.executeDeleteFavoriteMediaItem(DefaultSkinEventHandler.this.activity, m3225N, Preferences.getLocalGroupId(), (BaseDialog.OnClickListener<MoreOptionalDialog>) null);
                     }
-                }, new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.a.3
+                }, new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.a.3
                     @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                     /* renamed from: a */
-                    public void mo5409a(ActionItem actionItem, int i) {
+                    public void savePreferenceValue5(ActionItem actionItem, int i) {
                         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_PORTRAIT_MENU_MORE_ADD_TO_LIST.getValue(), SPage.PAGE_PLAYER_MENU_MORE.getValue(), SPage.PAGE_NONE.getValue()).post();
-                        PopupsUtils.m6729a(DefaultSkinEventHandler.this.activity, Cache.getInstance().getCustomGroupItems(), m3225N, (ActionItem.InterfaceC1135b) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
+                        PopupsUtils.handleContext(DefaultSkinEventHandler.this.activity, Cache.getInstance().getCustomGroupItems(), m3225N, (ActionItem.ActionCallback) null, (BaseDialog.OnClickListener<EditTextDialog>) null);
                     }
                 });
             } else if (m3225N.isOnline()) {
-                PopupsUtils.m6715b(this.activity, m3225N);
+                PopupsUtils.showActionPopup2(this.activity, m3225N);
             }
         }
     }
 
     /* renamed from: c */
-    public void m5671c() {
-        if (this.viewController != null && this.f5127a == null) {
-            this.viewController.mo6459a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), Cache.getInstance().getCurrentPlayMediaItem().isOnline() ? SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent() : 0.0f);
+    public void performAction2() {
+        if (this.viewController != null && this.integer == null) {
+            this.viewController.updateContent14(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue(), Cache.getInstance().getCurrentPlayMediaItem().isOnline() ? SupportFactory.getInstance(BaseApplication.getApplication()).getBufferPercent() : 0.0f);
         }
     }
 
     /* renamed from: d */
-    public void m5670d() {
+    public void performAction() {
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (!m3225N.isNull() && FileUtils.isFile(m3225N.getLocalDataSource())) {
             try {
@@ -284,7 +284,7 @@ public class DefaultSkinEventHandler implements SkinEventHandler {
     }
 
     /* renamed from: e */
-    public AudioManager m5669e() {
+    public AudioManager getAudioManager() {
         if (this.audioManager == null) {
             this.audioManager = (AudioManager) this.activity.getSystemService("audio");
         }

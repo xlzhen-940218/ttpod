@@ -7,10 +7,10 @@ import com.sds.android.ttpod.framework.modules.search.p127a.KXmlParser;
 public final class SEvent extends SBase implements Container<SMotion> {
 
     /* renamed from: c */
-    String[] f6449c;
+    String[] stringArray;
 
     /* renamed from: d */
-    SMotion[] f6450d;
+    SMotion[] sMotionArray;
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SBase
     /* renamed from: a */
@@ -21,23 +21,23 @@ public final class SEvent extends SBase implements Container<SMotion> {
     public SEvent(KXmlParser kXmlParser) throws Exception {
         super(kXmlParser);
         if (this.id != null) {
-            this.f6449c = this.id.split("\\|");
+            this.stringArray = this.id.split("\\|");
         }
     }
 
     /* renamed from: b */
     public String[] getTriggers() {
-        return this.f6449c;
+        return this.stringArray;
     }
 
     /* renamed from: c */
     public SMotion[] getMotions() {
-        return this.f6450d;
+        return this.sMotionArray;
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.Container
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void setSkinViews(SMotion[] sMotionArr) {
-        this.f6450d = sMotionArr;
+        this.sMotionArray = sMotionArr;
     }
 }

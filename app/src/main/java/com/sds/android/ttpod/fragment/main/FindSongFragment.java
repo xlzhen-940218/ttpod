@@ -62,7 +62,7 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
         public void buildDataUI(View view, Integer num, int i) {
         }
     };
-    private HandlerC1457b mMainHandler = new HandlerC1457b();
+    private UiHandler3 mMainHandler = new UiHandler3();
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDestroyView() {
@@ -91,29 +91,29 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
             this.mDragUpdateListView.addHeaderView(inflate);
             this.mDragUpdateListView.setAdapter((ListAdapter) this.mEmptyAdapter);
             this.mDragUpdateListView.setEnableDragUpdate(false);
-            this.mDragUpdateListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.fragment.main.FindSongFragment.2
+            this.mDragUpdateListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.fragment.main.FindSongFragment.2
                 @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
                 public void onStartRefreshEvent() {
                     if (EnvironmentUtils.DeviceConfig.isConnected()) {
                         FindSongFragment.this.doRequest();
                         return;
                     }
-                    PopupsUtils.m6760a((int) R.string.network_unavailable);
-                    FindSongFragment.this.mDragUpdateListView.m1336b();
+                    PopupsUtils.updateContent((int) R.string.network_unavailable);
+                    FindSongFragment.this.mDragUpdateListView.performAction();
                 }
             });
             loadDragRefreshTitleTheme(this.mDragUpdateListView);
             this.mNetworkLoadingView = (NetworkLoadView) this.mRootView.findViewById(R.id.loading_view);
             this.mNetworkLoadingView.setHideStyle(8);
             this.mNetworkLoadingView.setStartAnimationUntilVisibleToUser(true);
-            this.mNetworkLoadingView.setOnStartLoadingListener(new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.FindSongFragment.3
+            this.mNetworkLoadingView.setOnStartLoadingListener(new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.FindSongFragment.3
                 @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
                 /* renamed from: a */
-                public void mo1678a() {
+                public void performAction64() {
                     FindSongFragment.this.doRequest();
                 }
             });
-            this.mNetworkLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+            this.mNetworkLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
         }
         return this.mRootView;
     }
@@ -143,25 +143,25 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
     private void doRequestUntilDataExpired() {
         if (Math.abs(System.currentTimeMillis() - this.mLastDoRequestTimeMillis) > 3600000) {
             doRequest();
-            this.mDragUpdateListView.m1337a();
+            this.mDragUpdateListView.performAction2();
         }
     }
 
     public void updateRecommendContent(FindSongModuleResult findSongModuleResult) {
         this.mResult = findSongModuleResult;
-        ResultHelper.m5665a(this, findSongModuleResult, new C14534());
+        ResultHelper.handleILoadFinished(this, findSongModuleResult, new ItemHolder8());
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.fragment.main.FindSongFragment$4 */
     /* loaded from: classes.dex */
-    public class C14534 implements ResultHelper.InterfaceC1510a<FindSongModuleResult> {
-        C14534() {
+    public class ItemHolder8 implements ResultHelper.ActionCallback<FindSongModuleResult> {
+        ItemHolder8() {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5564a(final FindSongModuleResult findSongModuleResult) {
+        public void handleFindSongModuleResult(final FindSongModuleResult findSongModuleResult) {
             new Handler().postDelayed(new Runnable() { // from class: com.sds.android.ttpod.fragment.main.FindSongFragment.4.1
                 @Override // java.lang.Runnable
                 public void run() {
@@ -180,12 +180,12 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
     public void updateView(FindSongModuleResult findSongModuleResult) {
         if (findSongModuleResult != null && isViewAccessAble()) {
             this.mIsRequesting = false;
-            this.mDragUpdateListView.m1336b();
+            this.mDragUpdateListView.performAction();
             if (findSongModuleResult.isSuccess()) {
-                this.mNetworkLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+                this.mNetworkLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
                 long version = findSongModuleResult.getVersion();
                 if (version > 0 && this.mLastDataVersion == version) {
-                    PopupsUtils.m6760a((int) R.string.already_latest);
+                    PopupsUtils.updateContent((int) R.string.already_latest);
                     return;
                 }
                 this.mLastDataVersion = version;
@@ -194,9 +194,9 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
                 this.mDragUpdateListView.setEnableDragUpdate(true);
                 return;
             }
-            PopupsUtils.m6760a((int) R.string.network_unavailable);
+            PopupsUtils.updateContent((int) R.string.network_unavailable);
             if (this.mLastDataVersion == 0) {
-                this.mNetworkLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mNetworkLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
             }
         }
     }
@@ -213,7 +213,7 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
     private void addFindSongSubFragment(FindSongModuleResult findSongModuleResult) {
         HandlerThread handlerThread = new HandlerThread("addFindSongSubFragment");
         handlerThread.start();
-        HandlerC1456a handlerC1456a = new HandlerC1456a(findSongModuleResult, handlerThread.getLooper());
+        UiHandler2 handlerC1456a = new UiHandler2(findSongModuleResult, handlerThread.getLooper());
         findSongModuleResult.moveTo(-1);
         handlerC1456a.obtainMessage(0).sendToTarget();
     }
@@ -282,14 +282,14 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.FindSongFragment$a */
     /* loaded from: classes.dex */
-    public final class HandlerC1456a extends Handler {
+    public final class UiHandler2 extends Handler {
 
         /* renamed from: b */
-        private final FindSongModuleResult f5064b;
+        private final FindSongModuleResult findSongModuleResult;
 
-        public HandlerC1456a(FindSongModuleResult findSongModuleResult, Looper looper) {
+        public UiHandler2(FindSongModuleResult findSongModuleResult, Looper looper) {
             super(looper);
-            this.f5064b = findSongModuleResult;
+            this.findSongModuleResult = findSongModuleResult;
         }
 
         @Override // android.os.Handler
@@ -297,10 +297,10 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
             int i;
             if (FindSongFragment.this.mMainHandler != null) {
                 int i2 = 0;
-                while (this.f5064b.hasNext()) {
-                    Fragment createFragment = FindSongFragmentFactory.createFragment(FindSongFragment.this.getActivity(), this.f5064b.next());
+                while (this.findSongModuleResult.hasNext()) {
+                    Fragment createFragment = FindSongFragmentFactory.createFragment(FindSongFragment.this.getActivity(), this.findSongModuleResult.next());
                     if (createFragment != null) {
-                        ((FindSongBaseViewFragment) createFragment).setUserType(this.f5064b.getUserType());
+                        ((FindSongBaseViewFragment) createFragment).setUserType(this.findSongModuleResult.getUserType());
                         Message.obtain(FindSongFragment.this.mMainHandler, 1, createFragment).sendToTarget();
                         i = i2 + 1;
                         if (i == 2) {
@@ -311,7 +311,7 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
                     }
                     i2 = i;
                 }
-                if (this.f5064b.hasNext()) {
+                if (this.findSongModuleResult.hasNext()) {
                     sendMessageDelayed(obtainMessage(0), 300L);
                 } else {
                     getLooper().quit();
@@ -322,8 +322,8 @@ public class FindSongFragment extends BaseFragment implements OnPageSelectedList
 
     /* renamed from: com.sds.android.ttpod.fragment.main.FindSongFragment$b */
     /* loaded from: classes.dex */
-    private class HandlerC1457b extends Handler {
-        private HandlerC1457b() {
+    private class UiHandler3 extends Handler {
+        private UiHandler3() {
         }
 
         @Override // android.os.Handler

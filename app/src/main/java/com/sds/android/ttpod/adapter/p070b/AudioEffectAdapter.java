@@ -15,31 +15,31 @@ import java.util.List;
 public class AudioEffectAdapter extends BaseAdapter {
 
     /* renamed from: a */
-    private List<String> f3199a;
+    private List<String> stringList;
 
     /* renamed from: b */
-    private Context f3200b;
+    private Context context;
 
     /* renamed from: c */
-    private String f3201c;
+    private String text;
 
     public AudioEffectAdapter(Context context, List<String> list, String str) {
-        this.f3199a = list;
-        this.f3200b = context;
-        this.f3201c = str;
+        this.stringList = list;
+        this.context = context;
+        this.text = str;
     }
 
     /* renamed from: a */
-    public void m7619a(String str) {
-        if (!this.f3201c.equals(str)) {
-            this.f3201c = str;
+    public void refreshListData(String str) {
+        if (!this.text.equals(str)) {
+            this.text = str;
             notifyDataSetChanged();
         }
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        return this.f3199a.size();
+        return this.stringList.size();
     }
 
     @Override // android.widget.Adapter
@@ -55,44 +55,44 @@ public class AudioEffectAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = LayoutInflater.from(this.f3200b).inflate(R.layout.audio_effect_listview_item, (ViewGroup) null, false);
-            view.setTag(new C0964a(view));
+            view = LayoutInflater.from(this.context).inflate(R.layout.audio_effect_listview_item, (ViewGroup) null, false);
+            view.setTag(new ViewHolder(view));
         }
-        m7620a(view, i);
+        handleView(view, i);
         return view;
     }
 
     /* renamed from: a */
-    private void m7620a(View view, int i) {
-        C0964a c0964a = (C0964a) view.getTag();
-        String str = this.f3199a.get(i);
-        boolean equals = this.f3201c.equals(str);
-        c0964a.f3203b.setText(str);
-        c0964a.f3204c.setVisibility(equals ? View.VISIBLE : View.GONE);
+    private void handleView(View view, int i) {
+        ViewHolder c0964a = (ViewHolder) view.getTag();
+        String str = this.stringList.get(i);
+        boolean equals = this.text.equals(str);
+        c0964a.textviewTitle.setText(str);
+        c0964a.imageviewState.setVisibility(equals ? View.VISIBLE : View.GONE);
         view.setEnabled(equals);
-        c0964a.f3203b.setEnabled(equals);
-        c0964a.f3205d.setVisibility(equals ? View.VISIBLE : View.GONE);
+        c0964a.textviewTitle.setEnabled(equals);
+        c0964a.viewStateEffect.setVisibility(equals ? View.VISIBLE : View.GONE);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: AudioEffectAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.b.a$a */
     /* loaded from: classes.dex */
-    public class C0964a {
+    public class ViewHolder {
 
         /* renamed from: b */
-        private TextView f3203b;
+        private TextView textviewTitle;
 
         /* renamed from: c */
-        private ImageView f3204c;
+        private ImageView imageviewState;
 
         /* renamed from: d */
-        private View f3205d;
+        private View viewStateEffect;
 
-        public C0964a(View view) {
-            this.f3203b = (TextView) view.findViewById(R.id.textview_title);
-            this.f3204c = (ImageView) view.findViewById(R.id.imageview_state);
-            this.f3205d = view.findViewById(R.id.view_state_effect);
+        public ViewHolder(View view) {
+            this.textviewTitle = (TextView) view.findViewById(R.id.textview_title);
+            this.imageviewState = (ImageView) view.findViewById(R.id.imageview_state);
+            this.viewStateEffect = view.findViewById(R.id.view_state_effect);
         }
     }
 }

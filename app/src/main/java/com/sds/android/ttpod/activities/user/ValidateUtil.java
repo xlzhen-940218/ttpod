@@ -12,28 +12,28 @@ import java.util.regex.Pattern;
 public class ValidateUtil {
 
     /* renamed from: a */
-    public static final InterfaceC0940a f3111a = new InterfaceC0940a() { // from class: com.sds.android.ttpod.activities.user.e.1
+    public static final ActionCallback CONST_ACTION_CALLBACK = new ActionCallback() { // from class: com.sds.android.ttpod.activities.user.e.1
         @Override // com.sds.android.ttpod.activities.user.ValidateUtil.InterfaceC0940a
         /* renamed from: a */
-        public boolean mo7703a(String str) {
+        public boolean checkCondition2(String str) {
             return StringUtils.emailVerify(str);
         }
     };
 
     /* renamed from: b */
-    public static final InterfaceC0940a f3112b = new InterfaceC0940a() { // from class: com.sds.android.ttpod.activities.user.e.2
+    public static final ActionCallback CONST_ACTION_CALLBACK2 = new ActionCallback() { // from class: com.sds.android.ttpod.activities.user.e.2
         @Override // com.sds.android.ttpod.activities.user.ValidateUtil.InterfaceC0940a
         /* renamed from: a */
-        public boolean mo7703a(String str) {
+        public boolean checkCondition2(String str) {
             return StringUtils.isLooseEmail(str);
         }
     };
 
     /* renamed from: c */
-    public static final InterfaceC0940a f3113c = new InterfaceC0940a() { // from class: com.sds.android.ttpod.activities.user.e.3
+    public static final ActionCallback CONST_ACTION_CALLBACK3 = new ActionCallback() { // from class: com.sds.android.ttpod.activities.user.e.3
         @Override // com.sds.android.ttpod.activities.user.ValidateUtil.InterfaceC0940a
         /* renamed from: a */
-        public boolean mo7703a(String str) {
+        public boolean checkCondition2(String str) {
             boolean z = true;
             if (Pattern.compile("[=<>!'@\"*?]").matcher(str).find()) {
                 return false;
@@ -48,10 +48,10 @@ public class ValidateUtil {
     };
 
     /* renamed from: d */
-    public static final InterfaceC0940a f3114d = new InterfaceC0940a() { // from class: com.sds.android.ttpod.activities.user.e.4
+    public static final ActionCallback CONST_ACTION_CALLBACK4 = new ActionCallback() { // from class: com.sds.android.ttpod.activities.user.e.4
         @Override // com.sds.android.ttpod.activities.user.ValidateUtil.InterfaceC0940a
         /* renamed from: a */
-        public boolean mo7703a(String str) {
+        public boolean checkCondition2(String str) {
             return StringUtils.lengthVerify(str, 4, 20);
         }
     };
@@ -60,31 +60,31 @@ public class ValidateUtil {
     /* compiled from: ValidateUtil.java */
     /* renamed from: com.sds.android.ttpod.activities.user.e$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0940a {
+    public interface ActionCallback {
         /* renamed from: a */
-        boolean mo7703a(String str);
+        boolean checkCondition2(String str);
     }
 
     /* renamed from: a */
-    public static boolean m7704a(String str, int i, int i2, View view, int i3, InterfaceC0940a interfaceC0940a) {
+    public static boolean checkCondition(String str, int i, int i2, View view, int i3, ActionCallback interfaceC0940a) {
         if (interfaceC0940a == null) {
             return true;
         }
         if (StringUtils.isEmpty(str)) {
-            m7705a(view, i3);
-            PopupsUtils.m6760a(i);
+            handleView(view, i3);
+            PopupsUtils.updateContent(i);
             return false;
-        } else if (interfaceC0940a.mo7703a(str)) {
+        } else if (interfaceC0940a.checkCondition2(str)) {
             return true;
         } else {
-            m7705a(view, i3);
-            PopupsUtils.m6760a(i2);
+            handleView(view, i3);
+            PopupsUtils.updateContent(i2);
             return false;
         }
     }
 
     /* renamed from: a */
-    private static void m7705a(View view, int i) {
+    private static void handleView(View view, int i) {
         if (view != null) {
             view.requestFocus();
             view.startAnimation(AnimationUtils.loadAnimation(view.getContext(), i));

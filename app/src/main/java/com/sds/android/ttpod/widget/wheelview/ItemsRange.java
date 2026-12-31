@@ -5,37 +5,37 @@ package com.sds.android.ttpod.widget.wheelview;
 public class ItemsRange {
 
     /* renamed from: a */
-    private int f8430a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f8431b;
+    private int stateValue2;
 
     public ItemsRange() {
         this(0, 0);
     }
 
     public ItemsRange(int i, int i2) {
-        this.f8430a = i;
-        this.f8431b = i2;
+        this.stateValue = i;
+        this.stateValue2 = i2;
     }
 
     /* renamed from: a */
-    public int m1172a() {
-        return this.f8430a;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: b */
-    public int m1170b() {
-        return (m1172a() + m1169c()) - 1;
+    public int computeValue() {
+        return (getStateValue() + getStateValue2()) - 1;
     }
 
     /* renamed from: c */
-    public int m1169c() {
-        return this.f8431b;
+    public int getStateValue2() {
+        return this.stateValue2;
     }
 
     /* renamed from: a */
-    public boolean m1171a(int i) {
-        return i >= m1172a() && i <= m1170b();
+    public boolean checkCondition(int i) {
+        return i >= getStateValue() && i <= computeValue();
     }
 }

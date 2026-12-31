@@ -73,7 +73,7 @@ public class FavoriteUtils {
         if (z) {
             showFavoriteAnimation();
         }
-        PopupsUtils.m6721a(BaseApplication.getApplication().getString(R.string.collect_favorite));
+        PopupsUtils.showPopup2(BaseApplication.getApplication().getString(R.string.collect_favorite));
         CommandCenter.getInstance().execute(new Command(CommandID.ADD_FAVORITE_MEDIA_ITEM, mediaItem));
     }
 
@@ -82,7 +82,7 @@ public class FavoriteUtils {
         if (favoriteAnimation != null && SDKVersionUtils.sdkThan8()) {
             favoriteAnimation.cancel();
         }
-        PopupsUtils.m6721a(BaseApplication.getApplication().getString(R.string.favorite_canceled));
+        PopupsUtils.showPopup2(BaseApplication.getApplication().getString(R.string.favorite_canceled));
         CommandCenter.getInstance().execute(new Command(CommandID.DELETE_FAVORITE_MEDIA_ITEM, mediaItem, Boolean.FALSE));
     }
 }

@@ -27,7 +27,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: a */
-    public void m5320a(SkinItem skinItem) {
+    public void handleSkinItem4(SkinItem skinItem) {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -38,7 +38,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: b */
-    public void m5315b(SkinItem skinItem) {
+    public void handleSkinItem3(SkinItem skinItem) {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -49,7 +49,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: c */
-    public void m5314c(SkinItem skinItem) {
+    public void handleSkinItem2(SkinItem skinItem) {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -60,7 +60,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: d */
-    public void m5313d(SkinItem skinItem) {
+    public void handleSkinItem(SkinItem skinItem) {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -71,7 +71,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: a */
-    public void m5319a(String str) {
+    public void updateContent2(String str) {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -82,7 +82,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: b */
-    public void m5317b() {
+    public void performAction() {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -93,7 +93,7 @@ public class ThemeListObserver {
     }
 
     /* renamed from: a */
-    public void m5318a(String str, int i) {
+    public void updateContent(String str, int i) {
         Iterator<SkinOperateListener> it = skinOperateListeners.iterator();
         while (it.hasNext()) {
             SkinOperateListener next = it.next();
@@ -104,14 +104,14 @@ public class ThemeListObserver {
     }
 
     /* renamed from: a */
-    public void m5321a(SkinOperateListener skinOperateListener) {
+    public void handleSkinOperateListener2(SkinOperateListener skinOperateListener) {
         if (!skinOperateListeners.contains(skinOperateListener)) {
             skinOperateListeners.add(skinOperateListener);
         }
     }
 
     /* renamed from: b */
-    public void m5316b(SkinOperateListener skinOperateListener) {
+    public void handleSkinOperateListener(SkinOperateListener skinOperateListener) {
         skinOperateListeners.remove(skinOperateListener);
     }
 }

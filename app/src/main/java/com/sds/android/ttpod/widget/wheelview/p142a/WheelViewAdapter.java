@@ -8,17 +8,17 @@ import android.view.ViewGroup;
 /* loaded from: classes.dex */
 public interface WheelViewAdapter {
     /* renamed from: a */
-    int m1168a();
+    int computeValue();
 
     /* renamed from: a */
-    View m1167a(int i, View view, ViewGroup viewGroup);
+    View getViewValue2(int i, View view, ViewGroup viewGroup);
 
     /* renamed from: a */
-    View m1165a(View view, ViewGroup viewGroup);
+    View getViewValue(View view, ViewGroup viewGroup);
 
     /* renamed from: a */
-    void m1166a(DataSetObserver dataSetObserver);
+    void handleDataSetObserver2(DataSetObserver dataSetObserver);
 
     /* renamed from: b */
-    void m1164b(DataSetObserver dataSetObserver);
+    void handleDataSetObserver(DataSetObserver dataSetObserver);
 }

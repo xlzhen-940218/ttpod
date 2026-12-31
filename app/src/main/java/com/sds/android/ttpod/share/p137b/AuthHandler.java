@@ -13,45 +13,45 @@ public abstract class AuthHandler {
     protected Activity activity;
 
     /* renamed from: a */
-    public abstract String mo2066a();
+    public abstract String buildText3();
 
     /* renamed from: a */
-    public abstract void mo2065a(int i, int i2, Intent intent);
+    public abstract void updateContent(int i, int i2, Intent intent);
 
     /* renamed from: c */
-    public abstract void mo2059c(AuthCallback authCallback);
+    public abstract void showToastMessage(AuthCallback authCallback);
 
     public AuthHandler(Activity activity) {
         this.activity = activity;
     }
 
     /* renamed from: a */
-    public final void m2072a(final AuthCallback authCallback) {
-        mo2059c(new AuthCallback() { // from class: com.sds.android.ttpod.share.b.b.1
+    public final void handleAuthCallback3(final AuthCallback authCallback) {
+        showToastMessage(new AuthCallback() { // from class: com.sds.android.ttpod.share.b.b.1
             @Override // com.sds.android.ttpod.share.p137b.AuthCallback
             /* renamed from: a */
             public void onSuccess(Bundle bundle) {
-                AuthHandler.this.m2071a(authCallback, bundle);
+                AuthHandler.this.handleAuthCallback2(authCallback, bundle);
             }
 
             @Override // com.sds.android.ttpod.share.p137b.AuthCallback
             /* renamed from: a */
             public void onError(String errorMessage) {
-                AuthHandler.this.m2069b(authCallback);
+                AuthHandler.this.showPopup(authCallback);
             }
         });
     }
 
     /* renamed from: b */
-    public void m2069b(AuthCallback authCallback) {
+    public void showPopup(AuthCallback authCallback) {
         if (!this.activity.isFinishing()) {
-            new AuthDialog(this.activity, mo2066a(), authCallback).show();
+            new AuthDialog(this.activity, buildText3(), authCallback).show();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m2070a(AuthCallback authCallback, String str) {
+    public void handleAuthCallback(AuthCallback authCallback, String str) {
         if (authCallback != null) {
             authCallback.onError(str);
         }
@@ -59,7 +59,7 @@ public abstract class AuthHandler {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m2071a(AuthCallback authCallback, Bundle bundle) {
+    public void handleAuthCallback2(AuthCallback authCallback, Bundle bundle) {
         if (authCallback != null) {
             authCallback.onSuccess(bundle);
         }

@@ -17,7 +17,7 @@ import java.util.Map;
 public class VersionCompactModule extends BaseModule {
 
     /* renamed from: a */
-    private volatile boolean f6074a = false;
+    private volatile boolean isEnabled5 = false;
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -34,14 +34,14 @@ public class VersionCompactModule extends BaseModule {
     public Boolean checkVersionCompact() {
         boolean z = true;
         LogUtils.error("MediaDBHelper", "checkVersionCompact");
-        if (this.f6074a) {
+        if (this.isEnabled5) {
             return true;
         }
         return Boolean.valueOf((MediaLibraryVersionManager.instance().isCompacted(sContext) && OldPreferenceCompact.hasOldPreferences()) ? false : false);
     }
 
     public void doVersionCompact() {
-        this.f6074a = true;
+        this.isEnabled5 = true;
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DO_VERSION_COMPACT_STARTED, new Object[0]), ModuleID.VERSION_COMPACT);
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.g.b.1
             @Override // java.lang.Runnable
@@ -52,7 +52,7 @@ public class VersionCompactModule extends BaseModule {
                 if (!MediaLibraryVersionManager.instance().isCompacted(VersionCompactModule.sContext)) {
                     MediaLibraryVersionManager.instance().doCompact(VersionCompactModule.sContext);
                 }
-                VersionCompactModule.this.f6074a = false;
+                VersionCompactModule.this.isEnabled5 = false;
                 CommandCenter.getInstance().executeOnModule(new Command(CommandID.DO_VERSION_COMPACT_FINISHED, new Object[0]), ModuleID.VERSION_COMPACT);
             }
         });

@@ -19,19 +19,19 @@ import java.util.List;
 public class NoCopyrightDialog extends ListDialog<ActionItem> {
 
     /* renamed from: a */
-    private TextView f3972a;
+    private TextView tvDialogNotification;
 
     /* renamed from: b */
-    private TextView f3973b;
+    private TextView unicomFlowMessage;
 
     public NoCopyrightDialog(Context context, List<ActionItem> list, MediaItem mediaItem) {
         super(context, (ActionItem[]) list.toArray(new ActionItem[0]), (int) R.string.cancel, (OnClickListener<? extends ListDialog>) null);
         setTitle(mediaItem.getTitle());
         if (!ListUtils.isEmpty(list)) {
-            this.f3972a.setText(R.string.search_notification_no_copyright);
-            m6811b(context);
+            this.tvDialogNotification.setText(R.string.search_notification_no_copyright);
+            handleContext(context);
         } else {
-            this.f3972a.setText(R.string.search_notification_no_resource);
+            this.tvDialogNotification.setText(R.string.search_notification_no_resource);
         }
         setMiddleButton(R.string.cancel, new OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.k.1
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
@@ -46,13 +46,13 @@ public class NoCopyrightDialog extends ListDialog<ActionItem> {
     /* renamed from: d */
     protected View createNotificationView() {
         View inflate = getLayoutInflater().inflate(R.layout.dialog_copyright_notification_title, (ViewGroup) null);
-        this.f3972a = (TextView) inflate.findViewById(R.id.tv_dialog_notification);
-        this.f3973b = (TextView) inflate.findViewById(R.id.unicom_flow_message);
+        this.tvDialogNotification = (TextView) inflate.findViewById(R.id.tv_dialog_notification);
+        this.unicomFlowMessage = (TextView) inflate.findViewById(R.id.unicom_flow_message);
         return inflate;
     }
 
     /* renamed from: b */
-    private void m6811b(Context context) {
+    private void handleContext(Context context) {
         if (HttpRequest.isProxy()) {
             String string = context.getString(R.string.unicom_flow_search_prefix);
             String string2 = context.getString(R.string.unicom_flow_search_suffix);
@@ -60,8 +60,8 @@ public class NoCopyrightDialog extends ListDialog<ActionItem> {
             spannableStringBuilder.append((CharSequence) string);
             spannableStringBuilder.append((CharSequence) Html.fromHtml("<font color=#f20d0d>" + string2 + "</font>"));
             spannableStringBuilder.append((CharSequence) "。");
-            this.f3973b.setText(spannableStringBuilder);
-            this.f3973b.setVisibility(View.VISIBLE);
+            this.unicomFlowMessage.setText(spannableStringBuilder);
+            this.unicomFlowMessage.setVisibility(View.VISIBLE);
         }
     }
 }

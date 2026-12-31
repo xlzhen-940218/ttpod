@@ -107,7 +107,7 @@ public class SeekBarExpansion extends android.widget.SeekBar {
             progressDrawable.setBounds(0, 0, (h - paddingLeft) - paddingRight, (w - paddingTop) - paddingBottom);
         }
         if (this.thumbDrawable != null) {
-            this.thumbDrawable.m3368a(h, w);
+            this.thumbDrawable.updateContent(h, w);
         }
     }
 
@@ -260,7 +260,7 @@ public class SeekBarExpansion extends android.widget.SeekBar {
         }
 
         /* renamed from: a */
-        void m3368a(int i, int i2) {
+        void updateContent(int i, int i2) {
             int intrinsicWidth = this.drawable.getIntrinsicWidth();
             int intrinsicHeight = this.drawable.getIntrinsicHeight();
             this.intrinsicHeight = Math.min(i2, intrinsicHeight);

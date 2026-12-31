@@ -13,25 +13,25 @@ import java.util.List;
 public final class FavoritePostManager {
 
     /* renamed from: a */
-    private static FavoritePostManager f6120a = new FavoritePostManager();
+    private static FavoritePostManager favoritePostManager = new FavoritePostManager();
 
     /* renamed from: c */
-    private long f6122c;
+    private long timeMs;
 
     /* renamed from: d */
-    private long f6123d;
+    private long timeMs2;
 
     /* renamed from: e */
-    private boolean f6124e;
+    private boolean isEnabled;
 
     /* renamed from: b */
-    private LongSparseArray<Long> f6121b = new LongSparseArray<>();
+    private LongSparseArray<Long> longSparseArray = new LongSparseArray<>();
 
     /* renamed from: f */
-    private Object f6125f = new Object();
+    private Object data = new Object();
 
     /* renamed from: g */
-    private long f6126g = 0;
+    private long timeMs3 = 0;
 
     /* compiled from: FavoritePostManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.f.a$a */
@@ -46,7 +46,7 @@ public final class FavoritePostManager {
 
     /* renamed from: a */
     public static FavoritePostManager getInstance() {
-        return f6120a;
+        return favoritePostManager;
     }
 
     /* renamed from: a */
@@ -57,9 +57,9 @@ public final class FavoritePostManager {
         syncFavoritePosts((OnSyncFavoritePostListener) null, str);
         BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(MessageCollectAPI.addCollectMessages(str, list));
         if (1 == executeSyncRequest.getCode()) {
-            synchronized (this.f6125f) {
+            synchronized (this.data) {
                 for (Long l : list) {
-                    this.f6121b.put(l.longValue(), l);
+                    this.longSparseArray.put(l.longValue(), l);
                 }
             }
         }
@@ -74,9 +74,9 @@ public final class FavoritePostManager {
         syncFavoritePosts((OnSyncFavoritePostListener) null, str);
         BaseResult executeSyncRequest = MusicCircleModule.executeSyncRequest(MessageCollectAPI.cancelCollectMessages(str, list));
         if (1 == executeSyncRequest.getCode()) {
-            synchronized (this.f6125f) {
+            synchronized (this.data) {
                 for (Long l : list) {
-                    this.f6121b.remove(l.longValue());
+                    this.longSparseArray.remove(l.longValue());
                 }
             }
         }
@@ -88,12 +88,12 @@ public final class FavoritePostManager {
         if (j <= 0) {
             throw new IllegalArgumentException("loginUid should be > 0");
         }
-        this.f6122c = j;
+        this.timeMs = j;
     }
 
     /* renamed from: b */
     public boolean isPostFavorited(long j) {
-        return this.f6121b.get(j) != null;
+        return this.longSparseArray.get(j) != null;
     }
 
     /* renamed from: a */
@@ -101,22 +101,22 @@ public final class FavoritePostManager {
         if (str == null) {
             throw new IllegalArgumentException("accesstoken should not be null");
         }
-        if (this.f6123d != this.f6122c) {
-            this.f6123d = this.f6122c;
-            this.f6121b.clear();
-            this.f6124e = false;
+        if (this.timeMs2 != this.timeMs) {
+            this.timeMs2 = this.timeMs;
+            this.longSparseArray.clear();
+            this.isEnabled = false;
         }
-        if (!this.f6124e && System.currentTimeMillis() - this.f6126g > 10000) {
-            synchronized (this.f6125f) {
-                if (!this.f6124e) {
-                    this.f6126g = System.currentTimeMillis();
+        if (!this.isEnabled && System.currentTimeMillis() - this.timeMs3 > 10000) {
+            synchronized (this.data) {
+                if (!this.isEnabled) {
+                    this.timeMs3 = System.currentTimeMillis();
                     MessageCollectListResult messageCollectListResult = (MessageCollectListResult) MusicCircleModule.executeSyncRequest(MessageCollectAPI.getCollectMessageIds(str));
                     if (messageCollectListResult.isSuccess()) {
-                        this.f6124e = true;
+                        this.isEnabled = true;
                         Iterator<MessageCollectItem> it = messageCollectListResult.getDataList().iterator();
                         while (it.hasNext()) {
                             MessageCollectItem next = it.next();
-                            this.f6121b.put(next.getId(), Long.valueOf(next.getId()));
+                            this.longSparseArray.put(next.getId(), Long.valueOf(next.getId()));
                         }
                         if (interfaceC1900a != null) {
                             interfaceC1900a.onSyncFavoritePostFinished();

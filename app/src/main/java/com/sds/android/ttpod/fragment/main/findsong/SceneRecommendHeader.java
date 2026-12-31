@@ -23,120 +23,120 @@ import com.sds.android.ttpod.widget.RoundedImageView;
 public class SceneRecommendHeader {
 
     /* renamed from: a */
-    private Context f5303a;
+    private Context context;
 
     /* renamed from: b */
-    private View f5304b;
+    private View view;
 
     /* renamed from: c */
-    private RoundedImageView f5305c;
+    private RoundedImageView imageviewHeader;
 
     /* renamed from: d */
-    private ImageView f5306d;
+    private ImageView imageviewHeaderPlay;
 
     /* renamed from: e */
-    private TextView f5307e;
+    private TextView textviewHeaderDetail;
 
     /* renamed from: f */
-    private IconTextView f5308f;
+    private IconTextView imageviewNextPage;
 
     /* renamed from: g */
-    private IconTextView f5309g;
+    private IconTextView imageviewDownloadAll;
 
     /* renamed from: h */
-    private IconTextView f5310h;
+    private IconTextView icontextArrowRight;
 
     /* renamed from: i */
-    private TextView f5311i;
+    private TextView textNextPage;
 
     /* renamed from: j */
-    private TextView f5312j;
+    private TextView textDownloadAll;
 
     /* renamed from: k */
-    private View f5313k;
+    private View layoutDetailContent;
 
     /* renamed from: l */
-    private View f5314l;
+    private View layoutSongCategoryOperation;
 
     public SceneRecommendHeader(Context context, LayoutInflater layoutInflater, ViewGroup viewGroup) {
         if (context == null) {
             throw new IllegalArgumentException("context must not be null, SongCategoryDetailHeader create fail");
         }
-        this.f5303a = context;
-        this.f5304b = layoutInflater.inflate(R.layout.song_category_detail_header, viewGroup, false);
-        this.f5305c = (RoundedImageView) this.f5304b.findViewById(R.id.imageview_header);
-        this.f5306d = (ImageView) this.f5304b.findViewById(R.id.imageview_header_play);
-        this.f5307e = (TextView) this.f5304b.findViewById(R.id.textview_header_detail);
-        this.f5311i = (TextView) this.f5304b.findViewById(R.id.text_next_page);
-        this.f5312j = (TextView) this.f5304b.findViewById(R.id.text_download_all);
-        this.f5308f = (IconTextView) this.f5304b.findViewById(R.id.imageview_next_page);
-        this.f5309g = (IconTextView) this.f5304b.findViewById(R.id.imageview_download_all);
-        this.f5310h = (IconTextView) this.f5304b.findViewById(R.id.icontext_arrow_right);
-        this.f5313k = this.f5304b.findViewById(R.id.layout_detail_content);
-        this.f5314l = this.f5304b.findViewById(R.id.layout_song_category_operation);
-        m5483d();
+        this.context = context;
+        this.view = layoutInflater.inflate(R.layout.song_category_detail_header, viewGroup, false);
+        this.imageviewHeader = (RoundedImageView) this.view.findViewById(R.id.imageview_header);
+        this.imageviewHeaderPlay = (ImageView) this.view.findViewById(R.id.imageview_header_play);
+        this.textviewHeaderDetail = (TextView) this.view.findViewById(R.id.textview_header_detail);
+        this.textNextPage = (TextView) this.view.findViewById(R.id.text_next_page);
+        this.textDownloadAll = (TextView) this.view.findViewById(R.id.text_download_all);
+        this.imageviewNextPage = (IconTextView) this.view.findViewById(R.id.imageview_next_page);
+        this.imageviewDownloadAll = (IconTextView) this.view.findViewById(R.id.imageview_download_all);
+        this.icontextArrowRight = (IconTextView) this.view.findViewById(R.id.icontext_arrow_right);
+        this.layoutDetailContent = this.view.findViewById(R.id.layout_detail_content);
+        this.layoutSongCategoryOperation = this.view.findViewById(R.id.layout_song_category_operation);
+        applyThemeStyle();
     }
 
     /* renamed from: a */
-    public View m5490a() {
-        return this.f5304b;
+    public View getViewValue() {
+        return this.view;
     }
 
     /* renamed from: b */
-    public void m5485b() {
-        Animation loadAnimation = AnimationUtils.loadAnimation(this.f5303a, R.anim.rotate);
+    public void performAction2() {
+        Animation loadAnimation = AnimationUtils.loadAnimation(this.context, R.anim.rotate);
         loadAnimation.setFillEnabled(true);
         loadAnimation.setFillAfter(true);
-        this.f5308f.startAnimation(loadAnimation);
+        this.imageviewNextPage.startAnimation(loadAnimation);
     }
 
     /* renamed from: a */
-    public void m5488a(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
+    public void handleSubCategoryData(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
         if (subCategoryData != null) {
-            m5486a(subCategoryData.getDetail(), subCategoryData.getLargePicUrl());
+            updateContent(subCategoryData.getDetail(), subCategoryData.getLargePicUrl());
         }
     }
 
     /* renamed from: a */
-    public void m5486a(String str, String str2) {
+    public void updateContent(String str, String str2) {
         if (StringUtils.isEmpty(str)) {
-            str = this.f5303a.getString(R.string.post_detail_header_tweet_default);
+            str = this.context.getString(R.string.post_detail_header_tweet_default);
         }
-        m5487a(str);
-        int dimension = (int) this.f5303a.getResources().getDimension(R.dimen.song_category_detail_image_size);
-        ImageCacheUtils.displayImage(this.f5305c, str2, dimension, dimension, (int) R.drawable.img_background_song_publish);
+        updateContent2(str);
+        int dimension = (int) this.context.getResources().getDimension(R.dimen.song_category_detail_image_size);
+        ImageCacheUtils.displayImage(this.imageviewHeader, str2, dimension, dimension, (int) R.drawable.img_background_song_publish);
     }
 
     /* renamed from: c */
-    public void m5484c() {
-        this.f5308f.clearAnimation();
+    public void performAction() {
+        this.imageviewNextPage.clearAnimation();
     }
 
     /* renamed from: a */
-    public void m5489a(View.OnClickListener onClickListener) {
-        this.f5306d.setOnClickListener(onClickListener);
-        this.f5311i.setOnClickListener(onClickListener);
-        this.f5312j.setOnClickListener(onClickListener);
-        this.f5307e.setOnClickListener(onClickListener);
+    public void setupClickListeners(View.OnClickListener onClickListener) {
+        this.imageviewHeaderPlay.setOnClickListener(onClickListener);
+        this.textNextPage.setOnClickListener(onClickListener);
+        this.textDownloadAll.setOnClickListener(onClickListener);
+        this.textviewHeaderDetail.setOnClickListener(onClickListener);
     }
 
     /* renamed from: a */
-    public void m5487a(CharSequence charSequence) {
-        this.f5307e.setText(charSequence);
+    public void updateContent2(CharSequence charSequence) {
+        this.textviewHeaderDetail.setText(charSequence);
     }
 
     /* renamed from: d */
-    public void m5483d() {
-        ThemeManager.applyTheme(this.f5313k, ThemeElement.TILE_MASK);
-        ThemeManager.applyTheme(this.f5314l, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-        ThemeManager.applyTheme(this.f5307e, ThemeElement.COMMON_TITLE_TEXT);
-        ThemeManager.applyTheme(this.f5304b.findViewById(R.id.scene_recommend_divider), ThemeElement.COMMON_SEPARATOR);
+    public void applyThemeStyle() {
+        ThemeManager.applyTheme(this.layoutDetailContent, ThemeElement.TILE_MASK);
+        ThemeManager.applyTheme(this.layoutSongCategoryOperation, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+        ThemeManager.applyTheme(this.textviewHeaderDetail, ThemeElement.COMMON_TITLE_TEXT);
+        ThemeManager.applyTheme(this.view.findViewById(R.id.scene_recommend_divider), ThemeElement.COMMON_SEPARATOR);
         String str = ThemeElement.SONG_LIST_ITEM_TEXT;
         String str2 = ThemeElement.SONG_LIST_ITEM_SUB_TEXT;
-        ThemeUtils.applyIconDrawableOrText(this.f5308f, str, (int) R.string.icon_next_page, str);
-        ThemeUtils.applyIconDrawableOrText(this.f5309g, str, (int) R.string.icon_post_header_download, str);
-        ThemeUtils.applyIconDrawableOrText(this.f5310h, str2, (int) R.string.icon_arrow_right, str2);
-        ThemeManager.applyTheme(this.f5311i, str2);
-        ThemeManager.applyTheme(this.f5312j, str2);
+        ThemeUtils.applyIconDrawableOrText(this.imageviewNextPage, str, (int) R.string.icon_next_page, str);
+        ThemeUtils.applyIconDrawableOrText(this.imageviewDownloadAll, str, (int) R.string.icon_post_header_download, str);
+        ThemeUtils.applyIconDrawableOrText(this.icontextArrowRight, str2, (int) R.string.icon_arrow_right, str2);
+        ThemeManager.applyTheme(this.textNextPage, str2);
+        ThemeManager.applyTheme(this.textDownloadAll, str2);
     }
 }

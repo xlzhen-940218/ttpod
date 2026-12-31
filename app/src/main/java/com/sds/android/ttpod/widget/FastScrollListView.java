@@ -11,7 +11,7 @@ import java.lang.reflect.Field;
 public class FastScrollListView extends ListView {
 
     /* renamed from: a */
-    private Object f7648a;
+    private Object data;
 
     public FastScrollListView(Context context) {
         super(context);
@@ -27,38 +27,38 @@ public class FastScrollListView extends ListView {
 
     @Override // android.widget.AbsListView, android.view.ViewGroup
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.f7648a == null) {
-            m1762a();
+        if (this.data == null) {
+            performAction();
         }
         boolean z = false;
-        if (this.f7648a != null && m1760b()) {
+        if (this.data != null && checkCondition()) {
             z = true;
-            m1761a(null);
+            updateContent(null);
         }
         boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
         if (z) {
-            m1761a(this.f7648a);
+            updateContent(this.data);
         }
         return onInterceptTouchEvent;
     }
 
     /* renamed from: a */
-    private void m1762a() {
+    private void performAction() {
         try {
             Field declaredField = AbsListView.class.getDeclaredField("mFastScroller");
             declaredField.setAccessible(true);
-            this.f7648a = declaredField.get(this);
+            this.data = declaredField.get(this);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     /* renamed from: b */
-    private boolean m1760b() {
+    private boolean checkCondition() {
         try {
-            Field declaredField = this.f7648a.getClass().getDeclaredField("mState");
+            Field declaredField = this.data.getClass().getDeclaredField("mState");
             declaredField.setAccessible(true);
-            Object obj = declaredField.get(this.f7648a);
+            Object obj = declaredField.get(this.data);
             if (obj instanceof Number) {
                 return ((Number) obj).intValue() == 0;
             }
@@ -69,7 +69,7 @@ public class FastScrollListView extends ListView {
     }
 
     /* renamed from: a */
-    private void m1761a(Object obj) {
+    private void updateContent(Object obj) {
         try {
             Field declaredField = AbsListView.class.getDeclaredField("mFastScroller");
             declaredField.setAccessible(true);

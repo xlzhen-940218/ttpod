@@ -19,69 +19,69 @@ import javax.microedition.khronos.opengles.GL10;
 public class SnowSceneRenderer implements GLSurfaceView.Renderer {
 
     /* renamed from: b */
-    private Bitmap f4132b;
+    private Bitmap bitmap;
 
     /* renamed from: g */
-    private FloatBuffer f4137g;
+    private FloatBuffer floatBuffer;
 
     /* renamed from: h */
-    private FloatBuffer f4138h;
+    private FloatBuffer floatBuffer2;
 
     /* renamed from: i */
-    private float f4139i;
+    private float ratio;
 
     /* renamed from: p */
-    private Context f4146p;
+    private Context context2;
 
     /* renamed from: a */
-    private final Random f4131a = new Random(System.currentTimeMillis());
+    private final Random random = new Random(System.currentTimeMillis());
 
     /* renamed from: c */
-    private float f4133c = 0.0f;
+    private float ratio2 = 0.0f;
 
     /* renamed from: d */
-    private float f4134d = 2.0E-4f;
+    private float ratio3 = 2.0E-4f;
 
     /* renamed from: e */
-    private int f4135e = 100;
+    private int stateValue = 100;
 
     /* renamed from: f */
-    private C1215a[] f4136f = new C1215a[0];
+    private ItemHolder[] c1215aArray = new ItemHolder[0];
 
     /* renamed from: j */
-    private float f4140j = -0.005f;
+    private float ratio4 = -0.005f;
 
     /* renamed from: k */
-    private float f4141k = 0.005f;
+    private float ratio5 = 0.005f;
 
     /* renamed from: l */
-    private float f4142l = -0.005f;
+    private float ratio6 = -0.005f;
 
     /* renamed from: m */
-    private float f4143m = 0.0f;
+    private float ratio7 = 0.0f;
 
     /* renamed from: n */
-    private float f4144n = 10.0f;
+    private float ratio8 = 10.0f;
 
     /* renamed from: o */
-    private float f4145o = 40.0f;
+    private float ratio9 = 40.0f;
 
     public SnowSceneRenderer(Context context) {
-        this.f4146p = context;
+        this.context2 = context;
     }
 
     /* renamed from: a */
-    public void m6625a(Bitmap bitmap) {
-        if (bitmap != this.f4132b && bitmap != null) {
-            this.f4132b = bitmap;
+    public void handleBitmap(Bitmap bitmap) {
+        if (bitmap != this.bitmap && bitmap != null) {
+            this.bitmap = bitmap;
         }
     }
 
     /* renamed from: j */
-    private void m6611j() {
+    private void performAction5() {
         try {
-            InputStream open = this.f4146p.getAssets().open("scene/snow_flake.png");
-            this.f4132b = new BitmapUtils().decodeStream(open);
+            InputStream open = this.context2.getAssets().open("scene/snow_flake.png");
+            this.bitmap = new BitmapUtils().decodeStream(open);
             try {
                 open.close();
             } catch (Exception e) {
@@ -93,62 +93,62 @@ public class SnowSceneRenderer implements GLSurfaceView.Renderer {
     }
 
     /* renamed from: k */
-    private void m6610k() {
-        if (this.f4132b == null) {
-            m6611j();
+    private void performAction4() {
+        if (this.bitmap == null) {
+            performAction5();
         }
         float[] fArr = new float[12];
         float[] fArr2 = new float[8];
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(fArr.length * 4);
         allocateDirect.order(ByteOrder.nativeOrder());
-        this.f4137g = allocateDirect.asFloatBuffer();
-        this.f4137g.put(fArr);
+        this.floatBuffer = allocateDirect.asFloatBuffer();
+        this.floatBuffer.put(fArr);
         ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(fArr2.length * 4);
         allocateDirect2.order(ByteOrder.nativeOrder());
-        this.f4138h = allocateDirect2.asFloatBuffer();
-        this.f4138h.put(fArr2);
+        this.floatBuffer2 = allocateDirect2.asFloatBuffer();
+        this.floatBuffer2.put(fArr2);
     }
 
     /* renamed from: l */
-    private void m6609l() {
-        this.f4137g.clear();
-        this.f4138h.clear();
+    private void performAction3() {
+        this.floatBuffer.clear();
+        this.floatBuffer2.clear();
     }
 
     /* renamed from: a */
-    private void m6627a(float f, float f2, float f3, float f4, float f5) {
-        this.f4138h.put(f);
-        this.f4138h.put(f2);
-        this.f4137g.put(f3);
-        this.f4137g.put(f4);
-        this.f4137g.put(f5);
+    private void handleRatio3(float f, float f2, float f3, float f4, float f5) {
+        this.floatBuffer2.put(f);
+        this.floatBuffer2.put(f2);
+        this.floatBuffer.put(f3);
+        this.floatBuffer.put(f4);
+        this.floatBuffer.put(f5);
     }
 
     @Override // android.opengl.GLSurfaceView.Renderer
     public void onDrawFrame(GL10 gl10) {
-        C1215a[] c1215aArr;
+        ItemHolder[] c1215aArr;
         gl10.glClear(16640);
         gl10.glLoadIdentity();
         gl10.glEnableClientState(32884);
         gl10.glEnableClientState(32888);
-        m6609l();
-        gl10.glVertexPointer(3, 5126, 0, this.f4137g);
-        gl10.glTexCoordPointer(2, 5126, 0, this.f4138h);
-        for (C1215a c1215a : this.f4136f) {
-            float f = c1215a.f4147a;
-            float f2 = c1215a.f4148b;
-            float f3 = -c1215a.f4149c;
-            m6609l();
-            m6627a(1.0f, 1.0f, f + 0.5f, f2 + 0.5f, f3);
-            m6627a(1.0f, 0.0f, f + 0.5f, f2, f3);
-            m6627a(0.0f, 1.0f, f, f2 + 0.5f, f3);
-            m6627a(0.0f, 0.0f, f, f2, f3);
+        performAction3();
+        gl10.glVertexPointer(3, 5126, 0, this.floatBuffer);
+        gl10.glTexCoordPointer(2, 5126, 0, this.floatBuffer2);
+        for (ItemHolder c1215a : this.c1215aArray) {
+            float f = c1215a.ratio10;
+            float f2 = c1215a.ratio11;
+            float f3 = -c1215a.ratio12;
+            performAction3();
+            handleRatio3(1.0f, 1.0f, f + 0.5f, f2 + 0.5f, f3);
+            handleRatio3(1.0f, 0.0f, f + 0.5f, f2, f3);
+            handleRatio3(0.0f, 1.0f, f, f2 + 0.5f, f3);
+            handleRatio3(0.0f, 0.0f, f, f2, f3);
             gl10.glDrawArrays(5, 0, 4);
-            c1215a.m6605b();
-            C1215a.m6606a(c1215a, -this.f4134d);
-            C1215a.m6603b(c1215a, this.f4133c);
-            if (Math.abs(c1215a.f4148b) > 1.5f * c1215a.f4149c || Math.abs(c1215a.f4147a) > (this.f4139i + 0.5f) * c1215a.f4149c) {
-                m6624a(c1215a);
+            c1215a.performAction();
+            ItemHolder.computeValue2(c1215a, -this.ratio3);
+            ItemHolder.computeValue(c1215a, this.ratio2);
+            if (Math.abs(c1215a.ratio11) > 1.5f * c1215a.ratio12 || Math.abs(c1215a.ratio10) > (this.ratio + 0.5f) * c1215a.ratio12) {
+                handleC1215a(c1215a);
             }
         }
         gl10.glDisableClientState(32884);
@@ -157,8 +157,8 @@ public class SnowSceneRenderer implements GLSurfaceView.Renderer {
     }
 
     /* renamed from: d */
-    private float m6617d(float f, float f2) {
-        return (this.f4131a.nextFloat() * (f2 - f)) + f;
+    private float computeValue3(float f, float f2) {
+        return (this.random.nextFloat() * (f2 - f)) + f;
     }
 
     @Override // android.opengl.GLSurfaceView.Renderer
@@ -166,116 +166,116 @@ public class SnowSceneRenderer implements GLSurfaceView.Renderer {
         gl10.glViewport(0, 0, i, i2);
         gl10.glMatrixMode(5889);
         gl10.glLoadIdentity();
-        this.f4139i = i / (i2 == 0 ? 1.0f : i2);
-        gl10.glFrustumf(-this.f4139i, this.f4139i, -1.0f, 1.0f, 1.0f, 100.0f);
+        this.ratio = i / (i2 == 0 ? 1.0f : i2);
+        gl10.glFrustumf(-this.ratio, this.ratio, -1.0f, 1.0f, 1.0f, 100.0f);
         gl10.glMatrixMode(5888);
         gl10.glLoadIdentity();
     }
 
     /* renamed from: a */
-    public void m6626a(int i) {
-        if (i != this.f4136f.length) {
-            this.f4135e = i;
-            C1215a[] c1215aArr = new C1215a[this.f4135e];
+    public void updateContent(int i) {
+        if (i != this.c1215aArray.length) {
+            this.stateValue = i;
+            ItemHolder[] c1215aArr = new ItemHolder[this.stateValue];
             for (int i2 = 0; i2 < c1215aArr.length; i2++) {
-                c1215aArr[i2] = new C1215a();
-                m6624a(c1215aArr[i2]);
+                c1215aArr[i2] = new ItemHolder();
+                handleC1215a(c1215aArr[i2]);
             }
-            this.f4136f = c1215aArr;
+            this.c1215aArray = c1215aArr;
         }
     }
 
     /* renamed from: a */
-    private void m6624a(C1215a c1215a) {
+    private void handleC1215a(ItemHolder c1215a) {
         float f = 1.0f;
-        c1215a.m6608a();
-        c1215a.f4149c = m6617d(this.f4144n, this.f4145o);
-        float nextFloat = (this.f4139i + 1.0f) * ((this.f4131a.nextFloat() * 2.0f) - 1.0f);
-        c1215a.f4147a = Math.abs(c1215a.f4149c) * nextFloat;
-        if (this.f4133c != 0.0f && (nextFloat >= this.f4139i || nextFloat < (-this.f4139i))) {
-            f = (this.f4131a.nextFloat() * 2.0f) - 1.0f;
+        c1215a.performAction2();
+        c1215a.ratio12 = computeValue3(this.ratio8, this.ratio9);
+        float nextFloat = (this.ratio + 1.0f) * ((this.random.nextFloat() * 2.0f) - 1.0f);
+        c1215a.ratio10 = Math.abs(c1215a.ratio12) * nextFloat;
+        if (this.ratio2 != 0.0f && (nextFloat >= this.ratio || nextFloat < (-this.ratio))) {
+            f = (this.random.nextFloat() * 2.0f) - 1.0f;
         }
-        c1215a.f4148b = f * c1215a.f4149c;
-        c1215a.f4150d = m6617d(this.f4140j, this.f4141k);
-        c1215a.f4151e = m6617d(this.f4142l, this.f4143m);
+        c1215a.ratio11 = f * c1215a.ratio12;
+        c1215a.ratio13 = computeValue3(this.ratio4, this.ratio5);
+        c1215a.ratio14 = computeValue3(this.ratio6, this.ratio7);
     }
 
     /* renamed from: a */
-    public int m6630a() {
-        return this.f4135e;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: a */
-    public void m6628a(float f, float f2) {
-        this.f4144n = f;
-        this.f4145o = f2;
+    public void handleRatio4(float f, float f2) {
+        this.ratio8 = f;
+        this.ratio9 = f2;
     }
 
     /* renamed from: b */
-    public void m6621b(float f, float f2) {
-        this.f4142l = f;
-        this.f4143m = f2;
+    public void handleRatio2(float f, float f2) {
+        this.ratio6 = f;
+        this.ratio7 = f2;
     }
 
     /* renamed from: c */
-    public void m6619c(float f, float f2) {
-        this.f4140j = f;
-        this.f4141k = f2;
+    public void handleRatio(float f, float f2) {
+        this.ratio4 = f;
+        this.ratio5 = f2;
     }
 
     /* renamed from: b */
-    public float m6623b() {
-        return this.f4140j;
+    public float getRatio4() {
+        return this.ratio4;
     }
 
     /* renamed from: c */
-    public float m6620c() {
-        return this.f4141k;
+    public float getRatio5() {
+        return this.ratio5;
     }
 
     /* renamed from: d */
-    public float m6618d() {
-        return this.f4142l;
+    public float getRatio6() {
+        return this.ratio6;
     }
 
     /* renamed from: e */
-    public float m6616e() {
-        return this.f4143m;
+    public float getRatio7() {
+        return this.ratio7;
     }
 
     /* renamed from: f */
-    public float m6615f() {
-        return this.f4144n;
+    public float getRatio8() {
+        return this.ratio8;
     }
 
     /* renamed from: g */
-    public float m6614g() {
-        return this.f4145o;
+    public float getRatio9() {
+        return this.ratio9;
     }
 
     /* renamed from: a */
-    public void m6629a(float f) {
-        this.f4133c = f;
+    public void setRatio2(float f) {
+        this.ratio2 = f;
     }
 
     /* renamed from: h */
-    public float m6613h() {
-        return this.f4133c;
+    public float getRatio2() {
+        return this.ratio2;
     }
 
     /* renamed from: b */
-    public void m6622b(float f) {
-        this.f4134d = f;
+    public void setRatio3(float f) {
+        this.ratio3 = f;
     }
 
     /* renamed from: i */
-    public float m6612i() {
-        return this.f4134d;
+    public float getRatio3() {
+        return this.ratio3;
     }
 
     @Override // android.opengl.GLSurfaceView.Renderer
     public void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        m6610k();
+        performAction4();
         gl10.glHint(3152, 4354);
         gl10.glClearColorx(0, 0, 0, 0);
         gl10.glShadeModel(7425);
@@ -286,70 +286,70 @@ public class SnowSceneRenderer implements GLSurfaceView.Renderer {
         int[] iArr = new int[1];
         gl10.glGenTextures(1, iArr, 0);
         gl10.glBindTexture(3553, iArr[0]);
-        GLUtils.texImage2D(3553, 0, this.f4132b, 0);
+        GLUtils.texImage2D(3553, 0, this.bitmap, 0);
         gl10.glTexParameterf(3553, 10240, 9729.0f);
         gl10.glTexParameterf(3553, 10241, 9729.0f);
-        m6626a(this.f4135e);
+        updateContent(this.stateValue);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: SnowSceneRenderer.java */
     /* renamed from: com.sds.android.ttpod.component.f.b$a */
     /* loaded from: classes.dex */
-    public static class C1215a {
+    public static class ItemHolder {
 
         /* renamed from: a */
-        private float f4147a;
+        private float ratio10;
 
         /* renamed from: b */
-        private float f4148b;
+        private float ratio11;
 
         /* renamed from: c */
-        private float f4149c;
+        private float ratio12;
 
         /* renamed from: d */
-        private float f4150d;
+        private float ratio13;
 
         /* renamed from: e */
-        private float f4151e;
+        private float ratio14;
 
         /* renamed from: f */
-        private float f4152f;
+        private float ratio15;
 
-        private C1215a() {
+        private ItemHolder() {
         }
 
         /* renamed from: a */
-        static /* synthetic */ float m6606a(C1215a c1215a, float f) {
-            float f2 = c1215a.f4151e + f;
-            c1215a.f4151e = f2;
+        static /* synthetic */ float computeValue2(ItemHolder c1215a, float f) {
+            float f2 = c1215a.ratio14 + f;
+            c1215a.ratio14 = f2;
             return f2;
         }
 
         /* renamed from: b */
-        static /* synthetic */ float m6603b(C1215a c1215a, float f) {
-            float f2 = c1215a.f4150d + f;
-            c1215a.f4150d = f2;
+        static /* synthetic */ float computeValue(ItemHolder c1215a, float f) {
+            float f2 = c1215a.ratio13 + f;
+            c1215a.ratio13 = f2;
             return f2;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m6608a() {
-            this.f4147a = 0.0f;
-            this.f4148b = 0.0f;
-            this.f4149c = 0.0f;
-            this.f4150d = 0.0f;
-            this.f4151e = 0.0f;
-            this.f4152f = 0.0f;
+        public void performAction2() {
+            this.ratio10 = 0.0f;
+            this.ratio11 = 0.0f;
+            this.ratio12 = 0.0f;
+            this.ratio13 = 0.0f;
+            this.ratio14 = 0.0f;
+            this.ratio15 = 0.0f;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: b */
-        public void m6605b() {
-            this.f4147a += this.f4150d;
-            this.f4148b += this.f4151e;
-            this.f4149c += this.f4152f;
+        public void performAction() {
+            this.ratio10 += this.ratio13;
+            this.ratio11 += this.ratio14;
+            this.ratio12 += this.ratio15;
         }
     }
 }

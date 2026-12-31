@@ -77,7 +77,7 @@ public class CloudAudioEffectFragment extends BaseFragment {
     private RelativeLayout mTitleLayer;
     private Handler mHandler = new Handler();
     private boolean mChangedMedia = false;
-    private RunnableC1393a mRunnable = new RunnableC1393a();
+    private ActionRunnable6 mRunnable = new ActionRunnable6();
     private CompoundButton.OnCheckedChangeListener mOnCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() { // from class: com.sds.android.ttpod.fragment.audioeffect.CloudAudioEffectFragment.4
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
@@ -299,8 +299,8 @@ public class CloudAudioEffectFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.audioeffect.CloudAudioEffectFragment$a */
     /* loaded from: classes.dex */
-    public class RunnableC1393a implements Runnable {
-        private RunnableC1393a() {
+    public class ActionRunnable6 implements Runnable {
+        private ActionRunnable6() {
         }
 
         @Override // java.lang.Runnable
@@ -363,7 +363,7 @@ public class CloudAudioEffectFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void performCloudMatchChanged(boolean z) {
-        PopupsUtils.m6721a(getString(z ? R.string.effect_equalizer_cloud_match_enabled : R.string.effect_equalizer_cloud_match_disabled));
+        PopupsUtils.showPopup2(getString(z ? R.string.effect_equalizer_cloud_match_enabled : R.string.effect_equalizer_cloud_match_disabled));
         CommandCenter.getInstance().execute(new Command(CommandID.SET_CLOUD_AUDIO_EFFECT_ENABLED, Boolean.valueOf(z)));
         CommandCenter m4607a = CommandCenter.getInstance();
         CommandID commandID = CommandID.SET_LOCAL_AUDIO_EFFECT;

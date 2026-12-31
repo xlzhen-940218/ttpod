@@ -13,10 +13,10 @@ public class MiddleRotatePic extends RotatePic {
 
     @Override // com.sds.android.ttpod.widget.audioeffect.RotatePic
     /* renamed from: a */
-    protected void mo1372a() {
-        this.f8220b = DisplayUtils.dp2px(10);
-        this.f8221c = DisplayUtils.dp2px(4);
-        this.f8222d = R.drawable.effect_circle_green_middle;
-        this.f8219a = 5;
+    protected void performAction() {
+        this.sizePx = DisplayUtils.dp2px(10);
+        this.sizePx2 = DisplayUtils.dp2px(4);
+        this.resId = R.drawable.effect_circle_green_middle;
+        this.stateValue = 5;
     }
 }

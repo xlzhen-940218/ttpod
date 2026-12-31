@@ -4,5 +4,5 @@ package com.sds.android.ttpod.framework.modules.skin.p130c;
 /* loaded from: classes.dex */
 public interface SkinEventHandler {
     /* renamed from: a */
-    boolean mo3717a(int i, Object obj);
+    boolean requestSetPosition(int i, Object obj);
 }

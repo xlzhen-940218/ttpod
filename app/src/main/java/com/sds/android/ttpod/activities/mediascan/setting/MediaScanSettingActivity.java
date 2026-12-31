@@ -22,11 +22,11 @@ public class MediaScanSettingActivity extends SlidingClosableActivity {
     private static final int ID_EXCLUDE_FORMATS = 1;
     private static final int ID_EXCLUDE_HIDE_FOLDER = 2;
     private static final int REQUEST_CODE_AUTO_SCAN = 0;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanSettingActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanSettingActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
-            switch (actionItem.m7005e()) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
+            switch (actionItem.getStateValue()) {
                 case 0:
                     Preferences.setMediaScanExcludeDurationLessThan60(((Checkable) actionItem).isChecked());
                     return;
@@ -54,13 +54,13 @@ public class MediaScanSettingActivity extends SlidingClosableActivity {
         setContentView(R.layout.activity_mediascan_setting);
         setPage(SPage.PAGE_SCAN_MUSIC_SETTING);
         setTitle(R.string.mediascan_setting);
-        getActionBarController().m7179d();
-        ((LinearLayout) findViewById(R.id.setting_card_container_main)).addView(buildCommonCard().m6992e());
+        getActionBarController().performAction12();
+        ((LinearLayout) findViewById(R.id.setting_card_container_main)).addView(buildCommonCard().getViewValue());
     }
 
     private Card buildCommonCard() {
         SettingCard settingCard = new SettingCard(this, new SettingItem[]{new CheckableSettingItem(0, 0, R.string.mediascan_setting_exclude_60, 0, 0, Preferences.durationLessThan60()), new CheckableSettingItem(1, 0, R.string.mediascan_setting_exclude_formats, 0, 0, Preferences.excludeAmrMid()), new CheckableSettingItem(2, 0, R.string.mediascan_setting_exclude_hidden_folders, 0, 0, Preferences.excludeHiddenFolder()), new SettingItem(3, 0, (int) R.string.mediascan_setting_exclude_folders, 0, (int) R.drawable.img_setting_right_arrow), new SettingItem(4, 0, (int) R.string.mediascan_setting_auto_scan_foders, 0, (int) R.drawable.img_setting_right_arrow)}, R.string.mediascan_setting_auto_scan_start, this.mOnItemClickListener);
-        settingCard.m6995a(false);
+        settingCard.updateContent(false);
         return settingCard;
     }
 

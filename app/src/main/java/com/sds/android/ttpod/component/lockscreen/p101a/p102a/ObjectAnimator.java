@@ -11,151 +11,151 @@ import java.util.Map;
 public final class ObjectAnimator extends ValueAnimator {
 
     /* renamed from: h */
-    private static final Map<String, Property> f4646h = new HashMap();
+    private static final Map<String, Property> CONST_PROPERTY_MAP = new HashMap();
 
     /* renamed from: i */
-    private Object f4647i;
+    private Object data;
 
     /* renamed from: j */
-    private String f4648j;
+    private String text;
 
     /* renamed from: k */
-    private Property f4649k;
+    private Property property;
 
     static {
-        f4646h.put("alpha", PreHoneycombCompat.f4650a);
-        f4646h.put("pivotX", PreHoneycombCompat.f4651b);
-        f4646h.put("pivotY", PreHoneycombCompat.f4652c);
-        f4646h.put("translationX", PreHoneycombCompat.f4653d);
-        f4646h.put("translationY", PreHoneycombCompat.f4654e);
-        f4646h.put("rotation", PreHoneycombCompat.f4655f);
-        f4646h.put("rotationX", PreHoneycombCompat.f4656g);
-        f4646h.put("rotationY", PreHoneycombCompat.f4657h);
-        f4646h.put("scaleX", PreHoneycombCompat.f4658i);
-        f4646h.put("scaleY", PreHoneycombCompat.f4659j);
-        f4646h.put("scrollX", PreHoneycombCompat.f4660k);
-        f4646h.put("scrollY", PreHoneycombCompat.f4661l);
-        f4646h.put("x", PreHoneycombCompat.f4662m);
-        f4646h.put("y", PreHoneycombCompat.f4663n);
+        CONST_PROPERTY_MAP.put("alpha", PreHoneycombCompat.property);
+        CONST_PROPERTY_MAP.put("pivotX", PreHoneycombCompat.property2);
+        CONST_PROPERTY_MAP.put("pivotY", PreHoneycombCompat.property3);
+        CONST_PROPERTY_MAP.put("translationX", PreHoneycombCompat.property4);
+        CONST_PROPERTY_MAP.put("translationY", PreHoneycombCompat.property5);
+        CONST_PROPERTY_MAP.put("rotation", PreHoneycombCompat.property6);
+        CONST_PROPERTY_MAP.put("rotationX", PreHoneycombCompat.property7);
+        CONST_PROPERTY_MAP.put("rotationY", PreHoneycombCompat.property8);
+        CONST_PROPERTY_MAP.put("scaleX", PreHoneycombCompat.property9);
+        CONST_PROPERTY_MAP.put("scaleY", PreHoneycombCompat.property10);
+        CONST_PROPERTY_MAP.put("scrollX", PreHoneycombCompat.property11);
+        CONST_PROPERTY_MAP.put("scrollY", PreHoneycombCompat.property12);
+        CONST_PROPERTY_MAP.put("x", PreHoneycombCompat.property13);
+        CONST_PROPERTY_MAP.put("y", PreHoneycombCompat.property14);
     }
 
     /* renamed from: a */
-    public void m6057a(String str) {
-        if (this.f4705f != null) {
-            PropertyValuesHolder propertyValuesHolder = this.f4705f[0];
-            String m6015c = propertyValuesHolder.m6015c();
-            propertyValuesHolder.m6021a(str);
-            this.f4706g.remove(m6015c);
-            this.f4706g.put(str, propertyValuesHolder);
+    public void updateContent4(String str) {
+        if (this.propertyValuesHolderArray != null) {
+            PropertyValuesHolder propertyValuesHolder = this.propertyValuesHolderArray[0];
+            String getTextValue = propertyValuesHolder.getTextValue();
+            propertyValuesHolder.setTextValue(str);
+            this.propertyValuesHolderMap.remove(getTextValue);
+            this.propertyValuesHolderMap.put(str, propertyValuesHolder);
         }
-        this.f4648j = str;
-        this.f4704e = false;
+        this.text = str;
+        this.isEnabled5 = false;
     }
 
     /* renamed from: a */
-    public void m6060a(Property property) {
-        if (this.f4705f != null) {
-            PropertyValuesHolder propertyValuesHolder = this.f4705f[0];
-            String m6015c = propertyValuesHolder.m6015c();
-            propertyValuesHolder.m6027a(property);
-            this.f4706g.remove(m6015c);
-            this.f4706g.put(this.f4648j, propertyValuesHolder);
+    public void handleProperty(Property property) {
+        if (this.propertyValuesHolderArray != null) {
+            PropertyValuesHolder propertyValuesHolder = this.propertyValuesHolderArray[0];
+            String getTextValue = propertyValuesHolder.getTextValue();
+            propertyValuesHolder.setProperty(property);
+            this.propertyValuesHolderMap.remove(getTextValue);
+            this.propertyValuesHolderMap.put(this.text, propertyValuesHolder);
         }
-        if (this.f4649k != null) {
-            this.f4648j = property.m5964a();
+        if (this.property != null) {
+            this.text = property.getTextValue();
         }
-        this.f4649k = property;
-        this.f4704e = false;
+        this.property = property;
+        this.isEnabled5 = false;
     }
 
     public ObjectAnimator() {
     }
 
     private ObjectAnimator(Object obj, String str) {
-        this.f4647i = obj;
-        m6057a(str);
+        this.data = obj;
+        updateContent4(str);
     }
 
     /* renamed from: a */
-    public static ObjectAnimator m6058a(Object obj, String str, int... iArr) {
+    public static ObjectAnimator getObjectAnimator(Object obj, String str, int... iArr) {
         ObjectAnimator objectAnimator = new ObjectAnimator(obj, str);
-        objectAnimator.mo5994a(iArr);
+        objectAnimator.updateContent5(iArr);
         return objectAnimator;
     }
 
     /* renamed from: a */
-    public static ObjectAnimator m6059a(Object obj, String str, float... fArr) {
+    public static ObjectAnimator getObjectAnimator2(Object obj, String str, float... fArr) {
         ObjectAnimator objectAnimator = new ObjectAnimator(obj, str);
-        objectAnimator.mo5995a(fArr);
+        objectAnimator.updateContent6(fArr);
         return objectAnimator;
     }
 
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator
     /* renamed from: a */
-    public void mo5994a(int... iArr) {
-        if (this.f4705f == null || this.f4705f.length == 0) {
-            if (this.f4649k != null) {
-                m5993a(PropertyValuesHolder.m6025a((Property<?, Integer>) this.f4649k, iArr));
+    public void updateContent5(int... iArr) {
+        if (this.propertyValuesHolderArray == null || this.propertyValuesHolderArray.length == 0) {
+            if (this.property != null) {
+                updateContent2(PropertyValuesHolder.getPropertyValuesHolder3((Property<?, Integer>) this.property, iArr));
                 return;
             } else {
-                m5993a(PropertyValuesHolder.m6018a(this.f4648j, iArr));
+                updateContent2(PropertyValuesHolder.getPropertyValuesHolder(this.text, iArr));
                 return;
             }
         }
-        super.mo5994a(iArr);
+        super.updateContent5(iArr);
     }
 
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator
     /* renamed from: a */
-    public void mo5995a(float... fArr) {
-        if (this.f4705f == null || this.f4705f.length == 0) {
-            if (this.f4649k != null) {
-                m5993a(PropertyValuesHolder.m6026a(this.f4649k, fArr));
+    public void updateContent6(float... fArr) {
+        if (this.propertyValuesHolderArray == null || this.propertyValuesHolderArray.length == 0) {
+            if (this.property != null) {
+                updateContent2(PropertyValuesHolder.getPropertyValuesHolder4(this.property, fArr));
                 return;
             } else {
-                m5993a(PropertyValuesHolder.m6019a(this.f4648j, fArr));
+                updateContent2(PropertyValuesHolder.getPropertyValuesHolder2(this.text, fArr));
                 return;
             }
         }
-        super.mo5995a(fArr);
+        super.updateContent6(fArr);
     }
 
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator, com.sds.android.ttpod.component.lockscreen.p101a.p102a.Animator
     /* renamed from: a */
-    public void mo6004a() {
-        super.mo6004a();
+    public void performAction5() {
+        super.performAction5();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator
     /* renamed from: d */
-    public void mo5986d() {
-        if (!this.f4704e) {
-            if (this.f4649k == null && AnimatorProxy.f4718a && (this.f4647i instanceof View) && f4646h.containsKey(this.f4648j)) {
-                m6060a(f4646h.get(this.f4648j));
+    public void performAction3() {
+        if (!this.isEnabled5) {
+            if (this.property == null && AnimatorProxy.CONST_ENABLED && (this.data instanceof View) && CONST_PROPERTY_MAP.containsKey(this.text)) {
+                handleProperty(CONST_PROPERTY_MAP.get(this.text));
             }
-            int length = this.f4705f.length;
+            int length = this.propertyValuesHolderArray.length;
             for (int i = 0; i < length; i++) {
-                this.f4705f[i].m6022a(this.f4647i);
+                this.propertyValuesHolderArray[i].updateContent(this.data);
             }
-            super.mo5986d();
+            super.performAction3();
         }
     }
 
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator
     /* renamed from: a */
-    public ObjectAnimator mo5991b(long j) {
-        super.mo5991b(j);
+    public ObjectAnimator getValueAnimator(long j) {
+        super.getValueAnimator(j);
         return this;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator
     /* renamed from: a */
-    public void mo6003a(float f) {
-        super.mo6003a(f);
-        for (PropertyValuesHolder propertyValuesHolder : this.f4705f) {
-            propertyValuesHolder.mo6008b(this.f4647i);
+    public void handleRatio(float f) {
+        super.handleRatio(f);
+        for (PropertyValuesHolder propertyValuesHolder : this.propertyValuesHolderArray) {
+            propertyValuesHolder.updateContent2(this.data);
         }
     }
 
@@ -168,10 +168,10 @@ public final class ObjectAnimator extends ValueAnimator {
     @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.ValueAnimator
     public String toString() {
         PropertyValuesHolder[] propertyValuesHolderArr = new PropertyValuesHolder[0];
-        String str = "ObjectAnimator@" + Integer.toHexString(hashCode()) + ", target " + this.f4647i;
-        if (this.f4705f != null) {
+        String str = "ObjectAnimator@" + Integer.toHexString(hashCode()) + ", target " + this.data;
+        if (this.propertyValuesHolderArray != null) {
             int i = 0;
-            while (i < this.f4705f.length) {
+            while (i < this.propertyValuesHolderArray.length) {
                 i++;
                 str = str + "\n    " + propertyValuesHolderArr[i].toString();
             }

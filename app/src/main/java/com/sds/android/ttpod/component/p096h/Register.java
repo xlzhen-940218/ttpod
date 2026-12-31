@@ -19,10 +19,10 @@ import java.io.File;
 public final class Register {
 
     /* renamed from: a */
-    private static final int[] f4302a = {-1857714090, -47692346, -1232996205, 796674487};
+    private static final int[] CONST_INT_ARRAY = {-1857714090, -47692346, -1232996205, 796674487};
 
     /* renamed from: a */
-    public static final String m6401a(String str) {
+    public static final String buildText(String str) {
         boolean z;
         long longValue;
         long longValue2;
@@ -60,8 +60,8 @@ public final class Register {
             }
             iArr[0] = (int) longValue;
             iArr[1] = (int) longValue2;
-            int[] m6400a = m6400a(iArr, f4302a, 16);
-            StringBuffer stringBuffer2 = new StringBuffer(String.format("%08x%08x", Integer.valueOf(m6400a[0]), Integer.valueOf(m6400a[1])).toLowerCase());
+            int[] getIntArray = getIntArray(iArr, CONST_INT_ARRAY, 16);
+            StringBuffer stringBuffer2 = new StringBuffer(String.format("%08x%08x", Integer.valueOf(getIntArray[0]), Integer.valueOf(getIntArray[1])).toLowerCase());
             StringBuffer stringBuffer3 = new StringBuffer();
             for (int i2 = 0; i2 < stringBuffer2.length(); i2++) {
                 int intValue = Integer.valueOf(stringBuffer2.substring(i2, i2 + 1), 16).intValue();
@@ -78,7 +78,7 @@ public final class Register {
     }
 
     /* renamed from: a */
-    public static int[] m6400a(int[] iArr, int[] iArr2, int i) {
+    public static int[] getIntArray(int[] iArr, int[] iArr2, int i) {
         int i2 = iArr[0];
         int i3 = iArr[1];
         int i4 = iArr2[0];
@@ -97,27 +97,27 @@ public final class Register {
     }
 
     /* renamed from: a */
-    public static void m6402a(Context context) {
+    public static void showActionPopup(Context context) {
         if (EnvironmentUtils.AppConfig.getVerificationEnable() && EnvironmentUtils.AppConfig.getTestMode()) {
             final String str = TTPodConfig.getTTPodPath() + File.separator + "user_data.xml";
-            RegisterData m6396a = RegisterData.m6396a(str);
+            RegisterData getRegisterData = RegisterData.getRegisterData(str);
             String m8478c = StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getDeviceId()) ? EnvironmentUtils.DeviceConfig.getMacAddress() : EnvironmentUtils.DeviceConfig.getDeviceId();
-            final String m6401a = m6401a(m8478c);
-            if (!m6396a.m6395a("serialnumber", "").equals(m6401a)) {
-                EditTextDialog editTextDialog = new EditTextDialog(context, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(0, "设备串号:", m8478c, "", 1, 17).m6901a(), new EditTextDialog.C1144a(1, "注册码:", "", "请输入注册码", 1, 17)}, R.string.verify, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.component.h.a.1
+            final String buildText = buildText(m8478c);
+            if (!getRegisterData.buildText("serialnumber", "").equals(buildText)) {
+                EditTextDialog editTextDialog = new EditTextDialog(context, new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(0, "设备串号:", m8478c, "", 1, 17).getItemHolder(), new EditTextDialog.ItemHolder(1, "注册码:", "", "请输入注册码", 1, 17)}, R.string.verify, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.component.h.a.1
                     @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                     /* renamed from: a  reason: avoid collision after fix types in other method */
                     public void onClick(EditTextDialog editTextDialog2) {
-                        String obj = editTextDialog2.m6902c(1).m6896d().toString();
-                        if (!StringUtils.equals(m6401a, obj)) {
+                        String obj = editTextDialog2.getItemHolder2(1).getText2().toString();
+                        if (!StringUtils.equals(buildText, obj)) {
                             editTextDialog2.setAutoDismiss(false);
-                            PopupsUtils.m6721a("注册码输入错误");
+                            PopupsUtils.showPopup2("注册码输入错误");
                             return;
                         }
                         editTextDialog2.setAutoDismiss(true);
-                        RegisterData m6396a2 = RegisterData.m6396a(str);
-                        m6396a2.m6391b("serialnumber", obj);
-                        m6396a2.m6397a();
+                        RegisterData m6396a2 = RegisterData.getRegisterData(str);
+                        m6396a2.updateContent("serialnumber", obj);
+                        m6396a2.performAction();
                     }
                 }, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.component.h.a.2
                     @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a

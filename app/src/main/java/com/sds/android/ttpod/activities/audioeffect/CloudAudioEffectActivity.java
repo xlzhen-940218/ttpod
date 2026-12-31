@@ -37,7 +37,7 @@ public class CloudAudioEffectActivity extends SlidingPagerActivity {
         }
     };
     private int mCurrentPage;
-    private ActionBarController.C1070a mDeleteAction;
+    private ActionBarController.ViewHolder mDeleteAction;
     private boolean mHasPrivateAudioEffect = false;
     private View mKnownView;
 
@@ -74,16 +74,16 @@ public class CloudAudioEffectActivity extends SlidingPagerActivity {
     }
 
     private void initActionBar() {
-        this.mDeleteAction = getActionBarController().m7178d(R.drawable.img_edit_effect_delete);
-        this.mDeleteAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.audioeffect.CloudAudioEffectActivity.2
+        this.mDeleteAction = getActionBarController().getViewHolder2(R.drawable.img_edit_effect_delete);
+        this.mDeleteAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.audioeffect.CloudAudioEffectActivity.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 CloudAudioEffectActivity.this.onDeleteActionItemClick();
             }
         });
-        this.mDeleteAction.m7155c(false);
-        ActionBarUtils.m8130a(getActionBarController());
+        this.mDeleteAction.updateContent11(false);
+        ActionBarUtils.handleActionBarController2(getActionBarController());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -97,14 +97,14 @@ public class CloudAudioEffectActivity extends SlidingPagerActivity {
         this.mCurrentPage = i;
         //SUserUtils.m4956a(SLIST.get(i).getAction(), SLIST.get(i).getPage());
         if (i == 0) {
-            this.mDeleteAction.m7155c(false);
+            this.mDeleteAction.updateContent11(false);
         } else if (i == 1) {
-            this.mDeleteAction.m7155c(this.mHasPrivateAudioEffect);
+            this.mDeleteAction.updateContent11(this.mHasPrivateAudioEffect);
             //AudioEffectStatistic.m5249w();
         }
     }
 
-    public ActionBarController.C1070a getDeleteAction() {
+    public ActionBarController.ViewHolder getDeleteAction() {
         return this.mDeleteAction;
     }
 
@@ -125,12 +125,12 @@ public class CloudAudioEffectActivity extends SlidingPagerActivity {
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
-    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list) {
+    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.ItemHolder> list) {
         BaseFragment baseFragment = (BaseFragment) Fragment.instantiate(this, CloudAudioEffectFragment.class.getName());
         baseFragment.setPage(SPage.PAGE_AUDIO_CLOUD_EFFECT);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.string_cloud_audio_effect, 0, baseFragment));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.string_cloud_audio_effect, 0, baseFragment));
         BaseFragment baseFragment2 = (BaseFragment) Fragment.instantiate(this, MyAudioEffectFragment.class.getName());
         baseFragment2.setPage(SPage.PAGE_AUDIO_MY_CLOUD_EFFECT);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.my_effect, 0, baseFragment2));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.my_effect, 0, baseFragment2));
     }
 }

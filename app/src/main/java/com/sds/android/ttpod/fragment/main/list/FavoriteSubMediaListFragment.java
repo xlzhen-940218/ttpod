@@ -53,8 +53,8 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
     protected Collection<ActionItem> onCreateDropDownMenu() {
         //SUserUtils.m4956a(SAction.ACTION_OPEN_LOCAL_DROP_MENU, SPage.PAGE_NONE);
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_title).m7009a((Object) 7));
-        arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_add_time).m7009a((Object) 10));
+        arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_title).getT3((Object) 7));
+        arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_add_time).getT3((Object) 10));
         return arrayList;
     }
 
@@ -93,14 +93,14 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
         }
 
         public void pullFavoriteOnlineMediaListComplete() {
-            PopupsUtils.m6760a((int) R.string.sync_favorite_songs_complete);
+            PopupsUtils.updateContent((int) R.string.sync_favorite_songs_complete);
             this.mIsRefreshing = false;
         }
 
         public void refreshFavoriteOnlineFailed() {
             if (!this.mHasNotified) {
                 this.mHasNotified = true;
-                PopupsUtils.m6760a((int) R.string.sync_favorite_songs_failed);
+                PopupsUtils.updateContent((int) R.string.sync_favorite_songs_failed);
             }
             this.mIsRefreshing = false;
         }
@@ -205,11 +205,11 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
                     DownloadMenuHandler downloadMenuHandler = new DownloadMenuHandler(FavoriteSongFragment.this.getActivity());
                     String page = FavoriteSongFragment.this.getPage();
                     if (String.valueOf(SPage.PAGE_MY_FAVORITE.getValue()).equals(page)) {
-                        downloadMenuHandler.m6930a(SAction.ACTION_FAVORITE_CLICK_DOWNLOAD_ALL);
+                        downloadMenuHandler.setSAction(SAction.ACTION_FAVORITE_CLICK_DOWNLOAD_ALL);
                     } else if (String.valueOf(SPage.PAGE_MY_SONGLIST_ONLINE_DETAIL.getValue()).equals(page)) {
-                        downloadMenuHandler.m6930a(SAction.ACTION_SONG_LIST_ONLINE_DETAIL_ALL_DOWNLOAD);
+                        downloadMenuHandler.setSAction(SAction.ACTION_SONG_LIST_ONLINE_DETAIL_ALL_DOWNLOAD);
                     }
-                    downloadMenuHandler.m6926a(FavoriteSongFragment.this.getMediaItemList());
+                    downloadMenuHandler.showActionPopup(FavoriteSongFragment.this.getMediaItemList());
                 }
             });
             this.mHeaderView = inflate;
@@ -219,13 +219,13 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
         public void sync() {
             if (getGroupID().equals(MediaStorage.GROUP_ID_FAV)) {
                 if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                    PopupsUtils.m6760a((int) R.string.network_unavailable);
+                    PopupsUtils.updateContent((int) R.string.network_unavailable);
                     return;
                 } else if (!this.mIsRefreshing) {
                     this.mIsRefreshing = true;
                     this.mHasNotified = false;
                     CommandCenter.getInstance().execute(new Command(CommandID.SYNC_FAVORITE_ONLINE_MEDIA_LIST, new Object[0]));
-                    PopupsUtils.m6760a((int) R.string.sync_favorite_songs_start);
+                    PopupsUtils.updateContent((int) R.string.sync_favorite_songs_start);
                     return;
                 } else {
                     return;
@@ -237,7 +237,7 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
         @Override // com.sds.android.ttpod.fragment.main.list.MediaListFragment, com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
         public View getMediaItemView(MediaItem mediaItem, View view, ViewGroup viewGroup, int i) {
             View mediaItemView = super.getMediaItemView(mediaItem, view, viewGroup, i);
-            bindDownloadState(((MediaItemViewHolder) mediaItemView.getTag()).m6956i(), mediaItem);
+            bindDownloadState(((MediaItemViewHolder) mediaItemView.getTag()).getDownloadStateView(), mediaItem);
             return mediaItemView;
         }
 
@@ -298,7 +298,7 @@ public class FavoriteSubMediaListFragment extends SubMediaListFragment {
 
         @Override // com.sds.android.ttpod.fragment.main.list.MediaListFragment, com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
         public void onMediaItemLongClicked(MediaItem mediaItem) {
-            PopupsUtils.m6757a(getActivity(), this, mediaItem);
+            PopupsUtils.handleActivity6(getActivity(), this, mediaItem);
         }
     }
 }

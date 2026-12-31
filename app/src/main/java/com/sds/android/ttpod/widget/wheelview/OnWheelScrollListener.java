@@ -4,8 +4,8 @@ package com.sds.android.ttpod.widget.wheelview;
 /* loaded from: classes.dex */
 public interface OnWheelScrollListener {
     /* renamed from: a */
-    void m1161a(WheelView wheelView);
+    void handleWheelView2(WheelView wheelView);
 
     /* renamed from: b */
-    void m1160b(WheelView wheelView);
+    void handleWheelView(WheelView wheelView);
 }

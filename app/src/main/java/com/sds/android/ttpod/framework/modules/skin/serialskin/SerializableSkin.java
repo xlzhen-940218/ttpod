@@ -26,7 +26,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     private SSkinInfo sSkinInfo;
 
     /* renamed from: d */
-    private int f6404d;
+    private int stateValue14;
 
     /* renamed from: e */
     private SBaseView[] skinViews;
@@ -34,7 +34,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     public SerializableSkin(String path, long lastModified, int i) {
         this.path = path;
         this.lastModified = lastModified;
-        this.f6404d = i;
+        this.stateValue14 = i;
     }
 
     /* renamed from: a */
@@ -180,7 +180,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
                                 }
                             }
                             if (createComponentFromXml != null) {
-                                c1978a.m3840a(createComponentFromXml);
+                                c1978a.updateContent(createComponentFromXml);
                                 if (createComponentFromXml instanceof Container) {
                                     arrayList.add(new SkinParseResult((Container) createComponentFromXml));
                                     sparseBooleanArray.put(kXmlParser.getDepth(), true);
@@ -196,7 +196,7 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
                         int size2 = arrayList.size();
                         SkinParseResult c1978a2 = size2 > 0 ? (SkinParseResult) arrayList.remove(size2 - 1) : null;
                         if (c1978a2 != null) {
-                            c1978a2.m3841a();
+                            c1978a2.performAction();
                         }
                         sparseBooleanArray.put(depth, false);
                         break;
@@ -255,66 +255,66 @@ public class SerializableSkin implements Container<SBaseView>, Serializable {
     public static class SkinParseResult {
 
         /* renamed from: a */
-        private final ArrayList f6406a = new ArrayList(10);
+        private final ArrayList arrayList = new ArrayList(10);
 
         /* renamed from: b */
-        private final ArrayList<SEvent> f6407b = new ArrayList<>(10);
+        private final ArrayList<SEvent> sEventList = new ArrayList<>(10);
 
         /* renamed from: c */
-        private Container f6408c;
+        private Container container;
 
         SkinParseResult(Container container) {
-            this.f6408c = container;
+            this.container = container;
         }
 
         /* renamed from: a */
-        void m3840a(Object obj) {
+        void updateContent(Object obj) {
             if (obj instanceof SEvent) {
-                this.f6407b.add((SEvent) obj);
+                this.sEventList.add((SEvent) obj);
             } else {
-                this.f6406a.add(obj);
+                this.arrayList.add(obj);
             }
         }
 
         /* renamed from: a */
-        void m3841a() {
+        void performAction() {
             SEvent[] sEventArr;
-            int size = this.f6406a.size();
+            int size = this.arrayList.size();
             if (size > 0) {
-                if (this.f6408c instanceof SPlayerView) {
-                    if (this.f6406a.get(0) instanceof SPanel) {
+                if (this.container instanceof SPlayerView) {
+                    if (this.arrayList.get(0) instanceof SPanel) {
                         SPanel[] sPanelArr = new SPanel[size];
-                        this.f6406a.toArray(sPanelArr);
-                        this.f6408c.setSkinViews(sPanelArr);
+                        this.arrayList.toArray(sPanelArr);
+                        this.container.setSkinViews(sPanelArr);
                     }
-                } else if ((this.f6408c instanceof SComponentView) || (this.f6408c instanceof SPanel) || (this.f6408c instanceof SComponentGroup)) {
+                } else if ((this.container instanceof SComponentView) || (this.container instanceof SPanel) || (this.container instanceof SComponentGroup)) {
                     SComponent[] sComponentArr = new SComponent[size];
-                    this.f6406a.toArray(sComponentArr);
-                    this.f6408c.setSkinViews(sComponentArr);
-                } else if (this.f6408c instanceof SEvent) {
+                    this.arrayList.toArray(sComponentArr);
+                    this.container.setSkinViews(sComponentArr);
+                } else if (this.container instanceof SEvent) {
                     SMotion[] sMotionArr = new SMotion[size];
-                    this.f6406a.toArray(sMotionArr);
-                    this.f6408c.setSkinViews(sMotionArr);
-                } else if (this.f6408c instanceof SerializableSkin) {
+                    this.arrayList.toArray(sMotionArr);
+                    this.container.setSkinViews(sMotionArr);
+                } else if (this.container instanceof SerializableSkin) {
                     SBaseView[] sBaseViewArr = new SBaseView[size];
-                    this.f6406a.toArray(sBaseViewArr);
-                    this.f6408c.setSkinViews(sBaseViewArr);
+                    this.arrayList.toArray(sBaseViewArr);
+                    this.container.setSkinViews(sBaseViewArr);
                 } else {
-                    this.f6408c.setSkinViews(null);
+                    this.container.setSkinViews(null);
                 }
             } else {
-                this.f6408c.setSkinViews(null);
+                this.container.setSkinViews(null);
             }
-            if (this.f6408c instanceof HasEvent) {
-                int size2 = this.f6407b.size();
+            if (this.container instanceof HasEvent) {
+                int size2 = this.sEventList.size();
                 if (size2 > 0) {
                     SEvent[] sEventArr2 = new SEvent[size2];
-                    this.f6407b.toArray(sEventArr2);
+                    this.sEventList.toArray(sEventArr2);
                     sEventArr = sEventArr2;
                 } else {
                     sEventArr = null;
                 }
-                ((HasEvent) this.f6408c).setSEvents(sEventArr);
+                ((HasEvent) this.container).setSEvents(sEventArr);
             }
         }
     }

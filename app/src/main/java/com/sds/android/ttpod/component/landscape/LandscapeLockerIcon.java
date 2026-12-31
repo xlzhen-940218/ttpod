@@ -37,7 +37,7 @@ public class LandscapeLockerIcon extends Icon {
     }
 
     /* renamed from: a */
-    public void m6375a() {
+    public void performAction() {
         setState(1);
     }
 

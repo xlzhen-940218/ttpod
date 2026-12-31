@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class PrivateMessageFragment extends SlidingClosableFragment implements EmoticonsWithInputLayout.InterfaceC1207a {
+public class PrivateMessageFragment extends SlidingClosableFragment implements EmoticonsWithInputLayout.ActionCallback2 {
     private static final int PAGE_SIZE = 64;
     private PrivateMessageAdapter mAdapter;
     private EmoticonsWithInputLayout mEmoticonsWithInputLayout;
@@ -56,9 +56,9 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
         this.mReloadView = this.mStateView.findViewById(R.id.loadingview_failed);
         this.mEmoticonsWithInputLayout = (EmoticonsWithInputLayout) inflate.findViewById(R.id.layout_private_message_input);
         initView();
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         requestNewestMessage();
-        getActionBarController().m7193a((CharSequence) this.mUserReplyTo.getNickName());
+        getActionBarController().updateContent20((CharSequence) this.mUserReplyTo.getNickName());
         return inflate;
     }
 
@@ -85,10 +85,10 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
     public void updateSendPrivateMessage(BaseResult baseResult, String str) {
         if (baseResult.isSuccess()) {
             requestNewestMessage();
-            this.mEmoticonsWithInputLayout.m6668a();
-            this.mEmoticonsWithInputLayout.m6663b();
+            this.mEmoticonsWithInputLayout.performAction7();
+            this.mEmoticonsWithInputLayout.performAction6();
         } else {
-            PopupsUtils.m6721a("发送失败，请重新发送");
+            PopupsUtils.showPopup2("发送失败，请重新发送");
         }
         this.mEmoticonsWithInputLayout.setSendEnable(true);
     }
@@ -100,22 +100,22 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
         ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
         this.mStateView.onThemeLoaded();
         if (this.mEmoticonsWithInputLayout != null) {
-            this.mEmoticonsWithInputLayout.m6656e();
+            this.mEmoticonsWithInputLayout.applyThemeStyle();
         }
     }
 
     public void onUpdatePrivateMessageContents(PrivateMessageContentListResult privateMessageContentListResult, String str) {
         int i;
-        this.mListView.m1336b();
+        this.mListView.performAction();
         if (privateMessageContentListResult.isSuccess()) {
-            this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             if (this.mIsRequestNewestMessage) {
                 this.mPrivateMessageContents.clear();
             }
             int size = privateMessageContentListResult.getDataList().size();
             if (size > 0) {
                 this.mPrivateMessageContents.addAll(privateMessageContentListResult.getDataList());
-                this.mAdapter.m7524b(this.mPrivateMessageContents);
+                this.mAdapter.refreshListData(this.mPrivateMessageContents);
                 DragUpdateListView dragUpdateListView = this.mListView;
                 if (this.mIsRequestNewestMessage) {
                     i = this.mAdapter.getCount() - 1;
@@ -125,21 +125,21 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
                 dragUpdateListView.setSelection(i);
             }
         } else if (this.mIsRequestNewestMessage) {
-            this.mStateView.setState(StateView.EnumC2248b.FAILED);
+            this.mStateView.setState(StateView.ResultStatus.FAILED);
         }
     }
 
     private void initView() {
         this.mAdapter = new PrivateMessageAdapter(getActivity(), this.mPrivateMessageContents, this.mUserCurrent, this.mUserReplyTo);
-        this.mAdapter.m7529a(new WrapUserPostListFragment.InterfaceC1704a() { // from class: com.sds.android.ttpod.activities.musiccircle.message.PrivateMessageFragment.1
+        this.mAdapter.setInterfaceC1704a(new WrapUserPostListFragment.ActionCallback43() { // from class: com.sds.android.ttpod.activities.musiccircle.message.PrivateMessageFragment.1
             @Override // com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.InterfaceC1704a
             /* renamed from: a */
-            public void mo5428a(TTPodUser tTPodUser) {
+            public void openTargetFragment2(TTPodUser tTPodUser) {
                 PrivateMessageFragment.this.launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(tTPodUser, ""));
             }
         });
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
-        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.activities.musiccircle.message.PrivateMessageFragment.2
+        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.activities.musiccircle.message.PrivateMessageFragment.2
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 PrivateMessageFragment.this.requestMoreMessage();
@@ -148,7 +148,7 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
         this.mListView.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.activities.musiccircle.message.PrivateMessageFragment.3
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
-                PrivateMessageFragment.this.mEmoticonsWithInputLayout.m6663b();
+                PrivateMessageFragment.this.mEmoticonsWithInputLayout.performAction6();
                 return false;
             }
         });
@@ -156,14 +156,14 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    PrivateMessageFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    PrivateMessageFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     PrivateMessageFragment.this.requestNewestMessage();
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
-        this.mEmoticonsWithInputLayout.m6664a(getSlidingContainer(), null, this);
+        this.mEmoticonsWithInputLayout.bindViews(getSlidingContainer(), null, this);
     }
 
     @Override // com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.InterfaceC1207a
@@ -174,13 +174,13 @@ public class PrivateMessageFragment extends SlidingClosableFragment implements E
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onResume() {
         super.onResume();
-        this.mEmoticonsWithInputLayout.m6660c();
+        this.mEmoticonsWithInputLayout.performAction5();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onBackPressed() {
         this.mEmoticonsWithInputLayout.setmEmoticonsLayoutVisibility(8);
-        if (!this.mEmoticonsWithInputLayout.m6658d()) {
+        if (!this.mEmoticonsWithInputLayout.checkCondition6()) {
             super.onBackPressed();
         }
     }

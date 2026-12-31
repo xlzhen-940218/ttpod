@@ -7,5 +7,5 @@ public interface MvPopupDialogCallBack {
     void onSuccess();
 
     /* renamed from: b */
-    void mo1218b();
+    void performAction13();
 }

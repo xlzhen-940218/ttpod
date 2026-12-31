@@ -19,7 +19,7 @@ import com.sds.android.ttpod.share.p137b.SinaWeiboAuthHandler;
 /* loaded from: classes.dex */
 public class ShareApiFactory {
     /* renamed from: a */
-    public static BaseApi m2057a(ShareType shareType, Activity activity) {
+    public static BaseApi getBaseApi(ShareType shareType, Activity activity) {
         switch (shareType) {
             case MUSIC_CYCLE:
                 return new MusicCircleApi();
@@ -43,7 +43,7 @@ public class ShareApiFactory {
     }
 
     /* renamed from: b */
-    public static AuthHandler m2056b(ShareType shareType, Activity activity) {
+    public static AuthHandler getAuthHandler(ShareType shareType, Activity activity) {
         switch (shareType) {
             case SINA_WEIBO:
                 return new SinaWeiboAuthHandler(activity);

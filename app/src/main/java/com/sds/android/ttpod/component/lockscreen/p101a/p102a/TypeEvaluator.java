@@ -4,5 +4,5 @@ package com.sds.android.ttpod.component.lockscreen.p101a.p102a;
 /* loaded from: classes.dex */
 public interface TypeEvaluator<T> {
     /* renamed from: a */
-    T mo6005a(float f, T t, T t2);
+    T getFloat(float f, T t, T t2);
 }

@@ -72,11 +72,11 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
         public void onClick(View view) {
             if (view == ApShareReceiveFragment.this.mTvCancelAll) {
                 if (ApShareReceiveFragment.this.mAdapter != null) {
-                    ApShareReceiveFragment.this.mAdapter.m7648c();
+                    ApShareReceiveFragment.this.mAdapter.refreshListData2();
                 }
             } else if (view == ApShareReceiveFragment.this.mTvReceiveAll) {
                 if (ApShareReceiveFragment.this.mAdapter != null) {
-                    ApShareReceiveFragment.this.mAdapter.m7647d();
+                    ApShareReceiveFragment.this.mAdapter.refreshListData();
                 }
             } else {
                 Object tag = view.getTag();
@@ -94,7 +94,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
         @Override // java.lang.Runnable
         public void run() {
             if (ApShareReceiveFragment.this.mWifiApManager != null) {
-                ApShareReceiveFragment.this.mWifiApManager.m7030i();
+                ApShareReceiveFragment.this.mWifiApManager.getScanResultList();
             }
         }
     };
@@ -109,7 +109,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
         @Override // java.lang.Runnable
         public void run() {
             if (ApShareReceiveFragment.this.mWifiApManager != null) {
-                ApShareReceiveFragment.this.mWifiApManager.m7030i();
+                ApShareReceiveFragment.this.mWifiApManager.getScanResultList();
                 ApShareReceiveFragment.this.switchState(1);
             }
         }
@@ -144,7 +144,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
                         ApShareReceiveFragment.this.mTvReceiveAll.setText(ApShareReceiveFragment.this.getString(R.string.share_receive_all, (Integer) message.obj));
                         return;
                     case ApShareReceiveFragment.WHAT_DOWNLOAD_CANCELED /* 102 */:
-                        ApShareReceiveFragment.this.mClient.m7084b();
+                        ApShareReceiveFragment.this.mClient.performAction3();
                         return;
                     default:
                         return;
@@ -157,18 +157,18 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
     @Override // com.sds.android.ttpod.fragment.apshare.ApShareBaseFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         super.onCreateContentView(layoutInflater, viewGroup, bundle);
-        getActionBarController().m7189b(R.string.share_receive_media);
+        getActionBarController().updateContent18(R.string.share_receive_media);
         View inflate = layoutInflater.inflate(R.layout.apshare_receiver_main, (ViewGroup) null);
         bindView(inflate);
-        this.mWifiApManager = WifiAPManager.m7053a(getActivity());
-        this.mWifiApManager.m7049a(new WifiStateImpl(this.mHandler));
-        this.mWifiApManager.m7040b("TTPODShare-");
-        this.mWifiApManager.m7044a(false);
-        ApShareUtils.m7110b(this.mWifiApManager.m7054a());
-        ApShareUtils.m7112a(this.mWifiApManager.m7036d());
-        WifiInfo m7028k = this.mWifiApManager.m7028k();
-        if (m7028k != null) {
-            ApShareUtils.m7109c(m7028k.getSSID());
+        this.mWifiApManager = WifiAPManager.getWifiAPManager(getActivity());
+        this.mWifiApManager.setActionCallback2(new WifiStateImpl(this.mHandler));
+        this.mWifiApManager.updateContent("TTPODShare-");
+        this.mWifiApManager.updateContent2(false);
+        ApShareUtils.setIsEnabled2(this.mWifiApManager.checkCondition8());
+        ApShareUtils.setIsEnabled(this.mWifiApManager.checkCondition3());
+        WifiInfo getWifiInfo = this.mWifiApManager.getWifiInfo();
+        if (getWifiInfo != null) {
+            ApShareUtils.setTextValue(getWifiInfo.getSSID());
         }
         inflate.setKeepScreenOn(true);
         return inflate;
@@ -197,7 +197,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
         this.mRescanButton.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareReceiveFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                ApShareReceiveFragment.this.mWifiApManager.m7030i();
+                ApShareReceiveFragment.this.mWifiApManager.getScanResultList();
                 ApShareReceiveFragment.this.switchState(1);
                 ApShareReceiveFragment.this.mScanCount = 0;
             }
@@ -207,7 +207,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        this.mWifiApManager.m7030i();
+        this.mWifiApManager.getScanResultList();
         switchState(1);
         this.mScanCount = 0;
     }
@@ -265,27 +265,27 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
             public void onClick(MessageDialog messageDialog2) {
                 if (ApShareReceiveFragment.this.mClient == null) {
                     if (ApShareReceiveFragment.this.mWifiApManager != null) {
-                        ApShareReceiveFragment.this.mWifiApManager.m7040b("TTPODShare-");
+                        ApShareReceiveFragment.this.mWifiApManager.updateContent("TTPODShare-");
                     }
                 } else {
-                    ApShareReceiveFragment.this.mClient.m7085a("disconnect", new ClientModel(ApShareReceiveFragment.this.mMyIp, Build.MODEL), new ReceiveSongClient.InterfaceC1118a() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareReceiveFragment.3.1
+                    ApShareReceiveFragment.this.mClient.getFuture("disconnect", new ClientModel(ApShareReceiveFragment.this.mMyIp, Build.MODEL), new ReceiveSongClient.ActionCallback() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareReceiveFragment.3.1
                         @Override // com.sds.android.ttpod.component.apshare.ReceiveSongClient.InterfaceC1118a
                         /* renamed from: a */
-                        public void mo5779a() {
+                        public void performAction14() {
                             if (ApShareReceiveFragment.this.mWifiApManager != null) {
-                                ApShareReceiveFragment.this.mWifiApManager.m7040b("TTPODShare-");
+                                ApShareReceiveFragment.this.mWifiApManager.updateContent("TTPODShare-");
                             }
                         }
                     });
                 }
                 ApShareReceiveFragment.this.mClient = null;
-                ApShareUtils.m7120a(ApShareReceiveFragment.this.mWifiApManager);
+                ApShareUtils.handleWifiAPManager(ApShareReceiveFragment.this.mWifiApManager);
                 ApShareReceiveFragment.this.mHandler.removeCallbacks(ApShareReceiveFragment.this.mScanWifiTask);
                 if (ApShareReceiveFragment.this.mWifiApManager != null) {
-                    ApShareReceiveFragment.this.mWifiApManager.m7046a(ApShareUtils.m7122a());
+                    ApShareReceiveFragment.this.mWifiApManager.updateContent3(ApShareUtils.getTextValue());
                 }
                 if (ApShareReceiveFragment.this.mServer != null) {
-                    ApShareReceiveFragment.this.mServer.m7058a();
+                    ApShareReceiveFragment.this.mServer.performAction2();
                     ApShareReceiveFragment.this.mServer = null;
                 }
                 ApShareReceiveFragment.this.mIsExist = true;
@@ -318,14 +318,14 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void reset() {
         this.mShareDeviceList.clear();
-        this.mWifiApManager.m7030i();
+        this.mWifiApManager.getScanResultList();
         this.mHandler.removeCallbacks(this.mConnectWifiTimeoutTask);
         this.mClient = null;
         switchState(1);
         this.mIsDialogShow = false;
         this.mIsConnected = false;
         if (this.mServer != null) {
-            this.mServer.m7058a();
+            this.mServer.performAction2();
             this.mServer = null;
         }
         this.mScanCount = 0;
@@ -338,7 +338,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
             this.mTvDeviceTop.setBackgroundResource(R.drawable.apshare_bkg_device_disable);
             this.mTvDeviceTop.setEnabled(false);
             this.mTvDeviceTop.setText(this.mShareDeviceList.get(this.mChooseIndex).SSID.replace("TTPODShare-", ""));
-            this.mWifiApManager.m7052a(this.mShareDeviceList.get(this.mChooseIndex));
+            this.mWifiApManager.checkCondition7(this.mShareDeviceList.get(this.mChooseIndex));
             LogUtils.info(TAG, "connect to ap: " + this.mShareDeviceList.get(this.mChooseIndex).SSID);
             this.mState = 4;
             LogUtils.info(TAG, "add a mConnectWifiTimeoutTask");
@@ -382,16 +382,16 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
     private void getMediaItemList() {
         this.mAdapter = new ApShareReceiveAdapter(getActivity(), this.mHandler);
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
-        DhcpInfo dhcpInfo = this.mWifiApManager.m7029j().getDhcpInfo();
-        this.mMyIp = ApShareUtils.m7121a(dhcpInfo.ipAddress);
-        this.mClient = new ReceiveSongClient(ApShareUtils.m7121a(dhcpInfo.gateway), this.mHandler, this.mAdapter);
+        DhcpInfo dhcpInfo = this.mWifiApManager.getWifiManager().getDhcpInfo();
+        this.mMyIp = ApShareUtils.buildText4(dhcpInfo.ipAddress);
+        this.mClient = new ReceiveSongClient(ApShareUtils.buildText4(dhcpInfo.gateway), this.mHandler, this.mAdapter);
         try {
-            if (this.mClient.m7085a("who_am_i", new ClientModel(this.mMyIp, Build.MODEL), (ReceiveSongClient.InterfaceC1118a) null).get().booleanValue()) {
-                PopupsUtils.m6721a(getString(R.string.share_receive_force_disconnect, this.mSSID));
+            if (this.mClient.getFuture("who_am_i", new ClientModel(this.mMyIp, Build.MODEL), (ReceiveSongClient.ActionCallback) null).get().booleanValue()) {
+                PopupsUtils.showPopup2(getString(R.string.share_receive_force_disconnect, this.mSSID));
                 switchState(1);
-                this.mWifiApManager.m7030i();
+                this.mWifiApManager.getScanResultList();
             } else {
-                this.mClient.m7096a();
+                this.mClient.performAction4();
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -403,12 +403,12 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
         if (this.mClient != null) {
             TransmittableMediaItem transmittableMediaItem = (TransmittableMediaItem) message.obj;
             if (transmittableMediaItem == null) {
-                PopupsUtils.m6721a(getString(R.string.share_data_transfer_error));
+                PopupsUtils.showPopup2(getString(R.string.share_data_transfer_error));
                 return;
             }
-            transmittableMediaItem.m5763c(Build.MODEL);
-            transmittableMediaItem.m5761d(this.mMyIp);
-            this.mClient.m7090a(transmittableMediaItem);
+            transmittableMediaItem.updateContent2(Build.MODEL);
+            transmittableMediaItem.updateContent(this.mMyIp);
+            this.mClient.handleTransmittableMediaItem(transmittableMediaItem);
         }
     }
 
@@ -451,11 +451,11 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void wifiDisconnected() {
         boolean z;
-        WifiInfo m7028k = this.mWifiApManager.m7028k();
-        if (m7028k == null) {
+        WifiInfo getWifiInfo = this.mWifiApManager.getWifiInfo();
+        if (getWifiInfo == null) {
             z = false;
         } else {
-            z = m7028k.getSupplicantState() == SupplicantState.DISCONNECTED;
+            z = getWifiInfo.getSupplicantState() == SupplicantState.DISCONNECTED;
         }
         if (z && this.mState == 5 && !this.mIsDialogShow && this.mIsConnected && !this.mIsExist) {
             disconnectedDialog(getString(R.string.share_receive_sharer_finish_sharing, this.mSSID));
@@ -464,12 +464,12 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
 
     private void startClientSideServer() {
         if (this.mServer != null) {
-            this.mServer.m7058a();
+            this.mServer.performAction2();
         }
-        this.mServer = new SocketServer(new SocketServer.InterfaceC1130b() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareReceiveFragment.5
+        this.mServer = new SocketServer(new SocketServer.ActionCallback2() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareReceiveFragment.5
             @Override // com.sds.android.ttpod.component.apshare.SocketServer.InterfaceC1130b
             /* renamed from: a */
-            public void mo5777a(Socket socket) {
+            public void handleSocket2(Socket socket) {
                 try {
                     String readLine = new BufferedReader(new InputStreamReader(socket.getInputStream())).readLine();
                     LogUtils.info(ApShareReceiveFragment.TAG, "receive message: " + readLine);
@@ -482,7 +482,7 @@ public class ApShareReceiveFragment extends ApShareBaseFragment {
                         });
                     }
                     socket.close();
-                    ApShareReceiveFragment.this.mServer.m7058a();
+                    ApShareReceiveFragment.this.mServer.performAction2();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }

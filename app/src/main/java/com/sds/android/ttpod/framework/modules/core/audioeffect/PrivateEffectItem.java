@@ -7,121 +7,121 @@ import com.sds.android.ttpod.media.mediastore.MediaItem;
 public class PrivateEffectItem {
 
     /* renamed from: a */
-    private long f5887a;
+    private long timeMs;
 
     /* renamed from: b */
-    private String f5888b;
+    private String name;
 
     /* renamed from: c */
-    private String f5889c;
+    private String name2;
 
     /* renamed from: d */
-    private String f5890d;
+    private String name3;
 
     /* renamed from: e */
-    private String f5891e;
+    private String text;
 
     /* renamed from: f */
-    private String f5892f;
+    private String filePath;
 
     /* renamed from: g */
-    private MediaItem f5893g;
+    private MediaItem mediaItem;
 
     /* renamed from: h */
-    private long f5894h;
+    private long timeMs2;
 
     /* renamed from: i */
-    private short[] f5895i;
+    private short[] shortArray;
 
     /* renamed from: j */
-    private int f5896j;
+    private int stateValue;
 
     /* renamed from: k */
-    private int f5897k;
+    private int stateValue2;
 
     /* renamed from: l */
-    private int f5898l;
+    private int stateValue3;
 
     public PrivateEffectItem(String str, AudioEffectCache audioEffectCache) {
-        this.f5887a = 0L;
-        this.f5895i = new short[]{10};
-        this.f5896j = 0;
-        this.f5897k = 0;
-        this.f5898l = 0;
-        this.f5887a = audioEffectCache.getSongId().longValue();
-        this.f5888b = audioEffectCache.getSingerName() + " - " + audioEffectCache.getSongName();
-        this.f5889c = audioEffectCache.getNickName();
-        this.f5890d = EqualizerPreset.getPresetNameByIndex(audioEffectCache.getStyle());
-        this.f5891e = str;
-        this.f5892f = audioEffectCache.getFilePath();
-        this.f5895i = audioEffectCache.getEqualizerData();
-        this.f5896j = audioEffectCache.getBass();
-        this.f5897k = audioEffectCache.getTreble();
-        this.f5898l = audioEffectCache.getVirtualizer();
+        this.timeMs = 0L;
+        this.shortArray = new short[]{10};
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.stateValue3 = 0;
+        this.timeMs = audioEffectCache.getSongId().longValue();
+        this.name = audioEffectCache.getSingerName() + " - " + audioEffectCache.getSongName();
+        this.name2 = audioEffectCache.getNickName();
+        this.name3 = EqualizerPreset.getPresetNameByIndex(audioEffectCache.getStyle());
+        this.text = str;
+        this.filePath = audioEffectCache.getFilePath();
+        this.shortArray = audioEffectCache.getEqualizerData();
+        this.stateValue = audioEffectCache.getBass();
+        this.stateValue2 = audioEffectCache.getTreble();
+        this.stateValue3 = audioEffectCache.getVirtualizer();
     }
 
     /* renamed from: a */
     public String getEffectId() {
-        return this.f5888b;
+        return this.name;
     }
 
     /* renamed from: b */
     public String getSongName() {
-        return this.f5889c;
+        return this.name2;
     }
 
     /* renamed from: c */
     public String getFilePath() {
-        return this.f5891e;
+        return this.text;
     }
 
     /* renamed from: d */
     public String getNickName() {
-        return this.f5892f;
+        return this.filePath;
     }
 
     /* renamed from: e */
     public long getSongId() {
-        return this.f5887a;
+        return this.timeMs;
     }
 
     /* renamed from: f */
     public MediaItem getMediaItem() {
-        return this.f5893g;
+        return this.mediaItem;
     }
 
     /* renamed from: a */
     public void setMediaItem(MediaItem mediaItem) {
-        this.f5893g = mediaItem;
+        this.mediaItem = mediaItem;
     }
 
     /* renamed from: g */
     public long getUpdateTime() {
-        return this.f5894h;
+        return this.timeMs2;
     }
 
     /* renamed from: a */
     public void setUpdateTime(long j) {
-        this.f5894h = j;
+        this.timeMs2 = j;
     }
 
     /* renamed from: h */
     public short[] getEqualizerData() {
-        return this.f5895i;
+        return this.shortArray;
     }
 
     /* renamed from: i */
     public int getBass() {
-        return this.f5896j;
+        return this.stateValue;
     }
 
     /* renamed from: j */
     public int getVirtualizer() {
-        return this.f5897k;
+        return this.stateValue2;
     }
 
     /* renamed from: k */
     public int getReverb() {
-        return this.f5898l;
+        return this.stateValue3;
     }
 }

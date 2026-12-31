@@ -10,50 +10,50 @@ import java.net.Socket;
 public class SocketServer {
 
     /* renamed from: a */
-    private ServerSocket f3778a;
+    private ServerSocket serverSocket;
 
     /* renamed from: b */
-    private InterfaceC1130b f3779b;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: c */
-    private C1129a f3780c;
+    private CustomThread customThread;
 
     /* compiled from: SocketServer.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.i$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1130b {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo5777a(Socket socket);
+        void handleSocket2(Socket socket);
     }
 
-    public SocketServer(InterfaceC1130b interfaceC1130b, int i) {
-        this.f3779b = interfaceC1130b;
+    public SocketServer(ActionCallback2 interfaceC1130b, int i) {
+        this.actionCallback2 = interfaceC1130b;
         try {
-            this.f3778a = new ServerSocket(i, 100);
-            this.f3778a.setSoTimeout(360000);
+            this.serverSocket = new ServerSocket(i, 100);
+            this.serverSocket.setSoTimeout(360000);
             LogUtils.debug("SocketServer", "start server at port: " + i);
         } catch (IOException e) {
             LogUtils.error("SocketServer", e.getMessage(), e);
-            if (this.f3778a != null && !this.f3778a.isClosed()) {
+            if (this.serverSocket != null && !this.serverSocket.isClosed()) {
                 try {
-                    this.f3778a.close();
+                    this.serverSocket.close();
                 } catch (Exception e2) {
                     LogUtils.error("SocketServer", e2.getMessage(), e);
                 }
             }
         }
-        this.f3780c = new C1129a();
-        this.f3780c.setDaemon(true);
-        this.f3780c.setPriority(10);
-        this.f3780c.start();
+        this.customThread = new CustomThread();
+        this.customThread.setDaemon(true);
+        this.customThread.setPriority(10);
+        this.customThread.start();
     }
 
     /* renamed from: a */
-    public void m7058a() {
+    public void performAction2() {
         try {
-            this.f3780c.m7055a();
-            if (this.f3778a != null) {
-                this.f3778a.close();
+            this.customThread.performAction();
+            if (this.serverSocket != null) {
+                this.serverSocket.close();
                 LogUtils.debug("SocketServer", "server socket is closed");
             }
         } catch (IOException e) {
@@ -64,29 +64,29 @@ public class SocketServer {
     /* compiled from: SocketServer.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.i$a */
     /* loaded from: classes.dex */
-    private class C1129a extends Thread {
+    private class CustomThread extends Thread {
 
         /* renamed from: b */
-        private boolean f3782b;
+        private boolean isEnabled;
 
-        private C1129a() {
-            this.f3782b = false;
+        private CustomThread() {
+            this.isEnabled = false;
         }
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
             setName(getClass().getSimpleName());
-            while (!this.f3782b) {
+            while (!this.isEnabled) {
                 Socket socket = null;
                 try {
-                    if (SocketServer.this.f3778a != null && !SocketServer.this.f3778a.isClosed()) {
+                    if (SocketServer.this.serverSocket != null && !SocketServer.this.serverSocket.isClosed()) {
                         LogUtils.info("SocketServer", "wait another client to connect...");
-                        socket = SocketServer.this.f3778a.accept();
+                        socket = SocketServer.this.serverSocket.accept();
                         LogUtils.info("SocketServer", "accept a new connection, addr:" + socket.getInetAddress());
                     }
-                    if (socket != null && SocketServer.this.f3779b != null) {
+                    if (socket != null && SocketServer.this.actionCallback2 != null) {
                         socket.setKeepAlive(true);
-                        SocketServer.this.f3779b.mo5777a(socket);
+                        SocketServer.this.actionCallback2.handleSocket2(socket);
                     }
                 } catch (IOException e) {
                     LogUtils.error("SocketServer", e.getMessage(), e);
@@ -96,8 +96,8 @@ public class SocketServer {
         }
 
         /* renamed from: a */
-        public void m7055a() {
-            this.f3782b = true;
+        public void performAction() {
+            this.isEnabled = true;
             super.interrupt();
         }
     }

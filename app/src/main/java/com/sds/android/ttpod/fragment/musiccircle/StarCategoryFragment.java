@@ -30,7 +30,7 @@ public class StarCategoryFragment extends BaseStarCategoryFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        setLoadingState(this.mDatas.isEmpty() ? StateView.EnumC2248b.LOADING : StateView.EnumC2248b.SUCCESS);
+        setLoadingState(this.mDatas.isEmpty() ? StateView.ResultStatus.LOADING : StateView.ResultStatus.SUCCESS);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -44,10 +44,10 @@ public class StarCategoryFragment extends BaseStarCategoryFragment {
         if ("star_category".equals(str)) {
             ArrayList<StarCategory> dataList = starCategoryResult.getDataList();
             if (dataList.isEmpty()) {
-                setLoadingState(StateView.EnumC2248b.FAILED);
+                setLoadingState(StateView.ResultStatus.FAILED);
                 return;
             }
-            setLoadingState(StateView.EnumC2248b.SUCCESS);
+            setLoadingState(StateView.ResultStatus.SUCCESS);
             this.mDatas.clear();
             this.mDatas = dataList;
             this.mStarCategoryAdapter.setDataList((List) this.mDatas);
@@ -70,7 +70,7 @@ public class StarCategoryFragment extends BaseStarCategoryFragment {
     @Override // com.sds.android.ttpod.fragment.musiccircle.BaseStarCategoryFragment
     public void onItemClickEvent(StarCategory starCategory) {
         super.onItemClickEvent(starCategory);
-        MusicCircleStatistic.m7973d(starCategory.getName());
+        MusicCircleStatistic.updateContent3(starCategory.getName());
         //OnlineMediaStatistic.m5045a("music-circle");
     }
 }

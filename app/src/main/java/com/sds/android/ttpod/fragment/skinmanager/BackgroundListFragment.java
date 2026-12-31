@@ -80,7 +80,7 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         this.mBackgroundListView.setOnScrollListener(this.mOnScrollListener);
-        getActionBarController().m7193a((CharSequence) this.mCategoryName);
+        getActionBarController().updateContent20((CharSequence) this.mCategoryName);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
@@ -93,7 +93,7 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
     public void requestData(int i) {
         this.mIsLoading = true;
         if (i > 1) {
-            this.mListFooterView.m1877a();
+            this.mListFooterView.performAction4();
         }
         loadDataList(i, 12);
         this.mDataPager.setCurrentPage(i);
@@ -133,14 +133,14 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
                     }
                 }
                 if (arrayList.size() == 0) {
-                    this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
+                    this.mStateView.setState(StateView.ResultStatus.NO_DATA);
                 } else {
                     this.mDataPager.setTotalPages((int) Math.ceil(8.333333333333334d));
                     if (this.mDataPager.getCurrentPage() > 1) {
-                        this.mListFooterView.m1873c();
+                        this.mListFooterView.performAction2();
                     }
-                    this.mBackgroundAdapter.m5366a(arrayList);
-                    this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                    this.mBackgroundAdapter.refreshListData20(arrayList);
+                    this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 }
                 this.mIsErrorNotFirstPage = false;
             } else if (this.mDataPager.getCurrentPage() > 1) {
@@ -149,7 +149,7 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
                 showNotFirstPageError();
             } else {
                 this.mIsErrorNotFirstPage = false;
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
             }
             this.mIsLoading = false;
         }
@@ -157,7 +157,7 @@ public class BackgroundListFragment extends BackgroundBaseFragment {
 
     protected void showNotFirstPageError() {
         if (this.mListFooterView != null) {
-            this.mListFooterView.m1875a(getResources().getString(R.string.retry_next_page));
+            this.mListFooterView.updateContent(getResources().getString(R.string.retry_next_page));
             this.mListFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.BackgroundListFragment.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {

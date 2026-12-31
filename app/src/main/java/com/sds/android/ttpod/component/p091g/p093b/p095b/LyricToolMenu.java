@@ -106,7 +106,7 @@ public class LyricToolMenu extends PopupWindow {
                             }
                             boolean kalaOkEnabled = Preferences.kalaOkEnabled();
                             Drawable drawable = LyricToolMenu.this.context.getResources().getDrawable(!kalaOkEnabled ? R.drawable.img_lyric_kala_off : R.drawable.img_lyric_kala_on);
-                            PopupsUtils.m6721a(LyricToolMenu.this.context.getString(kalaOkEnabled ? R.string.kara_ok_off : R.string.kara_ok_on));
+                            PopupsUtils.showPopup2(LyricToolMenu.this.context.getString(kalaOkEnabled ? R.string.kara_ok_off : R.string.kara_ok_on));
                             LyricToolMenu.this.switchTrcView.setImageDrawable(drawable);
                             LyricToolMenu.this.callback.kalaOkEnabled(!kalaOkEnabled);
                             Preferences.setLyricKalaOkEnabled(kalaOkEnabled ? false : true);
@@ -137,12 +137,12 @@ public class LyricToolMenu extends PopupWindow {
         setBackgroundDrawable(new ColorDrawable(0));
         View contentView = getContentView();
         if (contentView != null) {
-            m6482a(context, contentView);
+            bindViews(context, contentView);
         }
     }
 
     /* renamed from: a */
-    private void m6482a(Context context, View view) {
+    private void bindViews(Context context, View view) {
         view.setFocusableInTouchMode(true);
         this.slowDownView = (ImageView) view.findViewById(R.id.lyric_slow_down);
         this.resetView = (ImageView) view.findViewById(R.id.lyric_reset);

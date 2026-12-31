@@ -22,13 +22,13 @@ public class SongPublishSectionView extends SimpleSongView {
 
     @Override // com.sds.android.ttpod.widget.SimpleSongView
     /* renamed from: a */
-    protected int mo1457a() {
+    protected int computeValue22() {
         return R.string.new_song_publish;
     }
 
     @Override // com.sds.android.ttpod.widget.SimpleSongView
     /* renamed from: b */
-    protected void mo1456b(View view, Object obj) {
+    protected void applyThemeStyle7(View view, Object obj) {
         MusicCircleFirstPublish musicCircleFirstPublish = (MusicCircleFirstPublish) obj;
         TextView textView = (TextView) view.findViewById(R.id.item_name);
         ImageView imageView = (ImageView) view.findViewById(R.id.item_picture);

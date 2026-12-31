@@ -48,8 +48,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
-public class OnlineMVFragment extends MVListFragment implements AbstractExpandableListAdapter.InterfaceC2279a {
-    private static ActionBarController.C1070a mDownloadAction;
+public class OnlineMVFragment extends MVListFragment implements AbstractExpandableListAdapter.ActionCallback25 {
+    private static ActionBarController.ViewHolder mDownloadAction;
     private int mId;
     protected ActionExpandableListView mListView;
     private MVOnlineData mMVOnlineData;
@@ -67,11 +67,11 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
 
             @Override // com.sds.android.ttpod.fragment.main.findsong.MvPopupDialogCallBack
             /* renamed from: b */
-            public void mo1218b() {
+            public void performAction13() {
                 OnlineMVFragment.downloadMv(OnlineMVFragment.this.getActivity(), OnlineMVFragment.this.mMVOnlineData);
             }
         };
-        setAdapter(new C1546a());
+        setAdapter(new InnerHolder2());
         this.mId = i;
         this.mTitle = str;
     }
@@ -117,7 +117,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
         this.mListView.setOnScrollListener(this.mOnScrollListener);
         this.mListView.setOnItemClickListener(this);
         this.mListView.setOnItemLongClickListener(this);
-        this.mListView.mo1261a(this.mListAdapter, R.id.menu_view, R.id.expandable);
+        this.mListView.bindViews(this.mListAdapter, R.id.menu_view, R.id.expandable);
         this.mFooterView = new DataListFooterView(getActivity());
         this.mListView.addFooterView(this.mFooterView);
         this.mListView.setItemExpandCollapseListener(this);
@@ -126,14 +126,14 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        ((C1546a) this.mListAdapter).m5546a((Activity) getActivity());
+        ((InnerHolder2) this.mListAdapter).setActivity3((Activity) getActivity());
         this.mListView.setVerticalScrollBarEnabled(false);
-        mDownloadAction = getActionBarController().m7199a((Drawable) null);
+        mDownloadAction = getActionBarController().getViewHolder4((Drawable) null);
         flushDownloadAction();
-        mDownloadAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.main.findsong.OnlineMVFragment.1
+        mDownloadAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.findsong.OnlineMVFragment.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 Bundle bundle2 = new Bundle(1);
                 bundle2.putInt(DownloadManagerFragment.DOWNLOAD_TYPE, DownloadTaskInfo.TYPE_VIDEO.intValue());
                 OnlineMVFragment.this.launchFragment((BaseFragment) Fragment.instantiate(OnlineMVFragment.this.getActivity(), LocalMVFragment.class.getName(), bundle2));
@@ -177,16 +177,16 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
     protected void requestDataList(int i) {
         if (this.mFooterView != null) {
             this.mFooterView.clearAnimation();
-            this.mFooterView.m1877a();
+            this.mFooterView.performAction4();
         }
-        VideoPlayManager.m5813a(getActivity(), null, null, EnvironmentUtils.DeviceConfig.getNetworkType() == 2);
+        VideoPlayManager.handleContext5(getActivity(), null, null, EnvironmentUtils.DeviceConfig.getNetworkType() == 2);
         CommandCenter.getInstance().execute(new Command(this.mRequestId, Integer.valueOf(this.mId), Integer.valueOf(i)));
     }
 
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         this.mMVOnlineData = (MVOnlineData) view.getTag(R.id.view_bind_data);
-        MvManager.m5560a(getActivity(), this.mMVPopupDialogCallBack, 0, 1);
+        MvManager.showActionPopup(getActivity(), this.mMVPopupDialogCallBack, 0, 1);
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
@@ -204,7 +204,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
                 highQualityUrl = mVOnlineData.getNormalQualityUrl();
             }
             //MVStatistic.m5076a("mv_channel");
-            VideoPlayManager.m5814a(getActivity(), highQualityUrl, mVOnlineData.getName());
+            VideoPlayManager.showActionPopup(getActivity(), highQualityUrl, mVOnlineData.getName());
             //MusicLibraryStatistic.m5056e(mVOnlineData.getId(), mVOnlineData.getName());
 
         }
@@ -259,7 +259,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
             str = mVOnlineData.getHighQualityUrl();
         }
         if (StringUtils.isEmpty(str)) {
-            PopupsUtils.m6721a("没有资源可以下载");
+            PopupsUtils.showPopup2("没有资源可以下载");
             return;
         }
         //SUserUtils.m4956a(SAction.ACTION_MV_DOWNLOAD_MV, SPage.PAGE_NONE);
@@ -269,7 +269,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
     private static void downloadMv(Context context, String str, MVOnlineData mVOnlineData) {
         String replace = generateLocalMvFilePath(str, mVOnlineData).replace(" ", "");
         if (FileUtils.isFile(replace)) {
-            PopupsUtils.m6760a((int) R.string.mv_had_download);
+            PopupsUtils.updateContent((int) R.string.mv_had_download);
             return;
         }
         startDownloadMV(str, replace, mVOnlineData);
@@ -280,15 +280,15 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.OnlineMVFragment$a */
     /* loaded from: classes.dex */
-    protected class C1546a extends MVListFragment.AbstractView$OnClickListenerC1592a {
-        protected C1546a() {
+    protected class InnerHolder2 extends MVListFragment.AbstractView$OnClickListenerC1592a {
+        protected InnerHolder2() {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.AbstractView$OnClickListenerC1592a, com.sds.android.ttpod.adapter.BaseListAdapter
         /* renamed from: a */
         protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             View inflate = this.layoutInflater.inflate(R.layout.mv_list_item_online, viewGroup, false);
-            inflate.setTag(new MVListFragment.AbstractView$OnClickListenerC1592a.C1594a(inflate));
+            inflate.setTag(new MVListFragment.AbstractView$OnClickListenerC1592a.ViewHolder19(inflate));
             return inflate;
         }
 
@@ -303,7 +303,7 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
                 public void onClick(View view2) {
                     OnlineMVFragment.this.mMVOnlineData = (MVOnlineData) view.getTag(R.id.view_bind_data);
                     if (OnlineMVFragment.this.mMVOnlineData != null) {
-                        MvManager.m5560a(OnlineMVFragment.this.getActivity(), OnlineMVFragment.this.mMVPopupDialogCallBack, 0, 1);
+                        MvManager.showActionPopup(OnlineMVFragment.this.getActivity(), OnlineMVFragment.this.mMVPopupDialogCallBack, 0, 1);
                     }
                 }
             });
@@ -312,13 +312,13 @@ public class OnlineMVFragment extends MVListFragment implements AbstractExpandab
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.AbstractView$OnClickListenerC1592a
         /* renamed from: a */
-        protected ActionItem[] mo5544a(MVOnlineData mVOnlineData) {
+        protected ActionItem[] getActionItemArray3(MVOnlineData mVOnlineData) {
             return new ActionItem[0];
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.base.MVListFragment.AbstractView$OnClickListenerC1592a
         /* renamed from: a */
-        protected void mo5542a(ActionItem actionItem, int i, MVOnlineData mVOnlineData) {
+        protected void handleActionItem2(ActionItem actionItem, int i, MVOnlineData mVOnlineData) {
         }
     }
 }

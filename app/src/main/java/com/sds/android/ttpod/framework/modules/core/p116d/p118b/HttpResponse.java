@@ -10,35 +10,35 @@ import java.util.Properties;
 class HttpResponse {
 
     /* renamed from: a */
-    private String f6004a;
+    private String text;
 
     /* renamed from: b */
-    private String f6005b;
+    private String text2;
 
     /* renamed from: c */
-    private InputStream f6006c;
+    private InputStream inputStream;
 
     /* renamed from: d */
-    private Properties f6007d;
+    private Properties properties;
 
     public HttpResponse() {
-        this.f6007d = new Properties();
-        this.f6004a = "200 OK";
+        this.properties = new Properties();
+        this.text = "200 OK";
     }
 
     public HttpResponse(String str, String str2, InputStream inputStream) {
-        this.f6007d = new Properties();
-        this.f6004a = str;
-        this.f6005b = str2;
-        this.f6006c = inputStream;
+        this.properties = new Properties();
+        this.text = str;
+        this.text2 = str2;
+        this.inputStream = inputStream;
     }
 
     public HttpResponse(String str, String str2, String str3) {
-        this.f6007d = new Properties();
-        this.f6004a = str;
-        this.f6005b = str2;
+        this.properties = new Properties();
+        this.text = str;
+        this.text2 = str2;
         try {
-            this.f6006c = new ByteArrayInputStream(str3.getBytes("UTF-8"));
+            this.inputStream = new ByteArrayInputStream(str3.getBytes("UTF-8"));
         } catch (UnsupportedEncodingException e) {
             e.printStackTrace();
         }
@@ -46,26 +46,26 @@ class HttpResponse {
 
     /* renamed from: a */
     public void addHeader(String str, String str2) {
-        this.f6007d.put(str, str2);
+        this.properties.put(str, str2);
     }
 
     /* renamed from: a */
     public String getStatus() {
-        return this.f6004a;
+        return this.text;
     }
 
     /* renamed from: b */
     public String getMimeType() {
-        return this.f6005b;
+        return this.text2;
     }
 
     /* renamed from: c */
     public InputStream getData() {
-        return this.f6006c;
+        return this.inputStream;
     }
 
     /* renamed from: d */
     public Properties getHeaders() {
-        return this.f6007d;
+        return this.properties;
     }
 }

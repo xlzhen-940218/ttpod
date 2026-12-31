@@ -16,46 +16,46 @@ import org.apache.http.impl.client.DefaultHttpClient;
 public class AsyncImageLoader {
 
     /* renamed from: a */
-    private final int f3484a = 15000;
+    private final int stateValue = 15000;
 
     /* renamed from: b */
-    private HashMap<String, SoftReference<Drawable>> f3485b = new HashMap<>();
+    private HashMap<String, SoftReference<Drawable>> softReferenceDrawableMap = new HashMap<>();
 
     /* compiled from: AsyncImageLoader.java */
     /* renamed from: com.sds.android.ttpod.cmmusic.e.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1029a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo7300a(Drawable drawable, String str);
+        void setupClickListeners(Drawable drawable, String str);
     }
 
     /* JADX WARN: Type inference failed for: r1v0, types: [com.sds.android.ttpod.cmmusic.e.a$2] */
     /* renamed from: a */
-    public Drawable m7301a(final String str, final InterfaceC1029a interfaceC1029a) {
+    public Drawable getDrawableValue(final String str, final ActionCallback interfaceC1029a) {
         Drawable drawable;
-        if (this.f3485b.containsKey(str) && (drawable = this.f3485b.get(str).get()) != null) {
-            interfaceC1029a.mo7300a(drawable, str);
+        if (this.softReferenceDrawableMap.containsKey(str) && (drawable = this.softReferenceDrawableMap.get(str).get()) != null) {
+            interfaceC1029a.setupClickListeners(drawable, str);
             return drawable;
         }
         final Handler handler = new Handler() { // from class: com.sds.android.ttpod.cmmusic.e.a.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
-                interfaceC1029a.mo7300a((Drawable) message.obj, str);
+                interfaceC1029a.setupClickListeners((Drawable) message.obj, str);
             }
         };
         new Thread() { // from class: com.sds.android.ttpod.cmmusic.e.a.2
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
-                Drawable m7302a = AsyncImageLoader.this.m7302a(str);
-                AsyncImageLoader.this.f3485b.put(str, new SoftReference(m7302a));
-                handler.sendMessage(handler.obtainMessage(0, m7302a));
+                Drawable getDrawableValue2 = AsyncImageLoader.this.getDrawableValue2(str);
+                AsyncImageLoader.this.softReferenceDrawableMap.put(str, new SoftReference(getDrawableValue2));
+                handler.sendMessage(handler.obtainMessage(0, getDrawableValue2));
             }
         }.start();
         return null;
     }
 
     /* renamed from: a */
-    public Drawable m7302a(String str) {
+    public Drawable getDrawableValue2(String str) {
         try {
             DefaultHttpClient defaultHttpClient = new DefaultHttpClient();
             defaultHttpClient.getParams().setParameter("http.connection.timeout", 15000);

@@ -53,10 +53,10 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     private String mHotCharacter;
     private int mId;
     protected ListView mListView;
-    private C1601a mSingerListAdapter;
+    private ListItemAdapter25 mSingerListAdapter;
     protected StateView mStateView;
     private String mTitle;
-    private C1604b mTopSingerManager;
+    private ViewHolder21 mTopSingerManager;
     private ArrayList<SingerData> mSingerDataList = null;
     private ArrayList<SingerData> mHeaderSingerDataList = null;
     private View.OnClickListener mOnSingerClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment.6
@@ -88,7 +88,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.mSingerListAdapter = new C1601a();
+        this.mSingerListAdapter = new ListItemAdapter25();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -104,7 +104,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         this.mStateView = (StateView) layoutInflater.inflate(R.layout.fragment_singer_list, viewGroup, false);
         this.mListView = (ListView) this.mStateView.findViewById(R.id.media_listview);
         this.mAZSideBar = (AZSideBar) this.mStateView.findViewById(R.id.azsidebar);
-        this.mTopSingerManager = new C1604b(getActivity());
+        this.mTopSingerManager = new ViewHolder21(getActivity());
         this.mFailedView = layoutInflater.inflate(R.layout.loadingview_failed, (ViewGroup) null);
         this.mStateView.setFailedView(this.mFailedView);
         return this.mStateView;
@@ -122,14 +122,14 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7193a((CharSequence) this.mTitle);
+        getActionBarController().updateContent20((CharSequence) this.mTitle);
         setupListView();
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
-        this.mStateView.setOnRetryRequestListener(new StateView.InterfaceC2247a() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment.1
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
+        this.mStateView.setOnRetryRequestListener(new StateView.ActionCallback22() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment.1
             @Override // com.sds.android.ttpod.widget.StateView.InterfaceC2247a
             /* renamed from: a */
-            public void mo1450a() {
-                SingerListImageHeaderFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+            public void performAction61() {
+                SingerListImageHeaderFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                 SingerListImageHeaderFragment.this.requestDataList(1);
             }
         });
@@ -160,7 +160,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         ThemeManager.applyTheme(this.mListView, ThemeElement.COMMON_SEPARATOR);
         this.mSingerListAdapter.notifyDataSetChanged();
         if (this.mTopSingerManager != null) {
-            this.mTopSingerManager.m5514a();
+            this.mTopSingerManager.applyThemeStyle11();
         }
     }
 
@@ -189,20 +189,20 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
                     public void postExecute(List<String> list) {
                         if (SingerListImageHeaderFragment.this.isViewAccessAble()) {
                             SingerListImageHeaderFragment.this.updateAZKeys(list);
-                            SingerListImageHeaderFragment.this.mTopSingerManager.m5512a(SingerListImageHeaderFragment.this.mHeaderSingerDataList);
-                            SingerListImageHeaderFragment.this.mSingerListAdapter.m5521a(SingerListImageHeaderFragment.this.mSingerDataList);
-                            SingerListImageHeaderFragment.this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                            SingerListImageHeaderFragment.this.mTopSingerManager.handleSingerDataList(SingerListImageHeaderFragment.this.mHeaderSingerDataList);
+                            SingerListImageHeaderFragment.this.mSingerListAdapter.refreshListData21(SingerListImageHeaderFragment.this.mSingerDataList);
+                            SingerListImageHeaderFragment.this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                         }
                     }
                 });
                 return;
             }
-            this.mStateView.setState(StateView.EnumC2248b.FAILED);
+            this.mStateView.setState(StateView.ResultStatus.FAILED);
         }
     }
 
     private void setupListView() {
-        this.mListView.addHeaderView(this.mTopSingerManager.m5511b());
+        this.mListView.addHeaderView(this.mTopSingerManager.getView17());
         this.mListView.setAdapter((ListAdapter) this.mSingerListAdapter);
     }
 
@@ -237,7 +237,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         if (isViewAccessAble()) {
             AZKeys.add(0, this.mHotCharacter);
             this.mAZSideBar.setAZKeys(AZKeys);
-            this.mAZSideBar.m1914a(this.mHotCharacter, 0);
+            this.mAZSideBar.updateContent37(this.mHotCharacter, 0);
             this.mAZSideBar.setVisibility(View.VISIBLE);
         }
     }
@@ -246,8 +246,8 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     public void selectSection(int i, String str) {
         int i2 = 0;
         if (!str.equals(this.mHotCharacter)) {
-            int m5522a = this.mSingerListAdapter.m5522a(str);
-            i2 = m5522a >= 0 ? m5522a + this.mListView.getHeaderViewsCount() : -1;
+            int computeValue29 = this.mSingerListAdapter.computeValue29(str);
+            i2 = computeValue29 >= 0 ? computeValue29 + this.mListView.getHeaderViewsCount() : -1;
         }
         if (i2 >= 0) {
             this.mListView.requestFocus();
@@ -262,80 +262,80 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment$b */
     /* loaded from: classes.dex */
-    public class C1604b {
+    public class ViewHolder21 {
 
         /* renamed from: b */
-        private Context f5283b;
+        private Context context7;
 
         /* renamed from: c */
-        private int f5284c;
+        private int color2;
 
         /* renamed from: d */
-        private View f5285d;
+        private View view17;
 
         /* renamed from: e */
-        private TextView f5286e;
+        private TextView singerHeaderName;
 
         /* renamed from: f */
-        private SimpleGridView f5287f;
+        private SimpleGridView singerHeaderGridView;
 
         /* renamed from: g */
-        private final int f5288g = DisplayUtils.getWidth() / 4;
+        private final int width3 = DisplayUtils.getWidth() / 4;
 
-        public C1604b(Context context) {
-            this.f5283b = context;
-            this.f5285d = LayoutInflater.from(context).inflate(R.layout.fragment_singer_image_list_header, (ViewGroup) null);
-            this.f5286e = (TextView) this.f5285d.findViewById(R.id.singer_header_name);
-            this.f5287f = (SimpleGridView) this.f5285d.findViewById(R.id.singer_header_grid_view);
-            if (this.f5287f != null) {
-                this.f5287f.setNumColumns(4);
+        public ViewHolder21(Context context) {
+            this.context7 = context;
+            this.view17 = LayoutInflater.from(context).inflate(R.layout.fragment_singer_image_list_header, (ViewGroup) null);
+            this.singerHeaderName = (TextView) this.view17.findViewById(R.id.singer_header_name);
+            this.singerHeaderGridView = (SimpleGridView) this.view17.findViewById(R.id.singer_header_grid_view);
+            if (this.singerHeaderGridView != null) {
+                this.singerHeaderGridView.setNumColumns(4);
             }
-            m5514a();
+            applyThemeStyle11();
         }
 
         /* renamed from: a */
-        public void m5514a() {
-            ThemeManager.applyTheme(this.f5286e, ThemeElement.SUB_BAR_TEXT);
-            ThemeManager.applyTheme(this.f5286e, ThemeElement.TILE_MASK);
-            this.f5284c = ThemeManager.getColor(ThemeElement.SONG_LIST_ITEM_TEXT);
+        public void applyThemeStyle11() {
+            ThemeManager.applyTheme(this.singerHeaderName, ThemeElement.SUB_BAR_TEXT);
+            ThemeManager.applyTheme(this.singerHeaderName, ThemeElement.TILE_MASK);
+            this.color2 = ThemeManager.getColor(ThemeElement.SONG_LIST_ITEM_TEXT);
         }
 
         /* renamed from: b */
-        View m5511b() {
-            return this.f5285d;
+        View getView17() {
+            return this.view17;
         }
 
         /* renamed from: a */
-        void m5512a(List<SingerData> list) {
-            if (list != null && list.size() > 0 && this.f5287f != null) {
-                if (this.f5287f.getChildCount() > 0) {
-                    this.f5287f.removeAllViews();
+        void handleSingerDataList(List<SingerData> list) {
+            if (list != null && list.size() > 0 && this.singerHeaderGridView != null) {
+                if (this.singerHeaderGridView.getChildCount() > 0) {
+                    this.singerHeaderGridView.removeAllViews();
                 }
                 for (SingerData singerData : list) {
-                    View m5510c = m5510c();
-                    m5513a(m5510c, singerData);
-                    this.f5287f.addView(m5510c);
+                    View inflatePictureWithBottomText = inflatePictureWithBottomText();
+                    bindViews8(inflatePictureWithBottomText, singerData);
+                    this.singerHeaderGridView.addView(inflatePictureWithBottomText);
                 }
             }
         }
 
         /* renamed from: c */
-        View m5510c() {
-            return LayoutInflater.from(this.f5283b).inflate(R.layout.picture_with_bottom_text, (ViewGroup) null);
+        View inflatePictureWithBottomText() {
+            return LayoutInflater.from(this.context7).inflate(R.layout.picture_with_bottom_text, (ViewGroup) null);
         }
 
         /* renamed from: a */
-        void m5513a(View view, SingerData singerData) {
+        void bindViews8(View view, SingerData singerData) {
             if (view != null && singerData != null) {
                 TextView textView = (TextView) view.findViewById(R.id.item_name);
                 View findViewById = view.findViewById(R.id.item_click_view);
                 textView.setGravity(17);
-                textView.setTextColor(this.f5284c);
+                textView.setTextColor(this.color2);
                 textView.setText(singerData.getName());
                 findViewById.setTag(R.id.view_bind_data, singerData);
                 findViewById.setTag(R.id.view_tag_index, singerData.getName());
                 findViewById.setOnClickListener(SingerListImageHeaderFragment.this.mOnSingerClickListener);
-                ImageCacheUtils.displayImage((RoundedImageView) view.findViewById(R.id.item_picture), SingerListImageHeaderFragment.this.getImageUrl(singerData), this.f5288g, this.f5288g, (int) R.drawable.img_background_song_publish);
+                ImageCacheUtils.displayImage((RoundedImageView) view.findViewById(R.id.item_picture), SingerListImageHeaderFragment.this.getImageUrl(singerData), this.width3, this.width3, (int) R.drawable.img_background_song_publish);
             }
         }
     }
@@ -351,28 +351,28 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment$a */
     /* loaded from: classes.dex */
-    public class C1601a extends SectionListAdapter {
+    public class ListItemAdapter25 extends SectionListAdapter {
 
         /* renamed from: c */
-        private List<Map.Entry<String, ArrayList<SingerData>>> f5278c;
+        private List<Map.Entry<String, ArrayList<SingerData>>> arrayListSingerDataList;
 
-        private C1601a() {
+        private ListItemAdapter25() {
         }
 
         /* renamed from: a */
-        public void m5521a(ArrayList arrayList) {
-            this.f5278c = m5518b(arrayList);
-            m7572b();
+        public void refreshListData21(ArrayList arrayList) {
+            this.arrayListSingerDataList = m5518b(arrayList);
+            performAction();
             notifyDataSetChanged();
         }
 
         /* renamed from: a */
-        public int m5522a(String str) {
-            int size = this.f5278c.size();
+        public int computeValue29(String str) {
+            int size = this.arrayListSingerDataList.size();
             for (int i = 0; i < size; i++) {
-                Map.Entry<String, ArrayList<SingerData>> entry = this.f5278c.get(i);
+                Map.Entry<String, ArrayList<SingerData>> entry = this.arrayListSingerDataList.get(i);
                 if (entry != null && entry.getKey().equalsIgnoreCase(str)) {
-                    return m7567f(i);
+                    return computeValue(i);
                 }
             }
             return -1;
@@ -425,14 +425,14 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected int mo5528a() {
-            return this.f5278c.size();
+        protected int computeValue24() {
+            return this.arrayListSingerDataList.size();
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected int mo5527a(int i) {
-            Map.Entry<String, ArrayList<SingerData>> entry = this.f5278c.get(i);
+        protected int computeValue23(int i) {
+            Map.Entry<String, ArrayList<SingerData>> entry = this.arrayListSingerDataList.get(i);
             ArrayList<SingerData> value = entry != null ? entry.getValue() : null;
             if (value != null) {
                 return value.size();
@@ -442,8 +442,8 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected Object mo5526a(int i, int i2) {
-            Map.Entry<String, ArrayList<SingerData>> entry = this.f5278c.get(i);
+        protected Object getFirstPublishAlbumData(int i, int i2) {
+            Map.Entry<String, ArrayList<SingerData>> entry = this.arrayListSingerDataList.get(i);
             ArrayList<SingerData> value = entry != null ? entry.getValue() : null;
             if (value != null) {
                 return value.get(i2);
@@ -453,8 +453,8 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: c */
-        protected Object mo5517c(int i) {
-            Map.Entry<String, ArrayList<SingerData>> entry = this.f5278c.get(i);
+        protected Object resolveResult2(int i) {
+            Map.Entry<String, ArrayList<SingerData>> entry = this.arrayListSingerDataList.get(i);
             if (entry != null) {
                 return entry.getKey();
             }
@@ -465,7 +465,7 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         /* renamed from: a */
         protected View getSectionConvertView(ViewGroup viewGroup) {
             View inflate = this.layoutInflater.inflate(R.layout.singer_list_section_header, viewGroup, false);
-            inflate.setTag(new C1603a(inflate));
+            inflate.setTag(new ViewHolder20(inflate));
             inflate.setClickable(false);
             return inflate;
         }
@@ -474,33 +474,33 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
         /* renamed from: b */
         protected View getSubConvertView(ViewGroup viewGroup) {
             View inflate = this.layoutInflater.inflate(R.layout.singer_list_item, viewGroup, false);
-            inflate.setTag(new C1603a(inflate));
+            inflate.setTag(new ViewHolder20(inflate));
             return inflate;
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected void mo5524a(int i, View view) {
-            Map.Entry<String, ArrayList<SingerData>> entry = this.f5278c.get(i);
+        protected void bindViews7(int i, View view) {
+            Map.Entry<String, ArrayList<SingerData>> entry = this.arrayListSingerDataList.get(i);
             String key = entry != null ? entry.getKey() : null;
             if (!TextUtils.isEmpty(key)) {
-                C1603a c1603a = (C1603a) view.getTag();
-                ThemeManager.applyTheme(c1603a.f5281b, ThemeElement.SUB_BAR_TEXT);
-                ThemeManager.applyTheme(c1603a.f5281b, ThemeElement.TILE_MASK);
-                c1603a.f5281b.setText(key);
+                ViewHolder20 c1603a = (ViewHolder20) view.getTag();
+                ThemeManager.applyTheme(c1603a.artistName, ThemeElement.SUB_BAR_TEXT);
+                ThemeManager.applyTheme(c1603a.artistName, ThemeElement.TILE_MASK);
+                c1603a.artistName.setText(key);
             }
         }
 
         @Override // com.sds.android.ttpod.adapter.SectionListAdapter
         /* renamed from: a */
-        protected void mo5525a(int i, int i2, View view) {
-            Map.Entry<String, ArrayList<SingerData>> entry = this.f5278c.get(i);
+        protected void applyThemeStyle8(int i, int i2, View view) {
+            Map.Entry<String, ArrayList<SingerData>> entry = this.arrayListSingerDataList.get(i);
             ArrayList<SingerData> value = entry != null ? entry.getValue() : null;
             SingerData singerData = value != null ? value.get(i2) : null;
             if (singerData != null) {
-                C1603a c1603a = (C1603a) view.getTag();
-                c1603a.f5281b.setText(singerData.getName());
-                ThemeManager.applyTheme(c1603a.f5281b, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ViewHolder20 c1603a = (ViewHolder20) view.getTag();
+                c1603a.artistName.setText(singerData.getName());
+                ThemeManager.applyTheme(c1603a.artistName, ThemeElement.SONG_LIST_ITEM_TEXT);
                 ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
                 ThemeManager.applyTheme(view.findViewById(R.id.item_click_view), ThemeElement.HOME_ARROW_IMAGE);
                 view.setTag(R.id.view_bind_data, singerData);
@@ -509,13 +509,13 @@ public class SingerListImageHeaderFragment extends SlidingClosableFragment {
 
         /* renamed from: com.sds.android.ttpod.fragment.main.findsong.base.SingerListImageHeaderFragment$a$a */
         /* loaded from: classes.dex */
-        private class C1603a {
+        private class ViewHolder20 {
 
             /* renamed from: b */
-            private TextView f5281b;
+            private TextView artistName;
 
-            public C1603a(View view) {
-                this.f5281b = (TextView) view.findViewById(R.id.artist_name);
+            public ViewHolder20(View view) {
+                this.artistName = (TextView) view.findViewById(R.id.artist_name);
             }
         }
     }

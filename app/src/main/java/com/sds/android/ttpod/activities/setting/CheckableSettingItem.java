@@ -7,25 +7,25 @@ import android.widget.Checkable;
 public class CheckableSettingItem extends SettingItem implements Checkable {
 
     /* renamed from: a */
-    private boolean f2995a;
+    private boolean isEnabled2;
 
     public CheckableSettingItem(int i, int i2, int i3, int i4, int i5, boolean z) {
         super(i, i2, i3, i4, i5);
-        this.f2995a = z;
+        this.isEnabled2 = z;
     }
 
     @Override // android.widget.Checkable
     public boolean isChecked() {
-        return this.f2995a;
+        return this.isEnabled2;
     }
 
     @Override // android.widget.Checkable
     public void setChecked(boolean z) {
-        this.f2995a = z;
+        this.isEnabled2 = z;
     }
 
     @Override // android.widget.Checkable
     public void toggle() {
-        this.f2995a = !this.f2995a;
+        this.isEnabled2 = !this.isEnabled2;
     }
 }

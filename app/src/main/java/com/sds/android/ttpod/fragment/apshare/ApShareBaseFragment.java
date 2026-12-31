@@ -18,7 +18,7 @@ public class ApShareBaseFragment extends ActionBarFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        ActionBarUtils.m8129b(getActionBarController());
+        ActionBarUtils.handleActionBarController(getActionBarController());
         return null;
     }
 

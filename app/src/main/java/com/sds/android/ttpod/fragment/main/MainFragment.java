@@ -59,7 +59,7 @@ public class MainFragment extends ActionBarFragment {
             add(new ActionPage(SAction.ACTION_LIBRARY, SPage.PAGE_MUSIC_LIBRARY));
         }
     };
-    private InterfaceC1462a mCurrentFragmentChangeListener;
+    private ActionCallback36 mCurrentFragmentChangeListener;
     private int mCurrentItem = 0;
     private SlidingTabFragmentPagerAdapter mMainFragmentPagerAdapter;
     private View mMainView;
@@ -69,7 +69,7 @@ public class MainFragment extends ActionBarFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.MainFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1462a {
+    public interface ActionCallback36 {
         void onCurrentFragmentChanged(BaseFragment baseFragment);
     }
 
@@ -86,7 +86,7 @@ public class MainFragment extends ActionBarFragment {
         this.mViewPager = (ViewPager) this.mMainView.findViewById(R.id.viewpager);
         this.mSlidingTabHost = (SlidingTabHost) this.mMainView.findViewById(R.id.slidingtabshost_main);
         attachSlidingTabHost(this.mSlidingTabHost, this.mViewPager);
-        getActionBarController().m7185b(true);
+        getActionBarController().updateContent17(true);
         loadUserInfoView();
         return this.mMainView;
     }
@@ -95,7 +95,7 @@ public class MainFragment extends ActionBarFragment {
     public void onDestroyView() {
         super.onDestroyView();
         if (this.mMainFragmentPagerAdapter != null) {
-            this.mMainFragmentPagerAdapter.m7428a();
+            this.mMainFragmentPagerAdapter.performAction();
         }
         this.mSlidingTabHost.setOnPageChangeListener(null);
     }
@@ -111,7 +111,7 @@ public class MainFragment extends ActionBarFragment {
     }
 
     public void bufferingStarted() {
-        PopupsUtils.m6760a((int) R.string.buffering_started);
+        PopupsUtils.updateContent((int) R.string.buffering_started);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
@@ -120,7 +120,7 @@ public class MainFragment extends ActionBarFragment {
         loadUserInfoView();
     }
 
-    public void setOnCurrentFragmentChangeListener(InterfaceC1462a interfaceC1462a) {
+    public void setOnCurrentFragmentChangeListener(ActionCallback36 interfaceC1462a) {
         this.mCurrentFragmentChangeListener = interfaceC1462a;
     }
 
@@ -167,11 +167,11 @@ public class MainFragment extends ActionBarFragment {
                         @Override // com.sds.android.ttpod.p067a.OfflineModeUtils.OnOfflineContinueListener
                         /* renamed from: a */
                         public void onContinue() {
-                            m5696a(baseFragment);
+                            handleBaseFragment(baseFragment);
                         }
                     });
                 } else {
-                    m5696a(baseFragment);
+                    handleBaseFragment(baseFragment);
                 }
                 if (baseFragment instanceof OnPageSelectedListener) {
                     ((OnPageSelectedListener) baseFragment).onPageSelected();
@@ -184,7 +184,7 @@ public class MainFragment extends ActionBarFragment {
 
             /* JADX INFO: Access modifiers changed from: private */
             /* renamed from: a */
-            public void m5696a(BaseFragment baseFragment) {
+            public void handleBaseFragment(BaseFragment baseFragment) {
                 if (MainFragment.this.mOfflineModeView != null) {
                     MainFragment.this.mOfflineModeView.setVisibility(View.GONE);
                 }
@@ -220,14 +220,14 @@ public class MainFragment extends ActionBarFragment {
         }
     }
 
-    private List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {
+    private List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders() {
         BaseFragment findSongFragment;
         BaseFragment baseFragment;
         BaseFragment baseFragment2;
         ArrayList arrayList = new ArrayList();
         BaseFragment myFragment = (BaseFragment) Fragment.instantiate(getActivity(), MyFragment.class.getName());
         myFragment.setPage(SPage.PAGE_MY);
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.my, 0, myFragment));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.my, 0, myFragment));
         if (!Preferences.isIpSupport()) {
             findSongFragment = new IPUnSupportedFragment();
             BaseFragment iPUnSupportedFragment = new IPUnSupportedFragment();
@@ -243,9 +243,9 @@ public class MainFragment extends ActionBarFragment {
             baseFragment = musicLibraryFragment;
             baseFragment2 = rankCategoryFragment;
         }
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.findsong, 0, findSongFragment));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.rank_tab, 0, baseFragment2));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(3L, (int) R.string.music_library, 0, baseFragment));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.findsong, 0, findSongFragment));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(2L, (int) R.string.rank_tab, 0, baseFragment2));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(3L, (int) R.string.music_library, 0, baseFragment));
         return arrayList;
     }
 
@@ -287,29 +287,29 @@ public class MainFragment extends ActionBarFragment {
         ActionBarController actionBarController = getActionBarController();
         if (isViewAccessAble()) {
             TTPodUser getUserInfo = Preferences.getUserInfo();
-            ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.SETTING_AVATAR);
-            final int m3285g = m3258b != null ? m3258b.getCornerRadius() : (int) getResources().getDimension(R.dimen.avatar_frame_width);
-            IconTextView m7190b = getActionBarController().m7190b();
+            ThemeFramework.AbstractTheme getAbstractTheme = ThemeManager.getAbstractTheme(ThemeElement.SETTING_AVATAR);
+            final int m3285g = getAbstractTheme != null ? getAbstractTheme.getCornerRadius() : (int) getResources().getDimension(R.dimen.avatar_frame_width);
+            IconTextView getItvAvatar = getActionBarController().getItvAvatar();
             if (getUserInfo == null) {
-                m7190b.setImageDrawable(null);
+                getItvAvatar.setImageDrawable(null);
                 BitmapDrawable bitmapDrawable = (BitmapDrawable) ThemeManager.getDrawable(ThemeElement.SETTING_AVATAR_IMAGE);
                 if (bitmapDrawable != null) {
-                    m7190b.setImageDrawable(new BitmapDrawable(getResources(), BitmapUtils.scaleBitmapBySize(bitmapDrawable.getBitmap(), m3285g, false)));
+                    getItvAvatar.setImageDrawable(new BitmapDrawable(getResources(), BitmapUtils.scaleBitmapBySize(bitmapDrawable.getBitmap(), m3285g, false)));
                 } else {
-                    m7190b.setText(R.string.icon_avatar_hollow);
-                    ThemeUtils.applyIconTextColor(m7190b, ThemeElement.TOP_BAR_TEXT);
+                    getItvAvatar.setText(R.string.icon_avatar_hollow);
+                    ThemeUtils.applyIconTextColor(getItvAvatar, ThemeElement.TOP_BAR_TEXT);
                 }
-                actionBarController.m7189b(R.string.login_register);
+                actionBarController.updateContent18(R.string.login_register);
                 return;
             }
-            ImageCacheUtils.displayIconImage(m7190b, getUserInfo.getAvatarUrl(), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), String.format(UserInfoActivity.LOCAL_AVATAR_IMAGE_PATH_FORMAT, Long.valueOf(getUserInfo.getUserId() + (getUserInfo.getAvatarUrl() == null ? 0 : getUserInfo.getAvatarUrl().hashCode()))), new ImageCacheUtils.BitmapProcessor() { // from class: com.sds.android.ttpod.fragment.main.MainFragment.3
+            ImageCacheUtils.displayIconImage(getItvAvatar, getUserInfo.getAvatarUrl(), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height), String.format(UserInfoActivity.LOCAL_AVATAR_IMAGE_PATH_FORMAT, Long.valueOf(getUserInfo.getUserId() + (getUserInfo.getAvatarUrl() == null ? 0 : getUserInfo.getAvatarUrl().hashCode()))), new ImageCacheUtils.BitmapProcessor() { // from class: com.sds.android.ttpod.fragment.main.MainFragment.3
                 @Override // com.sds.android.ttpod.framework.p106a.ImageCacheUtils.BitmapProcessor
                 /* renamed from: a */
                 public Bitmap process(Bitmap bitmap) {
                     return BitmapUtils.scaleBitmapBySize(bitmap, m3285g, false);
                 }
             });
-            actionBarController.m7193a((CharSequence) getUserInfo.getNickName());
+            actionBarController.updateContent20((CharSequence) getUserInfo.getNickName());
         }
     }
 }

@@ -16,160 +16,160 @@ import org.xmlpull.v1.XmlPullParser;
 public class TTPodParticleSystem extends ParticleSystemWithConfig {
 
     /* renamed from: n */
-    private static final String f4515n = TTPodConfig.getLandscapePath() + File.separator + "ttpod_particle_effect_configuration.xml";
+    private static final String CONST_TEXT4 = TTPodConfig.getLandscapePath() + File.separator + "ttpod_particle_effect_configuration.xml";
 
     /* renamed from: o */
-    private static final String f4516o = f4484g + "ttpod_particle_effect_configuration.xml";
+    private static final String CONST_TEXT5 = CONST_TEXT2 + "ttpod_particle_effect_configuration.xml";
 
     /* renamed from: p */
-    private ArrayList<C1259b> f4517p;
+    private ArrayList<EffectConfig> c1259bList;
 
     /* renamed from: q */
-    private ArrayList<ArrayList<C1259b>> f4518q;
+    private ArrayList<ArrayList<EffectConfig>> arrayListC1259bList;
 
     /* renamed from: r */
-    private float f4519r;
+    private float ratio78;
 
     /* renamed from: s */
-    private float f4520s;
+    private float ratio79;
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: TTPodParticleSystem.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.b.k$b */
     /* loaded from: classes.dex */
-    public static class C1259b {
+    public static class EffectConfig {
 
         /* renamed from: a */
-        private boolean f4524a;
+        private boolean isEnabled19;
 
         /* renamed from: b */
-        private boolean f4525b;
+        private boolean isEnabled20;
 
         /* renamed from: c */
-        private boolean f4526c;
+        private boolean isEnabled21;
 
         /* renamed from: d */
-        private float f4527d;
+        private float ratio80;
 
         /* renamed from: e */
-        private boolean f4528e;
+        private boolean isEnabled22;
 
         /* renamed from: f */
-        private float f4529f;
+        private float ratio81;
 
         /* renamed from: g */
-        private float f4530g;
+        private float ratio82;
 
         /* renamed from: h */
-        private boolean f4531h;
+        private boolean isEnabled23;
 
         /* renamed from: i */
-        private boolean f4532i;
+        private boolean isEnabled24;
 
         /* renamed from: j */
-        private boolean f4533j;
+        private boolean isEnabled25;
 
         /* renamed from: k */
-        private boolean f4534k;
+        private boolean isEnabled26;
 
-        private C1259b() {
+        private EffectConfig() {
         }
     }
 
     /* compiled from: TTPodParticleSystem.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.b.k$a */
     /* loaded from: classes.dex */
-    private class C1258a extends BaseParticleSystem {
+    private class CustomBaseParticleSystem extends BaseParticleSystem {
 
         /* renamed from: h */
-        private BaseParticleSystem.C1255b f4522h;
+        private BaseParticleSystem.ItemHolder2 itemHolder22;
 
         /* renamed from: i */
-        private C1259b f4523i;
+        private EffectConfig itemHolder3;
 
-        public C1258a(BaseParticleSystem.C1255b c1255b) {
+        public CustomBaseParticleSystem(BaseParticleSystem.ItemHolder2 c1255b) {
             super(c1255b);
-            this.f4522h = new BaseParticleSystem.C1255b(c1255b);
+            this.itemHolder22 = new BaseParticleSystem.ItemHolder2(c1255b);
         }
 
         @Override // com.sds.android.ttpod.component.landscape.p098b.BaseParticleSystem
         /* renamed from: h */
-        protected BaseParticleSystem.C1255b mo6211h() {
-            return this.f4522h;
+        protected BaseParticleSystem.ItemHolder2 getItemHolder222() {
+            return this.itemHolder22;
         }
 
         @Override // com.sds.android.ttpod.component.landscape.p098b.BaseParticleSystem, com.sds.android.ttpod.component.landscape.p098b.Scene, com.sds.android.ttpod.component.landscape.Scheduler.InterfaceC1275a
         /* renamed from: a */
-        public void mo6105a(float f) {
-            if (this.f4523i == null) {
-                this.f4523i = TTPodParticleSystem.this.m6215c(this.f4395d.f4424a);
+        public void handleRatio13(float f) {
+            if (this.itemHolder3 == null) {
+                this.itemHolder3 = TTPodParticleSystem.this.getItemHolder2(this.itemHolder2.stateValue11);
             }
-            if (this.f4523i.f4524a) {
-                this.f4522h.f4448y = this.f4395d.f4448y * TTPodParticleSystem.this.f4519r;
+            if (this.itemHolder3.isEnabled19) {
+                this.itemHolder22.ratio56 = this.itemHolder2.ratio56 * TTPodParticleSystem.this.ratio78;
             }
-            if (this.f4523i.f4526c) {
-                this.f4522h.f4428e = this.f4395d.f4428e * TTPodParticleSystem.this.f4519r * TTPodParticleSystem.this.f4520s;
+            if (this.itemHolder3.isEnabled21) {
+                this.itemHolder22.ratio38 = this.itemHolder2.ratio38 * TTPodParticleSystem.this.ratio78 * TTPodParticleSystem.this.ratio79;
             }
-            if (this.f4523i.f4527d > 1.0f) {
-                float f2 = this.f4395d.f4425b - this.f4523i.f4527d;
-                this.f4522h.f4425b = f2 + (this.f4523i.f4527d * TTPodParticleSystem.this.f4519r * 2.0f);
+            if (this.itemHolder3.ratio80 > 1.0f) {
+                float f2 = this.itemHolder2.ratio35 - this.itemHolder3.ratio80;
+                this.itemHolder22.ratio35 = f2 + (this.itemHolder3.ratio80 * TTPodParticleSystem.this.ratio78 * 2.0f);
             }
-            if (this.f4523i.f4528e) {
-                this.f4522h.f4427d = this.f4395d.f4427d * TTPodParticleSystem.this.f4519r;
+            if (this.itemHolder3.isEnabled22) {
+                this.itemHolder22.ratio37 = this.itemHolder2.ratio37 * TTPodParticleSystem.this.ratio78;
             }
-            if (this.f4523i.f4529f > 1.0f) {
-                float f3 = this.f4395d.f4430g.x - this.f4523i.f4529f;
-                this.f4522h.f4430g.x = f3 + (this.f4523i.f4529f * TTPodParticleSystem.this.f4519r * 2.0f);
-            } else if (this.f4523i.f4530g > 1.0f) {
-                float f4 = this.f4395d.f4430g.y - this.f4523i.f4530g;
-                this.f4522h.f4430g.y = f4 + (this.f4523i.f4530g * TTPodParticleSystem.this.f4519r * 2.0f);
+            if (this.itemHolder3.ratio81 > 1.0f) {
+                float f3 = this.itemHolder2.pointF6.x - this.itemHolder3.ratio81;
+                this.itemHolder22.pointF6.x = f3 + (this.itemHolder3.ratio81 * TTPodParticleSystem.this.ratio78 * 2.0f);
+            } else if (this.itemHolder3.ratio82 > 1.0f) {
+                float f4 = this.itemHolder2.pointF6.y - this.itemHolder3.ratio82;
+                this.itemHolder22.pointF6.y = f4 + (this.itemHolder3.ratio82 * TTPodParticleSystem.this.ratio78 * 2.0f);
             }
-            if (this.f4523i.f4531h) {
-                this.f4522h.f4434k = this.f4395d.f4434k * TTPodParticleSystem.this.f4519r;
+            if (this.itemHolder3.isEnabled23) {
+                this.itemHolder22.ratio42 = this.itemHolder2.ratio42 * TTPodParticleSystem.this.ratio78;
             }
-            if (this.f4523i.f4532i && this.f4395d.f4436m != this.f4395d.f4438o) {
-                float min = Math.min(this.f4395d.f4436m, this.f4395d.f4438o);
-                float max = min + ((Math.max(this.f4395d.f4436m, this.f4395d.f4438o) - min) * TTPodParticleSystem.this.f4519r);
-                this.f4522h.f4436m = max;
-                this.f4522h.f4438o = max;
+            if (this.itemHolder3.isEnabled24 && this.itemHolder2.ratio44 != this.itemHolder2.ratio46) {
+                float min = Math.min(this.itemHolder2.ratio44, this.itemHolder2.ratio46);
+                float max = min + ((Math.max(this.itemHolder2.ratio44, this.itemHolder2.ratio46) - min) * TTPodParticleSystem.this.ratio78);
+                this.itemHolder22.ratio44 = max;
+                this.itemHolder22.ratio46 = max;
             }
-            if (this.f4523i.f4533j) {
-                this.f4522h.f4442s = this.f4395d.f4442s * TTPodParticleSystem.this.f4519r;
+            if (this.itemHolder3.isEnabled25) {
+                this.itemHolder22.ratio50 = this.itemHolder2.ratio50 * TTPodParticleSystem.this.ratio78;
             }
-            if (this.f4523i.f4534k && this.f4395d.f4444u != this.f4395d.f4446w) {
-                float min2 = Math.min(this.f4395d.f4444u, this.f4395d.f4446w);
-                float max2 = min2 + ((Math.max(this.f4395d.f4444u, this.f4395d.f4446w) - min2) * TTPodParticleSystem.this.f4519r);
-                this.f4522h.f4444u = max2;
-                this.f4522h.f4446w = max2;
+            if (this.itemHolder3.isEnabled26 && this.itemHolder2.ratio52 != this.itemHolder2.ratio54) {
+                float min2 = Math.min(this.itemHolder2.ratio52, this.itemHolder2.ratio54);
+                float max2 = min2 + ((Math.max(this.itemHolder2.ratio52, this.itemHolder2.ratio54) - min2) * TTPodParticleSystem.this.ratio78);
+                this.itemHolder22.ratio52 = max2;
+                this.itemHolder22.ratio54 = max2;
             }
-            super.mo6105a(f);
+            super.handleRatio13(f);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.component.landscape.p098b.BaseParticleSystem
         /* renamed from: b */
-        public float mo6212b(float f) {
-            return this.f4523i.f4525b ? (this.f4395d.f4422F * f * TTPodParticleSystem.this.f4519r) + this.f4394c : super.mo6212b(f);
+        public float computeValue13(float f) {
+            return this.itemHolder3.isEnabled20 ? (this.itemHolder2.ratio34 * f * TTPodParticleSystem.this.ratio78) + this.ratio31 : super.computeValue13(f);
         }
     }
 
     public TTPodParticleSystem(Context context) {
         super(context);
-        m6213o();
-        this.f4517p = this.f4518q.get(this.f4487h);
+        performAction7();
+        this.c1259bList = this.arrayListC1259bList.get(this.position);
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.ParticleSystemWithConfig
     /* renamed from: a */
-    protected BaseParticleSystem mo6221a(BaseParticleSystem.C1255b c1255b) {
-        return new C1258a(c1255b);
+    protected BaseParticleSystem getBaseParticleSystem(BaseParticleSystem.ItemHolder2 c1255b) {
+        return new CustomBaseParticleSystem(c1255b);
     }
 
     /* renamed from: o */
-    protected void m6213o() {
+    protected void performAction7() {
         try {
-            InputStream open = this.f4490k.getAssets().open(f4516o);
-            this.f4518q = m6218a(open);
+            InputStream open = this.context2.getAssets().open(CONST_TEXT5);
+            this.arrayListC1259bList = getArrayListC1259bList(open);
             open.close();
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -179,12 +179,12 @@ public class TTPodParticleSystem extends ParticleSystemWithConfig {
     }
 
     /* renamed from: a */
-    private ArrayList<ArrayList<C1259b>> m6218a(InputStream inputStream) throws Throwable {
+    private ArrayList<ArrayList<EffectConfig>> getArrayListC1259bList(InputStream inputStream) throws Throwable {
         XmlPullParser newPullParser = Xml.newPullParser();
         newPullParser.setInput(inputStream, "UTF-8");
-        ArrayList<C1259b> arrayList = null;
-        ArrayList<ArrayList<C1259b>> arrayList2 = null;
-        C1259b c1259b = null;
+        ArrayList<EffectConfig> arrayList = null;
+        ArrayList<ArrayList<EffectConfig>> arrayList2 = null;
+        EffectConfig c1259b = null;
         for (int eventType = newPullParser.getEventType(); eventType != 1; eventType = newPullParser.next()) {
             switch (eventType) {
                 case 0:
@@ -198,42 +198,42 @@ public class TTPodParticleSystem extends ParticleSystemWithConfig {
                     } else if (arrayList == null) {
                         break;
                     } else if ("ttpod_particle_effect".equals(name)) {
-                        c1259b = new C1259b();
+                        c1259b = new EffectConfig();
                         break;
                     } else if (c1259b == null) {
                         break;
                     } else if ("impact_emit_count".equals(name)) {
-                        c1259b.f4525b = true;
+                        c1259b.isEnabled20 = true;
                         break;
                     } else if ("impact_life".equals(name)) {
-                        c1259b.f4524a = true;
+                        c1259b.isEnabled19 = true;
                         break;
                     } else if ("impact_speed".equals(name)) {
-                        c1259b.f4526c = true;
+                        c1259b.isEnabled21 = true;
                         break;
                     } else if ("impact_emit_angle".equals(name)) {
-                        c1259b.f4527d = m6274a(newPullParser);
+                        c1259b.ratio80 = computeValue2(newPullParser);
                         break;
                     } else if ("impact_emit_angle_delta".equals(name)) {
-                        c1259b.f4528e = true;
+                        c1259b.isEnabled22 = true;
                         break;
                     } else if ("impact_position_x".equals(name)) {
-                        c1259b.f4529f = m6274a(newPullParser);
+                        c1259b.ratio81 = computeValue2(newPullParser);
                         break;
                     } else if ("impact_position_y".equals(name)) {
-                        c1259b.f4530g = m6274a(newPullParser);
+                        c1259b.ratio82 = computeValue2(newPullParser);
                         break;
                     } else if ("impact_revolution_angle".equals(name)) {
-                        c1259b.f4531h = true;
+                        c1259b.isEnabled23 = true;
                         break;
                     } else if ("impact_revolution_radius".equals(name)) {
-                        c1259b.f4532i = true;
+                        c1259b.isEnabled24 = true;
                         break;
                     } else if ("impact_rotate_angle".equals(name)) {
-                        c1259b.f4533j = true;
+                        c1259b.isEnabled25 = true;
                         break;
                     } else if ("impact_size".equals(name)) {
-                        c1259b.f4534k = true;
+                        c1259b.isEnabled26 = true;
                         break;
                     } else {
                         break;
@@ -257,49 +257,49 @@ public class TTPodParticleSystem extends ParticleSystemWithConfig {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public C1259b m6215c(int i) {
-        if (i < this.f4517p.size()) {
-            return this.f4517p.get(i);
+    public EffectConfig getItemHolder2(int i) {
+        if (i < this.c1259bList.size()) {
+            return this.c1259bList.get(i);
         }
-        return this.f4517p.get(0);
+        return this.c1259bList.get(0);
     }
 
     /* renamed from: a */
-    public void m6222a(int i) {
-        this.f4520s = i / 800.0f;
+    public void updateContent5(int i) {
+        this.ratio79 = i / 800.0f;
     }
 
     /* renamed from: c */
-    public void m6216c(float f) {
-        this.f4519r = 0.0f;
+    public void handleRatio3(float f) {
+        this.ratio78 = 0.0f;
         if (f > 0.0f) {
-            this.f4519r = f / 80.0f;
-            if (this.f4519r > 1.0f) {
-                this.f4519r = 1.0f;
+            this.ratio78 = f / 80.0f;
+            if (this.ratio78 > 1.0f) {
+                this.ratio78 = 1.0f;
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.ParticleSystemWithConfig, com.sds.android.ttpod.component.landscape.p098b.NextEffect
     /* renamed from: f_ */
-    public void mo6214f_() {
-        super.mo6214f_();
+    public void performAction28() {
+        super.performAction28();
         int i = 0;
-        if (this.f4518q.size() > this.f4487h) {
-            i = this.f4487h;
+        if (this.arrayListC1259bList.size() > this.position) {
+            i = this.position;
         }
-        this.f4517p = this.f4518q.get(i);
+        this.c1259bList = this.arrayListC1259bList.get(i);
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.ParticleSystemWithConfig, com.sds.android.ttpod.component.landscape.p098b.BaseParticleSystem, com.sds.android.ttpod.component.landscape.p098b.Scene, com.sds.android.ttpod.component.landscape.p098b.Node
     /* renamed from: a */
-    public void mo6188a() {
-        super.mo6188a();
-        Iterator<ArrayList<C1259b>> it = this.f4518q.iterator();
+    public void performAction27() {
+        super.performAction27();
+        Iterator<ArrayList<EffectConfig>> it = this.arrayListC1259bList.iterator();
         while (it.hasNext()) {
             it.next().clear();
         }
-        this.f4518q.clear();
-        this.f4517p.clear();
+        this.arrayListC1259bList.clear();
+        this.c1259bList.clear();
     }
 }

@@ -31,7 +31,7 @@ public class MediaSelector {
     private ArrayList<String> playedHistory = new ArrayList<>();
 
     /* renamed from: e */
-    private Preferences.OnPreferenceChangeListener f7079e = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.support.a.c.1
+    private Preferences.OnPreferenceChangeListener onPreferenceChangeListener = new Preferences.OnPreferenceChangeListener() { // from class: com.sds.android.ttpod.framework.support.a.c.1
         @Override // com.sds.android.ttpod.framework.storage.environment.Preferences.OnPreferenceChangeListener
         /* renamed from: a */
         public void onPreferenceChanged(PreferencesID preferencesID) {
@@ -57,7 +57,7 @@ public class MediaSelector {
         if (!StringUtils.isEmpty(m2854n)) {
             this.mediaItem = MediaStorage.queryMediaItem(this.context, this.localGroupId, m2854n);
         }
-        Preferences.registerPreferenceChangeListener(PreferencesID.PLAY_MODE, this.f7079e);
+        Preferences.registerPreferenceChangeListener(PreferencesID.PLAY_MODE, this.onPreferenceChangeListener);
     }
 
     /* renamed from: g */

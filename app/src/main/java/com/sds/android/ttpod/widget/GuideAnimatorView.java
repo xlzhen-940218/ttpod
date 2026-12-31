@@ -28,16 +28,16 @@ import java.util.Iterator;
 public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpdateListener {
 
     /* renamed from: a */
-    private Bitmap f7688a;
+    private Bitmap bitmap;
 
     /* renamed from: b */
-    private Bitmap[] f7689b;
+    private Bitmap[] bitmapArray;
 
     /* renamed from: c */
-    private  ArrayList<GuideHolder> f7690c;
+    private  ArrayList<GuideHolder> guideHolderList;
 
     /* renamed from: d */
-    private long f7691d;
+    private long timeMs;
 
     public GuideAnimatorView(Context context) {
         super(context);
@@ -48,21 +48,21 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
     }
 
     public void setDrawableResourceId(int... iArr) {
-        this.f7688a = null;
+        this.bitmap = null;
         int length = iArr != null ? iArr.length : 0;
-        this.f7689b = new Bitmap[length];
+        this.bitmapArray = new Bitmap[length];
         for (int i = 0; i < length; i++) {
             BitmapDrawable bitmapDrawable = (BitmapDrawable) getResources().getDrawable(iArr[i]);
-            if (this.f7688a == null) {
-                this.f7688a = bitmapDrawable.getBitmap();
+            if (this.bitmap == null) {
+                this.bitmap = bitmapDrawable.getBitmap();
             }
-            this.f7689b[i] = bitmapDrawable.getBitmap();
+            this.bitmapArray[i] = bitmapDrawable.getBitmap();
         }
     }
 
     /* renamed from: b */
-    private GuideHolder m1738b(int i, int i2) {
-        GuideHolder guideHolder = new GuideHolder(this.f7689b);
+    private GuideHolder getGuideHolder(int i, int i2) {
+        GuideHolder guideHolder = new GuideHolder(this.bitmapArray);
         guideHolder.setPaint(new Paint(1));
         guideHolder.setX(i);
         guideHolder.setY(i2);
@@ -72,7 +72,7 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        Iterator<GuideHolder> it = this.f7690c.iterator();
+        Iterator<GuideHolder> it = this.guideHolderList.iterator();
         while (it.hasNext()) {
             GuideHolder next = it.next();
             canvas.save();
@@ -85,35 +85,35 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0) {
-            m1740a((int) motionEvent.getX(), (int) motionEvent.getY());
+            checkCondition((int) motionEvent.getX(), (int) motionEvent.getY());
         }
         return false;
     }
 
     /* renamed from: a */
-    public boolean m1740a(int i, int i2) {
-        GuideHolder m1738b = m1738b(i, i2);
-        int y = m1738b.getY();
-        int height = this.f7688a.getHeight();
+    public boolean checkCondition(int i, int i2) {
+        GuideHolder getGuideHolder = getGuideHolder(i, i2);
+        int y = getGuideHolder.getY();
+        int height = this.bitmap.getHeight();
         int height2 = getHeight() - (height >> 1);
         if (height2 - y < height) {
             return false;
         }
-        this.f7690c.add(m1738b);
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(m1738b, "width", 0, this.f7688a.getWidth());
+        this.guideHolderList.add(getGuideHolder);
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(getGuideHolder, "width", 0, this.bitmap.getWidth());
         ofInt.setDuration(300L);
         ofInt.addUpdateListener(this);
-        ObjectAnimator ofInt2 = ObjectAnimator.ofInt(m1738b, "height", 0, this.f7688a.getHeight());
+        ObjectAnimator ofInt2 = ObjectAnimator.ofInt(getGuideHolder, "height", 0, this.bitmap.getHeight());
         ofInt2.setDuration(300L);
         ofInt2.addUpdateListener(this);
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(m1738b, "alpha", 0.0f, 1.0f);
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(getGuideHolder, "alpha", 0.0f, 1.0f);
         ofFloat.setDuration(300L);
         ofFloat.addUpdateListener(this);
-        ObjectAnimator ofInt3 = ObjectAnimator.ofInt(m1738b, "y", y, height2);
+        ObjectAnimator ofInt3 = ObjectAnimator.ofInt(getGuideHolder, "y", y, height2);
         ofInt3.setDuration(500L);
         ofInt3.setInterpolator(new AccelerateInterpolator());
         ofInt3.addUpdateListener(this);
-        ObjectAnimator ofInt4 = ObjectAnimator.ofInt(m1738b, "x", m1738b.getX(), (-this.f7688a.getWidth()) / 2);
+        ObjectAnimator ofInt4 = ObjectAnimator.ofInt(getGuideHolder, "x", getGuideHolder.getX(), (-this.bitmap.getWidth()) / 2);
         ofInt4.setDuration(1500L);
         ofInt4.setInterpolator(new AnticipateInterpolator());
         ofInt4.addListener(new AnimatorListenerAdapter() { // from class: com.sds.android.ttpod.widget.GuideAnimatorView.1
@@ -124,7 +124,7 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
 
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
-                GuideAnimatorView.this.f7690c.remove(((ObjectAnimator) animator).getTarget());
+                GuideAnimatorView.this.guideHolderList.remove(((ObjectAnimator) animator).getTarget());
                 GuideAnimatorView.this.invalidate();
             }
         });
@@ -141,8 +141,8 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public void onAnimationUpdate(ValueAnimator valueAnimator) {
         long nanoTime = System.nanoTime();
-        if (nanoTime - this.f7691d > 50000000) {
-            this.f7691d = nanoTime;
+        if (nanoTime - this.timeMs > 50000000) {
+            this.timeMs = nanoTime;
             invalidate();
         }
     }
@@ -161,10 +161,10 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
         private int mWidth;
 
         /* renamed from: mX */
-        private int f7693mX;
+        private int stateValue;
 
         /* renamed from: mY */
-        private int f7694mY;
+        private int stateValue2;
 
         public void setPaint(Paint paint) {
             this.mPaint = paint;
@@ -175,19 +175,19 @@ public class GuideAnimatorView extends View implements ValueAnimator.AnimatorUpd
         }
 
         public void setX(int i) {
-            this.f7693mX = i;
+            this.stateValue = i;
         }
 
         public int getX() {
-            return this.f7693mX;
+            return this.stateValue;
         }
 
         public void setY(int i) {
-            this.f7694mY = i;
+            this.stateValue2 = i;
         }
 
         public int getY() {
-            return this.f7694mY;
+            return this.stateValue2;
         }
 
         public void setAlpha(float f) {

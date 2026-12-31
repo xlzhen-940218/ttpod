@@ -6,7 +6,7 @@ import java.lang.reflect.Method;
 /* loaded from: classes.dex */
 public class InstanceUtils {
     /* renamed from: a */
-    public static <T> T m8328a(String str) {
+    public static <T> T getT(String str) {
         try {
             Class<?> cls = Class.forName(str);
             try {

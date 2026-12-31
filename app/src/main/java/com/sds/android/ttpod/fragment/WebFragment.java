@@ -53,7 +53,7 @@ import java.net.URISyntaxException;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class WebFragment extends BaseFragment implements JsCallback, TTWebViewClient.InterfaceC2289a {
+public class WebFragment extends BaseFragment implements JsCallback, TTWebViewClient.ActionCallback28 {
     public static final String EXTRA_ENABLE_SLIDING_CLOSABLE = "enable_sliding_closable";
     public static final String EXTRA_HINT_BANNER_SHOW = "extra_hint_banner_show";
     public static final String EXTRA_IS_SHOW_PLAY_CONTROL_BAR = "extra_is_show_play_control_bar";
@@ -88,7 +88,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
         this.mProgressBar.setProgress(0);
         this.mProgressBar.setMax(100);
         this.mLoadingView = (NetworkLoadView) layoutInflater.inflate(R.layout.network_loadview, viewGroup, false);
-        this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+        this.mLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
         viewGroup2.addView(this.mLoadingView, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         this.mWebView.setWebChromeClient(new WebChromeClient() { // from class: com.sds.android.ttpod.fragment.WebFragment.1
             @Override // android.webkit.WebChromeClient
@@ -219,8 +219,8 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
             this.mFrameLayoutWebView.removeAllViews();
         }
         if (this.mTTWebViewClient != null) {
-            this.mTTWebViewClient.m1236a();
-            this.mTTWebViewClient.m1235a((TTWebViewClient.InterfaceC2289a) null);
+            this.mTTWebViewClient.setupClickListeners();
+            this.mTTWebViewClient.setActionCallback28((TTWebViewClient.ActionCallback28) null);
         }
         if (this.mWebView != null) {
             this.mWebView.stopLoading();
@@ -291,7 +291,7 @@ public class WebFragment extends BaseFragment implements JsCallback, TTWebViewCl
     @Override // com.sds.android.ttpod.widget.TTWebViewClient.InterfaceC2289a
     public void onPageFinishedEvent(WebView webView, String str) {
         if (this.mLoadingView != null) {
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
         }
     }
 

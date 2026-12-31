@@ -31,7 +31,7 @@ public class QQZoneAuthHandler extends AuthHandler {
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: a */
-    public String mo2066a() {
+    public String buildText3() {
         HashMap<String,Object> hashMap = new HashMap<>();
         hashMap.put("client_id", "100240447");
         hashMap.put("response_type", "token");
@@ -43,7 +43,7 @@ public class QQZoneAuthHandler extends AuthHandler {
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: c */
-    public void mo2059c(final AuthCallback authCallback) {
+    public void showToastMessage(final AuthCallback authCallback) {
         if (this.tencent == null) {
             Toast.makeText(this.activity, "当前系统不支持QQ授权", Toast.LENGTH_SHORT).show();
             return;
@@ -62,20 +62,20 @@ public class QQZoneAuthHandler extends AuthHandler {
                     bundle.putString("expires_in", optString2);
                     bundle.putString("openid", optString3);
                     if (StringUtils.isEmpty(optString)) {
-                        QQZoneAuthHandler.this.m2070a(authCallback, "QQZone SSO授权失败");
+                        QQZoneAuthHandler.this.handleAuthCallback(authCallback, "QQZone SSO授权失败");
                     } else {
-                        QQZoneAuthHandler.this.m2071a(authCallback, bundle);
+                        QQZoneAuthHandler.this.handleAuthCallback2(authCallback, bundle);
                     }
                 }
 
                 @Override // com.sds.android.ttpod.share.p137b.BaseIUiListener, com.tencent.tauth.IUiListener
                 public void onError(UiError uiError) {
-                    QQZoneAuthHandler.this.m2070a(authCallback, uiError.errorMessage);
+                    QQZoneAuthHandler.this.handleAuthCallback(authCallback, uiError.errorMessage);
                 }
 
                 @Override // com.sds.android.ttpod.share.p137b.BaseIUiListener, com.tencent.tauth.IUiListener
                 public void onCancel() {
-                    QQZoneAuthHandler.this.m2070a(authCallback, "cancel");
+                    QQZoneAuthHandler.this.handleAuthCallback(authCallback, "cancel");
                 }
 
                 @Override
@@ -91,6 +91,6 @@ public class QQZoneAuthHandler extends AuthHandler {
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: a */
-    public void mo2065a(int i, int i2, Intent intent) {
+    public void updateContent(int i, int i2, Intent intent) {
     }
 }

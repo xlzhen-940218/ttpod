@@ -77,7 +77,7 @@ public class ThemeActivity extends BaseActivity {
 
     public void updateAddDownloadTaskDatabase(DownloadTaskInfo downloadTaskInfo) {
         if (ActivityManager.getInstance().isActiveActivity(this) && isShowToast()) {
-            PopupsUtils.m6721a(buildDownloadToastText(downloadTaskInfo, getString(R.string.start_download), null));
+            PopupsUtils.showPopup2(buildDownloadToastText(downloadTaskInfo, getString(R.string.start_download), null));
         }
     }
 
@@ -104,7 +104,7 @@ public class ThemeActivity extends BaseActivity {
     public void updateAddDownloadTaskError(final DownloadTaskInfo downloadTaskInfo) {
         if (ActivityManager.getInstance().isActiveActivity(this)) {
             if (DownloadTaskInfo.TYPE_AUDIO == downloadTaskInfo.getType()) {
-                PopupsUtils.m6721a("已经下载本首歌曲?");
+                PopupsUtils.showPopup2("已经下载本首歌曲?");
                 return;
             }
             MessageDialog messageDialog = new MessageDialog(this, (int) R.string.download_file_already_existed, new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.activities.base.ThemeActivity.1
@@ -160,7 +160,7 @@ public class ThemeActivity extends BaseActivity {
                 break;
         }
         if (isShowToast()) {
-            PopupsUtils.m6721a(buildDownloadToastText(downloadTaskInfo, getString(R.string.download_error_occurred), getString(i)));
+            PopupsUtils.showPopup2(buildDownloadToastText(downloadTaskInfo, getString(R.string.download_error_occurred), getString(i)));
         }
     }
 
@@ -188,9 +188,9 @@ public class ThemeActivity extends BaseActivity {
             Object tag = downloadTaskInfo.getTag();
             if (tag instanceof ThirdPartyApp) {
                 ThirdPartyApp thirdPartyApp = (ThirdPartyApp) tag;
-                if (thirdPartyApp.m8320g()) {
+                if (thirdPartyApp.checkCondition()) {
                     //StatisticUtils.m4908a(thirdPartyApp.m8325b(), thirdPartyApp.m8324c(), thirdPartyApp.m8323d(), 0L, thirdPartyApp.m8319h());
-                    thirdPartyApp.m8322e();
+                    thirdPartyApp.performAction();
                     Preferences.setInstallInfo(JSONUtils.toJson(thirdPartyApp));
                 }
             }
@@ -210,9 +210,9 @@ public class ThemeActivity extends BaseActivity {
                 startVersionUpdateActivity(versionUpdateData, false);
             } else if (z) {
                 if (num.intValue() == 6) {
-                    PopupsUtils.m6760a((int) R.string.version_update_no_update);
+                    PopupsUtils.updateContent((int) R.string.version_update_no_update);
                 } else if (num.intValue() == 2) {
-                    PopupsUtils.m6760a((int) R.string.version_update_network_bad);
+                    PopupsUtils.updateContent((int) R.string.version_update_network_bad);
                 }
             }
         }
@@ -223,7 +223,7 @@ public class ThemeActivity extends BaseActivity {
             int i = R.string.unknown_error;
             switch (num.intValue()) {
                 case PLAY_ERROR_CODE_5000 /* -5000 */:
-                    PopupsUtils.m6760a((int) R.string.play_error_code_5000);
+                    PopupsUtils.updateContent((int) R.string.play_error_code_5000);
                     return;
                 case PLAY_ERROR_CODE_100 /* -100 */:
                     i = R.string.play_error_code_100;
@@ -258,7 +258,7 @@ public class ThemeActivity extends BaseActivity {
                     i = R.string.play_error_code_1;
                     break;
             }
-            PopupsUtils.m6721a(getString(R.string.play_error, new Object[]{num}) + getString(i));
+            PopupsUtils.showPopup2(getString(R.string.play_error, new Object[]{num}) + getString(i));
         }
     }
 
@@ -296,7 +296,7 @@ public class ThemeActivity extends BaseActivity {
     public boolean checkExternalStorageExisted() {
         boolean m8472a = EnvironmentUtils.StorageConfig.isExternalStorageMounted();
         if (!m8472a) {
-            PopupsUtils.m6760a((int) R.string.sdcard_not_existed);
+            PopupsUtils.updateContent((int) R.string.sdcard_not_existed);
         }
         return m8472a;
     }

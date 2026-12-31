@@ -50,7 +50,7 @@ public class EqualizerHandpickFragment extends BaseEqualizerFragment {
     private void initGridView() {
         GridView gridView = (GridView) this.mRootView.findViewById(R.id.gridview_reverb);
         if (this.mEqualizerSettings != null) {
-            this.mHandpickAdapter.m7611a(this.mEqualizerSettings.getName());
+            this.mHandpickAdapter.refreshListData(this.mEqualizerSettings.getName());
         }
         gridView.setAdapter((ListAdapter) this.mHandpickAdapter);
         gridView.setOnItemClickListener(this.mOnItemClickListener);
@@ -68,7 +68,7 @@ public class EqualizerHandpickFragment extends BaseEqualizerFragment {
 
     @Override // com.sds.android.ttpod.fragment.audioeffect.BaseEqualizerFragment
     protected void updateListView(String str) {
-        this.mHandpickAdapter.m7611a(str);
+        this.mHandpickAdapter.refreshListData(str);
     }
 
     private void initHandpickData(String str) {
@@ -90,7 +90,7 @@ public class EqualizerHandpickFragment extends BaseEqualizerFragment {
             setEqualizer(getEqualizerSettingsByName(str));
             Preferences.setEffectIsEdit(true);
         }
-        this.mHandpickAdapter.m7611a(str);
+        this.mHandpickAdapter.refreshListData(str);
         if (!this.mIsSelected) {
             this.mIsSelected = true;
             //AudioEffectStatistic.m5265g();

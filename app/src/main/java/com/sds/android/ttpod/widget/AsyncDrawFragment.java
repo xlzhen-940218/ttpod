@@ -10,21 +10,21 @@ import android.widget.FrameLayout;
 public class AsyncDrawFragment extends FrameLayout {
 
     /* renamed from: a */
-    private Handler f7478a;
+    private Handler handler;
 
     public AsyncDrawFragment(Context context) {
         super(context);
-        this.f7478a = new Handler();
+        this.handler = new Handler();
     }
 
     public AsyncDrawFragment(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7478a = new Handler();
+        this.handler = new Handler();
     }
 
     public AsyncDrawFragment(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7478a = new Handler();
+        this.handler = new Handler();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -33,7 +33,7 @@ public class AsyncDrawFragment extends FrameLayout {
             super.dispatchDraw(canvas);
         } catch (StackOverflowError e) {
             e.printStackTrace();
-            this.f7478a.post(new Runnable() { // from class: com.sds.android.ttpod.widget.AsyncDrawFragment.1
+            this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.widget.AsyncDrawFragment.1
                 @Override // java.lang.Runnable
                 public void run() {
                     AsyncDrawFragment.super.dispatchDraw(canvas);

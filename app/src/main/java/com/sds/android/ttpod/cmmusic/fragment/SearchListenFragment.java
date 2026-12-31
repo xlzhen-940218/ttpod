@@ -227,20 +227,20 @@ public class SearchListenFragment extends BaseFragment implements View.OnClickLi
                         return;
                     }
                     SearchListenFragment.this.mSearchKey = SearchListenFragment.this.mSearchName.getText().toString().replace(" ", "");
-                    CmmusicStatistic.m7310b(SearchListenFragment.this.mSearchKey);
-                    List<SondContentInfo> m7321a = MusicSerchQuery.m7321a(SearchListenFragment.this.mSearchKey, EnvironmentUtils.DeviceConfig.getDeviceId(), EnvironmentUtils.DeviceConfig.getSubscriberId());
-                    if (SearchListenFragment.this.isViewAccessAble() && m7321a != null && m7321a.size() > 0) {
-                        for (SondContentInfo sondContentInfo : m7321a) {
+                    CmmusicStatistic.updateContent7(SearchListenFragment.this.mSearchKey);
+                    List<SondContentInfo> getSondContentInfoList2 = MusicSerchQuery.getSondContentInfoList2(SearchListenFragment.this.mSearchKey, EnvironmentUtils.DeviceConfig.getDeviceId(), EnvironmentUtils.DeviceConfig.getSubscriberId());
+                    if (SearchListenFragment.this.isViewAccessAble() && getSondContentInfoList2 != null && getSondContentInfoList2.size() > 0) {
+                        for (SondContentInfo sondContentInfo : getSondContentInfoList2) {
                             HashMap hashMap = new HashMap();
-                            hashMap.put("resource_name", sondContentInfo.m7342a());
-                            hashMap.put("resource_songer", sondContentInfo.m7341b());
-                            hashMap.put("music_id", sondContentInfo.m7338e());
-                            hashMap.put("cailing_id", sondContentInfo.m7340c());
-                            hashMap.put("zhenling_id", sondContentInfo.m7339d());
-                            hashMap.put("time_out", sondContentInfo.m7337f());
+                            hashMap.put("resource_name", sondContentInfo.getTextValue());
+                            hashMap.put("resource_songer", sondContentInfo.getText2());
+                            hashMap.put("music_id", sondContentInfo.getText5());
+                            hashMap.put("cailing_id", sondContentInfo.getText3());
+                            hashMap.put("zhenling_id", sondContentInfo.getText4());
+                            hashMap.put("time_out", sondContentInfo.getText6());
                             SearchListenFragment.this.mItemInfoListTemp.add(hashMap);
                         }
-                        m7321a.clear();
+                        getSondContentInfoList2.clear();
                         Message message2 = new Message();
                         message2.what = 11;
                         SearchListenFragment.this.mHandler.sendMessage(message2);
@@ -255,16 +255,16 @@ public class SearchListenFragment extends BaseFragment implements View.OnClickLi
     /* JADX INFO: Access modifiers changed from: private */
     public void onScrollAddData(String str, Integer num) {
         try {
-            List<SondContentInfo> m7320a = MusicSerchQuery.m7320a(str, EnvironmentUtils.DeviceConfig.getDeviceId(), EnvironmentUtils.DeviceConfig.getSubscriberId(), String.valueOf(num));
-            if (isViewAccessAble() && m7320a != null && m7320a.size() > 0) {
-                for (SondContentInfo sondContentInfo : m7320a) {
+            List<SondContentInfo> getSondContentInfoList = MusicSerchQuery.getSondContentInfoList(str, EnvironmentUtils.DeviceConfig.getDeviceId(), EnvironmentUtils.DeviceConfig.getSubscriberId(), String.valueOf(num));
+            if (isViewAccessAble() && getSondContentInfoList != null && getSondContentInfoList.size() > 0) {
+                for (SondContentInfo sondContentInfo : getSondContentInfoList) {
                     HashMap<String, String> hashMap = new HashMap<>();
-                    hashMap.put("resource_name", sondContentInfo.m7342a());
-                    hashMap.put("resource_songer", sondContentInfo.m7341b());
-                    hashMap.put("music_id", sondContentInfo.m7338e());
-                    hashMap.put("cailing_id", sondContentInfo.m7340c());
-                    hashMap.put("zhenling_id", sondContentInfo.m7339d());
-                    hashMap.put("time_out", sondContentInfo.m7337f());
+                    hashMap.put("resource_name", sondContentInfo.getTextValue());
+                    hashMap.put("resource_songer", sondContentInfo.getText2());
+                    hashMap.put("music_id", sondContentInfo.getText5());
+                    hashMap.put("cailing_id", sondContentInfo.getText3());
+                    hashMap.put("zhenling_id", sondContentInfo.getText4());
+                    hashMap.put("time_out", sondContentInfo.getText6());
                     this.mItemInfoListTemp.add(hashMap);
                 }
                 Message message = new Message();

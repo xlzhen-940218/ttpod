@@ -10,26 +10,26 @@ import android.widget.LinearLayout;
 public class ExpandCollapseAnimation extends Animation {
 
     /* renamed from: a */
-    private View f8334a;
+    private View view;
 
     /* renamed from: b */
-    private int f8335b;
+    private int height;
 
     /* renamed from: c */
-    private int f8336c;
+    private int stateValue;
 
     /* renamed from: d */
-    private LinearLayout.LayoutParams f8337d;
+    private LinearLayout.LayoutParams layoutParams;
 
     public ExpandCollapseAnimation(View view, int i) {
-        this.f8334a = view;
-        this.f8335b = this.f8334a.getMeasuredHeight();
-        this.f8337d = (LinearLayout.LayoutParams) view.getLayoutParams();
-        this.f8336c = i;
-        if (this.f8336c == 0) {
-            this.f8337d.bottomMargin = -this.f8335b;
+        this.view = view;
+        this.height = this.view.getMeasuredHeight();
+        this.layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        this.stateValue = i;
+        if (this.stateValue == 0) {
+            this.layoutParams.bottomMargin = -this.height;
         } else {
-            this.f8337d.bottomMargin = 0;
+            this.layoutParams.bottomMargin = 0;
         }
         view.setVisibility(View.VISIBLE);
     }
@@ -38,19 +38,19 @@ public class ExpandCollapseAnimation extends Animation {
     protected void applyTransformation(float f, Transformation transformation) {
         super.applyTransformation(f, transformation);
         if (f < 1.0f) {
-            if (this.f8336c == 0) {
-                this.f8337d.bottomMargin = (-this.f8335b) + ((int) (this.f8335b * f));
+            if (this.stateValue == 0) {
+                this.layoutParams.bottomMargin = (-this.height) + ((int) (this.height * f));
             } else {
-                this.f8337d.bottomMargin = -((int) (this.f8335b * f));
+                this.layoutParams.bottomMargin = -((int) (this.height * f));
             }
-            this.f8334a.requestLayout();
-        } else if (this.f8336c == 0) {
-            this.f8337d.bottomMargin = 0;
-            this.f8334a.requestLayout();
+            this.view.requestLayout();
+        } else if (this.stateValue == 0) {
+            this.layoutParams.bottomMargin = 0;
+            this.view.requestLayout();
         } else {
-            this.f8337d.bottomMargin = -this.f8335b;
-            this.f8334a.setVisibility(View.GONE);
-            this.f8334a.requestLayout();
+            this.layoutParams.bottomMargin = -this.height;
+            this.view.setVisibility(View.GONE);
+            this.view.requestLayout();
         }
     }
 }

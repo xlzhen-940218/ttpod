@@ -27,9 +27,9 @@ public class ShakeToFindFriendsResultFragment extends SlidingClosableFragment {
     public static final String EXTRA_NICK_NAME = "social_nick_name";
     public static final String EXTRA_USER_ID = "social_user_id";
     public static final String EXTRA_USER_IDS = "social_user_ids";
-    private ShakeToFindFriendsFragment.InterfaceC0845a mResumeShakeCallback;
+    private ShakeToFindFriendsFragment.ActionCallback31 mResumeShakeCallback;
 
-    public void setResumeShakeFriendCallback(ShakeToFindFriendsFragment.InterfaceC0845a interfaceC0845a) {
+    public void setResumeShakeFriendCallback(ShakeToFindFriendsFragment.ActionCallback31 interfaceC0845a) {
         this.mResumeShakeCallback = interfaceC0845a;
     }
 
@@ -41,7 +41,7 @@ public class ShakeToFindFriendsResultFragment extends SlidingClosableFragment {
     }
 
     private void initView() {
-        getActionBarController().m7193a("摇到的人");
+        getActionBarController().updateContent20("摇到的人");
         getChildFragmentManager().beginTransaction().replace(R.id.shake_result, Fragment.instantiate(getActivity(), ShakeResultFragment.class.getName(), getArguments())).commitAllowingStateLoss();
     }
 
@@ -53,7 +53,7 @@ public class ShakeToFindFriendsResultFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment
     public void onSlidingClosed() {
-        this.mResumeShakeCallback.mo7845a();
+        this.mResumeShakeCallback.performAction75();
         super.onSlidingClosed();
     }
 
@@ -100,7 +100,7 @@ public class ShakeToFindFriendsResultFragment extends SlidingClosableFragment {
 
         @Override // com.sds.android.ttpod.fragment.musiccircle.UserListFragment
         protected UserListAdapter<AroundTTPodUser> onCreateAdapter(List<AroundTTPodUser> list) {
-            return new C0846a(getActivity(), list);
+            return new ListItemAdapter9(getActivity(), list);
         }
 
         @Override // com.sds.android.ttpod.fragment.musiccircle.UserListFragment
@@ -117,13 +117,13 @@ public class ShakeToFindFriendsResultFragment extends SlidingClosableFragment {
 
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.shake.ShakeToFindFriendsResultFragment$a */
     /* loaded from: classes.dex */
-    static class C0846a extends UserListAdapter<AroundTTPodUser> {
-        public C0846a(Context context, List<AroundTTPodUser> list) {
+    static class ListItemAdapter9 extends UserListAdapter<AroundTTPodUser> {
+        public ListItemAdapter9(Context context, List<AroundTTPodUser> list) {
             super(context, list);
         }
 
         /* renamed from: a */
-        private String m7844a(int i) {
+        private String buildText8(int i) {
             if (i < 0) {
                 return "天涯海角";
             }
@@ -175,11 +175,11 @@ public class ShakeToFindFriendsResultFragment extends SlidingClosableFragment {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.p073e.UserListAdapter
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5434a(UserInfoViewHolder userInfoViewHolder, AroundTTPodUser aroundTTPodUser) {
-            super.mo5434a(userInfoViewHolder,  aroundTTPodUser);
-            TextView m7433d = userInfoViewHolder.m7433d();
-            m7433d.setCompoundDrawablesWithIntrinsicBounds(R.drawable.img_musiccircle_location_point, 0, 0, 0);
-            m7433d.setText(m7844a(aroundTTPodUser.getDistance()));
+        public void executeIsFollowed(UserInfoViewHolder userInfoViewHolder, AroundTTPodUser aroundTTPodUser) {
+            super.executeIsFollowed(userInfoViewHolder,  aroundTTPodUser);
+            TextView getUserExtraInfo2 = userInfoViewHolder.getUserExtraInfo2();
+            getUserExtraInfo2.setCompoundDrawablesWithIntrinsicBounds(R.drawable.img_musiccircle_location_point, 0, 0, 0);
+            getUserExtraInfo2.setText(buildText8(aroundTTPodUser.getDistance()));
         }
     }
 }

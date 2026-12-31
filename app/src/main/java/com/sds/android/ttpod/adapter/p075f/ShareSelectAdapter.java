@@ -17,32 +17,32 @@ import java.util.List;
 public class ShareSelectAdapter extends BaseAdapter {
 
     /* renamed from: a */
-    private List<C1000a> f3392a = new ArrayList();
+    private List<ItemHolder> c1000aList = new ArrayList();
 
     /* renamed from: b */
-    private Context f3393b;
+    private Context context;
 
     public ShareSelectAdapter(Context context) {
-        this.f3393b = context == null ? BaseApplication.getApplication() : context;
+        this.context = context == null ? BaseApplication.getApplication() : context;
     }
 
     /* renamed from: a */
-    public void m7414a(List<C1000a> list) {
-        this.f3392a = list;
+    public void setC1000aList(List<ItemHolder> list) {
+        this.c1000aList = list;
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        if (this.f3392a == null) {
+        if (this.c1000aList == null) {
             return 0;
         }
-        return this.f3392a.size();
+        return this.c1000aList.size();
     }
 
     @Override // android.widget.Adapter
     /* renamed from: a */
-    public C1000a getItem(int i) {
-        return this.f3392a.get(i);
+    public ItemHolder getItem(int i) {
+        return this.c1000aList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -52,37 +52,37 @@ public class ShareSelectAdapter extends BaseAdapter {
 
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
-        View inflate = view == null ? LayoutInflater.from(this.f3393b).inflate(R.layout.share_select_item, viewGroup, false) : view;
+        View inflate = view == null ? LayoutInflater.from(this.context).inflate(R.layout.share_select_item, viewGroup, false) : view;
         TextView textView = (TextView) inflate;
-        C1000a item = getItem(i);
-        textView.setText(item.f3394a);
-        textView.setCompoundDrawablesWithIntrinsicBounds(0, item.f3395b, 0, 0);
+        ItemHolder item = getItem(i);
+        textView.setText(item.stateValue);
+        textView.setCompoundDrawablesWithIntrinsicBounds(0, item.stateValue2, 0, 0);
         return inflate;
     }
 
     /* compiled from: ShareSelectAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.f.b$a */
     /* loaded from: classes.dex */
-    public static class C1000a {
+    public static class ItemHolder {
 
         /* renamed from: a */
-        private int f3394a;
+        private int stateValue;
 
         /* renamed from: b */
-        private int f3395b;
+        private int stateValue2;
 
         /* renamed from: c */
-        private ShareType f3396c;
+        private ShareType shareType;
 
-        public C1000a(int i, int i2, ShareType shareType) {
-            this.f3394a = i;
-            this.f3395b = i2;
-            this.f3396c = shareType;
+        public ItemHolder(int i, int i2, ShareType shareType) {
+            this.stateValue = i;
+            this.stateValue2 = i2;
+            this.shareType = shareType;
         }
 
         /* renamed from: a */
-        public ShareType m7413a() {
-            return this.f3396c;
+        public ShareType getShareType() {
+            return this.shareType;
         }
     }
 }

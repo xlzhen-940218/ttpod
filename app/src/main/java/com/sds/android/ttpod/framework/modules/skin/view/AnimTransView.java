@@ -24,7 +24,7 @@ import java.lang.ref.WeakReference;
 public class AnimTransView extends android.widget.ImageView {
 
     /* renamed from: a */
-    private final Rect f6697a;
+    private final Rect rect;
 
     /* renamed from: b */
     private Drawable fadeOutDrawable;
@@ -79,7 +79,7 @@ public class AnimTransView extends android.widget.ImageView {
 
     public AnimTransView(Context context) {
         super(context);
-        this.f6697a = new Rect();
+        this.rect = new Rect();
         this.fadeOutDrawable = null;
         this.defaultDrawable = null;
         this.divideHieght = 5;
@@ -92,7 +92,7 @@ public class AnimTransView extends android.widget.ImageView {
 
     public AnimTransView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f6697a = new Rect();
+        this.rect = new Rect();
         this.fadeOutDrawable = null;
         this.defaultDrawable = null;
         this.divideHieght = 5;
@@ -105,7 +105,7 @@ public class AnimTransView extends android.widget.ImageView {
 
     public AnimTransView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f6697a = new Rect();
+        this.rect = new Rect();
         this.fadeOutDrawable = null;
         this.defaultDrawable = null;
         this.divideHieght = 5;

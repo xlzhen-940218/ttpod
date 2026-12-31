@@ -43,15 +43,15 @@ import java.util.Map;
 import java.util.Queue;
 
 /* loaded from: classes.dex */
-public class MyBackgroundFragment extends BackgroundBaseFragment implements EditModeToggle, IThemeEditable, IThemeEditable.InterfaceC1333a {
+public class MyBackgroundFragment extends BackgroundBaseFragment implements EditModeToggle, IThemeEditable, IThemeEditable.ActionCallback2 {
     private static final String KEY_REQUEST_CODE = "request_code";
     public static final String LOCAL_BACKGROUND_IMAGE_PATH_FORMAT = TTPodConfig.getBkgsPath() + File.separator + "users-%d.jpg";
     private static final int REQUEST_IMAGE_BACKGROUND = 1;
     private Activity mActivity;
     private int mCachedRequestCode;
-    private IThemeEditable.InterfaceC1333a mEditRequestListener;
+    private IThemeEditable.ActionCallback2 mEditRequestListener;
     private View mHeaderView;
-    private IThemeEditable.InterfaceC1333a mParentEditRequestListener;
+    private IThemeEditable.ActionCallback2 mParentEditRequestListener;
     private EditModeToggle mParentEditToggle;
     private PickImageHelper mPickImageHelper;
     private String mUserBackgroundName;
@@ -72,8 +72,8 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     };
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment
-    protected BackgroundBaseFragment.C1752a initAdapter() {
-        return new C1740a(getActivity().getLayoutInflater(), Preferences.getBackgroundPath());
+    protected BackgroundBaseFragment.ListItemAdapter32 initAdapter() {
+        return new ItemViewHolder6(getActivity().getLayoutInflater(), Preferences.getBackgroundPath());
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -88,7 +88,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
         FragmentActivity activity = getActivity();
         if (activity instanceof BackgroundManagementActivity) {
             this.mParentEditToggle = (EditModeToggle) activity;
-            this.mParentEditRequestListener = (IThemeEditable.InterfaceC1333a) activity;
+            this.mParentEditRequestListener = (IThemeEditable.ActionCallback2) activity;
             ThemeUtils.hideActionBar(view);
         }
     }
@@ -109,7 +109,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (!MyBackgroundFragment.this.isInEditMode()) {
-                    MyBackgroundFragment.this.getPickImageHelper().m7711a(MyBackgroundFragment.this, MyBackgroundFragment.this.getString(R.string.add_background), 1, DisplayUtils.getWidth(), DisplayUtils.getHeight());
+                    MyBackgroundFragment.this.getPickImageHelper().checkCondition4(MyBackgroundFragment.this, MyBackgroundFragment.this.getString(R.string.add_background), 1, DisplayUtils.getWidth(), DisplayUtils.getHeight());
                     //ThemeStatistic.m4881k();
                     return;
                 }
@@ -120,7 +120,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (!MyBackgroundFragment.this.isInEditMode()) {
-                    MyBackgroundFragment.this.getPickImageHelper().m7708b(MyBackgroundFragment.this, MyBackgroundFragment.this.getString(R.string.add_background), 1, DisplayUtils.getWidth(), DisplayUtils.getHeight());
+                    MyBackgroundFragment.this.getPickImageHelper().checkCondition2(MyBackgroundFragment.this, MyBackgroundFragment.this.getString(R.string.add_background), 1, DisplayUtils.getWidth(), DisplayUtils.getHeight());
                     //ThemeStatistic.m4880l();
                     return;
                 }
@@ -136,7 +136,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment
     public void updateBackground(Drawable drawable) {
         if (getActivity() instanceof BackgroundManagementActivity) {
-            this.mBackgroundAdapter.m5359d();
+            this.mBackgroundAdapter.loadPreferenceValue2();
             notifyDataSetChanged();
             return;
         }
@@ -161,7 +161,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void setUserVisibleHint(boolean z) {
         super.setUserVisibleHint(z);
-        if (z && this.mBackgroundAdapter != null && this.mBackgroundAdapter.getCount() > 0 && this.mBackgroundAdapter.m5359d()) {
+        if (z && this.mBackgroundAdapter != null && this.mBackgroundAdapter.getCount() > 0 && this.mBackgroundAdapter.loadPreferenceValue2()) {
             this.mBackgroundAdapter.notifyDataSetChanged();
         }
         if (!z && isInEditMode()) {
@@ -174,7 +174,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
         super.onSaveInstanceState(bundle);
         if (bundle != null) {
             bundle.putInt(KEY_REQUEST_CODE, this.mCachedRequestCode);
-            getPickImageHelper().m7715a(bundle);
+            getPickImageHelper().handleBundle2(bundle);
         }
     }
 
@@ -204,7 +204,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     public void onRestoreInstanceState(Bundle bundle) {
         if (bundle != null) {
             this.mCachedRequestCode = bundle.getInt(KEY_REQUEST_CODE, this.mCachedRequestCode);
-            getPickImageHelper().m7709b(bundle);
+            getPickImageHelper().handleBundle(bundle);
         }
     }
 
@@ -222,24 +222,24 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     public void updateBackgroundList(ArrayList<BackgroundItem> arrayList) {
         if (this.mBackgroundAdapter == null || arrayList == null) {
             if (this.mStateView != null) {
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
                 return;
             }
             return;
         }
-        this.mBackgroundAdapter.m5365b().clear();
-        this.mBackgroundAdapter.m5357e(new BackgroundItem(null, BackgroundItem.ResourceTypeEnum.FOLLOW_SKIN));
-        this.mBackgroundAdapter.m5366a(arrayList);
+        this.mBackgroundAdapter.getBackgroundItemList().clear();
+        this.mBackgroundAdapter.handleBackgroundItem(new BackgroundItem(null, BackgroundItem.ResourceTypeEnum.FOLLOW_SKIN));
+        this.mBackgroundAdapter.refreshListData20(arrayList);
         if (isInEditMode()) {
             tryNotifySelectedCountChanged();
         }
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
     }
 
     public void loadSkinFinished(SkinCache skinCache) {
         super.onThemeChanged();
         if (this.mBackgroundAdapter != null) {
-            this.mBackgroundAdapter.m5365b().get(0).setBlurBitmap((Bitmap) null);
+            this.mBackgroundAdapter.getBackgroundItemList().get(0).setBlurBitmap((Bitmap) null);
             this.mBackgroundAdapter.notifyDataSetChanged();
         }
     }
@@ -271,22 +271,22 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     }
 
     private void removeReadOnlyItem() {
-        ArrayList<BackgroundItem> m5365b = this.mBackgroundAdapter.m5365b();
-        this.mReadOnlyItems.offer(m5365b.remove(0));
-        BackgroundItem m5378a = this.mBackgroundAdapter.m5378a();
-        if (!this.mReadOnlyItems.contains(m5378a)) {
-            m5365b.remove(m5378a);
-            this.mReadOnlyItems.offer(m5378a);
+        ArrayList<BackgroundItem> getBackgroundItemList = this.mBackgroundAdapter.getBackgroundItemList();
+        this.mReadOnlyItems.offer(getBackgroundItemList.remove(0));
+        BackgroundItem getBackgroundItem2 = this.mBackgroundAdapter.getBackgroundItem2();
+        if (!this.mReadOnlyItems.contains(getBackgroundItem2)) {
+            getBackgroundItemList.remove(getBackgroundItem2);
+            this.mReadOnlyItems.offer(getBackgroundItem2);
         }
     }
 
     private void restoreReadOnlyItem() {
-        ArrayList<BackgroundItem> m5365b = this.mBackgroundAdapter.m5365b();
+        ArrayList<BackgroundItem> getBackgroundItemList = this.mBackgroundAdapter.getBackgroundItemList();
         int i = 0;
         while (true) {
             BackgroundItem poll = this.mReadOnlyItems.poll();
             if (poll != null) {
-                m5365b.add(i, poll);
+                getBackgroundItemList.add(i, poll);
                 i++;
             } else {
                 return;
@@ -299,10 +299,10 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
         if (this.mBackgroundAdapter == null) {
             return false;
         }
-        Iterator<BackgroundItem> it = this.mBackgroundAdapter.m5365b().iterator();
+        Iterator<BackgroundItem> it = this.mBackgroundAdapter.getBackgroundItemList().iterator();
         while (it.hasNext()) {
             BackgroundItem next = it.next();
-            if (!this.mBackgroundAdapter.m5371a(next) && isLocalBackground(next.getResourceTypeEnum())) {
+            if (!this.mBackgroundAdapter.checkCondition28(next) && isLocalBackground(next.getResourceTypeEnum())) {
                 return true;
             }
         }
@@ -324,14 +324,14 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     private void setAddedBackground(String str) {
         this.mUserBackgroundName = "file://" + str;
         BackgroundItem backgroundItem = new BackgroundItem(this.mUserBackgroundName);
-        this.mBackgroundAdapter.m5357e(backgroundItem);
-        this.mBackgroundAdapter.m5364b(backgroundItem);
+        this.mBackgroundAdapter.handleBackgroundItem(backgroundItem);
+        this.mBackgroundAdapter.refreshListData19(backgroundItem);
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.SET_BACKGROUND, this.mUserBackgroundName));
     }
 
     private void cropPhoto(int i, Intent intent) {
         if (i == 1) {
-            getPickImageHelper().m7713a(this, intent == null ? null : intent.getData(), this.mUserBackgroundName);
+            getPickImageHelper().handleFragment(this, intent == null ? null : intent.getData(), this.mUserBackgroundName);
         }
     }
 
@@ -345,7 +345,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
 
     /* JADX INFO: Access modifiers changed from: private */
     public void promptInEditMode() {
-        PopupsUtils.m6760a((int) R.string.in_edit_mode);
+        PopupsUtils.updateContent((int) R.string.in_edit_mode);
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment, com.sds.android.ttpod.framework.base.BaseFragment
@@ -357,12 +357,12 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     public void updateBkgDownloadingState(DownloadTaskInfo downloadTaskInfo) {
         if (DownloadTaskInfo.TYPE_BACKGROUND.equals(downloadTaskInfo.getType()) && downloadTaskInfo.getState().intValue() == 4) {
             BackgroundItem backgroundItem = (BackgroundItem) downloadTaskInfo.getTag();
-            if (!this.mBackgroundAdapter.m5365b().contains(backgroundItem)) {
+            if (!this.mBackgroundAdapter.getBackgroundItemList().contains(backgroundItem)) {
                 if (this.mInEditMode) {
                     this.mReadOnlyItems.offer(backgroundItem);
                     return;
                 }
-                this.mBackgroundAdapter.m5357e(backgroundItem);
+                this.mBackgroundAdapter.handleBackgroundItem(backgroundItem);
                 this.mBackgroundAdapter.notifyDataSetChanged();
             }
         }
@@ -370,9 +370,9 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
 
     @Override // com.sds.android.ttpod.component.soundsearch.IThemeEditable
     public void selectAll() {
-        ArrayList<BackgroundItem> m5365b = this.mBackgroundAdapter.m5365b();
+        ArrayList<BackgroundItem> getBackgroundItemList = this.mBackgroundAdapter.getBackgroundItemList();
         this.mSelectItemHashMap.clear();
-        Iterator<BackgroundItem> it = m5365b.iterator();
+        Iterator<BackgroundItem> it = getBackgroundItemList.iterator();
         while (it.hasNext()) {
             BackgroundItem next = it.next();
             if (isLocalUnSelectedBackgroundItem(next)) {
@@ -389,7 +389,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     }
 
     public void startEdit() {
-        PopupsUtils.m6743a(getActivity(), getView(), this.mEditRequestListener);
+        PopupsUtils.bindViews2(getActivity(), getView(), this.mEditRequestListener);
         ((ViewGroup.MarginLayoutParams) this.mBackgroundListView.getLayoutParams()).bottomMargin = getResources().getDimensionPixelSize(R.dimen.playcontrol_bar_height);
         this.mBackgroundListView.removeHeaderView(this.mHeaderView);
         notifyDataSetChanged();
@@ -397,7 +397,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
 
     public void stopEdit() {
         if (isViewAccessAble()) {
-            PopupsUtils.m6706c();
+            PopupsUtils.dismissPopup();
             ((ViewGroup.MarginLayoutParams) this.mBackgroundListView.getLayoutParams()).bottomMargin = 0;
             this.mSelectItemHashMap.clear();
             this.mBackgroundListView.setAdapter((ListAdapter) null);
@@ -422,7 +422,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
 
     private int getLocalItemCount() {
         int i = 0;
-        Iterator<BackgroundItem> it = this.mBackgroundAdapter.m5365b().iterator();
+        Iterator<BackgroundItem> it = this.mBackgroundAdapter.getBackgroundItemList().iterator();
         while (true) {
             int i2 = i;
             if (it.hasNext()) {
@@ -491,29 +491,29 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
     /* JADX INFO: Access modifiers changed from: private */
     public void deleteItem(BackgroundItem backgroundItem) {
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_BACKGROUND, backgroundItem.toString()));
-        this.mBackgroundAdapter.m5358d(backgroundItem);
+        this.mBackgroundAdapter.refreshListData18(backgroundItem);
         performBkgDeleted(backgroundItem);
     }
 
     /* renamed from: com.sds.android.ttpod.fragment.skinmanager.MyBackgroundFragment$a */
     /* loaded from: classes.dex */
-    class C1740a extends BackgroundBaseFragment.C1752a {
-        public C1740a(LayoutInflater layoutInflater, String str) {
+    class ItemViewHolder6 extends BackgroundBaseFragment.ListItemAdapter32 {
+        public ItemViewHolder6(LayoutInflater layoutInflater, String str) {
             super(layoutInflater, str);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment.C1752a
         /* renamed from: a */
-        public void mo5368a(BackgroundItem backgroundItem, ThemeViewHolder themeViewHolder, boolean z) {
-            super.mo5368a(backgroundItem, themeViewHolder, z);
-            View m5383h = themeViewHolder.m5383h();
-            m5383h.setOnLongClickListener(MyBackgroundFragment.this.mOnBackgroundLongClickListener);
-            m5383h.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.MyBackgroundFragment.a.1
+        public void refreshListData35(BackgroundItem backgroundItem, ThemeViewHolder themeViewHolder, boolean z) {
+            super.refreshListData35(backgroundItem, themeViewHolder, z);
+            View getViewValue = themeViewHolder.getViewValue();
+            getViewValue.setOnLongClickListener(MyBackgroundFragment.this.mOnBackgroundLongClickListener);
+            getViewValue.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.MyBackgroundFragment.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
                     BackgroundItem backgroundItem2 = (BackgroundItem) view.getTag();
-                    if (backgroundItem2 != null && !backgroundItem2.toString().equals(MyBackgroundFragment.this.mBackgroundAdapter.m5362c())) {
+                    if (backgroundItem2 != null && !backgroundItem2.toString().equals(MyBackgroundFragment.this.mBackgroundAdapter.getText16())) {
                         if (MyBackgroundFragment.this.mInEditMode) {
                             if (!MyBackgroundFragment.this.isLocalUnSelectedBackgroundItem(backgroundItem2)) {
                                 MyBackgroundFragment.this.promptInEditMode();
@@ -525,7 +525,7 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
                             } else {
                                 MyBackgroundFragment.this.mSelectItemHashMap.put(Integer.valueOf(hashCode), backgroundItem2);
                             }
-                            C1740a.this.notifyDataSetChanged();
+                            ItemViewHolder6.this.notifyDataSetChanged();
                             MyBackgroundFragment.this.tryNotifySelectedCountChanged();
                             return;
                         }
@@ -537,17 +537,17 @@ public class MyBackgroundFragment extends BackgroundBaseFragment implements Edit
 
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment.C1752a
         /* renamed from: a */
-        protected void mo5370a(BackgroundItem backgroundItem, ImageView imageView) {
+        protected void handleBackgroundItem4(BackgroundItem backgroundItem, ImageView imageView) {
             int i = 0;
             if (imageView != null && backgroundItem != null) {
-                if (!m5362c().equals(backgroundItem.toString())) {
+                if (!getText16().equals(backgroundItem.toString())) {
                     if (!MyBackgroundFragment.this.mInEditMode) {
                         i = 4;
                     } else if (MyBackgroundFragment.this.mSelectItemHashMap.get(Integer.valueOf(backgroundItem.hashCode())) == null) {
                         i = 4;
                     }
                 } else {
-                    m5361c(backgroundItem);
+                    setBackgroundItem(backgroundItem);
                 }
                 imageView.setVisibility(i);
             }

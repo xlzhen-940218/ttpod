@@ -19,21 +19,21 @@ import java.io.IOException;
 public final class WifiTransmission implements HttpServer.OnTransmissionCompleteListener {
 
     /* renamed from: a */
-    private static WifiTransmission f6022a;
+    private static WifiTransmission wifiTransmission;
 
     /* renamed from: b */
-    private HttpServer f6023b;
+    private HttpServer httpServer;
 
     /* renamed from: b */
     public void start() {
-        if (this.f6023b == null) {
+        if (this.httpServer == null) {
             String m8376a = NetUtils.getIp(BaseApplication.getApplication());
             if (m8376a != null) {
                 String extractWebAssets = extractWebAssets();
                 if (extractWebAssets != null) {
                     try {
-                        this.f6023b = new HttpServer(m8376a, 8888, extractWebAssets, TTPodConfig.getMyMusicsPath(), this);
-                        this.f6023b.startServer();
+                        this.httpServer = new HttpServer(m8376a, 8888, extractWebAssets, TTPodConfig.getMyMusicsPath(), this);
+                        this.httpServer.startServer();
                         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_WIFI_TRANSMISSION_STATE, new CommonResult(ErrCode.ErrNone, "ok", "http://" + m8376a + ":8888")), ModuleID.MEDIA_SCAN);
                         return;
                     } catch (IOException e) {
@@ -50,11 +50,11 @@ public final class WifiTransmission implements HttpServer.OnTransmissionComplete
 
     /* renamed from: c */
     public void stop() {
-        if (this.f6023b != null) {
-            this.f6023b.stopServer();
-            this.f6023b = null;
+        if (this.httpServer != null) {
+            this.httpServer.stopServer();
+            this.httpServer = null;
         }
-        f6022a = null;
+        wifiTransmission = null;
     }
 
     /* renamed from: d */

@@ -15,27 +15,27 @@ import java.util.HashMap;
 public class SPlayerView extends SBaseView<MultiScreenLayout, SPanel> {
 
     /* renamed from: j */
-    private boolean f6470j;
+    private boolean isEnabled;
 
     /* renamed from: k */
-    private boolean f6471k;
+    private boolean isEnabled2;
 
     /* renamed from: l */
-    private boolean f6472l;
+    private boolean isEnabled3;
 
     /* renamed from: m */
-    private int f6473m;
+    private int stateValue7;
 
     public SPlayerView(KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap, int i) {
         super(kXmlParser, hashMap, i);
-        this.f6470j = true;
-        this.f6471k = false;
-        this.f6472l = false;
-        this.f6473m = 0;
-        this.f6470j = ValueParser.stringToBoolean(kXmlParser.getAttributeValue(null, "EnableBounce"), this.f6470j);
-        this.f6471k = ValueParser.stringToBoolean(kXmlParser.getAttributeValue(null, "EnableArtistBackground"), this.f6471k);
-        this.f6472l = ValueParser.stringToBoolean(kXmlParser.getAttributeValue(null, "EnableBackgroundOffset"), this.f6472l);
-        this.f6473m = ValueParser.parseInt(kXmlParser.getAttributeValue(null, "ArtistBackgroundRadius"), this.f6473m);
+        this.isEnabled = true;
+        this.isEnabled2 = false;
+        this.isEnabled3 = false;
+        this.stateValue7 = 0;
+        this.isEnabled = ValueParser.stringToBoolean(kXmlParser.getAttributeValue(null, "EnableBounce"), this.isEnabled);
+        this.isEnabled2 = ValueParser.stringToBoolean(kXmlParser.getAttributeValue(null, "EnableArtistBackground"), this.isEnabled2);
+        this.isEnabled3 = ValueParser.stringToBoolean(kXmlParser.getAttributeValue(null, "EnableBackgroundOffset"), this.isEnabled3);
+        this.stateValue7 = ValueParser.parseInt(kXmlParser.getAttributeValue(null, "ArtistBackgroundRadius"), this.stateValue7);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SComponent
@@ -49,10 +49,10 @@ public class SPlayerView extends SBaseView<MultiScreenLayout, SPanel> {
     /* renamed from: a */
     public void setBackground(Context context, MultiScreenLayout multiScreenLayout, SkinCache skinCache) {
         multiScreenLayout.setTag(this.id);
-        multiScreenLayout.setEnableBackgroundOffset(this.f6472l);
-        multiScreenLayout.setEnableBoundaryBounce(this.f6470j);
-        multiScreenLayout.setEnableSecondBackground(this.f6471k);
-        multiScreenLayout.setSecondBackgroundBlurRadius(this.f6473m);
+        multiScreenLayout.setEnableBackgroundOffset(this.isEnabled3);
+        multiScreenLayout.setEnableBoundaryBounce(this.isEnabled);
+        multiScreenLayout.setEnableSecondBackground(this.isEnabled2);
+        multiScreenLayout.setSecondBackgroundBlurRadius(this.stateValue7);
         Drawable d = getDrawable(context, skinCache);
         multiScreenLayout.setBackground(d);
         if (d != null) {

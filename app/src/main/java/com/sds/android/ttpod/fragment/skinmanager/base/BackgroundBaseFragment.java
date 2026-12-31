@@ -56,7 +56,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     private static BackgroundItem sLastRequestItem = null;
     protected static ArrayList sBkgDownloadListenerList = new ArrayList();
     protected static ArrayList<BkgEditListener> sBkgEditListenerList = new ArrayList<>();
-    protected C1752a mBackgroundAdapter = null;
+    protected ListItemAdapter32 mBackgroundAdapter = null;
     protected boolean mInEditMode = false;
     protected boolean mIsLoading = false;
     private Handler mRefreshHandler = new Handler() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment.1
@@ -80,7 +80,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             BackgroundItem backgroundItem = (BackgroundItem) view.getTag();
-            if (backgroundItem != null && !backgroundItem.toString().equals(BackgroundBaseFragment.this.mBackgroundAdapter.f5533a)) {
+            if (backgroundItem != null && !backgroundItem.toString().equals(BackgroundBaseFragment.this.mBackgroundAdapter.text16)) {
                 BackgroundBaseFragment.this.checkNormalStateItem(backgroundItem);
             }
         }
@@ -100,8 +100,8 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         }
     }
 
-    protected C1752a initAdapter() {
-        return new C1752a(getActivity().getLayoutInflater(), Preferences.getBackgroundPath());
+    protected ListItemAdapter32 initAdapter() {
+        return new ListItemAdapter32(getActivity().getLayoutInflater(), Preferences.getBackgroundPath());
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
@@ -124,7 +124,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7189b(R.string.change_background);
+        getActionBarController().updateContent18(R.string.change_background);
         this.mStateView = (StateView) view.findViewById(R.id.background_loadingview);
         this.mBackgroundListView = (ListView) view.findViewById(R.id.background_list);
         this.mBackgroundListView.setOnScrollListener(new ListViewUtils.ScrollStateListener());
@@ -148,7 +148,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
 
     private void showLoadingView() {
         if (this.mBackgroundAdapter.getCount() == 0) {
-            this.mStateView.setState(StateView.EnumC2248b.LOADING);
+            this.mStateView.setState(StateView.ResultStatus.LOADING);
         }
     }
 
@@ -169,7 +169,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
 
     public void updateBkgDownloadingState(DownloadTaskInfo downloadTaskInfo) {
         if (DownloadTaskInfo.TYPE_BACKGROUND.equals(downloadTaskInfo.getType())) {
-            this.mBackgroundAdapter.m5367a(downloadTaskInfo);
+            this.mBackgroundAdapter.showActionPopup13(downloadTaskInfo);
         }
     }
 
@@ -183,7 +183,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
     public void setSelectedBackground(BackgroundItem backgroundItem) {
         String m3331b = backgroundItem.getImageName();
         if (backgroundItem.getResourceTypeEnum() == BackgroundItem.ResourceTypeEnum.FOLLOW_SKIN || m3331b != null) {
-            this.mBackgroundAdapter.m5364b(backgroundItem);
+            this.mBackgroundAdapter.refreshListData19(backgroundItem);
             saveBackgroundSettingToSystem(backgroundItem);
             //ThemeStatistic.m4883i();
             refreshEditButton();
@@ -217,14 +217,14 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         OnlineSkinItem m3330c = backgroundItem.getOnlineSkinItem();
         if (m3330c != null) {
             if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                PopupsUtils.m6760a((int) R.string.shake_error_hint);
+                PopupsUtils.updateContent((int) R.string.shake_error_hint);
             } else if (FileUtils.isFile(backgroundItem.getImagePath())) {
-                PopupsUtils.m6760a((int) R.string.skin_file_already_existed);
+                PopupsUtils.updateContent((int) R.string.skin_file_already_existed);
             } else {
                 DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(m3330c.getSkinUrl(), backgroundItem.getImagePath(), 0L, backgroundItem.getImageName(), DownloadTaskInfo.TYPE_BACKGROUND, false, getStatisticOrigin());
                 List<DownloadTaskInfo> backgroundTaskList = getBackgroundTaskList();
                 if (backgroundTaskList != null && backgroundTaskList.contains(createDownloadTaskInfo)) {
-                    PopupsUtils.m6760a((int) R.string.downloading_already);
+                    PopupsUtils.updateContent((int) R.string.downloading_already);
                     return;
                 }
                 createDownloadTaskInfo.setTag(backgroundItem);
@@ -283,7 +283,7 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public boolean isLocalUnSelectedBackgroundItem(BackgroundItem backgroundItem) {
-        return (backgroundItem == null || backgroundItem.getResourceTypeEnum() != BackgroundItem.ResourceTypeEnum.ADD_BY_USER || this.mBackgroundAdapter.m5371a(backgroundItem)) ? false : true;
+        return (backgroundItem == null || backgroundItem.getResourceTypeEnum() != BackgroundItem.ResourceTypeEnum.ADD_BY_USER || this.mBackgroundAdapter.checkCondition28(backgroundItem)) ? false : true;
     }
 
     private boolean isShowOfflineModeView() {
@@ -305,45 +305,45 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.skinmanager.base.BackgroundBaseFragment$a */
     /* loaded from: classes.dex */
-    public class C1752a extends BaseAdapter {
+    public class ListItemAdapter32 extends BaseAdapter {
 
         /* renamed from: a */
-        private String f5533a;
+        private String text16;
 
         /* renamed from: b */
-        protected ArrayList<BackgroundItem> f5534b = new ArrayList<>();
+        protected ArrayList<BackgroundItem> backgroundItemList = new ArrayList<>();
 
         /* renamed from: c */
-        protected LayoutInflater f5535c;
+        protected LayoutInflater layoutInflater4;
 
         /* renamed from: e */
-        private BackgroundItem f5537e;
+        private BackgroundItem backgroundItem;
 
-        public C1752a(LayoutInflater layoutInflater, String str) {
-            this.f5535c = null;
-            this.f5535c = layoutInflater;
-            this.f5533a = str;
+        public ListItemAdapter32(LayoutInflater layoutInflater, String str) {
+            this.layoutInflater4 = null;
+            this.layoutInflater4 = layoutInflater;
+            this.text16 = str;
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            return (int) Math.ceil((this.f5534b == null ? 0 : this.f5534b.size()) / 3.0d);
+            return (int) Math.ceil((this.backgroundItemList == null ? 0 : this.backgroundItemList.size()) / 3.0d);
         }
 
         @Override // android.widget.Adapter
         /* renamed from: a */
         public BackgroundItem getItem(int i) {
-            if (this.f5534b == null || i >= this.f5534b.size()) {
+            if (this.backgroundItemList == null || i >= this.backgroundItemList.size()) {
                 return null;
             }
-            return this.f5534b.get(i);
+            return this.backgroundItemList.get(i);
         }
 
         /* renamed from: a */
-        protected BackgroundItem m5376a(int i, int i2) {
+        protected BackgroundItem getBackgroundItem(int i, int i2) {
             int i3 = (i * 3) + i2;
-            if (i3 < this.f5534b.size()) {
-                return this.f5534b.get(i3);
+            if (i3 < this.backgroundItemList.size()) {
+                return this.backgroundItemList.get(i3);
             }
             return null;
         }
@@ -355,63 +355,63 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
 
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
-            return m5375a(m5374a(view, viewGroup), i);
+            return getViewValue12(getViewValue11(view, viewGroup), i);
         }
 
         /* renamed from: a */
-        protected View m5374a(View view, ViewGroup viewGroup) {
+        protected View getViewValue11(View view, ViewGroup viewGroup) {
             if (view == null) {
-                return m5373a(viewGroup);
+                return inflateBackgroundListItem(viewGroup);
             }
             return view;
         }
 
         /* renamed from: a */
-        private View m5373a(ViewGroup viewGroup) {
-            View inflate = this.f5535c.inflate(R.layout.background_list_item, viewGroup, false);
+        private View inflateBackgroundListItem(ViewGroup viewGroup) {
+            View inflate = this.layoutInflater4.inflate(R.layout.background_list_item, viewGroup, false);
             ThemeViewHolder themeViewHolder = new ThemeViewHolder(inflate.findViewById(R.id.background_item1));
             ThemeViewHolder themeViewHolder2 = new ThemeViewHolder(inflate.findViewById(R.id.background_item2));
             ThemeViewHolder themeViewHolder3 = new ThemeViewHolder(inflate.findViewById(R.id.background_item3));
-            themeViewHolder.m5386e().setVisibility(View.VISIBLE);
-            themeViewHolder2.m5386e().setVisibility(View.VISIBLE);
-            themeViewHolder3.m5386e().setVisibility(View.VISIBLE);
-            themeViewHolder.m5386e().setText(R.string.setting_download);
-            themeViewHolder2.m5386e().setText(R.string.setting_download);
-            themeViewHolder3.m5386e().setText(R.string.setting_download);
+            themeViewHolder.getDownloadHint().setVisibility(View.VISIBLE);
+            themeViewHolder2.getDownloadHint().setVisibility(View.VISIBLE);
+            themeViewHolder3.getDownloadHint().setVisibility(View.VISIBLE);
+            themeViewHolder.getDownloadHint().setText(R.string.setting_download);
+            themeViewHolder2.getDownloadHint().setText(R.string.setting_download);
+            themeViewHolder3.getDownloadHint().setText(R.string.setting_download);
             inflate.setTag(new ThemeViewHolder[]{themeViewHolder, themeViewHolder2, themeViewHolder3});
             return inflate;
         }
 
         /* renamed from: a */
-        protected View m5375a(View view, int i) {
+        protected View getViewValue12(View view, int i) {
             ThemeViewHolder[] themeViewHolderArr = (ThemeViewHolder[]) view.getTag();
-            mo5368a(m5376a(i, 0), themeViewHolderArr[0], true);
-            mo5368a(m5376a(i, 1), themeViewHolderArr[1], true);
-            mo5368a(m5376a(i, 2), themeViewHolderArr[2], true);
+            refreshListData35(getBackgroundItem(i, 0), themeViewHolderArr[0], true);
+            refreshListData35(getBackgroundItem(i, 1), themeViewHolderArr[1], true);
+            refreshListData35(getBackgroundItem(i, 2), themeViewHolderArr[2], true);
             return view;
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         /* renamed from: a */
-        public void mo5368a(BackgroundItem backgroundItem, ThemeViewHolder themeViewHolder, boolean z) {
+        public void refreshListData35(BackgroundItem backgroundItem, ThemeViewHolder themeViewHolder, boolean z) {
             if (themeViewHolder != null) {
-                View m5383h = themeViewHolder.m5383h();
+                View getViewValue = themeViewHolder.getViewValue();
                 if (!z || backgroundItem == null) {
-                    m5383h.setVisibility(View.INVISIBLE);
+                    getViewValue.setVisibility(View.INVISIBLE);
                     return;
                 }
-                m5383h.setVisibility(View.VISIBLE);
-                m5383h.setTag(backgroundItem);
-                m5383h.setOnClickListener(BackgroundBaseFragment.this.mOnBackgroundClickListener);
-                m5360c(backgroundItem, themeViewHolder.m5389b());
-                mo5370a(backgroundItem, themeViewHolder.m5390a());
-                m5369a(backgroundItem, themeViewHolder);
-                m5363b(backgroundItem, themeViewHolder.m5382i());
+                getViewValue.setVisibility(View.VISIBLE);
+                getViewValue.setTag(backgroundItem);
+                getViewValue.setOnClickListener(BackgroundBaseFragment.this.mOnBackgroundClickListener);
+                executeDecodeBackgroundThumbnail(backgroundItem, themeViewHolder.getImageviewThumb());
+                handleBackgroundItem4(backgroundItem, themeViewHolder.getImageviewCheck());
+                handleBackgroundItem3(backgroundItem, themeViewHolder);
+                handleBackgroundItem2(backgroundItem, themeViewHolder.getImageNewSkin());
             }
         }
 
         /* renamed from: b */
-        private void m5363b(BackgroundItem backgroundItem, ImageView imageView) {
+        private void handleBackgroundItem2(BackgroundItem backgroundItem, ImageView imageView) {
             if (BackgroundItem.ResourceTypeEnum.ONLINE_BACKGROUND != backgroundItem.getResourceTypeEnum()) {
                 imageView.setVisibility(View.GONE);
             } else {
@@ -420,12 +420,12 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         }
 
         /* renamed from: c */
-        private void m5360c(BackgroundItem backgroundItem, ImageView imageView) {
+        private void executeDecodeBackgroundThumbnail(BackgroundItem backgroundItem, ImageView imageView) {
             if (backgroundItem.getBlurBitmap() != null && !backgroundItem.getBlurBitmap().isRecycled()) {
                 imageView.setTag("localBackground");
                 imageView.setImageBitmap(backgroundItem.getBlurBitmap());
             } else if (BackgroundItem.ResourceTypeEnum.ONLINE_BACKGROUND == backgroundItem.getResourceTypeEnum() || backgroundItem.getOnlineSkinItem() != null) {
-                ImageCacheUtils.displayImage(imageView, backgroundItem.getOnlineSkinItem().getPictureUrl(), SkinThumbnailCreator.f6693a, SkinThumbnailCreator.f6694c, (int) R.drawable.img_skin_default_thumbnail);
+                ImageCacheUtils.displayImage(imageView, backgroundItem.getOnlineSkinItem().getPictureUrl(), SkinThumbnailCreator.CONST_VALUE, SkinThumbnailCreator.CONST_VALUE2, (int) R.drawable.img_skin_default_thumbnail);
             } else {
                 imageView.setImageResource(R.drawable.img_skin_default_thumbnail);
                 CommandCenter.getInstance().execute(new Command(CommandID.DECODE_BACKGROUND_THUMBNAIL, backgroundItem));
@@ -433,105 +433,105 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
         }
 
         /* renamed from: a */
-        protected void mo5370a(BackgroundItem backgroundItem, ImageView imageView) {
+        protected void handleBackgroundItem4(BackgroundItem backgroundItem, ImageView imageView) {
             if (imageView != null) {
                 int i = 4;
-                if (this.f5533a.equals(backgroundItem.toString())) {
+                if (this.text16.equals(backgroundItem.toString())) {
                     i = 0;
-                    m5361c(backgroundItem);
+                    setBackgroundItem(backgroundItem);
                 }
                 imageView.setVisibility(i);
             }
         }
 
         /* renamed from: a */
-        private void m5369a(BackgroundItem backgroundItem, ThemeViewHolder themeViewHolder) {
-            View m5384g = themeViewHolder.m5384g();
-            ProgressBar m5388c = themeViewHolder.m5388c();
-            TextView m5386e = themeViewHolder.m5386e();
-            View m5385f = themeViewHolder.m5385f();
+        private void handleBackgroundItem3(BackgroundItem backgroundItem, ThemeViewHolder themeViewHolder) {
+            View getDownloadArea = themeViewHolder.getDownloadArea();
+            ProgressBar getProgressbarSkinDownload = themeViewHolder.getProgressbarSkinDownload();
+            TextView getDownloadHint = themeViewHolder.getDownloadHint();
+            View getViewDownloadStartIcon = themeViewHolder.getViewDownloadStartIcon();
             if (BackgroundItem.ResourceTypeEnum.ONLINE_BACKGROUND == backgroundItem.getResourceTypeEnum()) {
-                m5384g.setVisibility(View.VISIBLE);
+                getDownloadArea.setVisibility(View.VISIBLE);
                 TaskInfo m3329d = backgroundItem.getTaskInfo();
                 if (m3329d != null) {
-                    m5388c.setVisibility(View.VISIBLE);
-                    m5386e.setVisibility(View.INVISIBLE);
-                    m5385f.setVisibility(View.INVISIBLE);
-                    m5388c.setProgress(m3329d.getDownloadProgress().intValue());
+                    getProgressbarSkinDownload.setVisibility(View.VISIBLE);
+                    getDownloadHint.setVisibility(View.INVISIBLE);
+                    getViewDownloadStartIcon.setVisibility(View.INVISIBLE);
+                    getProgressbarSkinDownload.setProgress(m3329d.getDownloadProgress().intValue());
                     return;
                 }
-                m5386e.setVisibility(View.VISIBLE);
-                m5385f.setVisibility(View.VISIBLE);
-                m5388c.setVisibility(View.INVISIBLE);
+                getDownloadHint.setVisibility(View.VISIBLE);
+                getViewDownloadStartIcon.setVisibility(View.VISIBLE);
+                getProgressbarSkinDownload.setVisibility(View.INVISIBLE);
                 return;
             }
-            m5384g.setVisibility(View.INVISIBLE);
+            getDownloadArea.setVisibility(View.INVISIBLE);
         }
 
         /* renamed from: a */
-        public void m5366a(ArrayList<BackgroundItem> arrayList) {
-            this.f5534b.addAll(arrayList);
+        public void refreshListData20(ArrayList<BackgroundItem> arrayList) {
+            this.backgroundItemList.addAll(arrayList);
             notifyDataSetChanged();
         }
 
         /* renamed from: a */
-        public boolean m5371a(BackgroundItem backgroundItem) {
-            return this.f5533a.equals(backgroundItem.toString());
+        public boolean checkCondition28(BackgroundItem backgroundItem) {
+            return this.text16.equals(backgroundItem.toString());
         }
 
         /* renamed from: b */
-        public void m5364b(BackgroundItem backgroundItem) {
-            this.f5533a = backgroundItem.toString();
-            m5361c(backgroundItem);
+        public void refreshListData19(BackgroundItem backgroundItem) {
+            this.text16 = backgroundItem.toString();
+            setBackgroundItem(backgroundItem);
             notifyDataSetChanged();
         }
 
         /* renamed from: a */
-        public BackgroundItem m5378a() {
-            return this.f5537e;
+        public BackgroundItem getBackgroundItem2() {
+            return this.backgroundItem;
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         /* renamed from: c */
-        public void m5361c(BackgroundItem backgroundItem) {
-            this.f5537e = backgroundItem;
+        public void setBackgroundItem(BackgroundItem backgroundItem) {
+            this.backgroundItem = backgroundItem;
         }
 
         /* renamed from: d */
-        public void m5358d(BackgroundItem backgroundItem) {
+        public void refreshListData18(BackgroundItem backgroundItem) {
             Bitmap getBlurBitmap = backgroundItem.getBlurBitmap();
             if (getBlurBitmap != null && !getBlurBitmap.isRecycled()) {
                 getBlurBitmap.recycle();
                 backgroundItem.setDrawable((Drawable) null);
             }
-            this.f5534b.remove(backgroundItem);
+            this.backgroundItemList.remove(backgroundItem);
             notifyDataSetChanged();
         }
 
         /* renamed from: b */
-        public ArrayList<BackgroundItem> m5365b() {
-            return this.f5534b;
+        public ArrayList<BackgroundItem> getBackgroundItemList() {
+            return this.backgroundItemList;
         }
 
         /* renamed from: c */
-        public String m5362c() {
-            return this.f5533a;
+        public String getText16() {
+            return this.text16;
         }
 
         /* renamed from: d */
-        public boolean m5359d() {
-            String str = this.f5533a;
-            this.f5533a = Preferences.getBackgroundPath();
-            return !this.f5533a.equals(str);
+        public boolean loadPreferenceValue2() {
+            String str = this.text16;
+            this.text16 = Preferences.getBackgroundPath();
+            return !this.text16.equals(str);
         }
 
         /* renamed from: e */
-        public void m5357e(BackgroundItem backgroundItem) {
-            this.f5534b.add(backgroundItem);
+        public void handleBackgroundItem(BackgroundItem backgroundItem) {
+            this.backgroundItemList.add(backgroundItem);
         }
 
         /* renamed from: a */
-        public void m5367a(DownloadTaskInfo downloadTaskInfo) {
+        public void showActionPopup13(DownloadTaskInfo downloadTaskInfo) {
             int intValue = downloadTaskInfo.getState().intValue();
             String fileName = downloadTaskInfo.getFileName();
             BackgroundItem backgroundItem = (BackgroundItem) downloadTaskInfo.getTag();
@@ -543,9 +543,9 @@ public abstract class BackgroundBaseFragment extends SlidingClosableFragment {
                     BackgroundBaseFragment.this.setSelectedBackground(backgroundItem);
                     BackgroundItem unused = BackgroundBaseFragment.sLastRequestItem = null;
                 }
-                PopupsUtils.m6721a(fileName + " " + BackgroundBaseFragment.this.getResources().getString(R.string.download_finished));
+                PopupsUtils.showPopup2(fileName + " " + BackgroundBaseFragment.this.getResources().getString(R.string.download_finished));
             } else if (intValue == 3 || intValue == 5) {
-                PopupsUtils.m6721a(BackgroundBaseFragment.this.getString(R.string.unknown_error));
+                PopupsUtils.showPopup2(BackgroundBaseFragment.this.getString(R.string.unknown_error));
                 backgroundItem.setTaskInfo((TaskInfo) null);
                 BackgroundItem unused2 = BackgroundBaseFragment.sLastRequestItem = null;
             }

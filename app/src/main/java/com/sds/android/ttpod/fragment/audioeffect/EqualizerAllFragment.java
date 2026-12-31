@@ -49,25 +49,25 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
     private AdapterView.OnItemLongClickListener mOnItemLongClickListener = new AdapterView.OnItemLongClickListener() { // from class: com.sds.android.ttpod.fragment.audioeffect.EqualizerAllFragment.2
         @Override // android.widget.AdapterView.OnItemLongClickListener
         public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
-            m5747a((String) EqualizerAllFragment.this.mEqualizerAllList.get(i));
+            updateContent52((String) EqualizerAllFragment.this.mEqualizerAllList.get(i));
             return true;
         }
 
         /* renamed from: a */
-        private void m5747a(final String str) {
+        private void updateContent52(final String str) {
             if (EqualizerAllFragment.this.mCustomEqualizerMap.containsKey(str)) {
                 final ListDialog listDialog = new ListDialog(EqualizerAllFragment.this.getActivity(), new ActionItem[]{new ActionItem(0, (int) R.drawable.img_contextmenu_rename, (int) R.string.rename), new ActionItem(1, (int) R.drawable.img_contextmenu_remove, (int) R.string.remove), new ActionItem(2, (int) R.drawable.img_contextmenu_edit, (int) R.string.edit)}, (int) R.string.cancel, (BaseDialog.OnClickListener<? extends ListDialog>) null);
                 listDialog.setTitle(str);
-                listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.audioeffect.EqualizerAllFragment.2.1
+                listDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.audioeffect.EqualizerAllFragment.2.1
                     @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                     /* renamed from: a */
-                    public void mo5409a(ActionItem actionItem, int i) {
-                        switch (actionItem.m7005e()) {
+                    public void savePreferenceValue5(ActionItem actionItem, int i) {
+                        switch (actionItem.getStateValue()) {
                             case 0:
-                                m5745b(str);
+                                updateContent51(str);
                                 break;
                             case 1:
-                                m5743c(str);
+                                refreshListData27(str);
                                 break;
                             case 2:
                                 EqualizerAllFragment.this.startCustomEqualizerActivity((TTEqualizer.Settings) EqualizerAllFragment.this.mCustomEqualizerMap.get(str));
@@ -82,17 +82,17 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: b */
-        public void m5745b(final String str) {
-            EditTextDialog editTextDialog = new EditTextDialog(EqualizerAllFragment.this.getActivity(), new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, "", str, EqualizerAllFragment.this.getString(R.string.effect_custom_equalizer_input_name))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.audioeffect.EqualizerAllFragment.2.2
+        public void updateContent51(final String str) {
+            EditTextDialog editTextDialog = new EditTextDialog(EqualizerAllFragment.this.getActivity(), new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(1, "", str, EqualizerAllFragment.this.getString(R.string.effect_custom_equalizer_input_name))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.fragment.audioeffect.EqualizerAllFragment.2.2
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(EditTextDialog editTextDialog2) {
-                    String obj = editTextDialog2.m6902c(1).m6896d().toString();
+                    String obj = editTextDialog2.getItemHolder2(1).getText2().toString();
                     if (!StringUtils.isEmpty(obj)) {
                         TTEqualizer.Settings settings = (TTEqualizer.Settings) EqualizerAllFragment.this.mCustomEqualizerMap.get(str);
-                        m5742d(str);
+                        executeDeleteCustomEqualizer(str);
                         TTEqualizer.Settings settings2 = new TTEqualizer.Settings(obj, settings.getNumberOfBands(), settings.getBandLevels());
-                        m5748a(settings2);
+                        executeSaveCustomEqualizer(settings2);
                         if (str.equals(EqualizerAllFragment.this.mEqualizerSettings.getName())) {
                             EqualizerAllFragment.this.mEqualizerSettings = settings2;
                             EqualizerAllFragment.this.setEqualizer(EqualizerAllFragment.this.mEqualizerSettings);
@@ -106,12 +106,12 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: c */
-        public void m5743c(final String str) {
+        public void refreshListData27(final String str) {
             MessageDialog messageDialog = new MessageDialog(EqualizerAllFragment.this.getActivity(), EqualizerAllFragment.this.getString(R.string.media_delete_single, str), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.fragment.audioeffect.EqualizerAllFragment.2.3
                 @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
                 public void onClick(MessageDialog messageDialog2) {
-                    m5742d(str);
+                    executeDeleteCustomEqualizer(str);
                     if (str.equals(EqualizerAllFragment.this.mEqualizerSettings.getName())) {
                         EqualizerAllFragment.this.mEqualizerSettings = BaseEqualizerFragment.DEFAULT_SETTINGS;
                         EqualizerAllFragment.this.setEqualizer(BaseEqualizerFragment.DEFAULT_SETTINGS);
@@ -125,7 +125,7 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: d */
-        public void m5742d(String str) {
+        public void executeDeleteCustomEqualizer(String str) {
             EqualizerAllFragment.this.mCustomEqualizerMap.remove(str);
             EqualizerAllFragment.this.mEqualizerAllList.remove(str);
             CommandCenter.getInstance().execute(new Command(CommandID.DELETE_CUSTOM_EQUALIZER, str));
@@ -133,7 +133,7 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m5748a(TTEqualizer.Settings settings) {
+        public void executeSaveCustomEqualizer(TTEqualizer.Settings settings) {
             CommandCenter.getInstance().execute(new Command(CommandID.SAVE_CUSTOM_EQUALIZER, settings));
         }
     };
@@ -209,7 +209,7 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
         }
         setEqualizer(this.mEqualizerSettings);
         Preferences.setEffectIsEdit(true);
-        this.mEqualizerAllAdapter.m7619a(str);
+        this.mEqualizerAllAdapter.refreshListData(str);
         if (!this.mIsSelected) {
             this.mIsSelected = true;
             //AudioEffectStatistic.m5263i();
@@ -226,6 +226,6 @@ public class EqualizerAllFragment extends BaseEqualizerFragment {
 
     @Override // com.sds.android.ttpod.fragment.audioeffect.BaseEqualizerFragment
     protected void updateListView(String str) {
-        this.mEqualizerAllAdapter.m7619a(str);
+        this.mEqualizerAllAdapter.refreshListData(str);
     }
 }

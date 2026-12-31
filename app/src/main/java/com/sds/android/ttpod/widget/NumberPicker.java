@@ -52,61 +52,61 @@ import java.util.Locale;
 public class NumberPicker extends LinearLayout {
 
     /* renamed from: a */
-    private static final C2220k f7758a = new C2220k();
+    private static final ItemHolder2 CONST_ITEM_HOLDER2 = new ItemHolder2();
 
     /* renamed from: ag */
-    private static final char[] f7759ag = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 1632, 1633, 1634, 1635, 1636, 1637, 1638, 1639, 1640, 1641, 1776, 1777, 1778, 1779, 1780, 1781, 1782, 1783, 1784, 1785};
+    private static final char[] CONST_CHAR_ARRAY = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 1632, 1633, 1634, 1635, 1636, 1637, 1638, 1639, 1640, 1641, 1776, 1777, 1778, 1779, 1780, 1781, 1782, 1783, 1784, 1785};
 
     /* renamed from: A */
-    private int f7760A;
+    private int stateValue;
 
     /* renamed from: B */
-    private final Scroller f7761B;
+    private final Scroller scroller;
 
     /* renamed from: C */
-    private final Scroller f7762C;
+    private final Scroller scroller2;
 
     /* renamed from: D */
-    private int f7763D;
+    private int stateValue2;
 
     /* renamed from: E */
-    private RunnableC2218i f7764E;
+    private ActionRunnable4 actionRunnable4;
 
     /* renamed from: F */
-    private RunnableC2212c f7765F;
+    private ActionRunnable2 actionRunnable2;
 
     /* renamed from: G */
-    private RunnableC2211b f7766G;
+    private ActionRunnable actionRunnable;
 
     /* renamed from: H */
-    private float f7767H;
+    private float ratio;
 
     /* renamed from: I */
-    private long f7768I;
+    private long timeMs;
 
     /* renamed from: J */
-    private float f7769J;
+    private float ratio2;
 
     /* renamed from: K */
-    private VelocityTracker f7770K;
+    private VelocityTracker velocityTracker;
 
     /* renamed from: L */
-    private int f7771L;
+    private int stateValue3;
 
     /* renamed from: M */
-    private int f7772M;
+    private int stateValue4;
 
     /* renamed from: N */
-    private int f7773N;
+    private int stateValue5;
 
     /* renamed from: O */
-    private boolean f7774O;
+    private boolean isEnabled;
 
     /* renamed from: P */
     private final int solidColor;
 
     /* renamed from: Q */
-    private final boolean f7776Q;
+    private final boolean isEnabled2;
 
     /* renamed from: R */
     private final Drawable selectionDivider;
@@ -115,46 +115,46 @@ public class NumberPicker extends LinearLayout {
     private final int selectionDividerHeight;
 
     /* renamed from: T */
-    private int f7779T;
+    private int stateValue6;
 
     /* renamed from: U */
-    private boolean f7780U;
+    private boolean isEnabled3;
 
     /* renamed from: V */
-    private boolean f7781V;
+    private boolean isEnabled4;
 
     /* renamed from: W */
-    private int f7782W;
+    private int height;
 
     /* renamed from: Z */
-    private int f7783Z;
+    private int height2;
 
     /* renamed from: aa */
-    private int f7784aa;
+    private int stateValue7;
 
     /* renamed from: ab */
-    private boolean f7785ab;
+    private boolean isEnabled5;
 
     /* renamed from: ac */
-    private boolean f7786ac;
+    private boolean isEnabled6;
 
     /* renamed from: ad */
-    private C2219j f7787ad;
+    private ItemHolder itemHolder;
 
     /* renamed from: ae */
-    private final RunnableC2217h f7788ae;
+    private final ActionRunnable3 actionRunnable3;
 
     /* renamed from: af */
-    private int f7789af;
+    private int stateValue8;
 
     /* renamed from: b */
-    private final ImageButton f7790b;
+    private final ImageButton npIncrement;
 
     /* renamed from: c */
-    private final ImageButton f7791c;
+    private final ImageButton npDecrement;
 
     /* renamed from: d */
-    private final EditText f7792d;
+    private final EditText npNumberpickerInput;
 
     /* renamed from: e */
     private final int selectionDividersDistance;
@@ -172,145 +172,145 @@ public class NumberPicker extends LinearLayout {
     private int internalMaxWidth;
 
     /* renamed from: j */
-    private final boolean f7798j;
+    private final boolean isEnabled7;
 
     /* renamed from: k */
-    private final int f7799k;
+    private final int stateValue9;
 
     /* renamed from: l */
-    private int f7800l;
+    private int stateValue10;
 
     /* renamed from: m */
-    private String[] f7801m;
+    private String[] stringArray;
 
     /* renamed from: n */
-    private int f7802n;
+    private int stateValue11;
 
     /* renamed from: o */
-    private int f7803o;
+    private int stateValue12;
 
     /* renamed from: p */
-    private int f7804p;
+    private int stateValue13;
 
     /* renamed from: q */
-    private InterfaceC2216g f7805q;
+    private ActionCallback3 actionCallback3;
 
     /* renamed from: r */
-    private InterfaceC2215f f7806r;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: s */
-    private InterfaceC2213d f7807s;
+    private ActionCallback actionCallback;
 
     /* renamed from: t */
-    private long f7808t;
+    private long timeMs2;
 
     /* renamed from: u */
-    private final SparseArray<String> f7809u;
+    private final SparseArray<String> stringMap;
 
     /* renamed from: v */
-    private final int[] f7810v;
+    private final int[] intArray;
 
     /* renamed from: w */
-    private final Paint f7811w;
+    private final Paint paint;
 
     /* renamed from: x */
     private final Drawable virtualButtonPressedDrawable;
 
     /* renamed from: y */
-    private int f7813y;
+    private int stateValue14;
 
     /* renamed from: z */
-    private int f7814z;
+    private int stateValue15;
 
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$d */
     /* loaded from: classes.dex */
-    public interface InterfaceC2213d {
+    public interface ActionCallback {
         /* renamed from: a */
-        String mo1596a(int i);
+        String buildText5(int i);
     }
 
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$f */
     /* loaded from: classes.dex */
-    public interface InterfaceC2215f {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void m1605a(NumberPicker numberPicker, int i);
+        void handleNumberPicker2(NumberPicker numberPicker, int i);
     }
 
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$g */
     /* loaded from: classes.dex */
-    public interface InterfaceC2216g {
+    public interface ActionCallback3 {
         /* renamed from: a */
-        void m1604a(NumberPicker numberPicker, int i, int i2);
+        void handleNumberPicker(NumberPicker numberPicker, int i, int i2);
     }
 
     /* JADX WARN: Type inference failed for: r0v2, types: [boolean, byte] */
     /* renamed from: a */
-    static /* synthetic */ boolean m1669a(NumberPicker numberPicker, int i) {
-        byte r0 = (byte) ((numberPicker.f7785ab ? 1 : 0) ^ i);
-        numberPicker.f7785ab = r0 == 0x01;
+    static /* synthetic */ boolean checkCondition7(NumberPicker numberPicker, int i) {
+        byte r0 = (byte) ((numberPicker.isEnabled5 ? 1 : 0) ^ i);
+        numberPicker.isEnabled5 = r0 == 0x01;
         return r0 == 0x01;
     }
 
     /* JADX WARN: Type inference failed for: r0v2, types: [boolean, byte] */
     /* renamed from: b */
-    static /* synthetic */ boolean m1654b(NumberPicker numberPicker, int i) {
-        byte r0 = (byte) ((numberPicker.f7786ac ? 1 : 0) ^ i);
-        numberPicker.f7786ac = r0 == 0x01;
+    static /* synthetic */ boolean checkCondition6(NumberPicker numberPicker, int i) {
+        byte r0 = (byte) ((numberPicker.isEnabled6 ? 1 : 0) ^ i);
+        numberPicker.isEnabled6 = r0 == 0x01;
         return r0 == 0x01;
     }
 
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$k */
     /* loaded from: classes.dex */
-    private static class C2220k implements InterfaceC2213d {
+    private static class ItemHolder2 implements ActionCallback {
 
         /* renamed from: b */
-        char f7837b;
+        char ch;
 
         /* renamed from: c */
-        Formatter f7838c;
+        Formatter formatter;
 
         /* renamed from: a */
-        final StringBuilder f7836a = new StringBuilder();
+        final StringBuilder stringBuilder = new StringBuilder();
 
         /* renamed from: d */
-        final Object[] f7839d = new Object[1];
+        final Object[] objectArray = new Object[1];
 
-        C2220k() {
-            m1595a(Locale.getDefault());
+        ItemHolder2() {
+            handleLocale(Locale.getDefault());
         }
 
         /* renamed from: a */
-        private void m1595a(Locale locale) {
-            this.f7838c = m1593c(locale);
-            this.f7837b = m1594b(locale);
+        private void handleLocale(Locale locale) {
+            this.formatter = getFormatter(locale);
+            this.ch = getCh(locale);
         }
 
         @Override // com.sds.android.ttpod.widget.NumberPicker.InterfaceC2213d
         /* renamed from: a */
-        public String mo1596a(int i) {
+        public String buildText5(int i) {
             Locale locale = Locale.getDefault();
-            if (this.f7837b != m1594b(locale)) {
-                m1595a(locale);
+            if (this.ch != getCh(locale)) {
+                handleLocale(locale);
             }
-            this.f7839d[0] = Integer.valueOf(i);
-            this.f7836a.delete(0, this.f7836a.length());
-            this.f7838c.format("%02d", this.f7839d);
-            return this.f7838c.toString();
+            this.objectArray[0] = Integer.valueOf(i);
+            this.stringBuilder.delete(0, this.stringBuilder.length());
+            this.formatter.format("%02d", this.objectArray);
+            return this.formatter.toString();
         }
 
         /* renamed from: b */
-        private static char m1594b(Locale locale) {
+        private static char getCh(Locale locale) {
             return new DecimalFormatSymbols(locale).getZeroDigit();
         }
 
         /* renamed from: c */
-        private Formatter m1593c(Locale locale) {
-            return new Formatter(this.f7836a, locale);
+        private Formatter getFormatter(Locale locale) {
+            return new Formatter(this.stringBuilder, locale);
         }
     }
 
-    public static final InterfaceC2213d getTwoDigitFormatter() {
-        return f7758a;
+    public static final ActionCallback getTwoDigitFormatter() {
+        return CONST_ITEM_HOLDER2;
     }
 
     public NumberPicker(Context context) {
@@ -324,15 +324,15 @@ public class NumberPicker extends LinearLayout {
     @SuppressLint("ResourceType")
     public NumberPicker(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet);
-        this.f7808t = 300L;
-        this.f7809u = new SparseArray<>();
-        this.f7810v = new int[3];
-        this.f7814z = Integer.MIN_VALUE;
-        this.f7779T = 0;
-        this.f7789af = -1;
+        this.timeMs2 = 300L;
+        this.stringMap = new SparseArray<>();
+        this.intArray = new int[3];
+        this.stateValue15 = Integer.MIN_VALUE;
+        this.stateValue6 = 0;
+        this.stateValue8 = -1;
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.NumberPicker, i, 0);
         @SuppressLint("ResourceType") int internalLayout = obtainStyledAttributes.getResourceId(R.styleable.NumberPicker_internalLayout, 0);
-        this.f7776Q = internalLayout != 0;
+        this.isEnabled2 = internalLayout != 0;
         this.solidColor = obtainStyledAttributes.getColor(R.styleable.NumberPicker_solidColor, 0);
         this.selectionDivider = obtainStyledAttributes.getDrawable(R.styleable.NumberPicker_selectionDivider);
         this.selectionDividerHeight = obtainStyledAttributes.getDimensionPixelSize(R.styleable.NumberPicker_selectionDividerHeight, (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 2.0f, getResources().getDisplayMetrics()));
@@ -347,137 +347,137 @@ public class NumberPicker extends LinearLayout {
         if (this.internalMinWidth != -1 && this.internalMaxWidth != -1 && this.internalMinWidth > this.internalMaxWidth) {
             throw new IllegalArgumentException("minWidth > maxWidth");
         }
-        this.f7798j = this.internalMaxWidth == -1;
+        this.isEnabled7 = this.internalMaxWidth == -1;
         this.virtualButtonPressedDrawable = obtainStyledAttributes.getDrawable(R.styleable.NumberPicker_virtualButtonPressedDrawable);
         obtainStyledAttributes.recycle();
-        this.f7788ae = new RunnableC2217h();
-        setWillNotDraw(!this.f7776Q);
+        this.actionRunnable3 = new ActionRunnable3();
+        setWillNotDraw(!this.isEnabled2);
         ((LayoutInflater) getContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE)).inflate(internalLayout, (ViewGroup) this, true);
         View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.NumberPicker.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                NumberPicker.this.m1645d();
-                NumberPicker.this.f7792d.clearFocus();
+                NumberPicker.this.performAction11();
+                NumberPicker.this.npNumberpickerInput.clearFocus();
                 if (view.getId() == R.id.np__increment) {
-                    NumberPicker.this.m1663a(true);
+                    NumberPicker.this.updateContent13(true);
                 } else {
-                    NumberPicker.this.m1663a(false);
+                    NumberPicker.this.updateContent13(false);
                 }
             }
         };
         View.OnLongClickListener onLongClickListener = new View.OnLongClickListener() { // from class: com.sds.android.ttpod.widget.NumberPicker.2
             @Override // android.view.View.OnLongClickListener
             public boolean onLongClick(View view) {
-                NumberPicker.this.m1645d();
-                NumberPicker.this.f7792d.clearFocus();
+                NumberPicker.this.performAction11();
+                NumberPicker.this.npNumberpickerInput.clearFocus();
                 if (view.getId() == R.id.np__increment) {
-                    NumberPicker.this.m1662a(true, 0L);
+                    NumberPicker.this.updateContent12(true, 0L);
                 } else {
-                    NumberPicker.this.m1662a(false, 0L);
+                    NumberPicker.this.updateContent12(false, 0L);
                 }
                 return true;
             }
         };
-        if (!this.f7776Q) {
-            this.f7790b = (ImageButton) findViewById(R.id.np__increment);
-            this.f7790b.setOnClickListener(onClickListener);
-            this.f7790b.setOnLongClickListener(onLongClickListener);
+        if (!this.isEnabled2) {
+            this.npIncrement = (ImageButton) findViewById(R.id.np__increment);
+            this.npIncrement.setOnClickListener(onClickListener);
+            this.npIncrement.setOnLongClickListener(onLongClickListener);
         } else {
-            this.f7790b = null;
+            this.npIncrement = null;
         }
-        if (!this.f7776Q) {
-            this.f7791c = (ImageButton) findViewById(R.id.np__decrement);
-            this.f7791c.setOnClickListener(onClickListener);
-            this.f7791c.setOnLongClickListener(onLongClickListener);
+        if (!this.isEnabled2) {
+            this.npDecrement = (ImageButton) findViewById(R.id.np__decrement);
+            this.npDecrement.setOnClickListener(onClickListener);
+            this.npDecrement.setOnLongClickListener(onLongClickListener);
         } else {
-            this.f7791c = null;
+            this.npDecrement = null;
         }
-        this.f7792d = (EditText) findViewById(R.id.np__numberpicker_input);
-        this.f7792d.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: com.sds.android.ttpod.widget.NumberPicker.3
+        this.npNumberpickerInput = (EditText) findViewById(R.id.np__numberpicker_input);
+        this.npNumberpickerInput.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: com.sds.android.ttpod.widget.NumberPicker.3
             @Override // android.view.View.OnFocusChangeListener
             public void onFocusChange(View view, boolean z) {
                 if (z) {
-                    NumberPicker.this.f7792d.selectAll();
+                    NumberPicker.this.npNumberpickerInput.selectAll();
                 } else {
-                    NumberPicker.this.m1677a();
+                    NumberPicker.this.performAction13();
                 }
             }
         });
-        this.f7792d.setFilters(new InputFilter[]{new C2214e()});
-        this.f7792d.setRawInputType(2);
-        this.f7792d.setImeOptions(6);
+        this.npNumberpickerInput.setFilters(new InputFilter[]{new InternalNumberKeyListener()});
+        this.npNumberpickerInput.setRawInputType(2);
+        this.npNumberpickerInput.setImeOptions(6);
         ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-        this.f7771L = viewConfiguration.getScaledTouchSlop();
-        this.f7772M = viewConfiguration.getScaledMinimumFlingVelocity();
-        this.f7773N = viewConfiguration.getScaledMaximumFlingVelocity() / 8;
-        this.f7799k = (int) this.f7792d.getTextSize();
+        this.stateValue3 = viewConfiguration.getScaledTouchSlop();
+        this.stateValue4 = viewConfiguration.getScaledMinimumFlingVelocity();
+        this.stateValue5 = viewConfiguration.getScaledMaximumFlingVelocity() / 8;
+        this.stateValue9 = (int) this.npNumberpickerInput.getTextSize();
         Paint paint = new Paint();
         paint.setAntiAlias(true);
         paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTextSize(this.f7799k);
-        paint.setTypeface(this.f7792d.getTypeface());
-        paint.setColor(this.f7792d.getTextColors().getColorForState(ENABLED_STATE_SET, -1));
-        this.f7811w = paint;
+        paint.setTextSize(this.stateValue9);
+        paint.setTypeface(this.npNumberpickerInput.getTypeface());
+        paint.setColor(this.npNumberpickerInput.getTextColors().getColorForState(ENABLED_STATE_SET, -1));
+        this.paint = paint;
         if (Build.VERSION.SDK_INT >= 11) {
-            this.f7761B = new Scroller(getContext(), null, true);
+            this.scroller = new Scroller(getContext(), null, true);
         } else {
-            this.f7761B = new Scroller(getContext(), null);
+            this.scroller = new Scroller(getContext(), null);
         }
-        this.f7762C = new Scroller(getContext(), new DecelerateInterpolator(2.5f));
-        m1630i();
+        this.scroller2 = new Scroller(getContext(), new DecelerateInterpolator(2.5f));
+        checkCondition5();
         if (Build.VERSION.SDK_INT >= 16 && getImportantForAccessibility() == 0) {
             setImportantForAccessibility(1);
         }
     }
 
     /* renamed from: a */
-    public void m1677a() {
-        this.f7792d.setSelection(0, 0);
-        m1672a(this.f7792d);
+    public void performAction13() {
+        this.npNumberpickerInput.setSelection(0, 0);
+        handleView(this.npNumberpickerInput);
     }
 
     @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (!this.f7776Q) {
+        if (!this.isEnabled2) {
             super.onLayout(z, i, i2, i3, i4);
             return;
         }
         int measuredWidth = getMeasuredWidth();
         int measuredHeight = getMeasuredHeight();
-        int measuredWidth2 = this.f7792d.getMeasuredWidth();
-        int measuredHeight2 = this.f7792d.getMeasuredHeight();
+        int measuredWidth2 = this.npNumberpickerInput.getMeasuredWidth();
+        int measuredHeight2 = this.npNumberpickerInput.getMeasuredHeight();
         int i5 = (measuredWidth - measuredWidth2) / 2;
         int i6 = (measuredHeight - measuredHeight2) / 2;
-        this.f7792d.layout(i5, i6, measuredWidth2 + i5, measuredHeight2 + i6);
+        this.npNumberpickerInput.layout(i5, i6, measuredWidth2 + i5, measuredHeight2 + i6);
         if (z) {
-            m1634g();
-            m1632h();
-            this.f7782W = ((getHeight() - this.selectionDividersDistance) / 2) - this.selectionDividerHeight;
-            this.f7783Z = this.f7782W + (this.selectionDividerHeight * 2) + this.selectionDividersDistance;
+            performAction8();
+            performAction7();
+            this.height = ((getHeight() - this.selectionDividersDistance) / 2) - this.selectionDividerHeight;
+            this.height2 = this.height + (this.selectionDividerHeight * 2) + this.selectionDividersDistance;
         }
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     protected void onMeasure(int i, int i2) {
-        if (!this.f7776Q) {
+        if (!this.isEnabled2) {
             super.onMeasure(i, i2);
             return;
         }
-        super.onMeasure(m1675a(i, this.internalMaxWidth), m1675a(i2, this.internalMaxHeight));
-        setMeasuredDimension(m1657b(this.internalMinWidth, getMeasuredWidth(), i), m1657b(this.internalMinHeight, getMeasuredHeight(), i2));
+        super.onMeasure(computeValue5(i, this.internalMaxWidth), computeValue5(i2, this.internalMaxHeight));
+        setMeasuredDimension(computeValue2(this.internalMinWidth, getMeasuredWidth(), i), computeValue2(this.internalMinHeight, getMeasuredHeight(), i2));
     }
 
     /* renamed from: a */
-    private boolean m1671a(Scroller scroller) {
+    private boolean checkCondition8(Scroller scroller) {
         scroller.forceFinished(true);
         int finalY = scroller.getFinalY() - scroller.getCurrY();
-        int i = this.f7814z - ((this.f7760A + finalY) % this.f7813y);
+        int i = this.stateValue15 - ((this.stateValue + finalY) % this.stateValue14);
         if (i != 0) {
-            if (Math.abs(i) > this.f7813y / 2) {
+            if (Math.abs(i) > this.stateValue14 / 2) {
                 if (i > 0) {
-                    i -= this.f7813y;
+                    i -= this.stateValue14;
                 } else {
-                    i += this.f7813y;
+                    i += this.stateValue14;
                 }
             }
             scrollBy(0, i + finalY);
@@ -488,45 +488,45 @@ public class NumberPicker extends LinearLayout {
 
     @Override // android.view.ViewGroup
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.f7776Q && isEnabled()) {
+        if (this.isEnabled2 && isEnabled()) {
             switch (motionEvent.getAction() & 255) {
                 case 0:
-                    m1622m();
-                    this.f7792d.setVisibility(View.INVISIBLE);
+                    performAction3();
+                    this.npNumberpickerInput.setVisibility(View.INVISIBLE);
                     float y = motionEvent.getY();
-                    this.f7767H = y;
-                    this.f7769J = y;
-                    this.f7768I = motionEvent.getEventTime();
-                    this.f7780U = false;
-                    this.f7781V = false;
-                    if (this.f7767H < this.f7782W) {
-                        if (this.f7779T == 0) {
-                            this.f7788ae.m1602a(2);
+                    this.ratio = y;
+                    this.ratio2 = y;
+                    this.timeMs = motionEvent.getEventTime();
+                    this.isEnabled3 = false;
+                    this.isEnabled4 = false;
+                    if (this.ratio < this.height) {
+                        if (this.stateValue6 == 0) {
+                            this.actionRunnable3.updateContent3(2);
                         }
-                    } else if (this.f7767H > this.f7783Z && this.f7779T == 0) {
-                        this.f7788ae.m1602a(1);
+                    } else if (this.ratio > this.height2 && this.stateValue6 == 0) {
+                        this.actionRunnable3.updateContent3(1);
                     }
                     getParent().requestDisallowInterceptTouchEvent(true);
-                    if (!this.f7761B.isFinished()) {
-                        this.f7761B.forceFinished(true);
-                        this.f7762C.forceFinished(true);
-                        m1676a(0);
+                    if (!this.scroller.isFinished()) {
+                        this.scroller.forceFinished(true);
+                        this.scroller2.forceFinished(true);
+                        updateContent15(0);
                         return true;
-                    } else if (!this.f7762C.isFinished()) {
-                        this.f7761B.forceFinished(true);
-                        this.f7762C.forceFinished(true);
+                    } else if (!this.scroller2.isFinished()) {
+                        this.scroller.forceFinished(true);
+                        this.scroller2.forceFinished(true);
                         return true;
-                    } else if (this.f7767H < this.f7782W) {
-                        m1645d();
-                        m1662a(false, ViewConfiguration.getLongPressTimeout());
+                    } else if (this.ratio < this.height) {
+                        performAction11();
+                        updateContent12(false, ViewConfiguration.getLongPressTimeout());
                         return true;
-                    } else if (this.f7767H > this.f7783Z) {
-                        m1645d();
-                        m1662a(true, ViewConfiguration.getLongPressTimeout());
+                    } else if (this.ratio > this.height2) {
+                        performAction11();
+                        updateContent12(true, ViewConfiguration.getLongPressTimeout());
                         return true;
                     } else {
-                        this.f7781V = true;
-                        m1626k();
+                        this.isEnabled4 = true;
+                        performAction5();
                         return true;
                     }
                 default:
@@ -538,64 +538,64 @@ public class NumberPicker extends LinearLayout {
 
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled() && this.f7776Q) {
-            if (this.f7770K == null) {
-                this.f7770K = VelocityTracker.obtain();
+        if (isEnabled() && this.isEnabled2) {
+            if (this.velocityTracker == null) {
+                this.velocityTracker = VelocityTracker.obtain();
             }
-            this.f7770K.addMovement(motionEvent);
+            this.velocityTracker.addMovement(motionEvent);
             switch (motionEvent.getAction() & 255) {
                 case 1:
-                    m1624l();
-                    m1628j();
-                    this.f7788ae.m1603a();
-                    VelocityTracker velocityTracker = this.f7770K;
-                    velocityTracker.computeCurrentVelocity(1000, this.f7773N);
+                    performAction4();
+                    performAction6();
+                    this.actionRunnable3.performAction2();
+                    VelocityTracker velocityTracker = this.velocityTracker;
+                    velocityTracker.computeCurrentVelocity(1000, this.stateValue5);
                     int yVelocity = (int) velocityTracker.getYVelocity();
-                    if (Math.abs(yVelocity) > this.f7772M) {
-                        m1659b(yVelocity);
-                        m1676a(2);
+                    if (Math.abs(yVelocity) > this.stateValue4) {
+                        updateContent11(yVelocity);
+                        updateContent15(2);
                     } else {
                         int y = (int) motionEvent.getY();
-                        int abs = (int) Math.abs(y - this.f7767H);
-                        long eventTime = motionEvent.getEventTime() - this.f7768I;
+                        int abs = (int) Math.abs(y - this.ratio);
+                        long eventTime = motionEvent.getEventTime() - this.timeMs;
                         ViewConfiguration.getTapTimeout();
-                        if (abs <= this.f7771L) {
-                            if (this.f7781V) {
-                                this.f7781V = false;
-                                m1651c();
+                        if (abs <= this.stateValue3) {
+                            if (this.isEnabled4) {
+                                this.isEnabled4 = false;
+                                performAction12();
                             } else {
-                                int i = (y / this.f7813y) - 1;
+                                int i = (y / this.stateValue14) - 1;
                                 if (i > 0) {
-                                    m1663a(true);
-                                    this.f7788ae.m1601b(1);
+                                    updateContent13(true);
+                                    this.actionRunnable3.updateContent2(1);
                                 } else if (i < 0) {
-                                    m1663a(false);
-                                    this.f7788ae.m1601b(2);
+                                    updateContent13(false);
+                                    this.actionRunnable3.updateContent2(2);
                                 }
                             }
                         } else {
-                            m1620n();
+                            checkCondition4();
                         }
-                        m1676a(0);
+                        updateContent15(0);
                     }
-                    this.f7770K.recycle();
-                    this.f7770K = null;
+                    this.velocityTracker.recycle();
+                    this.velocityTracker = null;
                     return true;
                 case 2:
-                    if (this.f7780U) {
+                    if (this.isEnabled3) {
                         return true;
                     }
                     float y2 = motionEvent.getY();
-                    if (this.f7779T != 1) {
-                        if (((int) Math.abs(y2 - this.f7767H)) > this.f7771L) {
-                            m1622m();
-                            m1676a(1);
+                    if (this.stateValue6 != 1) {
+                        if (((int) Math.abs(y2 - this.ratio)) > this.stateValue3) {
+                            performAction3();
+                            updateContent15(1);
                         }
                     } else {
-                        scrollBy(0, (int) (y2 - this.f7769J));
+                        scrollBy(0, (int) (y2 - this.ratio2));
                         invalidate();
                     }
-                    this.f7769J = y2;
+                    this.ratio2 = y2;
                     return true;
                 default:
                     return true;
@@ -609,7 +609,7 @@ public class NumberPicker extends LinearLayout {
         switch (motionEvent.getAction() & 255) {
             case 1:
             case 3:
-                m1622m();
+                performAction3();
                 break;
         }
         return super.dispatchTouchEvent(motionEvent);
@@ -621,23 +621,23 @@ public class NumberPicker extends LinearLayout {
         switch (keyCode) {
             case 19:
             case 20:
-                if (this.f7776Q) {
+                if (this.isEnabled2) {
                     switch (keyEvent.getAction()) {
                         case 0:
-                            if (this.f7774O || keyCode == 20 ? getValue() < getMaxValue() : getValue() > getMinValue()) {
+                            if (this.isEnabled || keyCode == 20 ? getValue() < getMaxValue() : getValue() > getMinValue()) {
                                 requestFocus();
-                                this.f7789af = keyCode;
-                                m1622m();
-                                if (this.f7761B.isFinished()) {
-                                    m1663a(keyCode == 20);
+                                this.stateValue8 = keyCode;
+                                performAction3();
+                                if (this.scroller.isFinished()) {
+                                    updateContent13(keyCode == 20);
                                     return true;
                                 }
                                 return true;
                             }
                             break;
                         case 1:
-                            if (this.f7789af == keyCode) {
-                                this.f7789af = -1;
+                            if (this.stateValue8 == keyCode) {
+                                this.stateValue8 = -1;
                                 return true;
                             }
                             break;
@@ -646,7 +646,7 @@ public class NumberPicker extends LinearLayout {
                 break;
             case 23:
             case 66:
-                m1622m();
+                performAction3();
                 break;
         }
         return super.dispatchKeyEvent(keyEvent);
@@ -657,7 +657,7 @@ public class NumberPicker extends LinearLayout {
         switch (motionEvent.getAction() & 255) {
             case 1:
             case 3:
-                m1622m();
+                performAction3();
                 break;
         }
         return super.dispatchTrackballEvent(motionEvent);
@@ -666,38 +666,38 @@ public class NumberPicker extends LinearLayout {
     @Override // android.view.ViewGroup, android.view.View
     protected boolean dispatchHoverEvent(MotionEvent motionEvent) {
         int i;
-        if (!this.f7776Q) {
+        if (!this.isEnabled2) {
             return super.dispatchHoverEvent(motionEvent);
         }
         if (((AccessibilityManager) getContext().getSystemService(Context.ACCESSIBILITY_SERVICE)).isEnabled()) {
             int y = (int) motionEvent.getY();
-            if (y < this.f7782W) {
+            if (y < this.height) {
                 i = 3;
-            } else if (y > this.f7783Z) {
+            } else if (y > this.height2) {
                 i = 1;
             } else {
                 i = 2;
             }
             int action = motionEvent.getAction() & 255;
-            C2219j supportAccessibilityNodeProvider = getSupportAccessibilityNodeProvider();
+            ItemHolder supportAccessibilityNodeProvider = getSupportAccessibilityNodeProvider();
             switch (action) {
                 case 7:
-                    if (this.f7784aa != i && this.f7784aa != -1) {
-                        supportAccessibilityNodeProvider.m1598a(this.f7784aa, 256);
-                        supportAccessibilityNodeProvider.m1598a(i, 128);
-                        this.f7784aa = i;
-                        supportAccessibilityNodeProvider.m1597a(i, 64, null);
+                    if (this.stateValue7 != i && this.stateValue7 != -1) {
+                        supportAccessibilityNodeProvider.updateContent(this.stateValue7, 256);
+                        supportAccessibilityNodeProvider.updateContent(i, 128);
+                        this.stateValue7 = i;
+                        supportAccessibilityNodeProvider.checkCondition(i, 64, null);
                         break;
                     }
                     break;
                 case 9:
-                    supportAccessibilityNodeProvider.m1598a(i, 128);
-                    this.f7784aa = i;
-                    supportAccessibilityNodeProvider.m1597a(i, 64, null);
+                    supportAccessibilityNodeProvider.updateContent(i, 128);
+                    this.stateValue7 = i;
+                    supportAccessibilityNodeProvider.checkCondition(i, 64, null);
                     break;
                 case 10:
-                    supportAccessibilityNodeProvider.m1598a(i, 256);
-                    this.f7784aa = -1;
+                    supportAccessibilityNodeProvider.updateContent(i, 256);
+                    this.stateValue7 = -1;
                     break;
             }
         }
@@ -706,22 +706,22 @@ public class NumberPicker extends LinearLayout {
 
     @Override // android.view.View
     public void computeScroll() {
-        Scroller scroller = this.f7761B;
+        Scroller scroller = this.scroller;
         if (scroller.isFinished()) {
-            scroller = this.f7762C;
+            scroller = this.scroller2;
             if (scroller.isFinished()) {
                 return;
             }
         }
         scroller.computeScrollOffset();
         int currY = scroller.getCurrY();
-        if (this.f7763D == 0) {
-            this.f7763D = scroller.getStartY();
+        if (this.stateValue2 == 0) {
+            this.stateValue2 = scroller.getStartY();
         }
-        scrollBy(0, currY - this.f7763D);
-        this.f7763D = currY;
+        scrollBy(0, currY - this.stateValue2);
+        this.stateValue2 = currY;
         if (scroller.isFinished()) {
-            m1656b(scroller);
+            handleScroller(scroller);
         } else {
             invalidate();
         }
@@ -730,38 +730,38 @@ public class NumberPicker extends LinearLayout {
     @Override // android.view.View
     public void setEnabled(boolean z) {
         super.setEnabled(z);
-        if (!this.f7776Q) {
-            this.f7790b.setEnabled(z);
+        if (!this.isEnabled2) {
+            this.npIncrement.setEnabled(z);
         }
-        if (!this.f7776Q) {
-            this.f7791c.setEnabled(z);
+        if (!this.isEnabled2) {
+            this.npDecrement.setEnabled(z);
         }
-        this.f7792d.setEnabled(z);
+        this.npNumberpickerInput.setEnabled(z);
     }
 
     @Override // android.view.View
     public void scrollBy(int i, int i2) {
-        int[] iArr = this.f7810v;
-        if (!this.f7774O && i2 > 0 && iArr[1] <= this.f7802n) {
-            this.f7760A = this.f7814z;
-        } else if (!this.f7774O && i2 < 0 && iArr[1] >= this.f7803o) {
-            this.f7760A = this.f7814z;
+        int[] iArr = this.intArray;
+        if (!this.isEnabled && i2 > 0 && iArr[1] <= this.stateValue11) {
+            this.stateValue = this.stateValue15;
+        } else if (!this.isEnabled && i2 < 0 && iArr[1] >= this.stateValue12) {
+            this.stateValue = this.stateValue15;
         } else {
-            this.f7760A += i2;
-            while (this.f7760A - this.f7814z > this.f7800l) {
-                this.f7760A -= this.f7813y;
-                m1652b(iArr);
-                m1673a(iArr[1], true);
-                if (!this.f7774O && iArr[1] <= this.f7802n) {
-                    this.f7760A = this.f7814z;
+            this.stateValue += i2;
+            while (this.stateValue - this.stateValue15 > this.stateValue10) {
+                this.stateValue -= this.stateValue14;
+                handleIntArray(iArr);
+                updateContent14(iArr[1], true);
+                if (!this.isEnabled && iArr[1] <= this.stateValue11) {
+                    this.stateValue = this.stateValue15;
                 }
             }
-            while (this.f7760A - this.f7814z < (-this.f7800l)) {
-                this.f7760A += this.f7813y;
-                m1661a(iArr);
-                m1673a(iArr[1], true);
-                if (!this.f7774O && iArr[1] >= this.f7803o) {
-                    this.f7760A = this.f7814z;
+            while (this.stateValue - this.stateValue15 < (-this.stateValue10)) {
+                this.stateValue += this.stateValue14;
+                handleIntArray2(iArr);
+                updateContent14(iArr[1], true);
+                if (!this.isEnabled && iArr[1] >= this.stateValue12) {
+                    this.stateValue = this.stateValue15;
                 }
             }
         }
@@ -772,82 +772,82 @@ public class NumberPicker extends LinearLayout {
         return this.solidColor;
     }
 
-    public void setOnValueChangedListener(InterfaceC2216g interfaceC2216g) {
-        this.f7805q = interfaceC2216g;
+    public void setOnValueChangedListener(ActionCallback3 interfaceC2216g) {
+        this.actionCallback3 = interfaceC2216g;
     }
 
-    public void setOnScrollListener(InterfaceC2215f interfaceC2215f) {
-        this.f7806r = interfaceC2215f;
+    public void setOnScrollListener(ActionCallback2 interfaceC2215f) {
+        this.actionCallback2 = interfaceC2215f;
     }
 
-    public void setFormatter(InterfaceC2213d interfaceC2213d) {
-        if (interfaceC2213d != this.f7807s) {
-            this.f7807s = interfaceC2213d;
-            m1637f();
-            m1630i();
+    public void setFormatter(ActionCallback interfaceC2213d) {
+        if (interfaceC2213d != this.actionCallback) {
+            this.actionCallback = interfaceC2213d;
+            performAction9();
+            checkCondition5();
         }
     }
 
     public void setValue(int i) {
-        m1673a(i, false);
+        updateContent14(i, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m1651c() {
+    public void performAction12() {
         InputMethodManager inputMethodManager = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
         if (inputMethodManager != null) {
-            if (this.f7776Q) {
-                this.f7792d.setVisibility(View.VISIBLE);
+            if (this.isEnabled2) {
+                this.npNumberpickerInput.setVisibility(View.VISIBLE);
             }
-            this.f7792d.requestFocus();
-            inputMethodManager.showSoftInput(this.f7792d, 0);
+            this.npNumberpickerInput.requestFocus();
+            inputMethodManager.showSoftInput(this.npNumberpickerInput, 0);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public void m1645d() {
+    public void performAction11() {
         InputMethodManager inputMethodManager = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (inputMethodManager != null && inputMethodManager.isActive(this.f7792d)) {
+        if (inputMethodManager != null && inputMethodManager.isActive(this.npNumberpickerInput)) {
             inputMethodManager.hideSoftInputFromWindow(getWindowToken(), 0);
-            if (this.f7776Q) {
-                this.f7792d.setVisibility(View.INVISIBLE);
+            if (this.isEnabled2) {
+                this.npNumberpickerInput.setVisibility(View.INVISIBLE);
             }
         }
     }
 
     /* renamed from: e */
-    private void m1640e() {
+    private void performAction10() {
         int i;
         int i2 = 0;
-        if (this.f7798j) {
-            if (this.f7801m == null) {
+        if (this.isEnabled7) {
+            if (this.stringArray == null) {
                 float f = 0.0f;
                 int i3 = 0;
                 while (i3 <= 9) {
-                    float measureText = this.f7811w.measureText(m1636f(i3));
+                    float measureText = this.paint.measureText(buildText3(i3));
                     if (measureText <= f) {
                         measureText = f;
                     }
                     i3++;
                     f = measureText;
                 }
-                for (int i4 = this.f7803o; i4 > 0; i4 /= 10) {
+                for (int i4 = this.stateValue12; i4 > 0; i4 /= 10) {
                     i2++;
                 }
                 i = (int) (i2 * f);
             } else {
-                int length = this.f7801m.length;
+                int length = this.stringArray.length;
                 i = 0;
                 for (int i5 = 0; i5 < length; i5++) {
-                    float measureText2 = this.f7811w.measureText(this.f7801m[i5]);
+                    float measureText2 = this.paint.measureText(this.stringArray[i5]);
                     if (measureText2 > i) {
                         i = (int) measureText2;
                     }
                 }
             }
-            int paddingLeft = i + this.f7792d.getPaddingLeft() + this.f7792d.getPaddingRight();
+            int paddingLeft = i + this.npNumberpickerInput.getPaddingLeft() + this.npNumberpickerInput.getPaddingRight();
             if (this.internalMaxWidth != paddingLeft) {
                 if (paddingLeft > this.internalMinWidth) {
                     this.internalMaxWidth = paddingLeft;
@@ -860,81 +860,81 @@ public class NumberPicker extends LinearLayout {
     }
 
     public boolean getWrapSelectorWheel() {
-        return this.f7774O;
+        return this.isEnabled;
     }
 
     public void setWrapSelectorWheel(boolean z) {
-        boolean z2 = this.f7803o - this.f7802n >= this.f7810v.length;
-        if ((!z || z2) && z != this.f7774O) {
-            this.f7774O = z;
+        boolean z2 = this.stateValue12 - this.stateValue11 >= this.intArray.length;
+        if ((!z || z2) && z != this.isEnabled) {
+            this.isEnabled = z;
         }
     }
 
     public void setOnLongPressUpdateInterval(long j) {
-        this.f7808t = j;
+        this.timeMs2 = j;
     }
 
     public int getValue() {
-        return this.f7804p;
+        return this.stateValue13;
     }
 
     public int getMinValue() {
-        return this.f7802n;
+        return this.stateValue11;
     }
 
     public void setMinValue(int i) {
-        if (this.f7802n != i) {
+        if (this.stateValue11 != i) {
             if (i < 0) {
                 throw new IllegalArgumentException("minValue must be >= 0");
             }
-            this.f7802n = i;
-            if (this.f7802n > this.f7804p) {
-                this.f7804p = this.f7802n;
+            this.stateValue11 = i;
+            if (this.stateValue11 > this.stateValue13) {
+                this.stateValue13 = this.stateValue11;
             }
-            setWrapSelectorWheel(this.f7803o - this.f7802n > this.f7810v.length);
-            m1637f();
-            m1630i();
-            m1640e();
+            setWrapSelectorWheel(this.stateValue12 - this.stateValue11 > this.intArray.length);
+            performAction9();
+            checkCondition5();
+            performAction10();
             invalidate();
         }
     }
 
     public int getMaxValue() {
-        return this.f7803o;
+        return this.stateValue12;
     }
 
     public void setMaxValue(int i) {
-        if (this.f7803o != i) {
+        if (this.stateValue12 != i) {
             if (i < 0) {
                 throw new IllegalArgumentException("maxValue must be >= 0");
             }
-            this.f7803o = i;
-            if (this.f7803o < this.f7804p) {
-                this.f7804p = this.f7803o;
+            this.stateValue12 = i;
+            if (this.stateValue12 < this.stateValue13) {
+                this.stateValue13 = this.stateValue12;
             }
-            setWrapSelectorWheel(this.f7803o - this.f7802n > this.f7810v.length);
-            m1637f();
-            m1630i();
-            m1640e();
+            setWrapSelectorWheel(this.stateValue12 - this.stateValue11 > this.intArray.length);
+            performAction9();
+            checkCondition5();
+            performAction10();
             invalidate();
         }
     }
 
     public String[] getDisplayedValues() {
-        return this.f7801m;
+        return this.stringArray;
     }
 
     public void setDisplayedValues(String[] strArr) {
-        if (this.f7801m != strArr) {
-            this.f7801m = strArr;
-            if (this.f7801m != null) {
-                this.f7792d.setRawInputType(524289);
+        if (this.stringArray != strArr) {
+            this.stringArray = strArr;
+            if (this.stringArray != null) {
+                this.npNumberpickerInput.setRawInputType(524289);
             } else {
-                this.f7792d.setRawInputType(2);
+                this.npNumberpickerInput.setRawInputType(2);
             }
-            m1630i();
-            m1637f();
-            m1640e();
+            checkCondition5();
+            performAction9();
+            performAction10();
         }
     }
 
@@ -951,43 +951,43 @@ public class NumberPicker extends LinearLayout {
     @Override // android.view.ViewGroup, android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        m1622m();
+        performAction3();
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     protected void onDraw(Canvas canvas) {
-        if (!this.f7776Q) {
+        if (!this.isEnabled2) {
             super.onDraw(canvas);
             return;
         }
         float right = (getRight() - getLeft()) / 2;
-        float f = this.f7760A;
-        if (this.virtualButtonPressedDrawable != null && this.f7779T == 0) {
-            if (this.f7786ac) {
+        float f = this.stateValue;
+        if (this.virtualButtonPressedDrawable != null && this.stateValue6 == 0) {
+            if (this.isEnabled6) {
                 this.virtualButtonPressedDrawable.setState(PRESSED_ENABLED_STATE_SET);
-                this.virtualButtonPressedDrawable.setBounds(0, 0, getRight(), this.f7782W);
+                this.virtualButtonPressedDrawable.setBounds(0, 0, getRight(), this.height);
                 this.virtualButtonPressedDrawable.draw(canvas);
             }
-            if (this.f7785ab) {
+            if (this.isEnabled5) {
                 this.virtualButtonPressedDrawable.setState(PRESSED_ENABLED_STATE_SET);
-                this.virtualButtonPressedDrawable.setBounds(0, this.f7783Z, getRight(), getBottom());
+                this.virtualButtonPressedDrawable.setBounds(0, this.height2, getRight(), getBottom());
                 this.virtualButtonPressedDrawable.draw(canvas);
             }
         }
-        int[] iArr = this.f7810v;
+        int[] iArr = this.intArray;
         float f2 = f;
         for (int i = 0; i < iArr.length; i++) {
-            String str = this.f7809u.get(iArr[i]);
-            if (i != 1 || this.f7792d.getVisibility() != View.VISIBLE) {
-                canvas.drawText(str, right, f2, this.f7811w);
+            String str = this.stringMap.get(iArr[i]);
+            if (i != 1 || this.npNumberpickerInput.getVisibility() != View.VISIBLE) {
+                canvas.drawText(str, right, f2, this.paint);
             }
-            f2 += this.f7813y;
+            f2 += this.stateValue14;
         }
         if (this.selectionDivider != null) {
-            int i2 = this.f7782W;
+            int i2 = this.height;
             this.selectionDivider.setBounds(0, i2, getRight(), this.selectionDividerHeight + i2);
             this.selectionDivider.draw(canvas);
-            int i3 = this.f7783Z;
+            int i3 = this.height2;
             this.selectionDivider.setBounds(0, i3 - this.selectionDividerHeight, getRight(), i3);
             this.selectionDivider.draw(canvas);
         }
@@ -998,23 +998,23 @@ public class NumberPicker extends LinearLayout {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         accessibilityEvent.setClassName(NumberPicker.class.getName());
         accessibilityEvent.setScrollable(true);
-        accessibilityEvent.setScrollY((this.f7802n + this.f7804p) * this.f7813y);
-        accessibilityEvent.setMaxScrollY((this.f7803o - this.f7802n) * this.f7813y);
+        accessibilityEvent.setScrollY((this.stateValue11 + this.stateValue13) * this.stateValue14);
+        accessibilityEvent.setMaxScrollY((this.stateValue12 - this.stateValue11) * this.stateValue14);
     }
 
     @Override // android.view.View
     public AccessibilityNodeProvider getAccessibilityNodeProvider() {
-        if (!this.f7776Q) {
+        if (!this.isEnabled2) {
             return super.getAccessibilityNodeProvider();
         }
-        if (this.f7787ad == null) {
-            this.f7787ad = new C2219j();
+        if (this.itemHolder == null) {
+            this.itemHolder = new ItemHolder();
         }
-        return this.f7787ad.f7834a;
+        return this.itemHolder.customAccessibilityNodeProvider;
     }
 
     /* renamed from: a */
-    private int m1675a(int i, int i2) {
+    private int computeValue5(int i, int i2) {
         if (i2 != -1) {
             int size = View.MeasureSpec.getSize(i);
             int mode = View.MeasureSpec.getMode(i);
@@ -1033,15 +1033,15 @@ public class NumberPicker extends LinearLayout {
     }
 
     /* renamed from: b */
-    private int m1657b(int i, int i2, int i3) {
+    private int computeValue2(int i, int i2, int i3) {
         if (i != -1) {
-            return m1674a(Math.max(i, i2), i3, 0);
+            return computeValue4(Math.max(i, i2), i3, 0);
         }
         return i2;
     }
 
     /* renamed from: a */
-    public static int m1674a(int i, int i2, int i3) {
+    public static int computeValue4(int i, int i2, int i3) {
         int mode = View.MeasureSpec.getMode(i2);
         int size = View.MeasureSpec.getSize(i2);
         switch (mode) {
@@ -1059,161 +1059,161 @@ public class NumberPicker extends LinearLayout {
     }
 
     /* renamed from: f */
-    private void m1637f() {
-        this.f7809u.clear();
-        int[] iArr = this.f7810v;
+    private void performAction9() {
+        this.stringMap.clear();
+        int[] iArr = this.intArray;
         int value = getValue();
-        for (int i = 0; i < this.f7810v.length; i++) {
+        for (int i = 0; i < this.intArray.length; i++) {
             int i2 = (i - 1) + value;
-            if (this.f7774O) {
-                i2 = m1650c(i2);
+            if (this.isEnabled) {
+                i2 = computeValue(i2);
             }
             iArr[i] = i2;
-            m1644d(iArr[i]);
+            updateContent8(iArr[i]);
         }
     }
 
     /* renamed from: a */
-    private void m1673a(int i, boolean z) {
+    private void updateContent14(int i, boolean z) {
         int min;
-        if (this.f7804p != i) {
-            if (this.f7774O) {
-                min = m1650c(i);
+        if (this.stateValue13 != i) {
+            if (this.isEnabled) {
+                min = computeValue(i);
             } else {
-                min = Math.min(Math.max(i, this.f7802n), this.f7803o);
+                min = Math.min(Math.max(i, this.stateValue11), this.stateValue12);
             }
-            int i2 = this.f7804p;
-            this.f7804p = min;
-            m1630i();
+            int i2 = this.stateValue13;
+            this.stateValue13 = min;
+            checkCondition5();
             if (z) {
-                m1658b(i2, min);
+                updateContent10(i2, min);
             }
-            m1637f();
+            performAction9();
             invalidate();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1663a(boolean z) {
-        if (this.f7776Q) {
-            this.f7792d.setVisibility(View.INVISIBLE);
-            if (!m1671a(this.f7761B)) {
-                m1671a(this.f7762C);
+    public void updateContent13(boolean z) {
+        if (this.isEnabled2) {
+            this.npNumberpickerInput.setVisibility(View.INVISIBLE);
+            if (!checkCondition8(this.scroller)) {
+                checkCondition8(this.scroller2);
             }
-            this.f7763D = 0;
+            this.stateValue2 = 0;
             if (z) {
-                this.f7761B.startScroll(0, 0, 0, -this.f7813y, 300);
+                this.scroller.startScroll(0, 0, 0, -this.stateValue14, 300);
             } else {
-                this.f7761B.startScroll(0, 0, 0, this.f7813y, 300);
+                this.scroller.startScroll(0, 0, 0, this.stateValue14, 300);
             }
             invalidate();
         } else if (z) {
-            m1673a(this.f7804p + 1, true);
+            updateContent14(this.stateValue13 + 1, true);
         } else {
-            m1673a(this.f7804p - 1, true);
+            updateContent14(this.stateValue13 - 1, true);
         }
     }
 
     /* renamed from: g */
-    private void m1634g() {
-        m1637f();
-        int[] iArr = this.f7810v;
-        this.f7800l = (int) ((((getBottom() - getTop()) - (iArr.length * this.f7799k)) / iArr.length) + 0.5f);
-        this.f7813y = this.f7799k + this.f7800l;
-        this.f7814z = (this.f7792d.getBaseline() + this.f7792d.getTop()) - (this.f7813y * 1);
-        this.f7760A = this.f7814z;
-        m1630i();
+    private void performAction8() {
+        performAction9();
+        int[] iArr = this.intArray;
+        this.stateValue10 = (int) ((((getBottom() - getTop()) - (iArr.length * this.stateValue9)) / iArr.length) + 0.5f);
+        this.stateValue14 = this.stateValue9 + this.stateValue10;
+        this.stateValue15 = (this.npNumberpickerInput.getBaseline() + this.npNumberpickerInput.getTop()) - (this.stateValue14 * 1);
+        this.stateValue = this.stateValue15;
+        checkCondition5();
     }
 
     /* renamed from: h */
-    private void m1632h() {
+    private void performAction7() {
         setVerticalFadingEdgeEnabled(true);
-        setFadingEdgeLength(((getBottom() - getTop()) - this.f7799k) / 2);
+        setFadingEdgeLength(((getBottom() - getTop()) - this.stateValue9) / 2);
     }
 
     /* renamed from: b */
-    private void m1656b(Scroller scroller) {
-        if (scroller == this.f7761B) {
-            if (!m1620n()) {
-                m1630i();
+    private void handleScroller(Scroller scroller) {
+        if (scroller == this.scroller) {
+            if (!checkCondition4()) {
+                checkCondition5();
             }
-            m1676a(0);
-        } else if (this.f7779T != 1) {
-            m1630i();
+            updateContent15(0);
+        } else if (this.stateValue6 != 1) {
+            checkCondition5();
         }
     }
 
     /* renamed from: a */
-    private void m1676a(int i) {
-        if (this.f7779T != i) {
-            this.f7779T = i;
-            if (this.f7806r != null) {
-                this.f7806r.m1605a(this, i);
+    private void updateContent15(int i) {
+        if (this.stateValue6 != i) {
+            this.stateValue6 = i;
+            if (this.actionCallback2 != null) {
+                this.actionCallback2.handleNumberPicker2(this, i);
             }
         }
     }
 
     /* renamed from: b */
-    private void m1659b(int i) {
-        this.f7763D = 0;
+    private void updateContent11(int i) {
+        this.stateValue2 = 0;
         if (i > 0) {
-            this.f7761B.fling(0, 0, 0, i, 0, 0, 0, VIPPolicy.Entry.MAX_LIMIT);
+            this.scroller.fling(0, 0, 0, i, 0, 0, 0, VIPPolicy.Entry.MAX_LIMIT);
         } else {
-            this.f7761B.fling(0, VIPPolicy.Entry.MAX_LIMIT, 0, i, 0, 0, 0, VIPPolicy.Entry.MAX_LIMIT);
+            this.scroller.fling(0, VIPPolicy.Entry.MAX_LIMIT, 0, i, 0, 0, 0, VIPPolicy.Entry.MAX_LIMIT);
         }
         invalidate();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public int m1650c(int i) {
-        if (i > this.f7803o) {
-            return (this.f7802n + ((i - this.f7803o) % (this.f7803o - this.f7802n))) - 1;
+    public int computeValue(int i) {
+        if (i > this.stateValue12) {
+            return (this.stateValue11 + ((i - this.stateValue12) % (this.stateValue12 - this.stateValue11))) - 1;
         }
-        if (i < this.f7802n) {
-            return (this.f7803o - ((this.f7802n - i) % (this.f7803o - this.f7802n))) + 1;
+        if (i < this.stateValue11) {
+            return (this.stateValue12 - ((this.stateValue11 - i) % (this.stateValue12 - this.stateValue11))) + 1;
         }
         return i;
     }
 
     /* renamed from: a */
-    private void m1661a(int[] iArr) {
+    private void handleIntArray2(int[] iArr) {
         for (int i = 0; i < iArr.length - 1; i++) {
             iArr[i] = iArr[i + 1];
         }
         int i2 = iArr[iArr.length - 2] + 1;
-        if (this.f7774O && i2 > this.f7803o) {
-            i2 = this.f7802n;
+        if (this.isEnabled && i2 > this.stateValue12) {
+            i2 = this.stateValue11;
         }
         iArr[iArr.length - 1] = i2;
-        m1644d(i2);
+        updateContent8(i2);
     }
 
     /* renamed from: b */
-    private void m1652b(int[] iArr) {
+    private void handleIntArray(int[] iArr) {
         for (int length = iArr.length - 1; length > 0; length--) {
             iArr[length] = iArr[length - 1];
         }
         int i = iArr[1] - 1;
-        if (this.f7774O && i < this.f7802n) {
-            i = this.f7803o;
+        if (this.isEnabled && i < this.stateValue11) {
+            i = this.stateValue12;
         }
         iArr[0] = i;
-        m1644d(i);
+        updateContent8(i);
     }
 
     /* renamed from: d */
-    private void m1644d(int i) {
+    private void updateContent8(int i) {
         String str;
-        SparseArray<String> sparseArray = this.f7809u;
+        SparseArray<String> sparseArray = this.stringMap;
         if (sparseArray.get(i) == null) {
-            if (i < this.f7802n || i > this.f7803o) {
+            if (i < this.stateValue11 || i > this.stateValue12) {
                 str = "";
-            } else if (this.f7801m != null) {
-                str = this.f7801m[i - this.f7802n];
+            } else if (this.stringArray != null) {
+                str = this.stringArray[i - this.stateValue11];
             } else {
-                str = m1639e(i);
+                str = buildText4(i);
             }
             sparseArray.put(i, str);
         }
@@ -1221,100 +1221,100 @@ public class NumberPicker extends LinearLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: e */
-    public String m1639e(int i) {
-        return this.f7807s != null ? this.f7807s.mo1596a(i) : m1636f(i);
+    public String buildText4(int i) {
+        return this.actionCallback != null ? this.actionCallback.buildText5(i) : buildText3(i);
     }
 
     /* renamed from: a */
-    private void m1672a(View view) {
+    private void handleView(View view) {
         String valueOf = String.valueOf(((TextView) view).getText());
         if (TextUtils.isEmpty(valueOf)) {
-            m1630i();
+            checkCondition5();
         } else {
-            m1673a(m1664a(valueOf.toString()), true);
+            updateContent14(computeValue3(valueOf.toString()), true);
         }
     }
 
     /* renamed from: i */
-    private boolean m1630i() {
-        String m1639e = this.f7801m == null ? m1639e(this.f7804p) : this.f7801m[this.f7804p - this.f7802n];
-        if (!TextUtils.isEmpty(m1639e) && !m1639e.equals(this.f7792d.getText().toString())) {
-            this.f7792d.setText(m1639e);
+    private boolean checkCondition5() {
+        String buildText4 = this.stringArray == null ? buildText4(this.stateValue13) : this.stringArray[this.stateValue13 - this.stateValue11];
+        if (!TextUtils.isEmpty(buildText4) && !buildText4.equals(this.npNumberpickerInput.getText().toString())) {
+            this.npNumberpickerInput.setText(buildText4);
             return true;
         }
         return false;
     }
 
     /* renamed from: b */
-    private void m1658b(int i, int i2) {
-        if (this.f7805q != null) {
-            this.f7805q.m1604a(this, i, this.f7804p);
+    private void updateContent10(int i, int i2) {
+        if (this.actionCallback3 != null) {
+            this.actionCallback3.handleNumberPicker(this, i, this.stateValue13);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1662a(boolean z, long j) {
-        if (this.f7765F == null) {
-            this.f7765F = new RunnableC2212c();
+    public void updateContent12(boolean z, long j) {
+        if (this.actionRunnable2 == null) {
+            this.actionRunnable2 = new ActionRunnable2();
         } else {
-            removeCallbacks(this.f7765F);
+            removeCallbacks(this.actionRunnable2);
         }
-        this.f7765F.m1606a(z);
-        postDelayed(this.f7765F, j);
+        this.actionRunnable2.setIsEnabled8(z);
+        postDelayed(this.actionRunnable2, j);
     }
 
     /* renamed from: j */
-    private void m1628j() {
-        if (this.f7765F != null) {
-            removeCallbacks(this.f7765F);
+    private void performAction6() {
+        if (this.actionRunnable2 != null) {
+            removeCallbacks(this.actionRunnable2);
         }
     }
 
     /* renamed from: k */
-    private void m1626k() {
-        if (this.f7766G == null) {
-            this.f7766G = new RunnableC2211b();
+    private void performAction5() {
+        if (this.actionRunnable == null) {
+            this.actionRunnable = new ActionRunnable();
         } else {
-            removeCallbacks(this.f7766G);
+            removeCallbacks(this.actionRunnable);
         }
-        postDelayed(this.f7766G, ViewConfiguration.getLongPressTimeout());
+        postDelayed(this.actionRunnable, ViewConfiguration.getLongPressTimeout());
     }
 
     /* renamed from: l */
-    private void m1624l() {
-        if (this.f7766G != null) {
-            removeCallbacks(this.f7766G);
+    private void performAction4() {
+        if (this.actionRunnable != null) {
+            removeCallbacks(this.actionRunnable);
         }
     }
 
     /* renamed from: m */
-    private void m1622m() {
-        if (this.f7765F != null) {
-            removeCallbacks(this.f7765F);
+    private void performAction3() {
+        if (this.actionRunnable2 != null) {
+            removeCallbacks(this.actionRunnable2);
         }
-        if (this.f7764E != null) {
-            removeCallbacks(this.f7764E);
+        if (this.actionRunnable4 != null) {
+            removeCallbacks(this.actionRunnable4);
         }
-        if (this.f7766G != null) {
-            removeCallbacks(this.f7766G);
+        if (this.actionRunnable != null) {
+            removeCallbacks(this.actionRunnable);
         }
-        this.f7788ae.m1603a();
+        this.actionRunnable3.performAction2();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public int m1664a(String str) {
-        if (this.f7801m == null) {
+    public int computeValue3(String str) {
+        if (this.stringArray == null) {
             try {
                 return Integer.parseInt(str);
             } catch (NumberFormatException e) {
             }
         } else {
-            for (int i = 0; i < this.f7801m.length; i++) {
+            for (int i = 0; i < this.stringArray.length; i++) {
                 str = str.toLowerCase();
-                if (this.f7801m[i].toLowerCase().startsWith(str)) {
-                    return i + this.f7802n;
+                if (this.stringArray[i].toLowerCase().startsWith(str)) {
+                    return i + this.stateValue11;
                 }
             }
             try {
@@ -1322,26 +1322,26 @@ public class NumberPicker extends LinearLayout {
             } catch (NumberFormatException e2) {
             }
         }
-        return this.f7802n;
+        return this.stateValue11;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m1649c(int i, int i2) {
-        if (this.f7764E == null) {
-            this.f7764E = new RunnableC2218i();
+    public void updateContent9(int i, int i2) {
+        if (this.actionRunnable4 == null) {
+            this.actionRunnable4 = new ActionRunnable4();
         } else {
-            removeCallbacks(this.f7764E);
+            removeCallbacks(this.actionRunnable4);
         }
-        this.f7764E.f7832b = i;
-        this.f7764E.f7833c = i2;
-        post(this.f7764E);
+        this.actionRunnable4.stateValue20 = i;
+        this.actionRunnable4.stateValue21 = i2;
+        post(this.actionRunnable4);
     }
 
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$e */
     /* loaded from: classes.dex */
-    class C2214e extends NumberKeyListener {
-        C2214e() {
+    class InternalNumberKeyListener extends NumberKeyListener {
+        InternalNumberKeyListener() {
         }
 
         @Override // android.text.method.KeyListener
@@ -1351,14 +1351,14 @@ public class NumberPicker extends LinearLayout {
 
         @Override // android.text.method.NumberKeyListener
         protected char[] getAcceptedChars() {
-            return NumberPicker.f7759ag;
+            return NumberPicker.CONST_CHAR_ARRAY;
         }
 
         @Override // android.text.method.NumberKeyListener, android.text.InputFilter
         public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
             String valueOf = null;
             String[] strArr;
-            if (NumberPicker.this.f7801m == null) {
+            if (NumberPicker.this.stringArray == null) {
                 CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
                 if (filter == null) {
                     filter = charSequence.subSequence(i, i2);
@@ -1367,7 +1367,7 @@ public class NumberPicker extends LinearLayout {
                 if ("".equals(str)) {
                     return str;
                 }
-                if (NumberPicker.this.m1664a(str) > NumberPicker.this.f7803o) {
+                if (NumberPicker.this.computeValue3(str) > NumberPicker.this.stateValue12) {
                     return "";
                 }
                 return filter;
@@ -1377,9 +1377,9 @@ public class NumberPicker extends LinearLayout {
             }
             String str2 = String.valueOf(spanned.subSequence(0, i3)) + ((Object) valueOf) + ((Object) spanned.subSequence(i4, spanned.length()));
             String lowerCase = String.valueOf(str2).toLowerCase();
-            for (String str3 : NumberPicker.this.f7801m) {
+            for (String str3 : NumberPicker.this.stringArray) {
                 if (str3.toLowerCase().startsWith(lowerCase)) {
-                    NumberPicker.this.m1649c(str2.length(), str3.length());
+                    NumberPicker.this.updateContent9(str2.length(), str3.length());
                     return str3.subSequence(i3, str3.length());
                 }
             }
@@ -1388,14 +1388,14 @@ public class NumberPicker extends LinearLayout {
     }
 
     /* renamed from: n */
-    private boolean m1620n() {
-        int i = this.f7814z - this.f7760A;
+    private boolean checkCondition4() {
+        int i = this.stateValue15 - this.stateValue;
         if (i != 0) {
-            this.f7763D = 0;
-            if (Math.abs(i) > this.f7813y / 2) {
-                i += i > 0 ? -this.f7813y : this.f7813y;
+            this.stateValue2 = 0;
+            if (Math.abs(i) > this.stateValue14 / 2) {
+                i += i > 0 ? -this.stateValue14 : this.stateValue14;
             }
-            this.f7762C.startScroll(0, 0, 0, i, 800);
+            this.scroller2.startScroll(0, 0, 0, i, 800);
             invalidate();
             return true;
         }
@@ -1405,85 +1405,85 @@ public class NumberPicker extends LinearLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$h */
     /* loaded from: classes.dex */
-    public class RunnableC2217h implements Runnable {
+    public class ActionRunnable3 implements Runnable {
 
         /* renamed from: b */
-        private final int f7827b = 1;
+        private final int stateValue16 = 1;
 
         /* renamed from: c */
-        private final int f7828c = 2;
+        private final int stateValue17 = 2;
 
         /* renamed from: d */
-        private int f7829d;
+        private int stateValue18;
 
         /* renamed from: e */
-        private int f7830e;
+        private int stateValue19;
 
-        RunnableC2217h() {
+        ActionRunnable3() {
         }
 
         /* renamed from: a */
-        public void m1603a() {
-            this.f7830e = 0;
-            this.f7829d = 0;
+        public void performAction2() {
+            this.stateValue19 = 0;
+            this.stateValue18 = 0;
             NumberPicker.this.removeCallbacks(this);
-            if (NumberPicker.this.f7785ab) {
-                NumberPicker.this.f7785ab = false;
-                NumberPicker.this.invalidate(0, NumberPicker.this.f7783Z, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
+            if (NumberPicker.this.isEnabled5) {
+                NumberPicker.this.isEnabled5 = false;
+                NumberPicker.this.invalidate(0, NumberPicker.this.height2, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
             }
-            NumberPicker.this.f7786ac = false;
-            if (NumberPicker.this.f7786ac) {
-                NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.f7782W);
+            NumberPicker.this.isEnabled6 = false;
+            if (NumberPicker.this.isEnabled6) {
+                NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.height);
             }
         }
 
         /* renamed from: a */
-        public void m1602a(int i) {
-            m1603a();
-            this.f7830e = 1;
-            this.f7829d = i;
+        public void updateContent3(int i) {
+            performAction2();
+            this.stateValue19 = 1;
+            this.stateValue18 = i;
             NumberPicker.this.postDelayed(this, ViewConfiguration.getTapTimeout());
         }
 
         /* renamed from: b */
-        public void m1601b(int i) {
-            m1603a();
-            this.f7830e = 2;
-            this.f7829d = i;
+        public void updateContent2(int i) {
+            performAction2();
+            this.stateValue19 = 2;
+            this.stateValue18 = i;
             NumberPicker.this.post(this);
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            switch (this.f7830e) {
+            switch (this.stateValue19) {
                 case 1:
-                    switch (this.f7829d) {
+                    switch (this.stateValue18) {
                         case 1:
-                            NumberPicker.this.f7785ab = true;
-                            NumberPicker.this.invalidate(0, NumberPicker.this.f7783Z, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
+                            NumberPicker.this.isEnabled5 = true;
+                            NumberPicker.this.invalidate(0, NumberPicker.this.height2, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
                             return;
                         case 2:
-                            NumberPicker.this.f7786ac = true;
-                            NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.f7782W);
+                            NumberPicker.this.isEnabled6 = true;
+                            NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.height);
                             return;
                         default:
                             return;
                     }
                 case 2:
-                    switch (this.f7829d) {
+                    switch (this.stateValue18) {
                         case 1:
-                            if (!NumberPicker.this.f7785ab) {
+                            if (!NumberPicker.this.isEnabled5) {
                                 NumberPicker.this.postDelayed(this, ViewConfiguration.getPressedStateDuration());
                             }
-                            NumberPicker.m1669a(NumberPicker.this, 1);
-                            NumberPicker.this.invalidate(0, NumberPicker.this.f7783Z, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
+                            NumberPicker.checkCondition7(NumberPicker.this, 1);
+                            NumberPicker.this.invalidate(0, NumberPicker.this.height2, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
                             return;
                         case 2:
-                            if (!NumberPicker.this.f7786ac) {
+                            if (!NumberPicker.this.isEnabled6) {
                                 NumberPicker.this.postDelayed(this, ViewConfiguration.getPressedStateDuration());
                             }
-                            NumberPicker.m1654b(NumberPicker.this, 1);
-                            NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.f7782W);
+                            NumberPicker.checkCondition6(NumberPicker.this, 1);
+                            NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.height);
                             return;
                         default:
                             return;
@@ -1497,44 +1497,44 @@ public class NumberPicker extends LinearLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$i */
     /* loaded from: classes.dex */
-    public class RunnableC2218i implements Runnable {
+    public class ActionRunnable4 implements Runnable {
 
         /* renamed from: b */
-        private int f7832b;
+        private int stateValue20;
 
         /* renamed from: c */
-        private int f7833c;
+        private int stateValue21;
 
-        RunnableC2218i() {
+        ActionRunnable4() {
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            NumberPicker.this.f7792d.setSelection(this.f7832b, this.f7833c);
+            NumberPicker.this.npNumberpickerInput.setSelection(this.stateValue20, this.stateValue21);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$c */
     /* loaded from: classes.dex */
-    public class RunnableC2212c implements Runnable {
+    public class ActionRunnable2 implements Runnable {
 
         /* renamed from: b */
-        private boolean f7824b;
+        private boolean isEnabled8;
 
-        RunnableC2212c() {
+        ActionRunnable2() {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m1606a(boolean z) {
-            this.f7824b = z;
+        public void setIsEnabled8(boolean z) {
+            this.isEnabled8 = z;
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            NumberPicker.this.m1663a(this.f7824b);
-            NumberPicker.this.postDelayed(this, NumberPicker.this.f7808t);
+            NumberPicker.this.updateContent13(this.isEnabled8);
+            NumberPicker.this.postDelayed(this, NumberPicker.this.timeMs2);
         }
     }
 
@@ -1556,47 +1556,47 @@ public class NumberPicker extends LinearLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$b */
     /* loaded from: classes.dex */
-    public class RunnableC2211b implements Runnable {
-        RunnableC2211b() {
+    public class ActionRunnable implements Runnable {
+        ActionRunnable() {
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            NumberPicker.this.m1651c();
-            NumberPicker.this.f7780U = true;
+            NumberPicker.this.performAction12();
+            NumberPicker.this.isEnabled3 = true;
         }
     }
 
-    private C2219j getSupportAccessibilityNodeProvider() {
-        return new C2219j();
+    private ItemHolder getSupportAccessibilityNodeProvider() {
+        return new ItemHolder();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$j */
     /* loaded from: classes.dex */
-    public class C2219j {
+    public class ItemHolder {
 
         /* renamed from: a */
-        C2210a f7834a;
+        CustomAccessibilityNodeProvider customAccessibilityNodeProvider;
 
-        private C2219j() {
+        private ItemHolder() {
             if (Build.VERSION.SDK_INT >= 16) {
-                this.f7834a = new C2210a();
+                this.customAccessibilityNodeProvider = new CustomAccessibilityNodeProvider();
             }
         }
 
         /* renamed from: a */
-        public boolean m1597a(int i, int i2, Bundle bundle) {
-            if (this.f7834a != null) {
-                return this.f7834a.performAction(i, i2, bundle);
+        public boolean checkCondition(int i, int i2, Bundle bundle) {
+            if (this.customAccessibilityNodeProvider != null) {
+                return this.customAccessibilityNodeProvider.performAction(i, i2, bundle);
             }
             return false;
         }
 
         /* renamed from: a */
-        public void m1598a(int i, int i2) {
-            if (this.f7834a != null) {
-                this.f7834a.m1616a(i, i2);
+        public void updateContent(int i, int i2) {
+            if (this.customAccessibilityNodeProvider != null) {
+                this.customAccessibilityNodeProvider.updateContent6(i, i2);
             }
         }
     }
@@ -1604,34 +1604,34 @@ public class NumberPicker extends LinearLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.NumberPicker$a */
     /* loaded from: classes.dex */
-    public class C2210a extends AccessibilityNodeProvider {
+    public class CustomAccessibilityNodeProvider extends AccessibilityNodeProvider {
 
         /* renamed from: b */
-        private final Rect f7819b = new Rect();
+        private final Rect rect = new Rect();
 
         /* renamed from: c */
-        private final int[] f7820c = new int[2];
+        private final int[] intArray2 = new int[2];
 
         /* renamed from: d */
-        private int f7821d = Integer.MIN_VALUE;
+        private int stateValue22 = Integer.MIN_VALUE;
 
-        C2210a() {
+        CustomAccessibilityNodeProvider() {
         }
 
         @Override // android.view.accessibility.AccessibilityNodeProvider
         public AccessibilityNodeInfo createAccessibilityNodeInfo(int i) {
             switch (i) {
                 case -1:
-                    return m1615a(NumberPicker.this.getScrollX(), NumberPicker.this.getScrollY(), NumberPicker.this.getScrollX() + (NumberPicker.this.getRight() - NumberPicker.this.getLeft()), NumberPicker.this.getScrollY() + (NumberPicker.this.getBottom() - NumberPicker.this.getTop()));
+                    return getAccessibilityNodeInfo2(NumberPicker.this.getScrollX(), NumberPicker.this.getScrollY(), NumberPicker.this.getScrollX() + (NumberPicker.this.getRight() - NumberPicker.this.getLeft()), NumberPicker.this.getScrollY() + (NumberPicker.this.getBottom() - NumberPicker.this.getTop()));
                 case 0:
                 default:
                     return super.createAccessibilityNodeInfo(i);
                 case 1:
-                    return m1613a(1, m1608e(), NumberPicker.this.getScrollX(), NumberPicker.this.f7783Z - NumberPicker.this.selectionDividerHeight, (NumberPicker.this.getRight() - NumberPicker.this.getLeft()) + NumberPicker.this.getScrollX(), (NumberPicker.this.getBottom() - NumberPicker.this.getTop()) + NumberPicker.this.getScrollY());
+                    return getAccessibilityNodeInfo(1, buildText(), NumberPicker.this.getScrollX(), NumberPicker.this.height2 - NumberPicker.this.selectionDividerHeight, (NumberPicker.this.getRight() - NumberPicker.this.getLeft()) + NumberPicker.this.getScrollX(), (NumberPicker.this.getBottom() - NumberPicker.this.getTop()) + NumberPicker.this.getScrollY());
                 case 2:
-                    return m1618a();
+                    return getAccessibilityNodeInfo3();
                 case 3:
-                    return m1613a(3, m1609d(), NumberPicker.this.getScrollX(), NumberPicker.this.getScrollY(), (NumberPicker.this.getRight() - NumberPicker.this.getLeft()) + NumberPicker.this.getScrollX(), NumberPicker.this.selectionDividerHeight + NumberPicker.this.f7782W);
+                    return getAccessibilityNodeInfo(3, buildText2(), NumberPicker.this.getScrollX(), NumberPicker.this.getScrollY(), (NumberPicker.this.getRight() - NumberPicker.this.getLeft()) + NumberPicker.this.getScrollX(), NumberPicker.this.selectionDividerHeight + NumberPicker.this.height);
             }
         }
 
@@ -1644,9 +1644,9 @@ public class NumberPicker extends LinearLayout {
             ArrayList arrayList = new ArrayList();
             switch (i) {
                 case -1:
-                    m1612a(lowerCase, 3, arrayList);
-                    m1612a(lowerCase, 2, arrayList);
-                    m1612a(lowerCase, 1, arrayList);
+                    updateContent4(lowerCase, 3, arrayList);
+                    updateContent4(lowerCase, 2, arrayList);
+                    updateContent4(lowerCase, 1, arrayList);
                     return arrayList;
                 case 0:
                 default:
@@ -1654,7 +1654,7 @@ public class NumberPicker extends LinearLayout {
                 case 1:
                 case 2:
                 case 3:
-                    m1612a(lowerCase, i, arrayList);
+                    updateContent4(lowerCase, i, arrayList);
                     return arrayList;
             }
         }
@@ -1666,15 +1666,15 @@ public class NumberPicker extends LinearLayout {
                 case -1:
                     switch (i2) {
                         case 64:
-                            if (this.f7821d != i) {
-                                this.f7821d = i;
+                            if (this.stateValue22 != i) {
+                                this.stateValue22 = i;
                                 NumberPicker.this.performAccessibilityAction(64, null);
                                 return true;
                             }
                             return false;
                         case 128:
-                            if (this.f7821d == i) {
-                                this.f7821d = Integer.MIN_VALUE;
+                            if (this.stateValue22 == i) {
+                                this.stateValue22 = Integer.MIN_VALUE;
                                 NumberPicker.this.performAccessibilityAction(128, null);
                                 return true;
                             }
@@ -1682,7 +1682,7 @@ public class NumberPicker extends LinearLayout {
                         case 4096:
                             if (NumberPicker.this.isEnabled()) {
                                 if (NumberPicker.this.getWrapSelectorWheel() || NumberPicker.this.getValue() < NumberPicker.this.getMaxValue()) {
-                                    NumberPicker.this.m1663a(true);
+                                    NumberPicker.this.updateContent13(true);
                                     return true;
                                 }
                                 return false;
@@ -1691,7 +1691,7 @@ public class NumberPicker extends LinearLayout {
                         case 8192:
                             if (NumberPicker.this.isEnabled()) {
                                 if (NumberPicker.this.getWrapSelectorWheel() || NumberPicker.this.getValue() > NumberPicker.this.getMinValue()) {
-                                    NumberPicker.this.m1663a(false);
+                                    NumberPicker.this.updateContent13(false);
                                     return true;
                                 }
                                 return false;
@@ -1702,24 +1702,24 @@ public class NumberPicker extends LinearLayout {
                     switch (i2) {
                         case 16:
                             if (NumberPicker.this.isEnabled()) {
-                                NumberPicker.this.m1663a(true);
-                                m1616a(i, 1);
+                                NumberPicker.this.updateContent13(true);
+                                updateContent6(i, 1);
                                 return true;
                             }
                             return false;
                         case 64:
-                            if (this.f7821d != i) {
-                                this.f7821d = i;
-                                m1616a(i, 32768);
-                                NumberPicker.this.invalidate(0, NumberPicker.this.f7783Z, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
+                            if (this.stateValue22 != i) {
+                                this.stateValue22 = i;
+                                updateContent6(i, 32768);
+                                NumberPicker.this.invalidate(0, NumberPicker.this.height2, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
                                 return true;
                             }
                             return false;
                         case 128:
-                            if (this.f7821d == i) {
-                                this.f7821d = Integer.MIN_VALUE;
-                                m1616a(i, 65536);
-                                NumberPicker.this.invalidate(0, NumberPicker.this.f7783Z, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
+                            if (this.stateValue22 == i) {
+                                this.stateValue22 = Integer.MIN_VALUE;
+                                updateContent6(i, 65536);
+                                NumberPicker.this.invalidate(0, NumberPicker.this.height2, NumberPicker.this.getRight(), NumberPicker.this.getBottom());
                                 return true;
                             }
                             return false;
@@ -1729,63 +1729,63 @@ public class NumberPicker extends LinearLayout {
                 case 2:
                     switch (i2) {
                         case 1:
-                            if (!NumberPicker.this.isEnabled() || NumberPicker.this.f7792d.isFocused()) {
+                            if (!NumberPicker.this.isEnabled() || NumberPicker.this.npNumberpickerInput.isFocused()) {
                                 return false;
                             }
-                            return NumberPicker.this.f7792d.requestFocus();
+                            return NumberPicker.this.npNumberpickerInput.requestFocus();
                         case 2:
-                            if (NumberPicker.this.isEnabled() && NumberPicker.this.f7792d.isFocused()) {
-                                NumberPicker.this.f7792d.clearFocus();
+                            if (NumberPicker.this.isEnabled() && NumberPicker.this.npNumberpickerInput.isFocused()) {
+                                NumberPicker.this.npNumberpickerInput.clearFocus();
                                 return true;
                             }
                             return false;
                         case 16:
                             if (NumberPicker.this.isEnabled()) {
-                                NumberPicker.this.m1651c();
+                                NumberPicker.this.performAction12();
                                 return true;
                             }
                             return false;
                         case 64:
-                            if (this.f7821d != i) {
-                                this.f7821d = i;
-                                m1616a(i, 32768);
-                                NumberPicker.this.f7792d.invalidate();
+                            if (this.stateValue22 != i) {
+                                this.stateValue22 = i;
+                                updateContent6(i, 32768);
+                                NumberPicker.this.npNumberpickerInput.invalidate();
                                 return true;
                             }
                             return false;
                         case 128:
-                            if (this.f7821d == i) {
-                                this.f7821d = Integer.MIN_VALUE;
-                                m1616a(i, 65536);
-                                NumberPicker.this.f7792d.invalidate();
+                            if (this.stateValue22 == i) {
+                                this.stateValue22 = Integer.MIN_VALUE;
+                                updateContent6(i, 65536);
+                                NumberPicker.this.npNumberpickerInput.invalidate();
                                 return true;
                             }
                             return false;
                         default:
-                            return NumberPicker.this.f7792d.performAccessibilityAction(i2, bundle);
+                            return NumberPicker.this.npNumberpickerInput.performAccessibilityAction(i2, bundle);
                     }
                 case 3:
                     switch (i2) {
                         case 16:
                             if (NumberPicker.this.isEnabled()) {
-                                NumberPicker.this.m1663a(i == 1);
-                                m1616a(i, 1);
+                                NumberPicker.this.updateContent13(i == 1);
+                                updateContent6(i, 1);
                                 return true;
                             }
                             return false;
                         case 64:
-                            if (this.f7821d != i) {
-                                this.f7821d = i;
-                                m1616a(i, 32768);
-                                NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.f7782W);
+                            if (this.stateValue22 != i) {
+                                this.stateValue22 = i;
+                                updateContent6(i, 32768);
+                                NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.height);
                                 return true;
                             }
                             return false;
                         case 128:
-                            if (this.f7821d == i) {
-                                this.f7821d = Integer.MIN_VALUE;
-                                m1616a(i, 65536);
-                                NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.f7782W);
+                            if (this.stateValue22 == i) {
+                                this.stateValue22 = Integer.MIN_VALUE;
+                                updateContent6(i, 65536);
+                                NumberPicker.this.invalidate(0, 0, NumberPicker.this.getRight(), NumberPicker.this.height);
                                 return true;
                             }
                             return false;
@@ -1797,20 +1797,20 @@ public class NumberPicker extends LinearLayout {
         }
 
         /* renamed from: a */
-        public void m1616a(int i, int i2) {
+        public void updateContent6(int i, int i2) {
             switch (i) {
                 case 1:
-                    if (m1610c()) {
-                        m1614a(i, i2, m1608e());
+                    if (checkCondition2()) {
+                        updateContent5(i, i2, buildText());
                         return;
                     }
                     return;
                 case 2:
-                    m1617a(i2);
+                    updateContent7(i2);
                     return;
                 case 3:
-                    if (m1611b()) {
-                        m1614a(i, i2, m1609d());
+                    if (checkCondition3()) {
+                        updateContent5(i, i2, buildText2());
                         return;
                     }
                     return;
@@ -1820,18 +1820,18 @@ public class NumberPicker extends LinearLayout {
         }
 
         /* renamed from: a */
-        private void m1617a(int i) {
+        private void updateContent7(int i) {
             if (((AccessibilityManager) NumberPicker.this.getContext().getSystemService(Context.ACCESSIBILITY_SERVICE)).isEnabled()) {
                 AccessibilityEvent obtain = AccessibilityEvent.obtain(i);
-                NumberPicker.this.f7792d.onInitializeAccessibilityEvent(obtain);
-                NumberPicker.this.f7792d.onPopulateAccessibilityEvent(obtain);
+                NumberPicker.this.npNumberpickerInput.onInitializeAccessibilityEvent(obtain);
+                NumberPicker.this.npNumberpickerInput.onPopulateAccessibilityEvent(obtain);
                 obtain.setSource(NumberPicker.this, 2);
                 NumberPicker.this.requestSendAccessibilityEvent(NumberPicker.this, obtain);
             }
         }
 
         /* renamed from: a */
-        private void m1614a(int i, int i2, String str) {
+        private void updateContent5(int i, int i2, String str) {
             if (((AccessibilityManager) NumberPicker.this.getContext().getSystemService(Context.ACCESSIBILITY_SERVICE)).isEnabled()) {
                 AccessibilityEvent obtain = AccessibilityEvent.obtain(i2);
                 obtain.setClassName(Button.class.getName());
@@ -1844,19 +1844,19 @@ public class NumberPicker extends LinearLayout {
         }
 
         /* renamed from: a */
-        private void m1612a(String str, int i, List<AccessibilityNodeInfo> list) {
+        private void updateContent4(String str, int i, List<AccessibilityNodeInfo> list) {
             switch (i) {
                 case 1:
-                    String m1608e = m1608e();
-                    if (!TextUtils.isEmpty(m1608e) && m1608e.toString().toLowerCase().contains(str)) {
+                    String buildText = buildText();
+                    if (!TextUtils.isEmpty(buildText) && buildText.toString().toLowerCase().contains(str)) {
                         list.add(createAccessibilityNodeInfo(1));
                         return;
                     }
                     return;
                 case 2:
-                    Editable text = NumberPicker.this.f7792d.getText();
+                    Editable text = NumberPicker.this.npNumberpickerInput.getText();
                     if (TextUtils.isEmpty(text) || !text.toString().toLowerCase().contains(str)) {
-                        Editable text2 = NumberPicker.this.f7792d.getText();
+                        Editable text2 = NumberPicker.this.npNumberpickerInput.getText();
                         if (!TextUtils.isEmpty(text2) && text2.toString().toLowerCase().contains(str)) {
                             list.add(createAccessibilityNodeInfo(2));
                             return;
@@ -1866,8 +1866,8 @@ public class NumberPicker extends LinearLayout {
                     list.add(createAccessibilityNodeInfo(2));
                     return;
                 case 3:
-                    String m1609d = m1609d();
-                    if (!TextUtils.isEmpty(m1609d) && m1609d.toString().toLowerCase().contains(str)) {
+                    String buildText2 = buildText2();
+                    if (!TextUtils.isEmpty(buildText2) && buildText2.toString().toLowerCase().contains(str)) {
                         list.add(createAccessibilityNodeInfo(3));
                         return;
                     }
@@ -1878,20 +1878,20 @@ public class NumberPicker extends LinearLayout {
         }
 
         /* renamed from: a */
-        private AccessibilityNodeInfo m1618a() {
-            AccessibilityNodeInfo createAccessibilityNodeInfo = NumberPicker.this.f7792d.createAccessibilityNodeInfo();
+        private AccessibilityNodeInfo getAccessibilityNodeInfo3() {
+            AccessibilityNodeInfo createAccessibilityNodeInfo = NumberPicker.this.npNumberpickerInput.createAccessibilityNodeInfo();
             createAccessibilityNodeInfo.setSource(NumberPicker.this, 2);
-            if (this.f7821d != 2) {
+            if (this.stateValue22 != 2) {
                 createAccessibilityNodeInfo.addAction(64);
             }
-            if (this.f7821d == 2) {
+            if (this.stateValue22 == 2) {
                 createAccessibilityNodeInfo.addAction(128);
             }
             return createAccessibilityNodeInfo;
         }
 
         /* renamed from: a */
-        private AccessibilityNodeInfo m1613a(int i, String str, int i2, int i3, int i4, int i5) {
+        private AccessibilityNodeInfo getAccessibilityNodeInfo(int i, String str, int i2, int i3, int i4, int i5) {
             AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain();
             obtain.setClassName(Button.class.getName());
             obtain.setPackageName(NumberPicker.this.getContext().getPackageName());
@@ -1901,17 +1901,17 @@ public class NumberPicker extends LinearLayout {
             obtain.setClickable(true);
             obtain.setLongClickable(true);
             obtain.setEnabled(NumberPicker.this.isEnabled());
-            Rect rect = this.f7819b;
+            Rect rect = this.rect;
             rect.set(i2, i3, i4, i5);
             obtain.setBoundsInParent(rect);
-            int[] iArr = this.f7820c;
+            int[] iArr = this.intArray2;
             NumberPicker.this.getLocationOnScreen(iArr);
             rect.offset(iArr[0], iArr[1]);
             obtain.setBoundsInScreen(rect);
-            if (this.f7821d != i) {
+            if (this.stateValue22 != i) {
                 obtain.addAction(64);
             }
-            if (this.f7821d == i) {
+            if (this.stateValue22 == i) {
                 obtain.addAction(128);
             }
             if (NumberPicker.this.isEnabled()) {
@@ -1921,25 +1921,25 @@ public class NumberPicker extends LinearLayout {
         }
 
         /* renamed from: a */
-        private AccessibilityNodeInfo m1615a(int i, int i2, int i3, int i4) {
+        private AccessibilityNodeInfo getAccessibilityNodeInfo2(int i, int i2, int i3, int i4) {
             AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain();
             obtain.setClassName(NumberPicker.class.getName());
             obtain.setPackageName(NumberPicker.this.getContext().getPackageName());
             obtain.setSource(NumberPicker.this);
-            if (m1611b()) {
+            if (checkCondition3()) {
                 obtain.addChild(NumberPicker.this, 3);
             }
             obtain.addChild(NumberPicker.this, 2);
-            if (m1610c()) {
+            if (checkCondition2()) {
                 obtain.addChild(NumberPicker.this, 1);
             }
             obtain.setParent((View) NumberPicker.this.getParentForAccessibility());
             obtain.setEnabled(NumberPicker.this.isEnabled());
             obtain.setScrollable(true);
-            if (this.f7821d != -1) {
+            if (this.stateValue22 != -1) {
                 obtain.addAction(64);
             }
-            if (this.f7821d == -1) {
+            if (this.stateValue22 == -1) {
                 obtain.addAction(128);
             }
             if (NumberPicker.this.isEnabled()) {
@@ -1954,42 +1954,42 @@ public class NumberPicker extends LinearLayout {
         }
 
         /* renamed from: b */
-        private boolean m1611b() {
+        private boolean checkCondition3() {
             return NumberPicker.this.getWrapSelectorWheel() || NumberPicker.this.getValue() > NumberPicker.this.getMinValue();
         }
 
         /* renamed from: c */
-        private boolean m1610c() {
+        private boolean checkCondition2() {
             return NumberPicker.this.getWrapSelectorWheel() || NumberPicker.this.getValue() < NumberPicker.this.getMaxValue();
         }
 
         /* renamed from: d */
-        private String m1609d() {
-            int i = NumberPicker.this.f7804p - 1;
-            if (NumberPicker.this.f7774O) {
-                i = NumberPicker.this.m1650c(i);
+        private String buildText2() {
+            int i = NumberPicker.this.stateValue13 - 1;
+            if (NumberPicker.this.isEnabled) {
+                i = NumberPicker.this.computeValue(i);
             }
-            if (i >= NumberPicker.this.f7802n) {
-                return NumberPicker.this.f7801m == null ? NumberPicker.this.m1639e(i) : NumberPicker.this.f7801m[i - NumberPicker.this.f7802n];
+            if (i >= NumberPicker.this.stateValue11) {
+                return NumberPicker.this.stringArray == null ? NumberPicker.this.buildText4(i) : NumberPicker.this.stringArray[i - NumberPicker.this.stateValue11];
             }
             return null;
         }
 
         /* renamed from: e */
-        private String m1608e() {
-            int i = NumberPicker.this.f7804p + 1;
-            if (NumberPicker.this.f7774O) {
-                i = NumberPicker.this.m1650c(i);
+        private String buildText() {
+            int i = NumberPicker.this.stateValue13 + 1;
+            if (NumberPicker.this.isEnabled) {
+                i = NumberPicker.this.computeValue(i);
             }
-            if (i <= NumberPicker.this.f7803o) {
-                return NumberPicker.this.f7801m == null ? NumberPicker.this.m1639e(i) : NumberPicker.this.f7801m[i - NumberPicker.this.f7802n];
+            if (i <= NumberPicker.this.stateValue12) {
+                return NumberPicker.this.stringArray == null ? NumberPicker.this.buildText4(i) : NumberPicker.this.stringArray[i - NumberPicker.this.stateValue11];
             }
             return null;
         }
     }
 
     /* renamed from: f */
-    private static String m1636f(int i) {
+    private static String buildText3(int i) {
         return String.format(Locale.getDefault(), "%d", Integer.valueOf(i));
     }
 }

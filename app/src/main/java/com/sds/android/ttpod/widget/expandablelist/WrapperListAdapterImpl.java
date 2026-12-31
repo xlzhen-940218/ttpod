@@ -12,74 +12,74 @@ import android.widget.WrapperListAdapter;
 public abstract class WrapperListAdapterImpl extends BaseAdapter implements WrapperListAdapter {
 
     /* renamed from: b */
-    protected ListAdapter f8340b;
+    protected ListAdapter listAdapter;
 
     public WrapperListAdapterImpl(ListAdapter listAdapter) {
-        this.f8340b = listAdapter;
+        this.listAdapter = listAdapter;
     }
 
     @Override // android.widget.WrapperListAdapter
     public ListAdapter getWrappedAdapter() {
-        return this.f8340b;
+        return this.listAdapter;
     }
 
     @Override // android.widget.BaseAdapter, android.widget.ListAdapter
     public boolean areAllItemsEnabled() {
-        return this.f8340b.areAllItemsEnabled();
+        return this.listAdapter.areAllItemsEnabled();
     }
 
     @Override // android.widget.BaseAdapter, android.widget.ListAdapter
     public boolean isEnabled(int i) {
-        return this.f8340b.isEnabled(i);
+        return this.listAdapter.isEnabled(i);
     }
 
     @Override // android.widget.BaseAdapter, android.widget.Adapter
     public void registerDataSetObserver(DataSetObserver dataSetObserver) {
-        this.f8340b.registerDataSetObserver(dataSetObserver);
+        this.listAdapter.registerDataSetObserver(dataSetObserver);
     }
 
     @Override // android.widget.BaseAdapter, android.widget.Adapter
     public void unregisterDataSetObserver(DataSetObserver dataSetObserver) {
-        this.f8340b.unregisterDataSetObserver(dataSetObserver);
+        this.listAdapter.unregisterDataSetObserver(dataSetObserver);
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        return this.f8340b.getCount();
+        return this.listAdapter.getCount();
     }
 
     @Override // android.widget.Adapter
     public Object getItem(int i) {
-        return this.f8340b.getItem(i);
+        return this.listAdapter.getItem(i);
     }
 
     @Override // android.widget.Adapter
     public long getItemId(int i) {
-        return this.f8340b.getItemId(i);
+        return this.listAdapter.getItemId(i);
     }
 
     @Override // android.widget.BaseAdapter, android.widget.Adapter
     public boolean hasStableIds() {
-        return this.f8340b.hasStableIds();
+        return this.listAdapter.hasStableIds();
     }
 
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
-        return this.f8340b.getView(i, view, viewGroup);
+        return this.listAdapter.getView(i, view, viewGroup);
     }
 
     @Override // android.widget.BaseAdapter, android.widget.Adapter
     public int getItemViewType(int i) {
-        return this.f8340b.getItemViewType(i);
+        return this.listAdapter.getItemViewType(i);
     }
 
     @Override // android.widget.BaseAdapter, android.widget.Adapter
     public int getViewTypeCount() {
-        return this.f8340b.getViewTypeCount();
+        return this.listAdapter.getViewTypeCount();
     }
 
     @Override // android.widget.BaseAdapter, android.widget.Adapter
     public boolean isEmpty() {
-        return this.f8340b.isEmpty();
+        return this.listAdapter.isEmpty();
     }
 }

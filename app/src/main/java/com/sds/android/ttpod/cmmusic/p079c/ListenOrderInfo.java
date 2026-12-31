@@ -10,23 +10,23 @@ import org.json.JSONObject;
 /* loaded from: classes.dex */
 public class ListenOrderInfo {
     /* renamed from: a */
-    public static BaseDeviceGetInfo m7322a(String str, String str2, String str3) {
+    public static BaseDeviceGetInfo getBaseDeviceGetInfo(String str, String str2, String str3) {
         try {
-            List<NameValuePair> m7335a = BaseNameValue.m7335a();
-            m7335a.add(new BasicNameValuePair("musicId", str));
-            JSONObject jSONObject = new JSONObject(BaseNameValue.m7333a("http://open.ttpod.com/api/cl/query", m7335a, "/1.0/crbt/prelisten"));
+            List<NameValuePair> getNameValuePairList3 = BaseNameValue.getNameValuePairList3();
+            getNameValuePairList3.add(new BasicNameValuePair("musicId", str));
+            JSONObject jSONObject = new JSONObject(BaseNameValue.buildText("http://open.ttpod.com/api/cl/query", getNameValuePairList3, "/1.0/crbt/prelisten"));
             String string = jSONObject.getString("resCode");
             String string2 = jSONObject.getString("resMsg");
             String string3 = jSONObject.getString("price");
             String string4 = jSONObject.getString("invalidDate");
             BaseDeviceGetInfo baseDeviceGetInfo = new BaseDeviceGetInfo();
-            baseDeviceGetInfo.m7298a(string);
-            baseDeviceGetInfo.m7296b(string2);
-            baseDeviceGetInfo.m7286g(str2);
-            baseDeviceGetInfo.m7284h(str3);
-            baseDeviceGetInfo.m7294c(str);
-            baseDeviceGetInfo.m7288f(string3);
-            baseDeviceGetInfo.m7290e(string4);
+            baseDeviceGetInfo.setText8(string);
+            baseDeviceGetInfo.setText9(string2);
+            baseDeviceGetInfo.setText14(str2);
+            baseDeviceGetInfo.setText15(str3);
+            baseDeviceGetInfo.setText10(str);
+            baseDeviceGetInfo.setText13(string3);
+            baseDeviceGetInfo.setText12(string4);
             return baseDeviceGetInfo;
         } catch (Exception e) {
             e.printStackTrace();
@@ -35,16 +35,16 @@ public class ListenOrderInfo {
     }
 
     /* renamed from: a */
-    public static BaseDeviceGetInfo m7323a(BaseDeviceGetInfo baseDeviceGetInfo) {
+    public static BaseDeviceGetInfo getBaseDeviceGetInfo2(BaseDeviceGetInfo baseDeviceGetInfo) {
         try {
-            List<NameValuePair> m7335a = BaseNameValue.m7335a();
-            m7335a.add(new BasicNameValuePair("musicId", baseDeviceGetInfo.m7282j()));
-            JSONObject jSONObject = new JSONObject(BaseNameValue.m7333a("http://open.ttpod.com/api/cl/query", m7335a, "/1.0/crbt/order"));
+            List<NameValuePair> getNameValuePairList3 = BaseNameValue.getNameValuePairList3();
+            getNameValuePairList3.add(new BasicNameValuePair("musicId", baseDeviceGetInfo.getText10()));
+            JSONObject jSONObject = new JSONObject(BaseNameValue.buildText("http://open.ttpod.com/api/cl/query", getNameValuePairList3, "/1.0/crbt/order"));
             String string = jSONObject.getString("resCode");
             String string2 = jSONObject.getString("resMsg");
             BaseDeviceGetInfo baseDeviceGetInfo2 = new BaseDeviceGetInfo();
-            baseDeviceGetInfo2.m7298a(string);
-            baseDeviceGetInfo2.m7296b(string2);
+            baseDeviceGetInfo2.setText8(string);
+            baseDeviceGetInfo2.setText9(string2);
             return baseDeviceGetInfo2;
         } catch (Exception e) {
             e.printStackTrace();

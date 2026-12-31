@@ -150,15 +150,15 @@ public class PlayControlBarFragment extends BasePlayerFragment {
         } else {
             this.mSongImage.setImageBitmap(currentArtistBitmap);
         }
-        this.mArtistFrameView.m1904a();
+        this.mArtistFrameView.applyThemeStyle();
     }
 
     private void setBackgroundHeight(View view) {
         int i;
         int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.playcontrol_bar_height);
-        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.PLAY_BAR_BACKGROUND);
-        if (m3258b != null) {
-            i = m3258b.getHeight();
+        ThemeFramework.AbstractTheme getAbstractTheme = ThemeManager.getAbstractTheme(ThemeElement.PLAY_BAR_BACKGROUND);
+        if (getAbstractTheme != null) {
+            i = getAbstractTheme.getHeight();
             if (i <= dimensionPixelSize) {
                 i = dimensionPixelSize;
             }

@@ -13,33 +13,33 @@ import java.util.List;
 
 /* renamed from: com.sds.android.ttpod.component.apshare.k */
 /* loaded from: classes.dex */
-public class WifiStateImpl implements WifiAPManager.InterfaceC1132a {
+public class WifiStateImpl implements WifiAPManager.ActionCallback2 {
 
     /* renamed from: a */
-    private Handler f3808a;
+    private Handler handler;
 
     public WifiStateImpl(Handler handler) {
-        this.f3808a = handler;
+        this.handler = handler;
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7017a(List<ScanResult> list) {
-        if (this.f3808a != null) {
-            this.f3808a.sendMessage(m7023a(5, list));
+    public void handleScanResultList(List<ScanResult> list) {
+        if (this.handler != null) {
+            this.handler.sendMessage(getMessage(5, list));
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7020a(SupplicantState supplicantState, int i) {
+    public void handleSupplicantState(SupplicantState supplicantState, int i) {
         if (supplicantState != null) {
             if (supplicantState.equals(SupplicantState.SCANNING)) {
-                if (this.f3808a != null) {
-                    this.f3808a.sendEmptyMessage(4);
+                if (this.handler != null) {
+                    this.handler.sendEmptyMessage(4);
                 }
-            } else if (supplicantState.equals(SupplicantState.DISCONNECTED) && this.f3808a != null) {
-                this.f3808a.sendEmptyMessage(8);
+            } else if (supplicantState.equals(SupplicantState.DISCONNECTED) && this.handler != null) {
+                this.handler.sendEmptyMessage(8);
             }
             LogUtils.info("WifiStateImpl", "supplicant state: " + supplicantState.toString());
         }
@@ -47,85 +47,85 @@ public class WifiStateImpl implements WifiAPManager.InterfaceC1132a {
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7016a(boolean z) {
+    public void updateContent5(boolean z) {
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7024a(int i, int i2) {
+    public void updateContent7(int i, int i2) {
         LogUtils.info("WifiStateImpl", "wifiStateChanged: " + i);
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7019a(WifiAPManager wifiAPManager, int i) {
+    public void handleWifiAPManager(WifiAPManager wifiAPManager, int i) {
         if (wifiAPManager != null) {
-            WifiConfiguration m7043b = wifiAPManager.m7043b();
-            if (i == WifiAPManager.f3786d && this.f3808a != null) {
-                if (m7043b != null) {
-                    wifiAPManager.m7051a(m7043b);
-                    this.f3808a.sendMessage(m7023a(14, m7043b.SSID));
+            WifiConfiguration getWifiConfiguration = wifiAPManager.getWifiConfiguration();
+            if (i == WifiAPManager.CONST_VALUE3 && this.handler != null) {
+                if (getWifiConfiguration != null) {
+                    wifiAPManager.handleWifiConfiguration3(getWifiConfiguration);
+                    this.handler.sendMessage(getMessage(14, getWifiConfiguration.SSID));
                 }
-            } else if (this.f3808a != null && i == WifiAPManager.f3787e) {
-                this.f3808a.sendEmptyMessage(13);
-            } else if (this.f3808a != null && i == WifiAPManager.f3788f) {
-                this.f3808a.sendEmptyMessage(15);
-            } else if (this.f3808a != null && i == WifiAPManager.f3785c) {
-                this.f3808a.sendEmptyMessage(11);
-            } else if (this.f3808a != null && i == WifiAPManager.f3784b) {
-                this.f3808a.sendEmptyMessage(12);
+            } else if (this.handler != null && i == WifiAPManager.CONST_VALUE4) {
+                this.handler.sendEmptyMessage(13);
+            } else if (this.handler != null && i == WifiAPManager.CONST_VALUE5) {
+                this.handler.sendEmptyMessage(15);
+            } else if (this.handler != null && i == WifiAPManager.CONST_VALUE2) {
+                this.handler.sendEmptyMessage(11);
+            } else if (this.handler != null && i == WifiAPManager.CONST_VALUE) {
+                this.handler.sendEmptyMessage(12);
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7025a(int i) {
+    public void updateContent8(int i) {
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7018a(String str) {
-        if (this.f3808a != null) {
-            this.f3808a.sendMessage(m7023a(6, str));
+    public void updateContent6(String str) {
+        if (this.handler != null) {
+            this.handler.sendMessage(getMessage(6, str));
         }
         LogUtils.info("WifiStateImpl", "connection preparing: " + str);
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7015a(boolean z, String str) {
-        if (this.f3808a != null) {
-            this.f3808a.sendMessage(m7023a(6, z ? "正在连接热点" + str : "热点" + str + "不能连接"));
+    public void updateContent4(boolean z, String str) {
+        if (this.handler != null) {
+            this.handler.sendMessage(getMessage(6, z ? "正在连接热点" + str : "热点" + str + "不能连接"));
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7021a(NetworkInfo networkInfo, WifiInfo wifiInfo) {
+    public void handleNetworkInfo(NetworkInfo networkInfo, WifiInfo wifiInfo) {
         if (wifiInfo.getSSID().contains("TTPODShare-")) {
             LogUtils.info("WifiStateImpl", "Connect Network Succeeded");
-            if (this.f3808a != null) {
-                this.f3808a.sendMessage(m7023a(7, wifiInfo.getSSID()));
+            if (this.handler != null) {
+                this.handler.sendMessage(getMessage(7, wifiInfo.getSSID()));
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.WifiAPManager.InterfaceC1132a
     /* renamed from: a */
-    public void mo7022a(NetworkInfo networkInfo) {
-        if (this.f3808a != null) {
-            this.f3808a.sendEmptyMessage(9);
+    public void handleNetworkInfo2(NetworkInfo networkInfo) {
+        if (this.handler != null) {
+            this.handler.sendEmptyMessage(9);
         }
         LogUtils.info("WifiStateImpl", "Connect Network Failed");
     }
 
     /* renamed from: a */
-    private Message m7023a(int i, Object obj) {
-        if (this.f3808a == null) {
+    private Message getMessage(int i, Object obj) {
+        if (this.handler == null) {
             return null;
         }
-        Message obtainMessage = this.f3808a.obtainMessage();
+        Message obtainMessage = this.handler.obtainMessage();
         obtainMessage.what = i;
         obtainMessage.obj = obj;
         return obtainMessage;

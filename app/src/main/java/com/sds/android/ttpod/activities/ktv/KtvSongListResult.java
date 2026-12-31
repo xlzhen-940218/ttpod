@@ -11,10 +11,10 @@ public class KtvSongListResult extends BaseResult {
     @SerializedName(value = "faildata")
 
     /* renamed from: a */
-    private ArrayList<KtvSongInfo> f2656a = new ArrayList<>();
+    private ArrayList<KtvSongInfo> ktvSongInfoList = new ArrayList<>();
 
     /* renamed from: a */
-    public ArrayList<KtvSongInfo> m8085a() {
-        return this.f2656a;
+    public ArrayList<KtvSongInfo> getKtvSongInfoList() {
+        return this.ktvSongInfoList;
     }
 }

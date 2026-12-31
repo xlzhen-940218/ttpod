@@ -65,13 +65,13 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
         super.onCreate(bundle);
         this.mInputMgr = (InputMethodManager) getSystemService("input_method");
         setContentView(R.layout.activity_local_search);
-        getActionBarController().m7189b(R.string.menu_find);
+        getActionBarController().updateContent18(R.string.menu_find);
         this.mTvPrompt = (TextView) findViewById(R.id.tv_no_result);
         ThemeManager.applyTheme(this.mTvPrompt, ThemeElement.SONG_LIST_ITEM_TEXT);
         this.mEdtPrompt = (EditText) findViewById(R.id.search_input_edittext);
         this.mSearchResultListView = (ActionExpandableListView) findViewById(R.id.search_result_listview);
         this.mAdapter = onCreateAdapter();
-        this.mSearchResultListView.mo1261a(this.mAdapter, R.id.menu_view, R.id.expandable);
+        this.mSearchResultListView.bindViews(this.mAdapter, R.id.menu_view, R.id.expandable);
         this.mSearchResultListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.local.BaseSearchActivity.2
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
@@ -93,19 +93,19 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
                 return true;
             }
         });
-        this.mSearchResultListView.setItemExpandCollapseListener(new AbstractExpandableListAdapter.InterfaceC2279a() { // from class: com.sds.android.ttpod.activities.local.BaseSearchActivity.4
+        this.mSearchResultListView.setItemExpandCollapseListener(new AbstractExpandableListAdapter.ActionCallback25() { // from class: com.sds.android.ttpod.activities.local.BaseSearchActivity.4
             @Override // com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter.InterfaceC2279a
             public void onExpand(View view, int i) {
-                m8084a((MediaItemViewHolder) ((View) view.getParent()).getTag(), true);
+                handleMediaItemViewHolder((MediaItemViewHolder) ((View) view.getParent()).getTag(), true);
             }
 
             @Override // com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter.InterfaceC2279a
             public void onCollapse(View view, int i) {
-                m8084a((MediaItemViewHolder) ((View) view.getParent()).getTag(), false);
+                handleMediaItemViewHolder((MediaItemViewHolder) ((View) view.getParent()).getTag(), false);
             }
 
             /* renamed from: a */
-            private void m8084a(MediaItemViewHolder mediaItemViewHolder, boolean z) {
+            private void handleMediaItemViewHolder(MediaItemViewHolder mediaItemViewHolder, boolean z) {
                 mediaItemViewHolder.getMenuView().setText(z ? R.string.icon_arrow_top : R.string.icon_arrow_down);
             }
         });
@@ -161,8 +161,8 @@ public abstract class BaseSearchActivity extends SlidingClosableActivity impleme
     public void search(String str) {
         if (TextUtils.isEmpty(str)) {
             this.mTvPrompt.setVisibility(View.GONE);
-            this.mAdapter.m7584e();
-        } else if (this.mAdapter.m7588a(str.toUpperCase(Locale.US)) > 0) {
+            this.mAdapter.refreshListData();
+        } else if (this.mAdapter.computeValue2(str.toUpperCase(Locale.US)) > 0) {
             this.mTvPrompt.setVisibility(View.GONE);
         } else {
             this.mTvPrompt.setVisibility(View.VISIBLE);

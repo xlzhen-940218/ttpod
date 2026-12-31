@@ -10,7 +10,7 @@ import com.sds.android.ttpod.common.p082a.BaseDialog;
 /* loaded from: classes.dex */
 public abstract class ScrollableDialog extends BaseDialog {
     /* renamed from: b */
-    protected abstract View mo6793b(Context context);
+    protected abstract View getViewValue(Context context);
 
     public ScrollableDialog(Context context) {
         super(context);
@@ -21,7 +21,7 @@ public abstract class ScrollableDialog extends BaseDialog {
     protected final View inflate(Context context) {
         ScrollView scrollView = new ScrollView(context);
         scrollView.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        scrollView.addView(mo6793b(context));
+        scrollView.addView(getViewValue(context));
         return scrollView;
     }
 }

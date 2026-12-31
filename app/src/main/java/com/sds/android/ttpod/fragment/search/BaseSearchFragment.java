@@ -26,13 +26,13 @@ import com.sds.android.ttpod.widget.StateView;
 import com.sds.android.ttpod.widget.dragupdatelist.DragUpdateListView;
 
 /* loaded from: classes.dex */
-public abstract class BaseSearchFragment extends BaseFragment implements SearchFragment.InterfaceC1490a, SearchResultFragment.InterfaceC1501a {
+public abstract class BaseSearchFragment extends BaseFragment implements SearchFragment.ActionCallback37, SearchResultFragment.ActionCallback38 {
     public static final int DEFAULT_PAGE_SIZE = 10;
     private static final String TAG = "BaseSearchFragment";
     protected BaseAdapter mAdapter;
     protected DataListFooterView mFooterView;
     protected ListView mListView;
-    protected BaseSlidingTabFragment.InterfaceC1421a mOnDataCountChangeListener;
+    protected BaseSlidingTabFragment.ActionCallback34 mOnDataCountChangeListener;
     protected String mOrigin;
     protected View mRootView;
     protected StateView mStateView;
@@ -84,7 +84,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
         LogUtils.debug(TAG, "requestData page = " + i);
         if (i >= 1) {
             this.mIsLoading = true;
-            this.mFooterView.m1877a();
+            this.mFooterView.performAction4();
             search(this.mWord, i, 10);
             this.mPager.setCurrentPage(i);
         }
@@ -92,7 +92,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
 
     protected void showNotFirstPageError() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1875a("加载下一页出错, 请重新尝试");
+            this.mFooterView.updateContent("加载下一页出错, 请重新尝试");
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.search.BaseSearchFragment.3
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
@@ -111,7 +111,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
             return;
         }
         this.mIsErrorNotFirstPage = false;
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
     }
 
     @Override // android.support.v4.app.Fragment
@@ -119,10 +119,10 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
         if (this.mRootView == null) {
             this.mRootView = layoutInflater.inflate(R.layout.fragment_result_search, viewGroup, false);
             this.mStateView = (StateView) this.mRootView.findViewById(R.id.loading_view);
-            this.mStateView.setOnRetryRequestListener(new StateView.InterfaceC2247a() { // from class: com.sds.android.ttpod.fragment.search.BaseSearchFragment.4
+            this.mStateView.setOnRetryRequestListener(new StateView.ActionCallback22() { // from class: com.sds.android.ttpod.fragment.search.BaseSearchFragment.4
                 @Override // com.sds.android.ttpod.widget.StateView.InterfaceC2247a
                 /* renamed from: a */
-                public void mo1450a() {
+                public void performAction61() {
                     BaseSearchFragment.this.search(BaseSearchFragment.this.mWord, BaseSearchFragment.this.mUserInput);
                 }
             });
@@ -164,7 +164,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
         if (!StringUtils.isEmpty(str)) {
             this.mPager = new Pager();
             this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
-            this.mStateView.setState(StateView.EnumC2248b.LOADING);
+            this.mStateView.setState(StateView.ResultStatus.LOADING);
             search(str, 1, 10);
         }
     }
@@ -184,7 +184,7 @@ public abstract class BaseSearchFragment extends BaseFragment implements SearchF
         this.mOrigin = str;
     }
 
-    public void setOnDataCountChangeListener(BaseSlidingTabFragment.InterfaceC1421a interfaceC1421a) {
+    public void setOnDataCountChangeListener(BaseSlidingTabFragment.ActionCallback34 interfaceC1421a) {
         this.mOnDataCountChangeListener = interfaceC1421a;
     }
 }

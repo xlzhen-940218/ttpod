@@ -46,7 +46,7 @@ public class RoundedImageView extends ImageView {
     private Drawable imageDrawable;
 
     /* renamed from: j */
-    private Drawable f7886j;
+    private Drawable drawable;
 
     /* renamed from: k */
     private ImageView.ScaleType scaleType;
@@ -77,7 +77,7 @@ public class RoundedImageView extends ImageView {
         this.oval = false;
         this.mutate_background = false;
         this.scaleType = ImageView.ScaleType.FIT_CENTER;
-        m1567a(context, attributeSet, 0);
+        handleContext(context, attributeSet, 0);
     }
 
     public RoundedImageView(Context context, AttributeSet attributeSet, int i) {
@@ -88,11 +88,11 @@ public class RoundedImageView extends ImageView {
         this.oval = false;
         this.mutate_background = false;
         this.scaleType = ImageView.ScaleType.FIT_CENTER;
-        m1567a(context, attributeSet, i);
+        handleContext(context, attributeSet, i);
     }
 
     /* renamed from: a */
-    private void m1567a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RoundedImageView, i, 0);
         int scaleType = obtainStyledAttributes.getInt(R.styleable.RoundedImageView_android_scaleType, -1);
         if (scaleType >= 0) {
@@ -115,8 +115,8 @@ public class RoundedImageView extends ImageView {
         this.mutate_background = obtainStyledAttributes.getBoolean(R.styleable.RoundedImageView_mutate_background, false);
         this.oval = obtainStyledAttributes.getBoolean(R.styleable.RoundedImageView_oval, false);
         this.image_ratio = obtainStyledAttributes.getFloat(R.styleable.RoundedImageView_image_ratio, 0.0f);
-        m1564b();
-        m1565a(true);
+        performAction();
+        updateContent(true);
         obtainStyledAttributes.recycle();
     }
 
@@ -149,7 +149,7 @@ public class RoundedImageView extends ImageView {
         }
         if (this.scaleType != scaleType) {
             this.scaleType = scaleType;
-            switch (C22231.f7889a[scaleType.ordinal()]) {
+            switch (ItemViewHolder.CONST_INT_ARRAY[scaleType.ordinal()]) {
                 case 1:
                 case 2:
                 case 3:
@@ -163,8 +163,8 @@ public class RoundedImageView extends ImageView {
                     super.setScaleType(scaleType);
                     break;
             }
-            m1564b();
-            m1565a(false);
+            performAction();
+            updateContent(false);
             invalidate();
         }
     }
@@ -172,38 +172,38 @@ public class RoundedImageView extends ImageView {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.widget.RoundedImageView$1 */
     /* loaded from: classes.dex */
-    public static /* synthetic */ class C22231 {
+    public static /* synthetic */ class ItemViewHolder {
 
         /* renamed from: a */
-        static final /* synthetic */ int[] f7889a = new int[ImageView.ScaleType.values().length];
+        static final /* synthetic */ int[] CONST_INT_ARRAY = new int[ImageView.ScaleType.values().length];
 
         static {
             try {
-                f7889a[ImageView.ScaleType.CENTER.ordinal()] = 1;
+                CONST_INT_ARRAY[ImageView.ScaleType.CENTER.ordinal()] = 1;
             } catch (NoSuchFieldError e) {
             }
             try {
-                f7889a[ImageView.ScaleType.CENTER_CROP.ordinal()] = 2;
+                CONST_INT_ARRAY[ImageView.ScaleType.CENTER_CROP.ordinal()] = 2;
             } catch (NoSuchFieldError e2) {
             }
             try {
-                f7889a[ImageView.ScaleType.CENTER_INSIDE.ordinal()] = 3;
+                CONST_INT_ARRAY[ImageView.ScaleType.CENTER_INSIDE.ordinal()] = 3;
             } catch (NoSuchFieldError e3) {
             }
             try {
-                f7889a[ImageView.ScaleType.FIT_CENTER.ordinal()] = 4;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_CENTER.ordinal()] = 4;
             } catch (NoSuchFieldError e4) {
             }
             try {
-                f7889a[ImageView.ScaleType.FIT_START.ordinal()] = 5;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_START.ordinal()] = 5;
             } catch (NoSuchFieldError e5) {
             }
             try {
-                f7889a[ImageView.ScaleType.FIT_END.ordinal()] = 6;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_END.ordinal()] = 6;
             } catch (NoSuchFieldError e6) {
             }
             try {
-                f7889a[ImageView.ScaleType.FIT_XY.ordinal()] = 7;
+                CONST_INT_ARRAY[ImageView.ScaleType.FIT_XY.ordinal()] = 7;
             } catch (NoSuchFieldError e7) {
             }
         }
@@ -212,16 +212,16 @@ public class RoundedImageView extends ImageView {
     @Override // android.widget.ImageView
     public void setImageDrawable(Drawable drawable) {
         this.imageResourceId = 0;
-        this.imageDrawable = RoundedDrawable.m1242a(drawable);
-        m1564b();
+        this.imageDrawable = RoundedDrawable.getDrawableValue(drawable);
+        performAction();
         super.setImageDrawable(this.imageDrawable);
     }
 
     @Override // android.widget.ImageView
     public void setImageBitmap(Bitmap bitmap) {
         this.imageResourceId = 0;
-        this.imageDrawable = RoundedDrawable.m1243a(bitmap);
-        m1564b();
+        this.imageDrawable = RoundedDrawable.getRoundedDrawable(bitmap);
+        performAction();
         super.setImageDrawable(this.imageDrawable);
     }
 
@@ -229,8 +229,8 @@ public class RoundedImageView extends ImageView {
     public void setImageResource(int i) {
         if (this.imageResourceId != i) {
             this.imageResourceId = i;
-            this.imageDrawable = m1568a();
-            m1564b();
+            this.imageDrawable = getDrawableValue();
+            performAction();
             super.setImageDrawable(this.imageDrawable);
         }
     }
@@ -242,7 +242,7 @@ public class RoundedImageView extends ImageView {
     }
 
     /* renamed from: a */
-    private Drawable m1568a() {
+    private Drawable getDrawableValue() {
         Drawable drawable = null;
         Resources resources = getResources();
         if (resources == null) {
@@ -256,35 +256,35 @@ public class RoundedImageView extends ImageView {
                 this.imageResourceId = 0;
             }
         }
-        return RoundedDrawable.m1242a(drawable);
+        return RoundedDrawable.getDrawableValue(drawable);
     }
 
 
 
     /* renamed from: b */
-    private void m1564b() {
-        m1566a(this.imageDrawable);
+    private void performAction() {
+        handleDrawable(this.imageDrawable);
     }
 
     /* renamed from: a */
-    private void m1565a(boolean z) {
+    private void updateContent(boolean z) {
         if (this.mutate_background) {
             if (z) {
-                this.f7886j = RoundedDrawable.m1242a(this.f7886j);
+                this.drawable = RoundedDrawable.getDrawableValue(this.drawable);
             }
-            m1566a(this.f7886j);
+            handleDrawable(this.drawable);
         }
     }
 
     /* renamed from: a */
-    private void m1566a(Drawable drawable) {
+    private void handleDrawable(Drawable drawable) {
         if (drawable != null) {
             if (!(drawable instanceof RoundedDrawable)) {
                 if (drawable instanceof LayerDrawable) {
                     LayerDrawable layerDrawable = (LayerDrawable) drawable;
                     int numberOfLayers = layerDrawable.getNumberOfLayers();
                     for (int i = 0; i < numberOfLayers; i++) {
-                        m1566a(layerDrawable.getDrawable(i));
+                        handleDrawable(layerDrawable.getDrawable(i));
                     }
                     return;
                 }
@@ -301,9 +301,9 @@ public class RoundedImageView extends ImageView {
     @Override // android.view.View
     @Deprecated
     public void setBackground(Drawable drawable) {
-        this.f7886j = drawable;
-        m1565a(true);
-        super.setBackground(this.f7886j);
+        this.drawable = drawable;
+        updateContent(true);
+        super.setBackground(this.drawable);
     }
 
     public float getmCornerRadius() {
@@ -317,8 +317,8 @@ public class RoundedImageView extends ImageView {
     public void setCornerRadius(float f) {
         if (this.corner_radius != f) {
             this.corner_radius = f;
-            m1564b();
-            m1565a(false);
+            performAction();
+            updateContent(false);
         }
     }
 
@@ -333,8 +333,8 @@ public class RoundedImageView extends ImageView {
     public void setBorderWidth(float f) {
         if (this.Image_border_width != f) {
             this.Image_border_width = f;
-            m1564b();
-            m1565a(false);
+            performAction();
+            updateContent(false);
             invalidate();
         }
     }
@@ -357,8 +357,8 @@ public class RoundedImageView extends ImageView {
                 colorStateList = ColorStateList.valueOf(0xff000000);
             }
             this.Image_border_color = colorStateList;
-            m1564b();
-            m1565a(false);
+            performAction();
+            updateContent(false);
             if (this.Image_border_width > 0.0f) {
                 invalidate();
             }
@@ -367,8 +367,8 @@ public class RoundedImageView extends ImageView {
 
     public void setOval(boolean z) {
         this.oval = z;
-        m1564b();
-        m1565a(false);
+        performAction();
+        updateContent(false);
         invalidate();
     }
 
@@ -388,7 +388,7 @@ public class RoundedImageView extends ImageView {
     public void setMutateBackground(boolean z) {
         if (this.mutate_background != z) {
             this.mutate_background = z;
-            m1565a(true);
+            updateContent(true);
             invalidate();
         }
     }

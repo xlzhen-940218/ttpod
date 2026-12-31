@@ -41,7 +41,7 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public class FeedbackListFragment extends BaseFragment implements AdapterView.OnItemClickListener {
     private static final int LIST_DIVIDER_HEIGHT = 2;
-    private C1732a mAdapter;
+    private ListItemAdapter31 mAdapter;
     private FeedbackItem mClickedFeedbackItem;
     private DragUpdateListView mListView;
     private View mReloadView;
@@ -78,7 +78,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
                     FeedbackListFragment.this.requestFeedbackList();
                 } else {
-                    PopupsUtils.m6760a((int) R.string.network_error);
+                    PopupsUtils.updateContent((int) R.string.network_error);
                 }
             }
         });
@@ -86,7 +86,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
         this.mListView.setHeaderDividersEnabled(true);
         this.mListView.setDivider(getResources().getDrawable(R.color.listDivider_feedback_list));
         this.mListView.setDividerHeight(2);
-        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.fragment.settings.feedback.FeedbackListFragment.2
+        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.fragment.settings.feedback.FeedbackListFragment.2
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
@@ -96,11 +96,11 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
                     }
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
         this.mListView.setOnItemClickListener(this);
-        this.mAdapter = new C1732a();
+        this.mAdapter = new ListItemAdapter31();
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         loadFeedbackCache();
         if (EnvironmentUtils.DeviceConfig.isConnected()) {
@@ -123,7 +123,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.network_error);
+            PopupsUtils.updateContent((int) R.string.network_error);
             return;
         }
         int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
@@ -135,9 +135,9 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
     }
 
     public void updateFeedbackList(BaseResultRest baseResultRest, List list, Boolean bool) {
-        this.mListView.m1336b();
+        this.mListView.performAction();
         if (baseResultRest.isConnected()) {
-            this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             if (!bool.booleanValue()) {
                 this.mRequestState = RequestState.IDLE;
                 return;
@@ -150,13 +150,13 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
             sortFeedbackItems(list);
             this.mAdapter.setDataList(list);
         } else {
-            this.mStateView.setState(StateView.EnumC2248b.FAILED);
+            this.mStateView.setState(StateView.ResultStatus.FAILED);
         }
         this.mRequestState = RequestState.IDLE;
     }
 
     public void onProposalFeedbackFinish(BaseResultRest baseResultRest, FeedbackItem feedbackItem) {
-        this.mListView.m1336b();
+        this.mListView.performAction();
         if (baseResultRest.isConnected()) {
             this.mTvHint.setText(R.string.feedback_history_hint);
             synchronized (this.mAdapter) {
@@ -204,7 +204,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
             ArrayList arrayList = new ArrayList(getFeedback.values());
             sortFeedbackItems(arrayList);
             this.mAdapter.setDataList((List) arrayList);
-            this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateView.setState(StateView.ResultStatus.SUCCESS);
         }
     }
 
@@ -213,11 +213,11 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
             @Override // java.util.Comparator
             /* renamed from: a */
             public int compare(FeedbackItem feedbackItem, FeedbackItem feedbackItem2) {
-                return -m5405a(feedbackItem.getLastUpdated(), feedbackItem2.getLastUpdated());
+                return -computeValue28(feedbackItem.getLastUpdated(), feedbackItem2.getLastUpdated());
             }
 
             /* renamed from: a */
-            private int m5405a(long j, long j2) {
+            private int computeValue28(long j, long j2) {
                 if (j > j2) {
                     return 1;
                 }
@@ -232,16 +232,16 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.fragment.settings.feedback.FeedbackListFragment$a */
     /* loaded from: classes.dex */
-    public class C1732a extends BaseListAdapter<FeedbackItem> {
+    public class ListItemAdapter31 extends BaseListAdapter<FeedbackItem> {
 
         /* renamed from: e */
-        private String[] f5496e;
+        private String[] stringArray2;
 
         /* renamed from: f */
-        private int[] f5497f = {R.color.text_background_feedback_status_waiting, R.color.text_background_feedback_status_solving, R.color.text_background_feedback_status_solved, R.color.text_background_feedback_status_recorded, R.color.text_background_feedback_status_not_now};
+        private int[] intArray5 = {R.color.text_background_feedback_status_waiting, R.color.text_background_feedback_status_solving, R.color.text_background_feedback_status_solved, R.color.text_background_feedback_status_recorded, R.color.text_background_feedback_status_not_now};
 
-        C1732a() {
-            this.f5496e = FeedbackListFragment.this.getResources().getStringArray(R.array.feedback_status);
+        ListItemAdapter31() {
+            this.stringArray2 = FeedbackListFragment.this.getResources().getStringArray(R.array.feedback_status);
         }
 
         @Override // com.sds.android.ttpod.adapter.BaseListAdapter, android.widget.Adapter
@@ -264,7 +264,7 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
         /* renamed from: a */
         protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             View inflate = layoutInflater.inflate(R.layout.feedback_item, (ViewGroup) null);
-            inflate.setTag(new C1733b((ViewGroup) inflate));
+            inflate.setTag(new ViewHolder25((ViewGroup) inflate));
             return inflate;
         }
 
@@ -272,39 +272,39 @@ public class FeedbackListFragment extends BaseFragment implements AdapterView.On
         @Override // com.sds.android.ttpod.adapter.BaseListAdapter
         /* renamed from: a  reason: avoid collision after fix types in other method */
         public void buildDataUI(View view, FeedbackItem feedbackItem, int i) {
-            C1733b c1733b = (C1733b) view.getTag();
-            c1733b.f5500c.setText(feedbackItem.getProposalContent());
-            c1733b.f5501d.setText(TimeUtils.formatTime(feedbackItem.getLastUpdated(), "yyyy-MM-dd hh:mm:ss a"));
-            c1733b.f5499b.setVisibility(feedbackItem.isUnread() ? View.VISIBLE : View.INVISIBLE);
+            ViewHolder25 c1733b = (ViewHolder25) view.getTag();
+            c1733b.tvFeedbackTopic.setText(feedbackItem.getProposalContent());
+            c1733b.tvFeedbackUpdateTime.setText(TimeUtils.formatTime(feedbackItem.getLastUpdated(), "yyyy-MM-dd hh:mm:ss a"));
+            c1733b.newFlag.setVisibility(feedbackItem.isUnread() ? View.VISIBLE : View.INVISIBLE);
             int status = feedbackItem.getStatus();
-            c1733b.f5502e.setText(status < this.f5496e.length ? this.f5496e[status] : FeedbackListFragment.this.getResources().getString(R.string.unknown_status));
-            c1733b.f5502e.setBackgroundResource(status < this.f5497f.length ? this.f5497f[status] : this.f5497f[0]);
+            c1733b.tvFeedbackStatus.setText(status < this.stringArray2.length ? this.stringArray2[status] : FeedbackListFragment.this.getResources().getString(R.string.unknown_status));
+            c1733b.tvFeedbackStatus.setBackgroundResource(status < this.intArray5.length ? this.intArray5[status] : this.intArray5[0]);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.fragment.settings.feedback.FeedbackListFragment$b */
     /* loaded from: classes.dex */
-    public class C1733b {
+    public class ViewHolder25 {
 
         /* renamed from: b */
-        private IconTextView f5499b;
+        private IconTextView newFlag;
 
         /* renamed from: c */
-        private TextView f5500c;
+        private TextView tvFeedbackTopic;
 
         /* renamed from: d */
-        private TextView f5501d;
+        private TextView tvFeedbackUpdateTime;
 
         /* renamed from: e */
-        private TextView f5502e;
+        private TextView tvFeedbackStatus;
 
-        C1733b(ViewGroup viewGroup) {
-            this.f5499b = (IconTextView) viewGroup.findViewById(R.id.new_flag);
-            this.f5499b.setVisibility(View.INVISIBLE);
-            this.f5500c = (TextView) viewGroup.findViewById(R.id.tv_feedback_topic);
-            this.f5501d = (TextView) viewGroup.findViewById(R.id.tv_feedback_update_time);
-            this.f5502e = (TextView) viewGroup.findViewById(R.id.tv_feedback_status);
+        ViewHolder25(ViewGroup viewGroup) {
+            this.newFlag = (IconTextView) viewGroup.findViewById(R.id.new_flag);
+            this.newFlag.setVisibility(View.INVISIBLE);
+            this.tvFeedbackTopic = (TextView) viewGroup.findViewById(R.id.tv_feedback_topic);
+            this.tvFeedbackUpdateTime = (TextView) viewGroup.findViewById(R.id.tv_feedback_update_time);
+            this.tvFeedbackStatus = (TextView) viewGroup.findViewById(R.id.tv_feedback_status);
         }
     }
 }

@@ -19,25 +19,25 @@ public class SoundSearchMultiResultActivity extends SoundSearchMediaListActivity
         super.onCreate(bundle);
         setTitle(R.string.search_sound_search);
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7179d();
-        actionBarController.m7178d(R.drawable.img_actionitem_history).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMultiResultActivity.1
+        actionBarController.performAction12();
+        actionBarController.getViewHolder2(R.drawable.img_actionitem_history).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMultiResultActivity.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 SoundSearchMultiResultActivity.this.startActivity(new Intent(SoundSearchMultiResultActivity.this, SoundSearchHistoryActivity.class));
             }
         });
     }
 
     @Override // com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity
-    protected void onBindData(SoundSearchMediaListActivity.C0896a c0896a) {
+    protected void onBindData(SoundSearchMediaListActivity.ListItemAdapter12 c0896a) {
         Parcelable[] parcelableArrayExtra = getIntent().getParcelableArrayExtra(SoundSearchActivity.EXTRA_RECOGNIZE_RESULT);
         int length = parcelableArrayExtra.length;
         SoundSearchInfo[] soundSearchInfoArr = new SoundSearchInfo[length];
         for (int i = 0; i < length; i++) {
             soundSearchInfoArr[i] = (SoundSearchInfo) parcelableArrayExtra[i];
         }
-        c0896a.m7771a(soundSearchInfoArr);
+        c0896a.refreshListData28(soundSearchInfoArr);
     }
 
     @Override // com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity

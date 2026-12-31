@@ -9,16 +9,16 @@ import java.nio.ByteOrder;
 public class NinePatchChunk {
 
     /* renamed from: a */
-    private final Rect f6535a = new Rect();
+    private final Rect rect = new Rect();
 
     /* renamed from: b */
-    private int[] f6536b;
+    private int[] intArray;
 
     /* renamed from: c */
-    private int[] f6537c;
+    private int[] intArray2;
 
     /* renamed from: d */
-    private int[] f6538d;
+    private int[] intArray3;
 
     /* renamed from: a */
     private static void readIntArray(int[] iArr, ByteBuffer byteBuffer) {
@@ -37,7 +37,7 @@ public class NinePatchChunk {
 
     /* renamed from: a */
     public Rect getPadding() {
-        return this.f6535a;
+        return this.rect;
     }
 
     /* renamed from: a */
@@ -47,21 +47,21 @@ public class NinePatchChunk {
             return null;
         }
         NinePatchChunk ninePatchChunk = new NinePatchChunk();
-        ninePatchChunk.f6536b = new int[order.get()];
-        ninePatchChunk.f6537c = new int[order.get()];
-        ninePatchChunk.f6538d = new int[order.get()];
-        checkDivCount(ninePatchChunk.f6536b.length);
-        checkDivCount(ninePatchChunk.f6537c.length);
+        ninePatchChunk.intArray = new int[order.get()];
+        ninePatchChunk.intArray2 = new int[order.get()];
+        ninePatchChunk.intArray3 = new int[order.get()];
+        checkDivCount(ninePatchChunk.intArray.length);
+        checkDivCount(ninePatchChunk.intArray2.length);
         order.getInt();
         order.getInt();
-        ninePatchChunk.f6535a.left = order.getInt();
-        ninePatchChunk.f6535a.right = order.getInt();
-        ninePatchChunk.f6535a.top = order.getInt();
-        ninePatchChunk.f6535a.bottom = order.getInt();
+        ninePatchChunk.rect.left = order.getInt();
+        ninePatchChunk.rect.right = order.getInt();
+        ninePatchChunk.rect.top = order.getInt();
+        ninePatchChunk.rect.bottom = order.getInt();
         order.getInt();
-        readIntArray(ninePatchChunk.f6536b, order);
-        readIntArray(ninePatchChunk.f6537c, order);
-        readIntArray(ninePatchChunk.f6538d, order);
+        readIntArray(ninePatchChunk.intArray, order);
+        readIntArray(ninePatchChunk.intArray2, order);
+        readIntArray(ninePatchChunk.intArray3, order);
         return ninePatchChunk;
     }
 }

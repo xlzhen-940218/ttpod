@@ -4,5 +4,5 @@ package com.sds.android.ttpod.component.landscape.p098b;
 /* loaded from: classes.dex */
 public interface NextEffect {
     /* renamed from: f_ */
-    void mo6214f_();
+    void performAction28();
 }

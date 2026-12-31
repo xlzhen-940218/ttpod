@@ -35,7 +35,7 @@ public class ThemeUtils {
     public static final ColorStateList DEFAULT_COLOR_STATE_LIST = ColorStateList.valueOf(-1888741);
 
     /* renamed from: a */
-    public static void bindActionBarItem(ActionBarController.C1070a c1070a, String str, int i, String str2) {
+    public static void bindActionBarItem(ActionBarController.ViewHolder c1070a, String str, int i, String str2) {
         if (c1070a != null) {
             Drawable getDrawable = ThemeManager.getDrawable(str);
             if (getDrawable != null) {
@@ -47,7 +47,7 @@ public class ThemeUtils {
     }
 
     /* renamed from: a */
-    public static void bindActionBarItemText(ActionBarController.C1070a c1070a, int i, String str) {
+    public static void bindActionBarItemText(ActionBarController.ViewHolder c1070a, int i, String str) {
         if (i != 0) {
             c1070a.setImageText(i);
             ColorStateList colorStateList = (ColorStateList) ThemeManager.getThemeObject(str, false, true);
@@ -58,20 +58,20 @@ public class ThemeUtils {
     }
 
     /* renamed from: b */
-    public static void bindActionBarIcon(ActionBarController.C1070a c1070a, String str, int i, String str2) {
+    public static void bindActionBarIcon(ActionBarController.ViewHolder c1070a, String str, int i, String str2) {
         bindActionBarIcon(c1070a, ThemeManager.getDrawable(str), i, str2);
     }
 
     /* renamed from: a */
-    public static void bindActionBarIcon(ActionBarController.C1070a c1070a, Drawable drawable, int i, String str) {
+    public static void bindActionBarIcon(ActionBarController.ViewHolder c1070a, Drawable drawable, int i, String str) {
         if (c1070a != null) {
             if (drawable != null) {
-                c1070a.m7169a(drawable);
+                c1070a.handleDrawable(drawable);
             } else if (i != 0) {
-                c1070a.m7171a(i);
+                c1070a.updateContent14(i);
                 ColorStateList colorStateList = (ColorStateList) ThemeManager.getThemeObject(str, false, true);
                 if (colorStateList != null) {
-                    c1070a.m7170a(colorStateList);
+                    c1070a.handleColorStateList(colorStateList);
                 }
             }
         }

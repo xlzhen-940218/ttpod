@@ -36,7 +36,7 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
     private TextView mInputSize;
     private boolean mIsSending;
     private TextView mNickName;
-    private ActionBarController.C1070a mSendMessageAction;
+    private ActionBarController.ViewHolder mSendMessageAction;
     private SlidingClosableRelativeLayout mSlidingClosableRelativeLayout;
     private TextView mTweet;
     private View.OnClickListener mEmoctionEntryClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.BaseInputActivity.3
@@ -50,14 +50,14 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
                     @Override // java.lang.Runnable
                     public void run() {
                         BaseInputActivity.this.mEmoticonsLayout.setVisibility(View.VISIBLE);
-                        BaseInputActivity.this.mSlidingClosableRelativeLayout.m1528a(BaseInputActivity.this.mEmoticonsLayout.getRectEmoticons());
+                        BaseInputActivity.this.mSlidingClosableRelativeLayout.handleRect(BaseInputActivity.this.mEmoticonsLayout.getRectEmoticons());
                     }
                 }, 100L);
                 return;
             }
             BaseInputActivity.this.mEmoctionEntry.setImageResource(R.drawable.img_musiccircle_post_detail_expression);
             BaseInputActivity.this.mEmoticonsLayout.setVisibility(View.GONE);
-            BaseInputActivity.this.mSlidingClosableRelativeLayout.m1516b(BaseInputActivity.this.mEmoticonsLayout.getRectEmoticons());
+            BaseInputActivity.this.mSlidingClosableRelativeLayout.checkCondition14(BaseInputActivity.this.mEmoticonsLayout.getRectEmoticons());
             BaseInputActivity.this.mContent.requestFocus();
             BaseInputActivity.this.mInputMgr.showSoftInput(BaseInputActivity.this.mContent, 2);
         }
@@ -73,8 +73,8 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
 
         @Override // android.text.TextWatcher
         public void afterTextChanged(Editable editable) {
-            int m6675a = EmoticonsLayout.m6675a(editable.toString());
-            int i = (m6675a / 2) + (m6675a % 2);
+            int computeValue = EmoticonsLayout.computeValue(editable.toString());
+            int i = (computeValue / 2) + (computeValue % 2);
             if (i <= BaseInputActivity.MAX_INPUT_SIZE) {
                 BaseInputActivity.this.mInputSize.setText(String.valueOf(140 - i));
             } else if (i > BaseInputActivity.MAX_INPUT_SIZE && i <= 142) {
@@ -109,11 +109,11 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
         this.mEmoticonsLayout = (EmoticonsLayout) findViewById(R.id.layout_emoticons);
         this.mSlidingClosableRelativeLayout = getSlidingContainer();
         initView();
-        this.mSendMessageAction = getActionBarController().m7178d(R.drawable.img_musiccircle_send_message);
-        this.mSendMessageAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.musiccircle.BaseInputActivity.1
+        this.mSendMessageAction = getActionBarController().getViewHolder2(R.drawable.img_musiccircle_send_message);
+        this.mSendMessageAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.BaseInputActivity.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 if (!BaseInputActivity.this.mIsSending) {
                     String trim = BaseInputActivity.this.mContent.getText().toString().trim();
                     if (!SensitiveWordUtils.getInstance(BaseInputActivity.this).containsSensitiveWord(trim)) {
@@ -122,7 +122,7 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
                         BaseInputActivity.this.onSend(trim);
                         return;
                     }
-                    PopupsUtils.m6721a("内容含有敏感词，提交失败");
+                    PopupsUtils.showPopup2("内容含有敏感词，提交失败");
                 }
             }
         });
@@ -140,11 +140,11 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void startSendingAnimation() {
-        this.mSendMessageAction.m7152e();
+        this.mSendMessageAction.performAction9();
     }
 
     private void stopSendingAnimation() {
-        this.mSendMessageAction.m7149g();
+        this.mSendMessageAction.performAction8();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -152,7 +152,7 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
         stopSendingAnimation();
         this.mIsSending = false;
         this.mInputMgr.hideSoftInputFromWindow(this.mContent.getWindowToken(), 0);
-        PopupsUtils.m6721a("发送成功");
+        PopupsUtils.showPopup2("发送成功");
         this.mContent.setText("");
         setResult(-1);
         finish();
@@ -189,13 +189,13 @@ public abstract class BaseInputActivity extends SlidingClosableActivity {
         this.mEmoticonsLayout.setInputEditText(this.mContent);
         this.mEmoticonsLayout.setVisibility(View.GONE);
         this.mEmoticonsLayout.setmMaxLength(MAX_INPUT_SIZE);
-        this.mEmoticonsLayout.m6676a(this.mSlidingClosableRelativeLayout);
+        this.mEmoticonsLayout.handleSlidingClosableRelativeLayout(this.mSlidingClosableRelativeLayout);
         this.mContent.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.activities.musiccircle.BaseInputActivity.2
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 BaseInputActivity.this.mEmoctionEntry.setImageResource(R.drawable.img_musiccircle_post_detail_expression);
                 BaseInputActivity.this.mEmoticonsLayout.setVisibility(View.GONE);
-                BaseInputActivity.this.mSlidingClosableRelativeLayout.m1516b(BaseInputActivity.this.mEmoticonsLayout.getRectEmoticons());
+                BaseInputActivity.this.mSlidingClosableRelativeLayout.checkCondition14(BaseInputActivity.this.mEmoticonsLayout.getRectEmoticons());
                 return false;
             }
         });

@@ -17,33 +17,33 @@ import java.util.HashMap;
 public class SearchRecommendAdapter extends BaseAdapter {
 
     /* renamed from: b */
-    private static LayoutInflater f3473b = null;
+    private static LayoutInflater layoutInflater = null;
 
     /* renamed from: a */
-    private ArrayList<HashMap<String, String>> f3474a;
+    private ArrayList<HashMap<String, String>> stringList;
 
     /* renamed from: c */
-    private TextView f3475c;
+    private TextView textRecommendSearchkey;
 
     public SearchRecommendAdapter(ArrayList<HashMap<String, String>> arrayList, Context context) {
-        this.f3474a = arrayList;
-        f3473b = (LayoutInflater) context.getSystemService("layout_inflater");
+        this.stringList = arrayList;
+        layoutInflater = (LayoutInflater) context.getSystemService("layout_inflater");
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        if (this.f3474a == null) {
+        if (this.stringList == null) {
             return 0;
         }
-        return this.f3474a.size();
+        return this.stringList.size();
     }
 
     @Override // android.widget.Adapter
     public Object getItem(int i) {
-        if (this.f3474a == null) {
+        if (this.stringList == null) {
             return null;
         }
-        return this.f3474a.get(i);
+        return this.stringList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -54,10 +54,10 @@ public class SearchRecommendAdapter extends BaseAdapter {
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = f3473b.inflate(R.layout.cmmusic_recommend_search_key_list_row, (ViewGroup) null);
+            view = layoutInflater.inflate(R.layout.cmmusic_recommend_search_key_list_row, (ViewGroup) null);
         }
-        this.f3475c = (TextView) view.findViewById(R.id.text_recommend_searchkey);
-        this.f3475c.setText(this.f3474a.get(i).get("recommendKey"));
+        this.textRecommendSearchkey = (TextView) view.findViewById(R.id.text_recommend_searchkey);
+        this.textRecommendSearchkey.setText(this.stringList.get(i).get("recommendKey"));
         return view;
     }
 }

@@ -28,17 +28,17 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
     private SettingCard mLyricSettingCard;
     private SettingCard mPicSettingCard;
     private final HashMap<AutoDownloadNetworkType, Integer> mAutoDownloadNetworkTypeResIdMap = new HashMap<>(AutoDownloadNetworkType.values().length);
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.LyricPictureSettingActivity.2
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.LyricPictureSettingActivity.2
 
         /* renamed from: a */
-          /* synthetic */ boolean f2986a= !LyricPictureSettingActivity.class.desiredAssertionStatus();
+          /* synthetic */ boolean isSelected= !LyricPictureSettingActivity.class.desiredAssertionStatus();
 
 
 
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
-            switch (actionItem.m7005e()) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
+            switch (actionItem.getStateValue()) {
                 case 1:
                     LyricPictureSettingActivity.this.setLyricDownloadNetwork(((Checkable) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_AUTO_DOWNLOAD_LYRIC, ((Checkable) actionItem).isChecked());
@@ -52,14 +52,14 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_2G_3G_NUMBER, SPage.PAGE_NONE);
                     return;
                 case 4:
-                    if (!f2986a && !(actionItem instanceof Checkable)) {
+                    if (!isSelected && !(actionItem instanceof Checkable)) {
                         throw new AssertionError();
                     }
                     Preferences.setArtistPicPlay(((Checkable) actionItem).isChecked());
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_PIC_AUTO, ((Checkable) actionItem).isChecked());
                     return;
                 case 5:
-                    if (!f2986a && !(actionItem instanceof Checkable)) {
+                    if (!isSelected && !(actionItem instanceof Checkable)) {
                         throw new AssertionError();
                     }
                     Preferences.setShowInnerPictureEnabled(((Checkable) actionItem).isChecked());
@@ -77,15 +77,15 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setPage(SPage.PAGE_LYRIC_AND_PICTURE);
         setContentView(R.layout.activity_setting_lyric_pic);
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         this.mAutoDownloadNetworkTypeResIdMap.put(AutoDownloadNetworkType.ALL, Integer.valueOf((int) R.string.all_network));
         this.mAutoDownloadNetworkTypeResIdMap.put(AutoDownloadNetworkType.WIFI, Integer.valueOf((int) R.string.wifi_only));
         this.mAutoDownloadNetworkTypeResIdMap.put(AutoDownloadNetworkType.DISABLE, Integer.valueOf((int) R.string.no_network));
         ViewGroup viewGroup = (ViewGroup) findViewById(R.id.setting_card_container_lyric_pic);
         this.mLyricSettingCard = buildLyricSettingCard();
-        viewGroup.addView(this.mLyricSettingCard.m6992e());
+        viewGroup.addView(this.mLyricSettingCard.getViewValue());
         this.mPicSettingCard = buildPicSettingCard();
-        viewGroup.addView(this.mPicSettingCard.m6992e());
+        viewGroup.addView(this.mPicSettingCard.getViewValue());
     }
 
     private SettingCard buildLyricSettingCard() {
@@ -109,17 +109,17 @@ public class LyricPictureSettingActivity extends SlidingClosableActivity {
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(SeekBarDialog seekBarDialog2) {
-                int m6789b = seekBarDialog2.m6789b();
-                actionItem.m7010a((CharSequence) (m6789b + ""));
-                LyricPictureSettingActivity.this.mPicSettingCard.m7799a((SettingItem) actionItem, i);
+                int getStateValue12 = seekBarDialog2.getStateValue12();
+                actionItem.getT4((CharSequence) (getStateValue12 + ""));
+                LyricPictureSettingActivity.this.mPicSettingCard.handleSettingItem6((SettingItem) actionItem, i);
                 if (z) {
-                    Preferences.setImageDownAmountWifi(m6789b);
+                    Preferences.setImageDownAmountWifi(getStateValue12);
                 } else {
-                    Preferences.setImageDownAmount2g(m6789b);
+                    Preferences.setImageDownAmount2g(getStateValue12);
                 }
             }
         });
-        seekBarDialog.setTitle(actionItem.m7006d());
+        seekBarDialog.setTitle(actionItem.getNameValue());
         seekBarDialog.show();
     }
 

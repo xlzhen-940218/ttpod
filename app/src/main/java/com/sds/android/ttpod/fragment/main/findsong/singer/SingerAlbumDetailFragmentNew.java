@@ -45,7 +45,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
     private static final int DELAY_REQUEST_SINGER_IMAGE = 200;
     private static final int TAB_ALBUM_INTRODUCE = 1;
     private static final int TAB_ALBUM_SONGS = 0;
-    private C1611a mAlbumIntroduceAdapter;
+    private ListItemAdapter26 mAlbumIntroduceAdapter;
     private AlbumItem mAlbumItem;
     private SingerAlbumIntroduceView mIntroduceAlbumView;
     private OnlinePlayStatus mPlayStatus;
@@ -72,7 +72,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
         this.mSongAdapter.setOrigin(getOrigin());
         ArrayList arrayList = new ArrayList();
         arrayList.add(this.mAlbumItem);
-        this.mAlbumIntroduceAdapter = new C1611a(arrayList);
+        this.mAlbumIntroduceAdapter = new ListItemAdapter26(arrayList);
         this.mTab = 0;
         if (this.mAlbumItem != null) {
             setPage(this.mAlbumItem.getName());
@@ -138,15 +138,15 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7193a((CharSequence) this.mAlbumItem.getName());
+        getActionBarController().updateContent20((CharSequence) this.mAlbumItem.getName());
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment
     protected SingerHeader initHeaderSingerView() {
         if (this.mAlbumItem != null) {
             SingerHeader singerHeader = new SingerHeader(getActivity(), this.mAlbumItem.getName(), this.mAlbumItem.getPic200());
-            singerHeader.m5471a(true);
-            initPlayView(singerHeader.m5469c());
+            singerHeader.updateContent(true);
+            initPlayView(singerHeader.getAlbumPlayButton());
             return singerHeader;
         }
         return new SingerHeader(getActivity(), "", null);
@@ -187,12 +187,12 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void playOnlineMediaGroup() {
-        OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mPlayingList, OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
+        OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mPlayingList, OnlinePlayingGroupUtils.buildText7(this.mAlbumItem));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public boolean isPlayingItem() {
-        return OnlinePlayingGroupUtils.m6911a(Preferences.getOnlineMediaListGroupName(), this.mAlbumItem);
+        return OnlinePlayingGroupUtils.checkCondition3(Preferences.getOnlineMediaListGroupName(), this.mAlbumItem);
     }
 
     private void requestAlbumSongList() {
@@ -243,7 +243,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
             /* renamed from: b */
             public void onRequestFailure(OnlineMediaItemsResult onlineMediaItemsResult) {
                 if (SingerAlbumDetailFragmentNew.this.isViewAccessAble()) {
-                    PopupsUtils.m6760a((int) R.string.network_unavailable);
+                    PopupsUtils.updateContent((int) R.string.network_unavailable);
                 }
                 SingerAlbumDetailFragmentNew.this.updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
             }
@@ -259,15 +259,15 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mIntroduceAlbumView != null) {
-            this.mIntroduceAlbumView.m5474b();
+            this.mIntroduceAlbumView.bindViews2();
         }
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SingerTabFragment
-    protected List<TabPagerAdapter.C1004a> onBuildTabBinders() {
+    protected List<TabPagerAdapter.ItemHolder2> onBuildTabBinders() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new TabPagerAdapter.C1004a(0L, R.string.singer_tab_album_songs, 0));
-        arrayList.add(new TabPagerAdapter.C1004a(1L, R.string.singer_tab_album_introduce, 0));
+        arrayList.add(new TabPagerAdapter.ItemHolder2(0L, R.string.singer_tab_album_songs, 0));
+        arrayList.add(new TabPagerAdapter.ItemHolder2(1L, R.string.singer_tab_album_introduce, 0));
         return arrayList;
     }
 
@@ -276,7 +276,7 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
         if (i == 0) {
             requestAlbumSongList();
         } else {
-            updateStateView(1, 1, this.mAlbumIntroduceAdapter.f5321b, 0);
+            updateStateView(1, 1, this.mAlbumIntroduceAdapter.albumItemList, 0);
         }
     }
 
@@ -299,8 +299,8 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
 
     private void onSongItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         ListViewUtils.collapseActionViewDelayed(this.mListView);
-        this.mSongAdapter.m7408a(i, false);
-        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
+        this.mSongAdapter.executeResume2(i, false);
+        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.buildText7(this.mAlbumItem));
         MediaItem item = this.mSongAdapter.getItem(i);
         if (item != null) {
             //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_ONLINE_SONG_LIST_ITEM.getValue(), this.mAlbumItem.getName(), String.valueOf(SPage.PAGE_NONE)).append("song_id", item.getSongID()).append("song_album_id", Long.valueOf(this.mAlbumItem.getId())).post();
@@ -323,21 +323,21 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.singer.SingerAlbumDetailFragmentNew$a */
     /* loaded from: classes.dex */
-    private class C1611a extends BaseAdapter {
+    private class ListItemAdapter26 extends BaseAdapter {
 
         /* renamed from: b */
-        private ArrayList<AlbumItem> f5321b;
+        private ArrayList<AlbumItem> albumItemList;
 
-        public C1611a(ArrayList<AlbumItem> arrayList) {
-            this.f5321b = arrayList;
+        public ListItemAdapter26(ArrayList<AlbumItem> arrayList) {
+            this.albumItemList = arrayList;
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            if (this.f5321b == null) {
+            if (this.albumItemList == null) {
                 return 0;
             }
-            return this.f5321b.size();
+            return this.albumItemList.size();
         }
 
         @Override // android.widget.Adapter
@@ -353,8 +353,8 @@ public class SingerAlbumDetailFragmentNew extends SingerTabFragment {
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
-                SingerAlbumDetailFragmentNew.this.mIntroduceAlbumView = new SingerAlbumIntroduceView(SingerAlbumDetailFragmentNew.this.getActivity(), this.f5321b.get(i));
-                return SingerAlbumDetailFragmentNew.this.mIntroduceAlbumView.m5475a();
+                SingerAlbumDetailFragmentNew.this.mIntroduceAlbumView = new SingerAlbumIntroduceView(SingerAlbumDetailFragmentNew.this.getActivity(), this.albumItemList.get(i));
+                return SingerAlbumDetailFragmentNew.this.mIntroduceAlbumView.getViewValue();
             }
             return view;
         }

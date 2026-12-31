@@ -4,7 +4,7 @@ package com.sds.android.ttpod.fragment.main;
 /* loaded from: classes.dex */
 public class DiscoveryStatistic {
     /* renamed from: a */
-    public static void m5666a() {
+    public static void performAction() {
         //StatisticUtils.m4910a("discovery", "listen", "detail");
     }
 }

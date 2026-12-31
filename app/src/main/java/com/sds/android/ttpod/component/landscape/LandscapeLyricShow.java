@@ -9,21 +9,21 @@ import com.sds.android.ttpod.framework.modules.skin.view.LyricView;
 public class LandscapeLyricShow extends LyricView {
     public LandscapeLyricShow(Context context) {
         super(context);
-        m6372j();
+        performAction();
     }
 
     public LandscapeLyricShow(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        m6372j();
+        performAction();
     }
 
     public LandscapeLyricShow(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        m6372j();
+        performAction();
     }
 
     /* renamed from: j */
-    private void m6372j() {
+    private void performAction() {
         setColorNormal(-1);
         setColorHighlight(-14434053);
         setTextSizeHighlight(18.0f);

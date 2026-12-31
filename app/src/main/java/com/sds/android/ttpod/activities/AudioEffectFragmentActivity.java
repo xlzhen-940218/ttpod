@@ -60,7 +60,7 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
         }
     };
     private AudioEffectUser mAudioEffectUser;
-    private ActionBarController.C1070a mDeleteAction;
+    private ActionBarController.ViewHolder mDeleteAction;
     private int mCurrentPage = 0;
     private boolean mHasPrivateAudioEffect = false;
 
@@ -95,7 +95,7 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onStop() {
         super.onStop();
-        PopupsUtils.m6723a(this.mDropDownMenu);
+        PopupsUtils.dismissPopup2(this.mDropDownMenu);
     }
 
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity
@@ -104,7 +104,7 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
         if (this.mDropDownMenu != null && this.mDropDownMenu.isShowing()) {
             this.mDropDownMenu.dismiss();
             this.mDropDownMenu = null;
-        } else if (needMenuAction() && this.mMenuAction.m7157c() && (onCreateDropDownMenu = onCreateDropDownMenu()) != null && !onCreateDropDownMenu.isEmpty()) {
+        } else if (needMenuAction() && this.mMenuAction.checkCondition8() && (onCreateDropDownMenu = onCreateDropDownMenu()) != null && !onCreateDropDownMenu.isEmpty()) {
             this.mDropDownMenu = ActionBarFragment.popupMenu(this, onCreateDropDownMenu, z, this, R.layout.audio_effect_popup_menu_layout, R.id.lst_content, R.layout.audio_effect_popup_menu_choice_item, R.id.txt_title, 0);
         }
     }
@@ -121,19 +121,19 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
 
     public void effectSaveResult(Boolean bool) {
         if (bool.booleanValue()) {
-            PopupsUtils.m6721a(getString(R.string.cloud_effect_save_sucess));
+            PopupsUtils.showPopup2(getString(R.string.cloud_effect_save_sucess));
         } else {
-            PopupsUtils.m6721a(getString(R.string.cloud_effect_save_failed));
+            PopupsUtils.showPopup2(getString(R.string.cloud_effect_save_failed));
         }
     }
 
     public void updateSaveEffectToNetwork(AudioEffectAddResult audioEffectAddResult) {
         if (audioEffectAddResult.getCode() == 1) {
-            PopupsUtils.m6721a(getString(R.string.cloud_effect_share_sucess));
+            PopupsUtils.showPopup2(getString(R.string.cloud_effect_share_sucess));
         } else if (audioEffectAddResult.getCode() == EFFECT_REPEAT) {
-            PopupsUtils.m6721a(getString(R.string.cloud_effect_share_repeat));
+            PopupsUtils.showPopup2(getString(R.string.cloud_effect_share_repeat));
         } else {
-            PopupsUtils.m6721a(getString(R.string.cloud_effect_share_failed));
+            PopupsUtils.showPopup2(getString(R.string.cloud_effect_share_failed));
         }
     }
 
@@ -158,16 +158,16 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
     }
 
     private void initActionBar() {
-        this.mDeleteAction = getActionBarController().m7178d(R.drawable.img_edit_effect_delete);
-        this.mDeleteAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.AudioEffectFragmentActivity.2
+        this.mDeleteAction = getActionBarController().getViewHolder2(R.drawable.img_edit_effect_delete);
+        this.mDeleteAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.AudioEffectFragmentActivity.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 AudioEffectFragmentActivity.this.onDeleteActionItemClick();
             }
         });
-        this.mDeleteAction.m7155c(false);
-        ActionBarUtils.m8130a(getActionBarController());
+        this.mDeleteAction.updateContent11(false);
+        ActionBarUtils.handleActionBarController2(getActionBarController());
     }
 
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity
@@ -211,7 +211,7 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
     private void handleSaveToCloud() {
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (m3225N.isNull()) {
-            PopupsUtils.m6760a((int) R.string.can_not_save_effect_no_play);
+            PopupsUtils.updateContent((int) R.string.can_not_save_effect_no_play);
             return;
         }
         //AudioEffectStatistic.m5251u();
@@ -227,7 +227,7 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
         ((MyAudioEffectFragment) getSupportFragmentManager().findFragmentById(R.id.sliding_pager_content)).onDeleteActionItemClick();
     }
 
-    public ActionBarController.C1070a getDeleteAction() {
+    public ActionBarController.ViewHolder getDeleteAction() {
         return this.mDeleteAction;
     }
 
@@ -236,15 +236,15 @@ public class AudioEffectFragmentActivity extends SlidingPagerActivity {
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
-    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list) {
+    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.ItemHolder> list) {
         BaseFragment baseFragment = (BaseFragment) Fragment.instantiate(this, BoostFragment.class.getName());
         baseFragment.setPage(SPage.PAGE_AUDIO_BOOST);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.boost_effect, 0, baseFragment));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.boost_effect, 0, baseFragment));
         BaseFragment baseFragment2 = (BaseFragment) Fragment.instantiate(this, CustomEqualizerFragment.class.getName());
         baseFragment2.setPage(SPage.PAGE_AUDIO_EQUALIZER);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.effect_equalizer, 0, baseFragment2));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.effect_equalizer, 0, baseFragment2));
         BaseFragment baseFragment3 = (BaseFragment) Fragment.instantiate(this, ReverbFragment.class.getName());
         baseFragment3.setPage(SPage.PAGE_AUDIO_REVERB);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.effect_help_reverb_title, 0, baseFragment3));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(2L, (int) R.string.effect_help_reverb_title, 0, baseFragment3));
     }
 }

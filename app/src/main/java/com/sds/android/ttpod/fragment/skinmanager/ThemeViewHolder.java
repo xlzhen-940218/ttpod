@@ -11,100 +11,100 @@ import com.sds.android.ttpod.R;
 public class ThemeViewHolder {
 
     /* renamed from: a */
-    private ImageView f5519a;
+    private ImageView imageviewCheck;
 
     /* renamed from: b */
-    private ImageView f5520b;
+    private ImageView imageviewThumb;
 
     /* renamed from: c */
-    private ImageView f5521c;
+    private ImageView imageNewSkin;
 
     /* renamed from: d */
-    private ProgressBar f5522d;
+    private ProgressBar progressbarSkinDownload;
 
     /* renamed from: e */
-    private TextView f5523e;
+    private TextView skinName;
 
     /* renamed from: f */
-    private TextView f5524f;
+    private TextView downloadHint;
 
     /* renamed from: g */
-    private View f5525g;
+    private View viewDownloadStartIcon;
 
     /* renamed from: h */
-    private View f5526h;
+    private View downloadArea;
 
     /* renamed from: i */
-    private View f5527i;
+    private View view;
 
     /* renamed from: j */
-    private View f5528j;
+    private View updateClickArea;
 
     public ThemeViewHolder(View view) {
-        this.f5527i = view;
-        this.f5519a = (ImageView) view.findViewById(R.id.imageview_check);
-        this.f5520b = (ImageView) view.findViewById(R.id.imageview_thumb);
+        this.view = view;
+        this.imageviewCheck = (ImageView) view.findViewById(R.id.imageview_check);
+        this.imageviewThumb = (ImageView) view.findViewById(R.id.imageview_thumb);
         try {
-            this.f5520b.setImageResource(R.drawable.img_skin_default_thumbnail);
+            this.imageviewThumb.setImageResource(R.drawable.img_skin_default_thumbnail);
         } catch (OutOfMemoryError e) {
             e.printStackTrace();
         }
-        this.f5521c = (ImageView) view.findViewById(R.id.image_new_skin);
-        this.f5528j = view.findViewById(R.id.update_click_area);
-        this.f5522d = (ProgressBar) view.findViewById(R.id.progressbar_skin_download);
-        this.f5523e = (TextView) view.findViewById(R.id.skin_name);
-        this.f5524f = (TextView) view.findViewById(R.id.download_hint);
-        this.f5525g = view.findViewById(R.id.view_download_start_icon);
-        this.f5526h = view.findViewById(R.id.download_area);
+        this.imageNewSkin = (ImageView) view.findViewById(R.id.image_new_skin);
+        this.updateClickArea = view.findViewById(R.id.update_click_area);
+        this.progressbarSkinDownload = (ProgressBar) view.findViewById(R.id.progressbar_skin_download);
+        this.skinName = (TextView) view.findViewById(R.id.skin_name);
+        this.downloadHint = (TextView) view.findViewById(R.id.download_hint);
+        this.viewDownloadStartIcon = view.findViewById(R.id.view_download_start_icon);
+        this.downloadArea = view.findViewById(R.id.download_area);
     }
 
     /* renamed from: a */
-    public ImageView m5390a() {
-        return this.f5519a;
+    public ImageView getImageviewCheck() {
+        return this.imageviewCheck;
     }
 
     /* renamed from: b */
-    public ImageView m5389b() {
-        return this.f5520b;
+    public ImageView getImageviewThumb() {
+        return this.imageviewThumb;
     }
 
     /* renamed from: c */
-    public ProgressBar m5388c() {
-        return this.f5522d;
+    public ProgressBar getProgressbarSkinDownload() {
+        return this.progressbarSkinDownload;
     }
 
     /* renamed from: d */
-    public TextView m5387d() {
-        return this.f5523e;
+    public TextView getSkinName() {
+        return this.skinName;
     }
 
     /* renamed from: e */
-    public TextView m5386e() {
-        return this.f5524f;
+    public TextView getDownloadHint() {
+        return this.downloadHint;
     }
 
     /* renamed from: f */
-    public View m5385f() {
-        return this.f5525g;
+    public View getViewDownloadStartIcon() {
+        return this.viewDownloadStartIcon;
     }
 
     /* renamed from: g */
-    public View m5384g() {
-        return this.f5526h;
+    public View getDownloadArea() {
+        return this.downloadArea;
     }
 
     /* renamed from: h */
-    public View m5383h() {
-        return this.f5527i;
+    public View getViewValue() {
+        return this.view;
     }
 
     /* renamed from: i */
-    public ImageView m5382i() {
-        return this.f5521c;
+    public ImageView getImageNewSkin() {
+        return this.imageNewSkin;
     }
 
     /* renamed from: j */
-    public View m5381j() {
-        return this.f5528j;
+    public View getUpdateClickArea() {
+        return this.updateClickArea;
     }
 }

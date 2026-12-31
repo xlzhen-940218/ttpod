@@ -27,7 +27,7 @@ public class OnlineSearchEntryActivity extends SlidingClosableActivity {
             finish();
             return;
         }
-        getActionBarController().m7180c(false);
+        getActionBarController().updateContent15(false);
         setContentView(R.layout.activity_online_search_entry);
         SearchResultFragment searchResultFragment = new SearchResultFragment();
         Bundle bundle2 = new Bundle();

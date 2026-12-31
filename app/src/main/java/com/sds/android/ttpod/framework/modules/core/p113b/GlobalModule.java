@@ -36,19 +36,19 @@ public class GlobalModule extends BaseModule {
     public static final long SLEEP_PROMPT_AHEAD_TIME_IN_MILLI = 5;
 
     /* renamed from: a */
-    private static final String f5925a = GlobalModule.class.getSimpleName();
+    private static final String TAG2 = GlobalModule.class.getSimpleName();
 
     /* renamed from: c */
-    private ShakeMonitor f5927c;
+    private ShakeMonitor shakeMonitor;
 
     /* renamed from: d */
-    private long f5928d;
+    private long timeMs;
 
     /* renamed from: b */
-    private boolean f5926b = false;
+    private boolean isEnabled = false;
 
     /* renamed from: e */
-    private SupportCallback f5929e = new SupportCallback();
+    private SupportCallback supportCallback2 = new SupportCallback();
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -59,7 +59,7 @@ public class GlobalModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        SupportFactory.getInstance(sContext).bindSupportService(this.f5929e);
+        SupportFactory.getInstance(sContext).bindSupportService(this.supportCallback2);
         if (Preferences.isShakeSwitchSongEnabled()) {
             startShakeMonitor();
         }
@@ -88,7 +88,7 @@ public class GlobalModule extends BaseModule {
     public void fetchGlobalConfig() {
         GlobalResult m8531f = GlobalAPI.getGlobalConfig().execute();
         if (m8531f != null) {
-            LogUtils.debug(f5925a, "Global Api finish, IPSupport: %b, version: %s, isSearchRestricted: %b, is360GuideEnabled: %b, isShow360Union: %b", Boolean.valueOf(m8531f.isIPSupported()), m8531f.getVersion(), Boolean.valueOf(m8531f.isSearchRestricted()), Boolean.valueOf(m8531f.is360GuideEnabled()), Boolean.valueOf(m8531f.is360UnoinEnabled()));
+            LogUtils.debug(TAG2, "Global Api finish, IPSupport: %b, version: %s, isSearchRestricted: %b, is360GuideEnabled: %b, isShow360Union: %b", Boolean.valueOf(m8531f.isIPSupported()), m8531f.getVersion(), Boolean.valueOf(m8531f.isSearchRestricted()), Boolean.valueOf(m8531f.is360GuideEnabled()), Boolean.valueOf(m8531f.is360UnoinEnabled()));
             Preferences.setIpSupport(m8531f.isIPSupported());
             Preferences.setShow360Guide(m8531f.is360GuideEnabled());
             Preferences.setShow360Union(m8531f.is360UnoinEnabled());
@@ -105,7 +105,7 @@ public class GlobalModule extends BaseModule {
         OperatorPageResult m8531f = GlobalAPI.getOperatorPage("f" + EnvironmentUtils.AppConfig.getChannelType(), "v" + EnvironmentUtils.AppConfig.getAppVersion()).execute();
         if (m8531f != null && m8531f.getData() != null) {
             boolean z = m8531f.getData().getRecommend() != 0;
-            LogUtils.debug(f5925a, "Market Global Api recommand enable: %s ", Boolean.valueOf(z));
+            LogUtils.debug(TAG2, "Market Global Api recommand enable: %s ", Boolean.valueOf(z));
             Preferences.setRecommendEnable(z);
         }
     }
@@ -155,7 +155,7 @@ public class GlobalModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onPreDestroy() {
         super.onPreDestroy();
-        SupportFactory.getInstance(sContext).unbindSupportService(this.f5929e);
+        SupportFactory.getInstance(sContext).unbindSupportService(this.supportCallback2);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -176,14 +176,14 @@ public class GlobalModule extends BaseModule {
     }
 
     public ErrCode startSleepMode(Integer num) {
-        LogUtils.error(f5925a, "startSleepMode delay time = " + num);
+        LogUtils.error(TAG2, "startSleepMode delay time = " + num);
         if (!isValidSleepDuration(num.intValue() * 60000)) {
-            LogUtils.error(f5925a, "startSleepMode errArgument");
+            LogUtils.error(TAG2, "startSleepMode errArgument");
             return ErrCode.ErrArgument;
         }
-        this.f5926b = true;
+        this.isEnabled = true;
         SupportFactory.getInstance(sContext).startSleepMode(num.intValue() * 60000);
-        this.f5928d = SystemClock.elapsedRealtime() + (num.intValue() * 60000);
+        this.timeMs = SystemClock.elapsedRealtime() + (num.intValue() * 60000);
         Preferences.setSleepDelayTime(num.intValue());
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_SLEEP_MODE, new Object[0]), ModuleID.GLOBAL);
         return ErrCode.ErrNone;
@@ -195,20 +195,20 @@ public class GlobalModule extends BaseModule {
     }
 
     public void stopSleepMode() {
-        LogUtils.error(f5925a, "stopSleepMode");
-        this.f5926b = false;
-        this.f5928d = 0L;
-        LogUtils.error(f5925a, "stopSleepMode");
+        LogUtils.error(TAG2, "stopSleepMode");
+        this.isEnabled = false;
+        this.timeMs = 0L;
+        LogUtils.error(TAG2, "stopSleepMode");
         SupportFactory.getInstance(sContext).stopSleepMode();
         CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_SLEEP_MODE, new Object[0]), ModuleID.GLOBAL);
     }
 
     public Long sleepModeRemainTime() {
-        return Long.valueOf(this.f5928d > 0 ? ((this.f5928d - SystemClock.elapsedRealtime()) + 500) / 1000 : 0L);
+        return Long.valueOf(this.timeMs > 0 ? ((this.timeMs - SystemClock.elapsedRealtime()) + 500) / 1000 : 0L);
     }
 
     public Boolean isSleepModeEnabled() {
-        return Boolean.valueOf(this.f5926b);
+        return Boolean.valueOf(this.isEnabled);
     }
 
     public void setShakeSwitchSongEnabled(Boolean bool) {
@@ -221,24 +221,24 @@ public class GlobalModule extends BaseModule {
 
     public void setShakeSwitchSongSensitivity(ShakeSensitivityType shakeSensitivityType) {
         Preferences.setShakePlaySensitivity(shakeSensitivityType);
-        if (this.f5927c != null) {
-            this.f5927c.setSensitivity(shakeSensitivityType);
+        if (this.shakeMonitor != null) {
+            this.shakeMonitor.setSensitivity(shakeSensitivityType);
         }
     }
 
     /* renamed from: d */
     private void startShakeMonitor() {
-        if (this.f5927c == null) {
-            this.f5927c = new ShakeMonitor();
-            this.f5927c.start();
+        if (this.shakeMonitor == null) {
+            this.shakeMonitor = new ShakeMonitor();
+            this.shakeMonitor.start();
         }
     }
 
     /* renamed from: e */
     private void stopShakeMonitor() {
-        if (this.f5927c != null) {
-            this.f5927c.stop();
-            this.f5927c = null;
+        if (this.shakeMonitor != null) {
+            this.shakeMonitor.stop();
+            this.shakeMonitor = null;
         }
     }
 }

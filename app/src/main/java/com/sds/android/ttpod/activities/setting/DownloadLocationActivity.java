@@ -51,7 +51,7 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
                 DownloadLocationActivity.this.startActivityForResult(new Intent(DownloadLocationActivity.this, FilePickerActivity.class).putExtra(FilePickerActivity.KEY_EXTRA_PATH, getAudioDownloadFolderPath).putExtra(FilePickerActivity.KEY_EXTRA_CHOICE_MODE, 1).putExtra(FilePickerActivity.KEY_EXTRA_NEW_FOLDER, true).putExtra(FilePickerActivity.KEY_EXTRA_SHOW_FILE_TYPE, 2), 0);
             }
         });
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         initSDCardPath();
         if (!StringUtils.isEmpty(this.mExtensionCardPath)) {
             findViewById(R.id.extension_sdcard).setVisibility(View.VISIBLE);
@@ -96,7 +96,7 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
             FileUtils.createFolder(str2);
         }
         this.mStandardSDCardCheckView = (CheckImageView) findViewById(R.id.standard_sdcard_checkView);
-        this.mStandardSDCardCheckView.m1899a(R.drawable.img_checkbox_multiselect_unchecked, R.drawable.img_checkbox_multiselect_checked);
+        this.mStandardSDCardCheckView.updateContent(R.drawable.img_checkbox_multiselect_unchecked, R.drawable.img_checkbox_multiselect_checked);
         this.mStandardSDCardCheckView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.setting.DownloadLocationActivity.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
@@ -122,7 +122,7 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
         progressBar.setMax((int) totalSizeInGB);
         progressBar.setProgress((int) (totalSizeInGB - availableSizeInGB));
         this.mExtensionSDCardCheckView = (CheckImageView) findViewById(R.id.extension_sdcard_checkView);
-        this.mExtensionSDCardCheckView.m1899a(R.drawable.img_checkbox_multiselect_unchecked, R.drawable.img_checkbox_multiselect_checked);
+        this.mExtensionSDCardCheckView.updateContent(R.drawable.img_checkbox_multiselect_unchecked, R.drawable.img_checkbox_multiselect_checked);
         final String str2 = getWritableBasePath(str) + File.separator + "song";
         if (!FileUtils.isDir(str2)) {
             FileUtils.createFolder(str2);
@@ -139,11 +139,11 @@ public class DownloadLocationActivity extends SlidingClosableActivity {
                         e.printStackTrace();
                     }
                     if (SDKVersionUtils.sdkThan19() && Preferences.isDownloadChoseDialogEnable()) {
-                        PopupsUtils.m6747a(DownloadLocationActivity.this, (int) R.string.never_show_again, "通知", DownloadLocationActivity.this.getString(R.string.download_chose_tip_info), (BaseDialog.OnClickListener<OptionalDialog>) null).setMiddleButton(R.string.i_known, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DownloadLocationActivity.3.1
+                        PopupsUtils.getOptionalDialog2(DownloadLocationActivity.this, (int) R.string.never_show_again, "通知", DownloadLocationActivity.this.getString(R.string.download_chose_tip_info), (BaseDialog.OnClickListener<OptionalDialog>) null).setMiddleButton(R.string.i_known, new BaseDialog.OnClickListener<OptionalDialog>() { // from class: com.sds.android.ttpod.activities.setting.DownloadLocationActivity.3.1
                             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                             /* renamed from: a  reason: avoid collision after fix types in other method */
                             public void onClick(OptionalDialog optionalDialog) {
-                                Preferences.setDownloadChoseDialogEnable(!optionalDialog.m6808b());
+                                Preferences.setDownloadChoseDialogEnable(!optionalDialog.checkCondition());
                             }
                         });
                     }

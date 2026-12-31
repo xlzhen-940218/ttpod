@@ -23,7 +23,7 @@ public class DraggableGroupListFragment extends GroupListFragment {
         listView.setDragListener(new DraggableListView.DragListener() { // from class: com.sds.android.ttpod.fragment.main.list.DraggableGroupListFragment.1
             @Override // com.sds.android.ttpod.widget.DraggableListView.InterfaceC2177b
             /* renamed from: a */
-            public void mo1780a(int i, int i2) {
+            public void executeAddGroupItemExchangeOrderEvent(int i, int i2) {
                 List<GroupItem> groupItemList = DraggableGroupListFragment.this.getGroupItemList();
                 if (i >= 0 && i2 >= 0 && i != i2 && i2 < DraggableGroupListFragment.this.bottomLimit() && i < DraggableGroupListFragment.this.bottomLimit()) {
                     GroupItem groupItem = groupItemList.get(i);
@@ -37,7 +37,7 @@ public class DraggableGroupListFragment extends GroupListFragment {
         listView.setDropListener(new DraggableListView.DropListener() { // from class: com.sds.android.ttpod.fragment.main.list.DraggableGroupListFragment.2
             @Override // com.sds.android.ttpod.widget.DraggableListView.InterfaceC2181f
             /* renamed from: a */
-            public void mo1773a(int i, int i2) {
+            public void executeCommitExchangeOrder(int i, int i2) {
                 //SUserUtils.m4956a(SAction.ACTION_MY_SONGLIST_DRAG_SORT, SPage.PAGE_NONE);
                 CommandCenter.getInstance().execute(new Command(CommandID.COMMIT_GROUP_ITEM_EXCHANGE_ORDER, DraggableGroupListFragment.this.getGroupType()));
                 DraggableGroupListFragment.this.notifyDataSetChanged();
@@ -50,19 +50,19 @@ public class DraggableGroupListFragment extends GroupListFragment {
     @Override // com.sds.android.ttpod.fragment.main.list.BaseGroupListFragment
     public View getGroupItemView(final GroupItem groupItem, View view, ViewGroup viewGroup) {
         View groupItemView = super.getGroupItemView(groupItem, view, viewGroup);
-        BaseGroupListFragment.C1631b c1631b = (BaseGroupListFragment.C1631b) groupItemView.getTag();
-        c1631b.m5462e().setVisibility(View.VISIBLE);
+        BaseGroupListFragment.ViewHolder22 c1631b = (BaseGroupListFragment.ViewHolder22) groupItemView.getTag();
+        c1631b.getDragHandle().setVisibility(View.VISIBLE);
         String groupID = groupItem.getGroupID();
         if (groupID.startsWith(MediaStorage.GROUP_ID_CUSTOM_PREFIX) && !groupID.startsWith(MediaStorage.GROUP_ID_RECENTLY_ADD) && !groupID.startsWith(MediaStorage.GROUP_ID_RECENTLY_PLAY)) {
-            c1631b.m5463d().setVisibility(View.VISIBLE);
-            c1631b.m5463d().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.DraggableGroupListFragment.3
+            c1631b.getMenuView2().setVisibility(View.VISIBLE);
+            c1631b.getMenuView2().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.DraggableGroupListFragment.3
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
                     DraggableGroupListFragment.this.showContextDialog(groupItem);
                 }
             });
         } else {
-            c1631b.m5463d().setVisibility(View.GONE);
+            c1631b.getMenuView2().setVisibility(View.GONE);
         }
         return groupItemView;
     }

@@ -322,7 +322,7 @@ public class FindSongBaseViewFragment extends BaseFragment {
     }
 
     private void showSorry() {
-        PopupsUtils.m6760a((int) R.string.sorry);
+        PopupsUtils.updateContent((int) R.string.sorry);
     }
 
     public void setUserType(int i) {
@@ -388,10 +388,10 @@ public class FindSongBaseViewFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     public RecommendData getItemData(int i) {
         if (i == -1) {
-            return new C1449a();
+            return new CustomRecommendData();
         }
         RecommendData recommendData = (RecommendData) getModuleData().getDataList().get(i);
-        return recommendData == null ? new C1449a() : recommendData;
+        return recommendData == null ? new CustomRecommendData() : recommendData;
     }
 
     private long getModuleId() {
@@ -437,8 +437,8 @@ public class FindSongBaseViewFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.FindSongBaseViewFragment$a */
     /* loaded from: classes.dex */
-    public class C1449a extends RecommendData {
-        private C1449a() {
+    public class CustomRecommendData extends RecommendData {
+        private CustomRecommendData() {
         }
 
         @Override // com.sds.android.cloudapi.ttpod.data.RecommendData

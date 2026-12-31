@@ -15,7 +15,7 @@ import org.xmlpull.v1.XmlPullParserException;
 /* loaded from: classes.dex */
 public class SceneFactory {
     /* renamed from: a */
-    public static GLSurfaceView.Renderer m6632a(Context context, SkinCache skinCache) {
+    public static GLSurfaceView.Renderer getRenderer(Context context, SkinCache skinCache) {
         SnowSceneRenderer snowSceneRenderer = null;
         if (skinCache != null) {
             skinCache.isValidSkin();
@@ -28,7 +28,7 @@ public class SceneFactory {
                     kXmlParser.nextTag();
                     kXmlParser.require(2, null, "Scene");
                     if ("Snow".equals(kXmlParser.getAttributeValue(null, "Name"))) {
-                        snowSceneRenderer = m6631a(context, skinCache, kXmlParser);
+                        snowSceneRenderer = getSnowSceneRenderer(context, skinCache, kXmlParser);
                     }
                 }
             } catch (Exception e) {
@@ -41,19 +41,19 @@ public class SceneFactory {
     }
 
     /* renamed from: a */
-    private static SnowSceneRenderer m6631a(Context context, SkinCache skinCache, KXmlParser kXmlParser) throws IOException, XmlPullParserException {
+    private static SnowSceneRenderer getSnowSceneRenderer(Context context, SkinCache skinCache, KXmlParser kXmlParser) throws IOException, XmlPullParserException {
         Bitmap m3586c;
         SnowSceneRenderer snowSceneRenderer = new SnowSceneRenderer(context);
         String attributeValue = kXmlParser.getAttributeValue(null, "SnowTexture");
         if (attributeValue != null && (m3586c = skinCache.loadTskBitmap(attributeValue)) != null) {
-            snowSceneRenderer.m6625a(m3586c);
+            snowSceneRenderer.handleBitmap(m3586c);
         }
-        snowSceneRenderer.m6629a(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "WindSpeed"), snowSceneRenderer.m6613h()));
-        snowSceneRenderer.m6622b(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "Gravity"), snowSceneRenderer.m6612i()));
-        snowSceneRenderer.m6619c(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MinStartXSpeed"), snowSceneRenderer.m6623b()), ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MaxStartXSpeed"), snowSceneRenderer.m6620c()));
-        snowSceneRenderer.m6621b(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MinStartYSpeed"), snowSceneRenderer.m6618d()), ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MaxStartYSpeed"), snowSceneRenderer.m6616e()));
-        snowSceneRenderer.m6628a(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MinStartZ"), snowSceneRenderer.m6615f()), ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MaxStartZ"), snowSceneRenderer.m6614g()));
-        snowSceneRenderer.m6626a(ValueParser.parseInt(kXmlParser.getAttributeValue(null, "SnowNumber"), snowSceneRenderer.m6630a()));
+        snowSceneRenderer.setRatio2(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "WindSpeed"), snowSceneRenderer.getRatio2()));
+        snowSceneRenderer.setRatio3(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "Gravity"), snowSceneRenderer.getRatio3()));
+        snowSceneRenderer.handleRatio(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MinStartXSpeed"), snowSceneRenderer.getRatio4()), ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MaxStartXSpeed"), snowSceneRenderer.getRatio5()));
+        snowSceneRenderer.handleRatio2(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MinStartYSpeed"), snowSceneRenderer.getRatio6()), ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MaxStartYSpeed"), snowSceneRenderer.getRatio7()));
+        snowSceneRenderer.handleRatio4(ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MinStartZ"), snowSceneRenderer.getRatio8()), ValueParser.parseFloat(kXmlParser.getAttributeValue(null, "MaxStartZ"), snowSceneRenderer.getRatio9()));
+        snowSceneRenderer.updateContent(ValueParser.parseInt(kXmlParser.getAttributeValue(null, "SnowNumber"), snowSceneRenderer.getStateValue()));
         return snowSceneRenderer;
     }
 }

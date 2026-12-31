@@ -44,14 +44,14 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
     protected int mCurrentPage = 1;
     protected boolean mDataLoading = false;
     protected boolean mIsReqSuccess = false;
-    protected NetworkLoadView.InterfaceC2206b mOnStartLoadingListener = new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment.2
+    protected NetworkLoadView.ActionCallback17 mOnStartLoadingListener = new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment.2
         @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
         /* renamed from: a */
-        public void mo1678a() {
+        public void performAction64() {
             if (ListLoadingFragment.this.mDataList != null) {
                 ListLoadingFragment.this.updateDataListView(ListLoadingFragment.this.mDataList);
                 if (ListLoadingFragment.this.mLoadingView != null) {
-                    ListLoadingFragment.this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+                    ListLoadingFragment.this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
                 }
                 ListLoadingFragment.this.hideFooter();
                 return;
@@ -154,7 +154,7 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
                 showNetworkError();
                 this.mIsReqSuccess = false;
                 if (this.mDataList != null) {
-                    this.mFooterView.m1874b();
+                    this.mFooterView.performAction3();
                     this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ListLoadingFragment.1
                         @Override // android.view.View.OnClickListener
                         public void onClick(View view) {
@@ -212,7 +212,7 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
     }
 
     protected void setupTitleText() {
-        getActionBarController().m7193a((CharSequence) onLoadTitleText());
+        getActionBarController().updateContent20((CharSequence) onLoadTitleText());
     }
 
     protected void setupLoadingView() {
@@ -245,32 +245,32 @@ public abstract class ListLoadingFragment<D> extends SlidingClosableFragment imp
 
     protected void showLastPageFooterText() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1875a(BaseApplication.getApplication().getString(R.string.last_page_prompt));
+            this.mFooterView.updateContent(BaseApplication.getApplication().getString(R.string.last_page_prompt));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void hideFooter() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1873c();
+            this.mFooterView.performAction2();
         }
     }
 
     private void showLoadingAnim() {
         if (this.mLoadingView != null && ListUtils.isEmpty(this.mDataList)) {
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
         }
     }
 
     private void hideLoadingAnim() {
         if (this.mLoadingView != null) {
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
         }
     }
 
     private void showNetworkError() {
         if (this.mLoadingView != null) {
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
         }
     }
 }

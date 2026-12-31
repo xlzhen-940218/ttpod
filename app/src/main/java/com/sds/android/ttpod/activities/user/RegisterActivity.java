@@ -51,7 +51,7 @@ public class RegisterActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onStop() {
-        PopupsUtils.m6723a(this.mAutoCompleteView);
+        PopupsUtils.dismissPopup2(this.mAutoCompleteView);
         super.onStop();
     }
 
@@ -66,13 +66,13 @@ public class RegisterActivity extends SlidingClosableActivity {
         this.mUserNameEditText = (EditText) findViewById(R.id.edittext_username);
         this.mAutoCompleteView = new AutoCompleteView(this);
         MyTextWatcher myTextWatcher = new MyTextWatcher(this, this.mUserNameEditText, this.mAutoCompleteView);
-        this.mAutoCompleteView.m1437a(new AutoCompleteView.InterfaceC2253a() { // from class: com.sds.android.ttpod.activities.user.RegisterActivity.2
+        this.mAutoCompleteView.setActionCallback3(new AutoCompleteView.ActionCallback3() { // from class: com.sds.android.ttpod.activities.user.RegisterActivity.2
             @Override // com.sds.android.ttpod.widget.AutoCompleteView.InterfaceC2253a
             /* renamed from: a */
-            public void mo1426a(String str) {
+            public void updateContent40(String str) {
                 RegisterActivity.this.mUserNameEditText.setText(str);
                 RegisterActivity.this.mUserNameEditText.setSelection(str.length());
-                RegisterActivity.this.mAutoCompleteView.m1431c();
+                RegisterActivity.this.mAutoCompleteView.performAction();
             }
         });
         this.mUserNameEditText.addTextChangedListener(myTextWatcher);
@@ -90,17 +90,17 @@ public class RegisterActivity extends SlidingClosableActivity {
     public void processRegister(String str, String str2, String str3) {
         if (validate(str, str2, str3)) {
             if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-                PopupsUtils.m6760a((int) R.string.network_unavailable);
+                PopupsUtils.updateContent((int) R.string.network_unavailable);
                 return;
             }
-            PopupsUtils.m6748a(this, (int) R.string.begin_register);
+            PopupsUtils.showActionPopup9(this, (int) R.string.begin_register);
             CommandCenter.getInstance().execute(new Command(CommandID.RESISTER, str, str3, str2));
         }
     }
 
     public void registerFinished(CommonResult commonResult) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
             finish();
@@ -109,23 +109,23 @@ public class RegisterActivity extends SlidingClosableActivity {
         switch (((UserResult) commonResult.getResultObj()).getCode()) {
             case ResultCode.ERROR_VALUE_EXIST /* 30307 */:
                 this.mNickNameEditText.requestFocus();
-                PopupsUtils.m6760a((int) R.string.nickname_has_exited);
+                PopupsUtils.updateContent((int) R.string.nickname_has_exited);
                 return;
             case ResultCode.ERROR_USERNAME_EXIST /* 30308 */:
                 this.mUserNameEditText.requestFocus();
-                PopupsUtils.m6760a((int) R.string.user_name_has_exited);
+                PopupsUtils.updateContent((int) R.string.user_name_has_exited);
                 return;
             case ResultCode.ERROR_NICKNAME_NON_STANDARD /* 30309 */:
                 this.mNickNameEditText.requestFocus();
-                PopupsUtils.m6760a((int) R.string.nickname_non_standard);
+                PopupsUtils.updateContent((int) R.string.nickname_non_standard);
                 return;
             case ResultCode.ERROR_USERNAME_MUST_BE_EMAIL /* 30310 */:
                 this.mUserNameEditText.requestFocus();
-                PopupsUtils.m6760a((int) R.string.user_name_must_email);
+                PopupsUtils.updateContent((int) R.string.user_name_must_email);
                 return;
             case ResultCode.ERROR_PASSWORD_NON_STANDARD /* 30311 */:
                 this.mPassWordEditText.requestFocus();
-                PopupsUtils.m6760a((int) R.string.password_non_standard);
+                PopupsUtils.updateContent((int) R.string.password_non_standard);
                 return;
             default:
                 return;
@@ -133,6 +133,6 @@ public class RegisterActivity extends SlidingClosableActivity {
     }
 
     private boolean validate(String str, String str2, String str3) {
-        return ValidateUtil.m7704a(str, R.string.use_name_hint_text, R.string.email_format, this.mUserNameEditText, R.anim.shake, ValidateUtil.f3111a) && ValidateUtil.m7704a(str3, R.string.pass_word_hint_text, R.string.password_length, this.mPassWordEditText, R.anim.shake, ValidateUtil.f3114d) && ValidateUtil.m7704a(str2, R.string.nickname_hint_text, R.string.nick_name_restriction, this.mNickNameEditText, R.anim.shake, ValidateUtil.f3113c);
+        return ValidateUtil.checkCondition(str, R.string.use_name_hint_text, R.string.email_format, this.mUserNameEditText, R.anim.shake, ValidateUtil.CONST_ACTION_CALLBACK) && ValidateUtil.checkCondition(str3, R.string.pass_word_hint_text, R.string.password_length, this.mPassWordEditText, R.anim.shake, ValidateUtil.CONST_ACTION_CALLBACK4) && ValidateUtil.checkCondition(str2, R.string.nickname_hint_text, R.string.nick_name_restriction, this.mNickNameEditText, R.anim.shake, ValidateUtil.CONST_ACTION_CALLBACK3);
     }
 }

@@ -17,62 +17,62 @@ import com.sds.android.ttpod.widget.RoundedImageView;
 public class SingerHeader {
 
     /* renamed from: a */
-    private View f5333a;
+    private View view;
 
     /* renamed from: b */
-    private RectangleImageView f5334b;
+    private RectangleImageView imageBlur;
 
     /* renamed from: c */
-    private RoundedImageView f5335c;
+    private RoundedImageView imageSingerAvatar;
 
     /* renamed from: d */
-    private TextView f5336d;
+    private TextView textSingerName;
 
     /* renamed from: e */
-    private ImageView f5337e;
+    private ImageView albumPlayButton;
 
     /* renamed from: f */
-    private String f5338f;
+    private String text;
 
     public SingerHeader(Context context, String str, String str2) {
-        this.f5333a = View.inflate(context, R.layout.singer_detail_header, null);
-        this.f5337e = (ImageView) this.f5333a.findViewById(R.id.album_play_button);
-        this.f5337e.setVisibility(View.INVISIBLE);
-        this.f5334b = (RectangleImageView) this.f5333a.findViewById(R.id.image_blur);
-        this.f5334b.setAspectRatio(2.13f);
-        this.f5335c = (RoundedImageView) this.f5333a.findViewById(R.id.image_singer_avatar);
-        this.f5336d = (TextView) this.f5333a.findViewById(R.id.text_singer_name);
-        this.f5336d.setText(str);
-        this.f5338f = str2;
+        this.view = View.inflate(context, R.layout.singer_detail_header, null);
+        this.albumPlayButton = (ImageView) this.view.findViewById(R.id.album_play_button);
+        this.albumPlayButton.setVisibility(View.INVISIBLE);
+        this.imageBlur = (RectangleImageView) this.view.findViewById(R.id.image_blur);
+        this.imageBlur.setAspectRatio(2.13f);
+        this.imageSingerAvatar = (RoundedImageView) this.view.findViewById(R.id.image_singer_avatar);
+        this.textSingerName = (TextView) this.view.findViewById(R.id.text_singer_name);
+        this.textSingerName.setText(str);
+        this.text = str2;
     }
 
     /* renamed from: a */
-    public void m5472a() {
-        if (this.f5338f != null) {
+    public void performAction() {
+        if (this.text != null) {
             int m7225c = DisplayUtils.getWidth();
-            ImageCacheUtils.displayImageWithScale(this.f5334b, this.f5338f, m7225c, (int) (m7225c / 2.13f), R.drawable.img_background_ttpod_music_large_logo, 60);
+            ImageCacheUtils.displayImageWithScale(this.imageBlur, this.text, m7225c, (int) (m7225c / 2.13f), R.drawable.img_background_ttpod_music_large_logo, 60);
             int m7229a = DisplayUtils.dp2px(64);
-            ImageCacheUtils.displayImage(this.f5335c, this.f5338f, m7229a, m7229a, (int) R.drawable.img_avatar_default);
+            ImageCacheUtils.displayImage(this.imageSingerAvatar, this.text, m7229a, m7229a, (int) R.drawable.img_avatar_default);
         }
     }
 
     /* renamed from: b */
-    public View m5470b() {
-        return this.f5333a;
+    public View getViewValue() {
+        return this.view;
     }
 
     /* renamed from: c */
-    public ImageView m5469c() {
-        return this.f5337e;
+    public ImageView getAlbumPlayButton() {
+        return this.albumPlayButton;
     }
 
     /* renamed from: a */
-    public void m5471a(boolean z) {
-        this.f5337e.setVisibility(z ? View.VISIBLE : View.INVISIBLE);
+    public void updateContent(boolean z) {
+        this.albumPlayButton.setVisibility(z ? View.VISIBLE : View.INVISIBLE);
     }
 
     /* renamed from: d */
-    public void m5468d() {
-        ThemeManager.applyTheme(this.f5336d, ThemeElement.TILE_TEXT);
+    public void applyThemeStyle() {
+        ThemeManager.applyTheme(this.textSingerName, ThemeElement.TILE_TEXT);
     }
 }

@@ -12,27 +12,27 @@ import com.sds.android.ttpod.common.p082a.BaseDialog;
 public abstract class OptionalDialog extends BaseDialog {
 
     /* renamed from: a */
-    private ScrollView f3975a;
+    private ScrollView scrollContent2;
 
     /* renamed from: b */
-    private CheckedTextView f3976b;
+    private CheckedTextView option;
 
     /* renamed from: c */
-    private View.OnClickListener f3977c;
+    private View.OnClickListener onClickListener2;
 
     /* renamed from: b */
-    protected abstract View mo6699b(Context context);
+    protected abstract View getViewValue3(Context context);
 
     public OptionalDialog(Context context, int i, int i2, OnClickListener<OptionalDialog> onClickListener, int i3, OnClickListener<OptionalDialog> onClickListener2) {
         super(context);
         setOKCancelButton(i2, onClickListener, i3, onClickListener2);
-        this.f3976b.setText(i);
-        this.f3976b.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.l.1
+        this.option.setText(i);
+        this.option.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.d.a.l.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                OptionalDialog.this.f3976b.setChecked(!OptionalDialog.this.f3976b.isChecked());
-                if (OptionalDialog.this.f3977c != null) {
-                    OptionalDialog.this.f3977c.onClick(view);
+                OptionalDialog.this.option.setChecked(!OptionalDialog.this.option.isChecked());
+                if (OptionalDialog.this.onClickListener2 != null) {
+                    OptionalDialog.this.onClickListener2.onClick(view);
                 }
             }
         });
@@ -46,18 +46,18 @@ public abstract class OptionalDialog extends BaseDialog {
     /* renamed from: a */
     protected final View inflate(Context context) {
         View inflate = View.inflate(context, R.layout.dialog_body_option, null);
-        this.f3976b = (CheckedTextView) inflate.findViewById(R.id.option);
-        this.f3975a = (ScrollView) inflate.findViewById(R.id.scroll_content);
-        View mo6699b = mo6699b(context);
-        if (mo6699b != null) {
-            this.f3975a.addView(mo6699b);
+        this.option = (CheckedTextView) inflate.findViewById(R.id.option);
+        this.scrollContent2 = (ScrollView) inflate.findViewById(R.id.scroll_content);
+        View getViewValue3 = getViewValue3(context);
+        if (getViewValue3 != null) {
+            this.scrollContent2.addView(getViewValue3);
         }
         return inflate;
     }
 
     /* renamed from: b */
-    public boolean m6808b() {
-        return this.f3976b.isChecked();
+    public boolean checkCondition() {
+        return this.option.isChecked();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

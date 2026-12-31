@@ -17,13 +17,13 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public abstract class PostListByIdFragment extends PostListFragment {
     private static final int DEFAULT_PAGER_TOTAL = 1;
-    private InterfaceC1690a mOnRequestDataListener;
+    private ActionCallback42 mOnRequestDataListener;
     private Pager mPager = new Pager();
     private List<List<Long>> mPostIds = new ArrayList();
 
     /* renamed from: com.sds.android.ttpod.fragment.musiccircle.PostListByIdFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1690a {
+    public interface ActionCallback42 {
         void onRequestDataFinished();
 
         void onRequestDataStarted();
@@ -39,7 +39,7 @@ public abstract class PostListByIdFragment extends PostListFragment {
         }
     }
 
-    public void setOnRequestDataListener(InterfaceC1690a interfaceC1690a) {
+    public void setOnRequestDataListener(ActionCallback42 interfaceC1690a) {
         this.mOnRequestDataListener = interfaceC1690a;
     }
 

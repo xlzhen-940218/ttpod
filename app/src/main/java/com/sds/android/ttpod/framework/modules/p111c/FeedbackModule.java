@@ -32,10 +32,10 @@ import java.util.Map;
 public class FeedbackModule extends BaseModule {
 
     /* renamed from: a */
-    private boolean f5776a;
+    private boolean isEnabled6;
 
     /* renamed from: b */
-    private boolean f5777b;
+    private boolean isEnabled7;
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -78,8 +78,8 @@ public class FeedbackModule extends BaseModule {
     }
 
     public void requestFeedbackList(final Long l, Integer num) {
-        if (!this.f5776a) {
-            this.f5776a = true;
+        if (!this.isEnabled6) {
+            this.isEnabled6 = true;
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.c.a.2
                 @Override // java.lang.Runnable
                 public void run() {
@@ -105,9 +105,9 @@ public class FeedbackModule extends BaseModule {
                         FeedbackModule.this.saveFeedbackItems((List<FeedbackItem>) mo8674a, false);
                         arrayList = new ArrayList(Cache.getInstance().getFeedback().values());
                     }
-                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.REQUEST_FEEDBACK_LIST_FINISH, getFeedbackResult, arrayList, Boolean.valueOf(FeedbackModule.this.f5777b)), ModuleID.FEEDBACK);
-                    FeedbackModule.this.f5776a = false;
-                    FeedbackModule.this.f5777b = false;
+                    CommandCenter.getInstance().executeOnModule(new Command(CommandID.REQUEST_FEEDBACK_LIST_FINISH, getFeedbackResult, arrayList, Boolean.valueOf(FeedbackModule.this.isEnabled7)), ModuleID.FEEDBACK);
+                    FeedbackModule.this.isEnabled6 = false;
+                    FeedbackModule.this.isEnabled7 = false;
                 }
             });
         }
@@ -190,7 +190,7 @@ public class FeedbackModule extends BaseModule {
         for (FeedbackItem feedbackItem : list) {
             FeedbackItem feedbackItem2 = (FeedbackItem) hashMap.get(feedbackItem.getId());
             if (feedbackItem2 == null || feedbackItem.getLastUpdated() > feedbackItem2.getLastUpdated()) {
-                this.f5777b = true;
+                this.isEnabled7 = true;
                 if (z) {
                     feedbackItem.setUnread(true);
                 }

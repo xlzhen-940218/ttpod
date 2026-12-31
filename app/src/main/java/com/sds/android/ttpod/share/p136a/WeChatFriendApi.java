@@ -7,12 +7,12 @@ import android.app.Activity;
 public class WeChatFriendApi extends WeChatApi {
     public WeChatFriendApi(String str, Activity activity) {
         super(str, activity);
-        this.f7350a = true;
+        this.isEnabled = true;
     }
 
     @Override // com.sds.android.ttpod.share.p136a.WeChatApi
     /* renamed from: f */
-    public boolean mo2073f() {
-        return m2074h().getWXAppSupportAPI() >= 553779201;
+    public boolean checkCondition5() {
+        return getIwxapi().getWXAppSupportAPI() >= 553779201;
     }
 }

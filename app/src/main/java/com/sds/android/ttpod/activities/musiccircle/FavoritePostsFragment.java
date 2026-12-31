@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class FavoritePostsFragment extends SlidingClosableFragment implements AdapterView.OnItemClickListener, DragUpdateHelper.InterfaceC2273c {
+public class FavoritePostsFragment extends SlidingClosableFragment implements AdapterView.OnItemClickListener, DragUpdateHelper.ActionCallback24 {
     private FavoriteAdapter mFavoriteAdapter;
     private MusiccircleFooter mFooter;
     private DragUpdateListView mListView;
@@ -56,7 +56,7 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
     private void loadNoDataView() {
         View inflate = View.inflate(getActivity(), R.layout.musiccircle_message_empty, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         ((TextView) inflate.findViewById(R.id.note1)).setText("亲，你还没有收藏~");
         ((TextView) inflate.findViewById(R.id.note2)).setVisibility(View.VISIBLE);
     }
@@ -64,16 +64,16 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
     private void loadNetworkErrorView() {
         View inflate = View.inflate(getActivity(), R.layout.loadingview_failed, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         inflate.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.FavoritePostsFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    FavoritePostsFragment.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    FavoritePostsFragment.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     FavoritePostsFragment.this.requestFavorites();
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
     }
@@ -87,9 +87,9 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
     }
 
     private void initView(View view) {
-        getActionBarController().m7189b(R.string.musiccircle_favorite_title);
+        getActionBarController().updateContent18(R.string.musiccircle_favorite_title);
         this.mStateView = (StateView) view.findViewById(R.id.musiccircle_favorite_loading_view);
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         this.mFavoriteAdapter = new FavoriteAdapter(getActivity(), this.mFavoritePosts);
         this.mFooter = new MusiccircleFooter(getActivity().getLayoutInflater(), new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.FavoritePostsFragment.2
             @Override // android.view.View.OnClickListener
@@ -98,7 +98,7 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
             }
         });
         this.mListView = (DragUpdateListView) this.mStateView.findViewById(R.id.dragupdate_listview);
-        this.mListView.addFooterView(this.mFooter.m7934a());
+        this.mListView.addFooterView(this.mFooter.getView11());
         this.mListView.setAdapter((ListAdapter) this.mFavoriteAdapter);
         this.mListView.setOnStartRefreshListener(this);
         this.mListView.setOnItemClickListener(this);
@@ -162,15 +162,15 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
                 this.mFavoritePosts.clear();
                 toggleFailedView();
                 this.mRequestState = RequestState.REQUESTED_FAIL;
-                this.mFooter.m7932a(true, 8, getString(R.string.loading_failed));
+                this.mFooter.updateContent56(true, 8, getString(R.string.loading_failed));
             } else {
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 this.mRequestState = RequestState.REQUESTED_SUCCESS;
                 this.mFavoritePosts = dataList;
                 this.mFavoriteAdapter.setDataList((List) this.mFavoritePosts);
-                this.mFooter.m7932a(false, 8, getString(R.string.num_loaded_data, Integer.valueOf(this.mFavoriteAdapter.getCount())));
+                this.mFooter.updateContent56(false, 8, getString(R.string.num_loaded_data, Integer.valueOf(this.mFavoriteAdapter.getCount())));
             }
-            this.mListView.m1336b();
+            this.mListView.performAction();
         }
     }
 
@@ -180,7 +180,7 @@ public class FavoritePostsFragment extends SlidingClosableFragment implements Ad
         for (MessageCollectItem messageCollectItem : list) {
             arrayList.add(Long.valueOf(messageCollectItem.getId()));
         }
-        this.mFooter.m7932a(false, 0, getString(R.string.loading));
+        this.mFooter.updateContent56(false, 0, getString(R.string.loading));
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_POST_INFOS_BY_ID, arrayList, "favorite"));
     }
 

@@ -9,19 +9,19 @@ import com.sds.android.ttpod.share.ShareInfo;
 /* loaded from: classes.dex */
 public class MusicCircleApi extends BaseApi {
     public MusicCircleApi() {
-        m2114a(Long.MAX_VALUE);
+        setTimeMs(Long.MAX_VALUE);
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: b */
-    public ShareResult mo2076b(ShareInfo shareInfo, ApiCallback apiCallback) {
-        BaseResult m8531f = PostAPI.repost(m2110b(), shareInfo.m1944n(), shareInfo.m1945m(), shareInfo.m1958e()).execute();
+    public ShareResult getShareResult(ShareInfo shareInfo, ApiCallback apiCallback) {
+        BaseResult m8531f = PostAPI.repost(getText2(), shareInfo.getTimeMs2(), shareInfo.getTimeMs3(), shareInfo.getText3()).execute();
         ShareResult shareResult = new ShareResult();
         if (m8531f == null) {
-            shareResult.m2090a("error");
+            shareResult.setTextValue("error");
         } else {
-            shareResult.m2091a(m8531f.getCode());
-            shareResult.m2090a(m8531f.getMessage());
+            shareResult.setStateValue(m8531f.getCode());
+            shareResult.setTextValue(m8531f.getMessage());
         }
         return shareResult;
     }

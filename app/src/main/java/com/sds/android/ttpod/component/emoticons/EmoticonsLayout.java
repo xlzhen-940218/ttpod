@@ -27,136 +27,136 @@ import java.util.List;
 public class EmoticonsLayout extends RelativeLayout implements AdapterView.OnItemClickListener {
 
     /* renamed from: a */
-    private Context f4078a;
+    private Context context;
 
     /* renamed from: b */
-    private Rect f4079b;
+    private Rect rect;
 
     /* renamed from: c */
-    private int f4080c;
+    private int stateValue;
 
     /* renamed from: d */
-    private InterfaceC1201a f4081d;
+    private ActionCallback actionCallback;
 
     /* renamed from: e */
-    private ViewPager f4082e;
+    private ViewPager vpContains;
 
     /* renamed from: f */
-    private ArrayList<View> f4083f;
+    private ArrayList<View> viewList;
 
     /* renamed from: g */
-    private LinearLayout f4084g;
+    private LinearLayout imageAvatar;
 
     /* renamed from: h */
-    private ArrayList<ImageView> f4085h;
+    private ArrayList<ImageView> imageViewList;
 
     /* renamed from: i */
-    private List<List<ChatEmoji>> f4086i;
+    private List<List<ChatEmoji>> listChatEmojiList;
 
     /* renamed from: j */
-    private View f4087j;
+    private View layoutEmoticons;
 
     /* renamed from: k */
-    private EditText f4088k;
+    private EditText editText;
 
     /* renamed from: l */
-    private List<EmoticonsAdapter> f4089l;
+    private List<EmoticonsAdapter> emoticonsAdapterList;
 
     /* renamed from: m */
-    private int f4090m;
+    private int stateValue2;
 
     /* renamed from: com.sds.android.ttpod.component.emoticons.EmoticonsLayout$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1201a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void m6669a(ChatEmoji chatEmoji);
+        void handleChatEmoji(ChatEmoji chatEmoji);
     }
 
     public EmoticonsLayout(Context context) {
         super(context);
-        this.f4080c = 0;
-        this.f4090m = 0;
-        this.f4078a = context;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.context = context;
     }
 
     public void setmMaxLength(int i) {
-        this.f4080c = i;
+        this.stateValue = i;
     }
 
     public EmoticonsLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f4080c = 0;
-        this.f4090m = 0;
-        this.f4078a = context;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.context = context;
     }
 
     /* renamed from: a */
-    public void m6676a(final SlidingClosableRelativeLayout slidingClosableRelativeLayout) {
+    public void handleSlidingClosableRelativeLayout(final SlidingClosableRelativeLayout slidingClosableRelativeLayout) {
         getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsLayout.1
             @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
             public void onGlobalLayout() {
                 EmoticonsLayout.this.getViewTreeObserver().removeGlobalOnLayoutListener(this);
                 int height = slidingClosableRelativeLayout.getHeight();
                 int height2 = slidingClosableRelativeLayout.getHeight();
-                EmoticonsLayout.this.f4079b = new Rect(0, height2 - DisplayUtils.dp2px((int) 190), height, height2);
+                EmoticonsLayout.this.rect = new Rect(0, height2 - DisplayUtils.dp2px((int) 190), height, height2);
             }
         });
     }
 
     public Rect getRectEmoticons() {
-        return this.f4079b;
+        return this.rect;
     }
 
     public EmoticonsLayout(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f4080c = 0;
-        this.f4090m = 0;
-        this.f4078a = context;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.context = context;
     }
 
-    public void setOnCorpusSelectedListener(InterfaceC1201a interfaceC1201a) {
-        this.f4081d = interfaceC1201a;
+    public void setOnCorpusSelectedListener(ActionCallback interfaceC1201a) {
+        this.actionCallback = interfaceC1201a;
     }
 
     public void setInputEditText(EditText editText) {
-        this.f4088k = editText;
+        this.editText = editText;
     }
 
     @Override // android.view.View
     protected void onFinishInflate() {
         super.onFinishInflate();
-        EmoticonConversionUtil.m6639b().m6644a(((Activity) this.f4078a).getApplication());
-        this.f4086i = EmoticonConversionUtil.m6639b().m6646a();
-        m6681a();
+        EmoticonConversionUtil.getEmoticonConversionUtil().handleContext2(((Activity) this.context).getApplication());
+        this.listChatEmojiList = EmoticonConversionUtil.getEmoticonConversionUtil().getListChatEmojiList();
+        performAction4();
     }
 
     /* renamed from: a */
-    private void m6681a() {
-        m6674b();
-        m6672c();
-        m6671d();
-        m6670e();
+    private void performAction4() {
+        bindViews();
+        performAction3();
+        performAction2();
+        performAction();
     }
 
     /* renamed from: b */
-    private void m6674b() {
-        this.f4082e = (ViewPager) findViewById(R.id.vp_contains);
-        this.f4084g = (LinearLayout) findViewById(R.id.image_avatar);
-        this.f4087j = findViewById(R.id.layout_emoticons);
+    private void bindViews() {
+        this.vpContains = (ViewPager) findViewById(R.id.vp_contains);
+        this.imageAvatar = (LinearLayout) findViewById(R.id.image_avatar);
+        this.layoutEmoticons = findViewById(R.id.layout_emoticons);
     }
 
     /* renamed from: c */
-    private void m6672c() {
-        this.f4083f = new ArrayList<>();
-        View view = new View(this.f4078a);
+    private void performAction3() {
+        this.viewList = new ArrayList<>();
+        View view = new View(this.context);
         view.setBackgroundColor(0);
-        this.f4083f.add(view);
-        this.f4089l = new ArrayList();
-        for (int i = 0; i < this.f4086i.size(); i++) {
-            GridView gridView = new GridView(this.f4078a);
-            EmoticonsAdapter emoticonsAdapter = new EmoticonsAdapter(this.f4078a, this.f4086i.get(i));
+        this.viewList.add(view);
+        this.emoticonsAdapterList = new ArrayList();
+        for (int i = 0; i < this.listChatEmojiList.size(); i++) {
+            GridView gridView = new GridView(this.context);
+            EmoticonsAdapter emoticonsAdapter = new EmoticonsAdapter(this.context, this.listChatEmojiList.get(i));
             gridView.setAdapter((ListAdapter) emoticonsAdapter);
-            this.f4089l.add(emoticonsAdapter);
+            this.emoticonsAdapterList.add(emoticonsAdapter);
             gridView.setOnItemClickListener(this);
             gridView.setNumColumns(7);
             gridView.setBackgroundColor(0);
@@ -168,53 +168,53 @@ public class EmoticonsLayout extends RelativeLayout implements AdapterView.OnIte
             gridView.setSelector(R.drawable.xml_musiccircle_emoticons_item);
             gridView.setLayoutParams(new RelativeLayout.LayoutParams(-1, -2));
             gridView.setGravity(17);
-            this.f4083f.add(gridView);
+            this.viewList.add(gridView);
         }
-        View view2 = new View(this.f4078a);
+        View view2 = new View(this.context);
         view2.setBackgroundColor(0);
-        this.f4083f.add(view2);
+        this.viewList.add(view2);
     }
 
     /* renamed from: d */
-    private void m6671d() {
-        this.f4085h = new ArrayList<>();
-        for (int i = 0; i < this.f4083f.size(); i++) {
-            ImageView imageView = new ImageView(this.f4078a);
+    private void performAction2() {
+        this.imageViewList = new ArrayList<>();
+        for (int i = 0; i < this.viewList.size(); i++) {
+            ImageView imageView = new ImageView(this.context);
             imageView.setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_normal);
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(new ViewGroup.LayoutParams(-2, -2));
             layoutParams.leftMargin = 10;
             layoutParams.rightMargin = 10;
             layoutParams.width = 8;
             layoutParams.height = 8;
-            this.f4084g.addView(imageView, layoutParams);
-            if (i == 0 || i == this.f4083f.size() - 1) {
+            this.imageAvatar.addView(imageView, layoutParams);
+            if (i == 0 || i == this.viewList.size() - 1) {
                 imageView.setVisibility(View.GONE);
             }
             if (i == 1) {
                 imageView.setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
             }
-            this.f4085h.add(imageView);
+            this.imageViewList.add(imageView);
         }
     }
 
     /* renamed from: e */
-    private void m6670e() {
-        this.f4082e.setAdapter(new EmoticonsPagerAdapter(this.f4083f));
-        this.f4082e.setCurrentItem(1);
-        this.f4090m = 0;
-        this.f4082e.setOnPageChangeListener(new ViewPager.OnPageChangeListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsLayout.2
+    private void performAction() {
+        this.vpContains.setAdapter(new EmoticonsPagerAdapter(this.viewList));
+        this.vpContains.setCurrentItem(1);
+        this.stateValue2 = 0;
+        this.vpContains.setOnPageChangeListener(new ViewPager.OnPageChangeListener() { // from class: com.sds.android.ttpod.component.emoticons.EmoticonsLayout.2
             @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
             public void onPageSelected(int i) {
-                EmoticonsLayout.this.f4090m = i - 1;
-                EmoticonsLayout.this.m6680a(i);
-                if (i == EmoticonsLayout.this.f4085h.size() - 1 || i == 0) {
+                EmoticonsLayout.this.stateValue2 = i - 1;
+                EmoticonsLayout.this.updateContent(i);
+                if (i == EmoticonsLayout.this.imageViewList.size() - 1 || i == 0) {
                     if (i == 0) {
-                        EmoticonsLayout.this.f4082e.setCurrentItem(i + 1);
-                        ((ImageView) EmoticonsLayout.this.f4085h.get(1)).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
+                        EmoticonsLayout.this.vpContains.setCurrentItem(i + 1);
+                        ((ImageView) EmoticonsLayout.this.imageViewList.get(1)).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
                         return;
                     }
-                    EmoticonsLayout.this.f4082e.setCurrentItem(i - 1);
-                    ((ImageView) EmoticonsLayout.this.f4085h.get(i - 1)).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
+                    EmoticonsLayout.this.vpContains.setCurrentItem(i - 1);
+                    ((ImageView) EmoticonsLayout.this.imageViewList.get(i - 1)).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
                 }
             }
 
@@ -229,15 +229,15 @@ public class EmoticonsLayout extends RelativeLayout implements AdapterView.OnIte
     }
 
     /* renamed from: a */
-    public void m6680a(int i) {
+    public void updateContent(int i) {
         int i2 = 1;
         while (true) {
             int i3 = i2;
-            if (i3 < this.f4085h.size()) {
+            if (i3 < this.imageViewList.size()) {
                 if (i == i3) {
-                    this.f4085h.get(i3).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
+                    this.imageViewList.get(i3).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_selected);
                 } else {
-                    this.f4085h.get(i3).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_normal);
+                    this.imageViewList.get(i3).setBackgroundResource(R.drawable.img_musiccircle_emoticons_dot_normal);
                 }
                 i2 = i3 + 1;
             } else {
@@ -249,28 +249,28 @@ public class EmoticonsLayout extends RelativeLayout implements AdapterView.OnIte
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         int selectionStart;
-        ChatEmoji chatEmoji = (ChatEmoji) this.f4089l.get(this.f4090m).getItem(i);
-        String obj = this.f4088k.getText().toString();
-        if (chatEmoji.m6648b() == R.drawable.xml_musiccircle_emoticons_delete && (selectionStart = this.f4088k.getSelectionStart()) > 0) {
+        ChatEmoji chatEmoji = (ChatEmoji) this.emoticonsAdapterList.get(this.stateValue2).getItem(i);
+        String obj = this.editText.getText().toString();
+        if (chatEmoji.getStateValue() == R.drawable.xml_musiccircle_emoticons_delete && (selectionStart = this.editText.getSelectionStart()) > 0) {
             if ("]".equals(obj.substring(selectionStart - 1, selectionStart))) {
-                this.f4088k.getText().delete(obj.lastIndexOf("["), selectionStart);
+                this.editText.getText().delete(obj.lastIndexOf("["), selectionStart);
                 return;
             }
-            this.f4088k.getText().delete(selectionStart - 1, selectionStart);
+            this.editText.getText().delete(selectionStart - 1, selectionStart);
         }
-        if (!TextUtils.isEmpty(chatEmoji.m6651a())) {
-            if (this.f4081d != null) {
-                this.f4081d.m6669a(chatEmoji);
+        if (!TextUtils.isEmpty(chatEmoji.getTextValue())) {
+            if (this.actionCallback != null) {
+                this.actionCallback.handleChatEmoji(chatEmoji);
             }
-            String str = obj + chatEmoji.m6651a();
-            if (this.f4080c <= 0 || m6675a(str) / 2.0f <= this.f4080c) {
-                this.f4088k.append(EmoticonConversionUtil.m6639b().m6643a(getContext(), chatEmoji.m6648b(), chatEmoji.m6651a()));
+            String str = obj + chatEmoji.getTextValue();
+            if (this.stateValue <= 0 || computeValue(str) / 2.0f <= this.stateValue) {
+                this.editText.append(EmoticonConversionUtil.getEmoticonConversionUtil().getSpannableString2(getContext(), chatEmoji.getStateValue(), chatEmoji.getTextValue()));
             }
         }
     }
 
     /* renamed from: a */
-    public static int m6675a(String str) {
+    public static int computeValue(String str) {
         if (str == null) {
             return 0;
         }

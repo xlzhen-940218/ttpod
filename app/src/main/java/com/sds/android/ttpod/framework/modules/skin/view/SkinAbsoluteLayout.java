@@ -12,111 +12,111 @@ import com.sds.android.ttpod.framework.modules.skin.SkinLayoutParams;
 public class SkinAbsoluteLayout extends ViewGroup {
 
     /* renamed from: a */
-    private MyOnLayoutChangeListener f6864a;
+    private MyOnLayoutChangeListener myOnLayoutChangeListener;
 
     /* renamed from: b */
-    private int f6865b;
+    private int stateValue;
 
     /* renamed from: c */
-    private int f6866c;
+    private int stateValue2;
 
     /* renamed from: d */
-    private int f6867d;
+    private int stateValue27;
 
     /* renamed from: e */
-    private int f6868e;
+    private int stateValue28;
 
     /* renamed from: f */
-    private boolean f6869f;
+    private boolean isEnabled;
 
     /* renamed from: g */
-    private boolean f6870g;
+    private boolean isEnabled2;
 
     /* renamed from: h */
-    private ViewGroup.OnHierarchyChangeListener f6871h;
+    private ViewGroup.OnHierarchyChangeListener onHierarchyChangeListener;
 
     /* renamed from: i */
-    private ViewGroup.OnHierarchyChangeListener f6872i;
+    private ViewGroup.OnHierarchyChangeListener onHierarchyChangeListener2;
 
     public SkinAbsoluteLayout(Context context) {
         super(context);
-        this.f6869f = true;
-        this.f6870g = false;
-        this.f6871h = new ViewGroup.OnHierarchyChangeListener() { // from class: com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout.1
+        this.isEnabled = true;
+        this.isEnabled2 = false;
+        this.onHierarchyChangeListener = new ViewGroup.OnHierarchyChangeListener() { // from class: com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout.1
             @Override // android.view.ViewGroup.OnHierarchyChangeListener
             public void onChildViewAdded(View view, View view2) {
-                SkinAbsoluteLayout.this.f6869f = true;
-                if (SkinAbsoluteLayout.this.f6872i != null) {
-                    SkinAbsoluteLayout.this.f6872i.onChildViewAdded(view, view2);
+                SkinAbsoluteLayout.this.isEnabled = true;
+                if (SkinAbsoluteLayout.this.onHierarchyChangeListener2 != null) {
+                    SkinAbsoluteLayout.this.onHierarchyChangeListener2.onChildViewAdded(view, view2);
                 }
             }
 
             @Override // android.view.ViewGroup.OnHierarchyChangeListener
             public void onChildViewRemoved(View view, View view2) {
-                SkinAbsoluteLayout.this.f6869f = true;
-                if (SkinAbsoluteLayout.this.f6872i != null) {
-                    SkinAbsoluteLayout.this.f6872i.onChildViewRemoved(view, view2);
+                SkinAbsoluteLayout.this.isEnabled = true;
+                if (SkinAbsoluteLayout.this.onHierarchyChangeListener2 != null) {
+                    SkinAbsoluteLayout.this.onHierarchyChangeListener2.onChildViewRemoved(view, view2);
                 }
             }
         };
-        super.setOnHierarchyChangeListener(this.f6871h);
+        super.setOnHierarchyChangeListener(this.onHierarchyChangeListener);
     }
 
     public SkinAbsoluteLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f6869f = true;
-        this.f6870g = false;
-        this.f6871h = new ViewGroup.OnHierarchyChangeListener() { // from class: com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout.1
+        this.isEnabled = true;
+        this.isEnabled2 = false;
+        this.onHierarchyChangeListener = new ViewGroup.OnHierarchyChangeListener() { // from class: com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout.1
             @Override // android.view.ViewGroup.OnHierarchyChangeListener
             public void onChildViewAdded(View view, View view2) {
-                SkinAbsoluteLayout.this.f6869f = true;
-                if (SkinAbsoluteLayout.this.f6872i != null) {
-                    SkinAbsoluteLayout.this.f6872i.onChildViewAdded(view, view2);
+                SkinAbsoluteLayout.this.isEnabled = true;
+                if (SkinAbsoluteLayout.this.onHierarchyChangeListener2 != null) {
+                    SkinAbsoluteLayout.this.onHierarchyChangeListener2.onChildViewAdded(view, view2);
                 }
             }
 
             @Override // android.view.ViewGroup.OnHierarchyChangeListener
             public void onChildViewRemoved(View view, View view2) {
-                SkinAbsoluteLayout.this.f6869f = true;
-                if (SkinAbsoluteLayout.this.f6872i != null) {
-                    SkinAbsoluteLayout.this.f6872i.onChildViewRemoved(view, view2);
+                SkinAbsoluteLayout.this.isEnabled = true;
+                if (SkinAbsoluteLayout.this.onHierarchyChangeListener2 != null) {
+                    SkinAbsoluteLayout.this.onHierarchyChangeListener2.onChildViewRemoved(view, view2);
                 }
             }
         };
-        super.setOnHierarchyChangeListener(this.f6871h);
+        super.setOnHierarchyChangeListener(this.onHierarchyChangeListener);
     }
 
     public SkinAbsoluteLayout(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f6869f = true;
-        this.f6870g = false;
-        this.f6871h = new ViewGroup.OnHierarchyChangeListener() { // from class: com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout.1
+        this.isEnabled = true;
+        this.isEnabled2 = false;
+        this.onHierarchyChangeListener = new ViewGroup.OnHierarchyChangeListener() { // from class: com.sds.android.ttpod.framework.modules.skin.view.SkinAbsoluteLayout.1
             @Override // android.view.ViewGroup.OnHierarchyChangeListener
             public void onChildViewAdded(View view, View view2) {
-                SkinAbsoluteLayout.this.f6869f = true;
-                if (SkinAbsoluteLayout.this.f6872i != null) {
-                    SkinAbsoluteLayout.this.f6872i.onChildViewAdded(view, view2);
+                SkinAbsoluteLayout.this.isEnabled = true;
+                if (SkinAbsoluteLayout.this.onHierarchyChangeListener2 != null) {
+                    SkinAbsoluteLayout.this.onHierarchyChangeListener2.onChildViewAdded(view, view2);
                 }
             }
 
             @Override // android.view.ViewGroup.OnHierarchyChangeListener
             public void onChildViewRemoved(View view, View view2) {
-                SkinAbsoluteLayout.this.f6869f = true;
-                if (SkinAbsoluteLayout.this.f6872i != null) {
-                    SkinAbsoluteLayout.this.f6872i.onChildViewRemoved(view, view2);
+                SkinAbsoluteLayout.this.isEnabled = true;
+                if (SkinAbsoluteLayout.this.onHierarchyChangeListener2 != null) {
+                    SkinAbsoluteLayout.this.onHierarchyChangeListener2.onChildViewRemoved(view, view2);
                 }
             }
         };
-        super.setOnHierarchyChangeListener(this.f6871h);
+        super.setOnHierarchyChangeListener(this.onHierarchyChangeListener);
     }
 
     @Override // android.view.ViewGroup
     public void setOnHierarchyChangeListener(ViewGroup.OnHierarchyChangeListener onHierarchyChangeListener) {
-        this.f6872i = onHierarchyChangeListener;
+        this.onHierarchyChangeListener2 = onHierarchyChangeListener;
     }
 
     public void setOnLayoutChangeListener(MyOnLayoutChangeListener myOnLayoutChangeListener) {
-        this.f6864a = myOnLayoutChangeListener;
+        this.myOnLayoutChangeListener = myOnLayoutChangeListener;
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -126,10 +126,10 @@ public class SkinAbsoluteLayout extends ViewGroup {
     @Override // android.view.View
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        this.f6870g = this.f6869f;
-        if (this.f6869f) {
+        this.isEnabled2 = this.isEnabled;
+        if (this.isEnabled) {
             SkinLayoutParams.layoutChildren((ViewGroup) this, getMeasuredWidth(), getMeasuredHeight());
-            this.f6869f = false;
+            this.isEnabled = false;
         }
         measureChildren(i, i2);
     }
@@ -154,7 +154,7 @@ public class SkinAbsoluteLayout extends ViewGroup {
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i != i3 || i2 != i4) {
-            this.f6869f = false;
+            this.isEnabled = false;
         }
     }
 
@@ -166,21 +166,21 @@ public class SkinAbsoluteLayout extends ViewGroup {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.view.ViewGroup, android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.f6870g |= z;
-        if (this.f6870g) {
-            this.f6870g = false;
+        this.isEnabled2 |= z;
+        if (this.isEnabled2) {
+            this.isEnabled2 = false;
             layout(z, i, i2, i3, i4);
         } else {
             layoutAbsoluteChildren(z, i, i2, i3, i4);
         }
         if (z) {
-            if (this.f6864a != null) {
-                this.f6864a.m3348a(this, i, i2, i3, i4, this.f6865b, this.f6866c, this.f6867d, this.f6868e);
+            if (this.myOnLayoutChangeListener != null) {
+                this.myOnLayoutChangeListener.handleView(this, i, i2, i3, i4, this.stateValue, this.stateValue2, this.stateValue27, this.stateValue28);
             }
-            this.f6865b = i;
-            this.f6866c = i2;
-            this.f6867d = i3;
-            this.f6868e = i4;
+            this.stateValue = i;
+            this.stateValue2 = i2;
+            this.stateValue27 = i3;
+            this.stateValue28 = i4;
         }
     }
 

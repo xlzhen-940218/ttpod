@@ -11,50 +11,50 @@ import com.sds.android.ttpod.widget.UserAvatarView;
 public class UserInfoViewHolder {
 
     /* renamed from: a */
-    private UserAvatarView f3369a;
+    private UserAvatarView userAvatar;
 
     /* renamed from: b */
-    private TextView f3370b;
+    private TextView userName;
 
     /* renamed from: c */
-    private TextView f3371c;
+    private TextView userExtraInfo1;
 
     /* renamed from: d */
-    private TextView f3372d;
+    private TextView userExtraInfo2;
 
     /* renamed from: e */
-    private Button f3373e;
+    private Button followButton;
 
     public UserInfoViewHolder(View view) {
-        this.f3369a = (UserAvatarView) view.findViewById(R.id.user_avatar);
-        this.f3370b = (TextView) view.findViewById(R.id.user_name);
-        this.f3371c = (TextView) view.findViewById(R.id.user_extra_info_1);
-        this.f3372d = (TextView) view.findViewById(R.id.user_extra_info_2);
-        this.f3373e = (Button) view.findViewById(R.id.follow_button);
+        this.userAvatar = (UserAvatarView) view.findViewById(R.id.user_avatar);
+        this.userName = (TextView) view.findViewById(R.id.user_name);
+        this.userExtraInfo1 = (TextView) view.findViewById(R.id.user_extra_info_1);
+        this.userExtraInfo2 = (TextView) view.findViewById(R.id.user_extra_info_2);
+        this.followButton = (Button) view.findViewById(R.id.follow_button);
     }
 
     /* renamed from: a */
-    public UserAvatarView m7436a() {
-        return this.f3369a;
+    public UserAvatarView getUserAvatar() {
+        return this.userAvatar;
     }
 
     /* renamed from: b */
-    public TextView m7435b() {
-        return this.f3370b;
+    public TextView getUserName() {
+        return this.userName;
     }
 
     /* renamed from: c */
-    public TextView m7434c() {
-        return this.f3371c;
+    public TextView getUserExtraInfo1() {
+        return this.userExtraInfo1;
     }
 
     /* renamed from: d */
-    public TextView m7433d() {
-        return this.f3372d;
+    public TextView getUserExtraInfo2() {
+        return this.userExtraInfo2;
     }
 
     /* renamed from: e */
-    public Button m7432e() {
-        return this.f3373e;
+    public Button getFollowButton() {
+        return this.followButton;
     }
 }

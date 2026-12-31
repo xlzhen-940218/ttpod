@@ -11,7 +11,7 @@ import com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter
 class ItemExpandableListView extends DraggableListView {
 
     /* renamed from: a */
-    private ItemExpandableListAdapter f8333a;
+    private ItemExpandableListAdapter itemExpandableListAdapter;
 
     public ItemExpandableListView(Context context) {
         super(context, null);
@@ -26,31 +26,31 @@ class ItemExpandableListView extends DraggableListView {
     }
 
     /* renamed from: f */
-    public boolean mo1259f() {
-        return this.f8333a != null && this.f8333a.m1280a(false);
+    public boolean checkCondition6() {
+        return this.itemExpandableListAdapter != null && this.itemExpandableListAdapter.checkCondition16(false);
     }
 
     /* renamed from: e */
-    public int mo1260e() {
-        if (this.f8333a != null) {
-            return this.f8333a.m1292a();
+    public int computeValue12() {
+        if (this.itemExpandableListAdapter != null) {
+            return this.itemExpandableListAdapter.getStateValue32();
         }
         return -1;
     }
 
     /* renamed from: a */
-    public void mo1261a(ListAdapter listAdapter, int i, int i2) {
-        this.f8333a = listAdapter != null ? new ItemExpandableListAdapter(listAdapter, i, i2) : null;
-        super.setAdapter((ListAdapter) this.f8333a);
+    public void bindViews(ListAdapter listAdapter, int i, int i2) {
+        this.itemExpandableListAdapter = listAdapter != null ? new ItemExpandableListAdapter(listAdapter, i, i2) : null;
+        super.setAdapter((ListAdapter) this.itemExpandableListAdapter);
     }
 
-    public void setItemExpandCollapseListener(AbstractExpandableListAdapter.InterfaceC2279a interfaceC2279a) {
-        this.f8333a.m1283a(interfaceC2279a);
+    public void setItemExpandCollapseListener(AbstractExpandableListAdapter.ActionCallback25 interfaceC2279a) {
+        this.itemExpandableListAdapter.setActionCallback252(interfaceC2279a);
     }
 
     @Override // android.widget.AbsListView, android.view.View
     public Parcelable onSaveInstanceState() {
-        return this.f8333a.m1288a(super.onSaveInstanceState());
+        return this.itemExpandableListAdapter.getParcelable(super.onSaveInstanceState());
     }
 
     @Override // android.widget.AbsListView, android.view.View
@@ -61,6 +61,6 @@ class ItemExpandableListView extends DraggableListView {
         }
         AbstractExpandableListAdapter.SavedState savedState = (AbstractExpandableListAdapter.SavedState) parcelable;
         super.onRestoreInstanceState(savedState.getSuperState());
-        this.f8333a.m1284a(savedState);
+        this.itemExpandableListAdapter.handleSavedState(savedState);
     }
 }

@@ -57,7 +57,7 @@ public class ReverbFragment extends BaseFragment {
     public void updateAudioEffectInfo() {
         AudioEffectParam getAudioEffectParam = SupportFactory.getInstance(BaseApplication.getApplication()).getAudioEffectParam();
         if (this.mAdapter != null && getAudioEffectParam != null) {
-            this.mAdapter.m7611a(String.valueOf(getAudioEffectParam.getReverb()));
+            this.mAdapter.refreshListData(String.valueOf(getAudioEffectParam.getReverb()));
         }
     }
 
@@ -79,9 +79,9 @@ public class ReverbFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void processItemClick(int i) {
-        String m6997c = this.mAudioEffectItems.get(i).m6997c();
-        this.mAdapter.m7611a(m6997c);
-        int parseInt = Integer.parseInt(m6997c);
+        String getText2 = this.mAudioEffectItems.get(i).getText2();
+        this.mAdapter.refreshListData(getText2);
+        int parseInt = Integer.parseInt(getText2);
         Preferences.setEffectIsEdit(true);
         CommandCenter.getInstance().execute(new Command(CommandID.SET_REVERB, Integer.valueOf(parseInt)));
         if (!this.mIsSelectd) {

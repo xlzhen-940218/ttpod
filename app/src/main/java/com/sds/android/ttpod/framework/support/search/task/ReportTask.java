@@ -64,10 +64,10 @@ public class ReportTask implements Runnable {
         Boolean.valueOf(false);
         if (ReportReason.REPORT_TYPE_LYRIC == this.reportReason) {
             //StatisticUtils.m4907a("lyric_pic", "report", "lyric", this.reportType.ordinal(), this.mediaItem.getSongID().longValue(), this.mediaItem.getArtist(), this.mediaItem.getTitle());
-            valueOf = Boolean.valueOf(postReport("http://lrc.ttpod.com/report?", m2121a()));
+            valueOf = Boolean.valueOf(postReport("http://lrc.ttpod.com/report?", getBasicNameValuePairList2()));
         } else {
             //StatisticUtils.m4907a("lyric_pic", "report", "picture", this.reportType.ordinal(), this.mediaItem.getSongID().longValue(), this.mediaItem.getArtist(), this.mediaItem.getTitle());
-            valueOf = Boolean.valueOf(postReport("http://picdown.ttpod.cn/picreport?", m2118b()));
+            valueOf = Boolean.valueOf(postReport("http://picdown.ttpod.cn/picreport?", getBasicNameValuePairList()));
         }
         CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_REPORT, this.reportReason, this.mediaItem, valueOf), ModuleID.SEARCH);
     }
@@ -96,7 +96,7 @@ public class ReportTask implements Runnable {
     }
 
     /* renamed from: a */
-    ArrayList<BasicNameValuePair> m2121a() {
+    ArrayList<BasicNameValuePair> getBasicNameValuePairList2() {
         ArrayList<BasicNameValuePair> arrayList = new ArrayList<>();
         arrayList.add(new BasicNameValuePair("lrcid", ""));
         arrayList.add(new BasicNameValuePair("level", String.valueOf(this.reportType)));
@@ -111,7 +111,7 @@ public class ReportTask implements Runnable {
     }
 
     /* renamed from: b */
-    ArrayList<BasicNameValuePair> m2118b() {
+    ArrayList<BasicNameValuePair> getBasicNameValuePairList() {
         ArrayList<BasicNameValuePair> arrayList = new ArrayList<>();
         arrayList.add(new BasicNameValuePair("arpic", ""));
         arrayList.add(new BasicNameValuePair("level", String.valueOf(this.reportType)));

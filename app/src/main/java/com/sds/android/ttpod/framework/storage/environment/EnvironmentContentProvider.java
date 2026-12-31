@@ -38,7 +38,7 @@ public final class EnvironmentContentProvider extends ContentProvider {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.framework.storage.environment.EnvironmentContentProvider$a */
     /* loaded from: classes.dex */
-    public enum EnumC2029a {
+    public enum StateType {
         STRING,
         SET,
         MAP
@@ -102,11 +102,11 @@ public final class EnvironmentContentProvider extends ContentProvider {
     private Cursor queryPreference(Uri uri, String str) {
         String extractKeyFromUri = extractKeyFromUri(uri);
         if (this.sharedPreferences.contains(extractKeyFromUri)) {
-            if (StringUtils.equals(EnumC2029a.STRING.name(), str)) {
+            if (StringUtils.equals(StateType.STRING.name(), str)) {
                 MatrixCursor matrixCursor = new MatrixCursor(new String[]{extractKeyFromUri});
                 matrixCursor.addRow(new Object[]{this.sharedPreferences.getString(extractKeyFromUri, "")});
                 return matrixCursor;
-            } else if (StringUtils.equals(EnumC2029a.SET.name(), str)) {
+            } else if (StringUtils.equals(StateType.SET.name(), str)) {
                 Set<String> parseStringSet = AccessHelper.parseStringSet(this.sharedPreferences.getString(extractKeyFromUri, null));
                 String[] strArr = new String[parseStringSet.size()];
                 Object[] objArr = new Object[parseStringSet.size()];
@@ -133,9 +133,9 @@ public final class EnvironmentContentProvider extends ContentProvider {
     /* renamed from: a */
     private int updatePreference(Uri uri, ContentValues contentValues, String str) {
         String extractKeyFromUri = extractKeyFromUri(uri);
-        if (StringUtils.equals(EnumC2029a.STRING.name(), str)) {
+        if (StringUtils.equals(StateType.STRING.name(), str)) {
             SharedPreferencesUtils.apply(this.sharedPreferences.edit().putString(extractKeyFromUri, contentValues.getAsString(extractKeyFromUri)));
-        } else if (StringUtils.equals(EnumC2029a.SET.name(), str)) {
+        } else if (StringUtils.equals(StateType.SET.name(), str)) {
             SharedPreferencesUtils.apply(this.sharedPreferences.edit().putString(extractKeyFromUri, contentValues.getAsString(extractKeyFromUri)));
         }
         try {

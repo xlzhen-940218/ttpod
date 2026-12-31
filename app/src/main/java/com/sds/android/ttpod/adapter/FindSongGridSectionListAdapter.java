@@ -14,74 +14,74 @@ import java.util.ArrayList;
 public abstract class FindSongGridSectionListAdapter<D> extends SectionListAdapter {
 
     /* renamed from: b */
-    private ArrayList<C0963a<D>> f3192b = new ArrayList<>();
+    private ArrayList<ItemHolder<D>> c0963aDList = new ArrayList<>();
 
     /* renamed from: c */
-    private View.OnClickListener f3193c = new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.b.1
+    private View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.b.1
         /* JADX WARN: Multi-variable type inference failed */
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             Object tag = view.getTag(R.id.view_bind_data);
             if (tag != null) {
-                FindSongGridSectionListAdapter.this.mo5598c((D) tag);
+                FindSongGridSectionListAdapter.this.handleRadioCategoryChannel((D) tag);
             }
         }
     };
 
     /* renamed from: a */
-    protected abstract String mo5603a(D d);
+    protected abstract String buildText5(D d);
 
     /* renamed from: b */
-    protected abstract String mo5600b(D d);
+    protected abstract String buildText4(D d);
 
     /* renamed from: c */
-    protected abstract void mo5598c(D d);
+    protected abstract void handleRadioCategoryChannel(D d);
 
     /* renamed from: a */
-    public void m7623a(ArrayList<C0963a<D>> arrayList) {
-        this.f3192b = arrayList;
+    public void refreshListData(ArrayList<ItemHolder<D>> arrayList) {
+        this.c0963aDList = arrayList;
         notifyDataSetChanged();
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
     /* renamed from: a */
-    protected int mo5528a() {
-        return this.f3192b.size();
+    protected int computeValue24() {
+        return this.c0963aDList.size();
     }
 
     @Override // android.widget.BaseAdapter
     public void notifyDataSetChanged() {
-        m7572b();
+        performAction();
         super.notifyDataSetChanged();
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
     /* renamed from: a */
-    protected int mo5527a(int i) {
-        C0963a<D> c0963a;
-        ArrayList<D> m7616d;
-        if (i >= mo5528a() || (c0963a = this.f3192b.get(i)) == null || (m7616d = c0963a.m7616d()) == null) {
+    protected int computeValue23(int i) {
+        ItemHolder<D> c0963a;
+        ArrayList<D> getDList;
+        if (i >= computeValue24() || (c0963a = this.c0963aDList.get(i)) == null || (getDList = c0963a.getDList()) == null) {
             return 0;
         }
-        return (int) Math.ceil(m7616d.size() / 2.0d);
+        return (int) Math.ceil(getDList.size() / 2.0d);
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
     /* renamed from: a */
-    protected D mo5526a(int i, int i2) {
-        C0963a<D> c0963a;
-        ArrayList<D> m7616d;
-        if (i >= mo5528a() || (c0963a = this.f3192b.get(i)) == null || (m7616d = c0963a.m7616d()) == null || i2 >= m7616d.size()) {
+    protected D getFirstPublishAlbumData(int i, int i2) {
+        ItemHolder<D> c0963a;
+        ArrayList<D> getDList;
+        if (i >= computeValue24() || (c0963a = this.c0963aDList.get(i)) == null || (getDList = c0963a.getDList()) == null || i2 >= getDList.size()) {
             return null;
         }
-        return m7616d.get(i2);
+        return getDList.get(i2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
     /* renamed from: b */
-    public C0963a mo5517c(int i) {
-        return this.f3192b.get(i);
+    public ItemHolder resolveResult2(int i) {
+        return this.c0963aDList.get(i);
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
@@ -103,109 +103,109 @@ public abstract class FindSongGridSectionListAdapter<D> extends SectionListAdapt
     }
 
     /* renamed from: a */
-    private void m7625a(GridListAdapter.GridViewHolder c0966a) {
+    private void handleGridViewHolder(GridListAdapter.GridViewHolder c0966a) {
         ThemeUtils.bindViewWithFallback(c0966a.getName(), ThemeElement.TILE_TEXT, ThemeElement.HOME_TEXT);
         ThemeUtils.bindViewWithFallback(c0966a.getNumber(), ThemeElement.TILE_SUB_TEXT, ThemeElement.HOME_SUB_TEXT);
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
     /* renamed from: a */
-    protected void mo5524a(int i, View view) {
-        C0963a mo5517c = mo5517c(i);
+    protected void bindViews7(int i, View view) {
+        ItemHolder resolveResult2 = resolveResult2(i);
         TextView textView = (TextView) view.findViewById(R.id.find_song_section_title);
-        textView.setText(mo5517c.m7617c());
+        textView.setText(resolveResult2.getTextValue());
         ThemeManager.applyTheme(textView, ThemeElement.SUB_BAR_TEXT);
         ThemeManager.applyTheme(textView, ThemeElement.TILE_MASK);
     }
 
     @Override // com.sds.android.ttpod.adapter.SectionListAdapter
     /* renamed from: a */
-    protected void mo5525a(int i, int i2, View view) {
-        D mo5526a = mo5526a(i, i2 * 2);
-        D mo5526a2 = mo5526a(i, (i2 * 2) + 1);
+    protected void applyThemeStyle8(int i, int i2, View view) {
+        D getFirstPublishAlbumData = getFirstPublishAlbumData(i, i2 * 2);
+        D mo5526a2 = getFirstPublishAlbumData(i, (i2 * 2) + 1);
         Object tag = view.getTag();
         if (tag != null) {
             GridListAdapter.GridViewHolder[] c0966aArr = (GridListAdapter.GridViewHolder[]) tag;
-            m7624a(c0966aArr[0], (D) mo5526a);
-            m7624a(c0966aArr[1], (D) mo5526a2);
-            m7625a(c0966aArr[0]);
-            m7625a(c0966aArr[1]);
+            setupClickListeners3(c0966aArr[0], (D) getFirstPublishAlbumData);
+            setupClickListeners3(c0966aArr[1], (D) mo5526a2);
+            handleGridViewHolder(c0966aArr[0]);
+            handleGridViewHolder(c0966aArr[1]);
         }
     }
 
     /* renamed from: a */
-    protected void m7624a(GridListAdapter.GridViewHolder c0966a, D d) {
+    protected void setupClickListeners3(GridListAdapter.GridViewHolder c0966a, D d) {
         if (d != null) {
             c0966a.getConvertView().setVisibility(View.VISIBLE);
-            c0966a.getName().setText(mo5603a((D) d));
-            c0966a.getNumber().setText(mo5600b((D) d));
-            mo5601b(c0966a, (D) d);
+            c0966a.getName().setText(buildText5((D) d));
+            c0966a.getNumber().setText(buildText4((D) d));
+            applyThemeStyle9(c0966a, (D) d);
             c0966a.getConvertView().setTag(R.id.view_bind_data, d);
-            c0966a.getConvertView().setOnClickListener(this.f3193c);
+            c0966a.getConvertView().setOnClickListener(this.onClickListener);
             return;
         }
         c0966a.getConvertView().setVisibility(View.INVISIBLE);
     }
 
     /* renamed from: b */
-    protected void mo5601b(GridListAdapter.GridViewHolder c0966a, D d) {
+    protected void applyThemeStyle9(GridListAdapter.GridViewHolder c0966a, D d) {
     }
 
     /* compiled from: FindSongGridSectionListAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.b$a */
     /* loaded from: classes.dex */
-    public static class C0963a<D> {
+    public static class ItemHolder<D> {
 
         /* renamed from: a */
-        private String f3195a;
+        private String text;
 
         /* renamed from: b */
-        private int f3196b;
+        private int stateValue;
 
         /* renamed from: c */
-        private long f3197c;
+        private long timeMs;
 
         /* renamed from: d */
-        private ArrayList<D> f3198d;
+        private ArrayList<D> dList;
 
-        public C0963a(String str, int i, long j, ArrayList<D> arrayList) {
-            this.f3195a = str;
-            this.f3198d = arrayList;
-            this.f3197c = j;
-            this.f3196b = i;
+        public ItemHolder(String str, int i, long j, ArrayList<D> arrayList) {
+            this.text = str;
+            this.dList = arrayList;
+            this.timeMs = j;
+            this.stateValue = i;
         }
 
         /* renamed from: a */
-        public int m7621a() {
-            return this.f3196b;
+        public int getStateValue() {
+            return this.stateValue;
         }
 
         /* renamed from: b */
-        public long m7618b() {
-            return this.f3197c;
+        public long getTimeMs() {
+            return this.timeMs;
         }
 
         /* renamed from: c */
-        public String m7617c() {
-            return this.f3195a;
+        public String getTextValue() {
+            return this.text;
         }
 
         /* renamed from: d */
-        public ArrayList<D> m7616d() {
-            return this.f3198d;
+        public ArrayList<D> getDList() {
+            return this.dList;
         }
 
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
             }
-            if (obj instanceof C0963a) {
-                C0963a c0963a = (C0963a) obj;
-                if (this.f3195a != null) {
-                    if (this.f3195a.equals(c0963a.f3195a)) {
+            if (obj instanceof ItemHolder) {
+                ItemHolder c0963a = (ItemHolder) obj;
+                if (this.text != null) {
+                    if (this.text.equals(c0963a.text)) {
                         return true;
                     }
-                } else if (c0963a.f3195a == null) {
+                } else if (c0963a.text == null) {
                     return true;
                 }
                 return false;
@@ -214,8 +214,8 @@ public abstract class FindSongGridSectionListAdapter<D> extends SectionListAdapt
         }
 
         public int hashCode() {
-            if (this.f3195a != null) {
-                return this.f3195a.hashCode();
+            if (this.text != null) {
+                return this.text.hashCode();
             }
             return 0;
         }

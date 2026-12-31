@@ -11,212 +11,212 @@ import com.sds.android.ttpod.component.lockscreen.p101a.p104c.p105a.AnimatorProx
 final class PreHoneycombCompat {
 
     /* renamed from: a */
-    static Property<View, Float> f4650a = new FloatProperty<View>("alpha") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.1
+    static Property<View, Float> property = new FloatProperty<View>("alpha") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.1
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5960a(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio12(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5961a());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio8());
         }
     };
 
     /* renamed from: b */
-    static Property<View, Float> f4651b = new FloatProperty<View>("pivotX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.7
+    static Property<View, Float> property2 = new FloatProperty<View>("pivotX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.7
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5954b(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio11(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5955b());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio());
         }
     };
 
     /* renamed from: c */
-    static Property<View, Float> f4652c = new FloatProperty<View>("pivotY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.8
+    static Property<View, Float> property3 = new FloatProperty<View>("pivotY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.8
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5951c(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio10(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5952c());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio2());
         }
     };
 
     /* renamed from: d */
-    static Property<View, Float> f4653d = new FloatProperty<View>("translationX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.9
+    static Property<View, Float> property4 = new FloatProperty<View>("translationX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.9
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5939i(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio4(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5936k());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio6());
         }
     };
 
     /* renamed from: e */
-    static Property<View, Float> f4654e = new FloatProperty<View>("translationY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.10
+    static Property<View, Float> property5 = new FloatProperty<View>("translationY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.10
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5937j(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio3(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5934l());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio7());
         }
     };
 
     /* renamed from: f */
-    static Property<View, Float> f4655f = new FloatProperty<View>("rotation") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.11
+    static Property<View, Float> property6 = new FloatProperty<View>("rotation") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.11
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5949d(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio9(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5950d());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio5());
         }
     };
 
     /* renamed from: g */
-    static Property<View, Float> f4656g = new FloatProperty<View>("rotationX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.12
+    static Property<View, Float> property7 = new FloatProperty<View>("rotationX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.12
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5947e(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio8(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5948e());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio3());
         }
     };
 
     /* renamed from: h */
-    static Property<View, Float> f4657h = new FloatProperty<View>("rotationY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.13
+    static Property<View, Float> property8 = new FloatProperty<View>("rotationY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.13
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5945f(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio7(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5946f());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio4());
         }
     };
 
     /* renamed from: i */
-    static Property<View, Float> f4658i = new FloatProperty<View>("scaleX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.14
+    static Property<View, Float> property9 = new FloatProperty<View>("scaleX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.14
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5943g(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio6(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5944g());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio9());
         }
     };
 
     /* renamed from: j */
-    static Property<View, Float> f4659j = new FloatProperty<View>("scaleY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.2
+    static Property<View, Float> property10 = new FloatProperty<View>("scaleY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.2
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5941h(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio5(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5942h());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).getRatio10());
         }
     };
 
     /* renamed from: k */
-    static Property<View, Integer> f4660k = new IntProperty<View>("scrollX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.3
+    static Property<View, Integer> property11 = new IntProperty<View>("scrollX") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.3
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.IntProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5966a(View view, int i) {
-            AnimatorProxy.m5956a(view).m5959a(i);
+        public void handleView(View view, int i) {
+            AnimatorProxy.getAnimatorProxy(view).updateContent2(i);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Integer mo5963a(View view) {
-            return Integer.valueOf(AnimatorProxy.m5956a(view).m5940i());
+        public Integer getInteger(View view) {
+            return Integer.valueOf(AnimatorProxy.getAnimatorProxy(view).computeValue4());
         }
     };
 
     /* renamed from: l */
-    static Property<View, Integer> f4661l = new IntProperty<View>("scrollY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.4
+    static Property<View, Integer> property12 = new IntProperty<View>("scrollY") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.4
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.IntProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5966a(View view, int i) {
-            AnimatorProxy.m5956a(view).m5953b(i);
+        public void handleView(View view, int i) {
+            AnimatorProxy.getAnimatorProxy(view).updateContent(i);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Integer mo5963a(View view) {
-            return Integer.valueOf(AnimatorProxy.m5956a(view).m5938j());
+        public Integer getInteger(View view) {
+            return Integer.valueOf(AnimatorProxy.getAnimatorProxy(view).computeValue3());
         }
     };
 
     /* renamed from: m */
-    static Property<View, Float> f4662m = new FloatProperty<View>("x") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.5
+    static Property<View, Float> property13 = new FloatProperty<View>("x") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.5
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5935k(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio2(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5932m());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).computeValue2());
         }
     };
 
     /* renamed from: n */
-    static Property<View, Float> f4663n = new FloatProperty<View>("y") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.6
+    static Property<View, Float> property14 = new FloatProperty<View>("y") { // from class: com.sds.android.ttpod.component.lockscreen.a.a.i.6
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.FloatProperty
         /* renamed from: a  reason: avoid collision after fix types in other method */
-        public void mo5968a(View view, float f) {
-            AnimatorProxy.m5956a(view).m5933l(f);
+        public void handleView2(View view, float f) {
+            AnimatorProxy.getAnimatorProxy(view).handleRatio(f);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p103b.Property
         /* renamed from: a */
-        public Float mo5963a(View view) {
-            return Float.valueOf(AnimatorProxy.m5956a(view).m5931n());
+        public Float getInteger(View view) {
+            return Float.valueOf(AnimatorProxy.getAnimatorProxy(view).computeValue());
         }
     };
 }

@@ -15,21 +15,21 @@ import org.xmlpull.v1.XmlPullParserException;
 public class SkinInfoLoader extends SkinReader implements Runnable {
 
     /* renamed from: a */
-    private String f6657a;
+    private String text3;
 
     public SkinInfoLoader(String str) {
-        this.f6657a = str;
+        this.text3 = str;
     }
 
     @Override // java.lang.Runnable
     public void run() {
-        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SKIN_INFO, this.f6657a, loadSkinInfo()), ModuleID.SKIN);
+        CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SKIN_INFO, this.text3, loadSkinInfo()), ModuleID.SKIN);
     }
 
     /* renamed from: a */
     public SSkinInfo loadSkinInfo() {
         SSkinInfo sSkinInfo = null;
-        if (openSkinFile(this.f6657a)) {
+        if (openSkinFile(this.text3)) {
             KXmlParser kXmlParser = new KXmlParser();
             BufferedReader k = openXmlReader();
             if (k != null) {

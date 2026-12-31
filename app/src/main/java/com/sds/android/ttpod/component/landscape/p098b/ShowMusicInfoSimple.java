@@ -12,50 +12,50 @@ import java.nio.FloatBuffer;
 public class ShowMusicInfoSimple extends Scene {
 
     /* renamed from: a */
-    private FloatBuffer f4513a;
+    private FloatBuffer floatBuffer12;
 
     /* renamed from: b */
-    private FloatBuffer f4514b;
+    private FloatBuffer floatBuffer13;
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.Scene, com.sds.android.ttpod.component.landscape.p098b.Node
     /* renamed from: a */
-    public void mo6188a() {
-        super.mo6188a();
-        this.f4513a.clear();
-        this.f4514b.clear();
+    public void performAction27() {
+        super.performAction27();
+        this.floatBuffer12.clear();
+        this.floatBuffer13.clear();
     }
 
     public ShowMusicInfoSimple() {
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
         allocateDirect.order(ByteOrder.nativeOrder());
-        this.f4513a = allocateDirect.asFloatBuffer();
+        this.floatBuffer12 = allocateDirect.asFloatBuffer();
         ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
         allocateDirect2.order(ByteOrder.nativeOrder());
-        this.f4514b = allocateDirect2.asFloatBuffer();
-        this.f4497l = new TextureMusicInfo("ShowMusicInfoSimple");
+        this.floatBuffer13 = allocateDirect2.asFloatBuffer();
+        this.texture = new TextureMusicInfo("ShowMusicInfoSimple");
     }
 
     /* renamed from: a */
-    public void m6223a(String str, String str2) {
-        ((TextureMusicInfo) this.f4497l).m6162a(str, str2);
-        SizeF m6171b = this.f4497l.m6171b();
-        float m6141a = m6171b.m6141a() / 2.0f;
-        float m6138b = m6171b.m6138b() / 2.0f;
-        this.f4513a.put(new float[]{-m6141a, -m6138b, m6141a, -m6138b, -m6141a, m6138b, m6141a, m6138b});
-        this.f4513a.position(0);
-        this.f4514b.put(new float[]{0.0f, this.f4497l.m6169d(), this.f4497l.m6170c(), this.f4497l.m6169d(), 0.0f, 0.0f, this.f4497l.m6170c(), 0.0f});
-        this.f4514b.position(0);
+    public void updateContent6(String str, String str2) {
+        ((TextureMusicInfo) this.texture).updateContent(str, str2);
+        SizeF getSizeF = this.texture.getSizeF();
+        float getRatio = getSizeF.getRatio() / 2.0f;
+        float getRatio2 = getSizeF.getRatio2() / 2.0f;
+        this.floatBuffer12.put(new float[]{-getRatio, -getRatio2, getRatio, -getRatio2, -getRatio, getRatio2, getRatio, getRatio2});
+        this.floatBuffer12.position(0);
+        this.floatBuffer13.put(new float[]{0.0f, this.texture.getRatio2(), this.texture.getRatio(), this.texture.getRatio2(), 0.0f, 0.0f, this.texture.getRatio(), 0.0f});
+        this.floatBuffer13.position(0);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p098b.Scene
     /* renamed from: b */
-    public void mo6185b() {
-        super.mo6185b();
-        GLES10.glBindTexture(3553, this.f4497l.m6175a());
-        GLES10.glColor4f(this.f4498m.m6231h(), this.f4498m.m6228i(), this.f4498m.m6226j(), this.f4498m.m6224k());
-        GLES10.glVertexPointer(2, 5126, 0, this.f4513a);
-        GLES10.glTexCoordPointer(2, 5126, 0, this.f4514b);
+    public void performAction26() {
+        super.performAction26();
+        GLES10.glBindTexture(3553, this.texture.getStateValue());
+        GLES10.glColor4f(this.itemHolder.getRatio74(), this.itemHolder.getRatio75(), this.itemHolder.getRatio76(), this.itemHolder.getRatio77());
+        GLES10.glVertexPointer(2, 5126, 0, this.floatBuffer12);
+        GLES10.glTexCoordPointer(2, 5126, 0, this.floatBuffer13);
         GLES10.glDrawArrays(5, 0, 4);
     }
 }

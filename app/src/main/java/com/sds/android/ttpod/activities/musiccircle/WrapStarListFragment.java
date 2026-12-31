@@ -28,7 +28,7 @@ public class WrapStarListFragment extends SlidingClosableFragment {
     }
 
     private void initView() {
-        getActionBarController().m7193a((CharSequence) getArguments().getString("title"));
+        getActionBarController().updateContent20((CharSequence) getArguments().getString("title"));
         getChildFragmentManager().beginTransaction().replace(R.id.musiccircle_starlist, (StarListFragment) Fragment.instantiate(getActivity(), getArguments().getInt("category_type", 0) == 0 ? StarListOfRankFragment.class.getName() : StarListOfCategoryFragment.class.getName(), getArguments())).commitAllowingStateLoss();
     }
 

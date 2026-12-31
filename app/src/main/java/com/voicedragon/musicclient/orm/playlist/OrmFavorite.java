@@ -10,7 +10,7 @@ public class OrmFavorite {
     public static final String ARTIST = "artist";
 
     /* renamed from: ID */
-    public static final String f1061ID = "id";
+    public static final String ID = "id";
     public static final String MD5 = "md5";
     public static final String TABLE_NAME = "newfavourite";
     public static final String TITLE = "title";
@@ -22,7 +22,7 @@ public class OrmFavorite {
     @DatabaseField(columnName = "id", generatedId = true)
 
     /* renamed from: id */
-    private int f1062id;
+    private int stateValue;
     @DatabaseField(columnName = "md5")
     private String md5;
     @DatabaseField(columnName = "title")
@@ -31,11 +31,11 @@ public class OrmFavorite {
     private int type;
 
     public int getId() {
-        return this.f1062id;
+        return this.stateValue;
     }
 
     public void setId(int id) {
-        this.f1062id = id;
+        this.stateValue = id;
     }
 
     public int getType() {

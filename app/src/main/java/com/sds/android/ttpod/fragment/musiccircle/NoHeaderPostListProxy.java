@@ -16,48 +16,48 @@ import com.sds.android.ttpod.widget.dragupdatelist.DragUpdateListView;
 public class NoHeaderPostListProxy {
 
     /* renamed from: a */
-    private DragUpdateListView f5455a;
+    private DragUpdateListView musiccircleDragupdateListview;
 
     /* renamed from: b */
-    private StateView f5456b;
+    private StateView discoveryLoadingview;
 
     /* renamed from: c */
-    private View f5457c;
+    private View loadingviewFailed;
 
     /* renamed from: d */
-    private View.OnClickListener f5458d;
+    private View.OnClickListener onClickListener;
 
     /* renamed from: e */
-    private DragUpdateHelper.InterfaceC2273c f5459e;
+    private DragUpdateHelper.ActionCallback24 actionCallback24;
 
-    public NoHeaderPostListProxy(View.OnClickListener onClickListener, DragUpdateHelper.InterfaceC2273c interfaceC2273c) {
-        this.f5458d = onClickListener;
-        this.f5459e = interfaceC2273c;
+    public NoHeaderPostListProxy(View.OnClickListener onClickListener, DragUpdateHelper.ActionCallback24 interfaceC2273c) {
+        this.onClickListener = onClickListener;
+        this.actionCallback24 = interfaceC2273c;
     }
 
     /* renamed from: a */
-    public View m5426a(LayoutInflater layoutInflater, ViewGroup viewGroup) {
+    public View inflateMusiccircleNoHeaderPostListLayout(LayoutInflater layoutInflater, ViewGroup viewGroup) {
         View inflate = layoutInflater.inflate(R.layout.musiccircle_no_header_post_list_layout, viewGroup, false);
-        this.f5456b = (StateView) inflate.findViewById(R.id.discovery_loadingview);
-        this.f5455a = (DragUpdateListView) this.f5456b.findViewById(R.id.musiccircle_dragupdate_listview);
-        this.f5455a.setOnStartRefreshListener(this.f5459e);
-        this.f5457c = this.f5456b.findViewById(R.id.loadingview_failed);
-        this.f5457c.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.musiccircle.a.1
+        this.discoveryLoadingview = (StateView) inflate.findViewById(R.id.discovery_loadingview);
+        this.musiccircleDragupdateListview = (DragUpdateListView) this.discoveryLoadingview.findViewById(R.id.musiccircle_dragupdate_listview);
+        this.musiccircleDragupdateListview.setOnStartRefreshListener(this.actionCallback24);
+        this.loadingviewFailed = this.discoveryLoadingview.findViewById(R.id.loadingview_failed);
+        this.loadingviewFailed.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.musiccircle.a.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                NoHeaderPostListProxy.this.f5456b.setState(StateView.EnumC2248b.LOADING);
+                NoHeaderPostListProxy.this.discoveryLoadingview.setState(StateView.ResultStatus.LOADING);
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    if (NoHeaderPostListProxy.this.f5458d != null) {
-                        NoHeaderPostListProxy.this.f5458d.onClick(view);
+                    if (NoHeaderPostListProxy.this.onClickListener != null) {
+                        NoHeaderPostListProxy.this.onClickListener.onClick(view);
                         return;
                     }
                     return;
                 }
-                NoHeaderPostListProxy.this.f5456b.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.fragment.musiccircle.a.1.1
+                NoHeaderPostListProxy.this.discoveryLoadingview.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.fragment.musiccircle.a.1.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        NoHeaderPostListProxy.this.m5424a(StateView.EnumC2248b.FAILED);
-                        PopupsUtils.m6760a((int) R.string.network_error);
+                        NoHeaderPostListProxy.this.handleResultStatus(StateView.ResultStatus.FAILED);
+                        PopupsUtils.updateContent((int) R.string.network_error);
                     }
                 }, 200L);
             }
@@ -66,26 +66,26 @@ public class NoHeaderPostListProxy {
     }
 
     /* renamed from: a */
-    public ListView m5427a() {
-        return this.f5455a;
+    public ListView getMusiccircleDragupdateListview() {
+        return this.musiccircleDragupdateListview;
     }
 
     /* renamed from: a */
-    public void m5424a(StateView.EnumC2248b enumC2248b) {
-        if (this.f5456b != null) {
-            this.f5456b.setState(enumC2248b);
+    public void handleResultStatus(StateView.ResultStatus enumC2248b) {
+        if (this.discoveryLoadingview != null) {
+            this.discoveryLoadingview.setState(enumC2248b);
         }
     }
 
     /* renamed from: b */
-    public StateView m5423b() {
-        return this.f5456b;
+    public StateView getDiscoveryLoadingview() {
+        return this.discoveryLoadingview;
     }
 
     /* renamed from: c */
-    public void m5421c() {
-        if (this.f5455a != null) {
-            this.f5455a.m1336b();
+    public void performAction() {
+        if (this.musiccircleDragupdateListview != null) {
+            this.musiccircleDragupdateListview.performAction();
         }
     }
 }

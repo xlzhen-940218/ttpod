@@ -45,166 +45,166 @@ import java.util.TimerTask;
 public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.OnClickListener {
 
     /* renamed from: a */
-    private static int[] f3667a = {R.drawable.img_appwidget91_voice_playmode_repeat_all, R.drawable.img_appwidget91_voice_playmode_repeat_current, R.drawable.img_appwidget91_voice_playmode_normal, R.drawable.img_appwidget91_voice_playmode_shuffle};
+    private static int[] intArray = {R.drawable.img_appwidget91_voice_playmode_repeat_all, R.drawable.img_appwidget91_voice_playmode_repeat_current, R.drawable.img_appwidget91_voice_playmode_normal, R.drawable.img_appwidget91_voice_playmode_shuffle};
 
     /* renamed from: b */
-    private ImageView f3668b;
+    private ImageView imageAlbumCover2;
 
     /* renamed from: c */
-    private TextView f3669c;
+    private TextView textArtist;
 
     /* renamed from: d */
-    private TextView f3670d;
+    private TextView textTitle2;
 
     /* renamed from: e */
-    private TextView f3671e;
+    private TextView textAlbum;
 
     /* renamed from: f */
-    private TextView f3672f;
+    private TextView textTimeCurrent;
 
     /* renamed from: g */
-    private TextView f3673g;
+    private TextView textTimeDuration;
 
     /* renamed from: h */
-    private ProgressBar f3674h;
+    private ProgressBar seekbarProgress2;
 
     /* renamed from: i */
-    private TextView f3675i;
+    private TextView textVoiceTitle;
 
     /* renamed from: j */
-    private TextView f3676j;
+    private TextView textviewLoadFailed;
 
     /* renamed from: k */
-    private TextView[] f3677k;
+    private TextView[] textViewArray;
 
     /* renamed from: l */
-    private LinearLayout f3678l;
+    private LinearLayout bgButtons;
 
     /* renamed from: m */
-    private ImageButton f3679m;
+    private ImageButton buttonPlaymode;
 
     /* renamed from: n */
-    private ImageButton f3680n;
+    private ImageButton buttonPlayPrev2;
 
     /* renamed from: o */
-    private ImageButton f3681o;
+    private ImageButton buttonPlayPause2;
 
     /* renamed from: p */
-    private ImageButton f3682p;
+    private ImageButton buttonPlayNext2;
 
     /* renamed from: q */
-    private ImageButton f3683q;
+    private ImageButton buttonMinilyric2;
 
     /* renamed from: r */
-    private Button f3684r;
+    private Button buttonMore;
 
     /* renamed from: s */
-    private ImageButton f3685s;
+    private ImageButton buttonRefresh;
 
     /* renamed from: t */
-    private ImageView f3686t;
+    private ImageView imageBgDefault;
 
     /* renamed from: u */
-    private View f3687u;
+    private View layoutListItem;
 
     /* renamed from: v */
-    private RelativeLayout f3688v;
+    private RelativeLayout widgetBg;
 
     /* renamed from: w */
-    private List<MediaItem> f3689w;
+    private List<MediaItem> mediaItemList;
 
     /* renamed from: x */
-    private Timer f3690x;
+    private Timer timer;
 
     public AppWidget91VoiceLayout4x4(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f3677k = new TextView[3];
-        this.f3689w = new ArrayList();
+        this.textViewArray = new TextView[3];
+        this.mediaItemList = new ArrayList();
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected ImageView getAlbumImageView() {
-        return this.f3668b;
+        return this.imageAlbumCover2;
     }
 
     @Override // android.view.View
     protected void onFinishInflate() {
         super.onFinishInflate();
         BaseModule.setContext(getContext());
-        this.f3686t = (ImageView) findViewById(R.id.image_bg_default);
-        this.f3668b = (ImageView) findViewById(R.id.image_album_cover);
-        this.f3669c = (TextView) findViewById(R.id.text_artist);
-        this.f3671e = (TextView) findViewById(R.id.text_album);
-        this.f3670d = (TextView) findViewById(R.id.text_title);
-        this.f3672f = (TextView) findViewById(R.id.text_time_current);
-        this.f3673g = (TextView) findViewById(R.id.text_time_duration);
-        this.f3674h = (ProgressBar) findViewById(R.id.seekbar_progress);
-        this.f3678l = (LinearLayout) findViewById(R.id.bg_buttons);
-        this.f3688v = (RelativeLayout) findViewById(R.id.widget_bg);
-        this.f3679m = (ImageButton) findViewById(R.id.button_playmode);
-        this.f3680n = (ImageButton) findViewById(R.id.button_play_prev);
-        this.f3681o = (ImageButton) findViewById(R.id.button_play_pause);
-        this.f3682p = (ImageButton) findViewById(R.id.button_play_next);
-        this.f3683q = (ImageButton) findViewById(R.id.button_minilyric);
-        this.f3675i = (TextView) findViewById(R.id.text_voice_title);
-        this.f3677k[0] = (TextView) findViewById(R.id.text_song1);
-        this.f3677k[1] = (TextView) findViewById(R.id.text_song2);
-        this.f3677k[2] = (TextView) findViewById(R.id.text_song3);
-        this.f3684r = (Button) findViewById(R.id.button_more);
-        this.f3685s = (ImageButton) findViewById(R.id.button_refresh);
-        this.f3676j = (TextView) findViewById(R.id.textview_load_failed);
-        this.f3687u = findViewById(R.id.layout_list_item);
-        this.f3686t.setOnLongClickListener(this);
-        this.f3669c.setOnLongClickListener(this);
-        this.f3670d.setOnLongClickListener(this);
-        this.f3672f.setOnLongClickListener(this);
-        this.f3673g.setOnLongClickListener(this);
-        this.f3675i.setOnLongClickListener(this);
-        this.f3677k[0].setOnLongClickListener(this);
-        this.f3677k[1].setOnLongClickListener(this);
-        this.f3677k[2].setOnLongClickListener(this);
-        this.f3678l.setOnLongClickListener(this);
-        this.f3688v.setOnLongClickListener(this);
-        this.f3679m.setOnLongClickListener(this);
-        this.f3680n.setOnLongClickListener(this);
-        this.f3681o.setOnLongClickListener(this);
-        this.f3682p.setOnLongClickListener(this);
-        this.f3683q.setOnLongClickListener(this);
-        this.f3668b.setOnLongClickListener(this);
-        this.f3681o.setOnClickListener(this);
-        this.f3680n.setOnClickListener(this);
-        this.f3682p.setOnClickListener(this);
-        this.f3679m.setOnClickListener(this);
-        this.f3668b.setOnClickListener(this);
-        this.f3683q.setOnClickListener(this);
-        this.f3684r.setOnClickListener(this);
-        this.f3685s.setOnClickListener(this);
-        this.f3677k[0].setOnClickListener(this);
-        this.f3677k[1].setOnClickListener(this);
-        this.f3677k[2].setOnClickListener(this);
-        if (m7143a()) {
-            m7135b();
+        this.imageBgDefault = (ImageView) findViewById(R.id.image_bg_default);
+        this.imageAlbumCover2 = (ImageView) findViewById(R.id.image_album_cover);
+        this.textArtist = (TextView) findViewById(R.id.text_artist);
+        this.textAlbum = (TextView) findViewById(R.id.text_album);
+        this.textTitle2 = (TextView) findViewById(R.id.text_title);
+        this.textTimeCurrent = (TextView) findViewById(R.id.text_time_current);
+        this.textTimeDuration = (TextView) findViewById(R.id.text_time_duration);
+        this.seekbarProgress2 = (ProgressBar) findViewById(R.id.seekbar_progress);
+        this.bgButtons = (LinearLayout) findViewById(R.id.bg_buttons);
+        this.widgetBg = (RelativeLayout) findViewById(R.id.widget_bg);
+        this.buttonPlaymode = (ImageButton) findViewById(R.id.button_playmode);
+        this.buttonPlayPrev2 = (ImageButton) findViewById(R.id.button_play_prev);
+        this.buttonPlayPause2 = (ImageButton) findViewById(R.id.button_play_pause);
+        this.buttonPlayNext2 = (ImageButton) findViewById(R.id.button_play_next);
+        this.buttonMinilyric2 = (ImageButton) findViewById(R.id.button_minilyric);
+        this.textVoiceTitle = (TextView) findViewById(R.id.text_voice_title);
+        this.textViewArray[0] = (TextView) findViewById(R.id.text_song1);
+        this.textViewArray[1] = (TextView) findViewById(R.id.text_song2);
+        this.textViewArray[2] = (TextView) findViewById(R.id.text_song3);
+        this.buttonMore = (Button) findViewById(R.id.button_more);
+        this.buttonRefresh = (ImageButton) findViewById(R.id.button_refresh);
+        this.textviewLoadFailed = (TextView) findViewById(R.id.textview_load_failed);
+        this.layoutListItem = findViewById(R.id.layout_list_item);
+        this.imageBgDefault.setOnLongClickListener(this);
+        this.textArtist.setOnLongClickListener(this);
+        this.textTitle2.setOnLongClickListener(this);
+        this.textTimeCurrent.setOnLongClickListener(this);
+        this.textTimeDuration.setOnLongClickListener(this);
+        this.textVoiceTitle.setOnLongClickListener(this);
+        this.textViewArray[0].setOnLongClickListener(this);
+        this.textViewArray[1].setOnLongClickListener(this);
+        this.textViewArray[2].setOnLongClickListener(this);
+        this.bgButtons.setOnLongClickListener(this);
+        this.widgetBg.setOnLongClickListener(this);
+        this.buttonPlaymode.setOnLongClickListener(this);
+        this.buttonPlayPrev2.setOnLongClickListener(this);
+        this.buttonPlayPause2.setOnLongClickListener(this);
+        this.buttonPlayNext2.setOnLongClickListener(this);
+        this.buttonMinilyric2.setOnLongClickListener(this);
+        this.imageAlbumCover2.setOnLongClickListener(this);
+        this.buttonPlayPause2.setOnClickListener(this);
+        this.buttonPlayPrev2.setOnClickListener(this);
+        this.buttonPlayNext2.setOnClickListener(this);
+        this.buttonPlaymode.setOnClickListener(this);
+        this.imageAlbumCover2.setOnClickListener(this);
+        this.buttonMinilyric2.setOnClickListener(this);
+        this.buttonMore.setOnClickListener(this);
+        this.buttonRefresh.setOnClickListener(this);
+        this.textViewArray[0].setOnClickListener(this);
+        this.textViewArray[1].setOnClickListener(this);
+        this.textViewArray[2].setOnClickListener(this);
+        if (checkCondition()) {
+            performAction();
         } else {
-            setVoiceOfChinaListVisible(!this.f3689w.isEmpty());
+            setVoiceOfChinaListVisible(!this.mediaItemList.isEmpty());
         }
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     public void onDestory(int i) {
         super.onDestory(i);
-        this.f3690x.cancel();
+        this.timer.cancel();
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     public void onLoad(int i) {
         super.onLoad(i);
-        this.f3690x = new Timer();
+        this.timer = new Timer();
         try {
-            this.f3690x.schedule(new TimerTask() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.1
+            this.timer.schedule(new TimerTask() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.1
                 @Override // java.util.TimerTask, java.lang.Runnable
                 public void run() {
-                    if (AppWidget91VoiceLayout4x4.this.m7143a()) {
-                        AppWidget91VoiceLayout4x4.this.m7135b();
+                    if (AppWidget91VoiceLayout4x4.this.checkCondition()) {
+                        AppWidget91VoiceLayout4x4.this.performAction();
                     }
                 }
             }, new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse("2014-07-25 23:00:00"), 604800000L);
@@ -215,14 +215,14 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public boolean m7143a() {
+    public boolean checkCondition() {
         ConnectivityManager connectivityManager = (ConnectivityManager) getContext().getSystemService("connectivity");
         return (connectivityManager == null || connectivityManager.getActiveNetworkInfo() == null) ? false : true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m7135b() {
+    public void performAction() {
         VoiceOfChinaAPI.getVoiceOfChinaList(1213, 1, 1).executeAsync(new RequestCallback<VoiceOfChinaListResult>() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.2
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
@@ -230,8 +230,8 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
                 VoiceOfChina voiceOfChina;
                 ArrayList<VoiceOfChina> dataList = voiceOfChinaListResult.getDataList();
                 if (dataList != null && dataList.size() > 0 && (voiceOfChina = dataList.get(0)) != null) {
-                    AppWidget91VoiceLayout4x4.this.f3675i.setText(voiceOfChina.getTitle());
-                    AppWidget91VoiceLayout4x4.this.m7134b(voiceOfChina.getId());
+                    AppWidget91VoiceLayout4x4.this.textVoiceTitle.setText(voiceOfChina.getTitle());
+                    AppWidget91VoiceLayout4x4.this.updateContent(voiceOfChina.getId());
                     AppWidget91VoiceLayout4x4.this.setVoiceOfChinaListVisible(true);
                 }
             }
@@ -239,7 +239,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: b */
             public void onRequestFailure(VoiceOfChinaListResult voiceOfChinaListResult) {
-                AppWidget91VoiceLayout4x4.this.setVoiceOfChinaListVisible(!AppWidget91VoiceLayout4x4.this.f3689w.isEmpty());
+                AppWidget91VoiceLayout4x4.this.setVoiceOfChinaListVisible(!AppWidget91VoiceLayout4x4.this.mediaItemList.isEmpty());
             }
         });
     }
@@ -247,22 +247,22 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
     /* JADX INFO: Access modifiers changed from: private */
     public void setVoiceOfChinaListVisible(boolean z) {
         if (z) {
-            this.f3687u.setVisibility(View.VISIBLE);
-            this.f3676j.setVisibility(View.INVISIBLE);
+            this.layoutListItem.setVisibility(View.VISIBLE);
+            this.textviewLoadFailed.setVisibility(View.INVISIBLE);
             return;
         }
-        this.f3687u.setVisibility(View.INVISIBLE);
-        this.f3676j.setVisibility(View.VISIBLE);
+        this.layoutListItem.setVisibility(View.INVISIBLE);
+        this.textviewLoadFailed.setVisibility(View.VISIBLE);
     }
 
     /* renamed from: a */
-    private void m7142a(int i) {
+    private void updateContent4(int i) {
         MediaItem mediaItem;
-        if (i >= 0 && i < this.f3689w.size() && (mediaItem = this.f3689w.get(i)) != null) {
+        if (i >= 0 && i < this.mediaItemList.size() && (mediaItem = this.mediaItemList.get(i)) != null) {
             try {
                 Context context = getContext();
                 MediaStorage.clearGroup(context, MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
-                MediaStorage.insertMediaItems(context, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, this.f3689w);
+                MediaStorage.insertMediaItems(context, MediaStorage.GROUP_ID_ONLINE_TEMPORARY, this.mediaItemList);
                 context.startService(new Intent(context, SupportService.class).putExtra("command", "sync_command").putExtra("group", MediaStorage.GROUP_ID_ONLINE_TEMPORARY).putExtra("media_source", mediaItem.getID()));
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("mediaItem", mediaItem);
@@ -275,21 +275,21 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m7134b(int i) {
+    public void updateContent(int i) {
         VoiceOfChinaAPI.getVoiceOfChinaSongs(i, 1, 100).executeAsync(new RequestCallback<OnlineMediaItemsResult>() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91VoiceLayout4x4.3
             @Override // com.sds.android.sdk.lib.request.RequestCallback
             /* renamed from: a */
             public void onRequestSuccess(OnlineMediaItemsResult onlineMediaItemsResult) {
                 ArrayList<OnlineMediaItem> dataList = onlineMediaItemsResult.getDataList();
                 if (dataList != null) {
-                    AppWidget91VoiceLayout4x4.this.f3689w.clear();
+                    AppWidget91VoiceLayout4x4.this.mediaItemList.clear();
                     Iterator<OnlineMediaItem> it = dataList.iterator();
                     while (it.hasNext()) {
-                        AppWidget91VoiceLayout4x4.this.f3689w.add(MediaItemUtils.fromOnlineMediaItem(it.next()));
+                        AppWidget91VoiceLayout4x4.this.mediaItemList.add(MediaItemUtils.fromOnlineMediaItem(it.next()));
                     }
-                    AppWidget91VoiceLayout4x4.this.m7140a(0, dataList);
-                    AppWidget91VoiceLayout4x4.this.m7140a(1, dataList);
-                    AppWidget91VoiceLayout4x4.this.m7140a(2, dataList);
+                    AppWidget91VoiceLayout4x4.this.updateContent2(0, dataList);
+                    AppWidget91VoiceLayout4x4.this.updateContent2(1, dataList);
+                    AppWidget91VoiceLayout4x4.this.updateContent2(2, dataList);
                 }
             }
 
@@ -302,45 +302,45 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7140a(int i, ArrayList<OnlineMediaItem> arrayList) {
+    public void updateContent2(int i, ArrayList<OnlineMediaItem> arrayList) {
         if (i < 0 || i >= arrayList.size() || arrayList.get(i) == null) {
-            this.f3677k[i].setText("");
+            this.textViewArray[i].setText("");
             return;
         }
         OnlineMediaItem onlineMediaItem = arrayList.get(i);
-        this.f3677k[i].setText((i + 1) + "." + onlineMediaItem.getTitle() + "--" + onlineMediaItem.getArtist());
+        this.textViewArray[i].setText((i + 1) + "." + onlineMediaItem.getTitle() + "--" + onlineMediaItem.getArtist());
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void onMetaChanged(String str, String str2, String str3) {
-        this.f3670d.setText(str3);
-        this.f3669c.setText(TTTextUtils.validateString(getContext(), str));
-        this.f3671e.setText(TTTextUtils.validateString(getContext(), str2));
+        this.textTitle2.setText(str3);
+        this.textArtist.setText(TTTextUtils.validateString(getContext(), str));
+        this.textAlbum.setText(TTTextUtils.validateString(getContext(), str2));
         MediaItem getCurrentMediaItem = this.mSupport.getCurrentMediaItem();
         if (getCurrentMediaItem != null && !getCurrentMediaItem.isNull()) {
             this.mSongDuration = getCurrentMediaItem.getDuration().intValue();
         }
-        m7141a(0, this.mSongDuration, this.mSupport.getBufferPercent());
-        this.f3672f.setText(getFormatTime(0));
-        this.f3673g.setText(getFormatTime(this.mSongDuration));
+        updateContent3(0, this.mSongDuration, this.mSupport.getBufferPercent());
+        this.textTimeCurrent.setText(getFormatTime(0));
+        this.textTimeDuration.setText(getFormatTime(this.mSongDuration));
     }
 
     /* renamed from: a */
-    private void m7141a(int i, int i2, float f) {
+    private void updateContent3(int i, int i2, float f) {
         int i3 = (int) (i2 * f);
         if (i3 < 0) {
             i3 = 0;
         }
-        this.f3674h.setProgress(i);
-        this.f3674h.setMax(i2);
-        this.f3674h.setSecondaryProgress(i3);
+        this.seekbarProgress2.setProgress(i);
+        this.seekbarProgress2.setMax(i2);
+        this.seekbarProgress2.setSecondaryProgress(i3);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void setPlayModeBackground(PlayMode playMode) {
         if (playMode != null) {
             try {
-                this.f3679m.setImageResource(f3667a[playMode.ordinal()]);
+                this.buttonPlaymode.setImageResource(intArray[playMode.ordinal()]);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -349,7 +349,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void setMiniLyricButton(boolean z) {
-        this.f3683q.setImageResource(z ? R.drawable.img_appwidget91_voice_minilyric_on : R.drawable.img_appwidget91_voice_minilyric_off);
+        this.buttonMinilyric2.setImageResource(z ? R.drawable.img_appwidget91_voice_minilyric_on : R.drawable.img_appwidget91_voice_minilyric_off);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -358,7 +358,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void setPlayStateBackground(PlayStatus playStatus) {
-        this.f3681o.setImageResource(PlayStatus.STATUS_PLAYING == playStatus ? R.drawable.xml_appwidget91_voice_pause : R.drawable.xml_appwidget91_voice_play);
+        this.buttonPlayPause2.setImageResource(PlayStatus.STATUS_PLAYING == playStatus ? R.drawable.xml_appwidget91_voice_pause : R.drawable.xml_appwidget91_voice_play);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -377,9 +377,9 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void updatePlayTime() {
-        this.f3672f.setText(getFormatTime(this.mSupport.getPlayPosition().intValue()));
-        this.f3673g.setText(getFormatTime(this.mSongDuration));
-        m7141a(this.mSupport.getPlayPosition().intValue(), this.mSongDuration, this.mSupport.getBufferPercent());
+        this.textTimeCurrent.setText(getFormatTime(this.mSupport.getPlayPosition().intValue()));
+        this.textTimeDuration.setText(getFormatTime(this.mSongDuration));
+        updateContent3(this.mSupport.getPlayPosition().intValue(), this.mSongDuration, this.mSupport.getBufferPercent());
     }
 
     @Override // android.view.View.OnClickListener
@@ -399,7 +399,7 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
         } else if (id == R.id.button_playmode) {
             startService("switch_play_mode_command");
         } else if (id == R.id.button_refresh) {
-            m7135b();
+            performAction();
         } else if (id == R.id.button_more) {
             Intent intent = new Intent(getContext(), WebActivity.class);
             intent.setData(Uri.parse("http://m.voice.dongting.com/?from=ttpod&v=%s"));
@@ -408,11 +408,11 @@ public class AppWidget91VoiceLayout4x4 extends AppWidget91Base implements View.O
             intent.addFlags(268435456);
             getContext().startActivity(intent);
         } else if (id == R.id.text_song1) {
-            m7142a(0);
+            updateContent4(0);
         } else if (id == R.id.text_song2) {
-            m7142a(1);
+            updateContent4(1);
         } else if (id == R.id.text_song3) {
-            m7142a(2);
+            updateContent4(2);
         }
     }
 }

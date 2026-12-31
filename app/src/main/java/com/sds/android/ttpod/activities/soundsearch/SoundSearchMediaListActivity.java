@@ -32,15 +32,15 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public abstract class SoundSearchMediaListActivity extends SlidingClosableActivity {
     private static final int MAX_RATING = 100;
-    private C0896a mAdapter;
+    private ListItemAdapter12 mAdapter;
     private AdapterView.OnItemClickListener mOnItemClickListener = new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.1
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
             int getDataPosition = ListViewUtils.getDataPosition(SoundSearchMediaListActivity.this.mRecognizeResultListView.getHeaderViewsCount(), i, SoundSearchMediaListActivity.this.mAdapter.getCount());
             if (getDataPosition >= 0) {
                 ArrayList arrayList = new ArrayList();
-                for (SoundSearchInfo soundSearchInfo : SoundSearchMediaListActivity.this.mAdapter.f3027b) {
-                    arrayList.add(soundSearchInfo.m5823f());
+                for (SoundSearchInfo soundSearchInfo : SoundSearchMediaListActivity.this.mAdapter.soundSearchInfoArray) {
+                    arrayList.add(soundSearchInfo.getMediaItem());
                 }
                 Preferences.setNeedResumePlayStatusFromSoundSeach(false);
                 CommandCenter.getInstance().execute(new Command(CommandID.SYNC_NET_TEMPORARY_GROUP, arrayList));
@@ -51,7 +51,7 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
     private AdapterView.OnItemLongClickListener mOnItemLongClickListener = new AdapterView.OnItemLongClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.2
         @Override // android.widget.AdapterView.OnItemLongClickListener
         public boolean onItemLongClick(AdapterView<?> adapterView, View view, int i, long j) {
-            SoundSearchMediaListActivity.this.showContextMenu(SoundSearchMediaListActivity.this.mAdapter.getItem(i).m5823f());
+            SoundSearchMediaListActivity.this.showContextMenu(SoundSearchMediaListActivity.this.mAdapter.getItem(i).getMediaItem());
             return true;
         }
     };
@@ -60,7 +60,7 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
 
     protected abstract void onAddHeaderView(ListView listView);
 
-    protected abstract void onBindData(C0896a c0896a);
+    protected abstract void onBindData(ListItemAdapter12 c0896a);
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.activities.base.SlidingClosableActivity, com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
@@ -75,7 +75,7 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
         this.mRecognizeResultListView.setOnItemClickListener(this.mOnItemClickListener);
         this.mRecognizeResultListView.setOnItemLongClickListener(this.mOnItemLongClickListener);
         onAddHeaderView(this.mRecognizeResultListView);
-        this.mAdapter = new C0896a();
+        this.mAdapter = new ListItemAdapter12();
         this.mRecognizeResultListView.setAdapter((ListAdapter) this.mAdapter);
         onBindData(this.mAdapter);
     }
@@ -104,24 +104,24 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity$a */
     /* loaded from: classes.dex */
-    public class C0896a extends BaseAdapter {
+    public class ListItemAdapter12 extends BaseAdapter {
 
         /* renamed from: b */
-        private SoundSearchInfo[] f3027b;
+        private SoundSearchInfo[] soundSearchInfoArray;
 
-        C0896a() {
+        ListItemAdapter12() {
         }
 
         /* renamed from: a */
-        public void m7771a(SoundSearchInfo[] soundSearchInfoArr) {
-            this.f3027b = soundSearchInfoArr;
+        public void refreshListData28(SoundSearchInfo[] soundSearchInfoArr) {
+            this.soundSearchInfoArray = soundSearchInfoArr;
             notifyDataSetChanged();
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            if (this.f3027b != null) {
-                return this.f3027b.length;
+            if (this.soundSearchInfoArray != null) {
+                return this.soundSearchInfoArray.length;
             }
             return 0;
         }
@@ -129,7 +129,7 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
         @Override // android.widget.Adapter
         /* renamed from: a */
         public SoundSearchInfo getItem(int i) {
-            return (this.f3027b == null || i < 0 || i >= this.f3027b.length) ? SoundSearchInfo.soundSearchInfo : this.f3027b[i];
+            return (this.soundSearchInfoArray == null || i < 0 || i >= this.soundSearchInfoArray.length) ? SoundSearchInfo.soundSearchInfo : this.soundSearchInfoArray[i];
         }
 
         @Override // android.widget.Adapter
@@ -141,110 +141,110 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = View.inflate(SoundSearchMediaListActivity.this, R.layout.soundsearch_listview_item, null);
-                view.setTag(new C0897a(view));
+                view.setTag(new ViewHolder10(view));
             }
-            m7773a(i, view);
+            updateContent55(i, view);
             return view;
         }
 
         /* renamed from: a */
-        private void m7773a(int i, View view) {
-            ((C0897a) view.getTag()).m7769a(this.f3027b[i]);
+        private void updateContent55(int i, View view) {
+            ((ViewHolder10) view.getTag()).setupClickListeners6(this.soundSearchInfoArray[i]);
         }
 
         /* JADX INFO: Access modifiers changed from: package-private */
         /* renamed from: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity$a$a */
         /* loaded from: classes.dex */
-        public class C0897a {
+        public class ViewHolder10 {
 
             /* renamed from: b */
-            private View f3029b;
+            private View recognizerItem;
 
             /* renamed from: c */
-            private View f3030c;
+            private View activeFlag;
 
             /* renamed from: d */
-            private ImageView f3031d;
+            private ImageView toggleFavoriteImageview;
 
             /* renamed from: e */
-            private View f3032e;
+            private View contextMenu;
 
             /* renamed from: f */
-            private TextView f3033f;
+            private TextView textviewSoundsearchTitle;
 
             /* renamed from: g */
-            private TextView f3034g;
+            private TextView textviewSoundsearchAlbum;
 
             /* renamed from: h */
-            private TextView f3035h;
+            private TextView textviewSoundsearchFavoriteCount;
 
             /* renamed from: i */
-            private TextView f3036i;
+            private TextView mediaSimilarity;
 
-            public C0897a(View view) {
-                this.f3029b = view.findViewById(R.id.recognizer_item);
-                this.f3030c = view.findViewById(R.id.active_flag);
-                this.f3031d = (ImageView) view.findViewById(R.id.toggle_favorite_imageview);
-                this.f3032e = view.findViewById(R.id.context_menu);
-                this.f3033f = (TextView) view.findViewById(R.id.textview_soundsearch_title);
-                this.f3034g = (TextView) view.findViewById(R.id.textview_soundsearch_album);
-                this.f3035h = (TextView) view.findViewById(R.id.textview_soundsearch_favorite_count);
-                this.f3036i = (TextView) view.findViewById(R.id.media_similarity);
+            public ViewHolder10(View view) {
+                this.recognizerItem = view.findViewById(R.id.recognizer_item);
+                this.activeFlag = view.findViewById(R.id.active_flag);
+                this.toggleFavoriteImageview = (ImageView) view.findViewById(R.id.toggle_favorite_imageview);
+                this.contextMenu = view.findViewById(R.id.context_menu);
+                this.textviewSoundsearchTitle = (TextView) view.findViewById(R.id.textview_soundsearch_title);
+                this.textviewSoundsearchAlbum = (TextView) view.findViewById(R.id.textview_soundsearch_album);
+                this.textviewSoundsearchFavoriteCount = (TextView) view.findViewById(R.id.textview_soundsearch_favorite_count);
+                this.mediaSimilarity = (TextView) view.findViewById(R.id.media_similarity);
             }
 
             /* renamed from: a */
-            public void m7769a(SoundSearchInfo soundSearchInfo) {
+            public void setupClickListeners6(SoundSearchInfo soundSearchInfo) {
                 String album = null;
-                final MediaItem m5823f = soundSearchInfo.m5823f();
-                this.f3033f.setText(m5823f.getTitle());
-                if (m5823f.getSongID().longValue() == SoundSearchMediaListActivity.this.mPlayedSongId) {
-                    this.f3030c.setVisibility(View.VISIBLE);
-                    this.f3029b.setEnabled(false);
-                    this.f3033f.setEnabled(false);
+                final MediaItem getMediaItem = soundSearchInfo.getMediaItem();
+                this.textviewSoundsearchTitle.setText(getMediaItem.getTitle());
+                if (getMediaItem.getSongID().longValue() == SoundSearchMediaListActivity.this.mPlayedSongId) {
+                    this.activeFlag.setVisibility(View.VISIBLE);
+                    this.recognizerItem.setEnabled(false);
+                    this.textviewSoundsearchTitle.setEnabled(false);
                 } else {
-                    this.f3030c.setVisibility(View.INVISIBLE);
-                    this.f3029b.setEnabled(true);
-                    this.f3033f.setEnabled(true);
+                    this.activeFlag.setVisibility(View.INVISIBLE);
+                    this.recognizerItem.setEnabled(true);
+                    this.textviewSoundsearchTitle.setEnabled(true);
                 }
-                String artist = m5823f.getArtist();
+                String artist = getMediaItem.getArtist();
                 if (!TTTextUtils.isValidateMediaString(artist)) {
                     artist = "";
                 }
-                if (TTTextUtils.isValidateMediaString(m5823f.getAlbum())) {
+                if (TTTextUtils.isValidateMediaString(getMediaItem.getAlbum())) {
                     artist = artist + (artist.length() > 0 ? "-" + album : album);
                 }
-                this.f3034g.setText(artist);
-                double m5827b = soundSearchInfo.m5827b();
-                if (m5827b < 0.0d) {
-                    m5827b = 100.0d;
+                this.textviewSoundsearchAlbum.setText(artist);
+                double getRating = soundSearchInfo.getRating();
+                if (getRating < 0.0d) {
+                    getRating = 100.0d;
                 }
-                this.f3035h.setVisibility(View.GONE);
-                this.f3036i.setText(SoundSearchMediaListActivity.this.getString(R.string.soundsearch_similarity) + " " + m5827b + "%");
-                this.f3031d.setTag(Boolean.valueOf(m5823f.getFav()));
-                this.f3031d.setImageResource(m5823f.getFav() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
-                this.f3031d.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.a.a.1
+                this.textviewSoundsearchFavoriteCount.setVisibility(View.GONE);
+                this.mediaSimilarity.setText(SoundSearchMediaListActivity.this.getString(R.string.soundsearch_similarity) + " " + getRating + "%");
+                this.toggleFavoriteImageview.setTag(Boolean.valueOf(getMediaItem.getFav()));
+                this.toggleFavoriteImageview.setImageResource(getMediaItem.getFav() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
+                this.toggleFavoriteImageview.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.a.a.1
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
-                        Boolean valueOf = Boolean.valueOf(!((Boolean) C0897a.this.f3031d.getTag()).booleanValue());
+                        Boolean valueOf = Boolean.valueOf(!((Boolean) ViewHolder10.this.toggleFavoriteImageview.getTag()).booleanValue());
                         if (Preferences.getUserInfo() == null) {
-                            C0897a.this.f3031d.setTag(false);
+                            ViewHolder10.this.toggleFavoriteImageview.setTag(false);
                             EntryUtils.launchLogin(true);
                             return;
                         }
-                        m5823f.setFav(valueOf.booleanValue());
-                        C0897a.this.f3031d.setTag(valueOf);
-                        C0897a.this.f3031d.setImageResource(valueOf.booleanValue() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
+                        getMediaItem.setFav(valueOf.booleanValue());
+                        ViewHolder10.this.toggleFavoriteImageview.setTag(valueOf);
+                        ViewHolder10.this.toggleFavoriteImageview.setImageResource(valueOf.booleanValue() ? R.drawable.img_favourite_selected : R.drawable.img_favourite_normal);
                         if (valueOf.booleanValue()) {
-                            FavoriteUtils.addFavorite(m5823f, true);
+                            FavoriteUtils.addFavorite(getMediaItem, true);
                         } else {
-                            FavoriteUtils.removeFavorite(m5823f, false);
+                            FavoriteUtils.removeFavorite(getMediaItem, false);
                         }
                     }
                 });
-                this.f3032e.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.a.a.2
+                this.contextMenu.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity.a.a.2
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
-                        SoundSearchMediaListActivity.this.showContextMenu(m5823f);
+                        SoundSearchMediaListActivity.this.showContextMenu(getMediaItem);
                     }
                 });
             }
@@ -253,6 +253,6 @@ public abstract class SoundSearchMediaListActivity extends SlidingClosableActivi
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showContextMenu(MediaItem mediaItem) {
-        new DownloadMenuHandler(this).m6927a(mediaItem, "search");
+        new DownloadMenuHandler(this).savePreferenceValue(mediaItem, "search");
     }
 }

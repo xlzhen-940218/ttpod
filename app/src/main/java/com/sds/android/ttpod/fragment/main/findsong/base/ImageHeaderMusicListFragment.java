@@ -34,7 +34,7 @@ import java.util.Map;
 public abstract class ImageHeaderMusicListFragment extends BaseFragment {
     protected static final int HOME_PAGE = 1;
     private static final String TAG = "ImageHeaderMusicListFragment";
-    private InterfaceC1588a mOnSetTitleListener;
+    private ActionCallback39 mOnSetTitleListener;
     protected OnlineMediaListFragment mOnlineMediaListFragment;
 
     private String mPlayingGroupName = "";
@@ -44,9 +44,9 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1588a {
+    public interface ActionCallback39 {
         /* renamed from: a */
-        void mo5547a(String str);
+        void updateContent65(String str);
     }
 
 
@@ -56,11 +56,11 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
 
     public void setOnSetTitleListener(final ActionBarController actionBarController) {
         if (actionBarController != null) {
-            this.mOnSetTitleListener = new InterfaceC1588a() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.1
+            this.mOnSetTitleListener = new ActionCallback39() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.1
                 @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.InterfaceC1588a
                 /* renamed from: a */
-                public void mo5547a(String str) {
-                    actionBarController.m7193a((CharSequence) str);
+                public void updateContent65(String str) {
+                    actionBarController.updateContent20((CharSequence) str);
                 }
             };
         }
@@ -69,7 +69,7 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     public void setTitle(String str) {
         if (this.mOnSetTitleListener != null) {
-            this.mOnSetTitleListener.mo5547a(str);
+            this.mOnSetTitleListener.updateContent65(str);
         }
     }
 
@@ -153,17 +153,17 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
             bundle.putString(AbsMediaListFragment.KEY_GROUP_ID, MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
             this.mOnlineMediaListFragment = new ImageHeaderMusicMediaListFragment(this);
             this.mOnlineMediaListFragment.setArguments(bundle);
-            this.mOnlineMediaListFragment.setOnNextPageListener(new OnlineMediaListFragment.InterfaceC1668c() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.2
+            this.mOnlineMediaListFragment.setOnNextPageListener(new OnlineMediaListFragment.ActionCallback41() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.2
                 @Override // com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.InterfaceC1668c
                 /* renamed from: a */
-                public void mo5452a(int i) {
+                public void updateContent64(int i) {
                     ImageHeaderMusicListFragment.this.requestDataList(i);
                 }
             });
-            this.mOnlineMediaListFragment.setOnDataRequestListener(new OnlineMediaListFragment.InterfaceC1666a() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.3
+            this.mOnlineMediaListFragment.setOnDataRequestListener(new OnlineMediaListFragment.ActionCallback40() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment.3
                 @Override // com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.InterfaceC1666a
                 /* renamed from: a */
-                public void mo5420a() {
+                public void performAction72() {
                     ImageHeaderMusicListFragment.this.requestDataList(1);
                 }
             });
@@ -192,7 +192,7 @@ public abstract class ImageHeaderMusicListFragment extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void downloadAllMediaList() {
-        new DownloadMenuHandler(getActivity()).m6926a(this.mOnlineMediaListFragment.getMediaItemList());
+        new DownloadMenuHandler(getActivity()).showActionPopup(this.mOnlineMediaListFragment.getMediaItemList());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

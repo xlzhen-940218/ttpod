@@ -51,14 +51,14 @@ public class StarRankFragment extends BaseStarCategoryFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        setLoadingState(StateView.EnumC2248b.SUCCESS);
+        setLoadingState(StateView.ResultStatus.SUCCESS);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.musiccircle.BaseStarCategoryFragment
     public void onItemClickEvent(StarCategory starCategory) {
         super.onItemClickEvent(starCategory);
-        MusicCircleStatistic.m7983a(starCategory.getName());
+        MusicCircleStatistic.updateContent10(starCategory.getName());
         //OnlineMediaStatistic.m5045a("music-circle");
     }
 }

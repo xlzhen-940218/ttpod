@@ -37,7 +37,7 @@ public class AppInstallMonitor extends BroadcastReceiver {
             return false;
         }
         ThirdPartyApp thirdPartyApp = (ThirdPartyApp) JSONUtils.fromJson(getInstallInfo, ThirdPartyApp.class);
-        if (thirdPartyApp != null && matchesPackage(thirdPartyApp.m8326a(), str) && isWithinTrackWindow(thirdPartyApp.m8321f()) && thirdPartyApp.m8320g()) {
+        if (thirdPartyApp != null && matchesPackage(thirdPartyApp.getTextValue(), str) && isWithinTrackWindow(thirdPartyApp.getTimeMs2()) && thirdPartyApp.checkCondition()) {
             //StatisticUtils.m4908a(thirdPartyApp.m8325b(), thirdPartyApp.m8324c(), thirdPartyApp.m8323d(), 1L, thirdPartyApp.m8319h());
             return true;
         }

@@ -10,28 +10,28 @@ import java.util.ArrayList;
 public class MediaItemListResult extends BaseResult {
 
     /* renamed from: a */
-    private Extra f5758a;
+    private Extra extra2;
 
     /* renamed from: b */
-    private ArrayList<MediaItem> f5759b;
+    private ArrayList<MediaItem> mediaItemList;
 
     /* renamed from: a */
     public void setExtra(Extra extra) {
-        this.f5758a = extra;
+        this.extra2 = extra;
     }
 
     /* renamed from: a */
     public void setDataList(ArrayList<MediaItem> arrayList) {
-        this.f5759b = arrayList;
+        this.mediaItemList = arrayList;
     }
 
     /* renamed from: a */
     public ArrayList<MediaItem> getDataList() {
-        return this.f5759b;
+        return this.mediaItemList;
     }
 
     /* renamed from: b */
     public Extra getExtra() {
-        return this.f5758a;
+        return this.extra2;
     }
 }

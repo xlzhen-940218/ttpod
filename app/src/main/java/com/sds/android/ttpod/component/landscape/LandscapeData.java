@@ -7,109 +7,109 @@ import android.content.Context;
 public class LandscapeData {
 
     /* renamed from: a */
-    private static float f4380a;
+    private static float ratio;
 
     /* renamed from: b */
-    private static int f4381b;
+    private static int stateValue;
 
     /* renamed from: c */
-    private static int f4382c;
+    private static int stateValue2;
 
     /* renamed from: d */
-    private static int f4383d;
+    private static int stateValue3;
 
     /* renamed from: e */
-    private static int f4384e;
+    private static int stateValue4;
 
     /* renamed from: f */
-    private static int f4385f;
+    private static int stateValue5;
 
     /* renamed from: g */
-    private static int f4386g;
+    private static int stateValue6;
 
     /* renamed from: h */
-    private static float f4387h;
+    private static float ratio2;
 
     /* renamed from: i */
-    private static float f4388i;
+    private static float ratio3;
 
     /* renamed from: j */
-    private static float f4389j;
+    private static float ratio4;
 
     /* renamed from: a */
-    public static void m6335a(Context context) {
-        f4380a = context.getResources().getDisplayMetrics().density;
-        f4381b = context.getResources().getDisplayMetrics().widthPixels;
-        f4382c = context.getResources().getDisplayMetrics().heightPixels;
-        if ((Math.min(f4382c, f4381b) / f4380a) - 320.0f < 0.1f) {
-            f4383d = 24;
-            f4384e = 26;
-            f4385f = 22;
-            f4386g = 3;
-            f4387h = 0.12f;
-            f4388i = 0.45f;
+    public static void handleContext(Context context) {
+        ratio = context.getResources().getDisplayMetrics().density;
+        stateValue = context.getResources().getDisplayMetrics().widthPixels;
+        stateValue2 = context.getResources().getDisplayMetrics().heightPixels;
+        if ((Math.min(stateValue2, stateValue) / ratio) - 320.0f < 0.1f) {
+            stateValue3 = 24;
+            stateValue4 = 26;
+            stateValue5 = 22;
+            stateValue6 = 3;
+            ratio2 = 0.12f;
+            ratio3 = 0.45f;
             return;
         }
-        f4383d = 26;
-        f4384e = 30;
-        f4385f = 24;
-        f4386g = 5;
-        f4387h = 0.12f;
-        f4388i = 0.23f;
+        stateValue3 = 26;
+        stateValue4 = 30;
+        stateValue5 = 24;
+        stateValue6 = 5;
+        ratio2 = 0.12f;
+        ratio3 = 0.23f;
     }
 
     /* renamed from: a */
-    public static float m6337a() {
-        return f4380a;
+    public static float getRatio() {
+        return ratio;
     }
 
     /* renamed from: b */
-    public static int m6334b() {
-        return f4381b;
+    public static int getStateValue() {
+        return stateValue;
     }
 
     /* renamed from: c */
-    public static int m6333c() {
-        return f4382c;
+    public static int getStateValue2() {
+        return stateValue2;
     }
 
     /* renamed from: d */
-    public static int m6332d() {
-        return f4383d;
+    public static int getStateValue3() {
+        return stateValue3;
     }
 
     /* renamed from: e */
-    public static int m6331e() {
-        return f4384e;
+    public static int getStateValue4() {
+        return stateValue4;
     }
 
     /* renamed from: f */
-    public static int m6330f() {
-        return f4385f;
+    public static int getStateValue5() {
+        return stateValue5;
     }
 
     /* renamed from: g */
-    public static int m6329g() {
-        return f4386g;
+    public static int getStateValue6() {
+        return stateValue6;
     }
 
     /* renamed from: h */
-    public static float m6328h() {
-        return f4387h;
+    public static float getRatio2() {
+        return ratio2;
     }
 
     /* renamed from: i */
-    public static float m6327i() {
-        return f4388i;
+    public static float getRatio3() {
+        return ratio3;
     }
 
     /* renamed from: a */
-    public static void m6336a(float f) {
-        f4389j = f;
+    public static void setRatio4(float f) {
+        ratio4 = f;
     }
 
     /* renamed from: j */
-    public static float m6326j() {
-        return f4389j;
+    public static float getRatio4() {
+        return ratio4;
     }
 }

@@ -11,55 +11,55 @@ import com.sds.android.ttpod.framework.modules.skin.view.LyricView;
 public class PanelViewController extends ViewEventController {
 
     /* renamed from: a */
-    private PlayerPortraitViewController f4290a;
+    private PlayerPortraitViewController playerPortraitViewController;
 
     public PanelViewController(Context context, String str) {
         super(context, str);
     }
 
     /* renamed from: a */
-    public void m6470a(PlayerPortraitViewController playerPortraitViewController) {
-        this.f4290a = playerPortraitViewController;
+    public void setPlayerPortraitViewController(PlayerPortraitViewController playerPortraitViewController) {
+        this.playerPortraitViewController = playerPortraitViewController;
     }
 
     /* renamed from: c */
-    public PlayerPortraitViewController m6469c() {
-        return this.f4290a;
+    public PlayerPortraitViewController getPlayerPortraitViewController() {
+        return this.playerPortraitViewController;
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public View mo6445a(String str) {
+    public View getViewValue(String str) {
         if (TextUtils.isEmpty(str)) {
             return null;
         }
         if (str.lastIndexOf(46) > 0) {
-            if (this.f4290a == null) {
+            if (this.playerPortraitViewController == null) {
                 return null;
             }
-            return this.f4290a.mo6445a(str);
+            return this.playerPortraitViewController.getViewValue(str);
         }
-        return super.mo6445a(str);
+        return super.getViewValue(str);
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController
     /* renamed from: b */
-    public void mo6434b(String str) {
+    public void updateContent10(String str) {
         if (!TextUtils.isEmpty(str)) {
             if (str.lastIndexOf(46) > 0) {
-                if (this.f4290a != null) {
-                    this.f4290a.mo6434b(str);
+                if (this.playerPortraitViewController != null) {
+                    this.playerPortraitViewController.updateContent10(str);
                     return;
                 }
                 return;
             }
-            super.mo6434b(str);
+            super.updateContent10(str);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: d */
-    public void m6468d() {
+    public void performAction7() {
         if (this.lyricShowView != null && !this.lyricShowView.getMtvOrSingle()) {
             this.lyricShowView.setDisplayMode(LyricView.LyricDisplayEnum.Single);
             this.lyricShowView.setSlowScroll(false);
@@ -68,19 +68,19 @@ public class PanelViewController extends ViewEventController {
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController
     /* renamed from: e */
-    public int mo6467e() {
-        if (this.f4290a == null) {
+    public int computeValue3() {
+        if (this.playerPortraitViewController == null) {
             return 0;
         }
-        return this.f4290a.mo6467e();
+        return this.playerPortraitViewController.computeValue3();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController
     /* renamed from: f */
-    public int mo6466f() {
-        if (this.f4290a == null) {
+    public int computeValue2() {
+        if (this.playerPortraitViewController == null) {
             return 0;
         }
-        return this.f4290a.mo6466f();
+        return this.playerPortraitViewController.computeValue2();
     }
 }

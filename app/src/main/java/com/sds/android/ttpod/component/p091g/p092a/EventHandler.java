@@ -14,15 +14,15 @@ public final class EventHandler extends Handler {
 
     @Override // android.os.Handler
     public void handleMessage(Message message) {
-        C1218c c1218c = (C1218c) message.obj;
+        Event c1218c = (Event) message.obj;
         if (c1218c != null) {
-            c1218c.m6568a(3);
-            c1218c.m6567a(c1218c.m6569a(), c1218c.m6565b());
+            c1218c.setStateValue(3);
+            c1218c.updateContent(c1218c.getStateValue7(), c1218c.getStateValue8());
         }
     }
 
     /* renamed from: a */
-    public EventExecutor m6562a(SEvent sEvent) {
+    public EventExecutor getEventExecutor(SEvent sEvent) {
         return new EventExecutor(sEvent, this, 0, 0);
     }
 }

@@ -66,20 +66,20 @@ public class PopularSongFragment extends SceneRecommendFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.singer.SceneRecommendFragment
     protected void doNextPageAction() {
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.network_unavailable);
+            PopupsUtils.updateContent((int) R.string.network_unavailable);
             return;
         }
         this.mNeedToast = true;
-        getDetailHeader().m5485b();
+        getDetailHeader().performAction2();
         this.mOnlineMediaListFragment.requestHomePage();
     }
 
     public void updatePopularSongResult(MediaItemListResult mediaItemListResult) {
         this.mResult = mediaItemListResult;
-        ResultHelper.m5665a(this, mediaItemListResult, new ResultHelper.InterfaceC1510a<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.PopularSongFragment.1
+        ResultHelper.handleILoadFinished(this, mediaItemListResult, new ResultHelper.ActionCallback<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.PopularSongFragment.1
             @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo5564a(MediaItemListResult mediaItemListResult2) {
+            public void handleFindSongModuleResult(MediaItemListResult mediaItemListResult2) {
                 PopularSongFragment.this.updatePopularSongList(mediaItemListResult2);
             }
         });
@@ -109,7 +109,7 @@ public class PopularSongFragment extends SceneRecommendFragment {
                 }
             }
             if (getDetailHeader() != null) {
-                getDetailHeader().m5484c();
+                getDetailHeader().performAction();
             }
             updateData(getDataList, Integer.valueOf(i), str);
             removeSecondLoadView();
@@ -126,13 +126,13 @@ public class PopularSongFragment extends SceneRecommendFragment {
 
     public void updatePopularSongIntroduction(IntroductionResult introductionResult) {
         if (introductionResult == null || introductionResult.getData() == null || !introductionResult.isSuccess()) {
-            PopupsUtils.m6760a((int) R.string.request_detail_fail);
+            PopupsUtils.updateContent((int) R.string.request_detail_fail);
             return;
         }
         IntroductionData introductionData = introductionResult.getData().get(0);
         this.mIntroductionData = introductionData;
         if (this.mIntroductionData != null) {
-            getDetailHeader().m5486a(introductionData.getDetail(), introductionData.getPicUrl());
+            getDetailHeader().updateContent(introductionData.getDetail(), introductionData.getPicUrl());
             showSecondLoadView();
             this.mOnlineMediaListFragment.onThemeChanged();
             updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
@@ -160,14 +160,14 @@ public class PopularSongFragment extends SceneRecommendFragment {
             this.mNeedToast = false;
             if (!TextUtils.isEmpty(str) && arrayList != null) {
                 if (str.equals(str2)) {
-                    PopupsUtils.m6760a((int) R.string.already_latest);
+                    PopupsUtils.updateContent((int) R.string.already_latest);
                     return;
                 } else {
-                    PopupsUtils.m6760a((int) R.string.update_successful);
+                    PopupsUtils.updateContent((int) R.string.update_successful);
                     return;
                 }
             }
-            PopupsUtils.m6760a((int) R.string.update_failed);
+            PopupsUtils.updateContent((int) R.string.update_failed);
         }
     }
 }

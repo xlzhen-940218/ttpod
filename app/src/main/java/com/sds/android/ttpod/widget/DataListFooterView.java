@@ -13,10 +13,10 @@ import com.sds.android.ttpod.component.lockscreen.p101a.p102a.ObjectAnimator;
 public class DataListFooterView extends TextView {
 
     /* renamed from: a */
-    private Drawable f7521a;
+    private Drawable drawable;
 
     /* renamed from: b */
-    private ObjectAnimator f7522b;
+    private ObjectAnimator objectAnimator;
 
     public DataListFooterView(Context context) {
         this(context, null);
@@ -24,65 +24,65 @@ public class DataListFooterView extends TextView {
 
     public DataListFooterView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        m1876a(context);
+        handleContext(context);
     }
 
     public DataListFooterView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet);
-        m1876a(context);
+        handleContext(context);
     }
 
     /* renamed from: a */
-    private void m1876a(Context context) {
+    private void handleContext(Context context) {
         setPadding(0, (int) getResources().getDimension(R.dimen.footer_padding), 0, (int) getResources().getDimension(R.dimen.footer_padding));
         setTextSize(12.0f);
-        this.f7521a = context.getResources().getDrawable(R.drawable.xml_refresh);
-        this.f7521a.setBounds(0, 0, this.f7521a.getIntrinsicWidth(), this.f7521a.getIntrinsicHeight());
+        this.drawable = context.getResources().getDrawable(R.drawable.xml_refresh);
+        this.drawable.setBounds(0, 0, this.drawable.getIntrinsicWidth(), this.drawable.getIntrinsicHeight());
         setGravity(17);
         setVisibility(View.GONE);
-        this.f7522b = ObjectAnimator.m6058a((Object) this.f7521a, "level", 0, 10000);
-        this.f7522b.mo5991b(1000L);
-        this.f7522b.m6002a(-1);
-        this.f7522b.m6000a(new LinearInterpolator());
+        this.objectAnimator = ObjectAnimator.getObjectAnimator((Object) this.drawable, "level", 0, 10000);
+        this.objectAnimator.getValueAnimator(1000L);
+        this.objectAnimator.setStateValue3(-1);
+        this.objectAnimator.handleInterpolator(new LinearInterpolator());
     }
 
     /* renamed from: a */
-    public void m1877a() {
+    public void performAction4() {
         setVisibility(View.VISIBLE);
         setText(R.string.loading);
-        setCompoundDrawablesWithIntrinsicBounds((Drawable) null, this.f7521a, (Drawable) null, (Drawable) null);
-        this.f7522b.mo6004a();
+        setCompoundDrawablesWithIntrinsicBounds((Drawable) null, this.drawable, (Drawable) null, (Drawable) null);
+        this.objectAnimator.performAction5();
     }
 
     /* renamed from: a */
-    public void m1875a(String str) {
+    public void updateContent(String str) {
         setVisibility(View.VISIBLE);
-        m1872d();
+        performAction();
         setText(str);
         setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
     }
 
     /* renamed from: b */
-    public void m1874b() {
+    public void performAction3() {
         setVisibility(View.VISIBLE);
-        m1872d();
+        performAction();
         setText(R.string.load_comment_fail);
     }
 
     /* renamed from: c */
-    public void m1873c() {
+    public void performAction2() {
         setVisibility(View.INVISIBLE);
-        m1872d();
+        performAction();
     }
 
     @Override // android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        m1872d();
+        performAction();
     }
 
     /* renamed from: d */
-    private void m1872d() {
-        this.f7522b.mo5992b();
+    private void performAction() {
+        this.objectAnimator.performAction4();
     }
 }

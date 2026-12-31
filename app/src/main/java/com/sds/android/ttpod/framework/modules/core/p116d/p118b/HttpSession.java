@@ -29,27 +29,27 @@ import java.util.TimeZone;
 class HttpSession implements Runnable {
 
     /* renamed from: c */
-    private static SimpleDateFormat f6017c = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.CHINESE);
+    private static SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.CHINESE);
 
     /* renamed from: a */
-    private Socket f6018a;
+    private Socket socket;
 
     /* renamed from: b */
-    private HttpServer f6019b;
+    private HttpServer httpServer;
 
     /* renamed from: d */
-    private FileOutputStream f6020d = null;
+    private FileOutputStream fileOutputStream = null;
 
     /* renamed from: e */
-    private boolean f6021e = true;
+    private boolean isEnabled = true;
 
     static {
-        f6017c.setTimeZone(TimeZone.getTimeZone("GMT"));
+        simpleDateFormat.setTimeZone(TimeZone.getTimeZone("GMT"));
     }
 
     public HttpSession(Socket socket, HttpServer httpServer) {
-        this.f6018a = socket;
-        this.f6019b = httpServer;
+        this.socket = socket;
+        this.httpServer = httpServer;
         Thread thread = new Thread(this);
         thread.setPriority(10);
         thread.setDaemon(true);
@@ -60,12 +60,12 @@ class HttpSession implements Runnable {
     public void run() {
         try {
             try {
-                InputStream inputStream = this.f6018a.getInputStream();
+                InputStream inputStream = this.socket.getInputStream();
                 if (inputStream == null) {
-                    if (this.f6020d != null) {
+                    if (this.fileOutputStream != null) {
                         try {
-                            this.f6020d.close();
-                            this.f6020d = null;
+                            this.fileOutputStream.close();
+                            this.fileOutputStream = null;
                             return;
                         } catch (IOException e) {
                             e.printStackTrace();
@@ -77,10 +77,10 @@ class HttpSession implements Runnable {
                 byte[] bArr = new byte[32768];
                 int read = inputStream.read(bArr, 0, 32768);
                 if (read <= 0) {
-                    if (this.f6020d != null) {
+                    if (this.fileOutputStream != null) {
                         try {
-                            this.f6020d.close();
-                            this.f6020d = null;
+                            this.fileOutputStream.close();
+                            this.fileOutputStream = null;
                             return;
                         } catch (IOException e2) {
                             e2.printStackTrace();
@@ -135,22 +135,22 @@ class HttpSession implements Runnable {
                             break;
                         }
                     }
-                    if (this.f6020d != null) {
-                        this.f6020d.close();
-                        this.f6020d = null;
+                    if (this.fileOutputStream != null) {
+                        this.fileOutputStream.close();
+                        this.fileOutputStream = null;
                     }
                 }
-                HttpResponse serveRequest = this.f6019b.serveRequest(property2, property, properties3, properties2);
+                HttpResponse serveRequest = this.httpServer.serveRequest(property2, property, properties3, properties2);
                 if (serveRequest == null) {
                     sendErrorResponse("500 Internal Server Error", "SERVER INTERNAL ERROR: Serve() returned a null response.");
                 } else {
                     sendResponse(serveRequest.getStatus(), serveRequest.getMimeType(), serveRequest.getHeaders(), serveRequest.getData());
                 }
                 inputStream.close();
-                if (this.f6020d != null) {
+                if (this.fileOutputStream != null) {
                     try {
-                        this.f6020d.close();
-                        this.f6020d = null;
+                        this.fileOutputStream.close();
+                        this.fileOutputStream = null;
                     } catch (IOException e4) {
                         e4.printStackTrace();
                     }
@@ -162,10 +162,10 @@ class HttpSession implements Runnable {
                     e6.printStackTrace();
                 }
                 sendErrorResponse("500 Internal Server Error", "SERVER INTERNAL ERROR: IOException: " + e5.getMessage());
-                if (this.f6020d != null) {
+                if (this.fileOutputStream != null) {
                     try {
-                        this.f6020d.close();
-                        this.f6020d = null;
+                        this.fileOutputStream.close();
+                        this.fileOutputStream = null;
                     } catch (IOException e7) {
                         e7.printStackTrace();
                     }
@@ -176,20 +176,20 @@ class HttpSession implements Runnable {
                 } catch (IOException e9) {
                     e9.printStackTrace();
                 }
-                if (this.f6020d != null) {
+                if (this.fileOutputStream != null) {
                     try {
-                        this.f6020d.close();
-                        this.f6020d = null;
+                        this.fileOutputStream.close();
+                        this.fileOutputStream = null;
                     } catch (IOException e10) {
                         e10.printStackTrace();
                     }
                 }
             }
         } catch (Throwable th) {
-            if (this.f6020d != null) {
+            if (this.fileOutputStream != null) {
                 try {
-                    this.f6020d.close();
-                    this.f6020d = null;
+                    this.fileOutputStream.close();
+                    this.fileOutputStream = null;
                 } catch (IOException e11) {
                     e11.printStackTrace();
                 }
@@ -201,8 +201,8 @@ class HttpSession implements Runnable {
     /* renamed from: a */
     private void closeUploadStream() throws IOException {
         File file;
-        this.f6018a.close();
-        if (this.f6020d != null && (file = new File(this.f6020d.getFD().toString())) != null) {
+        this.socket.close();
+        if (this.fileOutputStream != null && (file = new File(this.fileOutputStream.getFD().toString())) != null) {
             file.delete();
         }
     }
@@ -217,17 +217,17 @@ class HttpSession implements Runnable {
         }
         int i = 0;
         while (-1 != indexOf) {
-            if (!this.f6021e) {
+            if (!this.isEnabled) {
                 writeUploadChunk(bArr, i, (int) ((indexOf - i) - 2), bytes);
-                this.f6021e = true;
+                this.isEnabled = true;
             }
             long m4181a2 = KmpMatch.indexOf(bArr, ((int) indexOf) + bytes.length, bytes);
             if (m4181a2 == -1) {
                 writeUploadChunk(bArr, (int) indexOf, (int) (bArr.length - (indexOf - 0)), bytes);
-                this.f6021e = false;
+                this.isEnabled = false;
                 return;
             }
-            this.f6021e = true;
+            this.isEnabled = true;
             writeUploadChunk(bArr, (int) indexOf, (int) ((m4181a2 - indexOf) - 2), bytes);
             i = (int) m4181a2;
             indexOf = m4181a2;
@@ -239,39 +239,39 @@ class HttpSession implements Runnable {
         String extractBoundary;
         int findHeaderEnd;
         int i3;
-        if (!this.f6021e) {
-            if (this.f6020d != null) {
-                this.f6020d.write(bArr, i, i2);
-                this.f6020d.flush();
+        if (!this.isEnabled) {
+            if (this.fileOutputStream != null) {
+                this.fileOutputStream.write(bArr, i, i2);
+                this.fileOutputStream.flush();
                 return;
             }
             return;
         }
-        if (this.f6020d != null) {
+        if (this.fileOutputStream != null) {
             try {
-                this.f6020d.close();
+                this.fileOutputStream.close();
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            this.f6020d = null;
-            this.f6021e = true;
+            this.fileOutputStream = null;
+            this.isEnabled = true;
         }
         if (findContentDisposition(bArr, i) != -1 && (extractBoundary = extractBoundary(extractUploadFileName(bArr, i))) != null) {
-            String getServerUrl = this.f6019b.getServerUrl();
+            String getServerUrl = this.httpServer.getServerUrl();
             if (getServerUrl == null) {
                 getServerUrl = System.getProperty("java.io.tmpdir");
             }
             try {
-                this.f6020d = new FileOutputStream(new File(getServerUrl, extractBoundary));
-                if (this.f6020d != null && -1 != (findHeaderEnd = findHeaderEnd(bArr, i))) {
+                this.fileOutputStream = new FileOutputStream(new File(getServerUrl, extractBoundary));
+                if (this.fileOutputStream != null && -1 != (findHeaderEnd = findHeaderEnd(bArr, i))) {
                     long indexOf = KmpMatch.indexOf(bArr, findHeaderEnd, bArr2);
                     if (indexOf == -1) {
                         i3 = bArr.length - findHeaderEnd;
                     } else {
                         i3 = ((int) indexOf) - findHeaderEnd;
                     }
-                    this.f6020d.write(bArr, findHeaderEnd, i3);
-                    this.f6020d.flush();
+                    this.fileOutputStream.write(bArr, findHeaderEnd, i3);
+                    this.fileOutputStream.flush();
                 }
             } catch (IOException e2) {
                 e2.printStackTrace();
@@ -446,14 +446,14 @@ class HttpSession implements Runnable {
                 if (str == null) {
                     throw new Error("sendResponse: Status can't be null.");
                 }
-                OutputStream outputStream = this.f6018a.getOutputStream();
+                OutputStream outputStream = this.socket.getOutputStream();
                 PrintWriter printWriter = new PrintWriter(outputStream);
                 printWriter.print("HTTP/1.1 " + str + " \r\n");
                 if (str2 != null) {
                     printWriter.print("Content-Type: " + str2 + "\r\n");
                 }
                 if (properties == null || properties.getProperty("Date") == null) {
-                    printWriter.print("Date: " + f6017c.format(new Date()) + "\r\n");
+                    printWriter.print("Date: " + simpleDateFormat.format(new Date()) + "\r\n");
                 }
                 if (properties != null) {
                     printWriter.print("Connection: close\r\n");
@@ -483,7 +483,7 @@ class HttpSession implements Runnable {
                     inputStream.close();
                 }
                 try {
-                    this.f6018a.close();
+                    this.socket.close();
                 } catch (Throwable th) {
                     th.printStackTrace();
                 }
@@ -492,7 +492,7 @@ class HttpSession implements Runnable {
             }
         } finally {
             try {
-                this.f6018a.close();
+                this.socket.close();
             } catch (Throwable th2) {
                 th2.printStackTrace();
             }

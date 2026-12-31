@@ -27,10 +27,10 @@ import com.sds.android.ttpod.media.mediastore.MediaStorage;
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */
-public class ApShareChooseFragment extends ApShareBaseFragment implements ApShareChooseAdapter.InterfaceC0954a {
+public class ApShareChooseFragment extends ApShareBaseFragment implements ApShareChooseAdapter.ActionCallback12 {
     private static final String TAG = "ApShareChooseFragment";
     private ApShareChooseAdapter mAdapter;
-    private ActionBarController.C1070a mChooseAction;
+    private ActionBarController.ViewHolder mChooseAction;
     private ListView mListView;
     private TextView mTvAction;
     private WifiAPManager mWifiApManager;
@@ -40,9 +40,9 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
         public void onClick(View view) {
             if (view == ApShareChooseFragment.this.mTvAction) {
                 //LocalStatistic.m5099g();
-                WifiInfo m7028k = ApShareChooseFragment.this.mWifiApManager.m7028k();
-                if (m7028k != null) {
-                    ApShareUtils.m7109c(m7028k.getSSID());
+                WifiInfo getWifiInfo = ApShareChooseFragment.this.mWifiApManager.getWifiInfo();
+                if (getWifiInfo != null) {
+                    ApShareUtils.setTextValue(getWifiInfo.getSSID());
                 }
                 ApShareChooseFragment.this.startWifiAp();
             }
@@ -87,11 +87,11 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
         this.mTvAction.setText(R.string.share_creating);
         this.mTvAction.setEnabled(false);
         this.mListView.setEnabled(false);
-        this.mAdapter.m7650f();
-        this.mChooseAction.m7165a(false);
+        this.mAdapter.refreshListData7();
+        this.mChooseAction.updateContent13(false);
         this.mEnableBackPressed = false;
         if (this.mWifiApManager != null) {
-            this.mWifiApManager.m7034e();
+            this.mWifiApManager.checkCondition2();
         }
     }
 
@@ -100,7 +100,7 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         super.onCreateContentView(layoutInflater, viewGroup, bundle);
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7189b(R.string.share_choose);
+        actionBarController.updateContent18(R.string.share_choose);
         View inflate = layoutInflater.inflate(R.layout.apshare_choose, (ViewGroup) null);
         this.mTvAction = (TextView) inflate.findViewById(R.id.tv_action);
         this.mListView = (ListView) inflate.findViewById(R.id.listview);
@@ -111,29 +111,29 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
                 int headerViewsCount = i - ApShareChooseFragment.this.mListView.getHeaderViewsCount();
                 if (ApShareChooseFragment.this.mEnableBackPressed && headerViewsCount < ApShareChooseFragment.this.mAdapter.getCount()) {
-                    ApShareChooseFragment.this.mAdapter.m7652d(ApShareChooseFragment.this.mAdapter.getItem(headerViewsCount));
+                    ApShareChooseFragment.this.mAdapter.refreshListData8(ApShareChooseFragment.this.mAdapter.getItem(headerViewsCount));
                 }
             }
         });
         this.mTvAction.setOnClickListener(this.mOnClickListener);
-        this.mChooseAction = actionBarController.m7178d(R.drawable.img_checkbox_multiselect_checked);
-        this.mChooseAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareChooseFragment.3
+        this.mChooseAction = actionBarController.getViewHolder2(R.drawable.img_checkbox_multiselect_checked);
+        this.mChooseAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.apshare.ApShareChooseFragment.3
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                boolean z = !ApShareChooseFragment.this.mAdapter.m7654c();
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                boolean z = !ApShareChooseFragment.this.mAdapter.checkCondition19();
                 ApShareChooseFragment.this.mChooseAction.setImageResource(z ? R.drawable.img_checkbox_multiselect_checked : R.drawable.img_checkbox_multiselect_unchecked);
-                ApShareChooseFragment.this.mAdapter.m7655a(z);
+                ApShareChooseFragment.this.mAdapter.refreshListData9(z);
             }
         });
-        this.mWifiApManager = WifiAPManager.m7053a(getActivity());
-        if (this.mWifiApManager.m7038c()) {
-            this.mWifiApManager.m7033f();
+        this.mWifiApManager = WifiAPManager.getWifiAPManager(getActivity());
+        if (this.mWifiApManager.checkCondition4()) {
+            this.mWifiApManager.performAction4();
         }
         LogUtils.info(TAG, "setWifiStateListener");
-        this.mWifiApManager.m7049a(new WifiStateImpl(this.mHandler));
-        ApShareUtils.m7110b(this.mWifiApManager.m7054a());
-        ApShareUtils.m7112a(this.mWifiApManager.m7036d());
+        this.mWifiApManager.setActionCallback2(new WifiStateImpl(this.mHandler));
+        ApShareUtils.setIsEnabled2(this.mWifiApManager.checkCondition8());
+        ApShareUtils.setIsEnabled(this.mWifiApManager.checkCondition3());
         return inflate;
     }
 
@@ -166,19 +166,19 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
                 arrayList.add(new TransmittableMediaItem(mediaItem2));
             }
         }
-        this.mAdapter.mo7656a(arrayList);
+        this.mAdapter.refreshListData13(arrayList);
         flushChoosedCountView();
     }
 
     private void flushChoosedCountView() {
-        int m7653d = this.mAdapter.m7653d();
-        this.mTvAction.setText(getString(R.string.share_start, Integer.valueOf(m7653d)));
-        this.mTvAction.setEnabled(m7653d > 0);
+        int computeValue21 = this.mAdapter.computeValue21();
+        this.mTvAction.setText(getString(R.string.share_start, Integer.valueOf(computeValue21)));
+        this.mTvAction.setEnabled(computeValue21 > 0);
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareChooseAdapter.InterfaceC0954a
     public void onChooseAmountChanged() {
-        this.mChooseAction.setImageResource(this.mAdapter.m7654c() ? R.drawable.img_checkbox_multiselect_checked : R.drawable.img_checkbox_multiselect_unchecked);
+        this.mChooseAction.setImageResource(this.mAdapter.checkCondition19() ? R.drawable.img_checkbox_multiselect_checked : R.drawable.img_checkbox_multiselect_unchecked);
         flushChoosedCountView();
     }
 
@@ -188,10 +188,10 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
         objArr[0] = Boolean.valueOf(getActivity() != null);
         LogUtils.debug(TAG, "launch getActivity() != null %b", objArr);
         if (getActivity() != null) {
-            this.mWifiApManager.m7049a((WifiAPManager.InterfaceC1132a) null);
+            this.mWifiApManager.setActionCallback2((WifiAPManager.ActionCallback2) null);
             finish();
             Bundle bundle = new Bundle();
-            bundle.putParcelableArrayList("key_data", this.mAdapter.m7651e());
+            bundle.putParcelableArrayList("key_data", this.mAdapter.getMediaItemList2());
             BaseFragment baseFragment = (BaseFragment) Fragment.instantiate(getActivity(), ApSharingFragment.class.getName(), bundle);
             if (baseFragment != null) {
                 launchFragment(baseFragment);
@@ -201,8 +201,8 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
 
     /* JADX INFO: Access modifiers changed from: private */
     public void openApError() {
-        this.mWifiApManager.m7033f();
-        PopupsUtils.m6760a((int) R.string.share_enable_ap_failed);
+        this.mWifiApManager.performAction4();
+        PopupsUtils.updateContent((int) R.string.share_enable_ap_failed);
         finish();
     }
 
@@ -210,7 +210,7 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public void onTitleClicked() {
         if (this.mEnableBackPressed) {
-            this.mWifiApManager.m7049a((WifiAPManager.InterfaceC1132a) null);
+            this.mWifiApManager.setActionCallback2((WifiAPManager.ActionCallback2) null);
             super.onTitleClicked();
         }
     }
@@ -219,7 +219,7 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onBackPressed() {
         if (this.mEnableBackPressed) {
-            this.mWifiApManager.m7049a((WifiAPManager.InterfaceC1132a) null);
+            this.mWifiApManager.setActionCallback2((WifiAPManager.ActionCallback2) null);
             super.onBackPressed();
         }
     }
@@ -227,7 +227,7 @@ public class ApShareChooseFragment extends ApShareBaseFragment implements ApShar
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         LogUtils.info(TAG, "onPause");
-        this.mWifiApManager.m7049a((WifiAPManager.InterfaceC1132a) null);
+        this.mWifiApManager.setActionCallback2((WifiAPManager.ActionCallback2) null);
         finish();
         super.onPause();
     }

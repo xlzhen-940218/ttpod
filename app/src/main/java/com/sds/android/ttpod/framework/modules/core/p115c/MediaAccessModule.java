@@ -42,28 +42,28 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@ObserverCommandID(m4563a = {CommandID.DO_VERSION_COMPACT_FINISHED, CommandID.LOGIN_FINISHED, CommandID.LOGOUT_FINISHED, CommandID.PULL_FAVORITE_ONLINE_MEDIA_LIST_COMPLETE, CommandID.DOWNLOAD_STATE_CHANGED, CommandID.SCAN_FINISHED})
+@ObserverCommandID(getCommandIDArray = {CommandID.DO_VERSION_COMPACT_FINISHED, CommandID.LOGIN_FINISHED, CommandID.LOGOUT_FINISHED, CommandID.PULL_FAVORITE_ONLINE_MEDIA_LIST_COMPLETE, CommandID.DOWNLOAD_STATE_CHANGED, CommandID.SCAN_FINISHED})
 /* renamed from: com.sds.android.ttpod.framework.modules.core.c.a */
 /* loaded from: classes.dex */
 public class MediaAccessModule extends BaseModule {
 
     /* renamed from: a */
-    private List<String> f5932a;
+    private List<String> stringList3;
 
     /* renamed from: b */
-    private ThreadPool f5933b;
+    private ThreadPool threadPool;
 
     /* renamed from: c */
-    private Map<String, AsyncLoadMediaItemList> f5934c = new ConcurrentHashMap();
+    private Map<String, AsyncLoadMediaItemList> asyncLoadMediaItemListMap = new ConcurrentHashMap();
 
     /* renamed from: d */
-    private Map<GroupType, List<GroupItem>> f5935d = new ConcurrentHashMap();
+    private Map<GroupType, List<GroupItem>> listGroupItemMap = new ConcurrentHashMap();
 
     /* renamed from: e */
-    private List<Long> f5936e = new ArrayList();
+    private List<Long> longList = new ArrayList();
 
     /* renamed from: f */
-    private List<String> f5937f = new ArrayList();
+    private List<String> stringList4 = new ArrayList();
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -74,7 +74,7 @@ public class MediaAccessModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onCreate() {
         super.onCreate();
-        this.f5933b = new ThreadPool("MediaAccess", 10, 15L);
+        this.threadPool = new ThreadPool("MediaAccess", 10, 15L);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -118,7 +118,7 @@ public class MediaAccessModule extends BaseModule {
     public void onDestroy() {
         super.onDestroy();
         try {
-            this.f5933b.getThreadPoolList();
+            this.threadPool.getThreadPoolList();
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -157,7 +157,7 @@ public class MediaAccessModule extends BaseModule {
 
     /* renamed from: a */
     private List<GroupItem> getCachedGroupList(GroupType groupType) {
-        List<GroupItem> list = this.f5935d.get(groupType);
+        List<GroupItem> list = this.listGroupItemMap.get(groupType);
         if (list == null) {
             List<GroupItem> queryGroupItems = MediaStorage.queryGroupItems(sContext, groupType);
             if (groupType == GroupType.CUSTOM_LOCAL) {
@@ -190,7 +190,7 @@ public class MediaAccessModule extends BaseModule {
                         return groupItem.getNameIndexKey() - groupItem2.getNameIndexKey();
                     }
                 });
-                this.f5935d.put(groupType, sortGroupItems);
+                this.listGroupItemMap.put(groupType, sortGroupItems);
                 return sortGroupItems;
             }
             return sortGroupItems;
@@ -239,7 +239,7 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void queryMediaItemList(final String str, final String str2) {
-        this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.4
+        this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.4
             @Override // java.lang.Runnable
             public void run() {
                 CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIST, str, MediaStorage.queryMediaItemList(MediaAccessModule.sContext, str, str2)), ModuleID.MEDIA_ACCESS);
@@ -277,7 +277,7 @@ public class MediaAccessModule extends BaseModule {
                 syncCurrentGroupIfNeeded(str);
             }
             if (getOrCreateAsyncList.size() <= 400 && !StringUtils.equals(MediaStorage.GROUP_ID_RECENTLY_PLAY, str) && !StringUtils.equals(MediaStorage.GROUP_ID_FAV, str) && !StringUtils.equals(MediaStorage.GROUP_ID_FAV_LOCAL, str) && !str.startsWith(MediaStorage.GROUP_ID_ONLINE_FAV_PREFIX)) {
-                this.f5934c.put(str, getOrCreateAsyncList);
+                this.asyncLoadMediaItemListMap.put(str, getOrCreateAsyncList);
             }
         }
         return getOrCreateAsyncList;
@@ -285,9 +285,9 @@ public class MediaAccessModule extends BaseModule {
 
     /* renamed from: b */
     private AsyncLoadMediaItemList getOrCreateAsyncList(String str, String str2) {
-        AsyncLoadMediaItemList asyncLoadMediaItemList = this.f5934c.get(str);
+        AsyncLoadMediaItemList asyncLoadMediaItemList = this.asyncLoadMediaItemListMap.get(str);
         if (asyncLoadMediaItemList != null && !StringUtils.equals(asyncLoadMediaItemList.getOrderBy(), str2)) {
-            this.f5934c.remove(str);
+            this.asyncLoadMediaItemListMap.remove(str);
             asyncLoadMediaItemList.clear();
             return null;
         }
@@ -297,21 +297,21 @@ public class MediaAccessModule extends BaseModule {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: f */
     public void clearAsyncLists() {
-        for (AsyncLoadMediaItemList asyncLoadMediaItemList : this.f5934c.values()) {
+        for (AsyncLoadMediaItemList asyncLoadMediaItemList : this.asyncLoadMediaItemListMap.values()) {
             asyncLoadMediaItemList.clear();
         }
-        this.f5934c.clear();
-        this.f5935d.clear();
+        this.asyncLoadMediaItemListMap.clear();
+        this.listGroupItemMap.clear();
     }
 
     /* renamed from: a */
     private void notifyGroupListChanged(String str) {
-        AsyncLoadMediaItemList asyncLoadMediaItemList = this.f5934c.get(str);
+        AsyncLoadMediaItemList asyncLoadMediaItemList = this.asyncLoadMediaItemListMap.get(str);
         if (asyncLoadMediaItemList != null) {
             asyncLoadMediaItemList.clear();
         }
-        this.f5934c.remove(str);
-        this.f5935d.clear();
+        this.asyncLoadMediaItemListMap.remove(str);
+        this.listGroupItemMap.clear();
     }
 
     public void searchMediaList(String str, String str2) {
@@ -350,7 +350,7 @@ public class MediaAccessModule extends BaseModule {
 
     public void addMediaItemList(final String str, Collection<MediaItem> collection) {
         final ArrayList<MediaItem> arrayList = new ArrayList<>(collection);
-        this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.5
+        this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.5
             @Override // java.lang.Runnable
             public void run() {
                 ArrayList arrayList2 = new ArrayList();
@@ -375,7 +375,7 @@ public class MediaAccessModule extends BaseModule {
         DebugUtils.assertNotNull((Object) collection, "mediaItems");
         DebugUtils.assertNotNull(bool, "deleteFile");
         final ArrayList arrayList = new ArrayList(collection);
-        this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.6
+        this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.6
             @Override // java.lang.Runnable
             public void run() {
                 MediaAccessModule.this.deleteMediaItems(str, arrayList, bool);
@@ -386,7 +386,7 @@ public class MediaAccessModule extends BaseModule {
     public void commitExchangeOrder(final String str, List<ExchangeOrderEntity> list) {
         if (list != null && !list.isEmpty()) {
             final ArrayList arrayList = new ArrayList(list);
-            this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.7
+            this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.7
                 @Override // java.lang.Runnable
                 public void run() {
                     synchronized (MediaAccessModule.this) {
@@ -401,21 +401,21 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void addGroupItemExchangeOrderEvent(GroupType groupType, String str, String str2) {
-        if (this.f5932a == null) {
-            this.f5932a = Cache.getInstance().getGroupTypeOrderPrefix(groupType);
+        if (this.stringList3 == null) {
+            this.stringList3 = Cache.getInstance().getGroupTypeOrderPrefix(groupType);
         }
-        int indexOf = this.f5932a.indexOf(str);
-        int indexOf2 = this.f5932a.indexOf(str2);
+        int indexOf = this.stringList3.indexOf(str);
+        int indexOf2 = this.stringList3.indexOf(str2);
         if (indexOf >= 0 && indexOf2 >= 0) {
-            this.f5932a.set(indexOf, str2);
-            this.f5932a.set(indexOf2, str);
+            this.stringList3.set(indexOf, str2);
+            this.stringList3.set(indexOf2, str);
         }
     }
 
     public void commitGroupItemExchangeOrder(GroupType groupType) {
-        if (this.f5932a != null && this.f5932a.size() > 0) {
-            Cache.getInstance().setGroupTypeOrderPrefix(groupType, this.f5932a);
-            this.f5932a = null;
+        if (this.stringList3 != null && this.stringList3.size() > 0) {
+            Cache.getInstance().setGroupTypeOrderPrefix(groupType, this.stringList3);
+            this.stringList3 = null;
         }
     }
 
@@ -464,16 +464,16 @@ public class MediaAccessModule extends BaseModule {
 
     /* renamed from: a */
     private boolean isSameOnlineList(List<MediaItem> list) {
-        if (this.f5936e.isEmpty()) {
+        if (this.longList.isEmpty()) {
             updateCachedOnlineIds(list);
             return true;
         }
-        int size = this.f5936e.size();
+        int size = this.longList.size();
         if (size != list.size()) {
             return true;
         }
         for (int i = 0; i < size; i++) {
-            if ((this.f5936e.get(i) != null && !this.f5936e.get(i).equals(list.get(i).getSongID())) || !StringUtils.equals(this.f5937f.get(i), list.get(i).getExtra())) {
+            if ((this.longList.get(i) != null && !this.longList.get(i).equals(list.get(i).getSongID())) || !StringUtils.equals(this.stringList4.get(i), list.get(i).getExtra())) {
                 return true;
             }
         }
@@ -482,11 +482,11 @@ public class MediaAccessModule extends BaseModule {
 
     /* renamed from: b */
     private void updateCachedOnlineIds(List<MediaItem> list) {
-        this.f5936e.clear();
-        this.f5937f.clear();
+        this.longList.clear();
+        this.stringList4.clear();
         for (MediaItem mediaItem : list) {
-            this.f5936e.add(mediaItem.getSongID());
-            this.f5937f.add(mediaItem.getExtra());
+            this.longList.add(mediaItem.getSongID());
+            this.stringList4.add(mediaItem.getExtra());
         }
     }
 
@@ -515,7 +515,7 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void deletePicture(final Collection<MediaItem> collection) {
-        this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.9
+        this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.9
             @Override // java.lang.Runnable
             public void run() {
                 MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
@@ -531,7 +531,7 @@ public class MediaAccessModule extends BaseModule {
     }
 
     public void deleteLyric(final Collection<MediaItem> collection) {
-        this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.10
+        this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.10
             @Override // java.lang.Runnable
             public void run() {
                 MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
@@ -620,7 +620,7 @@ public class MediaAccessModule extends BaseModule {
         } else {
             CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, normalizeGroupId(str)), ModuleID.MEDIA_ACCESS);
         }
-        this.f5933b.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.2
+        this.threadPool.execute(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.c.a.2
             @Override // java.lang.Runnable
             public void run() {
                 if (bool.booleanValue()) {

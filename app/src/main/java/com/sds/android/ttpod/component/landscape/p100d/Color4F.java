@@ -5,76 +5,76 @@ package com.sds.android.ttpod.component.landscape.p100d;
 public class Color4F {
 
     /* renamed from: a */
-    private float f4570a;
+    private float ratio;
 
     /* renamed from: b */
-    private float f4571b;
+    private float ratio2;
 
     /* renamed from: c */
-    private float f4572c;
+    private float ratio3;
 
     /* renamed from: d */
-    private float f4573d;
+    private float ratio4;
 
     public Color4F() {
-        this.f4570a = 0.0f;
-        this.f4571b = 0.0f;
-        this.f4572c = 0.0f;
-        this.f4573d = 0.0f;
+        this.ratio = 0.0f;
+        this.ratio2 = 0.0f;
+        this.ratio3 = 0.0f;
+        this.ratio4 = 0.0f;
     }
 
     public Color4F(Color4F color4F) {
-        this.f4570a = color4F.f4570a;
-        this.f4571b = color4F.f4571b;
-        this.f4572c = color4F.f4572c;
-        this.f4573d = color4F.f4573d;
+        this.ratio = color4F.ratio;
+        this.ratio2 = color4F.ratio2;
+        this.ratio3 = color4F.ratio3;
+        this.ratio4 = color4F.ratio4;
     }
 
     /* renamed from: a */
-    public void m6154a(float f, float f2, float f3, float f4) {
-        this.f4570a = f;
-        this.f4571b = f2;
-        this.f4572c = f3;
-        this.f4573d = f4;
+    public void handleRatio(float f, float f2, float f3, float f4) {
+        this.ratio = f;
+        this.ratio2 = f2;
+        this.ratio3 = f3;
+        this.ratio4 = f4;
     }
 
     /* renamed from: a */
-    public float m6156a() {
-        return this.f4570a;
+    public float getRatio() {
+        return this.ratio;
     }
 
     /* renamed from: a */
-    public void m6155a(float f) {
-        this.f4570a = f;
+    public void setRatio(float f) {
+        this.ratio = f;
     }
 
     /* renamed from: b */
-    public float m6153b() {
-        return this.f4571b;
+    public float getRatio2() {
+        return this.ratio2;
     }
 
     /* renamed from: b */
-    public void m6152b(float f) {
-        this.f4571b = f;
+    public void setRatio2(float f) {
+        this.ratio2 = f;
     }
 
     /* renamed from: c */
-    public float m6151c() {
-        return this.f4572c;
+    public float getRatio3() {
+        return this.ratio3;
     }
 
     /* renamed from: c */
-    public void m6150c(float f) {
-        this.f4572c = f;
+    public void setRatio3(float f) {
+        this.ratio3 = f;
     }
 
     /* renamed from: d */
-    public float m6149d() {
-        return this.f4573d;
+    public float getRatio4() {
+        return this.ratio4;
     }
 
     /* renamed from: d */
-    public void m6147d(float f) {
-        this.f4573d = f;
+    public void setRatio4(float f) {
+        this.ratio4 = f;
     }
 }

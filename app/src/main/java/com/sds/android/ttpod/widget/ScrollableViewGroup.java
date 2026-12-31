@@ -20,147 +20,147 @@ import com.sds.android.ttpod.framework.p106a.ViewUtils;
 public class ScrollableViewGroup extends FrameLayout {
 
     /* renamed from: a */
-    private int f7890a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f7891b;
+    private int stateValue2;
 
     /* renamed from: c */
-    private int f7892c;
+    private int stateValue3;
 
     /* renamed from: d */
-    private int f7893d;
+    private int stateValue4;
 
     /* renamed from: e */
-    private int f7894e;
+    private int stateValue5;
 
     /* renamed from: f */
-    private boolean f7895f;
+    private boolean isEnabled;
 
     /* renamed from: g */
-    private Scroller f7896g;
+    private Scroller scroller;
 
     /* renamed from: h */
-    private int f7897h;
+    private int stateValue6;
 
     /* renamed from: i */
-    private float f7898i;
+    private float ratio;
 
     /* renamed from: j */
-    private float f7899j;
+    private float ratio2;
 
     /* renamed from: k */
-    private int f7900k;
+    private int stateValue7;
 
     /* renamed from: l */
-    private boolean f7901l;
+    private boolean isEnabled2;
 
     /* renamed from: m */
-    private VelocityTracker f7902m;
+    private VelocityTracker velocityTracker;
 
     /* renamed from: n */
-    private int f7903n;
+    private int stateValue8;
 
     /* renamed from: o */
-    private InterfaceC2225a f7904o;
+    private ActionCallback actionCallback;
 
     /* renamed from: p */
-    private boolean f7905p;
+    private boolean isEnabled3;
 
     /* renamed from: q */
-    private boolean f7906q;
+    private boolean isEnabled4;
 
     /* renamed from: r */
-    private Handler f7907r;
+    private Handler handler;
 
     /* renamed from: com.sds.android.ttpod.widget.ScrollableViewGroup$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2225a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo1554a(View view, int i);
+        void handleView15(View view, int i);
     }
 
     public void setEnableAutoScroll(boolean z) {
-        this.f7906q = z;
-        this.f7907r.removeMessages(1);
-        if (this.f7906q) {
-            this.f7907r.sendEmptyMessageDelayed(1, 4000L);
+        this.isEnabled4 = z;
+        this.handler.removeMessages(1);
+        if (this.isEnabled4) {
+            this.handler.sendEmptyMessageDelayed(1, 4000L);
         }
     }
 
     public ScrollableViewGroup(Context context) {
         super(context);
-        this.f7890a = 0;
-        this.f7891b = 0;
-        this.f7894e = -1;
-        this.f7895f = true;
-        this.f7903n = 0;
-        this.f7905p = false;
-        this.f7906q = true;
-        this.f7907r = new Handler() { // from class: com.sds.android.ttpod.widget.ScrollableViewGroup.1
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.stateValue5 = -1;
+        this.isEnabled = true;
+        this.stateValue8 = 0;
+        this.isEnabled3 = false;
+        this.isEnabled4 = true;
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.ScrollableViewGroup.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 LogUtils.debug("ScrollableViewGroup", "handleMessage: " + message.toString());
-                if (!ScrollableViewGroup.this.f7905p && ScrollableViewGroup.this.getChildCount() > 1) {
-                    ScrollableViewGroup.this.m1562a(ScrollableViewGroup.this.f7893d + 1);
+                if (!ScrollableViewGroup.this.isEnabled3 && ScrollableViewGroup.this.getChildCount() > 1) {
+                    ScrollableViewGroup.this.updateContent(ScrollableViewGroup.this.stateValue4 + 1);
                 }
-                if (ScrollableViewGroup.this.f7906q) {
-                    ScrollableViewGroup.this.f7907r.removeMessages(1);
-                    ScrollableViewGroup.this.f7907r.sendEmptyMessageDelayed(1, 4000L);
+                if (ScrollableViewGroup.this.isEnabled4) {
+                    ScrollableViewGroup.this.handler.removeMessages(1);
+                    ScrollableViewGroup.this.handler.sendEmptyMessageDelayed(1, 4000L);
                 }
             }
         };
-        m1558c();
+        performAction2();
     }
 
     public ScrollableViewGroup(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7890a = 0;
-        this.f7891b = 0;
-        this.f7894e = -1;
-        this.f7895f = true;
-        this.f7903n = 0;
-        this.f7905p = false;
-        this.f7906q = true;
-        this.f7907r = new Handler() { // from class: com.sds.android.ttpod.widget.ScrollableViewGroup.1
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.stateValue5 = -1;
+        this.isEnabled = true;
+        this.stateValue8 = 0;
+        this.isEnabled3 = false;
+        this.isEnabled4 = true;
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.ScrollableViewGroup.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 LogUtils.debug("ScrollableViewGroup", "handleMessage: " + message.toString());
-                if (!ScrollableViewGroup.this.f7905p && ScrollableViewGroup.this.getChildCount() > 1) {
-                    ScrollableViewGroup.this.m1562a(ScrollableViewGroup.this.f7893d + 1);
+                if (!ScrollableViewGroup.this.isEnabled3 && ScrollableViewGroup.this.getChildCount() > 1) {
+                    ScrollableViewGroup.this.updateContent(ScrollableViewGroup.this.stateValue4 + 1);
                 }
-                if (ScrollableViewGroup.this.f7906q) {
-                    ScrollableViewGroup.this.f7907r.removeMessages(1);
-                    ScrollableViewGroup.this.f7907r.sendEmptyMessageDelayed(1, 4000L);
+                if (ScrollableViewGroup.this.isEnabled4) {
+                    ScrollableViewGroup.this.handler.removeMessages(1);
+                    ScrollableViewGroup.this.handler.sendEmptyMessageDelayed(1, 4000L);
                 }
             }
         };
-        m1558c();
+        performAction2();
     }
 
     public ScrollableViewGroup(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7890a = 0;
-        this.f7891b = 0;
-        this.f7894e = -1;
-        this.f7895f = true;
-        this.f7903n = 0;
-        this.f7905p = false;
-        this.f7906q = true;
-        this.f7907r = new Handler() { // from class: com.sds.android.ttpod.widget.ScrollableViewGroup.1
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.stateValue5 = -1;
+        this.isEnabled = true;
+        this.stateValue8 = 0;
+        this.isEnabled3 = false;
+        this.isEnabled4 = true;
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.ScrollableViewGroup.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 LogUtils.debug("ScrollableViewGroup", "handleMessage: " + message.toString());
-                if (!ScrollableViewGroup.this.f7905p && ScrollableViewGroup.this.getChildCount() > 1) {
-                    ScrollableViewGroup.this.m1562a(ScrollableViewGroup.this.f7893d + 1);
+                if (!ScrollableViewGroup.this.isEnabled3 && ScrollableViewGroup.this.getChildCount() > 1) {
+                    ScrollableViewGroup.this.updateContent(ScrollableViewGroup.this.stateValue4 + 1);
                 }
-                if (ScrollableViewGroup.this.f7906q) {
-                    ScrollableViewGroup.this.f7907r.removeMessages(1);
-                    ScrollableViewGroup.this.f7907r.sendEmptyMessageDelayed(1, 4000L);
+                if (ScrollableViewGroup.this.isEnabled4) {
+                    ScrollableViewGroup.this.handler.removeMessages(1);
+                    ScrollableViewGroup.this.handler.sendEmptyMessageDelayed(1, 4000L);
                 }
             }
         };
-        m1558c();
+        performAction2();
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
@@ -186,49 +186,49 @@ public class ScrollableViewGroup extends FrameLayout {
     }
 
     /* renamed from: c */
-    private void m1558c() {
-        this.f7896g = new Scroller(getContext(), new DecelerateInterpolator());
-        this.f7893d = this.f7892c;
-        this.f7900k = ViewConfiguration.get(getContext()).getScaledTouchSlop() << 1;
+    private void performAction2() {
+        this.scroller = new Scroller(getContext(), new DecelerateInterpolator());
+        this.stateValue4 = this.stateValue3;
+        this.stateValue7 = ViewConfiguration.get(getContext()).getScaledTouchSlop() << 1;
     }
 
     public int getCurrentView() {
-        return this.f7893d;
+        return this.stateValue4;
     }
 
     public void setCurrentView(int i) {
-        this.f7893d = Math.max(0, Math.min(i, getChildCount() - 1));
-        scrollTo(this.f7893d * getWidth(), 0);
-        if (this.f7904o != null) {
-            this.f7904o.mo1554a(this, this.f7893d);
+        this.stateValue4 = Math.max(0, Math.min(i, getChildCount() - 1));
+        scrollTo(this.stateValue4 * getWidth(), 0);
+        if (this.actionCallback != null) {
+            this.actionCallback.handleView15(this, this.stateValue4);
         }
         invalidate();
     }
 
     @Override // android.view.View
     public void computeScroll() {
-        if (this.f7896g.computeScrollOffset()) {
-            int currX = this.f7896g.getCurrX();
-            int currY = this.f7896g.getCurrY();
+        if (this.scroller.computeScrollOffset()) {
+            int currX = this.scroller.getCurrX();
+            int currY = this.scroller.getCurrY();
             int scrollX = getScrollX();
             int scrollY = getScrollY();
             if (currX != scrollX || currY != scrollY) {
-                scrollTo(this.f7896g.getCurrX(), this.f7896g.getCurrY());
+                scrollTo(this.scroller.getCurrX(), this.scroller.getCurrY());
             } else {
                 invalidate();
             }
-        } else if (this.f7894e != -1) {
-            this.f7893d = Math.max(0, Math.min(this.f7894e, getChildCount() - 1));
-            this.f7894e = -1;
-            m1560b();
+        } else if (this.stateValue5 != -1) {
+            this.stateValue4 = Math.max(0, Math.min(this.stateValue5, getChildCount() - 1));
+            this.stateValue5 = -1;
+            performAction3();
             int scrollX2 = getScrollX();
             int scrollY2 = getScrollY();
-            int width = this.f7893d * getWidth();
+            int width = this.stateValue4 * getWidth();
             if (scrollX2 != width) {
                 scrollTo(width, scrollY2);
             }
-            if (this.f7904o != null) {
-                this.f7904o.mo1554a(this, this.f7893d);
+            if (this.actionCallback != null) {
+                this.actionCallback.handleView15(this, this.stateValue4);
             }
         }
     }
@@ -236,8 +236,8 @@ public class ScrollableViewGroup extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     protected void dispatchDraw(Canvas canvas) {
         if (getChildCount() != 0) {
-            if (this.f7897h != 1 && this.f7894e == -1) {
-                View childAt = getChildAt(this.f7893d);
+            if (this.stateValue6 != 1 && this.stateValue5 == -1) {
+                View childAt = getChildAt(this.stateValue4);
                 if (childAt != null) {
                     drawChild(canvas, childAt, getDrawingTime());
                     return;
@@ -245,16 +245,16 @@ public class ScrollableViewGroup extends FrameLayout {
                 return;
             }
             long drawingTime = getDrawingTime();
-            if (this.f7894e >= 0 && this.f7894e < getChildCount() && (Math.abs(this.f7893d - this.f7894e) == 1 || this.f7903n != 0)) {
-                View childAt2 = getChildAt(this.f7893d);
-                View childAt3 = getChildAt(this.f7894e);
+            if (this.stateValue5 >= 0 && this.stateValue5 < getChildCount() && (Math.abs(this.stateValue4 - this.stateValue5) == 1 || this.stateValue8 != 0)) {
+                View childAt2 = getChildAt(this.stateValue4);
+                View childAt3 = getChildAt(this.stateValue5);
                 drawChild(canvas, childAt2, drawingTime);
-                if (this.f7903n == 0) {
+                if (this.stateValue8 == 0) {
                     drawChild(canvas, childAt3, drawingTime);
                     return;
-                } else if (this.f7903n != 0) {
+                } else if (this.stateValue8 != 0) {
                     canvas.save();
-                    if (this.f7903n < 0) {
+                    if (this.stateValue8 < 0) {
                         canvas.translate((-getWidth()) * getChildCount(), 0.0f);
                     } else {
                         canvas.translate(getWidth() * getChildCount(), 0.0f);
@@ -270,10 +270,10 @@ public class ScrollableViewGroup extends FrameLayout {
             for (int i = 0; i < childCount; i++) {
                 drawChild(canvas, getChildAt(i), drawingTime);
             }
-            if (this.f7903n != 0) {
-                View childAt4 = getChildAt(this.f7903n < 0 ? childCount - 1 : 0);
+            if (this.stateValue8 != 0) {
+                View childAt4 = getChildAt(this.stateValue8 < 0 ? childCount - 1 : 0);
                 canvas.save();
-                if (this.f7903n < 0) {
+                if (this.stateValue8 < 0) {
                     canvas.translate(-(getWidth() * childCount), 0.0f);
                 } else {
                     canvas.translate(getWidth() * childCount, 0.0f);
@@ -287,20 +287,20 @@ public class ScrollableViewGroup extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.ViewParent
     public boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         int indexOfChild = indexOfChild(view);
-        if (indexOfChild == this.f7893d && this.f7896g.isFinished()) {
+        if (indexOfChild == this.stateValue4 && this.scroller.isFinished()) {
             return false;
         }
-        m1562a(indexOfChild);
+        updateContent(indexOfChild);
         return true;
     }
 
     @Override // android.view.ViewGroup
     protected boolean onRequestFocusInDescendants(int i, Rect rect) {
         int i2;
-        if (this.f7894e != -1) {
-            i2 = this.f7894e;
+        if (this.stateValue5 != -1) {
+            i2 = this.stateValue5;
         } else {
-            i2 = this.f7893d;
+            i2 = this.stateValue4;
         }
         if (i2 < getChildCount()) {
             getChildAt(i2).requestFocus(i, rect);
@@ -312,11 +312,11 @@ public class ScrollableViewGroup extends FrameLayout {
     public boolean dispatchUnhandledMove(View view, int i) {
         if (i == 17) {
             if (getCurrentView() > 0) {
-                m1562a(getCurrentView() - 1);
+                updateContent(getCurrentView() - 1);
                 return true;
             }
         } else if (i == 66 && getCurrentView() < getChildCount() - 1) {
-            m1562a(getCurrentView() + 1);
+            updateContent(getCurrentView() + 1);
             return true;
         }
         return super.dispatchUnhandledMove(view, i);
@@ -325,63 +325,63 @@ public class ScrollableViewGroup extends FrameLayout {
     @Override // android.view.ViewGroup
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction();
-        if (action != 2 || this.f7897h == 0) {
+        if (action != 2 || this.stateValue6 == 0) {
             float x = motionEvent.getX();
             float y = motionEvent.getY();
-            int abs = (int) Math.abs(x - this.f7898i);
-            int abs2 = (int) Math.abs(y - this.f7899j);
+            int abs = (int) Math.abs(x - this.ratio);
+            int abs2 = (int) Math.abs(y - this.ratio2);
             switch (action) {
                 case 0:
-                    this.f7898i = x;
-                    this.f7899j = y;
-                    this.f7901l = true;
-                    this.f7897h = this.f7896g.isFinished() ? 0 : 1;
-                    this.f7905p = true;
+                    this.ratio = x;
+                    this.ratio2 = y;
+                    this.isEnabled2 = true;
+                    this.stateValue6 = this.scroller.isFinished() ? 0 : 1;
+                    this.isEnabled3 = true;
                     break;
                 case 1:
                 case 3:
-                    this.f7897h = 0;
-                    this.f7901l = false;
-                    this.f7905p = false;
-                    this.f7907r.removeMessages(1);
-                    this.f7907r.sendEmptyMessageDelayed(1, 4000L);
+                    this.stateValue6 = 0;
+                    this.isEnabled2 = false;
+                    this.isEnabled3 = false;
+                    this.handler.removeMessages(1);
+                    this.handler.sendEmptyMessageDelayed(1, 4000L);
                     break;
                 case 2:
-                    int i = this.f7900k;
+                    int i = this.stateValue7;
                     boolean z = abs > i;
                     boolean z2 = abs2 > i;
                     if (z || z2) {
                         if (z) {
-                            if (this.f7895f) {
-                                this.f7897h = 1;
-                                m1563a();
+                            if (this.isEnabled) {
+                                this.stateValue6 = 1;
+                                performAction4();
                             } else if (abs > (getWidth() >> 3)) {
-                                this.f7897h = 1;
+                                this.stateValue6 = 1;
                             } else {
-                                this.f7897h = 0;
+                                this.stateValue6 = 0;
                             }
                         }
-                        if (this.f7901l) {
-                            this.f7901l = false;
-                            getChildAt(this.f7893d).cancelLongPress();
+                        if (this.isEnabled2) {
+                            this.isEnabled2 = false;
+                            getChildAt(this.stateValue4).cancelLongPress();
                             break;
                         }
                     }
                     break;
             }
-            ViewUtils.setParentDisallowIntercept(this, (abs <= this.f7900k && abs2 <= this.f7900k) || abs >= abs2);
-            return this.f7897h != 0;
+            ViewUtils.setParentDisallowIntercept(this, (abs <= this.stateValue7 && abs2 <= this.stateValue7) || abs >= abs2);
+            return this.stateValue6 != 0;
         }
         return true;
     }
 
     /* renamed from: a */
-    void m1563a() {
+    void performAction4() {
     }
 
     /* renamed from: b */
-    void m1560b() {
-        this.f7903n = 0;
+    void performAction3() {
+        this.stateValue8 = 0;
     }
 
     @Override // android.view.View
@@ -389,54 +389,54 @@ public class ScrollableViewGroup extends FrameLayout {
         if (getChildCount() == 0) {
             return super.onTouchEvent(motionEvent);
         }
-        if (this.f7902m == null) {
-            this.f7902m = VelocityTracker.obtain();
+        if (this.velocityTracker == null) {
+            this.velocityTracker = VelocityTracker.obtain();
         }
-        this.f7902m.addMovement(motionEvent);
+        this.velocityTracker.addMovement(motionEvent);
         int action = motionEvent.getAction();
         float x = motionEvent.getX();
         switch (action) {
             case 0:
-                this.f7905p = true;
-                this.f7896g.abortAnimation();
-                this.f7898i = x;
+                this.isEnabled3 = true;
+                this.scroller.abortAnimation();
+                this.ratio = x;
                 break;
             case 1:
             case 3:
-                if (this.f7897h == 1) {
-                    VelocityTracker velocityTracker = this.f7902m;
+                if (this.stateValue6 == 1) {
+                    VelocityTracker velocityTracker = this.velocityTracker;
                     velocityTracker.computeCurrentVelocity(1000);
                     int xVelocity = (int) velocityTracker.getXVelocity();
                     if (xVelocity > 500) {
-                        m1562a(this.f7893d - 1);
+                        updateContent(this.stateValue4 - 1);
                     } else if (xVelocity < -500) {
-                        m1562a(this.f7893d + 1);
+                        updateContent(this.stateValue4 + 1);
                     } else {
-                        m1556d();
+                        performAction();
                     }
-                    if (this.f7902m != null) {
-                        this.f7902m.recycle();
-                        this.f7902m = null;
+                    if (this.velocityTracker != null) {
+                        this.velocityTracker.recycle();
+                        this.velocityTracker = null;
                     }
                 }
-                this.f7897h = 0;
-                this.f7905p = false;
-                this.f7907r.removeMessages(1);
-                this.f7907r.sendEmptyMessageDelayed(1, 4000L);
+                this.stateValue6 = 0;
+                this.isEnabled3 = false;
+                this.handler.removeMessages(1);
+                this.handler.sendEmptyMessageDelayed(1, 4000L);
                 break;
             case 2:
-                if (this.f7895f && this.f7897h == 1) {
-                    int i = (int) (this.f7898i - x);
-                    this.f7898i = x;
+                if (this.isEnabled && this.stateValue6 == 1) {
+                    int i = (int) (this.ratio - x);
+                    this.ratio = x;
                     if (i < 0) {
                         if (getScrollX() <= 0) {
-                            this.f7903n = -1;
+                            this.stateValue8 = -1;
                         }
                         scrollBy(i, 0);
                     } else if (i > 0) {
                         int right = (getChildAt(getChildCount() - 1).getRight() - getScrollX()) - getWidth();
                         if (right <= 0) {
-                            this.f7903n = 1;
+                            this.stateValue8 = 1;
                             right += getWidth() << 1;
                         }
                         if (right > 0) {
@@ -444,7 +444,7 @@ public class ScrollableViewGroup extends FrameLayout {
                         }
                     }
                 }
-                this.f7897h = 1;
+                this.stateValue6 = 1;
                 break;
         }
         if (action == 0 || action == 2) {
@@ -455,7 +455,7 @@ public class ScrollableViewGroup extends FrameLayout {
     }
 
     /* renamed from: d */
-    private void m1556d() {
+    private void performAction() {
         int width = getWidth();
         int scrollX = (width >> 1) + getScrollX();
         int childCount = getChildCount();
@@ -464,54 +464,54 @@ public class ScrollableViewGroup extends FrameLayout {
         } else if (scrollX <= width * childCount) {
             childCount = (getScrollX() + (width / 2)) / width;
         }
-        m1562a(childCount);
+        updateContent(childCount);
     }
 
     /* renamed from: a */
-    public void m1562a(int i) {
-        if (!this.f7896g.isFinished()) {
-            this.f7896g.abortAnimation();
+    public void updateContent(int i) {
+        if (!this.scroller.isFinished()) {
+            this.scroller.abortAnimation();
         }
-        boolean z = i != this.f7893d;
+        boolean z = i != this.stateValue4;
         int childCount = getChildCount() - 1;
         int width = (getWidth() * i) - getScrollX();
         if (z || width != 0) {
-            m1563a();
+            performAction4();
             if (i < 0) {
-                this.f7903n = -1;
+                this.stateValue8 = -1;
                 i = childCount;
             } else if (i > childCount) {
-                this.f7903n = 1;
+                this.stateValue8 = 1;
                 i = 0;
             } else {
-                this.f7903n = 0;
+                this.stateValue8 = 0;
             }
-            this.f7894e = i;
+            this.stateValue5 = i;
             View focusedChild = getFocusedChild();
-            if (focusedChild != null && z && focusedChild == getChildAt(this.f7893d)) {
+            if (focusedChild != null && z && focusedChild == getChildAt(this.stateValue4)) {
                 focusedChild.clearFocus();
             }
-            this.f7896g.startScroll(getScrollX(), 0, width, 0, 300);
+            this.scroller.startScroll(getScrollX(), 0, width, 0, 300);
             invalidate();
         }
     }
 
-    public InterfaceC2225a getOnCurrentViewChangedListener() {
-        return this.f7904o;
+    public ActionCallback getOnCurrentViewChangedListener() {
+        return this.actionCallback;
     }
 
-    public void setOnCurrentViewChangedListener(InterfaceC2225a interfaceC2225a) {
-        this.f7904o = interfaceC2225a;
+    public void setOnCurrentViewChangedListener(ActionCallback interfaceC2225a) {
+        this.actionCallback = interfaceC2225a;
     }
 
     public void setEnableRuntimeScrollMotion(boolean z) {
-        this.f7895f = z;
+        this.isEnabled = z;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.f7907r.removeMessages(1);
+        this.handler.removeMessages(1);
     }
 
     @Override // android.view.ViewGroup, android.view.View

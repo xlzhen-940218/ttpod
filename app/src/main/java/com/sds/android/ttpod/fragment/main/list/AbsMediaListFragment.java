@@ -41,7 +41,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public abstract class AbsMediaListFragment extends BaseFragment implements AbstractExpandableListAdapter.InterfaceC2279a {
+public abstract class AbsMediaListFragment extends BaseFragment implements AbstractExpandableListAdapter.ActionCallback25 {
     public static final String KEY_GROUP_ID = "group_id";
     private static final String TAG = "AbsMediaListFragment";
     protected AZSideBar mAZSideBar;
@@ -154,7 +154,7 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         this.mMediaListAdapter.registerDataSetObserver(this.mDataSetObserver);
-        this.mListView.mo1261a(this.mMediaListAdapter, R.id.menu_view, R.id.expandable);
+        this.mListView.bindViews(this.mMediaListAdapter, R.id.menu_view, R.id.expandable);
         this.mListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.2
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view2, int i, long j) {
@@ -328,35 +328,35 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
             view = getLayoutInflater(null).inflate(R.layout.media_list_item, (ViewGroup) null);
             setViewTagHolder(view);
         }
-        ((MediaItemViewHolder) view.getTag()).m6970a(this.mListView, mediaItem, i, (this.mMediaItemList instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) this.mMediaItemList).isLoadFinished());
+        ((MediaItemViewHolder) view.getTag()).handleActionExpandableListView(this.mListView, mediaItem, i, (this.mMediaItemList instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) this.mMediaItemList).isLoadFinished());
         return view;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void initMediaItemMenuClickEvent(final MediaItemMenuHolder mediaItemMenuHolder, final MediaItem mediaItem, final int i) {
-        mediaItemMenuHolder.m6980a(new MediaItemMenuClickStub(getActivity(), this.mListView, mediaItem, i) { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.5
+        mediaItemMenuHolder.handleOnClickListener(new MediaItemMenuClickStub(getActivity(), this.mListView, mediaItem, i) { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.5
             @Override // com.sds.android.ttpod.fragment.main.list.MediaItemMenuClickStub
             /* renamed from: a */
-            protected void mo5441a(MediaItem mediaItem2) {
+            protected void handleMediaItem7(MediaItem mediaItem2) {
                 AbsMediaListFragment.this.showRightContextMenu(mediaItem2);
             }
 
             @Override // com.sds.android.ttpod.fragment.main.list.MediaItemMenuClickStub
             /* renamed from: b */
-            protected void mo5440b(MediaItem mediaItem2) {
+            protected void handleMediaItem6(MediaItem mediaItem2) {
                 AbsMediaListFragment.this.onDeleteMediaItem(mediaItem2);
             }
 
             @Override // com.sds.android.ttpod.fragment.main.list.MediaItemMenuClickStub
             /* renamed from: a */
-            protected void mo5444a() {
+            protected void performAction73() {
                 mediaItemMenuHolder.favority(mediaItem, i);
             }
         });
     }
 
     public void onDeleteMediaItem(final MediaItem mediaItem) {
-        PopupsUtils.m6738a(getActivity(), mediaItem, this.mGroupID, new BaseDialog.OnClickListener<MoreOptionalDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.6
+        PopupsUtils.executeDeleteFavoriteMediaItem(getActivity(), mediaItem, this.mGroupID, new BaseDialog.OnClickListener<MoreOptionalDialog>() { // from class: com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment.6
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MoreOptionalDialog moreOptionalDialog) {
@@ -423,21 +423,21 @@ public abstract class AbsMediaListFragment extends BaseFragment implements Abstr
     private void updateStateViews() {
         if (needFailedState()) {
             if (this.mMediaItemList == null) {
-                this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                this.mStateView.setState(StateView.ResultStatus.LOADING);
                 return;
             } else if (this.mMediaItemList.size() == 0) {
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
                 configFailedView(this.mFailedView);
                 return;
             } else if (this.mMediaItemList.size() > 0) {
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 configListFooterView(this.mListFooterView);
                 return;
             } else {
                 return;
             }
         }
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
         configListFooterView(this.mListFooterView);
     }
 

@@ -13,30 +13,30 @@ import android.widget.ListView;
 public class SimpleFloatViewController implements FloatViewController {
 
     /* renamed from: a */
-    private Bitmap f8088a;
+    private Bitmap bitmap;
 
     /* renamed from: b */
-    private ImageView f8089b;
+    private ImageView imageView;
 
     /* renamed from: c */
-    private int f8090c = 0xff000000;
+    private int stateValue7 = 0xff000000;
 
     /* renamed from: d */
-    private ListView f8091d;
+    private ListView listView;
 
     public SimpleFloatViewController(ListView listView) {
-        this.f8091d = listView;
+        this.listView = listView;
     }
 
     /* renamed from: d */
-    public void m1419d(int i) {
-        this.f8090c = i;
+    public void setStateValue7(int i) {
+        this.stateValue7 = i;
     }
 
     @Override // com.sds.android.ttpod.widget.p140a.FloatViewController
     /* renamed from: c */
-    public View mo1420c(int i) {
-        View childAt = this.f8091d.getChildAt((this.f8091d.getHeaderViewsCount() + i) - this.f8091d.getFirstVisiblePosition());
+    public View getViewValue(int i) {
+        View childAt = this.listView.getChildAt((this.listView.getHeaderViewsCount() + i) - this.listView.getFirstVisiblePosition());
         if (childAt == null) {
             return null;
         }
@@ -44,33 +44,33 @@ public class SimpleFloatViewController implements FloatViewController {
         childAt.setDrawingCacheEnabled(true);
         Bitmap drawingCache = childAt.getDrawingCache();
         if (drawingCache != null) {
-            this.f8088a = Bitmap.createBitmap(drawingCache);
+            this.bitmap = Bitmap.createBitmap(drawingCache);
         }
         childAt.setDrawingCacheEnabled(false);
-        if (this.f8089b == null) {
-            this.f8089b = new ImageView(this.f8091d.getContext());
+        if (this.imageView == null) {
+            this.imageView = new ImageView(this.listView.getContext());
         }
-        this.f8089b.setBackgroundColor(this.f8090c);
-        this.f8089b.setPadding(0, 0, 0, 0);
-        if (this.f8088a != null) {
-            this.f8089b.setImageBitmap(this.f8088a);
+        this.imageView.setBackgroundColor(this.stateValue7);
+        this.imageView.setPadding(0, 0, 0, 0);
+        if (this.bitmap != null) {
+            this.imageView.setImageBitmap(this.bitmap);
         }
-        this.f8089b.setLayoutParams(new ViewGroup.LayoutParams(childAt.getWidth(), childAt.getHeight()));
-        return this.f8089b;
+        this.imageView.setLayoutParams(new ViewGroup.LayoutParams(childAt.getWidth(), childAt.getHeight()));
+        return this.imageView;
     }
 
     @Override // com.sds.android.ttpod.widget.p140a.FloatViewController
     /* renamed from: a */
-    public void mo1421a(View view, Point point, Point point2) {
+    public void handleView(View view, Point point, Point point2) {
     }
 
     @Override // com.sds.android.ttpod.widget.p140a.FloatViewController
     /* renamed from: a */
-    public void mo1422a(View view) {
+    public void handleView2(View view) {
         ((ImageView) view).setImageDrawable(null);
-        if (this.f8088a != null) {
-            this.f8088a.recycle();
-            this.f8088a = null;
+        if (this.bitmap != null) {
+            this.bitmap.recycle();
+            this.bitmap = null;
         }
     }
 }

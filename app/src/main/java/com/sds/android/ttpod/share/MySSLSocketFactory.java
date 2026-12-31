@@ -19,12 +19,12 @@ import org.apache.http.conn.ssl.SSLSocketFactory;
 public class MySSLSocketFactory extends SSLSocketFactory {
 
     /* renamed from: a */
-    private SSLContext f7355a;
+    private SSLContext sslContext;
 
     public MySSLSocketFactory(KeyStore keyStore) throws NoSuchAlgorithmException, KeyManagementException, KeyStoreException, UnrecoverableKeyException {
         super(keyStore);
-        this.f7355a = SSLContext.getInstance("TLS");
-        this.f7355a.init(null, new TrustManager[]{new X509TrustManager() { // from class: com.sds.android.ttpod.share.b.1
+        this.sslContext = SSLContext.getInstance("TLS");
+        this.sslContext.init(null, new TrustManager[]{new X509TrustManager() { // from class: com.sds.android.ttpod.share.b.1
             @Override // javax.net.ssl.X509TrustManager
             public X509Certificate[] getAcceptedIssuers() {
                 return null;
@@ -42,11 +42,11 @@ public class MySSLSocketFactory extends SSLSocketFactory {
 
     @Override // org.apache.http.conn.ssl.SSLSocketFactory, org.apache.http.conn.scheme.LayeredSocketFactory
     public Socket createSocket(Socket socket, String str, int i, boolean z) throws IOException {
-        return this.f7355a.getSocketFactory().createSocket(socket, str, i, z);
+        return this.sslContext.getSocketFactory().createSocket(socket, str, i, z);
     }
 
     @Override // org.apache.http.conn.ssl.SSLSocketFactory, org.apache.http.conn.scheme.SocketFactory
     public Socket createSocket() throws IOException {
-        return this.f7355a.getSocketFactory().createSocket();
+        return this.sslContext.getSocketFactory().createSocket();
     }
 }

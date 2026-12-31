@@ -13,25 +13,25 @@ import java.util.HashMap;
 public class SPlaylistView extends SComponentView {
 
     /* renamed from: j */
-    private int f6474j;
+    private int stateValue8;
 
     /* renamed from: k */
-    private int f6475k;
+    private int stateValue9;
 
     public SPlaylistView(KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap, int i) {
         super(kXmlParser, hashMap, i);
-        this.f6474j = ValueParser.parseInt(kXmlParser.getAttributeValue(null, "AnimationInStyle"), 0);
-        this.f6475k = ValueParser.parseInt(kXmlParser.getAttributeValue(null, "AnimationOutStyle"), 0);
+        this.stateValue8 = ValueParser.parseInt(kXmlParser.getAttributeValue(null, "AnimationInStyle"), 0);
+        this.stateValue9 = ValueParser.parseInt(kXmlParser.getAttributeValue(null, "AnimationOutStyle"), 0);
     }
 
     /* renamed from: e */
     public int getTextColor() {
-        return this.f6475k;
+        return this.stateValue9;
     }
 
     /* renamed from: f */
     public int getHighlightColor() {
-        return this.f6474j;
+        return this.stateValue8;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

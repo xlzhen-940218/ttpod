@@ -22,7 +22,7 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
      */
     private static final int TRANSITION_NONE = 2;
     /* renamed from: b */
-    private static final Drawable f6546b = new ColorDrawable(0);
+    private static final Drawable CONST_DRAWABLE = new ColorDrawable(0);
 
     /* renamed from: a */
     private int mTransitionState;
@@ -52,10 +52,10 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
     private boolean mCrossFade;
 
     /* renamed from: k */
-    private Drawable f6556k;
+    private Drawable drawable;
 
     public TransitionDrawable() {
-        super(new Drawable[]{f6546b, f6546b});
+        super(new Drawable[]{CONST_DRAWABLE, CONST_DRAWABLE});
         this.mTransitionState = TRANSITION_NONE;
         this.mAlpha = 0;
         for (int numberOfLayers = getNumberOfLayers() - 1; numberOfLayers >= 0; numberOfLayers--) {
@@ -70,7 +70,7 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
     @Override // android.graphics.drawable.LayerDrawable
     public boolean setDrawableByLayerId(int i, Drawable drawable) {
         if (drawable == null) {
-            drawable = f6546b;
+            drawable = CONST_DRAWABLE;
         }
         boolean drawableByLayerId = super.setDrawableByLayerId(i, drawable);
         if (drawableByLayerId && drawable.getBounds().isEmpty()) {
@@ -98,9 +98,9 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
             startTransition(1000);
         }
         if (drawable == null) {
-            drawable = f6546b;
+            drawable = CONST_DRAWABLE;
         }
-        this.f6556k = drawable;
+        this.drawable = drawable;
     }
 
     /* renamed from: b */
@@ -113,12 +113,12 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
 
     /* renamed from: a */
     public void clearNextDrawable() {
-        this.f6556k = null;
+        this.drawable = null;
     }
 
     /* renamed from: c */
     private boolean hasNextDrawable() {
-        return this.f6556k != null;
+        return this.drawable != null;
     }
 
     /* renamed from: b */
@@ -165,13 +165,13 @@ public class TransitionDrawable extends LayerDrawable implements Drawable.Callba
             }
             drawable.draw(canvas);
             if (hasNextDrawable()) {
-                if (drawable != this.f6556k) {
-                    Drawable drawable4 = this.f6556k;
-                    this.f6556k = null;
+                if (drawable != this.drawable) {
+                    Drawable drawable4 = this.drawable;
+                    this.drawable = null;
                     setDrawable(drawable4);
                     return;
                 }
-                this.f6556k = null;
+                this.drawable = null;
                 return;
             }
             return;

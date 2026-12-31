@@ -14,15 +14,15 @@ import java.util.HashMap;
 public class ApSharingAdapter extends ApShareBaseAdapter implements DataTransferListener {
 
     /* renamed from: b */
-    private HashMap<Long, Velocity> f3172b;
+    private HashMap<Long, Velocity> velocityMap;
 
     /* renamed from: c */
-    private InterfaceC0957a f3173c;
+    private ActionCallback13 actionCallback13;
 
     /* compiled from: ApSharingAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.a.d$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0957a {
+    public interface ActionCallback13 {
         void onTransmitBegin(TransmittableMediaItem transmittableMediaItem);
 
         void onTransmitComplete(TransmittableMediaItem transmittableMediaItem);
@@ -30,75 +30,75 @@ public class ApSharingAdapter extends ApShareBaseAdapter implements DataTransfer
 
     public ApSharingAdapter(Context context) {
         super(context);
-        this.f3172b = new HashMap<>();
-        this.f3159a = new ArrayList<>();
+        this.velocityMap = new HashMap<>();
+        this.transmittableMediaItemList = new ArrayList<>();
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: a */
-    protected void mo7642a(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem) {
-        shareItemViewHolder.m7637a(transmittableMediaItem);
+    protected void handleShareItemViewHolder(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem) {
+        shareItemViewHolder.handleTransmittableMediaItem7(transmittableMediaItem);
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: b */
-    protected int mo7641b() {
+    protected int computeValue25() {
         return 2;
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: d */
-    public void mo7107d(TransmittableMediaItem transmittableMediaItem) {
-        if (transmittableMediaItem != null && transmittableMediaItem.m5772a() != null) {
-            transmittableMediaItem.m5767a(transmittableMediaItem.m5772a().getID() + SystemClock.currentThreadTimeMillis());
-            m7657c(transmittableMediaItem);
-            this.f3173c.onTransmitBegin(transmittableMediaItem);
+    public void handleTransmittableMediaItem(TransmittableMediaItem transmittableMediaItem) {
+        if (transmittableMediaItem != null && transmittableMediaItem.getMediaItem() != null) {
+            transmittableMediaItem.setText4(transmittableMediaItem.getMediaItem().getID() + SystemClock.currentThreadTimeMillis());
+            refreshListData10(transmittableMediaItem);
+            this.actionCallback13.onTransmitBegin(transmittableMediaItem);
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: a */
-    public void mo7108a(TransmittableMediaItem transmittableMediaItem, long j) {
-        ApShareUtils.m7114a(this.f3159a, transmittableMediaItem, j);
+    public void refreshListData6(TransmittableMediaItem transmittableMediaItem, long j) {
+        ApShareUtils.handleTransmittableMediaItemList(this.transmittableMediaItemList, transmittableMediaItem, j);
         notifyDataSetChanged();
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: e */
-    public void mo7106e(TransmittableMediaItem transmittableMediaItem) {
-        TransmittableMediaItem m7113a = ApShareUtils.m7113a(this.f3159a, transmittableMediaItem.m5772a().getID());
-        if (m7113a != null) {
-            m7113a.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_FINISHED);
-            m7113a.m5771a(100);
+    public void refreshListData5(TransmittableMediaItem transmittableMediaItem) {
+        TransmittableMediaItem getTransmittableMediaItem = ApShareUtils.getTransmittableMediaItem(this.transmittableMediaItemList, transmittableMediaItem.getMediaItem().getID());
+        if (getTransmittableMediaItem != null) {
+            getTransmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_FINISHED);
+            getTransmittableMediaItem.setStateValue(100);
             notifyDataSetChanged();
-            this.f3173c.onTransmitComplete(m7113a);
+            this.actionCallback13.onTransmitComplete(getTransmittableMediaItem);
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: f */
-    public void mo7105f(TransmittableMediaItem transmittableMediaItem) {
-        TransmittableMediaItem m7113a = ApShareUtils.m7113a(this.f3159a, transmittableMediaItem.m5772a().getID());
+    public void refreshListData4(TransmittableMediaItem transmittableMediaItem) {
+        TransmittableMediaItem getTransmittableMediaItem = ApShareUtils.getTransmittableMediaItem(this.transmittableMediaItemList, transmittableMediaItem.getMediaItem().getID());
         LogUtils.info("ApSharingAdapter", "[apshare]-transfer failed");
-        if (m7113a != null) {
-            m7113a.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_FAILED);
+        if (getTransmittableMediaItem != null) {
+            getTransmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_FAILED);
             notifyDataSetChanged();
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: g */
-    public void mo7104g(TransmittableMediaItem transmittableMediaItem) {
-        TransmittableMediaItem m7113a = ApShareUtils.m7113a(this.f3159a, transmittableMediaItem.m5772a().getID());
+    public void refreshListData3(TransmittableMediaItem transmittableMediaItem) {
+        TransmittableMediaItem getTransmittableMediaItem = ApShareUtils.getTransmittableMediaItem(this.transmittableMediaItemList, transmittableMediaItem.getMediaItem().getID());
         LogUtils.info("ApSharingAdapter", "[apshare]-transfer cancelled");
-        if (m7113a != null) {
-            m7113a.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_CANCELLED);
+        if (getTransmittableMediaItem != null) {
+            getTransmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_CANCELLED);
             notifyDataSetChanged();
         }
     }
 
     /* renamed from: a */
-    public void m7643a(InterfaceC0957a interfaceC0957a) {
-        this.f3173c = interfaceC0957a;
+    public void setActionCallback13(ActionCallback13 interfaceC0957a) {
+        this.actionCallback13 = interfaceC0957a;
     }
 }

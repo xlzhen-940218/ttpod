@@ -11,13 +11,13 @@ import android.graphics.drawable.BitmapDrawable;
 public class MovableBitmapDrawable extends BitmapDrawable {
 
     /* renamed from: a */
-    private int f6529a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f6530b;
+    private int stateValue2;
 
     /* renamed from: c */
-    private final Rect f6531c;
+    private final Rect rect2;
 
     /* renamed from: d */
     private int height;
@@ -26,7 +26,7 @@ public class MovableBitmapDrawable extends BitmapDrawable {
     private int width;
 
     /* renamed from: f */
-    private boolean f6534f;
+    private boolean isEnabled2;
 
     public MovableBitmapDrawable(Resources resources, Bitmap bitmap) {
         this(resources, bitmap, false);
@@ -34,13 +34,13 @@ public class MovableBitmapDrawable extends BitmapDrawable {
 
     public MovableBitmapDrawable(Resources resources, Bitmap bitmap, boolean z) {
         super(resources, bitmap);
-        this.f6529a = 0;
-        this.f6530b = 0;
-        this.f6531c = new Rect();
-        this.f6534f = false;
+        this.stateValue = 0;
+        this.stateValue2 = 0;
+        this.rect2 = new Rect();
+        this.isEnabled2 = false;
         this.height = super.getIntrinsicHeight();
         this.width = super.getIntrinsicWidth();
-        this.f6534f = z;
+        this.isEnabled2 = z;
     }
 
     @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
@@ -69,25 +69,25 @@ public class MovableBitmapDrawable extends BitmapDrawable {
     public void draw(Canvas canvas) {
         Bitmap bitmap = getBitmap();
         if (bitmap != null) {
-            this.f6531c.set(0, 0, this.width, this.height);
+            this.rect2.set(0, 0, this.width, this.height);
             Rect bounds = getBounds();
-            if (this.f6534f) {
-                int width = bounds.width() - this.f6531c.width();
-                this.f6531c.offset(width > 0 ? width / 2 : 0, this.f6530b);
+            if (this.isEnabled2) {
+                int width = bounds.width() - this.rect2.width();
+                this.rect2.offset(width > 0 ? width / 2 : 0, this.stateValue2);
             } else {
-                this.f6531c.offset(this.f6529a, 0);
+                this.rect2.offset(this.stateValue, 0);
             }
-            canvas.drawBitmap(bitmap, (Rect) null, this.f6531c, getPaint());
+            canvas.drawBitmap(bitmap, (Rect) null, this.rect2, getPaint());
         }
     }
 
     /* renamed from: a */
     public void setOffsetX(int i) {
-        this.f6529a = i;
+        this.stateValue = i;
     }
 
     /* renamed from: a */
     public int getOffsetX() {
-        return this.f6529a;
+        return this.stateValue;
     }
 }

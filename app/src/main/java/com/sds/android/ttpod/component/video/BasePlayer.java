@@ -15,23 +15,23 @@ import java.io.File;
 public abstract class BasePlayer implements VideoPlayerInterface {
 
     /* renamed from: a */
-    private static String f4888a;
+    private static String text;
 
     /* renamed from: b */
-    protected abstract String mo5788b();
+    protected abstract String buildText3();
 
     public BasePlayer() {
     }
 
     public BasePlayer(String str) {
-        f4888a = str;
+        text = str;
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: a */
-    public void mo5783a() {
-        if (!StringUtils.isEmpty(f4888a)) {
-            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, DownloadUtils.createDownloadTaskInfo(f4888a, TTPodConfig.getAppPath() + File.separator + FileUtils.getFilename(f4888a), 0L, mo5788b(), DownloadTaskInfo.TYPE_APP, true, "stormvideo")));
+    public void executeAddDownloadTask2() {
+        if (!StringUtils.isEmpty(text)) {
+            CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_DOWNLOAD_TASK, DownloadUtils.createDownloadTaskInfo(text, TTPodConfig.getAppPath() + File.separator + FileUtils.getFilename(text), 0L, buildText3(), DownloadTaskInfo.TYPE_APP, true, "stormvideo")));
         }
     }
 }

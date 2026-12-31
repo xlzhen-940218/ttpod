@@ -93,7 +93,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
     private String mModule;
     private SlidingTabFragmentPagerAdapter mPagerAdapter;
     private View mRootView;
-    private ActionBarController.C1070a mSearchAction;
+    private ActionBarController.ViewHolder mSearchAction;
     private SearchHistory mSearchHistory;
     private View mSearchInputLayout;
     private SlidingTabHost mSlidingTabHost;
@@ -116,7 +116,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
                 SearchResultFragment.this.mInputEditText.setText("");
                 SearchResultFragment.this.mClearImageView.setVisibility(View.GONE);
             } else if (id == R.id.menu_view) {
-                new DownloadMenuHandler(SearchResultFragment.this.getActivity()).m6927a((MediaItem) view.getTag(), null);
+                new DownloadMenuHandler(SearchResultFragment.this.getActivity()).savePreferenceValue((MediaItem) view.getTag(), null);
             } else if (id == R.id.button_search_clear_history) {
                 SearchResultFragment.this.mSearchHistory.clearHistory();
                 SearchResultFragment.this.showHistory();
@@ -133,7 +133,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             if (StringUtils.isEmpty(charSequence.toString())) {
                 SearchResultFragment.this.mClearImageView.setVisibility(View.GONE);
                 if (SearchResultFragment.this.mAssociateView != null) {
-                    SearchResultFragment.this.mAssociateView.m1431c();
+                    SearchResultFragment.this.mAssociateView.performAction();
                     return;
                 }
                 return;
@@ -141,7 +141,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             SearchResultFragment.this.mClearImageView.setVisibility(View.VISIBLE);
             SearchResultFragment.this.searchAssociate(charSequence.toString());
             if (SearchResultFragment.this.mAssociateView != null) {
-                SearchResultFragment.this.mAssociateView.m1433b();
+                SearchResultFragment.this.mAssociateView.performAction2();
             }
         }
 
@@ -160,17 +160,17 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             return false;
         }
     };
-    private HotwordView.InterfaceC2194a mOnHotwordClickListener = new HotwordView.InterfaceC2194a() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.10
+    private HotwordView.ActionCallback2 mOnHotwordClickListener = new HotwordView.ActionCallback2() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.10
         @Override // com.sds.android.ttpod.widget.HotwordView.InterfaceC2194a
         /* renamed from: a */
-        public void mo1726a(String str) {
+        public void updateContent43(String str) {
             SearchResultFragment.this.searchHotword(str);
         }
     };
 
     /* renamed from: com.sds.android.ttpod.fragment.main.SearchResultFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1501a {
+    public interface ActionCallback38 {
         void onFragmentSelected(String str, String str2);
     }
 
@@ -181,7 +181,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         updateSongListOriginPrefix("search-button");
         this.mUserInput = null;
         requestSongList(this.mInputEditText.getText().toString());
-        this.mAssociateView.m1431c();
+        this.mAssociateView.performAction();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -213,23 +213,23 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
     public void onBackPressed() {
         super.onBackPressed();
         if (this.mAssociateView != null) {
-            this.mAssociateView.m1431c();
+            this.mAssociateView.performAction();
         }
         hideSoftInputFromWindow();
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment, androidx.fragment.app.Fragment
     public void onStop() {
-        PopupsUtils.m6723a(this.mAssociateView);
+        PopupsUtils.dismissPopup2(this.mAssociateView);
         super.onStop();
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDestroyView() {
         if (this.mPagerAdapter != null) {
-            this.mPagerAdapter.m7428a();
+            this.mPagerAdapter.performAction();
         }
-        this.mAssociateView.m1437a((AutoCompleteView.InterfaceC2253a) null);
+        this.mAssociateView.setActionCallback3((AutoCompleteView.ActionCallback3) null);
         super.onDestroyView();
     }
 
@@ -245,16 +245,16 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         ActionBarController actionBarController = getActionBarController();
-        this.mSearchAction = actionBarController.m7199a((Drawable) null);
-        this.mSearchAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.5
+        this.mSearchAction = actionBarController.getViewHolder4((Drawable) null);
+        this.mSearchAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.5
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 SearchResultFragment.this.searchKeyword();
                 //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_SEARCH_BUTTON.getValue(), SPage.PAGE_SEARCH_HOME.getValue(), 0).append("keyword", SearchResultFragment.this.mWord).post();
             }
         });
-        this.mSearchInputLayout = actionBarController.m7201a();
+        this.mSearchInputLayout = actionBarController.getViewValue();
         this.mRootView = layoutInflater.inflate(R.layout.fragment_search_result, viewGroup, false);
         this.mClearHistoryButton = (Button) layoutInflater.inflate(R.layout.search_result_clear_history, (ViewGroup) null);
         this.mInputEditText = (EditText) this.mSearchInputLayout.findViewById(R.id.edittext_search_input);
@@ -284,19 +284,19 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         this.mViewPager.setOffscreenPageLimit(this.mPagerAdapter.getCount());
         setCurrentPosition(0);
         this.mAssociateView = new AutoCompleteView(layoutInflater.getContext());
-        this.mAssociateView.m1439a(getResources().getDrawable(R.color.listview_divider_line));
-        this.mAssociateView.m1441a(DisplayUtils.dp2px(1));
-        this.mAssociateView.m1440a(0, 0);
-        this.mAssociateView.m1432b(TEXT_PADDING_SIZE);
-        this.mAssociateView.m1437a(new AutoCompleteView.InterfaceC2253a() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.6
+        this.mAssociateView.handleDrawable(getResources().getDrawable(R.color.listview_divider_line));
+        this.mAssociateView.setHeight(DisplayUtils.dp2px(1));
+        this.mAssociateView.updateContent(0, 0);
+        this.mAssociateView.setStateValue3(TEXT_PADDING_SIZE);
+        this.mAssociateView.setActionCallback3(new AutoCompleteView.ActionCallback3() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.6
             @Override // com.sds.android.ttpod.widget.AutoCompleteView.InterfaceC2253a
             /* renamed from: a */
-            public void mo1426a(String str) {
+            public void updateContent40(String str) {
                 SearchResultFragment.this.updateOrigin("search-associativeWord");
                 SearchResultFragment.this.updateAlbumOriginPrefix("search-associativeWord");
                 SearchResultFragment.this.updateSongListOriginPrefix("search-associativeWord");
                 SearchResultFragment.this.requestSongList(str);
-                SearchResultFragment.this.mAssociateView.m1431c();
+                SearchResultFragment.this.mAssociateView.performAction();
                 //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_RELATED_WORD.getValue(), SPage.PAGE_SEARCH_HOME.getValue(), 0).append("keyword", SearchResultFragment.this.mWord).post();
             }
         });
@@ -318,10 +318,10 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         this.mInputEditText.addTextChangedListener(this.mTextWatcher);
         this.mInputEditText.setOnEditorActionListener(this.mOnEditorActionListener);
         this.mHistoryListAdapter = new SearchHistoryAdapter(this.mSearchHistory);
-        this.mHistoryListAdapter.m7390a(new SearchHistoryAdapter.InterfaceC1006a() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.7
+        this.mHistoryListAdapter.setActionCallback(new SearchHistoryAdapter.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.7
             @Override // com.sds.android.ttpod.adapter.p076g.SearchHistoryAdapter.InterfaceC1006a
             /* renamed from: a */
-            public void mo5679a(String str) {
+            public void updateContent44(String str) {
                 SearchResultFragment.this.mSearchHistory.removeRecord( str);
                 SearchResultFragment.this.showHistory();
             }
@@ -348,10 +348,10 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         this.mSlidingTabHost.setBackgroundResource(R.color.dialog_background);
         this.mSlidingTabHost.setTextColorResource(R.color.xml_local_media_search_tab_text);
         this.mSlidingTabHost.setIndicatorColorResource(R.color.listview_item_title_selected);
-        getSongFragment().setOnNextPageListener(new OnlineMediaListFragment.InterfaceC1668c() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.9
+        getSongFragment().setOnNextPageListener(new OnlineMediaListFragment.ActionCallback41() { // from class: com.sds.android.ttpod.fragment.main.SearchResultFragment.9
             @Override // com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.InterfaceC1668c
             /* renamed from: a */
-            public void mo5452a(int i) {
+            public void updateContent64(int i) {
                 SearchResultFragment.this.getSongFragment().requestSongList(SearchResultFragment.this.mWord, i);
             }
         });
@@ -388,7 +388,7 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             flushHistoryHintView();
             this.mHistoryListAdapter.notifyDataSetChanged();
         }
-        this.mHotwordView.m1732a();
+        this.mHotwordView.performAction();
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment
@@ -531,14 +531,14 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
             objArr[1] = Integer.valueOf(list != null ? list.size() : 0);
             LogUtils.debug(TAG, "showAssociate isEmpty=%b %d", objArr);
             if (z) {
-                this.mAssociateView.m1434a(list, false);
+                this.mAssociateView.handleStringList(list, false);
                 if (!this.mAssociateView.isShowing()) {
-                    this.mAssociateView.m1438a(this.mSearchInputLayout);
+                    this.mAssociateView.handleView(this.mSearchInputLayout);
                     return;
                 }
                 return;
             }
-            this.mAssociateView.m1431c();
+            this.mAssociateView.performAction();
         }
     }
 
@@ -632,18 +632,18 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
     public void onPageSelected(int i) {
         this.mCurrentItem = i;
         setCurrentPosition(i);
-        ((InterfaceC1501a) currentFragment()).onFragmentSelected(this.mWord, this.mUserInput);
+        ((ActionCallback38) currentFragment()).onFragmentSelected(this.mWord, this.mUserInput);
     }
 
     @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
     public void onPageScrollStateChanged(int i) {
     }
 
-    protected List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {
+    protected List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a((long) ID_FRAGMENT_SONG, (int) R.string.tab_song, 0, getSongFragment()));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a((long) ID_FRAGMENT_ALBUM, (int) R.string.tab_album, 0, getAlbumFragment()));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a((long) ID_FRAGMENT_SONG_LIST, (int) R.string.tab_song_list, 0, getSongListSearchFragment()));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder((long) ID_FRAGMENT_SONG, (int) R.string.tab_song, 0, getSongFragment()));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder((long) ID_FRAGMENT_ALBUM, (int) R.string.tab_album, 0, getAlbumFragment()));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder((long) ID_FRAGMENT_SONG_LIST, (int) R.string.tab_song_list, 0, getSongListSearchFragment()));
         return arrayList;
     }
 
@@ -690,8 +690,8 @@ public class SearchResultFragment extends SlidingClosableFragment implements Vie
         //SearchStatistic.m4937c(str);
         //ListStatistic.m5205a(str);
         Fragment currentFragment = currentFragment();
-        if (currentFragment instanceof SearchFragment.InterfaceC1490a) {
-            ((SearchFragment.InterfaceC1490a) currentFragment).search(str, this.mUserInput);
+        if (currentFragment instanceof SearchFragment.ActionCallback37) {
+            ((SearchFragment.ActionCallback37) currentFragment).search(str, this.mUserInput);
         }
     }
 

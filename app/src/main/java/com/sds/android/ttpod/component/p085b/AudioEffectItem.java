@@ -7,35 +7,35 @@ import android.text.TextUtils;
 public class AudioEffectItem {
 
     /* renamed from: a */
-    private int f3821a;
+    private int stateValue;
 
     /* renamed from: b */
-    private String f3822b;
+    private String text;
 
     /* renamed from: c */
-    private String f3823c;
+    private String text2;
 
     public AudioEffectItem(int i, String str, String str2) {
-        this.f3821a = i;
-        this.f3822b = str;
-        this.f3823c = str2;
+        this.stateValue = i;
+        this.text = str;
+        this.text2 = str2;
         if (TextUtils.isEmpty(str2) && !TextUtils.isEmpty(str)) {
-            this.f3823c = str;
+            this.text2 = str;
         }
     }
 
     /* renamed from: a */
-    public int m6999a() {
-        return this.f3821a;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: b */
-    public String m6998b() {
-        return this.f3822b;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: c */
-    public String m6997c() {
-        return this.f3823c;
+    public String getText2() {
+        return this.text2;
     }
 }

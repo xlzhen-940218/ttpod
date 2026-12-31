@@ -11,16 +11,16 @@ import android.view.View;
 public class IconPageIndicator extends View {
 
     /* renamed from: a */
-    private Drawable f7713a;
+    private Drawable drawable;
 
     /* renamed from: b */
-    private Drawable f7714b;
+    private Drawable drawable2;
 
     /* renamed from: c */
-    private int f7715c;
+    private int stateValue;
 
     /* renamed from: d */
-    private int f7716d;
+    private int stateValue2;
 
     public IconPageIndicator(Context context) {
         super(context);
@@ -35,34 +35,34 @@ public class IconPageIndicator extends View {
     }
 
     /* renamed from: a */
-    public void m1724a(int i, int i2) {
+    public void updateContent2(int i, int i2) {
         Resources resources = getContext().getResources();
-        m1723a(resources.getDrawable(i), resources.getDrawable(i2));
+        handleDrawable(resources.getDrawable(i), resources.getDrawable(i2));
     }
 
     /* renamed from: a */
-    public void m1723a(Drawable drawable, Drawable drawable2) {
-        this.f7713a = drawable;
-        this.f7714b = drawable2;
+    public void handleDrawable(Drawable drawable, Drawable drawable2) {
+        this.drawable = drawable;
+        this.drawable2 = drawable2;
         invalidate();
     }
 
     /* renamed from: a */
-    public void m1725a(int i) {
-        this.f7716d = i;
-        if (this.f7716d >= this.f7715c) {
-            this.f7716d = this.f7715c - 1;
+    public void updateContent3(int i) {
+        this.stateValue2 = i;
+        if (this.stateValue2 >= this.stateValue) {
+            this.stateValue2 = this.stateValue - 1;
         }
         invalidate();
     }
 
     /* renamed from: b */
-    public void m1722b(int i) {
+    public void updateContent(int i) {
         if (i < 0) {
             i = 0;
         }
-        if (this.f7715c != i) {
-            this.f7715c = i;
+        if (this.stateValue != i) {
+            this.stateValue = i;
             requestLayout();
             invalidate();
         }
@@ -71,15 +71,15 @@ public class IconPageIndicator extends View {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (this.f7715c != 0 && this.f7714b != null && this.f7713a != null) {
+        if (this.stateValue != 0 && this.drawable2 != null && this.drawable != null) {
             int paddingLeft = getPaddingLeft();
             int paddingTop = getPaddingTop();
-            int intrinsicWidth = this.f7714b.getIntrinsicWidth();
+            int intrinsicWidth = this.drawable2.getIntrinsicWidth();
             int i = intrinsicWidth >> 2;
-            int width = ((getWidth() - (((getPaddingRight() + paddingLeft) + (this.f7715c * intrinsicWidth)) + ((this.f7715c - 1) * i))) >> 1) + paddingLeft;
+            int width = ((getWidth() - (((getPaddingRight() + paddingLeft) + (this.stateValue * intrinsicWidth)) + ((this.stateValue - 1) * i))) >> 1) + paddingLeft;
             int i2 = 0;
-            while (i2 < this.f7715c) {
-                Drawable drawable = i2 == this.f7716d ? this.f7714b : this.f7713a;
+            while (i2 < this.stateValue) {
+                Drawable drawable = i2 == this.stateValue2 ? this.drawable2 : this.drawable;
                 drawable.setBounds(width, paddingTop, width + intrinsicWidth, paddingTop + intrinsicWidth);
                 drawable.draw(canvas);
                 width += intrinsicWidth + i;
@@ -90,16 +90,16 @@ public class IconPageIndicator extends View {
 
     @Override // android.view.View
     protected void onMeasure(int i, int i2) {
-        setMeasuredDimension(m1721c(i), m1720d(i2));
+        setMeasuredDimension(computeValue2(i), computeValue(i2));
     }
 
     /* renamed from: c */
-    private int m1721c(int i) {
+    private int computeValue2(int i) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
         if (mode != 1073741824) {
-            int intrinsicWidth = this.f7714b != null ? this.f7714b.getIntrinsicWidth() : 0;
-            int paddingLeft = ((intrinsicWidth >> 2) * (this.f7715c - 1)) + getPaddingLeft() + getPaddingRight() + (this.f7715c * intrinsicWidth);
+            int intrinsicWidth = this.drawable2 != null ? this.drawable2.getIntrinsicWidth() : 0;
+            int paddingLeft = ((intrinsicWidth >> 2) * (this.stateValue - 1)) + getPaddingLeft() + getPaddingRight() + (this.stateValue * intrinsicWidth);
             if (mode == Integer.MIN_VALUE) {
                 return Math.min(paddingLeft, size);
             }
@@ -109,11 +109,11 @@ public class IconPageIndicator extends View {
     }
 
     /* renamed from: d */
-    private int m1720d(int i) {
+    private int computeValue(int i) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
         if (mode != 1073741824) {
-            int intrinsicHeight = (this.f7714b != null ? this.f7714b.getIntrinsicHeight() : 0) + getPaddingBottom() + getPaddingTop();
+            int intrinsicHeight = (this.drawable2 != null ? this.drawable2.getIntrinsicHeight() : 0) + getPaddingBottom() + getPaddingTop();
             if (mode == Integer.MIN_VALUE) {
                 return Math.min(intrinsicHeight, size);
             }

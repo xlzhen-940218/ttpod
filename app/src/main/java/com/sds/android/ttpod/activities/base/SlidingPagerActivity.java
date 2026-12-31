@@ -19,7 +19,7 @@ public abstract class SlidingPagerActivity extends SlidingClosableActivity imple
 
     protected abstract void onBuildActionBar(ActionBarController actionBarController);
 
-    protected abstract void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list);
+    protected abstract void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.ItemHolder> list);
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.activities.base.SlidingClosableActivity, com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
@@ -55,7 +55,7 @@ public abstract class SlidingPagerActivity extends SlidingClosableActivity imple
         return i == this.mPagerAdapter.getCount() + (-1);
     }
 
-    private List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {
+    private List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders() {
         ArrayList arrayList = new ArrayList();
         onBuildFragmentBinderList(arrayList);
         return arrayList;
@@ -77,7 +77,7 @@ public abstract class SlidingPagerActivity extends SlidingClosableActivity imple
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
         if (this.mPagerAdapter != null) {
-            this.mPagerAdapter.m7428a();
+            this.mPagerAdapter.performAction();
         }
         super.onDestroy();
     }

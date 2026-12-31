@@ -13,25 +13,25 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 public class ShakeMonitor implements ShakeManager.OnShakeListener {
 
     /* renamed from: a */
-    private ShakeManager f5924a;
+    private ShakeManager shakeManager;
 
     /* renamed from: a */
     public void start() {
-        this.f5924a = new ShakeManager(BaseApplication.getApplication(), false, -2);
-        this.f5924a.setOnShakeListener(this);
+        this.shakeManager = new ShakeManager(BaseApplication.getApplication(), false, -2);
+        this.shakeManager.setOnShakeListener(this);
         int value = 600 - Preferences.getShakePlaySensitivity().value();
-        this.f5924a.setSensitivityRange(-value, value);
+        this.shakeManager.setSensitivityRange(-value, value);
     }
 
     /* renamed from: b */
     public void stop() {
-        this.f5924a.unregister();
+        this.shakeManager.unregister();
     }
 
     /* renamed from: a */
     public void setSensitivity(ShakeSensitivityType shakeSensitivityType) {
         int value = 600 - shakeSensitivityType.value();
-        this.f5924a.setSensitivityRange(-value, value);
+        this.shakeManager.setSensitivityRange(-value, value);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.core.p113b.p114a.ShakeManager.OnShakeListener

@@ -15,10 +15,10 @@ import java.util.List;
 public class DownloadUtils {
 
     /* renamed from: a */
-    static final /* synthetic */ boolean f5630a;
+    static final /* synthetic */ boolean CONST_ENABLED;
 
     static {
-        f5630a = !DownloadUtils.class.desiredAssertionStatus();
+        CONST_ENABLED = !DownloadUtils.class.desiredAssertionStatus();
     }
 
     /* renamed from: a */
@@ -71,7 +71,7 @@ public class DownloadUtils {
 
     /* renamed from: a */
     public static String getDownloadTaskKey(DownloadTaskInfo downloadTaskInfo) {
-        if (f5630a || downloadTaskInfo == null) {
+        if (CONST_ENABLED || downloadTaskInfo == null) {
             String groupId = downloadTaskInfo.getGroupId();
             if (StringUtils.isEmpty(groupId)) {
                 return groupId;

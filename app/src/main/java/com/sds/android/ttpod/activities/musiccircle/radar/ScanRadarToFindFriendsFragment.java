@@ -22,38 +22,38 @@ public class ScanRadarToFindFriendsFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        getActionBarController().m7189b(R.string.alike_title);
+        getActionBarController().updateContent18(R.string.alike_title);
         View inflate = layoutInflater.inflate(R.layout.musiccircle_radar_layout, viewGroup, false);
         initRadarAnimation(inflate);
-        MusicCircleStatistic.m7967h();
+        MusicCircleStatistic.performAction14();
         return inflate;
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onBackPressed() {
         super.onBackPressed();
-        MusicCircleStatistic.m7966i();
+        MusicCircleStatistic.performAction13();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onDestroy() {
         super.onDestroy();
-        this.mRadarAnimationManager.m7902a();
+        this.mRadarAnimationManager.performAction19();
     }
 
     private void initRadarAnimation(View view) {
         this.mRadarAnimationManager = new RadarAnimationManager(getActivity(), view);
-        this.mRadarAnimationManager.m7877d();
-        this.mRadarAnimationManager.m7891a(new RadarAnimationManager.InterfaceC0838a() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.ScanRadarToFindFriendsFragment.1
+        this.mRadarAnimationManager.bindViews2();
+        this.mRadarAnimationManager.setActionCallback3(new RadarAnimationManager.ActionCallback3() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.ScanRadarToFindFriendsFragment.1
         });
-        this.mRadarAnimationManager.m7886a(new WrapUserPostListFragment.InterfaceC1704a() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.ScanRadarToFindFriendsFragment.2
+        this.mRadarAnimationManager.setActionCallback43(new WrapUserPostListFragment.ActionCallback43() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.ScanRadarToFindFriendsFragment.2
             @Override // com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.InterfaceC1704a
             /* renamed from: a */
-            public void mo5428a(TTPodUser tTPodUser) {
+            public void openTargetFragment2(TTPodUser tTPodUser) {
                 ScanRadarToFindFriendsFragment.this.launchFragment(WrapUserPostListFragment.createUserPostListFragmentByUser(tTPodUser, "alike"));
             }
         });
-        this.mRadarAnimationManager.m7884b();
+        this.mRadarAnimationManager.performAction18();
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -71,9 +71,9 @@ public class ScanRadarToFindFriendsFragment extends SlidingClosableFragment {
     public void onUpdateAlikeUserList(AlikeUserListResult alikeUserListResult, String str) {
         if ("alike".equals(str)) {
             if (alikeUserListResult.getDataList().isEmpty()) {
-                this.mRadarAnimationManager.m7875e();
+                this.mRadarAnimationManager.performAction16();
             } else {
-                this.mRadarAnimationManager.m7892a(alikeUserListResult);
+                this.mRadarAnimationManager.handleAlikeUserListResult(alikeUserListResult);
             }
         }
     }

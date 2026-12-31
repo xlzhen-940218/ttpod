@@ -18,136 +18,136 @@ import com.sds.android.ttpod.framework.p106a.BitmapUtils;
 public class RotatePic extends View {
 
     /* renamed from: e */
-    static final /* synthetic */ boolean f8216e;
+    static final /* synthetic */ boolean CONST_ENABLED;
 
     /* renamed from: i */
-    private static final double[] f8217i;
+    private static final double[] CONST_DOUBLE_ARRAY;
 
     /* renamed from: j */
-    private static final float[] f8218j;
+    private static final float[] CONST_FLOAT_ARRAY;
 
     /* renamed from: a */
-    protected int f8219a;
+    protected int stateValue;
 
     /* renamed from: b */
-    protected int f8220b;
+    protected int sizePx;
 
     /* renamed from: c */
-    protected int f8221c;
+    protected int sizePx2;
 
     /* renamed from: d */
-    protected int f8222d;
+    protected int resId;
 
     /* renamed from: f */
-    private Bitmap f8223f;
+    private Bitmap bitmap;
 
     /* renamed from: g */
-    private Bitmap f8224g;
+    private Bitmap bitmap2;
 
     /* renamed from: h */
-    private Paint f8225h;
+    private Paint paint;
 
     /* renamed from: k */
-    private Point[] f8226k;
+    private Point[] pointArray;
 
     /* renamed from: l */
-    private int f8227l;
+    private int stateValue2;
 
     /* renamed from: m */
-    private Point f8228m;
+    private Point point;
 
     /* renamed from: n */
-    private float f8229n;
+    private float ratio;
 
     /* renamed from: o */
-    private int f8230o;
+    private int stateValue3;
 
     static {
-        f8216e = !RotatePic.class.desiredAssertionStatus();
-        f8217i = new double[]{225.0d, 198.0d, 171.0d, 144.0d, 117.0d, 90.0d, 63.0d, 36.0d, 9.0d, 342.0d, 315.0d, 288.0d, 261.0d, 234.0d, 207.0d};
-        f8218j = new float[]{225.0f, 252.0f, 279.0f, 306.0f, 333.0f, 360.0f, 27.0f, 54.0f, 81.0f, 108.0f, 135.0f};
+        CONST_ENABLED = !RotatePic.class.desiredAssertionStatus();
+        CONST_DOUBLE_ARRAY = new double[]{225.0d, 198.0d, 171.0d, 144.0d, 117.0d, 90.0d, 63.0d, 36.0d, 9.0d, 342.0d, 315.0d, 288.0d, 261.0d, 234.0d, 207.0d};
+        CONST_FLOAT_ARRAY = new float[]{225.0f, 252.0f, 279.0f, 306.0f, 333.0f, 360.0f, 27.0f, 54.0f, 81.0f, 108.0f, 135.0f};
     }
 
     /* renamed from: a */
-    protected void mo1372a() {
+    protected void performAction() {
     }
 
     public void setBackground(Bitmap bitmap) {
-        this.f8223f = bitmap;
-        if (this.f8223f != null) {
-            m1374a(Math.min(this.f8223f.getWidth() / 2, this.f8223f.getHeight() / 2) - (this.f8230o * this.f8229n));
+        this.bitmap = bitmap;
+        if (this.bitmap != null) {
+            handleRatio(Math.min(this.bitmap.getWidth() / 2, this.bitmap.getHeight() / 2) - (this.stateValue3 * this.ratio));
         }
         invalidate();
     }
 
     public void setCalibration(int i) {
-        if (!f8216e && f8218j.length != 11) {
+        if (!CONST_ENABLED && CONST_FLOAT_ARRAY.length != 11) {
             throw new AssertionError();
         }
         if (i >= 0 && i < 11) {
-            this.f8227l = i;
+            this.stateValue2 = i;
             postInvalidate();
         }
     }
 
     public RotatePic(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
-        this.f8223f = null;
-        this.f8224g = null;
-        this.f8225h = null;
-        this.f8226k = new Point[14];
-        this.f8227l = 5;
-        this.f8228m = new Point();
-        this.f8229n = getResources().getDisplayMetrics().density;
-        this.f8219a = 20;
-        this.f8220b = DisplayUtils.dp2px(14);
-        this.f8221c = DisplayUtils.dp2px(6);
-        this.f8222d = R.drawable.effect_circle_green;
-        mo1372a();
+        this.bitmap = null;
+        this.bitmap2 = null;
+        this.paint = null;
+        this.pointArray = new Point[14];
+        this.stateValue2 = 5;
+        this.point = new Point();
+        this.ratio = getResources().getDisplayMetrics().density;
+        this.stateValue = 20;
+        this.sizePx = DisplayUtils.dp2px(14);
+        this.sizePx2 = DisplayUtils.dp2px(6);
+        this.resId = R.drawable.effect_circle_green;
+        performAction();
         BitmapUtils c1780b = new BitmapUtils();
         c1780b.setNewSDK(false);
         Resources resources = getResources();
-        setBackground(c1780b.decodeResource(resources, this.f8222d));
-        this.f8224g = c1780b.decodeResource(resources, this.f8222d);
-        this.f8225h = new Paint();
-        this.f8225h.setAntiAlias(true);
-        this.f8225h.setStyle(Paint.Style.STROKE);
-        this.f8225h.setStrokeWidth(this.f8220b);
-        this.f8225h.setColor(Color.parseColor("#232526"));
+        setBackground(c1780b.decodeResource(resources, this.resId));
+        this.bitmap2 = c1780b.decodeResource(resources, this.resId);
+        this.paint = new Paint();
+        this.paint.setAntiAlias(true);
+        this.paint.setStyle(Paint.Style.STROKE);
+        this.paint.setStrokeWidth(this.sizePx);
+        this.paint.setColor(Color.parseColor("#232526"));
     }
 
     /* renamed from: a */
-    private void m1374a(float f) {
+    private void handleRatio(float f) {
         for (int i = 0; i < 14; i++) {
-            double cos = Math.cos(Math.toRadians(f8217i[i])) * f;
-            double sin = Math.sin(Math.toRadians(f8217i[i])) * f;
-            this.f8226k[i] = null;
-            this.f8226k[i] = new Point(((int) cos) + this.f8228m.x, this.f8228m.y - ((int) sin));
+            double cos = Math.cos(Math.toRadians(CONST_DOUBLE_ARRAY[i])) * f;
+            double sin = Math.sin(Math.toRadians(CONST_DOUBLE_ARRAY[i])) * f;
+            this.pointArray[i] = null;
+            this.pointArray[i] = new Point(((int) cos) + this.point.x, this.point.y - ((int) sin));
         }
     }
 
     @Override // android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        this.f8228m.x = ((i3 - i) + 1) / 2;
-        this.f8228m.y = ((i4 - i2) + 1) / 2;
-        if (this.f8223f != null) {
-            m1374a(Math.min(this.f8223f.getWidth() / 2, this.f8223f.getHeight() / 2) - (this.f8230o * this.f8229n));
+        this.point.x = ((i3 - i) + 1) / 2;
+        this.point.y = ((i4 - i2) + 1) / 2;
+        if (this.bitmap != null) {
+            handleRatio(Math.min(this.bitmap.getWidth() / 2, this.bitmap.getHeight() / 2) - (this.stateValue3 * this.ratio));
         }
     }
 
     public void setRadiusOffset(int i) {
-        this.f8230o = i;
+        this.stateValue3 = i;
     }
 
     /* renamed from: a */
-    private void m1373a(Canvas canvas) {
-        if (this.f8224g != null) {
+    private void handleCanvas(Canvas canvas) {
+        if (this.bitmap2 != null) {
             canvas.save();
-            int width = this.f8228m.x - (this.f8224g.getWidth() / 2);
-            int height = this.f8228m.y - (this.f8224g.getHeight() / 2);
-            canvas.drawBitmap(this.f8224g, width, height, (Paint) null);
-            canvas.drawArc(new RectF(this.f8221c + width, this.f8221c + height, (width + this.f8224g.getWidth()) - this.f8221c, (height + this.f8224g.getHeight()) - this.f8221c), 90.0f, (this.f8227l * 36) - 360, false, this.f8225h);
+            int width = this.point.x - (this.bitmap2.getWidth() / 2);
+            int height = this.point.y - (this.bitmap2.getHeight() / 2);
+            canvas.drawBitmap(this.bitmap2, width, height, (Paint) null);
+            canvas.drawArc(new RectF(this.sizePx2 + width, this.sizePx2 + height, (width + this.bitmap2.getWidth()) - this.sizePx2, (height + this.bitmap2.getHeight()) - this.sizePx2), 90.0f, (this.stateValue2 * 36) - 360, false, this.paint);
             canvas.restore();
         }
     }
@@ -155,17 +155,17 @@ public class RotatePic extends View {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        m1373a(canvas);
+        handleCanvas(canvas);
     }
 
     @Override // android.view.View
     protected void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
-        if (this.f8223f != null) {
-            size = this.f8223f.getWidth();
-            size2 = this.f8223f.getHeight();
+        if (this.bitmap != null) {
+            size = this.bitmap.getWidth();
+            size2 = this.bitmap.getHeight();
         }
-        setMeasuredDimension((int) (size + (this.f8219a * this.f8229n)), (int) (size2 + (this.f8219a * this.f8229n)));
+        setMeasuredDimension((int) (size + (this.stateValue * this.ratio)), (int) (size2 + (this.stateValue * this.ratio)));
     }
 }

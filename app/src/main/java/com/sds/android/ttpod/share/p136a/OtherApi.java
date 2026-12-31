@@ -15,24 +15,24 @@ import java.io.File;
 public class OtherApi extends BaseApi {
 
     /* renamed from: a */
-    private Context f7322a;
+    private Context context;
 
     public OtherApi(Context context) {
-        this.f7322a = context;
-        m2114a(Long.MAX_VALUE);
+        this.context = context;
+        setTimeMs(Long.MAX_VALUE);
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: b */
-    public ShareResult mo2076b(ShareInfo shareInfo, ApiCallback apiCallback) {
-        m2108a(this.f7322a, "image/*", shareInfo.m1958e(), shareInfo.m1964c(), shareInfo.m1948j() ? this.f7322a.getString(R.string.forward_to) : this.f7322a.getString(R.string.share_to));
+    public ShareResult getShareResult(ShareInfo shareInfo, ApiCallback apiCallback) {
+        handleContext(this.context, "image/*", shareInfo.getText3(), shareInfo.getText2(), shareInfo.isEnabledState() ? this.context.getString(R.string.forward_to) : this.context.getString(R.string.share_to));
         return null;
     }
 
     /* renamed from: a */
-    public void m2108a(Context context, String str, String str2, String str3, String str4) {
+    public void handleContext(Context context, String str, String str2, String str3, String str4) {
         Intent type = new Intent("android.intent.action.SEND").setType(str);
-        String string = this.f7322a.getString(R.string.share);
+        String string = this.context.getString(R.string.share);
         if (!StringUtils.isEmpty(str3)) {
             type.putExtra("android.intent.extra.STREAM", Uri.fromFile(new File(str3)));
         }

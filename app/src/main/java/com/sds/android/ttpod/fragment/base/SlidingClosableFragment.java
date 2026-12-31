@@ -35,16 +35,16 @@ public abstract class SlidingClosableFragment extends ActionBarFragment {
                 SlidingClosableFragment.this.onSlidingClosed();
             }
         });
-        this.mSlidingClosableRelativeLayout.setOnSlidingScrollListener(new SlidingClosableRelativeLayout.InterfaceC2239c() { // from class: com.sds.android.ttpod.fragment.base.SlidingClosableFragment.2
+        this.mSlidingClosableRelativeLayout.setOnSlidingScrollListener(new SlidingClosableRelativeLayout.ActionCallback2() { // from class: com.sds.android.ttpod.fragment.base.SlidingClosableFragment.2
             @Override // com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.InterfaceC2239c
             /* renamed from: a */
-            public void mo1481a() {
+            public void performAction63() {
                 SlidingClosableFragment.this.showPreviousFragment();
             }
 
             @Override // com.sds.android.ttpod.widget.SlidingClosableRelativeLayout.InterfaceC2239c
             /* renamed from: b */
-            public void mo1480b() {
+            public void performAction62() {
                 SlidingClosableFragment.this.hidePreviousFragment();
             }
         });
@@ -109,7 +109,7 @@ public abstract class SlidingClosableFragment extends ActionBarFragment {
     public final void finish() {
         if (this.mSlidingClosableRelativeLayout != null) {
             setSlidingCloseMode(2);
-            this.mSlidingClosableRelativeLayout.m1520a(true);
+            this.mSlidingClosableRelativeLayout.updateContent5(true);
             return;
         }
         super.finish();

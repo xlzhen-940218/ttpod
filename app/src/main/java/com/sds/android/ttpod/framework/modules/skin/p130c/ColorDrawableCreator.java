@@ -10,51 +10,51 @@ import android.graphics.drawable.GradientDrawable;
 public class ColorDrawableCreator extends DrawableCreator {
 
     /* renamed from: a */
-    private int[] f6527a;
+    private int[] intArray;
 
     /* renamed from: b */
-    private GradientDrawable.Orientation f6528b;
+    private GradientDrawable.Orientation orientation;
 
     public ColorDrawableCreator(int[] iArr, int i) {
-        this.f6527a = iArr;
+        this.intArray = iArr;
         setColor(i);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.DrawableCreator
     /* renamed from: a */
     public Drawable getDrawable(Resources resources) {
-        return (this.f6528b == null || this.f6527a.length <= 1) ? new ColorDrawable(this.f6527a[0]) : new GradientDrawable(this.f6528b, this.f6527a);
+        return (this.orientation == null || this.intArray.length <= 1) ? new ColorDrawable(this.intArray[0]) : new GradientDrawable(this.orientation, this.intArray);
     }
 
     /* renamed from: a */
     public void setColor(int i) {
         switch (i) {
             case 0:
-                this.f6528b = GradientDrawable.Orientation.LEFT_RIGHT;
+                this.orientation = GradientDrawable.Orientation.LEFT_RIGHT;
                 return;
             case 1:
-                this.f6528b = GradientDrawable.Orientation.TOP_BOTTOM;
+                this.orientation = GradientDrawable.Orientation.TOP_BOTTOM;
                 return;
             case 2:
-                this.f6528b = GradientDrawable.Orientation.RIGHT_LEFT;
+                this.orientation = GradientDrawable.Orientation.RIGHT_LEFT;
                 return;
             case 3:
-                this.f6528b = GradientDrawable.Orientation.BOTTOM_TOP;
+                this.orientation = GradientDrawable.Orientation.BOTTOM_TOP;
                 return;
             case 4:
-                this.f6528b = GradientDrawable.Orientation.TL_BR;
+                this.orientation = GradientDrawable.Orientation.TL_BR;
                 return;
             case 5:
-                this.f6528b = GradientDrawable.Orientation.BL_TR;
+                this.orientation = GradientDrawable.Orientation.BL_TR;
                 return;
             case 6:
-                this.f6528b = GradientDrawable.Orientation.TR_BL;
+                this.orientation = GradientDrawable.Orientation.TR_BL;
                 return;
             case 7:
-                this.f6528b = GradientDrawable.Orientation.BR_TL;
+                this.orientation = GradientDrawable.Orientation.BR_TL;
                 return;
             default:
-                this.f6528b = null;
+                this.orientation = null;
                 return;
         }
     }

@@ -272,10 +272,10 @@ public abstract class BasePlayerFragment extends BaseFragment {
                     LogUtils.debug(LOG_TAG, "updateSearchLyricState SEARCH_ONLINE_FINISHED lookLyricPic searchList!=null_%b isPortPlayFrag=%b userVisible=%b", objArr);
                     if (list != null && (this instanceof PortraitPlayerFragment) && getUserVisibleHint()) {
                         DebugUtils.assertNotEmpty((Collection) list, "searchList");
-                        showLyricPictureDownloadSelectDialog(R.string.search_lyric, list, new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.2
+                        showLyricPictureDownloadSelectDialog(R.string.search_lyric, list, new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.2
                             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                             /* renamed from: a */
-                            public void mo5409a(ActionItem actionItem, int i) {
+                            public void savePreferenceValue5(ActionItem actionItem, int i) {
                                 DebugUtils.assertNotEmpty((Object[]) ((ResultData) list.get(i)).getLyricArray(), "items");
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.START_DOWNLOAD_SEARCH_LYRIC, ((ResultData) list.get(i)).getLyricArray()[0], m3225N));
                             }
@@ -322,7 +322,7 @@ public abstract class BasePlayerFragment extends BaseFragment {
         this.mPlayPositionRefreshHandler.removeCallbacksAndMessages(null);
     }
 
-    private void showLyricPictureDownloadSelectDialog(int i, List<ResultData> list, final ActionItem.InterfaceC1135b interfaceC1135b, final DialogInterface.OnCancelListener onCancelListener) {
+    private void showLyricPictureDownloadSelectDialog(int i, List<ResultData> list, final ActionItem.ActionCallback interfaceC1135b, final DialogInterface.OnCancelListener onCancelListener) {
         ArrayList arrayList = new ArrayList(list.size());
         for (int i2 = 0; i2 < list.size(); i2++) {
             arrayList.add(new ActionItem(i2, 0, list.get(i2).toString()));
@@ -336,11 +336,11 @@ public abstract class BasePlayerFragment extends BaseFragment {
             }
         });
         listDialog.setTitle(i);
-        listDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.5
+        listDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.BasePlayerFragment.5
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i3) {
-                interfaceC1135b.mo5409a(actionItem, i3);
+            public void savePreferenceValue5(ActionItem actionItem, int i3) {
+                interfaceC1135b.savePreferenceValue5(actionItem, i3);
                 listDialog.dismiss();
             }
         });

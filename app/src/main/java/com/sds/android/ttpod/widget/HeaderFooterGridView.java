@@ -17,39 +17,39 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 public class HeaderFooterGridView extends LinearLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
-    private ImageView f7695a;
+    private ImageView imgRightMenuArrowUp;
 
     /* renamed from: b */
-    private ImageView f7696b;
+    private ImageView imgRightMenuArrowDown;
 
     /* renamed from: c */
-    private GridView f7697c;
+    private GridView gridview;
 
     /* renamed from: d */
-    private boolean f7698d;
+    private boolean isEnabled32;
 
     /* renamed from: e */
-    private View.OnClickListener f7699e;
+    private View.OnClickListener onClickListener6;
 
     /* renamed from: f */
-    private View.OnClickListener f7700f;
+    private View.OnClickListener onClickListener7;
 
     public HeaderFooterGridView(Context context) {
         super(context);
-        this.f7698d = false;
-        this.f7699e = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.1
+        this.isEnabled32 = false;
+        this.onClickListener6 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (view != null) {
-                    HeaderFooterGridView.this.f7697c.smoothScrollToPosition(HeaderFooterGridView.this.f7697c.getTop());
+                    HeaderFooterGridView.this.gridview.smoothScrollToPosition(HeaderFooterGridView.this.gridview.getTop());
                 }
             }
         };
-        this.f7700f = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.2
+        this.onClickListener7 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (view != null) {
-                    HeaderFooterGridView.this.f7697c.smoothScrollToPosition(HeaderFooterGridView.this.f7697c.getBottom());
+                    HeaderFooterGridView.this.gridview.smoothScrollToPosition(HeaderFooterGridView.this.gridview.getBottom());
                 }
             }
         };
@@ -57,56 +57,56 @@ public class HeaderFooterGridView extends LinearLayout implements ThemeManager.O
 
     public HeaderFooterGridView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7698d = false;
-        this.f7699e = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.1
+        this.isEnabled32 = false;
+        this.onClickListener6 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (view != null) {
-                    HeaderFooterGridView.this.f7697c.smoothScrollToPosition(HeaderFooterGridView.this.f7697c.getTop());
+                    HeaderFooterGridView.this.gridview.smoothScrollToPosition(HeaderFooterGridView.this.gridview.getTop());
                 }
             }
         };
-        this.f7700f = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.2
+        this.onClickListener7 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (view != null) {
-                    HeaderFooterGridView.this.f7697c.smoothScrollToPosition(HeaderFooterGridView.this.f7697c.getBottom());
+                    HeaderFooterGridView.this.gridview.smoothScrollToPosition(HeaderFooterGridView.this.gridview.getBottom());
                 }
             }
         };
         setOrientation(1);
         LayoutInflater.from(context).inflate(R.layout.header_footer_gridview, this);
-        this.f7695a = (ImageView) findViewById(R.id.img_right_menu_arrow_up);
-        this.f7696b = (ImageView) findViewById(R.id.img_right_menu_arrow_down);
-        this.f7697c = (GridView) findViewById(R.id.gridview);
+        this.imgRightMenuArrowUp = (ImageView) findViewById(R.id.img_right_menu_arrow_up);
+        this.imgRightMenuArrowDown = (ImageView) findViewById(R.id.img_right_menu_arrow_down);
+        this.gridview = (GridView) findViewById(R.id.gridview);
         if (SDKVersionUtils.sdkThan8()) {
-            this.f7695a.setOnClickListener(this.f7699e);
-            this.f7696b.setOnClickListener(this.f7700f);
-            this.f7697c.setOnScrollListener(new AbsListView.OnScrollListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.3
+            this.imgRightMenuArrowUp.setOnClickListener(this.onClickListener6);
+            this.imgRightMenuArrowDown.setOnClickListener(this.onClickListener7);
+            this.gridview.setOnScrollListener(new AbsListView.OnScrollListener() { // from class: com.sds.android.ttpod.widget.HeaderFooterGridView.3
                 @Override // android.widget.AbsListView.OnScrollListener
                 public void onScrollStateChanged(AbsListView absListView, int i) {
                     int firstVisiblePosition = absListView.getFirstVisiblePosition();
                     int childCount = absListView.getChildCount();
-                    int count = HeaderFooterGridView.this.f7697c.getCount();
+                    int count = HeaderFooterGridView.this.gridview.getCount();
                     if (childCount != 0) {
-                        if (HeaderFooterGridView.this.f7697c.getBottom() - HeaderFooterGridView.this.f7697c.getTop() >= absListView.getChildAt(childCount - 1).getBottom() - absListView.getChildAt(0).getTop()) {
-                            HeaderFooterGridView.this.f7695a.setVisibility(View.INVISIBLE);
-                            HeaderFooterGridView.this.f7696b.setVisibility(View.INVISIBLE);
+                        if (HeaderFooterGridView.this.gridview.getBottom() - HeaderFooterGridView.this.gridview.getTop() >= absListView.getChildAt(childCount - 1).getBottom() - absListView.getChildAt(0).getTop()) {
+                            HeaderFooterGridView.this.imgRightMenuArrowUp.setVisibility(View.INVISIBLE);
+                            HeaderFooterGridView.this.imgRightMenuArrowDown.setVisibility(View.INVISIBLE);
                             return;
                         }
-                        if (firstVisiblePosition == 0 && HeaderFooterGridView.this.f7698d && absListView.getChildAt(0).getTop() >= 0) {
-                            HeaderFooterGridView.this.f7698d = false;
+                        if (firstVisiblePosition == 0 && HeaderFooterGridView.this.isEnabled32 && absListView.getChildAt(0).getTop() >= 0) {
+                            HeaderFooterGridView.this.isEnabled32 = false;
                         }
-                        if (firstVisiblePosition + childCount == count && !HeaderFooterGridView.this.f7698d && absListView.getChildAt(childCount - 1).getBottom() <= HeaderFooterGridView.this.f7697c.getBottom() - HeaderFooterGridView.this.f7697c.getTop()) {
-                            HeaderFooterGridView.this.f7698d = true;
+                        if (firstVisiblePosition + childCount == count && !HeaderFooterGridView.this.isEnabled32 && absListView.getChildAt(childCount - 1).getBottom() <= HeaderFooterGridView.this.gridview.getBottom() - HeaderFooterGridView.this.gridview.getTop()) {
+                            HeaderFooterGridView.this.isEnabled32 = true;
                         }
-                        if (HeaderFooterGridView.this.f7698d) {
-                            HeaderFooterGridView.this.f7695a.setVisibility(View.VISIBLE);
-                            HeaderFooterGridView.this.f7696b.setVisibility(View.INVISIBLE);
+                        if (HeaderFooterGridView.this.isEnabled32) {
+                            HeaderFooterGridView.this.imgRightMenuArrowUp.setVisibility(View.VISIBLE);
+                            HeaderFooterGridView.this.imgRightMenuArrowDown.setVisibility(View.INVISIBLE);
                             return;
                         }
-                        HeaderFooterGridView.this.f7695a.setVisibility(View.INVISIBLE);
-                        HeaderFooterGridView.this.f7696b.setVisibility(View.VISIBLE);
+                        HeaderFooterGridView.this.imgRightMenuArrowUp.setVisibility(View.INVISIBLE);
+                        HeaderFooterGridView.this.imgRightMenuArrowDown.setVisibility(View.VISIBLE);
                     }
                 }
 
@@ -117,17 +117,17 @@ public class HeaderFooterGridView extends LinearLayout implements ThemeManager.O
             });
             return;
         }
-        this.f7695a.setVisibility(View.GONE);
-        this.f7696b.setVisibility(View.GONE);
+        this.imgRightMenuArrowUp.setVisibility(View.GONE);
+        this.imgRightMenuArrowDown.setVisibility(View.GONE);
     }
 
     public GridView getGridView() {
-        return this.f7697c;
+        return this.gridview;
     }
 
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
-        ThemeManager.applyTheme(this.f7695a, ThemeElement.SETTING_ARROW_UP_IMAGE);
-        ThemeManager.applyTheme(this.f7696b, ThemeElement.SETTING_ARROW_DOWN_IMAGE);
+        ThemeManager.applyTheme(this.imgRightMenuArrowUp, ThemeElement.SETTING_ARROW_UP_IMAGE);
+        ThemeManager.applyTheme(this.imgRightMenuArrowDown, ThemeElement.SETTING_ARROW_DOWN_IMAGE);
     }
 }

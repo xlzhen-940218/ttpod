@@ -28,138 +28,138 @@ import java.util.List;
 public final class ActionBarController implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
-    private ActionBarFrameLayout f3607a;
+    private ActionBarFrameLayout actionBarFrameLayout;
 
     /* renamed from: b */
-    private TextView f3608b;
+    private TextView textTitle;
 
     /* renamed from: c */
-    private LinearLayout f3609c;
+    private LinearLayout linearAction;
 
     /* renamed from: d */
-    private RelativeLayout f3610d;
+    private RelativeLayout relativeCustom;
 
     /* renamed from: e */
-    private Animation f3611e;
+    private Animation animation;
 
     /* renamed from: f */
-    private List<C1070a> f3612f = new ArrayList();
+    private List<ViewHolder> c1070aList = new ArrayList();
 
     /* renamed from: g */
-    private InterfaceC1073c f3613g;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: h */
-    private InterfaceC1073c f3614h;
+    private ActionCallback2 actionCallback22;
 
     /* renamed from: i */
-    private IconTextView f3615i;
+    private IconTextView itvAvatar;
 
     /* renamed from: j */
-    private View f3616j;
+    private View linearTitle;
 
     /* renamed from: k */
-    private boolean f3617k;
+    private boolean isEnabled;
 
     /* renamed from: l */
-    private View f3618l;
+    private View viewBottomDivider;
 
     /* renamed from: m */
-    private View f3619m;
+    private View searchInputLayout;
 
     /* renamed from: n */
-    private boolean f3620n;
+    private boolean isEnabled2;
 
     /* compiled from: ActionBarController.java */
     /* renamed from: com.sds.android.ttpod.component.a$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1072b {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5433a(C1070a c1070a);
+        void showActionPopup(ViewHolder c1070a);
     }
 
     /* compiled from: ActionBarController.java */
     /* renamed from: com.sds.android.ttpod.component.a$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC1073c {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo5380a(ActionBarController actionBarController);
+        void handleActionBarController(ActionBarController actionBarController);
     }
 
     private ActionBarController(ActionBarFrameLayout actionBarFrameLayout) {
-        this.f3607a = actionBarFrameLayout;
-        this.f3616j = actionBarFrameLayout.findViewById(R.id.linear_title);
-        this.f3608b = (TextView) actionBarFrameLayout.findViewById(R.id.text_title);
-        this.f3609c = (LinearLayout) actionBarFrameLayout.findViewById(R.id.linear_action);
-        this.f3610d = (RelativeLayout) actionBarFrameLayout.findViewById(R.id.relative_custom);
-        this.f3615i = (IconTextView) actionBarFrameLayout.findViewById(R.id.itv_avatar);
-        m7185b(false);
-        this.f3619m = actionBarFrameLayout.findViewById(R.id.search_input_layout);
-        this.f3619m.setVisibility(View.GONE);
+        this.actionBarFrameLayout = actionBarFrameLayout;
+        this.linearTitle = actionBarFrameLayout.findViewById(R.id.linear_title);
+        this.textTitle = (TextView) actionBarFrameLayout.findViewById(R.id.text_title);
+        this.linearAction = (LinearLayout) actionBarFrameLayout.findViewById(R.id.linear_action);
+        this.relativeCustom = (RelativeLayout) actionBarFrameLayout.findViewById(R.id.relative_custom);
+        this.itvAvatar = (IconTextView) actionBarFrameLayout.findViewById(R.id.itv_avatar);
+        updateContent17(false);
+        this.searchInputLayout = actionBarFrameLayout.findViewById(R.id.search_input_layout);
+        this.searchInputLayout.setVisibility(View.GONE);
         View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.component.a.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (view != ActionBarController.this.f3616j || ActionBarController.this.f3613g == null) {
-                    if (view == ActionBarController.this.f3607a && ActionBarController.this.f3614h != null) {
-                        ActionBarController.this.f3614h.mo5380a(ActionBarController.this);
+                if (view != ActionBarController.this.linearTitle || ActionBarController.this.actionCallback2 == null) {
+                    if (view == ActionBarController.this.actionBarFrameLayout && ActionBarController.this.actionCallback22 != null) {
+                        ActionBarController.this.actionCallback22.handleActionBarController(ActionBarController.this);
                         return;
                     }
                     return;
                 }
-                ActionBarController.this.f3613g.mo5380a(ActionBarController.this);
+                ActionBarController.this.actionCallback2.handleActionBarController(ActionBarController.this);
             }
         };
-        this.f3618l = actionBarFrameLayout.findViewById(R.id.view_bottom_divider);
-        this.f3618l.setVisibility(View.GONE);
-        this.f3607a.setOnClickListener(onClickListener);
-        this.f3616j.setOnClickListener(onClickListener);
+        this.viewBottomDivider = actionBarFrameLayout.findViewById(R.id.view_bottom_divider);
+        this.viewBottomDivider.setVisibility(View.GONE);
+        this.actionBarFrameLayout.setOnClickListener(onClickListener);
+        this.linearTitle.setOnClickListener(onClickListener);
         final View findViewById = actionBarFrameLayout.findViewById(R.id.relative_title);
         if (findViewById != null) {
-            this.f3607a.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.component.a.2
+            this.actionBarFrameLayout.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.component.a.2
                 @Override // java.lang.Runnable
                 public void run() {
                     Rect rect = new Rect();
                     findViewById.getHitRect(rect);
-                    ActionBarController.this.f3607a.setTouchArea(rect);
+                    ActionBarController.this.actionBarFrameLayout.setTouchArea(rect);
                 }
             }, 300L);
         }
     }
 
     /* renamed from: a */
-    public View m7201a() {
-        this.f3619m.setVisibility(View.VISIBLE);
-        return this.f3619m;
+    public View getViewValue() {
+        this.searchInputLayout.setVisibility(View.VISIBLE);
+        return this.searchInputLayout;
     }
 
     /* renamed from: b */
-    public IconTextView m7190b() {
-        return this.f3615i;
+    public IconTextView getItvAvatar() {
+        return this.itvAvatar;
     }
 
     /* renamed from: a */
-    public void m7191a(boolean z) {
-        this.f3609c.setVisibility(z ? View.INVISIBLE : View.VISIBLE);
+    public void updateContent19(boolean z) {
+        this.linearAction.setVisibility(z ? View.INVISIBLE : View.VISIBLE);
     }
 
     /* renamed from: a */
-    public void m7200a(int i) {
-        this.f3607a.setBackground(new ColorDrawable(i));
+    public void updateContent21(int i) {
+        this.actionBarFrameLayout.setBackground(new ColorDrawable(i));
     }
 
     /* renamed from: a */
-    public void m7193a(CharSequence charSequence) {
-        this.f3608b.setText(charSequence);
+    public void updateContent20(CharSequence charSequence) {
+        this.textTitle.setText(charSequence);
     }
 
     /* renamed from: b */
-    public void m7189b(int i) {
-        this.f3608b.setText(i);
+    public void updateContent18(int i) {
+        this.textTitle.setText(i);
     }
 
     /* renamed from: b */
-    public void m7185b(boolean z) {
-        this.f3620n = z;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.f3615i.getLayoutParams();
+    public void updateContent17(boolean z) {
+        this.isEnabled2 = z;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.itvAvatar.getLayoutParams();
         if (z) {
             int m7229a = DisplayUtils.dp2px(8);
             marginLayoutParams.leftMargin = m7229a;
@@ -168,28 +168,28 @@ public final class ActionBarController implements ThemeManager.OnThemeLoadedList
             marginLayoutParams.leftMargin = 0;
             marginLayoutParams.rightMargin = 0;
         }
-        this.f3615i.setLayoutParams(marginLayoutParams);
+        this.itvAvatar.setLayoutParams(marginLayoutParams);
     }
 
     /* renamed from: c */
-    public void m7183c(int i) {
-        this.f3608b.setTextColor(i);
+    public void updateContent16(int i) {
+        this.textTitle.setTextColor(i);
     }
 
     /* renamed from: c */
-    public void m7180c(boolean z) {
-        this.f3607a.setVisibility(z ? View.VISIBLE : View.GONE);
-        this.f3607a.requestLayout();
+    public void updateContent15(boolean z) {
+        this.actionBarFrameLayout.setVisibility(z ? View.VISIBLE : View.GONE);
+        this.actionBarFrameLayout.requestLayout();
     }
 
     /* renamed from: c */
-    public boolean m7184c() {
-        return this.f3607a.getVisibility() == View.VISIBLE;
+    public boolean checkCondition9() {
+        return this.actionBarFrameLayout.getVisibility() == View.VISIBLE;
     }
 
     /* renamed from: a */
-    public void m7196a(InterfaceC1073c interfaceC1073c) {
-        this.f3613g = interfaceC1073c;
+    public void setActionCallback2(ActionCallback2 interfaceC1073c) {
+        this.actionCallback2 = interfaceC1073c;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -203,28 +203,28 @@ public final class ActionBarController implements ThemeManager.OnThemeLoadedList
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m7182c(View view) {
+    public void handleView2(View view) {
         if (view.getVisibility() != View.VISIBLE) {
-            view.setAnimation(m7176e());
+            view.setAnimation(getAnimationValue());
             view.setVisibility(View.VISIBLE);
         }
     }
 
     /* renamed from: e */
-    private Animation m7176e() {
-        if (this.f3611e == null) {
-            this.f3611e = AnimationUtils.loadAnimation(m7174f(), R.anim.unlimited_rotate);
+    private Animation getAnimationValue() {
+        if (this.animation == null) {
+            this.animation = AnimationUtils.loadAnimation(getContextValue(), R.anim.unlimited_rotate);
         }
-        return this.f3611e;
+        return this.animation;
     }
 
     /* renamed from: f */
-    private Context m7174f() {
-        return this.f3607a.getContext();
+    private Context getContextValue() {
+        return this.actionBarFrameLayout.getContext();
     }
 
     /* renamed from: a */
-    public static ActionBarController m7197a(View view) {
+    public static ActionBarController getActionBarControllerValue(View view) {
         ActionBarFrameLayout actionBarFrameLayout;
         if (view instanceof ActionBarFrameLayout) {
             actionBarFrameLayout = (ActionBarFrameLayout) view;
@@ -238,90 +238,90 @@ public final class ActionBarController implements ThemeManager.OnThemeLoadedList
     }
 
     /* renamed from: d */
-    public C1070a m7178d(int i) {
-        return m7199a(m7174f().getResources().getDrawable(i));
+    public ViewHolder getViewHolder2(int i) {
+        return getViewHolder4(getContextValue().getResources().getDrawable(i));
     }
 
     /* renamed from: a */
-    public C1070a m7199a(Drawable drawable) {
-        return m7198a(drawable, (String) null);
+    public ViewHolder getViewHolder4(Drawable drawable) {
+        return getViewHolder3(drawable, (String) null);
     }
 
     /* renamed from: a */
-    public C1070a m7198a(Drawable drawable, String str) {
-        C1070a m7192a = m7192a(str);
-        m7192a.showTextOrImage(0);
-        m7192a.setDrawable(drawable);
-        return m7192a;
+    public ViewHolder getViewHolder3(Drawable drawable, String str) {
+        ViewHolder inflateActionBarAction = inflateActionBarAction(str);
+        inflateActionBarAction.showTextOrImage(0);
+        inflateActionBarAction.setDrawable(drawable);
+        return inflateActionBarAction;
     }
 
     /* renamed from: e */
-    public C1070a m7175e(int i) {
-        C1070a m7192a = m7192a((String) null);
-        m7192a.showTextOrImage(1);
-        m7192a.setText(i);
-        return m7192a;
+    public ViewHolder getViewHolder(int i) {
+        ViewHolder inflateActionBarAction = inflateActionBarAction((String) null);
+        inflateActionBarAction.showTextOrImage(1);
+        inflateActionBarAction.setText(i);
+        return inflateActionBarAction;
     }
 
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         int i = 0;
-        if (this.f3607a != null) {
-            ThemeManager.applySizedTheme(this.f3607a, -1, this.f3607a.getResources().getDimensionPixelSize(R.dimen.dialog_header_height), ThemeElement.TOP_BAR_BACKGROUND);
+        if (this.actionBarFrameLayout != null) {
+            ThemeManager.applySizedTheme(this.actionBarFrameLayout, -1, this.actionBarFrameLayout.getResources().getDimensionPixelSize(R.dimen.dialog_header_height), ThemeElement.TOP_BAR_BACKGROUND);
         }
-        if (!this.f3617k) {
+        if (!this.isEnabled) {
             if (ThemeManager.getThemeObject(ThemeElement.TOP_BAR_SEPARATOR, true, false) != null) {
-                this.f3618l.setVisibility(View.VISIBLE);
-                ThemeManager.applyTheme(this.f3618l, ThemeElement.TOP_BAR_SEPARATOR);
+                this.viewBottomDivider.setVisibility(View.VISIBLE);
+                ThemeManager.applyTheme(this.viewBottomDivider, ThemeElement.TOP_BAR_SEPARATOR);
             } else {
-                this.f3618l.setVisibility(View.GONE);
+                this.viewBottomDivider.setVisibility(View.GONE);
             }
         }
         while (true) {
             int i2 = i;
-            if (i2 >= this.f3609c.getChildCount()) {
+            if (i2 >= this.linearAction.getChildCount()) {
                 break;
             }
-            TextView textView = (TextView) this.f3609c.getChildAt(i2).findViewById(R.id.text_variable);
+            TextView textView = (TextView) this.linearAction.getChildAt(i2).findViewById(R.id.text_variable);
             if (textView.getVisibility() == View.VISIBLE) {
                 ThemeManager.applyTheme(textView, ThemeElement.TOP_BAR_TEXT);
             }
             i = i2 + 1;
         }
-        ThemeManager.applyTheme(this.f3608b, ThemeElement.TOP_BAR_TEXT);
-        if (!this.f3620n) {
+        ThemeManager.applyTheme(this.textTitle, ThemeElement.TOP_BAR_TEXT);
+        if (!this.isEnabled2) {
             Drawable getDrawable = ThemeManager.getDrawable(ThemeElement.TOP_BAR_BACK_IMAGE);
             if (getDrawable != null) {
-                this.f3615i.setImageDrawable(getDrawable);
+                this.itvAvatar.setImageDrawable(getDrawable);
                 return;
             }
-            this.f3615i.setText(R.string.icon_arrow_left);
-            ThemeUtils.applyIconTextColor(this.f3615i, ThemeElement.TOP_BAR_TEXT);
+            this.itvAvatar.setText(R.string.icon_arrow_left);
+            ThemeUtils.applyIconTextColor(this.itvAvatar, ThemeElement.TOP_BAR_TEXT);
         }
     }
 
     /* renamed from: d */
-    public void m7179d() {
-        this.f3618l.setVisibility(View.VISIBLE);
-        this.f3617k = true;
+    public void performAction12() {
+        this.viewBottomDivider.setVisibility(View.VISIBLE);
+        this.isEnabled = true;
     }
 
     /* renamed from: a */
-    private C1070a m7192a(String str) {
-        View inflate = LayoutInflater.from(m7174f()).inflate(R.layout.action_bar_action, (ViewGroup) this.f3609c, false);
-        C1070a c1070a = new C1070a(inflate);
+    private ViewHolder inflateActionBarAction(String str) {
+        View inflate = LayoutInflater.from(getContextValue()).inflate(R.layout.action_bar_action, (ViewGroup) this.linearAction, false);
+        ViewHolder c1070a = new ViewHolder(inflate);
         if (str != null) {
             inflate.findViewById(R.id.image_variable).setContentDescription(str);
         }
-        this.f3609c.addView(inflate);
-        this.f3612f.add(c1070a);
+        this.linearAction.addView(inflate);
+        this.c1070aList.add(c1070a);
         return c1070a;
     }
 
     /* compiled from: ActionBarController.java */
     /* renamed from: com.sds.android.ttpod.component.a$a */
     /* loaded from: classes.dex */
-    public final class C1070a {
+    public final class ViewHolder {
 
         /* renamed from: b */
         private View actionBarAction;
@@ -339,16 +339,16 @@ public final class ActionBarController implements ThemeManager.OnThemeLoadedList
         private IconTextView imageVariable;
 
         /* renamed from: g */
-        private InterfaceC1072b f3630g;
+        private ActionCallback actionCallback;
 
         /* renamed from: h */
-        private Object f3631h;
+        private Object data;
 
         /* renamed from: i */
-        private boolean f3632i;
+        private boolean isEnabled3;
 
-        private C1070a(View view) {
-            this.f3632i = true;
+        private ViewHolder(View view) {
+            this.isEnabled3 = true;
             this.actionBarAction = view;
             this.relativeVariable = (RelativeLayout) view.findViewById(R.id.relative_variable);
             this.imageProgress = (IconTextView) view.findViewById(R.id.image_progress);
@@ -358,99 +358,99 @@ public final class ActionBarController implements ThemeManager.OnThemeLoadedList
             this.relativeVariable.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.a.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
-                    if (C1070a.this.f3630g != null && !C1070a.this.m7154d()) {
-                        C1070a.this.f3630g.mo5433a(C1070a.this);
+                    if (ViewHolder.this.actionCallback != null && !ViewHolder.this.checkCondition7()) {
+                        ViewHolder.this.actionCallback.showActionPopup(ViewHolder.this);
                     }
                 }
             });
         }
 
         /* renamed from: a */
-        public void m7165a(boolean z) {
-            this.f3632i = z;
-            if (m7157c()) {
+        public void updateContent13(boolean z) {
+            this.isEnabled3 = z;
+            if (checkCondition8()) {
                 this.relativeVariable.setEnabled(z);
             }
         }
 
         /* renamed from: b */
-        public void m7159b(boolean z) {
+        public void updateContent12(boolean z) {
             this.relativeVariable.setVisibility(z ? 4 : 8);
             this.relativeVariable.setEnabled(false);
         }
 
         /* renamed from: a */
-        public void m7172a() {
-            m7159b(false);
+        public void performAction11() {
+            updateContent12(false);
         }
 
         /* renamed from: b */
-        public void m7163b() {
-            m7155c(true);
+        public void performAction10() {
+            updateContent11(true);
         }
 
         /* renamed from: c */
-        public void m7155c(boolean z) {
+        public void updateContent11(boolean z) {
             this.relativeVariable.setVisibility(z ? View.VISIBLE : View.GONE);
-            this.relativeVariable.setEnabled(this.f3632i & z);
+            this.relativeVariable.setEnabled(this.isEnabled3 & z);
         }
 
         /* renamed from: c */
-        public boolean m7157c() {
+        public boolean checkCondition8() {
             return this.relativeVariable.getVisibility() == View.VISIBLE;
         }
 
         /* renamed from: a */
-        public void m7167a(InterfaceC1072b interfaceC1072b) {
-            this.f3630g = interfaceC1072b;
+        public void setActionCallback(ActionCallback interfaceC1072b) {
+            this.actionCallback = interfaceC1072b;
         }
 
         /* renamed from: d */
-        public boolean m7154d() {
+        public boolean checkCondition7() {
             return this.imageProgress.getVisibility() == View.VISIBLE;
         }
 
         /* renamed from: a */
-        public void m7169a(Drawable drawable) {
+        public void handleDrawable(Drawable drawable) {
             if (drawable != null) {
                 this.imageProgress.setImageDrawable(drawable);
             }
         }
 
         /* renamed from: a */
-        public void m7171a(int i) {
+        public void updateContent14(int i) {
             if (i != 0) {
                 this.imageProgress.setText(i);
             }
         }
 
         /* renamed from: a */
-        public void m7170a(ColorStateList colorStateList) {
+        public void handleColorStateList(ColorStateList colorStateList) {
             if (colorStateList != null) {
                 this.imageProgress.setTextColor(colorStateList);
             }
         }
 
         /* renamed from: e */
-        public void m7152e() {
-            ActionBarController.this.m7182c(this.imageProgress);
+        public void performAction9() {
+            ActionBarController.this.handleView2(this.imageProgress);
             this.relativeVariable.setEnabled(false);
             this.imageVariable.setVisibility(View.INVISIBLE);
             this.textVariable.setVisibility(View.INVISIBLE);
         }
 
         /* renamed from: a */
-        public void m7166a(Object obj) {
-            this.f3631h = obj;
+        public void setDataValue(Object obj) {
+            this.data = obj;
         }
 
         /* renamed from: f */
-        public Object m7150f() {
-            return this.f3631h;
+        public Object getDataValue() {
+            return this.data;
         }
 
         /* renamed from: g */
-        public void m7149g() {
+        public void performAction8() {
             ActionBarController.this.hiddenImageProgress(this.imageProgress);
             this.relativeVariable.setEnabled(true);
             this.imageVariable.setVisibility(View.VISIBLE);

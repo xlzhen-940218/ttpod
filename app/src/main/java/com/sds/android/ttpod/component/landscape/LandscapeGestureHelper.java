@@ -9,143 +9,143 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 
 /* renamed from: com.sds.android.ttpod.component.landscape.c */
 /* loaded from: classes.dex */
-public class LandscapeGestureHelper implements View.OnClickListener, View.OnLongClickListener, GestureView.InterfaceC1235a, GestureView.InterfaceC1236b, GestureView.InterfaceC1237c, GestureView.InterfaceC1238d, Scheduler.InterfaceC1275a {
+public class LandscapeGestureHelper implements View.OnClickListener, View.OnLongClickListener, GestureView.ActionCallback, GestureView.ActionCallback2, GestureView.ActionCallback3, GestureView.ActionCallback4, Scheduler.ActionCallback11 {
 
     /* renamed from: a */
-    private float f4537a = 0.0f;
+    private float ratio7 = 0.0f;
 
     /* renamed from: b */
-    private float f4538b = 0.0f;
+    private float ratio8 = 0.0f;
 
     /* renamed from: c */
-    private boolean f4539c = false;
+    private boolean isEnabled4 = false;
 
     /* renamed from: d */
-    private float f4540d = 0.0f;
+    private float ratio9 = 0.0f;
 
     /* renamed from: e */
-    private float f4541e = 0.0f;
+    private float ratio10 = 0.0f;
 
     /* renamed from: f */
-    private boolean f4542f = false;
+    private boolean isEnabled5 = false;
 
     /* renamed from: g */
-    private boolean f4543g;
+    private boolean isEnabled6;
 
     /* renamed from: h */
-    private boolean f4544h;
+    private boolean isEnabled7;
 
     /* renamed from: i */
-    private boolean f4545i;
+    private boolean isEnabled8;
 
     /* compiled from: LandscapeGestureHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.c$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1260a {
+    public interface ActionCallback5 {
         /* renamed from: a */
-        void m6174a();
+        void performAction6();
     }
 
     /* compiled from: LandscapeGestureHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.c$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC1261b {
+    public interface ActionCallback6 {
         /* renamed from: a */
-        void m6168a();
+        void performAction5();
     }
 
     /* compiled from: LandscapeGestureHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.c$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC1262c {
+    public interface ActionCallback7 {
         /* renamed from: d_ */
-        void mo6165d_();
+        void performAction25();
     }
 
     /* compiled from: LandscapeGestureHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.c$d */
     /* loaded from: classes.dex */
-    public interface InterfaceC1263d {
+    public interface ActionCallback8 {
         /* renamed from: c_ */
-        Scene[] mo6163c_();
+        Scene[] getSceneArray2();
     }
 
     /* compiled from: LandscapeGestureHelper.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.c$e */
     /* loaded from: classes.dex */
-    public interface InterfaceC1264e {
+    public interface ActionCallback9 {
         /* renamed from: c */
-        Scene[] mo6161c();
+        Scene[] getSceneArray();
     }
 
     public LandscapeGestureHelper() {
-        Scheduler.m6112a().m6109a(this, 15);
+        Scheduler.getScheduler().handleInterfaceC1275a(this, 15);
     }
 
     /* renamed from: a */
-    private void m6180a(Scene[] sceneArr) {
-        float m6326j;
+    private void handleSceneArray4(Scene[] sceneArr) {
+        float getRatio4;
         for (int i = 0; i < sceneArr.length; i++) {
             Scene scene = sceneArr[i];
-            float m6249b = scene.m6257m().m6249b();
+            float getRatio68 = scene.getItemHolder3().getRatio68();
             switch (i) {
                 case 0:
-                    float m6326j2 = LandscapeData.m6326j() * 0.4f;
-                    m6326j = LandscapeData.m6326j() * (-0.5f);
-                    if (m6249b <= m6326j2) {
+                    float m6326j2 = LandscapeData.getRatio4() * 0.4f;
+                    getRatio4 = LandscapeData.getRatio4() * (-0.5f);
+                    if (getRatio68 <= m6326j2) {
                         m6326j2 = 10000.0f;
                     }
-                    if (m6249b >= m6326j) {
-                        m6326j = m6326j2;
+                    if (getRatio68 >= getRatio4) {
+                        getRatio4 = m6326j2;
                         break;
                     }
                     break;
                 default:
-                    m6326j = 10000.0f;
+                    getRatio4 = 10000.0f;
                     break;
             }
-            if (m6326j != 10000.0f) {
-                scene.m6264b(new ActionZDecelerateMoveTo(0.4f, m6326j));
+            if (getRatio4 != 10000.0f) {
+                scene.handleAction(new ActionZDecelerateMoveTo(0.4f, getRatio4));
             }
         }
     }
 
     /* renamed from: a */
-    private void m6179a(Scene[] sceneArr, float f) {
+    private void handleSceneArray3(Scene[] sceneArr, float f) {
         for (int i = 0; i < sceneArr.length; i++) {
             Scene scene = sceneArr[i];
-            float m6249b = scene.m6257m().m6249b();
+            float getRatio68 = scene.getItemHolder3().getRatio68();
             switch (i) {
                 case 0:
-                    float f2 = m6249b + f;
-                    float m6326j = 0.5f * LandscapeData.m6326j();
-                    m6249b = LandscapeData.m6326j() * (-1.0f);
-                    if (f2 <= m6326j) {
-                        m6326j = f2;
+                    float f2 = getRatio68 + f;
+                    float getRatio4 = 0.5f * LandscapeData.getRatio4();
+                    getRatio68 = LandscapeData.getRatio4() * (-1.0f);
+                    if (f2 <= getRatio4) {
+                        getRatio4 = f2;
                     }
-                    if (m6326j >= m6249b) {
-                        m6249b = m6326j;
+                    if (getRatio4 >= getRatio68) {
+                        getRatio68 = getRatio4;
                         break;
                     } else {
                         break;
                     }
             }
-            scene.m6257m().m6254a(m6249b);
+            scene.getItemHolder3().handleRatio11(getRatio68);
         }
     }
 
     /* renamed from: b */
-    private void m6177b(Scene[] sceneArr) {
+    private void handleSceneArray2(Scene[] sceneArr) {
         float f;
         for (int i = 0; i < sceneArr.length; i++) {
             Scene scene = sceneArr[i];
-            float m6246c = scene.m6257m().m6246c();
+            float getRatio69 = scene.getItemHolder3().getRatio69();
             switch (i) {
                 case 0:
-                    if (m6246c < 10.0f) {
+                    if (getRatio69 < 10.0f) {
                         f = 10.0f;
                         break;
-                    } else if (m6246c > 20.0f) {
+                    } else if (getRatio69 > 20.0f) {
                         f = 20.0f;
                         break;
                     }
@@ -154,88 +154,88 @@ public class LandscapeGestureHelper implements View.OnClickListener, View.OnLong
                     break;
             }
             if (f != 10000.0f) {
-                scene.m6264b(new ActionXDecelerateRotateTo(0.25f, f));
+                scene.handleAction(new ActionXDecelerateRotateTo(0.25f, f));
             }
         }
     }
 
     /* renamed from: b */
-    private void m6176b(Scene[] sceneArr, float f) {
+    private void handleSceneArray(Scene[] sceneArr, float f) {
         for (int i = 0; i < sceneArr.length; i++) {
             Scene scene = sceneArr[i];
-            float m6246c = scene.m6257m().m6246c();
+            float getRatio69 = scene.getItemHolder3().getRatio69();
             switch (i) {
                 case 0:
-                    m6246c += 0.2f * f;
-                    if (m6246c < 0.0f) {
-                        m6246c = 0.0f;
+                    getRatio69 += 0.2f * f;
+                    if (getRatio69 < 0.0f) {
+                        getRatio69 = 0.0f;
                     }
-                    if (m6246c > 30.0f) {
-                        m6246c = 30.0f;
+                    if (getRatio69 > 30.0f) {
+                        getRatio69 = 30.0f;
                         break;
                     } else {
                         break;
                     }
             }
-            scene.m6257m().m6248b(m6246c);
+            scene.getItemHolder3().handleRatio9(getRatio69);
         }
     }
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
         synchronized (this) {
-            this.f4544h = true;
+            this.isEnabled7 = true;
         }
     }
 
     @Override // android.view.View.OnLongClickListener
     public boolean onLongClick(View view) {
         synchronized (this) {
-            this.f4545i = true;
+            this.isEnabled8 = true;
         }
         return true;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.GestureView.InterfaceC1238d
     /* renamed from: a */
-    public void mo6182a(float f, float f2, float f3, float f4) {
+    public void handleRatio14(float f, float f2, float f3, float f4) {
         synchronized (this) {
-            this.f4537a = (f2 + f4) / 2.0f;
+            this.ratio7 = (f2 + f4) / 2.0f;
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.GestureView.InterfaceC1235a
     /* renamed from: a */
-    public void mo6183a(double d) {
+    public void handleAmount2(double d) {
     }
 
     @Override // com.sds.android.ttpod.component.landscape.GestureView.InterfaceC1236b
     /* renamed from: b */
-    public void mo6178b(double d) {
+    public void handleAmount(double d) {
         synchronized (this) {
-            this.f4540d = (float) d;
+            this.ratio9 = (float) d;
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.GestureView.InterfaceC1237c
     /* renamed from: a */
-    public void mo6181a(int i) {
+    public void updateContent14(int i) {
         synchronized (this) {
             switch (i) {
                 case 30:
-                    this.f4537a = 0.0f;
-                    this.f4538b = 0.0f;
-                    this.f4540d = 0.0f;
-                    this.f4541e = 0.0f;
+                    this.ratio7 = 0.0f;
+                    this.ratio8 = 0.0f;
+                    this.ratio9 = 0.0f;
+                    this.ratio10 = 0.0f;
                     break;
                 case 32:
-                    this.f4539c = true;
-                    this.f4542f = true;
-                    this.f4543g = true;
+                    this.isEnabled4 = true;
+                    this.isEnabled5 = true;
+                    this.isEnabled6 = true;
                     break;
                 case 33:
-                    this.f4539c = false;
-                    this.f4542f = false;
+                    this.isEnabled4 = false;
+                    this.isEnabled5 = false;
                     break;
             }
         }
@@ -243,40 +243,40 @@ public class LandscapeGestureHelper implements View.OnClickListener, View.OnLong
 
     @Override // com.sds.android.ttpod.component.landscape.Scheduler.InterfaceC1275a
     /* renamed from: a */
-    public void mo6105a(float f) {
+    public void handleRatio13(float f) {
         synchronized (this) {
-            Scene m6118b = SceneManager.m6121a().m6118b();
-            if (m6118b != null && (m6118b instanceof InterfaceC1263d)) {
-                float f2 = this.f4537a;
-                if (f2 != this.f4538b) {
-                    m6176b(((InterfaceC1263d) m6118b).mo6163c_(), f2 - this.f4538b);
-                    this.f4538b = f2;
-                } else if (this.f4539c) {
-                    m6177b(((InterfaceC1263d) m6118b).mo6163c_());
-                    this.f4539c = false;
+            Scene getScene = SceneManager.getSceneManager().getScene();
+            if (getScene != null && (getScene instanceof ActionCallback8)) {
+                float f2 = this.ratio7;
+                if (f2 != this.ratio8) {
+                    handleSceneArray(((ActionCallback8) getScene).getSceneArray2(), f2 - this.ratio8);
+                    this.ratio8 = f2;
+                } else if (this.isEnabled4) {
+                    handleSceneArray2(((ActionCallback8) getScene).getSceneArray2());
+                    this.isEnabled4 = false;
                 }
             }
-            if (m6118b != null && (m6118b instanceof InterfaceC1264e)) {
-                float f3 = this.f4540d;
-                if (f3 != this.f4541e) {
-                    m6179a(((InterfaceC1264e) m6118b).mo6161c(), f3 - this.f4541e);
-                    this.f4541e = f3;
-                } else if (this.f4542f) {
-                    m6180a(((InterfaceC1264e) m6118b).mo6161c());
-                    this.f4542f = false;
+            if (getScene != null && (getScene instanceof ActionCallback9)) {
+                float f3 = this.ratio9;
+                if (f3 != this.ratio10) {
+                    handleSceneArray3(((ActionCallback9) getScene).getSceneArray(), f3 - this.ratio10);
+                    this.ratio10 = f3;
+                } else if (this.isEnabled5) {
+                    handleSceneArray4(((ActionCallback9) getScene).getSceneArray());
+                    this.isEnabled5 = false;
                 }
             }
-            if (m6118b != null && (m6118b instanceof InterfaceC1262c) && this.f4545i) {
-                ((InterfaceC1262c) m6118b).mo6165d_();
-                this.f4545i = false;
+            if (getScene != null && (getScene instanceof ActionCallback7) && this.isEnabled8) {
+                ((ActionCallback7) getScene).performAction25();
+                this.isEnabled8 = false;
             }
-            if (m6118b != null && (m6118b instanceof InterfaceC1261b) && this.f4544h) {
-                ((InterfaceC1261b) m6118b).m6168a();
-                this.f4544h = false;
+            if (getScene != null && (getScene instanceof ActionCallback6) && this.isEnabled7) {
+                ((ActionCallback6) getScene).performAction5();
+                this.isEnabled7 = false;
             }
-            if (m6118b != null && (m6118b instanceof InterfaceC1260a) && this.f4543g) {
-                ((InterfaceC1260a) m6118b).m6174a();
-                this.f4543g = false;
+            if (getScene != null && (getScene instanceof ActionCallback5) && this.isEnabled6) {
+                ((ActionCallback5) getScene).performAction6();
+                this.isEnabled6 = false;
             }
         }
     }

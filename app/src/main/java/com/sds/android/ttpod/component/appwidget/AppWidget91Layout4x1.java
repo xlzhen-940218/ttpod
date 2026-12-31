@@ -28,31 +28,31 @@ import java.io.File;
 public class AppWidget91Layout4x1 extends AppWidget91Base {
 
     /* renamed from: a */
-    private String f3648a;
+    private String text;
 
     /* renamed from: b */
-    private ImageView f3649b;
+    private ImageView imageAlbumCover;
 
     /* renamed from: c */
-    private TextView f3650c;
+    private TextView textTitle;
 
     /* renamed from: d */
-    private ImageButton f3651d;
+    private ImageButton buttonPlayPrev;
 
     /* renamed from: e */
-    private ImageButton f3652e;
+    private ImageButton buttonPlayPause;
 
     /* renamed from: f */
-    private ImageButton f3653f;
+    private ImageButton buttonPlayNext;
 
     /* renamed from: g */
-    private ImageButton f3654g;
+    private ImageButton buttonMinilyric;
 
     /* renamed from: h */
-    private ProgressBar f3655h;
+    private ProgressBar seekbarProgress;
 
     /* renamed from: i */
-    private boolean f3656i;
+    private boolean isEnabled;
 
     public AppWidget91Layout4x1(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
@@ -60,51 +60,51 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected ImageView getAlbumImageView() {
-        return this.f3649b;
+        return this.imageAlbumCover;
     }
 
     @Override // android.view.View
     protected void onFinishInflate() {
         super.onFinishInflate();
-        this.f3649b = (ImageView) findViewById(R.id.image_album_cover);
-        this.f3650c = (TextView) findViewById(R.id.text_title);
-        this.f3651d = (ImageButton) findViewById(R.id.button_play_prev);
-        this.f3652e = (ImageButton) findViewById(R.id.button_play_pause);
-        this.f3653f = (ImageButton) findViewById(R.id.button_play_next);
-        this.f3654g = (ImageButton) findViewById(R.id.button_minilyric);
-        this.f3655h = (ProgressBar) findViewById(R.id.seekbar_progress);
-        this.f3651d.setOnLongClickListener(this);
-        this.f3652e.setOnLongClickListener(this);
-        this.f3653f.setOnLongClickListener(this);
-        this.f3654g.setOnLongClickListener(this);
-        this.f3650c.setOnLongClickListener(this);
-        this.f3649b.setOnLongClickListener(this);
-        this.f3655h.setOnLongClickListener(this);
-        this.f3649b.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.1
+        this.imageAlbumCover = (ImageView) findViewById(R.id.image_album_cover);
+        this.textTitle = (TextView) findViewById(R.id.text_title);
+        this.buttonPlayPrev = (ImageButton) findViewById(R.id.button_play_prev);
+        this.buttonPlayPause = (ImageButton) findViewById(R.id.button_play_pause);
+        this.buttonPlayNext = (ImageButton) findViewById(R.id.button_play_next);
+        this.buttonMinilyric = (ImageButton) findViewById(R.id.button_minilyric);
+        this.seekbarProgress = (ProgressBar) findViewById(R.id.seekbar_progress);
+        this.buttonPlayPrev.setOnLongClickListener(this);
+        this.buttonPlayPause.setOnLongClickListener(this);
+        this.buttonPlayNext.setOnLongClickListener(this);
+        this.buttonMinilyric.setOnLongClickListener(this);
+        this.textTitle.setOnLongClickListener(this);
+        this.imageAlbumCover.setOnLongClickListener(this);
+        this.seekbarProgress.setOnLongClickListener(this);
+        this.imageAlbumCover.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 AppWidget91Layout4x1.this.startActivity(Action.START_ENTRY);
             }
         });
-        this.f3654g.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.2
+        this.buttonMinilyric.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 AppWidget91Layout4x1.this.startService("switch_desktop_lyric_hide_show_command");
             }
         });
-        this.f3651d.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.3
+        this.buttonPlayPrev.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 AppWidget91Layout4x1.this.startService("previous_command");
             }
         });
-        this.f3653f.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.4
+        this.buttonPlayNext.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.4
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 AppWidget91Layout4x1.this.startService("next_command");
             }
         });
-        this.f3652e.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.5
+        this.buttonPlayPause.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.component.appwidget.AppWidget91Layout4x1.5
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 AppWidget91Layout4x1.this.startService("play_pause_command");
@@ -119,23 +119,23 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
         if (TTTextUtils.isValidateMediaString(str)) {
             str3 = ((Object) TTTextUtils.validateString(BaseApplication.getApplication(), str)) + " - " + ((Object) TTTextUtils.validateString(BaseApplication.getApplication(), str3));
         }
-        this.f3650c.setText(str3);
+        this.textTitle.setText(str3);
         MediaItem getCurrentMediaItem = this.mSupport.getCurrentMediaItem();
         if (getCurrentMediaItem != null && !getCurrentMediaItem.isNull()) {
             this.mSongDuration = getCurrentMediaItem.getDuration().intValue();
         }
-        m7145a(0, this.mSongDuration, this.mSupport.getBufferPercent());
+        updateContent5(0, this.mSongDuration, this.mSupport.getBufferPercent());
     }
 
     /* renamed from: a */
-    private void m7145a(int i, int i2, float f) {
+    private void updateContent5(int i, int i2, float f) {
         int i3 = (int) (i2 * f);
         if (i3 < 0) {
             i3 = 0;
         }
-        this.f3655h.setProgress(i);
-        this.f3655h.setMax(i2);
-        this.f3655h.setSecondaryProgress(i3);
+        this.seekbarProgress.setProgress(i);
+        this.seekbarProgress.setMax(i2);
+        this.seekbarProgress.setSecondaryProgress(i3);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -143,20 +143,20 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
         String str;
         String str2;
         StateListDrawable newSelector;
-        if (!StringUtils.isEmpty(this.f3648a)) {
+        if (!StringUtils.isEmpty(this.text)) {
             if (PlayStatus.STATUS_PLAYING == playStatus) {
-                str = this.f3648a + "pandawidget_ttpod_pausenormal_4x1.png";
-                str2 = this.f3648a + "pandawidget_ttpod_pausepressed_4x1.png";
+                str = this.text + "pandawidget_ttpod_pausenormal_4x1.png";
+                str2 = this.text + "pandawidget_ttpod_pausepressed_4x1.png";
             } else {
-                str = this.f3648a + "pandawidget_ttpod_playnormal_4x1.png";
-                str2 = this.f3648a + "pandawidget_ttpod_playpressed_4x1.png";
+                str = this.text + "pandawidget_ttpod_playnormal_4x1.png";
+                str2 = this.text + "pandawidget_ttpod_playpressed_4x1.png";
             }
             if (FileUtils.isFile(str) && FileUtils.isFile(str2) && (newSelector = newSelector(getContext(), str, str2)) != null) {
-                this.f3652e.setImageDrawable(newSelector);
+                this.buttonPlayPause.setImageDrawable(newSelector);
                 return;
             }
         }
-        this.f3652e.setImageResource(PlayStatus.STATUS_PLAYING == playStatus ? R.drawable.img_appwidget_pause : R.drawable.img_appwidget_play);
+        this.buttonPlayPause.setImageResource(PlayStatus.STATUS_PLAYING == playStatus ? R.drawable.img_appwidget_pause : R.drawable.img_appwidget_play);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -166,14 +166,14 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void setMiniLyricButton(boolean z) {
         StateListDrawable newSelector;
-        if (!StringUtils.isEmpty(this.f3648a)) {
-            String str = z ? this.f3648a + "pandawidget_ttpod_minilyricon_4x1.png" : this.f3648a + "pandawidget_ttpod_minilyricoff_4x1.png";
+        if (!StringUtils.isEmpty(this.text)) {
+            String str = z ? this.text + "pandawidget_ttpod_minilyricon_4x1.png" : this.text + "pandawidget_ttpod_minilyricoff_4x1.png";
             if (FileUtils.isFile(str) && (newSelector = newSelector(getContext(), str, str)) != null) {
-                this.f3654g.setImageDrawable(newSelector);
+                this.buttonMinilyric.setImageDrawable(newSelector);
                 return;
             }
         }
-        this.f3654g.setImageResource(z ? R.drawable.img_appwidget_minilyric_on : R.drawable.img_appwidget_minilyric_off);
+        this.buttonMinilyric.setImageResource(z ? R.drawable.img_appwidget_minilyric_on : R.drawable.img_appwidget_minilyric_off);
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -181,17 +181,17 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
         String stringExtra = intent.getStringExtra("widgetSkinPath");
         if (!StringUtils.isEmpty(stringExtra)) {
             String str = stringExtra + "/widget/ttpod/";
-            if (!str.equals(this.f3648a)) {
-                this.f3648a = str;
-                if ("0".equals(stringExtra.substring(stringExtra.indexOf("Themes") + 7)) && !this.f3656i) {
-                    this.f3656i = true;
-                    m7144b();
-                } else if (new File(this.f3648a).exists()) {
-                    this.f3656i = false;
-                    m7146a();
-                } else if (!this.f3656i) {
-                    this.f3656i = true;
-                    m7144b();
+            if (!str.equals(this.text)) {
+                this.text = str;
+                if ("0".equals(stringExtra.substring(stringExtra.indexOf("Themes") + 7)) && !this.isEnabled) {
+                    this.isEnabled = true;
+                    savePreferenceValue();
+                } else if (new File(this.text).exists()) {
+                    this.isEnabled = false;
+                    savePreferenceValue2();
+                } else if (!this.isEnabled) {
+                    this.isEnabled = true;
+                    savePreferenceValue();
                 }
             }
         }
@@ -199,7 +199,7 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
     protected void updatePlayTime() {
-        m7145a(this.mSupport.getPlayPosition().intValue(), this.mSongDuration, this.mSupport.getBufferPercent());
+        updateContent5(this.mSupport.getPlayPosition().intValue(), this.mSongDuration, this.mSupport.getBufferPercent());
     }
 
     @Override // com.sds.android.ttpod.component.appwidget.AppWidget91Base
@@ -215,21 +215,21 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
     }
 
     /* renamed from: a */
-    private void m7146a() {
+    private void savePreferenceValue2() {
         try {
-            String str = this.f3648a + "pandawidget_ttpod_prevnormal_4x1.png";
-            String str2 = this.f3648a + "pandawidget_ttpod_prevpressed_4x1.png";
+            String str = this.text + "pandawidget_ttpod_prevnormal_4x1.png";
+            String str2 = this.text + "pandawidget_ttpod_prevpressed_4x1.png";
             if (FileUtils.isFile(str) && FileUtils.isFile(str2)) {
-                this.f3651d.setImageDrawable(newSelector(getContext(), str, str2));
+                this.buttonPlayPrev.setImageDrawable(newSelector(getContext(), str, str2));
             } else {
-                this.f3651d.setImageResource(R.drawable.img_appwidget_play_prev);
+                this.buttonPlayPrev.setImageResource(R.drawable.img_appwidget_play_prev);
             }
-            String str3 = this.f3648a + "pandawidget_ttpod_nextnormal_4x1.png";
-            String str4 = this.f3648a + "pandawidget_ttpod_nextpressed_4x1.png";
+            String str3 = this.text + "pandawidget_ttpod_nextnormal_4x1.png";
+            String str4 = this.text + "pandawidget_ttpod_nextpressed_4x1.png";
             if (FileUtils.isFile(str3) && FileUtils.isFile(str4)) {
-                this.f3653f.setImageDrawable(newSelector(getContext(), str3, str4));
+                this.buttonPlayNext.setImageDrawable(newSelector(getContext(), str3, str4));
             } else {
-                this.f3653f.setImageResource(R.drawable.img_appwidget_play_next);
+                this.buttonPlayNext.setImageResource(R.drawable.img_appwidget_play_next);
             }
             setMiniLyricButton(Preferences.isShowDesktopLyricEnabled());
             setPlayStateBackground(this.mSupport.getPlayStatus());
@@ -239,10 +239,10 @@ public class AppWidget91Layout4x1 extends AppWidget91Base {
     }
 
     /* renamed from: b */
-    private void m7144b() {
+    private void savePreferenceValue() {
         setMiniLyricButton(Preferences.isShowDesktopLyricEnabled());
         setPlayStateBackground(this.mSupport.getPlayStatus());
-        this.f3651d.setImageResource(R.drawable.img_appwidget_play_prev);
-        this.f3653f.setImageResource(R.drawable.img_appwidget_play_next);
+        this.buttonPlayPrev.setImageResource(R.drawable.img_appwidget_play_prev);
+        this.buttonPlayNext.setImageResource(R.drawable.img_appwidget_play_next);
     }
 }

@@ -47,7 +47,7 @@ public class KtvMediaListFragment extends DraggableMediaListFragment {
         super.updateMediaList(list);
         Fragment parentFragment = getParentFragment();
         if (parentFragment instanceof SubMediaListFragment) {
-            ((SubMediaListFragment) parentFragment).getActionBarController().m7191a(list.isEmpty());
+            ((SubMediaListFragment) parentFragment).getActionBarController().updateContent19(list.isEmpty());
         }
     }
 
@@ -57,7 +57,7 @@ public class KtvMediaListFragment extends DraggableMediaListFragment {
         super.bindView(mediaItemViewHolder, mediaItem, z);
         if (mediaItemViewHolder instanceof KtvMediaItemViewHolder) {
             KtvMediaItemViewHolder ktvMediaItemViewHolder = (KtvMediaItemViewHolder) mediaItemViewHolder;
-            ktvMediaItemViewHolder.m8122a(!z);
+            ktvMediaItemViewHolder.updateContent3(!z);
             ktvMediaItemViewHolder.getMenuView().setVisibility(View.GONE);
             ktvMediaItemViewHolder.getFlagOnlineView().setVisibility(View.GONE);
             ktvMediaItemViewHolder.getFlagMvView().setVisibility(View.GONE);

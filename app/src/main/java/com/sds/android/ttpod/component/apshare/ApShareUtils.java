@@ -18,21 +18,21 @@ import java.util.Properties;
 public class ApShareUtils {
 
     /* renamed from: a */
-    private static boolean f3705a = false;
+    private static boolean isEnabled = false;
 
     /* renamed from: b */
-    private static boolean f3706b = false;
+    private static boolean isEnabled2 = false;
 
     /* renamed from: c */
-    private static String f3707c;
+    private static String text;
 
     /* renamed from: a */
-    public static String m7121a(int i) {
+    public static String buildText4(int i) {
         return (i & 255) + "." + ((i >> 8) & 255) + "." + ((i >> 16) & 255) + "." + ((i >> 24) & 255);
     }
 
     /* renamed from: a */
-    public static String m7116a(String str) {
+    public static String buildText3(String str) {
         if (str == null || str.length() == 0) {
             return "";
         }
@@ -45,14 +45,14 @@ public class ApShareUtils {
     }
 
     /* renamed from: b */
-    public static String m7111b(String str) {
+    public static String buildText(String str) {
         int lastIndexOf;
-        String m7116a = m7116a(str);
-        return (m7116a.length() <= 0 || (lastIndexOf = m7116a.lastIndexOf(46)) < 0) ? "" : m7116a.substring(lastIndexOf + 1);
+        String buildText3 = buildText3(str);
+        return (buildText3.length() <= 0 || (lastIndexOf = buildText3.lastIndexOf(46)) < 0) ? "" : buildText3.substring(lastIndexOf + 1);
     }
 
     /* renamed from: a */
-    public static String m7115a(String str, String str2) {
+    public static String buildText2(String str, String str2) {
         if (str == null) {
             return null;
         }
@@ -60,18 +60,18 @@ public class ApShareUtils {
     }
 
     /* renamed from: a */
-    public static void m7117a(OutputStream outputStream, TransmittableMediaItem transmittableMediaItem) {
-        transmittableMediaItem.m5772a();
+    public static void handleOutputStream(OutputStream outputStream, TransmittableMediaItem transmittableMediaItem) {
+        transmittableMediaItem.getMediaItem();
         PrintWriter printWriter = new PrintWriter(outputStream);
         printWriter.println(JSONUtils.toJson(new ExchangedItem(transmittableMediaItem)));
         printWriter.flush();
     }
 
     /* renamed from: a */
-    public static TransmittableMediaItem m7118a(BufferedReader bufferedReader) {
+    public static TransmittableMediaItem getTransmittableMediaItem2(BufferedReader bufferedReader) {
         new Properties();
         try {
-            return ((ExchangedItem) JSONUtils.fromJson(bufferedReader.readLine(), ExchangedItem.class)).m7097g();
+            return ((ExchangedItem) JSONUtils.fromJson(bufferedReader.readLine(), ExchangedItem.class)).getTransmittableMediaItem();
         } catch (IOException e) {
             e.printStackTrace();
             return null;
@@ -79,25 +79,25 @@ public class ApShareUtils {
     }
 
     /* renamed from: a */
-    public static void m7114a(List<TransmittableMediaItem> list, TransmittableMediaItem transmittableMediaItem, long j) {
-        TransmittableMediaItem m7113a = m7113a(list, transmittableMediaItem.m5772a().getID());
-        if (m7113a != null) {
-            Velocity m5759f = m7113a.m5759f();
-            if (m5759f == null) {
-                m5759f = new Velocity(SystemClock.uptimeMillis());
-                m7113a.m5769a(m5759f);
+    public static void handleTransmittableMediaItemList(List<TransmittableMediaItem> list, TransmittableMediaItem transmittableMediaItem, long j) {
+        TransmittableMediaItem getTransmittableMediaItem = getTransmittableMediaItem(list, transmittableMediaItem.getMediaItem().getID());
+        if (getTransmittableMediaItem != null) {
+            Velocity getVelocity = getTransmittableMediaItem.getVelocity();
+            if (getVelocity == null) {
+                getVelocity = new Velocity(SystemClock.uptimeMillis());
+                getTransmittableMediaItem.setVelocity(getVelocity);
             }
-            m7113a.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMITTING);
-            m7113a.m5771a((int) ((100 * j) / m7113a.m5772a().getSize()));
-            m5759f.m7626a(j, SystemClock.uptimeMillis());
+            getTransmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMITTING);
+            getTransmittableMediaItem.setStateValue((int) ((100 * j) / getTransmittableMediaItem.getMediaItem().getSize()));
+            getVelocity.buildText(j, SystemClock.uptimeMillis());
         }
     }
 
     /* renamed from: a */
-    public static TransmittableMediaItem m7113a(List<TransmittableMediaItem> list, String str) {
+    public static TransmittableMediaItem getTransmittableMediaItem(List<TransmittableMediaItem> list, String str) {
         if (list != null) {
             for (TransmittableMediaItem transmittableMediaItem : list) {
-                if (transmittableMediaItem.m5772a().getID().equals(str)) {
+                if (transmittableMediaItem.getMediaItem().getID().equals(str)) {
                     return transmittableMediaItem;
                 }
             }
@@ -106,41 +106,41 @@ public class ApShareUtils {
     }
 
     /* renamed from: a */
-    public static MediaItem m7119a(MediaItem mediaItem) {
+    public static MediaItem getMediaItem(MediaItem mediaItem) {
         MediaItem mediaItem2 = new MediaItem(mediaItem.getID(), 0L, mediaItem.getLocalDataSource(), "", mediaItem.getTitle(), mediaItem.getArtist(), mediaItem.getAlbum(), "", "", mediaItem.getMimeType(), 0, mediaItem.getDuration(), 0, 0, 0, 0, 0, 0, "", 0, 0, 0L, 0L, 0L, false, "", "");
         mediaItem2.setSize(mediaItem.getSize());
         return mediaItem2;
     }
 
     /* renamed from: a */
-    public static void m7112a(boolean z) {
-        f3705a = z;
+    public static void setIsEnabled(boolean z) {
+        isEnabled = z;
     }
 
     /* renamed from: b */
-    public static void m7110b(boolean z) {
-        f3706b = z;
+    public static void setIsEnabled2(boolean z) {
+        isEnabled2 = z;
     }
 
     /* renamed from: a */
-    public static void m7120a(WifiAPManager wifiAPManager) {
+    public static void handleWifiAPManager(WifiAPManager wifiAPManager) {
         if (wifiAPManager != null) {
-            if (f3705a) {
-                wifiAPManager.m7031h();
+            if (isEnabled) {
+                wifiAPManager.performAction2();
             } else {
-                wifiAPManager.m7032g();
+                wifiAPManager.performAction3();
             }
-            wifiAPManager.m7044a(f3706b);
+            wifiAPManager.updateContent2(isEnabled2);
         }
     }
 
     /* renamed from: c */
-    public static void m7109c(String str) {
-        f3707c = str;
+    public static void setTextValue(String str) {
+        text = str;
     }
 
     /* renamed from: a */
-    public static String m7122a() {
-        return f3707c;
+    public static String getTextValue() {
+        return text;
     }
 }

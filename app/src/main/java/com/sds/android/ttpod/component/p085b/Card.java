@@ -11,52 +11,52 @@ import com.sds.android.ttpod.R;
 public abstract class Card {
 
     /* renamed from: a */
-    private Context f3824a;
+    private Context context;
 
     /* renamed from: b */
-    private TextView f3825b;
+    private TextView cardTitle;
 
     /* renamed from: c */
-    private ViewGroup f3826c;
+    private ViewGroup cardContent;
 
     /* renamed from: d */
-    private View f3827d;
+    private View view;
 
     /* renamed from: b */
-    protected abstract void mo6994b();
+    protected abstract void performAction();
 
     public Card(Context context, int i) {
-        this.f3824a = context;
-        this.f3827d = View.inflate(context, R.layout.activity_setting_card, null);
-        this.f3826c = (ViewGroup) this.f3827d.findViewById(R.id.card_content);
-        this.f3825b = (TextView) this.f3827d.findViewById(R.id.card_title);
-        this.f3825b.setText(i);
+        this.context = context;
+        this.view = View.inflate(context, R.layout.activity_setting_card, null);
+        this.cardContent = (ViewGroup) this.view.findViewById(R.id.card_content);
+        this.cardTitle = (TextView) this.view.findViewById(R.id.card_title);
+        this.cardTitle.setText(i);
     }
 
     /* renamed from: d */
-    public Context m6993d() {
-        return this.f3824a;
+    public Context getContextValue() {
+        return this.context;
     }
 
     /* renamed from: a */
-    public void m6995a(boolean z) {
-        this.f3825b.setVisibility(z ? View.VISIBLE : View.GONE);
+    public void updateContent(boolean z) {
+        this.cardTitle.setVisibility(z ? View.VISIBLE : View.GONE);
     }
 
     /* renamed from: e */
-    public View m6992e() {
-        return this.f3827d;
+    public View getViewValue() {
+        return this.view;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: f */
-    public ViewGroup m6991f() {
-        return this.f3826c;
+    public ViewGroup getCardContent() {
+        return this.cardContent;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m6996a(View view) {
-        this.f3826c.addView(view);
+    public void handleView(View view) {
+        this.cardContent.addView(view);
     }
 }

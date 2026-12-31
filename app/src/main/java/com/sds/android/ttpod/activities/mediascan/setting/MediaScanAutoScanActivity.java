@@ -26,7 +26,7 @@ import java.util.Set;
 public class MediaScanAutoScanActivity extends SlidingClosableActivity {
     private static final int REQUEST_CODE_FILE_PICKER = 0;
     private static final String TAG = "MediaScanAutoScanActivity";
-    private C0760a mAdapter;
+    private ListItemAdapter5 mAdapter;
     private View mAutoScanView;
     private Set<String> mAutoScanFolderSet = new HashSet();
     private View.OnClickListener mOnClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanAutoScanActivity.1
@@ -60,7 +60,7 @@ public class MediaScanAutoScanActivity extends SlidingClosableActivity {
         View inflate = LayoutInflater.from(this).inflate(R.layout.mediascan_auto_scan_listview_footer, (ViewGroup) null);
         inflate.setOnClickListener(this.mOnClickListener);
         listView.addFooterView(inflate);
-        this.mAdapter = new C0760a();
+        this.mAdapter = new ListItemAdapter5();
         listView.setAdapter((ListAdapter) this.mAdapter);
         this.mAutoScanView = findViewById(R.id.textview_mediascan_setting_auto_scan_start);
         this.mAutoScanView.setOnClickListener(this.mOnClickListener);
@@ -82,7 +82,7 @@ public class MediaScanAutoScanActivity extends SlidingClosableActivity {
                 if (i2 != -1) {
                     return;
                 }
-                this.mAdapter.m8010a(intent.getStringArrayExtra(FilePickerActivity.KEY_EXTRA_SELECTED_FILES));
+                this.mAdapter.refreshListData29(intent.getStringArrayExtra(FilePickerActivity.KEY_EXTRA_SELECTED_FILES));
                 return;
             default:
                 return;
@@ -91,41 +91,41 @@ public class MediaScanAutoScanActivity extends SlidingClosableActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.mediascan.setting.MediaScanAutoScanActivity$a */
     /* loaded from: classes.dex */
-    private final class C0760a extends BaseAdapter {
+    private final class ListItemAdapter5 extends BaseAdapter {
 
         /* renamed from: b */
-        private List<String> f2717b;
+        private List<String> stringList2;
 
-        private C0760a() {
-            this.f2717b = new ArrayList();
-            this.f2717b.addAll(MediaScanAutoScanActivity.this.mAutoScanFolderSet);
+        private ListItemAdapter5() {
+            this.stringList2 = new ArrayList();
+            this.stringList2.addAll(MediaScanAutoScanActivity.this.mAutoScanFolderSet);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m8010a(String[] strArr) {
+        public void refreshListData29(String[] strArr) {
             int length = strArr.length;
             if (strArr != null && length != 0) {
                 for (int i = 0; i < length; i++) {
                     if (!MediaScanAutoScanActivity.this.mAutoScanFolderSet.contains(strArr[i])) {
                         MediaScanAutoScanActivity.this.mAutoScanFolderSet.add(strArr[i]);
-                        this.f2717b.add(strArr[i]);
+                        this.stringList2.add(strArr[i]);
                     }
                 }
-                LogUtils.debug(MediaScanAutoScanActivity.TAG, "setPaths=" + this.f2717b);
+                LogUtils.debug(MediaScanAutoScanActivity.TAG, "setPaths=" + this.stringList2);
                 notifyDataSetChanged();
             }
         }
 
         @Override // android.widget.Adapter
         public int getCount() {
-            return this.f2717b.size();
+            return this.stringList2.size();
         }
 
         @Override // android.widget.Adapter
         /* renamed from: a */
         public String getItem(int i) {
-            return this.f2717b.get(i);
+            return this.stringList2.get(i);
         }
 
         @Override // android.widget.Adapter
@@ -135,47 +135,47 @@ public class MediaScanAutoScanActivity extends SlidingClosableActivity {
 
         @Override // android.widget.Adapter
         public View getView(final int i, View view, ViewGroup viewGroup) {
-            C0762b c0762b;
+            ItemViewHolder4 c0762b;
             if (view == null) {
                 view = LayoutInflater.from(MediaScanAutoScanActivity.this).inflate(R.layout.mediascan_auto_scan_item, viewGroup, false);
-                C0762b c0762b2 = new C0762b((TextView) view.findViewById(R.id.textview_mediascan_exclude_item_title), (TextView) view.findViewById(R.id.textview_mediascan_exclude_item_sub_title), (ImageView) view.findViewById(R.id.imageview_mediascan_auto_scan_item_remove));
+                ItemViewHolder4 c0762b2 = new ItemViewHolder4((TextView) view.findViewById(R.id.textview_mediascan_exclude_item_title), (TextView) view.findViewById(R.id.textview_mediascan_exclude_item_sub_title), (ImageView) view.findViewById(R.id.imageview_mediascan_auto_scan_item_remove));
                 view.setTag(c0762b2);
                 c0762b = c0762b2;
             } else {
-                c0762b = (C0762b) view.getTag();
+                c0762b = (ItemViewHolder4) view.getTag();
             }
-            c0762b.f2722c.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanAutoScanActivity.a.1
+            c0762b.imageView2.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanAutoScanActivity.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
-                    MediaScanAutoScanActivity.this.mAutoScanFolderSet.remove(C0760a.this.f2717b.get(i));
-                    C0760a.this.f2717b.remove(i);
-                    C0760a.this.notifyDataSetChanged();
+                    MediaScanAutoScanActivity.this.mAutoScanFolderSet.remove(ListItemAdapter5.this.stringList2.get(i));
+                    ListItemAdapter5.this.stringList2.remove(i);
+                    ListItemAdapter5.this.notifyDataSetChanged();
                 }
             });
             String item = getItem(i);
-            c0762b.f2720a.setText(FileUtils.getFilename(item));
-            c0762b.f2721b.setText(FileUtils.getParentPath(item));
+            c0762b.textView4.setText(FileUtils.getFilename(item));
+            c0762b.textView5.setText(FileUtils.getParentPath(item));
             return view;
         }
     }
 
     /* renamed from: com.sds.android.ttpod.activities.mediascan.setting.MediaScanAutoScanActivity$b */
     /* loaded from: classes.dex */
-    private static final class C0762b {
+    private static final class ItemViewHolder4 {
 
         /* renamed from: a */
-        private TextView f2720a;
+        private TextView textView4;
 
         /* renamed from: b */
-        private TextView f2721b;
+        private TextView textView5;
 
         /* renamed from: c */
-        private ImageView f2722c;
+        private ImageView imageView2;
 
-        private C0762b(TextView textView, TextView textView2, ImageView imageView) {
-            this.f2720a = textView;
-            this.f2721b = textView2;
-            this.f2722c = imageView;
+        private ItemViewHolder4(TextView textView, TextView textView2, ImageView imageView) {
+            this.textView4 = textView;
+            this.textView5 = textView2;
+            this.imageView2 = imageView;
         }
     }
 }

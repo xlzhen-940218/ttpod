@@ -5,36 +5,36 @@ package com.sds.android.ttpod.component.p084a;
 public class EffectLevelItem {
 
     /* renamed from: a */
-    private String f3635a;
+    private String text;
 
     /* renamed from: b */
-    private int f3636b;
+    private int stateValue;
 
     /* renamed from: c */
-    private int f3637c;
+    private int stateValue2;
 
     /* renamed from: d */
-    private int f3638d;
+    private int stateValue3;
 
     public EffectLevelItem(String str, int i, int i2, int i3) {
-        this.f3635a = str;
-        this.f3636b = i;
-        this.f3637c = i2;
-        this.f3638d = i3;
+        this.text = str;
+        this.stateValue = i;
+        this.stateValue2 = i2;
+        this.stateValue3 = i3;
     }
 
     /* renamed from: a */
-    public String m7173a() {
-        return this.f3635a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public int m7164b() {
-        return this.f3636b;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: c */
-    public int m7158c() {
-        return this.f3638d;
+    public int getStateValue3() {
+        return this.stateValue3;
     }
 }

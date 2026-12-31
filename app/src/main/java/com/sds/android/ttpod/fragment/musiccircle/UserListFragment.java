@@ -85,7 +85,7 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
                     UserListFragment.this.reload();
                 } else {
-                    PopupsUtils.m6760a((int) R.string.network_error);
+                    PopupsUtils.updateContent((int) R.string.network_error);
                 }
             }
         });
@@ -95,7 +95,7 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
                 UserListFragment.this.reload();
             }
         });
-        this.mListView.addFooterView(this.mFooter.m7934a());
+        this.mListView.addFooterView(this.mFooter.getView11());
         this.mAdapter = onCreateAdapter(this.mUsers);
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         return inflate;
@@ -108,8 +108,8 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
     public void addData(List<Data> list, boolean z) {
         if (list.isEmpty()) {
             this.mRequestState = RequestState.REQUESTED_FAIL;
-            this.mFooter.m7932a(true, 8, "加载失败，点击重试...");
-            setLoadingState(StateView.EnumC2248b.FAILED);
+            this.mFooter.updateContent56(true, 8, "加载失败，点击重试...");
+            setLoadingState(StateView.ResultStatus.FAILED);
             return;
         }
         if (!z) {
@@ -118,8 +118,8 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
         this.mUsers.addAll(list);
         this.mAdapter.setDataList((List<Data>) this.mUsers);
         this.mRequestState = RequestState.REQUESTED_SUCCESS;
-        this.mFooter.m7932a(false, 8, this.mUsers.size() + " 条数据");
-        setLoadingState(StateView.EnumC2248b.SUCCESS);
+        this.mFooter.updateContent56(false, 8, this.mUsers.size() + " 条数据");
+        setLoadingState(StateView.ResultStatus.SUCCESS);
     }
 
     public void notifyDataSetChanged() {
@@ -140,19 +140,19 @@ public abstract class UserListFragment<Data extends TTPodUser> extends BaseFragm
         this.mPager.setCurrentPage(i);
     }
 
-    public void setLoadingState(StateView.EnumC2248b enumC2248b) {
+    public void setLoadingState(StateView.ResultStatus enumC2248b) {
         this.mStateView.setState(enumC2248b);
     }
 
     public void requestData(int i, int i2) {
         this.mRequestState = RequestState.REQUESTING;
-        this.mFooter.m7932a(false, 0, getString(R.string.loading));
+        this.mFooter.updateContent56(false, 0, getString(R.string.loading));
         onRequestData(i, i2);
     }
 
     public void reload() {
         this.mUsers.clear();
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         requestData(this.mPager.getCurrentPage(), 50);
     }
 

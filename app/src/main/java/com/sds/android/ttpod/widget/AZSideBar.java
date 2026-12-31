@@ -82,10 +82,10 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     private String themePanelType;
 
     /* renamed from: m */
-    private int f7468m;
+    private int stateValue16;
 
     /* renamed from: n */
-    private boolean f7469n;
+    private boolean isEnabled28;
 
     /* renamed from: o */
     private Handler handler;
@@ -112,8 +112,8 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         this.textPaint = new Paint();
         this.downAction = false;
         this.themePanelType = ThemeElement.PANEL_SONG_LIST_ITEM;
-        this.f7468m = -1;
-        this.f7469n = false;
+        this.stateValue16 = -1;
+        this.isEnabled28 = false;
         this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.AZSideBar.2
             @Override // android.os.Handler
             public void handleMessage(Message message) {
@@ -127,8 +127,8 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
                 }
             }
         };
-        m1919a(context);
-        m1918a(context, attributeSet, i);
+        handleContext9(context);
+        handleContext8(context, attributeSet, i);
     }
 
     public AZSideBar(Context context, AttributeSet attributeSet) {
@@ -146,8 +146,8 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         this.textPaint = new Paint();
         this.downAction = false;
         this.themePanelType = ThemeElement.PANEL_SONG_LIST_ITEM;
-        this.f7468m = -1;
-        this.f7469n = false;
+        this.stateValue16 = -1;
+        this.isEnabled28 = false;
         this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.AZSideBar.2
             @Override // android.os.Handler
             public void handleMessage(Message message) {
@@ -161,8 +161,8 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
                 }
             }
         };
-        m1919a(context);
-        m1918a(context, attributeSet, 0);
+        handleContext9(context);
+        handleContext8(context, attributeSet, 0);
     }
 
     public AZSideBar(Context context) {
@@ -180,8 +180,8 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         this.textPaint = new Paint();
         this.downAction = false;
         this.themePanelType = ThemeElement.PANEL_SONG_LIST_ITEM;
-        this.f7468m = -1;
-        this.f7469n = false;
+        this.stateValue16 = -1;
+        this.isEnabled28 = false;
         this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.AZSideBar.2
             @Override // android.os.Handler
             public void handleMessage(Message message) {
@@ -195,7 +195,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
                 }
             }
         };
-        m1919a(context);
+        handleContext9(context);
     }
 
     public void setIndexWords(String[] strArr) {
@@ -204,13 +204,13 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     }
 
     /* renamed from: a */
-    public void m1914a(String str, int i) {
+    public void updateContent37(String str, int i) {
         this.AtoZList.add(i, str);
-        m1920a(this.f7468m == -1 ? 0 : this.f7468m);
+        updateContent38(this.stateValue16 == -1 ? 0 : this.stateValue16);
     }
 
     /* renamed from: a */
-    private void m1919a(Context context) {
+    private void handleContext9(Context context) {
         this.textPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12.0f, context.getResources().getDisplayMetrics()));
         this.textPaint.setTypeface(Typeface.DEFAULT_BOLD);
         this.textPaint.setTextAlign(Paint.Align.CENTER);
@@ -233,31 +233,31 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
             str2 = ThemeElement.PLAYER_MUSIC_LIST_AZBAR;
             str3 = ThemeElement.PLAYER_MUSIC_LIST_AZBAR_BACKGROUND;
         }
-        this.normalBkgColor = m1910a(str2, true, this.normalBkgColor);
-        this.pressedBkgColor = m1910a(str2, false, this.pressedBkgColor);
-        this.normalTextColor = m1912a(str, str4, true, this.normalTextColor);
-        this.pressedTextColor = m1912a(str, str4, false, this.pressedTextColor);
+        this.normalBkgColor = computeValue17(str2, true, this.normalBkgColor);
+        this.pressedBkgColor = computeValue17(str2, false, this.pressedBkgColor);
+        this.normalTextColor = computeValue19(str, str4, true, this.normalTextColor);
+        this.pressedTextColor = computeValue19(str, str4, false, this.pressedTextColor);
         ThemeUtils.bindViewWithFallback(this, str3, str5);
         invalidate();
     }
 
     /* renamed from: a */
-    private int m1910a(String str, boolean z, int i) {
-        int m1911a = m1911a(str, z);
-        return 1 == m1911a ? i : m1911a;
+    private int computeValue17(String str, boolean z, int i) {
+        int computeValue18 = computeValue18(str, z);
+        return 1 == computeValue18 ? i : computeValue18;
     }
 
     /* renamed from: a */
-    private int m1912a(String str, String str2, boolean z, int i) {
-        int m1906b = m1906b(str, z);
-        if (1 == m1906b) {
-            m1906b = m1906b(str2, z);
+    private int computeValue19(String str, String str2, boolean z, int i) {
+        int computeValue16 = computeValue16(str, z);
+        if (1 == computeValue16) {
+            computeValue16 = computeValue16(str2, z);
         }
-        return 1 == m1906b ? i : m1906b;
+        return 1 == computeValue16 ? i : computeValue16;
     }
 
     /* renamed from: a */
-    private int m1911a(String str, boolean z) {
+    private int computeValue18(String str, boolean z) {
         Drawable getDrawable = ThemeManager.getDrawable(str);
         if (getDrawable instanceof ColorDrawable) {
             return ThemeManager.getColorFromDrawable((ColorDrawable) getDrawable);
@@ -280,7 +280,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     }
 
     /* renamed from: b */
-    private int m1906b(String str, boolean z) {
+    private int computeValue16(String str, boolean z) {
         Drawable getDrawable = ThemeManager.getDrawable(str);
         if (getDrawable instanceof ColorDrawable) {
             return ThemeManager.getColorFromDrawable((ColorDrawable) getDrawable);
@@ -296,7 +296,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     }
 
     /* renamed from: a */
-    private void m1918a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext8(Context context, AttributeSet attributeSet, int i) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.AZSideBar, i, 0);
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
@@ -318,7 +318,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         int paddingTop = getPaddingTop();
-        m1917a(canvas);
+        handleCanvas(canvas);
         int paddingLeft = getPaddingLeft();
         int paddingRight = getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
@@ -348,7 +348,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
                 this.downAction = true;
                 this.handler.removeMessages(0);
                 if (i != height && height >= 0 && height < this.AtoZList.size()) {
-                    m1913a(this.AtoZList.get(height), m1915a(this.AtoZList.get(height)), true);
+                    applyThemeStyle6(this.AtoZList.get(height), computeValue20(this.AtoZList.get(height)), true);
                     this.selectIndex = height;
                 }
                 invalidate();
@@ -360,7 +360,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (i != height && height >= 0 && height < this.AtoZList.size()) {
-                    m1913a(this.AtoZList.get(height), m1915a(this.AtoZList.get(height)), true);
+                    applyThemeStyle6(this.AtoZList.get(height), computeValue20(this.AtoZList.get(height)), true);
                     this.selectIndex = height;
                     invalidate();
                     break;
@@ -371,7 +371,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     }
 
     /* renamed from: a */
-    private void m1917a(Canvas canvas) {
+    private void handleCanvas(Canvas canvas) {
         int paddingLeft = getPaddingLeft();
         int paddingRight = getPaddingRight();
         int paddingTop = getPaddingTop();
@@ -399,11 +399,11 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
             }
             this.namePinyinList.add(buildKey);
         }
-        m1920a(this.f7468m == -1 ? 0 : this.f7468m);
+        updateContent38(this.stateValue16 == -1 ? 0 : this.stateValue16);
     }
 
     /* renamed from: a */
-    private int m1915a(String str) {
+    private int computeValue20(String str) {
         DebugUtils.assertNotNull(str, "letter");
         char charAt = str.toUpperCase().charAt(0);
         if (charAt < 'A' || charAt > 'Z') {
@@ -420,7 +420,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     }
 
     /* renamed from: a */
-    private void m1913a(String str, int i, boolean z) {
+    private void applyThemeStyle6(String str, int i, boolean z) {
         if (this.floatLetterTextView == null) {
             WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(VersionUpdateConst.UPDATE_HIAPK_TYPE, 920);
             int m7229a = DisplayUtils.dp2px(80);
@@ -436,7 +436,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         }
         this.floatLetterTextView.setText(str);
         if (this.onMatchedPositionChangeListener != null && z) {
-            this.f7469n = true;
+            this.isEnabled28 = true;
             this.onMatchedPositionChangeListener.positionChanged(i, str);
         }
     }
@@ -461,25 +461,25 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
 
     @Override // android.widget.AbsListView.OnScrollListener
     public void onScroll(AbsListView absListView, int i, int i2, int i3) {
-        if (this.f7469n) {
-            this.f7469n = false;
+        if (this.isEnabled28) {
+            this.isEnabled28 = false;
         } else if (!this.namePinyinList.isEmpty() && absListView.getChildCount() != 0) {
             int footerViewsCount = (i3 - ((ListView) absListView).getFooterViewsCount()) - this.namePinyinList.size();
             if (footerViewsCount > 0 && i < footerViewsCount) {
                 invalid();
-            } else if (this.f7468m != i) {
-                m1920a(i);
+            } else if (this.stateValue16 != i) {
+                updateContent38(i);
             }
         }
     }
 
     /* renamed from: a */
-    public void m1920a(int i) {
+    public void updateContent38(int i) {
         if (this.namePinyinList.size() == 0) {
-            this.f7468m = i;
+            this.stateValue16 = i;
         } else if (i >= 0 && i < this.namePinyinList.size()) {
-            this.f7468m = i;
-            m1907b(this.namePinyinList.get(i));
+            this.stateValue16 = i;
+            updateContent36(this.namePinyinList.get(i));
         }
     }
 
@@ -488,7 +488,7 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private void m1907b(String str) {
+    private void updateContent36(String str) {
         int i = 0;
         int i2 = 0;
         String[] split = str.split("\\s+");

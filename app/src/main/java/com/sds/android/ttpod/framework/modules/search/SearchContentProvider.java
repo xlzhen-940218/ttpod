@@ -11,16 +11,16 @@ import com.sds.android.ttpod.framework.storage.database.SearchSqliteDb;
 public class SearchContentProvider extends ContentProvider {
 
     /* renamed from: b */
-    private static final String f6309b = SearchContentProvider.class.getName();
+    private static final String TAG = SearchContentProvider.class.getName();
 
     /* renamed from: c */
-    private static final String f6310c = "content://" + f6309b;
+    private static final String CONST_TEXT = "content://" + TAG;
 
     /* renamed from: d */
-    private static final String f6311d = SearchMediaLinkInfo.class.getSimpleName();
+    private static final String TAG2 = SearchMediaLinkInfo.class.getSimpleName();
 
     /* renamed from: a */
-    public static final Uri CONTENT_URI = Uri.parse(f6310c + "/" + f6311d + "/");
+    public static final Uri CONTENT_URI = Uri.parse(CONST_TEXT + "/" + TAG2 + "/");
 
     @Override // android.content.ContentProvider
     public boolean onCreate() {

@@ -58,7 +58,7 @@ public class DefaultVideoActivity extends BaseActivity implements MediaControlle
             switch (i4) {
                 case -1010:
                 case -1007:
-                    DefaultVideoActivity.this.mInstallStormDialog = VideoPlayManager.m5818a(DefaultVideoActivity.this, R.string.system_codec_not_support, null, null, false, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.activities.DefaultVideoActivity.3.1
+                    DefaultVideoActivity.this.mInstallStormDialog = VideoPlayManager.getMessageDialog(DefaultVideoActivity.this, R.string.system_codec_not_support, null, null, false, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.activities.DefaultVideoActivity.3.1
                         @Override // android.content.DialogInterface.OnClickListener
                         public void onClick(DialogInterface dialogInterface, int i5) {
                             DefaultVideoActivity.this.finish();
@@ -76,7 +76,7 @@ public class DefaultVideoActivity extends BaseActivity implements MediaControlle
             }
             if (DefaultVideoActivity.this.mInstallStormDialog == null || !DefaultVideoActivity.this.mInstallStormDialog.isShowing()) {
                 DefaultVideoActivity.this.finish();
-                PopupsUtils.m6760a(i3);
+                PopupsUtils.updateContent(i3);
                 DefaultVideoActivity.this.mInstallStormDialog = null;
             }
             return true;
@@ -123,7 +123,7 @@ public class DefaultVideoActivity extends BaseActivity implements MediaControlle
         LogUtils.info(LOG_TAG, "url:" + this.mVideoUrl);
         this.mVideoView.setVideoURI(Uri.parse(this.mVideoUrl));
         this.mVideoView.setVideoTitle(this.mVideoTitle);
-        this.mVideoView.mo1689b();
+        this.mVideoView.performAction66();
         this.mVideoView.setLapseChangedListener(this);
         this.mMediaController = new MediaController(this);
         this.mVideoView.setMediaController(this.mMediaController);
@@ -160,9 +160,9 @@ public class DefaultVideoActivity extends BaseActivity implements MediaControlle
         this.mBufferingAnimation.setVisibility(View.VISIBLE);
         this.mBufferingAnimation.startAnimation(AnimationUtils.loadAnimation(this, R.anim.unlimited_rotate));
         this.mBufferingPercentage.setVisibility(View.VISIBLE);
-        this.mVideoView.mo1690a(this.mPositionWhenPaused);
+        this.mVideoView.updateContent42(this.mPositionWhenPaused);
         if (SDKVersionUtils.sdkThan13()) {
-            this.mVideoView.m1858d();
+            this.mVideoView.performAction57();
         }
     }
 
@@ -173,7 +173,7 @@ public class DefaultVideoActivity extends BaseActivity implements MediaControlle
         LogUtils.info(LOG_TAG, "onPause");
         getWindow().getDecorView().setKeepScreenOn(false);
         this.mPositionWhenPaused = this.mVideoView.getCurrentPosition();
-        this.mVideoView.mo1688c();
+        this.mVideoView.performAction65();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -181,8 +181,8 @@ public class DefaultVideoActivity extends BaseActivity implements MediaControlle
     public void onStop() {
         super.onStop();
         LogUtils.info(LOG_TAG, "onStop");
-        this.mVideoView.m1871a();
-        this.mVideoView.m1850g();
+        this.mVideoView.performAction58();
+        this.mVideoView.performAction56();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

@@ -134,7 +134,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
         this.mFragment.setArguments(bundle2);
         beginTransaction.replace(R.id.layout_fragment, this.mFragment);
         beginTransaction.commit();
-        KtvSongControl.m8118a().m8114a((KtvConnectCallback) this);
+        KtvSongControl.getKtvSongControl().setKtvConnectCallback((KtvConnectCallback) this);
         bindView();
     }
 
@@ -157,7 +157,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
             this.mViewKtvSelectSong.setVisibility(View.VISIBLE);
             this.mViewKtvConnect.setVisibility(View.GONE);
             this.mViewPlayAllSong.setVisibility(View.GONE);
-        } else if (!KtvSongControl.m8118a().m8104c()) {
+        } else if (!KtvSongControl.getKtvSongControl().loadPreferenceValue4()) {
             this.mViewKtvSelectSong.setVisibility(View.GONE);
             this.mViewKtvConnect.setVisibility(View.VISIBLE);
             this.mViewPlayAllSong.setVisibility(View.GONE);
@@ -188,7 +188,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
     }
 
     private boolean handlerStopEdit() {
-        if (PopupsUtils.m6716b()) {
+        if (PopupsUtils.checkCondition()) {
             this.mFragment.onStopEditRequested();
             return true;
         }
@@ -220,7 +220,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
         if (i == 8 && i2 == 2) {
             String stringExtra = intent.getStringExtra("code");
             LogUtils.debug(LOG_TAG, "onActivityResult code=" + stringExtra);
-            KtvSongControl.m8118a().m8116a(this, stringExtra);
+            KtvSongControl.getKtvSongControl().savePreferenceValue4(this, stringExtra);
         }
     }
 
@@ -244,7 +244,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                     //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_KTV_DOWNLOAD_PLUGIN, SPage.PAGE_KTV, SPage.PAGE_NONE);
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_unavailable);
+                PopupsUtils.updateContent((int) R.string.network_unavailable);
             }
         }, R.string.cancel, (BaseDialog.OnClickListener) null);
         messageDialog.show();
@@ -268,7 +268,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                 }
             }, null);
         }
-        this.mDownloadDialog.m8125a(0, 0);
+        this.mDownloadDialog.updateContent3(0, 0);
         this.mDownloadDialog.show();
     }
 
@@ -321,12 +321,12 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
             this.mKtvMediaListFragment.addMedia(hasLocalMedia());
             //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_KTV_SELECT_MUSIC, SPage.PAGE_KTV, SPage.PAGE_KTV_CHOOSE_MEDIA);
         } else if (view == this.mViewKtvConnect) {
-            if (!KtvSongControl.m8108b(this)) {
+            if (!KtvSongControl.checkCondition(this)) {
                 showDownloadDialog();
                 return;
             }
-            KtvSongControl.m8118a();
-            KtvSongControl.m8117a((Context) this);
+            KtvSongControl.getKtvSongControl();
+            KtvSongControl.handleContext2((Context) this);
             //StatisticUtils.m4917a(167, (int) 65537, 1L);
             //SUserUtils.m4951b("PAGE_CLICK", SAction.ACTION_KTV_CONNECTION, SPage.PAGE_KTV, SPage.PAGE_KTV_CONNECTION);
         } else if (view == this.mViewPlayAllSong) {
@@ -343,7 +343,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
             }
         }
         if (arrayList.size() > 0) {
-            KtvSongControl.m8118a().m8115a(this, arrayList);
+            KtvSongControl.getKtvSongControl().savePreferenceValue3(this, arrayList);
         } else {
             this.mKtvMediaListFragment.addMedia(hasLocalMedia());
         }
@@ -360,7 +360,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
     /* JADX INFO: Access modifiers changed from: private */
     public void downLoadApk(String str, String str2) {
         if (StringUtils.isEmpty(str)) {
-            PopupsUtils.m6721a("无法获取插件下载地址?");
+            PopupsUtils.showPopup2("无法获取插件下载地址?");
             return;
         }
         //StatisticUtils.m4910a("ktv", "click", "download");
@@ -405,7 +405,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                     CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_ALL_UPGRADE_PROGRESS_INFO, KtvActivity.this.mDownloadTaskInfo), ModuleID.VERSION);
                     if (5 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() || 3 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() || 4 == KtvActivity.this.mDownloadTaskInfo.getState().intValue()) {
                         KtvActivity.this.mIsStopDownloading = true;
-                        if (4 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() && !KtvSongControl.m8108b(KtvActivity.this)) {
+                        if (4 == KtvActivity.this.mDownloadTaskInfo.getState().intValue() && !KtvSongControl.checkCondition(KtvActivity.this)) {
                             FragmentLoaderActivity.installPlugin(KtvActivity.this, KtvActivity.this.mDownloadTaskInfo.getSavePath());
                         }
                     }
@@ -430,7 +430,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
             this.mIsStopDownloading = false;
         }
         if (this.mDownloadDialog != null) {
-            this.mDownloadDialog.m8125a(downloadTaskInfo.getDownloadLength(), downloadTaskInfo.getFileLength().intValue());
+            this.mDownloadDialog.updateContent3(downloadTaskInfo.getDownloadLength(), downloadTaskInfo.getFileLength().intValue());
         }
     }
 
@@ -450,7 +450,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                 updateView();
                 return;
             case 4:
-                PopupsUtils.m6721a("下载完成?");
+                PopupsUtils.showPopup2("下载完成?");
                 updateProgress(downloadTaskInfo);
                 new Handler().postDelayed(new Runnable() { // from class: com.sds.android.ttpod.activities.ktv.KtvActivity.7
                     @Override // java.lang.Runnable
@@ -460,7 +460,7 @@ public class KtvActivity extends SlidingClosableActivity implements View.OnClick
                         }
                     }
                 }, TIME_DELAY_DISMISS);
-                if (!KtvSongControl.m8108b(this)) {
+                if (!KtvSongControl.checkCondition(this)) {
                     FragmentLoaderActivity.installPlugin(this, downloadTaskInfo.getSavePath());
                 }
                 this.mIsStopDownloading = true;

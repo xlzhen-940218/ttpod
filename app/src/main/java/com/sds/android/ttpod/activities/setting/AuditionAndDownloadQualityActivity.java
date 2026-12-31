@@ -27,11 +27,11 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
     private static final int ID_DOWNLOAD_NORMAL_QUALITY = 6;
     private SettingCard mAuditionSettingCard;
     private SettingCard mDownloadSettingCard;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.AuditionAndDownloadQualityActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.AuditionAndDownloadQualityActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
-            switch (actionItem.m7005e()) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
+            switch (actionItem.getStateValue()) {
                 case 1:
                 case 2:
                 case 3:
@@ -56,7 +56,7 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
         super.onCreate(bundle);
         setPage(SPage.PAGE_AUDITION_AND_DOWNLOAD_QUALITY);
         setContentView(R.layout.activity_setting_audition_download_quality);
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         this.mAuditionSettingCard = buildAuditionSettingCard(R.string.setting_quality_audition_title);
         this.mDownloadSettingCard = buildDownloadSettingCard(R.string.setting_quality_download_title);
         addViewsToGroup();
@@ -64,9 +64,9 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
 
     private void addViewsToGroup() {
         ViewGroup viewGroup = (ViewGroup) findViewById(R.id.setting_card_container_audition_down_quality);
-        viewGroup.addView(this.mAuditionSettingCard.m6992e());
+        viewGroup.addView(this.mAuditionSettingCard.getViewValue());
         viewGroup.addView(buildDescriptionView(R.string.setting_quality_audition_desc));
-        viewGroup.addView(this.mDownloadSettingCard.m6992e());
+        viewGroup.addView(this.mDownloadSettingCard.getViewValue());
         viewGroup.addView(buildDescriptionView(R.string.setting_quality_dowload_desc));
     }
 
@@ -119,24 +119,24 @@ public class AuditionAndDownloadQualityActivity extends SlidingClosableActivity 
     /* JADX INFO: Access modifiers changed from: private */
     public void updateAuditionSettingItemActionIcon(ActionItem actionItem) {
         cleanSettingItemActionIcon(this.mAuditionSettingCard);
-        ((SettingItem) actionItem).m7782a(getResources().getDrawable(R.drawable.img_setting_single_choice_checked));
-        this.mAuditionSettingCard.m7796c();
-        Preferences.setAuditionQualityWifi(getQualityById(actionItem.m7005e()));
+        ((SettingItem) actionItem).setDrawable2(getResources().getDrawable(R.drawable.img_setting_single_choice_checked));
+        this.mAuditionSettingCard.performAction2();
+        Preferences.setAuditionQualityWifi(getQualityById(actionItem.getStateValue()));
 
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void updateDownloadSettingItemActionIcon(ActionItem actionItem) {
         cleanSettingItemActionIcon(this.mDownloadSettingCard);
-        ((SettingItem) actionItem).m7782a(getResources().getDrawable(R.drawable.img_setting_single_choice_checked));
-        this.mDownloadSettingCard.m7796c();
-        Preferences.setAutoDownloadAudioQuality(getQualityById(actionItem.m7005e()));
+        ((SettingItem) actionItem).setDrawable2(getResources().getDrawable(R.drawable.img_setting_single_choice_checked));
+        this.mDownloadSettingCard.performAction2();
+        Preferences.setAutoDownloadAudioQuality(getQualityById(actionItem.getStateValue()));
 
     }
 
     private void cleanSettingItemActionIcon(SettingCard settingCard) {
-        for (SettingItem settingItem : settingCard.m7802a()) {
-            settingItem.m7782a((Drawable) new ColorDrawable(0));
+        for (SettingItem settingItem : settingCard.getSettingItemArray()) {
+            settingItem.setDrawable2((Drawable) new ColorDrawable(0));
         }
     }
 }

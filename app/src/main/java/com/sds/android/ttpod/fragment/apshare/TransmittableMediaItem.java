@@ -9,143 +9,143 @@ import com.sds.android.ttpod.media.mediastore.MediaItem;
 public class TransmittableMediaItem {
 
     /* renamed from: a */
-    private MediaItem f4931a;
+    private MediaItem mediaItem;
 
     /* renamed from: b */
-    private int f4932b;
+    private int stateValue;
 
     /* renamed from: c */
-    private EnumC1381a f4933c;
+    private StateType stateType;
 
     /* renamed from: d */
-    private Velocity f4934d;
+    private Velocity velocity;
 
     /* renamed from: e */
-    private String f4935e;
+    private String text;
 
     /* renamed from: f */
-    private String f4936f;
+    private String text2;
 
     /* renamed from: g */
-    private String f4937g;
+    private String text3;
 
     /* renamed from: h */
-    private long f4938h;
+    private long timeMs;
 
     /* renamed from: i */
-    private String f4939i;
+    private String text4;
 
     /* renamed from: a */
-    public MediaItem m5772a() {
-        return this.f4931a;
+    public MediaItem getMediaItem() {
+        return this.mediaItem;
     }
 
-    public TransmittableMediaItem(MediaItem mediaItem, int i, EnumC1381a enumC1381a) {
-        this.f4933c = EnumC1381a.TRANSMIT_IDLE;
-        this.f4931a = mediaItem;
-        this.f4932b = i;
-        this.f4933c = enumC1381a;
-        this.f4934d = null;
-        this.f4935e = "";
-        this.f4936f = "";
+    public TransmittableMediaItem(MediaItem mediaItem, int i, StateType enumC1381a) {
+        this.stateType = StateType.TRANSMIT_IDLE;
+        this.mediaItem = mediaItem;
+        this.stateValue = i;
+        this.stateType = enumC1381a;
+        this.velocity = null;
+        this.text = "";
+        this.text2 = "";
     }
 
     public TransmittableMediaItem(MediaItem mediaItem) {
-        this(mediaItem, 0, EnumC1381a.TRANSMIT_IDLE);
+        this(mediaItem, 0, StateType.TRANSMIT_IDLE);
     }
 
     /* renamed from: b */
-    public String m5766b() {
-        return this.f4939i;
+    public String getText4() {
+        return this.text4;
     }
 
     /* renamed from: a */
-    public void m5767a(String str) {
-        this.f4939i = str;
+    public void setText4(String str) {
+        this.text4 = str;
     }
 
     /* renamed from: c */
-    public String m5764c() {
-        return this.f4935e;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public void m5765b(String str) {
+    public void updateContent3(String str) {
         if (str == null && str.equals("")) {
             str = EnvironmentCompat.MEDIA_UNKNOWN;
         }
-        this.f4935e = str;
+        this.text = str;
     }
 
     /* renamed from: d */
-    public String m5762d() {
-        return this.f4936f;
+    public String getText2() {
+        return this.text2;
     }
 
     /* renamed from: c */
-    public void m5763c(String str) {
+    public void updateContent2(String str) {
         if (str == null && str.equals("")) {
             str = EnvironmentCompat.MEDIA_UNKNOWN;
         }
-        this.f4936f = str;
+        this.text2 = str;
     }
 
     /* renamed from: e */
-    public String m5760e() {
-        return this.f4937g;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: d */
-    public void m5761d(String str) {
+    public void updateContent(String str) {
         if (str == null && str.equals("")) {
             str = EnvironmentCompat.MEDIA_UNKNOWN;
         }
-        this.f4937g = str;
+        this.text3 = str;
     }
 
     /* renamed from: f */
-    public Velocity m5759f() {
-        return this.f4934d;
+    public Velocity getVelocity() {
+        return this.velocity;
     }
 
     /* renamed from: a */
-    public void m5769a(Velocity velocity) {
-        this.f4934d = velocity;
+    public void setVelocity(Velocity velocity) {
+        this.velocity = velocity;
     }
 
     /* renamed from: a */
-    public void m5770a(long j) {
-        this.f4938h = j;
+    public void setTimeMs(long j) {
+        this.timeMs = j;
     }
 
     /* renamed from: g */
-    public int m5758g() {
-        return this.f4932b;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: a */
-    public void m5771a(int i) {
-        this.f4932b = i;
+    public void setStateValue(int i) {
+        this.stateValue = i;
     }
 
     /* renamed from: h */
-    public EnumC1381a m5757h() {
-        return this.f4933c;
+    public StateType getStateType() {
+        return this.stateType;
     }
 
     /* renamed from: a */
-    public void m5768a(EnumC1381a enumC1381a) {
-        this.f4933c = enumC1381a;
+    public void setStateType(StateType enumC1381a) {
+        this.stateType = enumC1381a;
     }
 
     public String toString() {
-        return "title: " + this.f4931a.getTitle() + ", sender: " + this.f4935e + ", receiver: " + this.f4936f;
+        return "title: " + this.mediaItem.getTitle() + ", sender: " + this.text + ", receiver: " + this.text2;
     }
 
     /* compiled from: TransmittableMediaItem.java */
     /* renamed from: com.sds.android.ttpod.fragment.apshare.a$a */
     /* loaded from: classes.dex */
-    public enum EnumC1381a {
+    public enum StateType {
         TRANSMIT_IDLE(0),
         WAITING(1),
         TRANSMITTING(2),
@@ -155,7 +155,7 @@ public class TransmittableMediaItem {
         
         private int mValue;
 
-        EnumC1381a(int i) {
+        StateType(int i) {
             this.mValue = i;
         }
 
@@ -163,7 +163,7 @@ public class TransmittableMediaItem {
             return this.mValue;
         }
 
-        public EnumC1381a valueOf(int i) {
+        public StateType valueOf(int i) {
             return (i < 0 || i > 3) ? TRANSMIT_IDLE : values()[i];
         }
     }

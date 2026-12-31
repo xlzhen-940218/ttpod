@@ -68,7 +68,7 @@ public abstract class GridViewFragment<D> extends SlidingClosableFragment implem
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7193a((CharSequence) onLoadTitleText());
+        getActionBarController().updateContent20((CharSequence) onLoadTitleText());
         this.mLoadView = (NetworkLoadView) view.findViewById(R.id.loading_view);
         this.mGridView = (GridView) view.findViewById(R.id.double_item_list_grid_view);
         this.mGridView.setNumColumns(this.mNumColumns);
@@ -86,17 +86,17 @@ public abstract class GridViewFragment<D> extends SlidingClosableFragment implem
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onLoadFinished() {
-        this.mLoadView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+        this.mLoadView.setLoadState(NetworkLoadView.StateType.LOADING);
     }
 
     public void updateDataList(ArrayList<D> arrayList) {
         if (isViewAccessAble()) {
             this.mDataLoading = false;
             if (arrayList == null || arrayList.size() == 0) {
-                this.mLoadView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadView.setLoadState(NetworkLoadView.StateType.FAILED);
                 return;
             }
-            this.mLoadView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mLoadView.setLoadState(NetworkLoadView.StateType.IDLE);
             this.mGridListAdapter.setDataList((List) arrayList);
         }
     }

@@ -8,10 +8,10 @@ import android.widget.ListAdapter;
 public class ItemExpandableListAdapter extends AbstractExpandableListAdapter {
 
     /* renamed from: a */
-    private int f8338a;
+    private int stateValue;
 
     /* renamed from: c */
-    private int f8339c;
+    private int stateValue2;
 
     public ItemExpandableListAdapter(ListAdapter listAdapter, int i, int i2) {
         super(listAdapter);
@@ -21,24 +21,24 @@ public class ItemExpandableListAdapter extends AbstractExpandableListAdapter {
         if (i2 < 0) {
             throw new IllegalArgumentException("expandableViewId can NOT be negative");
         }
-        this.f8338a = i;
-        this.f8339c = i2;
+        this.stateValue = i;
+        this.stateValue2 = i2;
     }
 
     @Override // com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter
     /* renamed from: a */
-    public View mo1258a(View view) {
-        if (this.f8338a > 0) {
-            return view.findViewById(this.f8338a);
+    public View getViewValue6(View view) {
+        if (this.stateValue > 0) {
+            return view.findViewById(this.stateValue);
         }
         return null;
     }
 
     @Override // com.sds.android.ttpod.widget.expandablelist.AbstractExpandableListAdapter
     /* renamed from: b */
-    public View mo1257b(View view) {
-        if (this.f8339c > 0) {
-            return view.findViewById(this.f8339c);
+    public View getViewValue5(View view) {
+        if (this.stateValue2 > 0) {
+            return view.findViewById(this.stateValue2);
         }
         return null;
     }

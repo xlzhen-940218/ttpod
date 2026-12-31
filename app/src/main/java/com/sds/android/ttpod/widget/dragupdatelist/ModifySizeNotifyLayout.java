@@ -11,36 +11,36 @@ import android.view.ViewGroup;
 public class ModifySizeNotifyLayout extends ViewGroup {
 
     /* renamed from: a */
-    private int f8278a;
+    private int stateValue;
 
     /* renamed from: b */
-    private int f8279b;
+    private int stateValue2;
 
     /* renamed from: c */
-    private InterfaceC2270a f8280c;
+    private ActionCallback actionCallback;
 
     /* renamed from: d */
-    private Handler f8281d;
+    private Handler handler;
 
     /* renamed from: com.sds.android.ttpod.widget.dragupdatelist.ModifySizeNotifyLayout$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2270a {
+    public interface ActionCallback {
         /* renamed from: b */
-        void mo1318b(int i);
+        void updateContent39(int i);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1331a(int i, int i2) {
-        int i3 = ((int) ((this.f8278a - i) * 0.5f)) + i;
+    public void updateContent3(int i, int i2) {
+        int i3 = ((int) ((this.stateValue - i) * 0.5f)) + i;
         if (i3 <= i + 4) {
-            m1328b(i);
-            this.f8279b = i2;
-            m1329b();
+            updateContent2(i);
+            this.stateValue2 = i2;
+            performAction();
             return;
         }
-        m1328b(i3);
-        this.f8281d.sendEmptyMessageDelayed(this.f8279b, 17L);
+        updateContent2(i3);
+        this.handler.sendEmptyMessageDelayed(this.stateValue2, 17L);
     }
 
     public ModifySizeNotifyLayout(Context context) {
@@ -53,15 +53,15 @@ public class ModifySizeNotifyLayout extends ViewGroup {
 
     public ModifySizeNotifyLayout(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8281d = new Handler() { // from class: com.sds.android.ttpod.widget.dragupdatelist.ModifySizeNotifyLayout.1
+        this.handler = new Handler() { // from class: com.sds.android.ttpod.widget.dragupdatelist.ModifySizeNotifyLayout.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
                     case 3:
-                        ModifySizeNotifyLayout.this.m1331a(ModifySizeNotifyLayout.this.getChildAt(0).getMeasuredHeight() + ModifySizeNotifyLayout.this.getPaddingBottom() + ModifySizeNotifyLayout.this.getPaddingTop(), 5);
+                        ModifySizeNotifyLayout.this.updateContent3(ModifySizeNotifyLayout.this.getChildAt(0).getMeasuredHeight() + ModifySizeNotifyLayout.this.getPaddingBottom() + ModifySizeNotifyLayout.this.getPaddingTop(), 5);
                         return;
                     case 4:
-                        ModifySizeNotifyLayout.this.m1331a(ModifySizeNotifyLayout.this.getPaddingBottom(), 0);
+                        ModifySizeNotifyLayout.this.updateContent3(ModifySizeNotifyLayout.this.getPaddingBottom(), 0);
                         return;
                     default:
                         return;
@@ -71,91 +71,91 @@ public class ModifySizeNotifyLayout extends ViewGroup {
         if (getPaddingBottom() != 0) {
             setPadding(getPaddingLeft(), getPaddingTop(), getPaddingRight(), 0);
         }
-        this.f8278a = getPaddingBottom();
-        this.f8279b = 0;
+        this.stateValue = getPaddingBottom();
+        this.stateValue2 = 0;
     }
 
-    public void setOnShowStateChangedListener(InterfaceC2270a interfaceC2270a) {
-        this.f8280c = interfaceC2270a;
+    public void setOnShowStateChangedListener(ActionCallback interfaceC2270a) {
+        this.actionCallback = interfaceC2270a;
     }
 
     public int getShowState() {
-        return this.f8279b;
+        return this.stateValue2;
     }
 
     /* renamed from: a */
-    public boolean m1332a(int i) {
-        if (this.f8279b == 3 || this.f8279b == 4 || this.f8279b == 5) {
+    public boolean checkCondition(int i) {
+        if (this.stateValue2 == 3 || this.stateValue2 == 4 || this.stateValue2 == 5) {
             return true;
         }
         if (i < getPaddingBottom()) {
             i = getPaddingBottom();
         }
         if (i == getPaddingBottom()) {
-            if (this.f8279b == 0) {
+            if (this.stateValue2 == 0) {
                 return false;
             }
-            m1328b(i);
-            this.f8279b = 0;
-            m1329b();
+            updateContent2(i);
+            this.stateValue2 = 0;
+            performAction();
         } else if (i > getPaddingBottom()) {
-            m1328b(i);
+            updateContent2(i);
             if (i > getChildAt(0).getMeasuredHeight() + getPaddingTop() + getPaddingBottom()) {
-                if (this.f8279b != 2) {
-                    this.f8279b = 2;
-                    m1329b();
+                if (this.stateValue2 != 2) {
+                    this.stateValue2 = 2;
+                    performAction();
                 }
-            } else if (this.f8279b != 1) {
-                this.f8279b = 1;
-                m1329b();
+            } else if (this.stateValue2 != 1) {
+                this.stateValue2 = 1;
+                performAction();
             }
         }
         return true;
     }
 
     /* renamed from: b */
-    private void m1328b(int i) {
-        if (this.f8278a != i) {
-            this.f8278a = i;
+    private void updateContent2(int i) {
+        if (this.stateValue != i) {
+            this.stateValue = i;
             requestLayout();
         }
     }
 
     /* renamed from: b */
-    private void m1329b() {
-        if (this.f8280c != null) {
-            this.f8280c.mo1318b(this.f8279b);
+    private void performAction() {
+        if (this.actionCallback != null) {
+            this.actionCallback.updateContent39(this.stateValue2);
         }
     }
 
     /* renamed from: a */
-    public void m1333a() {
-        if (this.f8279b == 2) {
-            this.f8279b = 3;
-            this.f8281d.sendEmptyMessage(this.f8279b);
-            m1329b();
-        } else if (this.f8279b == 1 || this.f8279b == 5) {
-            this.f8279b = 4;
-            this.f8281d.sendEmptyMessage(this.f8279b);
-            m1329b();
+    public void performAction2() {
+        if (this.stateValue2 == 2) {
+            this.stateValue2 = 3;
+            this.handler.sendEmptyMessage(this.stateValue2);
+            performAction();
+        } else if (this.stateValue2 == 1 || this.stateValue2 == 5) {
+            this.stateValue2 = 4;
+            this.handler.sendEmptyMessage(this.stateValue2);
+            performAction();
         }
     }
 
     @Override // android.view.View
     protected void onMeasure(int i, int i2) {
-        m1327b(i, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), this.f8278a);
+        updateContent(i, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), this.stateValue);
     }
 
     /* renamed from: b */
-    private void m1327b(int i, int i2) {
+    private void updateContent(int i, int i2) {
         View childAt = getChildAt(0);
         if (childAt.getLayoutParams() == null) {
             childAt.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
         }
         measureChild(childAt, i, i2);
-        if (this.f8279b == 5) {
-            this.f8278a = childAt.getMeasuredHeight() + getPaddingBottom() + getPaddingTop();
+        if (this.stateValue2 == 5) {
+            this.stateValue = childAt.getMeasuredHeight() + getPaddingBottom() + getPaddingTop();
         }
     }
 

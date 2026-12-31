@@ -18,36 +18,36 @@ import com.sds.android.ttpod.R;
 public class TTWebViewClient extends WebViewClient {
 
     /* renamed from: a */
-    private String f8370a;
+    private String text4;
 
     /* renamed from: b */
-    private Context f8371b;
+    private Context context5;
 
     /* renamed from: c */
-    private InterfaceC2289a f8372c;
+    private ActionCallback28 actionCallback28;
 
     /* renamed from: d */
-    private View f8373d;
+    private View view9;
 
     /* renamed from: e */
-    private Button f8374e;
+    private Button reloadButton;
 
     /* renamed from: f */
-    private long f8375f;
+    private long timeMs8;
 
     /* renamed from: g */
-    private long f8376g;
+    private long timeMs9;
 
     /* renamed from: h */
-    private boolean f8377h;
+    private boolean isEnabled38;
 
     /* renamed from: i */
-    private Handler f8378i;
+    private Handler handler4;
 
     /* compiled from: TTWebViewClient.java */
     /* renamed from: com.sds.android.ttpod.widget.h$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2289a {
+    public interface ActionCallback28 {
         void onLoadResource(WebView webView, String str);
 
         boolean onOverrideUrlLoadingEvent(WebView webView, String str);
@@ -62,49 +62,49 @@ public class TTWebViewClient extends WebViewClient {
     }
 
     public TTWebViewClient(Context context) {
-        this.f8375f = 0L;
-        this.f8376g = 0L;
-        this.f8377h = true;
-        this.f8378i = new Handler();
-        this.f8371b = context;
+        this.timeMs8 = 0L;
+        this.timeMs9 = 0L;
+        this.isEnabled38 = true;
+        this.handler4 = new Handler();
+        this.context5 = context;
     }
 
-    public TTWebViewClient(Context context, InterfaceC2289a interfaceC2289a, View view) {
+    public TTWebViewClient(Context context, ActionCallback28 interfaceC2289a, View view) {
         this(context);
-        this.f8372c = interfaceC2289a;
-        this.f8373d = view;
-        this.f8373d.setVisibility(View.INVISIBLE);
-        this.f8374e = (Button) this.f8373d.findViewById(R.id.reload_button);
-        this.f8374e.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.h.1
+        this.actionCallback28 = interfaceC2289a;
+        this.view9 = view;
+        this.view9.setVisibility(View.INVISIBLE);
+        this.reloadButton = (Button) this.view9.findViewById(R.id.reload_button);
+        this.reloadButton.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.h.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                if (TTWebViewClient.this.f8372c != null) {
-                    TTWebViewClient.this.f8372c.onReloadEvent();
+                if (TTWebViewClient.this.actionCallback28 != null) {
+                    TTWebViewClient.this.actionCallback28.onReloadEvent();
                 }
             }
         });
     }
 
     /* renamed from: a */
-    public void m1236a() {
-        if (this.f8374e != null) {
-            this.f8374e.setOnClickListener(null);
+    public void setupClickListeners() {
+        if (this.reloadButton != null) {
+            this.reloadButton.setOnClickListener(null);
         }
     }
 
     /* renamed from: a */
-    public void m1235a(InterfaceC2289a interfaceC2289a) {
-        this.f8372c = interfaceC2289a;
+    public void setActionCallback28(ActionCallback28 interfaceC2289a) {
+        this.actionCallback28 = interfaceC2289a;
     }
 
     @Override // android.webkit.WebViewClient
     public boolean shouldOverrideUrlLoading(WebView webView, String str) {
         if (EnvironmentUtils.DeviceConfig.isConnected()) {
-            if (this.f8370a == null || !this.f8370a.equals(str)) {
-                this.f8370a = str;
+            if (this.text4 == null || !this.text4.equals(str)) {
+                this.text4 = str;
                 webView.getSettings().setBlockNetworkImage(true);
-                if (this.f8372c != null) {
-                    return this.f8372c.onOverrideUrlLoadingEvent(webView, str);
+                if (this.actionCallback28 != null) {
+                    return this.actionCallback28.onOverrideUrlLoadingEvent(webView, str);
                 }
                 return false;
             }
@@ -115,37 +115,37 @@ public class TTWebViewClient extends WebViewClient {
 
     @Override // android.webkit.WebViewClient
     public void onLoadResource(WebView webView, String str) {
-        if (this.f8372c != null) {
-            this.f8372c.onLoadResource(webView, str);
+        if (this.actionCallback28 != null) {
+            this.actionCallback28.onLoadResource(webView, str);
         }
     }
 
     @Override // android.webkit.WebViewClient
     public void onPageStarted(WebView webView, String str, Bitmap bitmap) {
-        if (this.f8372c != null) {
-            this.f8372c.onPageStartedEvent(webView, str, bitmap);
+        if (this.actionCallback28 != null) {
+            this.actionCallback28.onPageStartedEvent(webView, str, bitmap);
         }
-        ((TTWebView) webView).setState(TTWebView.EnumC2249a.WEBVIEW_PAGE_START);
+        ((TTWebView) webView).setState(TTWebView.StateType2.WEBVIEW_PAGE_START);
     }
 
     @Override // android.webkit.WebViewClient
     public void onPageFinished(WebView webView, String str) {
         webView.getSettings().setBlockNetworkImage(false);
-        this.f8370a = "";
-        ((TTWebView) webView).m1449a();
-        if (this.f8372c != null) {
-            this.f8372c.onPageFinishedEvent(webView, str);
+        this.text4 = "";
+        ((TTWebView) webView).performAction();
+        if (this.actionCallback28 != null) {
+            this.actionCallback28.onPageFinishedEvent(webView, str);
         }
-        ((TTWebView) webView).setState(TTWebView.EnumC2249a.WEBVIEW_PAGE_FINISHED);
-        this.f8376g = System.currentTimeMillis() - this.f8375f;
-        if (this.f8376g > 1000) {
-            if (this.f8373d.getVisibility() == View.VISIBLE) {
+        ((TTWebView) webView).setState(TTWebView.StateType2.WEBVIEW_PAGE_FINISHED);
+        this.timeMs9 = System.currentTimeMillis() - this.timeMs8;
+        if (this.timeMs9 > 1000) {
+            if (this.view9.getVisibility() == View.VISIBLE) {
                 webView.goBack();
             }
-            this.f8378i.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.widget.h.2
+            this.handler4.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.widget.h.2
                 @Override // java.lang.Runnable
                 public void run() {
-                    TTWebViewClient.this.f8373d.setVisibility(View.GONE);
+                    TTWebViewClient.this.view9.setVisibility(View.GONE);
                 }
             }, 1000L);
         }
@@ -154,13 +154,13 @@ public class TTWebViewClient extends WebViewClient {
     @Override // android.webkit.WebViewClient
     public void onReceivedError(WebView webView, int i, String str, String str2) {
         super.onReceivedError(webView, i, str, str2);
-        if (this.f8372c != null) {
-            this.f8377h = this.f8372c.onReceivedErrorEvent(webView, i, str, str2);
+        if (this.actionCallback28 != null) {
+            this.isEnabled38 = this.actionCallback28.onReceivedErrorEvent(webView, i, str, str2);
         }
-        if (this.f8377h) {
-            this.f8373d.setVisibility(View.VISIBLE);
-            ((TTWebView) webView).setState(TTWebView.EnumC2249a.WEBVIEW_PAGE_ERROR);
-            this.f8375f = System.currentTimeMillis();
+        if (this.isEnabled38) {
+            this.view9.setVisibility(View.VISIBLE);
+            ((TTWebView) webView).setState(TTWebView.StateType2.WEBVIEW_PAGE_ERROR);
+            this.timeMs8 = System.currentTimeMillis();
         }
     }
 

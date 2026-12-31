@@ -14,10 +14,10 @@ import android.text.TextUtils;
 public class CallStateReceiver extends BroadcastReceiver {
 
     /* renamed from: a */
-    private static final String f6076a = CallStateReceiver.class.getSimpleName();
+    private static final String TAG = CallStateReceiver.class.getSimpleName();
 
     /* renamed from: b */
-    private PhoneStateListener f6077b;
+    private PhoneStateListener phoneStateListener;
 
     /* renamed from: a */
     public static IntentFilter createIntentFilter() {
@@ -28,7 +28,7 @@ public class CallStateReceiver extends BroadcastReceiver {
     }
 
     public CallStateReceiver(PhoneStateListener phoneStateListener) {
-        this.f6077b = phoneStateListener;
+        this.phoneStateListener = phoneStateListener;
     }
 
     @Override // android.content.BroadcastReceiver
@@ -55,8 +55,8 @@ public class CallStateReceiver extends BroadcastReceiver {
                 callState = 0;
             }
         }
-        if (this.f6077b != null) {
-            this.f6077b.onCallStateChanged(callState, stringExtra);
+        if (this.phoneStateListener != null) {
+            this.phoneStateListener.onCallStateChanged(callState, stringExtra);
         }
         reportPhoneState(callState);
     }

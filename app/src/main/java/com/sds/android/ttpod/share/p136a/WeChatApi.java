@@ -22,82 +22,82 @@ import java.io.ByteArrayOutputStream;
 public class WeChatApi extends BaseApi {
 
     /* renamed from: c */
-    private IWXAPI f7352c;
+    private IWXAPI iwxapi;
 
     /* renamed from: d */
-    private ShareInfo f7353d;
+    private ShareInfo shareInfo2;
 
     /* renamed from: e */
-    private Activity f7354e;
+    private Activity activity3;
 
     /* renamed from: b */
-    private BitmapUtils f7351b = new BitmapUtils();
+    private BitmapUtils bitmapUtils = new BitmapUtils();
 
     /* renamed from: a */
-    protected boolean f7350a = false;
+    protected boolean isEnabled = false;
 
     public WeChatApi(String str, Activity activity) {
-        this.f7354e = activity;
-        m2114a(Long.MAX_VALUE);
-        this.f7352c = WXAPIFactory.createWXAPI(activity.getApplicationContext(), str, true);
-        this.f7352c.registerApp(str);
+        this.activity3 = activity;
+        setTimeMs(Long.MAX_VALUE);
+        this.iwxapi = WXAPIFactory.createWXAPI(activity.getApplicationContext(), str, true);
+        this.iwxapi.registerApp(str);
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: b */
-    public ShareResult mo2076b(ShareInfo shareInfo, ApiCallback apiCallback) {
-        this.f7353d = shareInfo;
+    public ShareResult getShareResult(ShareInfo shareInfo, ApiCallback apiCallback) {
+        this.shareInfo2 = shareInfo;
         return null;
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: a */
-    protected void mo2080a(ApiCallback apiCallback, ShareResult shareResult) {
-        String m1946l = this.f7353d.m1946l();
-        String m1947k = this.f7353d.m1947k();
-        String m1956f = this.f7353d.m1956f();
-        String m1964c = this.f7353d.m1964c();
-        String m1954g = this.f7353d.m1954g();
-        String m1958e = this.f7353d.m1958e();
-        if (this.f7353d.m1942p()) {
-            m2078a(m1958e, m1956f, m1964c, this.f7353d.m1943o());
+    protected void showToastMessage(ApiCallback apiCallback, ShareResult shareResult) {
+        String getText7 = this.shareInfo2.getText7();
+        String getText6 = this.shareInfo2.getText6();
+        String getText4 = this.shareInfo2.getText4();
+        String getText2 = this.shareInfo2.getText2();
+        String getText5 = this.shareInfo2.getText5();
+        String getText3 = this.shareInfo2.getText3();
+        if (this.shareInfo2.isEnabled3()) {
+            checkCondition2(getText3, getText4, getText2, this.shareInfo2.getText9());
         } else {
-            m2077a(m1946l, m1947k, m1956f, m1954g, m1964c);
+            updateContent(getText7, getText6, getText4, getText5, getText2);
         }
     }
 
     /* renamed from: f */
-    public boolean mo2073f() {
+    public boolean checkCondition5() {
         return true;
     }
 
     /* renamed from: g */
-    public boolean m2075g() {
-        return this.f7352c.isWXAppInstalled();
+    public boolean checkCondition() {
+        return this.iwxapi.isWXAppInstalled();
     }
 
     /* renamed from: h */
-    public IWXAPI m2074h() {
-        return this.f7352c;
+    public IWXAPI getIwxapi() {
+        return this.iwxapi;
     }
 
     /* renamed from: a */
-    private boolean m2078a(String str, String str2, String str3, String str4) {
+    private boolean checkCondition2(String str, String str2, String str3, String str4) {
         WXWebpageObject wXWebpageObject = new WXWebpageObject();
         wXWebpageObject.webpageUrl = str4;
         WXMediaMessage wXMediaMessage = new WXMediaMessage(wXWebpageObject);
-        m2079a(wXMediaMessage, str3);
+        checkCondition3(wXMediaMessage, str3);
         wXMediaMessage.title = str2;
         wXMediaMessage.description = str;
         SendMessageToWX.Req req = new SendMessageToWX.Req();
         req.transaction = String.valueOf(System.currentTimeMillis());
         req.message = wXMediaMessage;
-        req.scene = this.f7350a ? 1 : 0;
-        return this.f7352c.sendReq(req);
+        req.scene = this.isEnabled ? 1 : 0;
+        return this.iwxapi.sendReq(req);
     }
 
     /* renamed from: a */
-    private void m2077a(String str, String str2, String str3, String str4, String str5) {
+    private void updateContent(String str, String str2, String str3, String str4, String str5) {
         WXMusicObject wXMusicObject = new WXMusicObject();
         wXMusicObject.musicUrl = str;
         wXMusicObject.musicDataUrl = str2;
@@ -105,27 +105,27 @@ public class WeChatApi extends BaseApi {
         wXMediaMessage.mediaObject = wXMusicObject;
         wXMediaMessage.title = str3;
         wXMediaMessage.description = str4;
-        m2079a(wXMediaMessage, str5);
+        checkCondition3(wXMediaMessage, str5);
         SendMessageToWX.Req req = new SendMessageToWX.Req();
         req.transaction = String.valueOf(System.currentTimeMillis());
         req.scene = 1;
         req.message = wXMediaMessage;
-        req.scene = this.f7350a ? 1 : 0;
-        this.f7352c.sendReq(req);
+        req.scene = this.isEnabled ? 1 : 0;
+        this.iwxapi.sendReq(req);
     }
 
     /* renamed from: a */
-    private boolean m2079a(WXMediaMessage wXMediaMessage, String str) {
+    private boolean checkCondition3(WXMediaMessage wXMediaMessage, String str) {
         if (FileUtils.exists(str)) {
-            wXMediaMessage.thumbData = m2081a(this.f7351b.decodeBitmap(str, 60, 100), true);
+            wXMediaMessage.thumbData = getByteArray(this.bitmapUtils.decodeBitmap(str, 60, 100), true);
         } else {
-            wXMediaMessage.thumbData = m2081a(this.f7351b.decodeResource(this.f7354e.getResources(), R.drawable.share_ttpod), true);
+            wXMediaMessage.thumbData = getByteArray(this.bitmapUtils.decodeResource(this.activity3.getResources(), R.drawable.share_ttpod), true);
         }
         return true;
     }
 
     /* renamed from: a */
-    private static byte[] m2081a(Bitmap bitmap, boolean z) {
+    private static byte[] getByteArray(Bitmap bitmap, boolean z) {
         if (bitmap == null) {
             return null;
         }

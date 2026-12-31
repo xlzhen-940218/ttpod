@@ -10,18 +10,18 @@ import com.sds.android.ttpod.framework.base.BaseApplication;
 /* loaded from: classes.dex */
 public class ActionBarUtils {
     /* renamed from: a */
-    public static void m8130a(ActionBarController actionBarController) {
-        actionBarController.m7200a(Color.parseColor("#1b1b1b"));
-        actionBarController.m7183c(-1);
-        IconTextView m7190b = actionBarController.m7190b();
-        m7190b.setText(R.string.icon_arrow_left);
-        m7190b.setTextColor(-1);
+    public static void handleActionBarController2(ActionBarController actionBarController) {
+        actionBarController.updateContent21(Color.parseColor("#1b1b1b"));
+        actionBarController.updateContent16(-1);
+        IconTextView getItvAvatar = actionBarController.getItvAvatar();
+        getItvAvatar.setText(R.string.icon_arrow_left);
+        getItvAvatar.setTextColor(-1);
     }
 
     /* renamed from: b */
-    public static void m8129b(ActionBarController actionBarController) {
-        actionBarController.m7200a(Color.parseColor("#f6fafb"));
-        actionBarController.m7183c(BaseApplication.getApplication().getResources().getColor(R.color.apshare_text_color_blue));
-        actionBarController.m7190b().setText(R.string.icon_arrow_left);
+    public static void handleActionBarController(ActionBarController actionBarController) {
+        actionBarController.updateContent21(Color.parseColor("#f6fafb"));
+        actionBarController.updateContent16(BaseApplication.getApplication().getResources().getColor(R.color.apshare_text_color_blue));
+        actionBarController.getItvAvatar().setText(R.string.icon_arrow_left);
     }
 }

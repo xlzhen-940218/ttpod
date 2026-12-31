@@ -41,7 +41,7 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
 
     @Override // com.sds.android.ttpod.fragment.search.BaseSearchFragment
     protected void showLastPageFooterText() {
-        this.mFooterView.m1875a(getString(R.string.count_of_song_list, Integer.valueOf(this.mPlaylist.size())));
+        this.mFooterView.updateContent(getString(R.string.count_of_song_list, Integer.valueOf(this.mPlaylist.size())));
         this.mFooterView.setOnClickListener(null);
     }
 
@@ -60,7 +60,7 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
 
     @Override // com.sds.android.ttpod.fragment.search.BaseSearchFragment
     protected BaseAdapter getAdapter() {
-        return new C1721a();
+        return new ListItemAdapter30();
     }
 
     @Override // com.sds.android.ttpod.fragment.search.BaseSearchFragment
@@ -77,14 +77,14 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
                 onLoadNextPageError();
             } else {
                 if (playlistResult.getDataList().size() == 0) {
-                    this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
+                    this.mStateView.setState(StateView.ResultStatus.NO_DATA);
                 } else {
                     int pages = playlistResult.getPages();
                     this.mPager.setTotalPages(pages);
                     if (this.mPager.getCurrentPage() > 1) {
                         this.mPlaylist.addAll(playlistResult.getDataList());
                         this.mAdapter.notifyDataSetChanged();
-                        this.mFooterView.m1873c();
+                        this.mFooterView.performAction2();
                     } else {
                         this.mPlaylist = playlistResult.getDataList();
                         if (pages == 1) {
@@ -92,14 +92,14 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
                         }
                         this.mAdapter.notifyDataSetChanged();
                     }
-                    this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                    this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 }
                 this.mIsErrorNotFirstPage = false;
             }
             this.mIsLoading = false;
             statisticPlaylist(code);
             if (this.mOnDataCountChangeListener != null && !this.mIsErrorNotFirstPage) {
-                this.mOnDataCountChangeListener.m5717a(playlistResult.getCount());
+                this.mOnDataCountChangeListener.updateContent50(playlistResult.getCount());
             }
         }
     }
@@ -119,8 +119,8 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.search.PlaylistSearchFragment$a */
     /* loaded from: classes.dex */
-    private class C1721a extends BaseAdapter {
-        private C1721a() {
+    private class ListItemAdapter30 extends BaseAdapter {
+        private ListItemAdapter30() {
         }
 
         @Override // android.widget.Adapter
@@ -145,43 +145,43 @@ public class PlaylistSearchFragment extends BaseSearchFragment {
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = View.inflate(PlaylistSearchFragment.this.getActivity(), R.layout.album_list_item, null);
-                C1722b c1722b = new C1722b(view);
-                ThemeManager.applyTheme(c1722b.f5479c, ThemeElement.SONG_LIST_ITEM_TEXT);
-                ThemeManager.applyTheme(c1722b.f5480d, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+                ViewHolder24 c1722b = new ViewHolder24(view);
+                ThemeManager.applyTheme(c1722b.titleView5, ThemeElement.SONG_LIST_ITEM_TEXT);
+                ThemeManager.applyTheme(c1722b.subtitleView4, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
                 ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
                 view.setTag(c1722b);
             }
-            C1722b c1722b2 = (C1722b) view.getTag();
+            ViewHolder24 c1722b2 = (ViewHolder24) view.getTag();
             PlaylistResult.PlaylistItem playlistItem = PlaylistSearchFragment.this.mPlaylist.get(i);
-            ImageCacheUtils.displayImage(c1722b2.f5478b, playlistItem.getPicUrl(), DisplayUtils.dp2px(50), DisplayUtils.dp2px(50), (int) R.drawable.img_album_list_item_cover_default);
-            c1722b2.f5479c.setText(Html.fromHtml(playlistItem.getTitle()));
-            c1722b2.f5480d.setText(PlaylistSearchFragment.this.getString(R.string.search_song_unit, Integer.valueOf(playlistItem.getSongListSize())));
-            c1722b2.f5481e.setVisibility(View.VISIBLE);
+            ImageCacheUtils.displayImage(c1722b2.imageAlbumCover2, playlistItem.getPicUrl(), DisplayUtils.dp2px(50), DisplayUtils.dp2px(50), (int) R.drawable.img_album_list_item_cover_default);
+            c1722b2.titleView5.setText(Html.fromHtml(playlistItem.getTitle()));
+            c1722b2.subtitleView4.setText(PlaylistSearchFragment.this.getString(R.string.search_song_unit, Integer.valueOf(playlistItem.getSongListSize())));
+            c1722b2.ivRightArrow.setVisibility(View.VISIBLE);
             return view;
         }
     }
 
     /* renamed from: com.sds.android.ttpod.fragment.search.PlaylistSearchFragment$b */
     /* loaded from: classes.dex */
-    private class C1722b {
+    private class ViewHolder24 {
 
         /* renamed from: b */
-        private ImageView f5478b;
+        private ImageView imageAlbumCover2;
 
         /* renamed from: c */
-        private TextView f5479c;
+        private TextView titleView5;
 
         /* renamed from: d */
-        private TextView f5480d;
+        private TextView subtitleView4;
 
         /* renamed from: e */
-        private ImageView f5481e;
+        private ImageView ivRightArrow;
 
-        public C1722b(View view) {
-            this.f5478b = (ImageView) view.findViewById(R.id.image_album_cover);
-            this.f5479c = (TextView) view.findViewById(R.id.title_view);
-            this.f5480d = (TextView) view.findViewById(R.id.subtitle_view);
-            this.f5481e = (ImageView) view.findViewById(R.id.iv_right_arrow);
+        public ViewHolder24(View view) {
+            this.imageAlbumCover2 = (ImageView) view.findViewById(R.id.image_album_cover);
+            this.titleView5 = (TextView) view.findViewById(R.id.title_view);
+            this.subtitleView4 = (TextView) view.findViewById(R.id.subtitle_view);
+            this.ivRightArrow = (ImageView) view.findViewById(R.id.iv_right_arrow);
         }
     }
 }

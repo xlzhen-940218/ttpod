@@ -5,181 +5,181 @@ package com.sds.android.ttpod.cmmusic.p081e;
 public class BaseDeviceGetInfo {
 
     /* renamed from: a */
-    private String f3492a;
+    private String text;
 
     /* renamed from: b */
-    private String f3493b;
+    private String text2;
 
     /* renamed from: c */
-    private String f3494c;
+    private String text3;
 
     /* renamed from: d */
-    private String f3495d;
+    private String text4;
 
     /* renamed from: e */
-    private String f3496e;
+    private String text5;
 
     /* renamed from: f */
-    private String f3497f;
+    private String text6;
 
     /* renamed from: g */
-    private String f3498g;
+    private String text7;
 
     /* renamed from: h */
-    private String f3499h;
+    private String text8;
 
     /* renamed from: i */
-    private String f3500i;
+    private String text9;
 
     /* renamed from: j */
-    private String f3501j;
+    private String text10;
 
     /* renamed from: k */
-    private String f3502k;
+    private String text11;
 
     /* renamed from: l */
-    private String f3503l;
+    private String text12;
 
     /* renamed from: m */
-    private String f3504m;
+    private String text13;
 
     /* renamed from: n */
-    private String f3505n;
+    private String text14;
 
     /* renamed from: o */
-    private String f3506o;
+    private String text15;
 
     public BaseDeviceGetInfo(String str, String str2, String str3) {
-        this.f3499h = str;
-        this.f3500i = str2;
-        this.f3504m = str3;
+        this.text8 = str;
+        this.text9 = str2;
+        this.text13 = str3;
     }
 
     public BaseDeviceGetInfo(String str, String str2, String str3, String str4, String str5, String str6, String str7) {
-        this.f3492a = str;
-        this.f3493b = str2;
-        this.f3494c = str3;
-        this.f3495d = str4;
-        this.f3496e = str5;
-        this.f3497f = str6;
-        this.f3498g = str7;
+        this.text = str;
+        this.text2 = str2;
+        this.text3 = str3;
+        this.text4 = str4;
+        this.text5 = str5;
+        this.text6 = str6;
+        this.text7 = str7;
     }
 
     public BaseDeviceGetInfo() {
     }
 
     /* renamed from: a */
-    public String m7299a() {
-        return this.f3493b;
+    public String getText2() {
+        return this.text2;
     }
 
     /* renamed from: b */
-    public String m7297b() {
-        return this.f3492a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: c */
-    public String m7295c() {
-        return this.f3494c;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: d */
-    public String m7293d() {
-        return this.f3495d;
+    public String getText4() {
+        return this.text4;
     }
 
     /* renamed from: e */
-    public String m7291e() {
-        return this.f3496e;
+    public String getText5() {
+        return this.text5;
     }
 
     /* renamed from: f */
-    public String m7289f() {
-        return this.f3497f;
+    public String getText6() {
+        return this.text6;
     }
 
     /* renamed from: g */
-    public String m7287g() {
-        return this.f3498g;
+    public String getText7() {
+        return this.text7;
     }
 
     /* renamed from: h */
-    public String m7285h() {
-        return this.f3499h;
+    public String getText8() {
+        return this.text8;
     }
 
     /* renamed from: a */
-    public void m7298a(String str) {
-        this.f3499h = str;
+    public void setText8(String str) {
+        this.text8 = str;
     }
 
     /* renamed from: i */
-    public String m7283i() {
-        return this.f3500i;
+    public String getText9() {
+        return this.text9;
     }
 
     /* renamed from: b */
-    public void m7296b(String str) {
-        this.f3500i = str;
+    public void setText9(String str) {
+        this.text9 = str;
     }
 
     /* renamed from: j */
-    public String m7282j() {
-        return this.f3501j;
+    public String getText10() {
+        return this.text10;
     }
 
     /* renamed from: c */
-    public void m7294c(String str) {
-        this.f3501j = str;
+    public void setText10(String str) {
+        this.text10 = str;
     }
 
     /* renamed from: k */
-    public String m7281k() {
-        return this.f3502k;
+    public String getText11() {
+        return this.text11;
     }
 
     /* renamed from: d */
-    public void m7292d(String str) {
-        this.f3502k = str;
+    public void setText11(String str) {
+        this.text11 = str;
     }
 
     /* renamed from: l */
-    public String m7280l() {
-        return this.f3503l;
+    public String getText12() {
+        return this.text12;
     }
 
     /* renamed from: e */
-    public void m7290e(String str) {
-        this.f3503l = str;
+    public void setText12(String str) {
+        this.text12 = str;
     }
 
     /* renamed from: m */
-    public String m7279m() {
-        return this.f3504m;
+    public String getText13() {
+        return this.text13;
     }
 
     /* renamed from: f */
-    public void m7288f(String str) {
-        this.f3504m = str;
+    public void setText13(String str) {
+        this.text13 = str;
     }
 
     /* renamed from: n */
-    public String m7278n() {
-        return this.f3505n;
+    public String getText14() {
+        return this.text14;
     }
 
     /* renamed from: g */
-    public void m7286g(String str) {
-        this.f3505n = str;
+    public void setText14(String str) {
+        this.text14 = str;
     }
 
     /* renamed from: o */
-    public String m7277o() {
-        return this.f3506o;
+    public String getText15() {
+        return this.text15;
     }
 
     /* renamed from: h */
-    public void m7284h(String str) {
-        this.f3506o = str;
+    public void setText15(String str) {
+        this.text15 = str;
     }
 }

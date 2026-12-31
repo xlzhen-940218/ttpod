@@ -19,79 +19,79 @@ import com.sds.android.ttpod.widget.mediamenu.MediaMenuLayout;
 public class MediaItemMenuHolder {
 
     /* renamed from: a */
-    private InterfaceC1136a f3835a;
+    private ActionCallback actionCallback;
 
     /* renamed from: b */
-    private MediaMenuLayout f3836b;
+    private MediaMenuLayout mediaMenuLayout;
 
     /* compiled from: MediaItemMenuHolder.java */
     /* renamed from: com.sds.android.ttpod.component.b.f$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1136a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo6973a(MediaItem mediaItem, boolean z);
+        void handleMediaItem3(MediaItem mediaItem, boolean z);
     }
 
     public MediaItemMenuHolder(View view) {
-        this.f3836b = null;
+        this.mediaMenuLayout = null;
         if (view instanceof MediaMenuLayout) {
-            this.f3836b = (MediaMenuLayout) view;
+            this.mediaMenuLayout = (MediaMenuLayout) view;
         }
     }
 
     /* renamed from: a */
-    public MediaMenuLayout m6981a() {
-        return this.f3836b;
+    public MediaMenuLayout getMediaMenuLayout() {
+        return this.mediaMenuLayout;
     }
 
     /* renamed from: a */
-    public void m6980a(View.OnClickListener onClickListener) {
-        if (this.f3836b != null && this.f3836b.getVisibility() == View.VISIBLE) {
-            this.f3836b.setMenuItemClickListener(onClickListener);
+    public void handleOnClickListener(View.OnClickListener onClickListener) {
+        if (this.mediaMenuLayout != null && this.mediaMenuLayout.getVisibility() == View.VISIBLE) {
+            this.mediaMenuLayout.setMenuItemClickListener(onClickListener);
         }
     }
 
     /* renamed from: a */
-    public void m6977a(MediaItem mediaItem) {
+    public void handleMediaItem2(MediaItem mediaItem) {
         boolean z = true;
         boolean hasOutList = mediaItem.hasOutList();
         boolean z2 = !StringUtils.isEmpty(mediaItem.getLocalDataSource());
-        this.f3836b.m1230a(R.id.media_menu_favor, !hasOutList);
-        if (this.f3836b != null && this.f3836b.getVisibility() == View.VISIBLE) {
-            this.f3836b.m1230a(R.id.media_menu_share, !hasOutList);
-            MediaMenuLayout mediaMenuLayout = this.f3836b;
+        this.mediaMenuLayout.updateContent(R.id.media_menu_favor, !hasOutList);
+        if (this.mediaMenuLayout != null && this.mediaMenuLayout.getVisibility() == View.VISIBLE) {
+            this.mediaMenuLayout.updateContent(R.id.media_menu_share, !hasOutList);
+            MediaMenuLayout mediaMenuLayout = this.mediaMenuLayout;
             if (!mediaItem.containMV() || z2) {
                 z = false;
             }
-            mediaMenuLayout.m1230a(R.id.media_menu_mv, z);
+            mediaMenuLayout.updateContent(R.id.media_menu_mv, z);
         }
-        m6975a(mediaItem.getFav());
+        updateContent(mediaItem.getFav());
     }
 
     /* renamed from: b */
-    public void m6974b(MediaItem mediaItem) {
+    public void handleMediaItem(MediaItem mediaItem) {
         boolean z = true;
         boolean z2 = !StringUtils.isEmpty(mediaItem.getLocalDataSource());
-        if (this.f3836b != null && this.f3836b.getVisibility() == View.VISIBLE) {
-            this.f3836b.m1230a(R.id.media_menu_delete, z2);
-            this.f3836b.m1230a(R.id.media_menu_add, z2);
-            this.f3836b.m1230a(R.id.media_menu_ring, z2);
-            this.f3836b.m1230a(R.id.media_menu_more, z2);
-            this.f3836b.m1230a(R.id.media_menu_download, !z2);
-            this.f3836b.m1230a(R.id.media_menu_share, !z2);
-            MediaMenuLayout mediaMenuLayout = this.f3836b;
+        if (this.mediaMenuLayout != null && this.mediaMenuLayout.getVisibility() == View.VISIBLE) {
+            this.mediaMenuLayout.updateContent(R.id.media_menu_delete, z2);
+            this.mediaMenuLayout.updateContent(R.id.media_menu_add, z2);
+            this.mediaMenuLayout.updateContent(R.id.media_menu_ring, z2);
+            this.mediaMenuLayout.updateContent(R.id.media_menu_more, z2);
+            this.mediaMenuLayout.updateContent(R.id.media_menu_download, !z2);
+            this.mediaMenuLayout.updateContent(R.id.media_menu_share, !z2);
+            MediaMenuLayout mediaMenuLayout = this.mediaMenuLayout;
             if (!mediaItem.containMV() || z2) {
                 z = false;
             }
-            mediaMenuLayout.m1230a(R.id.media_menu_mv, z);
+            mediaMenuLayout.updateContent(R.id.media_menu_mv, z);
         }
-        m6975a(mediaItem.getFav());
+        updateContent(mediaItem.getFav());
     }
 
     /* renamed from: a */
-    private void m6975a(boolean z) {
+    private void updateContent(boolean z) {
         IconTextView iconTextView;
-        if (this.f3836b != null && this.f3836b.getVisibility() == View.VISIBLE && (iconTextView = (IconTextView) this.f3836b.m1232a(R.id.media_menu_favor_icon)) != null) {
+        if (this.mediaMenuLayout != null && this.mediaMenuLayout.getVisibility() == View.VISIBLE && (iconTextView = (IconTextView) this.mediaMenuLayout.getViewValue(R.id.media_menu_favor_icon)) != null) {
             iconTextView.setChecked(z);
             iconTextView.setTextColor(z ? Color.parseColor("#FF617C") : Color.parseColor("#FFFFFF"));
         }
@@ -102,7 +102,7 @@ public class MediaItemMenuHolder {
         if (!mediaItem.isThirdParty()) {
             boolean fav = mediaItem.getFav();
             if (mediaItem.isOnline() && Preferences.getUserInfo() == null) {
-                m6975a(false);
+                updateContent(false);
                 EntryUtils.launchLogin(true);
                 //m6978a(SPage.PAGE_CIRCLE_LOGIN, mediaItem, false);
                 return;
@@ -114,22 +114,22 @@ public class MediaItemMenuHolder {
                 FavoriteUtils.removeFavorite(mediaItem, false);
             }
             //OnlineMediaStatistic.m5053a(i + 1);
-            if (this.f3835a != null) {
-                this.f3835a.mo6973a(mediaItem, !fav);
+            if (this.actionCallback != null) {
+                this.actionCallback.handleMediaItem3(mediaItem, !fav);
             }
-            m6975a(mediaItem.getFav());
+            updateContent(mediaItem.getFav());
             //m6978a(SPage.PAGE_NONE, mediaItem, fav ? false : true);
             return;
         }
-        m6975a(false);
-        PopupsUtils.m6721a("第三方无法歌曲不能收藏！");
+        updateContent(false);
+        PopupsUtils.showPopup2("第三方无法歌曲不能收藏！");
     }
 
     /* renamed from: a */
 
 
     /* renamed from: a */
-    public void m6979a(InterfaceC1136a interfaceC1136a) {
-        this.f3835a = interfaceC1136a;
+    public void setActionCallback(ActionCallback interfaceC1136a) {
+        this.actionCallback = interfaceC1136a;
     }
 }

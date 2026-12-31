@@ -21,7 +21,7 @@ public class RatioLinearLayout extends LinearLayout {
         super(context, attributeSet);
         this.ratio_width = 1;
         this.ratio_height = 1;
-        m1574a(context, attributeSet, 0);
+        handleContext(context, attributeSet, 0);
     }
 
     @TargetApi(11)
@@ -29,11 +29,11 @@ public class RatioLinearLayout extends LinearLayout {
         super(context, attributeSet, i);
         this.ratio_width = 1;
         this.ratio_height = 1;
-        m1574a(context, attributeSet, i);
+        handleContext(context, attributeSet, i);
     }
 
     /* renamed from: a */
-    private void m1574a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RatioView, i, 0);
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {

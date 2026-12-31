@@ -56,25 +56,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantLock;
 
-@ObserverCommandID(m4563a = {CommandID.AUDIOEFFECT_CHANGED})
+@ObserverCommandID(getCommandIDArray = {CommandID.AUDIOEFFECT_CHANGED})
 /* renamed from: com.sds.android.ttpod.framework.modules.core.audioeffect.c */
 /* loaded from: classes.dex */
 public class AudioEffectModule extends BaseModule {
 
     /* renamed from: a */
-    private static final ReentrantLock f5858a = new ReentrantLock();
+    private static final ReentrantLock CONST_REENTRANT_LOCK = new ReentrantLock();
 
     /* renamed from: d */
-    private HashMap<String, Boolean> f5861d;
+    private HashMap<String, Boolean> booleanMap;
 
     /* renamed from: b */
-    private volatile List<String> f5859b = new ArrayList();
+    private volatile List<String> stringList = new ArrayList();
 
     /* renamed from: c */
-    private volatile List<String> f5860c = new ArrayList();
+    private volatile List<String> stringList2 = new ArrayList();
 
     /* renamed from: e */
-    private Runnable f5862e = new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.1
+    private Runnable runnable = new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.1
         @Override // java.lang.Runnable
         public void run() {
             CommandCenter.getInstance().executeOnModule(new Command(CommandID.UPDATE_SAVE_EFFECT_TO_LOCAL, Boolean.TRUE), ModuleID.AUDIO_EFFECT);
@@ -82,10 +82,10 @@ public class AudioEffectModule extends BaseModule {
     };
 
     /* renamed from: f */
-    private Handler f5863f = new Handler();
+    private Handler handler = new Handler();
 
     /* renamed from: g */
-    private ReloadEffectRunnable f5864g = new ReloadEffectRunnable();
+    private ReloadEffectRunnable reloadEffectRunnable = new ReloadEffectRunnable();
 
     /* compiled from: AudioEffectModule.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.core.audioeffect.c$a */
@@ -110,7 +110,7 @@ public class AudioEffectModule extends BaseModule {
     public void onCreate() {
         super.onCreate();
         loadLocalEffectListsAsync();
-        this.f5861d = Cache.getInstance().getPickedEffectRecords();
+        this.booleanMap = Cache.getInstance().getPickedEffectRecords();
     }
 
     /* renamed from: f */
@@ -118,18 +118,18 @@ public class AudioEffectModule extends BaseModule {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.audioeffect.c.5
             @Override // java.lang.Runnable
             public void run() {
-                AudioEffectModule.f5858a.lock();
+                AudioEffectModule.CONST_REENTRANT_LOCK.lock();
                 if (!MediaStorage.isGroupExisted(AudioEffectModule.sContext, MediaStorage.GROUP_ID_EFFECT_LOCAL)) {
                     MediaStorage.insertGroup(AudioEffectModule.sContext, MediaStorage.GROUP_NAME_EFFECT_LOCAL, MediaStorage.GROUP_ID_EFFECT_LOCAL, GroupType.CUSTOM_LOCAL);
                 } else {
-                    AudioEffectModule.this.f5859b = AudioEffectModule.this.queryEffectMediaIds(MediaStorage.GROUP_ID_EFFECT_LOCAL);
+                    AudioEffectModule.this.stringList = AudioEffectModule.this.queryEffectMediaIds(MediaStorage.GROUP_ID_EFFECT_LOCAL);
                 }
                 if (!MediaStorage.isGroupExisted(AudioEffectModule.sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE)) {
                     MediaStorage.insertGroup(AudioEffectModule.sContext, MediaStorage.GROUP_NAME_EFFECT_ONLINE, MediaStorage.GROUP_ID_EFFECT_ONLINE, GroupType.CUSTOM_ONLINE);
                 } else {
-                    AudioEffectModule.this.f5860c = AudioEffectModule.this.queryEffectMediaIds(MediaStorage.GROUP_ID_EFFECT_ONLINE);
+                    AudioEffectModule.this.stringList2 = AudioEffectModule.this.queryEffectMediaIds(MediaStorage.GROUP_ID_EFFECT_ONLINE);
                 }
-                AudioEffectModule.f5858a.unlock();
+                AudioEffectModule.CONST_REENTRANT_LOCK.unlock();
             }
         });
     }
@@ -137,7 +137,7 @@ public class AudioEffectModule extends BaseModule {
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     public void onDestroy() {
         super.onDestroy();
-        Cache.getInstance().setPickedEffectRecords(this.f5861d);
+        Cache.getInstance().setPickedEffectRecords(this.booleanMap);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
@@ -398,14 +398,14 @@ public class AudioEffectModule extends BaseModule {
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(AudioEffectCommResult audioEffectCommResult) {
-                    AudioEffectModule.this.f5861d.put(str, Boolean.TRUE);
+                    AudioEffectModule.this.booleanMap.put(str, Boolean.TRUE);
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_PICK_EFFECT, audioEffectCommResult, str), ModuleID.AUDIO_EFFECT);
                 }
 
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: b */
                 public void onRequestFailure(AudioEffectCommResult audioEffectCommResult) {
-                    AudioEffectModule.this.f5861d.put(str, Boolean.TRUE);
+                    AudioEffectModule.this.booleanMap.put(str, Boolean.TRUE);
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.UPDATE_PICK_EFFECT, audioEffectCommResult, str), ModuleID.AUDIO_EFFECT);
                 }
             });
@@ -430,7 +430,7 @@ public class AudioEffectModule extends BaseModule {
     }
 
     public void queryPrivateEffect() {
-        TaskScheduler.start(this.f5864g);
+        TaskScheduler.start(this.reloadEffectRunnable);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -463,9 +463,9 @@ public class AudioEffectModule extends BaseModule {
                     }
                 } else if (getSongId > 0) {
                     String formatSongId = formatSongId(Long.valueOf(getSongId));
-                    f5858a.lock();
-                    if (this.f5860c.contains(formatSongId)) {
-                        f5858a.unlock();
+                    CONST_REENTRANT_LOCK.lock();
+                    if (this.stringList2.contains(formatSongId)) {
+                        CONST_REENTRANT_LOCK.unlock();
                         MediaItem queryMediaItem = MediaStorage.queryMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, formatSongId);
                         if (queryMediaItem != null) {
                             queryMediaItem.setLocalDataSource(loadPrivateEffectItem.getNickName());
@@ -476,7 +476,7 @@ public class AudioEffectModule extends BaseModule {
                             arrayList3.add(loadPrivateEffectItem);
                         }
                     } else {
-                        f5858a.unlock();
+                        CONST_REENTRANT_LOCK.unlock();
                         arrayList2.add(Long.valueOf(getSongId));
                         arrayList3.add(loadPrivateEffectItem);
                     }
@@ -494,11 +494,11 @@ public class AudioEffectModule extends BaseModule {
                             privateEffectItem.setMediaItem(fromOnlineMediaItem);
                             LogUtils.debug("AudioEffectModule", "insert MediaItem GROUP_ID_EFFECT_ONLINE " + fromOnlineMediaItem.getTitle() + "-" + fromOnlineMediaItem.getArtist());
                             MediaStorage.insertMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, fromOnlineMediaItem);
-                            f5858a.lock();
-                            if (!this.f5860c.contains(fromOnlineMediaItem.getID())) {
-                                this.f5860c.add(fromOnlineMediaItem.getID());
+                            CONST_REENTRANT_LOCK.lock();
+                            if (!this.stringList2.contains(fromOnlineMediaItem.getID())) {
+                                this.stringList2.add(fromOnlineMediaItem.getID());
                             }
-                            f5858a.unlock();
+                            CONST_REENTRANT_LOCK.unlock();
                         }
                     }
                 }
@@ -644,7 +644,7 @@ public class AudioEffectModule extends BaseModule {
     public void saveEffectToLocal(MediaItem mediaItem, AudioEffectCache audioEffectCache) {
         BufferedWriter bufferedWriter;
         Exception e;
-        this.f5863f.removeCallbacks(this.f5862e);
+        this.handler.removeCallbacks(this.runnable);
         try {
             String title = mediaItem.getTitle();
             String artist = mediaItem.getArtist();
@@ -662,7 +662,7 @@ public class AudioEffectModule extends BaseModule {
             bufferedWriter.flush();
             bufferedWriter.close();
             savePrivateEffect(mediaItem);
-            this.f5863f.postDelayed(this.f5862e, 160L);
+            this.handler.postDelayed(this.runnable, 160L);
         } catch (Exception e2) {
             e = e2;
             LogUtils.error("AudioEffectModule", "saveEffect error", e);
@@ -753,23 +753,23 @@ public class AudioEffectModule extends BaseModule {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
     public void savePrivateEffect(MediaItem mediaItem) {
-        f5858a.lock();
+        CONST_REENTRANT_LOCK.lock();
         if (mediaItem.isOnline()) {
-            if (this.f5860c.contains(mediaItem.getID())) {
+            if (this.stringList2.contains(mediaItem.getID())) {
                 MediaStorage.deleteMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_ONLINE, mediaItem.getID());
             } else {
-                this.f5860c.add(mediaItem.getID());
+                this.stringList2.add(mediaItem.getID());
             }
             CommandCenter.getInstance().execute(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_EFFECT_ONLINE, mediaItem));
         } else {
-            if (this.f5859b.contains(mediaItem.getID())) {
+            if (this.stringList.contains(mediaItem.getID())) {
                 MediaStorage.deleteMediaItem(sContext, MediaStorage.GROUP_ID_EFFECT_LOCAL, mediaItem.getID());
             } else {
-                this.f5859b.add(mediaItem.getID());
+                this.stringList.add(mediaItem.getID());
             }
             CommandCenter.getInstance().execute(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_EFFECT_LOCAL, mediaItem));
         }
-        f5858a.unlock();
+        CONST_REENTRANT_LOCK.unlock();
     }
 
     public void saveEffectToNetwork(MediaItem mediaItem, AudioEffectItemData audioEffectItemData, Integer num, Integer num2) {
@@ -813,6 +813,6 @@ public class AudioEffectModule extends BaseModule {
     }
 
     public Boolean isPickedEffect(String str) {
-        return this.f5861d.get(str);
+        return this.booleanMap.get(str);
     }
 }

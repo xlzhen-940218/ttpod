@@ -28,25 +28,25 @@ public class NewSongPublishHeaderView extends SongPublishSectionView {
     public void onThemeLoaded() {
         ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
         if (getColorStateList != null) {
-            this.f7929c = getColorStateList;
+            this.colorStateList = getColorStateList;
         }
-        setSectionItemTextColor(this.f7929c);
+        setSectionItemTextColor(this.colorStateList);
     }
 
     @Override // com.sds.android.ttpod.widget.SimpleSongView
     /* renamed from: a */
-    public void mo1543a(ArrayList arrayList, int i) {
-        super.mo1543a(arrayList, i);
-        this.f7927a.setVisibility(View.GONE);
+    public void handleArrayList(ArrayList arrayList, int i) {
+        super.handleArrayList(arrayList, i);
+        this.findSongSectionTitle.setVisibility(View.GONE);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.widget.SimpleSongView
     /* renamed from: a */
-    public void mo1547a(Context context) {
+    public void initFindSongInnerSectionLayout(Context context) {
         inflate(context, R.layout.new_song_publish_list_header, this);
-        this.f7927a = (TextView) findViewById(R.id.new_song_publish_list_header_title);
-        this.f7928b = (SimpleGridView) findViewById(R.id.new_song_publish_list_header_grid_view);
-        this.f7927a.setText(R.string.select);
+        this.findSongSectionTitle = (TextView) findViewById(R.id.new_song_publish_list_header_title);
+        this.findSongSectionGridView = (SimpleGridView) findViewById(R.id.new_song_publish_list_header_grid_view);
+        this.findSongSectionTitle.setText(R.string.select);
     }
 }

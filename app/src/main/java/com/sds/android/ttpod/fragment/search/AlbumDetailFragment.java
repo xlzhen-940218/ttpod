@@ -54,7 +54,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
     private static final int MAX_HEADER_HEIGHT = 250;
     private View mAlbumHeader;
     private AlbumItem mAlbumItem;
-    private C1712a mAlbumListFragment;
+    private CustomOnlineMediaListFragment mAlbumListFragment;
     private OnlinePlayStatus mPlayStatus;
     private ImageView mPlayView;
     private long mPlayingSongId;
@@ -140,7 +140,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
     }
 
     private void initActionBar() {
-        getActionBarController().m7189b(R.string.album_detail);
+        getActionBarController().updateContent18(R.string.album_detail);
     }
 
     private void performOnDownloadActionClick() {
@@ -155,7 +155,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
 
     private void initAlbumListFragment() {
         if (this.mAlbumListFragment == null) {
-            this.mAlbumListFragment = new C1712a();
+            this.mAlbumListFragment = new CustomOnlineMediaListFragment();
             Bundle bundle = new Bundle();
             bundle.putString(AbsMediaListFragment.KEY_GROUP_ID, MediaStorage.GROUP_ID_ONLINE_TEMPORARY);
             this.mAlbumListFragment.setArguments(bundle);
@@ -194,7 +194,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void togglePlayMedia() {
         if (!this.mAlbumListFragment.isEmpty()) {
-            OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mAlbumListFragment.getList(), OnlinePlayingGroupUtils.m6918a(this.mAlbumItem));
+            OnlineMediaUtils.playOnlineMediaList(this.mPlayingSongId, this.mAlbumListFragment.getList(), OnlinePlayingGroupUtils.buildText7(this.mAlbumItem));
         }
     }
 
@@ -299,8 +299,8 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.search.AlbumDetailFragment$a */
     /* loaded from: classes.dex */
-    public class C1712a extends OnlineMediaListFragment {
-        private C1712a() {
+    public class CustomOnlineMediaListFragment extends OnlineMediaListFragment {
+        private CustomOnlineMediaListFragment() {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment, com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, android.support.v4.app.Fragment
@@ -333,7 +333,7 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
             if (getOrigin() != null) {
                 //StatisticUtils.m4907a(getModule(), "menu", getOrigin(), 0L, //OnlineMediaStatistic.m5029f(), //SearchStatistic.m4938c(), //SearchStatistic.m4950a());
             }
-            new DownloadMenuHandler(getActivity()).m6927a(mediaItem, getOrigin());
+            new DownloadMenuHandler(getActivity()).savePreferenceValue(mediaItem, getOrigin());
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
@@ -352,6 +352,6 @@ public class AlbumDetailFragment extends SlidingClosableFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public boolean isPlayingItem() {
-        return OnlinePlayingGroupUtils.m6911a(Preferences.getOnlineMediaListGroupName(), this.mAlbumItem);
+        return OnlinePlayingGroupUtils.checkCondition3(Preferences.getOnlineMediaListGroupName(), this.mAlbumItem);
     }
 }

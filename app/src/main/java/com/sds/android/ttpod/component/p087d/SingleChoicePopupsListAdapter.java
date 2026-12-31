@@ -13,21 +13,21 @@ import java.util.List;
 public class SingleChoicePopupsListAdapter extends PopupsListAdapter<CheckableActionItem> {
 
     /* renamed from: a */
-    private int f4077a;
+    private int stateValue;
 
     public SingleChoicePopupsListAdapter(Context context, List<CheckableActionItem> list) {
         super(context, list);
     }
 
     /* renamed from: b */
-    public void m6682b(int i) {
-        this.f4077a = i;
+    public void refreshListData(int i) {
+        this.stateValue = i;
         notifyDataSetChanged();
     }
 
     @Override // com.sds.android.ttpod.component.p087d.PopupsListAdapter
     /* renamed from: a */
-    protected int mo6685a() {
+    protected int computeValue() {
         return R.layout.popups_list_item;
     }
 
@@ -35,12 +35,12 @@ public class SingleChoicePopupsListAdapter extends PopupsListAdapter<CheckableAc
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // com.sds.android.ttpod.component.p087d.PopupsListAdapter
     /* renamed from: a */
-    public void mo6684a(PopupsListAdapter.C1171a c1171a, CheckableActionItem checkableActionItem) {
-        if (this.f4077a == checkableActionItem.m7005e()) {
-            c1171a.m6763e().setImageResource(R.drawable.img_setting_single_choice_checked);
-            c1171a.m6763e().setVisibility(View.VISIBLE);
+    public void handleC1171a(PopupsListAdapter.ViewHolder c1171a, CheckableActionItem checkableActionItem) {
+        if (this.stateValue == checkableActionItem.getStateValue()) {
+            c1171a.getIconRight().setImageResource(R.drawable.img_setting_single_choice_checked);
+            c1171a.getIconRight().setVisibility(View.VISIBLE);
             return;
         }
-        c1171a.m6763e().setVisibility(View.INVISIBLE);
+        c1171a.getIconRight().setVisibility(View.INVISIBLE);
     }
 }

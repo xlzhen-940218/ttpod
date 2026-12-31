@@ -19,7 +19,7 @@ import com.sds.android.ttpod.cmmusic.fragment.FunnyListenFragment;
 import com.sds.android.ttpod.cmmusic.fragment.ListListenFragment;
 import com.sds.android.ttpod.cmmusic.fragment.RecommendFragment;
 import com.sds.android.ttpod.cmmusic.fragment.UnderlineIndicator;
-import com.sds.android.ttpod.cmmusic.p077a.C1025e;
+import com.sds.android.ttpod.cmmusic.p077a.TabPagerAdapter;
 import com.sds.android.ttpod.cmmusic.p078b.CmMusicSdkInitCode;
 import com.sds.android.ttpod.cmmusic.p079c.UserSelectListenQuery;
 import com.sds.android.ttpod.cmmusic.p080d.CmmusicStatistic;
@@ -46,13 +46,13 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
                         ListenContentActivity.this.updateIMSI();
                         return;
                     } else if ("3".equals(str)) {
-                        PopupsUtils.m6760a((int) R.string.cardisnotcmcc);
+                        PopupsUtils.updateContent((int) R.string.cardisnotcmcc);
                         return;
                     } else if ("2".equals(str)) {
-                        PopupsUtils.m6760a((int) R.string.pleasechecknetwork);
+                        PopupsUtils.updateContent((int) R.string.pleasechecknetwork);
                         return;
-                    } else if (CMMusicUtils.m7276a() && !"0".equals(str)) {
-                        CmMusicSdkInitCode.m7343a(ListenContentActivity.this);
+                    } else if (CMMusicUtils.checkCondition() && !"0".equals(str)) {
+                        CmMusicSdkInitCode.handleContext(ListenContentActivity.this);
                         ListenContentActivity.this.updateIMSI();
                         return;
                     } else {
@@ -101,7 +101,7 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
         arrayList.add(listListenFragment);
         arrayList.add(funnyListenFragment);
         arrayList.add(djListenFragment);
-        this.mViewPager.setAdapter(new C1025e(supportFragmentManager, arrayList));
+        this.mViewPager.setAdapter(new TabPagerAdapter(supportFragmentManager, arrayList));
         this.mViewPager.setCurrentItem(0);
         this.mViewPager.setOffscreenPageLimit(3);
         findViewById(R.id.recommend).setOnClickListener(this);
@@ -118,7 +118,7 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
             public void run() {
                 try {
                     Thread.sleep(10000L);
-                    if (UserSelectListenQuery.m7315b()) {
+                    if (UserSelectListenQuery.checkCondition()) {
                         Preferences.setLastCmmusicInitSuccessImsi(EnvironmentUtils.DeviceConfig.getSubscriberId());
                     }
                 } catch (Exception e) {
@@ -130,13 +130,13 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
 
     private void initActionBar() {
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7179d();
-        actionBarController.m7180c(true);
-        actionBarController.m7178d(R.drawable.cmmusic_img_mine).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenContentActivity.3
+        actionBarController.performAction12();
+        actionBarController.updateContent15(true);
+        actionBarController.getViewHolder2(R.drawable.cmmusic_img_mine).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenContentActivity.3
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                CmmusicStatistic.m7304f(ListenContentActivity.this.mPageCode, 5);
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                CmmusicStatistic.updateContent(ListenContentActivity.this.mPageCode, 5);
                 Intent intent = new Intent(ListenContentActivity.this, ListenControlActivity.class);
                 Bundle bundle = new Bundle();
                 bundle.putString("pagename", "PersionalListenControl");
@@ -144,11 +144,11 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
                 ListenContentActivity.this.startActivity(intent);
             }
         });
-        actionBarController.m7178d(R.drawable.cmmusic_search).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenContentActivity.4
+        actionBarController.getViewHolder2(R.drawable.cmmusic_search).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.cmmusic.ListenContentActivity.4
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                CmmusicStatistic.m7305e(ListenContentActivity.this.mPageCode, 6);
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                CmmusicStatistic.updateContent2(ListenContentActivity.this.mPageCode, 6);
                 Intent intent = new Intent(ListenContentActivity.this, ListenControlActivity.class);
                 Bundle bundle = new Bundle();
                 bundle.putString("pagename", "SearchPage");
@@ -191,16 +191,16 @@ public class ListenContentActivity extends SlidingClosableActivity implements Vi
     public void onPageSelected(int i) {
         switch (i) {
             case 0:
-                CmmusicStatistic.m7314a(this.mPageCode, 1);
+                CmmusicStatistic.updateContent11(this.mPageCode, 1);
                 break;
             case 1:
-                CmmusicStatistic.m7311b(this.mPageCode, 2);
+                CmmusicStatistic.updateContent8(this.mPageCode, 2);
                 break;
             case 2:
-                CmmusicStatistic.m7308c(this.mPageCode, 3);
+                CmmusicStatistic.updateContent5(this.mPageCode, 3);
                 break;
             case 3:
-                CmmusicStatistic.m7306d(this.mPageCode, 4);
+                CmmusicStatistic.updateContent3(this.mPageCode, 4);
                 break;
         }
         this.mIndicator.setCurrentItem(i);

@@ -17,7 +17,7 @@ import com.sds.android.sdk.lib.util.LogUtils;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
-public class DefaultVideoView extends SurfaceView implements MediaController.LapseChangedListener, MediaController.InterfaceC2200b {
+public class DefaultVideoView extends SurfaceView implements MediaController.LapseChangedListener, MediaController.ActionCallback14 {
 
     /* renamed from: A */
     private MediaPlayer.OnPreparedListener onPreparedListener;
@@ -41,16 +41,16 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     private Context context;
 
     /* renamed from: b */
-    private Uri f7530b;
+    private Uri uri;
 
     /* renamed from: c */
-    private int f7531c;
+    private int stateValue17;
 
     /* renamed from: d */
-    private int f7532d;
+    private int stateValue18;
 
     /* renamed from: e */
-    private int f7533e;
+    private int stateValue19;
 
     /* renamed from: f */
     private SurfaceHolder surfaceHolder;
@@ -59,75 +59,75 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     private MediaPlayer mediaPlayer;
 
     /* renamed from: h */
-    private int f7536h;
+    private int width2;
 
     /* renamed from: i */
-    private int f7537i;
+    private int height2;
 
     /* renamed from: j */
-    private int f7538j;
+    private int stateValue20;
 
     /* renamed from: k */
-    private int f7539k;
+    private int stateValue21;
 
     /* renamed from: l */
-    private MediaController f7540l;
+    private MediaController mediaController;
 
     /* renamed from: m */
     private MediaPlayer.OnCompletionListener onCompletionListener1;
 
     /* renamed from: n */
-    private MediaPlayer.OnPreparedListener f7542n;
+    private MediaPlayer.OnPreparedListener onPreparedListener2;
 
     /* renamed from: o */
-    private MediaPlayer.OnBufferingUpdateListener f7543o;
+    private MediaPlayer.OnBufferingUpdateListener onBufferingUpdateListener2;
 
     /* renamed from: p */
-    private MediaPlayer.OnErrorListener f7544p;
+    private MediaPlayer.OnErrorListener onErrorListener2;
 
     /* renamed from: q */
-    private MediaPlayer.OnInfoListener f7545q;
+    private MediaPlayer.OnInfoListener onInfoListener2;
 
     /* renamed from: r */
-    private View.OnClickListener f7546r;
+    private View.OnClickListener onClickListener5;
 
     /* renamed from: s */
-    private int f7547s;
+    private int stateValue22;
 
     /* renamed from: t */
-    private long f7548t;
+    private long timeMs4;
 
     /* renamed from: u */
-    private boolean f7549u;
+    private boolean isEnabled29;
 
     /* renamed from: v */
-    private boolean f7550v;
+    private boolean isEnabled30;
 
     /* renamed from: w */
-    private boolean f7551w;
+    private boolean isEnabled31;
 
     /* renamed from: x */
-    private MediaTitleBanner f7552x;
+    private MediaTitleBanner mediaTitleBanner;
 
     /* renamed from: y */
     private MediaController.LapseChangedListener lapseChangedListener;
 
     /* renamed from: z */
-    private MediaPlayer.OnVideoSizeChangedListener f7554z;
+    private MediaPlayer.OnVideoSizeChangedListener onVideoSizeChangedListener;
 
     public DefaultVideoView(Context context) {
         super(context);
-        this.f7532d = 0;
-        this.f7533e = 0;
+        this.stateValue18 = 0;
+        this.stateValue19 = 0;
         this.surfaceHolder = null;
         this.mediaPlayer = null;
-        this.f7554z = new MediaPlayer.OnVideoSizeChangedListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.1
+        this.onVideoSizeChangedListener = new MediaPlayer.OnVideoSizeChangedListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.1
             @Override // android.media.MediaPlayer.OnVideoSizeChangedListener
             public void onVideoSizeChanged(MediaPlayer mediaPlayer, int i, int i2) {
-                DefaultVideoView.this.f7536h = mediaPlayer.getVideoWidth();
-                DefaultVideoView.this.f7537i = mediaPlayer.getVideoHeight();
-                if (DefaultVideoView.this.f7536h != 0 && DefaultVideoView.this.f7537i != 0) {
-                    DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.f7536h, DefaultVideoView.this.f7537i);
+                DefaultVideoView.this.width2 = mediaPlayer.getVideoWidth();
+                DefaultVideoView.this.height2 = mediaPlayer.getVideoHeight();
+                if (DefaultVideoView.this.width2 != 0 && DefaultVideoView.this.height2 != 0) {
+                    DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.width2, DefaultVideoView.this.height2);
                 }
             }
         };
@@ -135,44 +135,44 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
             @Override // android.media.MediaPlayer.OnPreparedListener
             public void onPrepared(MediaPlayer mediaPlayer) {
                 LogUtils.error("DefaultVideoView", "onPrepared");
-                DefaultVideoView.this.f7532d = 2;
-                DefaultVideoView.this.f7549u = true;
-                DefaultVideoView.this.f7550v = true;
-                DefaultVideoView.this.f7551w = true;
-                if (DefaultVideoView.this.f7542n != null) {
-                    DefaultVideoView.this.f7542n.onPrepared(DefaultVideoView.this.mediaPlayer);
+                DefaultVideoView.this.stateValue18 = 2;
+                DefaultVideoView.this.isEnabled29 = true;
+                DefaultVideoView.this.isEnabled30 = true;
+                DefaultVideoView.this.isEnabled31 = true;
+                if (DefaultVideoView.this.onPreparedListener2 != null) {
+                    DefaultVideoView.this.onPreparedListener2.onPrepared(DefaultVideoView.this.mediaPlayer);
                 }
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.setEnabled(true);
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.setEnabled(true);
                 }
-                DefaultVideoView.this.f7536h = mediaPlayer.getVideoWidth();
-                DefaultVideoView.this.f7537i = mediaPlayer.getVideoHeight();
-                long j = DefaultVideoView.this.f7548t;
+                DefaultVideoView.this.width2 = mediaPlayer.getVideoWidth();
+                DefaultVideoView.this.height2 = mediaPlayer.getVideoHeight();
+                long j = DefaultVideoView.this.timeMs4;
                 if (j != 0) {
-                    DefaultVideoView.this.mo1690a(j);
+                    DefaultVideoView.this.updateContent42(j);
                 }
-                if (DefaultVideoView.this.f7536h == 0 || DefaultVideoView.this.f7537i == 0) {
-                    if (DefaultVideoView.this.f7533e == 3) {
+                if (DefaultVideoView.this.width2 == 0 || DefaultVideoView.this.height2 == 0) {
+                    if (DefaultVideoView.this.stateValue19 == 3) {
                         LogUtils.error("DefaultVideoView", "inner onPrepared call start 2");
-                        DefaultVideoView.this.mo1689b();
+                        DefaultVideoView.this.performAction66();
                         return;
                     }
                     return;
                 }
-                DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.f7536h, DefaultVideoView.this.f7537i);
-                if (DefaultVideoView.this.f7538j == DefaultVideoView.this.f7536h && DefaultVideoView.this.f7539k == DefaultVideoView.this.f7537i) {
-                    if (DefaultVideoView.this.f7533e == 3) {
+                DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.width2, DefaultVideoView.this.height2);
+                if (DefaultVideoView.this.stateValue20 == DefaultVideoView.this.width2 && DefaultVideoView.this.stateValue21 == DefaultVideoView.this.height2) {
+                    if (DefaultVideoView.this.stateValue19 == 3) {
                         LogUtils.error("DefaultVideoView", "inner onPrepared call start 1");
-                        DefaultVideoView.this.mo1689b();
-                        if (DefaultVideoView.this.f7540l != null) {
-                            DefaultVideoView.this.f7540l.m1710c();
+                        DefaultVideoView.this.performAction66();
+                        if (DefaultVideoView.this.mediaController != null) {
+                            DefaultVideoView.this.mediaController.performAction51();
                         }
-                        if (DefaultVideoView.this.f7552x != null) {
-                            DefaultVideoView.this.f7552x.m1294b();
+                        if (DefaultVideoView.this.mediaTitleBanner != null) {
+                            DefaultVideoView.this.mediaTitleBanner.performAction2();
                         }
-                    } else if (!DefaultVideoView.this.mo1687e()) {
-                        if ((j != 0 || DefaultVideoView.this.getCurrentPosition() > 0) && DefaultVideoView.this.f7540l != null) {
-                            DefaultVideoView.this.f7540l.m1718a(0, true);
+                    } else if (!DefaultVideoView.this.checkCondition22()) {
+                        if ((j != 0 || DefaultVideoView.this.getCurrentPosition() > 0) && DefaultVideoView.this.mediaController != null) {
+                            DefaultVideoView.this.mediaController.updateContent34(0, true);
                         }
                     }
                 }
@@ -181,13 +181,13 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onCompletionListener = new MediaPlayer.OnCompletionListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.3
             @Override // android.media.MediaPlayer.OnCompletionListener
             public void onCompletion(MediaPlayer mediaPlayer) {
-                DefaultVideoView.this.f7532d = 5;
-                DefaultVideoView.this.f7533e = 5;
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.m1706e();
+                DefaultVideoView.this.stateValue18 = 5;
+                DefaultVideoView.this.stateValue19 = 5;
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.performAction50();
                 }
-                if (DefaultVideoView.this.f7552x != null) {
-                    DefaultVideoView.this.f7552x.m1299a();
+                if (DefaultVideoView.this.mediaTitleBanner != null) {
+                    DefaultVideoView.this.mediaTitleBanner.performAction3();
                 }
                 if (DefaultVideoView.this.onCompletionListener1 != null) {
                     DefaultVideoView.this.onCompletionListener1.onCompletion(DefaultVideoView.this.mediaPlayer);
@@ -197,15 +197,15 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onErrorListener = new MediaPlayer.OnErrorListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.4
             @Override // android.media.MediaPlayer.OnErrorListener
             public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-                DefaultVideoView.this.f7532d = -1;
-                DefaultVideoView.this.f7533e = -1;
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.m1706e();
+                DefaultVideoView.this.stateValue18 = -1;
+                DefaultVideoView.this.stateValue19 = -1;
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.performAction50();
                 }
-                if (DefaultVideoView.this.f7552x != null) {
-                    DefaultVideoView.this.f7552x.m1299a();
+                if (DefaultVideoView.this.mediaTitleBanner != null) {
+                    DefaultVideoView.this.mediaTitleBanner.performAction3();
                 }
-                if (DefaultVideoView.this.f7544p == null || DefaultVideoView.this.f7544p.onError(DefaultVideoView.this.mediaPlayer, i, i2)) {
+                if (DefaultVideoView.this.onErrorListener2 == null || DefaultVideoView.this.onErrorListener2.onError(DefaultVideoView.this.mediaPlayer, i, i2)) {
                 }
                 return true;
             }
@@ -213,8 +213,8 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onInfoListener = new MediaPlayer.OnInfoListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.5
             @Override // android.media.MediaPlayer.OnInfoListener
             public boolean onInfo(MediaPlayer mediaPlayer, int i, int i2) {
-                if (DefaultVideoView.this.f7545q != null) {
-                    DefaultVideoView.this.f7545q.onInfo(mediaPlayer, i, i2);
+                if (DefaultVideoView.this.onInfoListener2 != null) {
+                    DefaultVideoView.this.onInfoListener2.onInfo(mediaPlayer, i, i2);
                     return true;
                 }
                 return true;
@@ -223,9 +223,9 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onBufferingUpdateListener = new MediaPlayer.OnBufferingUpdateListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.6
             @Override // android.media.MediaPlayer.OnBufferingUpdateListener
             public void onBufferingUpdate(MediaPlayer mediaPlayer, int i) {
-                DefaultVideoView.this.f7547s = i;
-                if (DefaultVideoView.this.f7543o != null) {
-                    DefaultVideoView.this.f7543o.onBufferingUpdate(mediaPlayer, i);
+                DefaultVideoView.this.stateValue22 = i;
+                if (DefaultVideoView.this.onBufferingUpdateListener2 != null) {
+                    DefaultVideoView.this.onBufferingUpdateListener2.onBufferingUpdate(mediaPlayer, i);
                 }
             }
         };
@@ -234,18 +234,18 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
             public void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
                 boolean z = true;
                 LogUtils.error("DefaultVideoView", "surfaceChanged");
-                DefaultVideoView.this.f7538j = i2;
-                DefaultVideoView.this.f7539k = i3;
-                boolean z2 = DefaultVideoView.this.f7533e == 3;
-                if (DefaultVideoView.this.f7536h != i2 || DefaultVideoView.this.f7537i != i3) {
+                DefaultVideoView.this.stateValue20 = i2;
+                DefaultVideoView.this.stateValue21 = i3;
+                boolean z2 = DefaultVideoView.this.stateValue19 == 3;
+                if (DefaultVideoView.this.width2 != i2 || DefaultVideoView.this.height2 != i3) {
                     z = false;
                 }
                 if (DefaultVideoView.this.mediaPlayer != null && z2 && z) {
-                    if (DefaultVideoView.this.f7548t != 0) {
-                        DefaultVideoView.this.mo1690a(DefaultVideoView.this.f7548t);
+                    if (DefaultVideoView.this.timeMs4 != 0) {
+                        DefaultVideoView.this.updateContent42(DefaultVideoView.this.timeMs4);
                     }
                     LogUtils.error("DefaultVideoView", "surfaceChanged call start");
-                    DefaultVideoView.this.mo1689b();
+                    DefaultVideoView.this.performAction66();
                 }
             }
 
@@ -253,23 +253,23 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
             public void surfaceCreated(SurfaceHolder surfaceHolder) {
                 LogUtils.error("DefaultVideoView", "surfaceCreated");
                 DefaultVideoView.this.surfaceHolder = surfaceHolder;
-                DefaultVideoView.this.m1847h();
+                DefaultVideoView.this.performAction55();
             }
 
             @Override // android.view.SurfaceHolder.Callback
             public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
                 LogUtils.error("DefaultVideoView", "surfaceDestroyed");
                 DefaultVideoView.this.surfaceHolder = null;
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.m1706e();
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.performAction50();
                 }
-                if (DefaultVideoView.this.f7552x != null) {
-                    DefaultVideoView.this.f7552x.m1299a();
+                if (DefaultVideoView.this.mediaTitleBanner != null) {
+                    DefaultVideoView.this.mediaTitleBanner.performAction3();
                 }
-                DefaultVideoView.this.m1865a(true);
+                DefaultVideoView.this.updateContent35(true);
             }
         };
-        m1870a(context);
+        handleContext7(context);
     }
 
     public DefaultVideoView(Context context, AttributeSet attributeSet) {
@@ -278,17 +278,17 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
 
     public DefaultVideoView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7532d = 0;
-        this.f7533e = 0;
+        this.stateValue18 = 0;
+        this.stateValue19 = 0;
         this.surfaceHolder = null;
         this.mediaPlayer = null;
-        this.f7554z = new MediaPlayer.OnVideoSizeChangedListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.1
+        this.onVideoSizeChangedListener = new MediaPlayer.OnVideoSizeChangedListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.1
             @Override // android.media.MediaPlayer.OnVideoSizeChangedListener
             public void onVideoSizeChanged(MediaPlayer mediaPlayer, int i2, int i22) {
-                DefaultVideoView.this.f7536h = mediaPlayer.getVideoWidth();
-                DefaultVideoView.this.f7537i = mediaPlayer.getVideoHeight();
-                if (DefaultVideoView.this.f7536h != 0 && DefaultVideoView.this.f7537i != 0) {
-                    DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.f7536h, DefaultVideoView.this.f7537i);
+                DefaultVideoView.this.width2 = mediaPlayer.getVideoWidth();
+                DefaultVideoView.this.height2 = mediaPlayer.getVideoHeight();
+                if (DefaultVideoView.this.width2 != 0 && DefaultVideoView.this.height2 != 0) {
+                    DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.width2, DefaultVideoView.this.height2);
                 }
             }
         };
@@ -296,44 +296,44 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
             @Override // android.media.MediaPlayer.OnPreparedListener
             public void onPrepared(MediaPlayer mediaPlayer) {
                 LogUtils.error("DefaultVideoView", "onPrepared");
-                DefaultVideoView.this.f7532d = 2;
-                DefaultVideoView.this.f7549u = true;
-                DefaultVideoView.this.f7550v = true;
-                DefaultVideoView.this.f7551w = true;
-                if (DefaultVideoView.this.f7542n != null) {
-                    DefaultVideoView.this.f7542n.onPrepared(DefaultVideoView.this.mediaPlayer);
+                DefaultVideoView.this.stateValue18 = 2;
+                DefaultVideoView.this.isEnabled29 = true;
+                DefaultVideoView.this.isEnabled30 = true;
+                DefaultVideoView.this.isEnabled31 = true;
+                if (DefaultVideoView.this.onPreparedListener2 != null) {
+                    DefaultVideoView.this.onPreparedListener2.onPrepared(DefaultVideoView.this.mediaPlayer);
                 }
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.setEnabled(true);
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.setEnabled(true);
                 }
-                DefaultVideoView.this.f7536h = mediaPlayer.getVideoWidth();
-                DefaultVideoView.this.f7537i = mediaPlayer.getVideoHeight();
-                long j = DefaultVideoView.this.f7548t;
+                DefaultVideoView.this.width2 = mediaPlayer.getVideoWidth();
+                DefaultVideoView.this.height2 = mediaPlayer.getVideoHeight();
+                long j = DefaultVideoView.this.timeMs4;
                 if (j != 0) {
-                    DefaultVideoView.this.mo1690a(j);
+                    DefaultVideoView.this.updateContent42(j);
                 }
-                if (DefaultVideoView.this.f7536h == 0 || DefaultVideoView.this.f7537i == 0) {
-                    if (DefaultVideoView.this.f7533e == 3) {
+                if (DefaultVideoView.this.width2 == 0 || DefaultVideoView.this.height2 == 0) {
+                    if (DefaultVideoView.this.stateValue19 == 3) {
                         LogUtils.error("DefaultVideoView", "inner onPrepared call start 2");
-                        DefaultVideoView.this.mo1689b();
+                        DefaultVideoView.this.performAction66();
                         return;
                     }
                     return;
                 }
-                DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.f7536h, DefaultVideoView.this.f7537i);
-                if (DefaultVideoView.this.f7538j == DefaultVideoView.this.f7536h && DefaultVideoView.this.f7539k == DefaultVideoView.this.f7537i) {
-                    if (DefaultVideoView.this.f7533e == 3) {
+                DefaultVideoView.this.getHolder().setFixedSize(DefaultVideoView.this.width2, DefaultVideoView.this.height2);
+                if (DefaultVideoView.this.stateValue20 == DefaultVideoView.this.width2 && DefaultVideoView.this.stateValue21 == DefaultVideoView.this.height2) {
+                    if (DefaultVideoView.this.stateValue19 == 3) {
                         LogUtils.error("DefaultVideoView", "inner onPrepared call start 1");
-                        DefaultVideoView.this.mo1689b();
-                        if (DefaultVideoView.this.f7540l != null) {
-                            DefaultVideoView.this.f7540l.m1710c();
+                        DefaultVideoView.this.performAction66();
+                        if (DefaultVideoView.this.mediaController != null) {
+                            DefaultVideoView.this.mediaController.performAction51();
                         }
-                        if (DefaultVideoView.this.f7552x != null) {
-                            DefaultVideoView.this.f7552x.m1294b();
+                        if (DefaultVideoView.this.mediaTitleBanner != null) {
+                            DefaultVideoView.this.mediaTitleBanner.performAction2();
                         }
-                    } else if (!DefaultVideoView.this.mo1687e()) {
-                        if ((j != 0 || DefaultVideoView.this.getCurrentPosition() > 0) && DefaultVideoView.this.f7540l != null) {
-                            DefaultVideoView.this.f7540l.m1718a(0, true);
+                    } else if (!DefaultVideoView.this.checkCondition22()) {
+                        if ((j != 0 || DefaultVideoView.this.getCurrentPosition() > 0) && DefaultVideoView.this.mediaController != null) {
+                            DefaultVideoView.this.mediaController.updateContent34(0, true);
                         }
                     }
                 }
@@ -342,13 +342,13 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onCompletionListener = new MediaPlayer.OnCompletionListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.3
             @Override // android.media.MediaPlayer.OnCompletionListener
             public void onCompletion(MediaPlayer mediaPlayer) {
-                DefaultVideoView.this.f7532d = 5;
-                DefaultVideoView.this.f7533e = 5;
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.m1706e();
+                DefaultVideoView.this.stateValue18 = 5;
+                DefaultVideoView.this.stateValue19 = 5;
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.performAction50();
                 }
-                if (DefaultVideoView.this.f7552x != null) {
-                    DefaultVideoView.this.f7552x.m1299a();
+                if (DefaultVideoView.this.mediaTitleBanner != null) {
+                    DefaultVideoView.this.mediaTitleBanner.performAction3();
                 }
                 if (DefaultVideoView.this.onCompletionListener1 != null) {
                     DefaultVideoView.this.onCompletionListener1.onCompletion(DefaultVideoView.this.mediaPlayer);
@@ -358,15 +358,15 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onErrorListener = new MediaPlayer.OnErrorListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.4
             @Override // android.media.MediaPlayer.OnErrorListener
             public boolean onError(MediaPlayer mediaPlayer, int i2, int i22) {
-                DefaultVideoView.this.f7532d = -1;
-                DefaultVideoView.this.f7533e = -1;
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.m1706e();
+                DefaultVideoView.this.stateValue18 = -1;
+                DefaultVideoView.this.stateValue19 = -1;
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.performAction50();
                 }
-                if (DefaultVideoView.this.f7552x != null) {
-                    DefaultVideoView.this.f7552x.m1299a();
+                if (DefaultVideoView.this.mediaTitleBanner != null) {
+                    DefaultVideoView.this.mediaTitleBanner.performAction3();
                 }
-                if (DefaultVideoView.this.f7544p == null || DefaultVideoView.this.f7544p.onError(DefaultVideoView.this.mediaPlayer, i2, i22)) {
+                if (DefaultVideoView.this.onErrorListener2 == null || DefaultVideoView.this.onErrorListener2.onError(DefaultVideoView.this.mediaPlayer, i2, i22)) {
                 }
                 return true;
             }
@@ -374,8 +374,8 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onInfoListener = new MediaPlayer.OnInfoListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.5
             @Override // android.media.MediaPlayer.OnInfoListener
             public boolean onInfo(MediaPlayer mediaPlayer, int i2, int i22) {
-                if (DefaultVideoView.this.f7545q != null) {
-                    DefaultVideoView.this.f7545q.onInfo(mediaPlayer, i2, i22);
+                if (DefaultVideoView.this.onInfoListener2 != null) {
+                    DefaultVideoView.this.onInfoListener2.onInfo(mediaPlayer, i2, i22);
                     return true;
                 }
                 return true;
@@ -384,9 +384,9 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
         this.onBufferingUpdateListener = new MediaPlayer.OnBufferingUpdateListener() { // from class: com.sds.android.ttpod.widget.DefaultVideoView.6
             @Override // android.media.MediaPlayer.OnBufferingUpdateListener
             public void onBufferingUpdate(MediaPlayer mediaPlayer, int i2) {
-                DefaultVideoView.this.f7547s = i2;
-                if (DefaultVideoView.this.f7543o != null) {
-                    DefaultVideoView.this.f7543o.onBufferingUpdate(mediaPlayer, i2);
+                DefaultVideoView.this.stateValue22 = i2;
+                if (DefaultVideoView.this.onBufferingUpdateListener2 != null) {
+                    DefaultVideoView.this.onBufferingUpdateListener2.onBufferingUpdate(mediaPlayer, i2);
                 }
             }
         };
@@ -395,18 +395,18 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
             public void surfaceChanged(SurfaceHolder surfaceHolder, int i2, int i22, int i3) {
                 boolean z = true;
                 LogUtils.error("DefaultVideoView", "surfaceChanged");
-                DefaultVideoView.this.f7538j = i22;
-                DefaultVideoView.this.f7539k = i3;
-                boolean z2 = DefaultVideoView.this.f7533e == 3;
-                if (DefaultVideoView.this.f7536h != i22 || DefaultVideoView.this.f7537i != i3) {
+                DefaultVideoView.this.stateValue20 = i22;
+                DefaultVideoView.this.stateValue21 = i3;
+                boolean z2 = DefaultVideoView.this.stateValue19 == 3;
+                if (DefaultVideoView.this.width2 != i22 || DefaultVideoView.this.height2 != i3) {
                     z = false;
                 }
                 if (DefaultVideoView.this.mediaPlayer != null && z2 && z) {
-                    if (DefaultVideoView.this.f7548t != 0) {
-                        DefaultVideoView.this.mo1690a(DefaultVideoView.this.f7548t);
+                    if (DefaultVideoView.this.timeMs4 != 0) {
+                        DefaultVideoView.this.updateContent42(DefaultVideoView.this.timeMs4);
                     }
                     LogUtils.error("DefaultVideoView", "surfaceChanged call start");
-                    DefaultVideoView.this.mo1689b();
+                    DefaultVideoView.this.performAction66();
                 }
             }
 
@@ -414,23 +414,23 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
             public void surfaceCreated(SurfaceHolder surfaceHolder) {
                 LogUtils.error("DefaultVideoView", "surfaceCreated");
                 DefaultVideoView.this.surfaceHolder = surfaceHolder;
-                DefaultVideoView.this.m1847h();
+                DefaultVideoView.this.performAction55();
             }
 
             @Override // android.view.SurfaceHolder.Callback
             public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
                 LogUtils.error("DefaultVideoView", "surfaceDestroyed");
                 DefaultVideoView.this.surfaceHolder = null;
-                if (DefaultVideoView.this.f7540l != null) {
-                    DefaultVideoView.this.f7540l.m1706e();
+                if (DefaultVideoView.this.mediaController != null) {
+                    DefaultVideoView.this.mediaController.performAction50();
                 }
-                if (DefaultVideoView.this.f7552x != null) {
-                    DefaultVideoView.this.f7552x.m1299a();
+                if (DefaultVideoView.this.mediaTitleBanner != null) {
+                    DefaultVideoView.this.mediaTitleBanner.performAction3();
                 }
-                DefaultVideoView.this.m1865a(true);
+                DefaultVideoView.this.updateContent35(true);
             }
         };
-        m1870a(context);
+        handleContext7(context);
     }
 
     public void setLapseChangedListener(MediaController.LapseChangedListener lapseChangedListener) {
@@ -439,13 +439,13 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
 
     @Override // android.view.SurfaceView, android.view.View
     protected void onMeasure(int i, int i2) {
-        int defaultSize = getDefaultSize(this.f7536h, i);
-        int defaultSize2 = getDefaultSize(this.f7537i, i2);
-        if (this.f7536h > 0 && this.f7537i > 0) {
-            if (this.f7536h * defaultSize2 > this.f7537i * defaultSize) {
-                defaultSize2 = (this.f7537i * defaultSize) / this.f7536h;
-            } else if (this.f7536h * defaultSize2 < this.f7537i * defaultSize) {
-                defaultSize = (this.f7536h * defaultSize2) / this.f7537i;
+        int defaultSize = getDefaultSize(this.width2, i);
+        int defaultSize2 = getDefaultSize(this.height2, i2);
+        if (this.width2 > 0 && this.height2 > 0) {
+            if (this.width2 * defaultSize2 > this.height2 * defaultSize) {
+                defaultSize2 = (this.height2 * defaultSize) / this.width2;
+            } else if (this.width2 * defaultSize2 < this.height2 * defaultSize) {
+                defaultSize = (this.width2 * defaultSize2) / this.height2;
             }
         }
         setMeasuredDimension(defaultSize, defaultSize2);
@@ -464,17 +464,17 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     /* renamed from: a */
-    private void m1870a(Context context) {
+    private void handleContext7(Context context) {
         this.context = context;
-        this.f7536h = 0;
-        this.f7537i = 0;
+        this.width2 = 0;
+        this.height2 = 0;
         getHolder().addCallback(this.callback);
         getHolder().setType(3);
         setFocusable(true);
         setFocusableInTouchMode(true);
         requestFocus();
-        this.f7532d = 0;
-        this.f7533e = 0;
+        this.stateValue18 = 0;
+        this.stateValue19 = 0;
     }
 
     public void setVideoPath(String str) {
@@ -482,29 +482,29 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     public void setVideoURI(Uri uri) {
-        this.f7530b = uri;
-        this.f7548t = 0L;
-        m1847h();
+        this.uri = uri;
+        this.timeMs4 = 0L;
+        performAction55();
         requestLayout();
         invalidate();
     }
 
     /* renamed from: a */
-    public void m1871a() {
-        if (this.f7540l != null) {
-            this.f7540l.m1706e();
+    public void performAction58() {
+        if (this.mediaController != null) {
+            this.mediaController.performAction50();
         }
-        if (this.f7552x != null) {
-            this.f7552x.m1299a();
+        if (this.mediaTitleBanner != null) {
+            this.mediaTitleBanner.performAction3();
         }
-        m1865a(true);
+        updateContent35(true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: h */
-    public void m1847h() {
-        if (this.f7530b != null && this.surfaceHolder != null) {
-            m1865a(false);
+    public void performAction55() {
+        if (this.uri != null && this.surfaceHolder != null) {
+            updateContent35(false);
             try {
                 this.mediaPlayer = new MediaPlayer();
                 this.mediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
@@ -512,27 +512,27 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
                         .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
                         .build());
                 this.mediaPlayer.setOnPreparedListener(this.onPreparedListener);
-                this.mediaPlayer.setOnVideoSizeChangedListener(this.f7554z);
+                this.mediaPlayer.setOnVideoSizeChangedListener(this.onVideoSizeChangedListener);
                 this.mediaPlayer.setOnCompletionListener(this.onCompletionListener);
                 this.mediaPlayer.setOnErrorListener(this.onErrorListener);
                 this.mediaPlayer.setOnBufferingUpdateListener(this.onBufferingUpdateListener);
                 this.mediaPlayer.setOnInfoListener(this.onInfoListener);
-                this.mediaPlayer.setDataSource(this.context, this.f7530b);
+                this.mediaPlayer.setDataSource(this.context, this.uri);
                 this.mediaPlayer.setDisplay(this.surfaceHolder);
                 this.mediaPlayer.setScreenOnWhilePlaying(true);
                 this.mediaPlayer.prepareAsync();
-                this.f7532d = 1;
-                this.f7531c = -1;
-                this.f7547s = 0;
-                m1845i();
+                this.stateValue18 = 1;
+                this.stateValue17 = -1;
+                this.stateValue22 = 0;
+                performAction54();
             } catch (IOException e) {
-                this.f7532d = -1;
-                this.f7533e = -1;
+                this.stateValue18 = -1;
+                this.stateValue19 = -1;
                 LogUtils.debug("DefaultVideoView", "View: onError: IOException");
                 this.onErrorListener.onError(this.mediaPlayer, 2, 0);
             } catch (IllegalArgumentException e2) {
-                this.f7532d = -1;
-                this.f7533e = -1;
+                this.stateValue18 = -1;
+                this.stateValue19 = -1;
                 LogUtils.debug("DefaultVideoView", "View: onError: IllegalArgumentException");
                 this.onErrorListener.onError(this.mediaPlayer, 2, 0);
             } catch (Exception e3) {
@@ -542,25 +542,25 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     public void setMediaController(MediaController mediaController) {
-        if (this.f7540l != null) {
-            this.f7540l.m1706e();
+        if (this.mediaController != null) {
+            this.mediaController.performAction50();
         }
-        this.f7540l = mediaController;
-        m1845i();
+        this.mediaController = mediaController;
+        performAction54();
     }
 
     /* renamed from: i */
-    private void m1845i() {
-        if (this.mediaPlayer != null && this.f7540l != null) {
-            this.f7540l.setMediaPlayer(this);
-            this.f7540l.setAnchorView(getAnchorView());
-            this.f7540l.setEnabled(m1841k());
-            this.f7540l.setLapseChangedListener(this);
+    private void performAction54() {
+        if (this.mediaPlayer != null && this.mediaController != null) {
+            this.mediaController.setMediaPlayer(this);
+            this.mediaController.setAnchorView(getAnchorView());
+            this.mediaController.setEnabled(checkCondition18());
+            this.mediaController.setLapseChangedListener(this);
         }
     }
 
     public void setOnPreparedListener(MediaPlayer.OnPreparedListener onPreparedListener) {
-        this.f7542n = onPreparedListener;
+        this.onPreparedListener2 = onPreparedListener;
     }
 
     public void setOnCompletionListener(MediaPlayer.OnCompletionListener onCompletionListener) {
@@ -568,27 +568,27 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     public void setOnErrorListener(MediaPlayer.OnErrorListener onErrorListener) {
-        this.f7544p = onErrorListener;
+        this.onErrorListener2 = onErrorListener;
     }
 
     public void setOnInfoListener(MediaPlayer.OnInfoListener onInfoListener) {
-        this.f7545q = onInfoListener;
+        this.onInfoListener2 = onInfoListener;
     }
 
     public void setOnBufferingUpdateListener(MediaPlayer.OnBufferingUpdateListener onBufferingUpdateListener) {
-        this.f7543o = onBufferingUpdateListener;
+        this.onBufferingUpdateListener2 = onBufferingUpdateListener;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m1865a(boolean z) {
+    public void updateContent35(boolean z) {
         try {
             if (this.mediaPlayer != null) {
                 this.mediaPlayer.release();
                 this.mediaPlayer = null;
-                this.f7532d = 0;
+                this.stateValue18 = 0;
                 if (z) {
-                    this.f7533e = 0;
+                    this.stateValue19 = 0;
                 }
             }
         } catch (IllegalStateException e) {
@@ -600,8 +600,8 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
 
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (m1841k() && this.f7540l != null) {
-            m1843j();
+        if (checkCondition18() && this.mediaController != null) {
+            performAction53();
             return false;
         }
         return false;
@@ -609,8 +609,8 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
 
     @Override // android.view.View
     public boolean onTrackballEvent(MotionEvent motionEvent) {
-        if (m1841k() && this.f7540l != null) {
-            m1843j();
+        if (checkCondition18() && this.mediaController != null) {
+            performAction53();
             return false;
         }
         return false;
@@ -619,45 +619,45 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     @Override // android.view.View, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         boolean z = (i == 4 || i == 24 || i == 25 || i == 164 || i == 82 || i == 5 || i == 6) ? false : true;
-        if (m1841k() && z && this.f7540l != null) {
+        if (checkCondition18() && z && this.mediaController != null) {
             if (i == 79 || i == 85) {
                 if (this.mediaPlayer.isPlaying()) {
-                    mo1688c();
-                    this.f7540l.m1710c();
-                    this.f7552x.m1294b();
+                    performAction65();
+                    this.mediaController.performAction51();
+                    this.mediaTitleBanner.performAction2();
                     return true;
                 }
-                mo1689b();
-                this.f7540l.m1706e();
-                this.f7552x.m1294b();
+                performAction66();
+                this.mediaController.performAction50();
+                this.mediaTitleBanner.performAction2();
                 return true;
             } else if (i == 126) {
                 if (this.mediaPlayer.isPlaying()) {
                     return true;
                 }
-                mo1689b();
-                this.f7540l.m1706e();
+                performAction66();
+                this.mediaController.performAction50();
                 return true;
             } else if (i == 86 || i == 127) {
                 if (this.mediaPlayer.isPlaying()) {
-                    mo1688c();
-                    this.f7540l.m1710c();
-                    this.f7552x.m1294b();
+                    performAction65();
+                    this.mediaController.performAction51();
+                    this.mediaTitleBanner.performAction2();
                     return true;
                 }
                 return true;
             } else {
-                m1843j();
+                performAction53();
             }
         }
         if (i == 82) {
-            m1843j();
+            performAction53();
             return true;
         } else if (i == 4) {
-            this.f7546r.onClick(this);
+            this.onClickListener5.onClick(this);
             return true;
         } else if (i == 24 || i == 25) {
-            this.f7540l.m1712b();
+            this.mediaController.performAction52();
             return false;
         } else {
             return super.onKeyDown(i, keyEvent);
@@ -665,59 +665,59 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     /* renamed from: j */
-    private void m1843j() {
-        if (this.f7540l.m1708d()) {
-            this.f7540l.m1706e();
-            this.f7552x.m1299a();
+    private void performAction53() {
+        if (this.mediaController.isEnabled33()) {
+            this.mediaController.performAction50();
+            this.mediaTitleBanner.performAction3();
             return;
         }
-        this.f7540l.m1710c();
-        this.f7552x.m1294b();
+        this.mediaController.performAction51();
+        this.mediaTitleBanner.performAction2();
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     /* renamed from: b */
-    public void mo1689b() {
+    public void performAction66() {
         LogUtils.error("DefaultVideoView", "try start");
-        if (m1841k() && !this.mediaPlayer.isPlaying()) {
+        if (checkCondition18() && !this.mediaPlayer.isPlaying()) {
             LogUtils.error("DefaultVideoView", "real start");
             this.mediaPlayer.start();
-            this.f7532d = 3;
+            this.stateValue18 = 3;
         }
-        this.f7533e = 3;
+        this.stateValue19 = 3;
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     /* renamed from: c */
-    public void mo1688c() {
-        if (m1841k() && this.mediaPlayer.isPlaying()) {
+    public void performAction65() {
+        if (checkCondition18() && this.mediaPlayer.isPlaying()) {
             this.mediaPlayer.pause();
-            this.f7532d = 4;
+            this.stateValue18 = 4;
         }
-        this.f7533e = 4;
+        this.stateValue19 = 4;
     }
 
     /* renamed from: d */
-    public void m1858d() {
+    public void performAction57() {
         LogUtils.error("DefaultVideoView", "resume");
-        m1847h();
+        performAction55();
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     public long getDuration() {
-        if (m1841k()) {
-            if (this.f7531c <= 0) {
-                this.f7531c = this.mediaPlayer.getDuration();
+        if (checkCondition18()) {
+            if (this.stateValue17 <= 0) {
+                this.stateValue17 = this.mediaPlayer.getDuration();
             }
         } else {
-            this.f7531c = -1;
+            this.stateValue17 = -1;
         }
-        return this.f7531c;
+        return this.stateValue17;
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     public long getCurrentPosition() {
-        if (m1841k()) {
+        if (checkCondition18()) {
             return this.mediaPlayer.getCurrentPosition();
         }
         return 0L;
@@ -725,39 +725,39 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     /* renamed from: a */
-    public void mo1690a(long j) {
+    public void updateContent42(long j) {
         LogUtils.error("DefaultVideoView", "seekTo");
-        if (m1841k()) {
+        if (checkCondition18()) {
             this.mediaPlayer.seekTo((int) j);
-            this.f7548t = 0L;
+            this.timeMs4 = 0L;
             return;
         }
-        this.f7548t = j;
+        this.timeMs4 = j;
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     /* renamed from: e */
-    public boolean mo1687e() {
-        return m1841k() && this.mediaPlayer.isPlaying();
+    public boolean checkCondition22() {
+        return checkCondition18() && this.mediaPlayer.isPlaying();
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     public int getBufferPercentage() {
         if (this.mediaPlayer != null) {
-            return this.f7547s;
+            return this.stateValue22;
         }
         return 0;
     }
 
     /* renamed from: k */
-    private boolean m1841k() {
-        return (this.mediaPlayer == null || this.f7532d == -1 || this.f7532d == 0 || this.f7532d == 1) ? false : true;
+    private boolean checkCondition18() {
+        return (this.mediaPlayer == null || this.stateValue18 == -1 || this.stateValue18 == 0 || this.stateValue18 == 1) ? false : true;
     }
 
     @Override // com.sds.android.ttpod.widget.MediaController.InterfaceC2200b
     /* renamed from: f */
-    public boolean mo1686f() {
-        return this.f7549u;
+    public boolean isEnabled29() {
+        return this.isEnabled29;
     }
 
     private View getAnchorView() {
@@ -765,21 +765,21 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     public void setMediaTitleBanner(MediaTitleBanner mediaTitleBanner) {
-        this.f7552x = mediaTitleBanner;
-        if (this.f7552x != null) {
-            this.f7552x.m1299a();
+        this.mediaTitleBanner = mediaTitleBanner;
+        if (this.mediaTitleBanner != null) {
+            this.mediaTitleBanner.performAction3();
         }
-        this.f7552x.m1296a(getAnchorView());
+        this.mediaTitleBanner.handleView(getAnchorView());
     }
 
     public void setOnBackEventListener(View.OnClickListener onClickListener) {
-        this.f7546r = onClickListener;
-        this.f7552x.m1297a(onClickListener);
+        this.onClickListener5 = onClickListener;
+        this.mediaTitleBanner.setupClickListeners(onClickListener);
     }
 
     public void setVideoTitle(CharSequence charSequence) {
-        if (this.f7552x != null) {
-            this.f7552x.m1295a(charSequence);
+        if (this.mediaTitleBanner != null) {
+            this.mediaTitleBanner.updateContent(charSequence);
         }
     }
 
@@ -791,12 +791,12 @@ public class DefaultVideoView extends SurfaceView implements MediaController.Lap
     }
 
     /* renamed from: g */
-    public void m1850g() {
-        if (this.f7552x != null) {
-            this.f7552x.m1299a();
+    public void performAction56() {
+        if (this.mediaTitleBanner != null) {
+            this.mediaTitleBanner.performAction3();
         }
-        if (this.f7540l != null) {
-            this.f7540l.m1706e();
+        if (this.mediaController != null) {
+            this.mediaController.performAction50();
         }
     }
 }

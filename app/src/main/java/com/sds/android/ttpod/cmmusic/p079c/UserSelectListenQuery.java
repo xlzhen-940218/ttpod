@@ -11,10 +11,10 @@ import org.json.JSONObject;
 /* loaded from: classes.dex */
 public class UserSelectListenQuery {
     /* renamed from: a */
-    public static List<SondContentInfo> m7316a() {
+    public static List<SondContentInfo> getSondContentInfoList() {
         ArrayList arrayList = new ArrayList();
         try {
-            JSONArray jSONArray = new JSONObject(BaseNameValue.m7333a("http://open.ttpod.com/api/cl/query", BaseNameValue.m7335a(), "/1.0/crbt/box/query")).getJSONArray("ToneInfo");
+            JSONArray jSONArray = new JSONObject(BaseNameValue.buildText("http://open.ttpod.com/api/cl/query", BaseNameValue.getNameValuePairList3(), "/1.0/crbt/box/query")).getJSONArray("ToneInfo");
             int i = 0;
             while (true) {
                 int i2 = i;
@@ -32,7 +32,7 @@ public class UserSelectListenQuery {
     }
 
     /* renamed from: b */
-    public static boolean m7315b() {
-        return StringUtils.equals(GetPreListen.m7327a("600907000003273431").m7285h(), "000000");
+    public static boolean checkCondition() {
+        return StringUtils.equals(GetPreListen.getBaseDeviceGetInfo("600907000003273431").getText8(), "000000");
     }
 }

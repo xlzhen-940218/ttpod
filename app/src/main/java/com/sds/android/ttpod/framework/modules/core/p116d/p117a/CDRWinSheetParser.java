@@ -16,31 +16,31 @@ import java.util.Locale;
 public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
 
     /* renamed from: a */
-    private BufferedReader f5975a;
+    private BufferedReader bufferedReader;
 
     /* renamed from: b */
-    private CDRWinSheetEntry f5976b;
+    private CDRWinSheetEntry cdrWinSheetEntry;
 
     /* renamed from: c */
-    private String f5977c;
+    private String text;
 
     /* renamed from: d */
-    private String f5978d;
+    private String text2;
 
     /* renamed from: e */
-    private String f5979e;
+    private String text3;
 
     /* renamed from: f */
-    private String f5980f;
+    private String text4;
 
     /* renamed from: g */
-    private String f5981g;
+    private String text5;
 
     public CDRWinSheetParser(String str) throws IOException {
-        this.f5975a = new BufferedReader(new CodeIdentifyInputStreamReader(new FileInputStream(str)));
+        this.bufferedReader = new BufferedReader(new CodeIdentifyInputStreamReader(new FileInputStream(str)));
         try {
             parseHeader(str);
-            this.f5976b = parseNextTrack();
+            this.cdrWinSheetEntry = parseNextTrack();
         } catch (IOException e) {
             close();
             throw e;
@@ -49,46 +49,46 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
 
     /* renamed from: a */
     public String getAlbumTitle() {
-        return this.f5979e;
+        return this.text3;
     }
 
     /* renamed from: b */
     public String getAlbumPerformer() {
-        return this.f5978d;
+        return this.text2;
     }
 
     /* renamed from: c */
     public String getAudioFileName() {
-        return this.f5980f;
+        return this.text4;
     }
 
     /* renamed from: a */
     private void parseHeader(String str) throws IOException {
         String unquote = "";
         while (true) {
-            String readLine = this.f5975a.readLine();
-            this.f5977c = readLine;
+            String readLine = this.bufferedReader.readLine();
+            this.text = readLine;
             if (readLine != null) {
-                this.f5977c = this.f5977c.trim();
-                String upperCase = this.f5977c.toUpperCase(Locale.US);
+                this.text = this.text.trim();
+                String upperCase = this.text.toUpperCase(Locale.US);
                 if (!upperCase.startsWith("TRACK ")) {
                     if (upperCase.startsWith("FILE ")) {
                         String str2 = FileUtils.getParentPath(str) + File.separatorChar;
-                        this.f5978d = str2 + unquote(this.f5977c);
-                        File file = new File(this.f5978d);
+                        this.text2 = str2 + unquote(this.text);
+                        File file = new File(this.text2);
                         if (!file.isFile() || !file.exists()) {
-                            this.f5978d = str2 + FileUtils.getFilenameWithoutExtension(str) + '.' + FileUtils.getSuffix(unquote);
-                            file = new File(this.f5978d);
+                            this.text2 = str2 + FileUtils.getFilenameWithoutExtension(str) + '.' + FileUtils.getSuffix(unquote);
+                            file = new File(this.text2);
                         }
                         if (!file.isFile() || !file.exists()) {
                             break;
                         }
                     } else if (upperCase.startsWith("TITLE ")) {
-                        this.f5979e = unquote(this.f5977c);
+                        this.text3 = unquote(this.text);
                     } else if (upperCase.startsWith("PERFORMER ")) {
-                        this.f5980f = unquote(this.f5977c);
+                        this.text4 = unquote(this.text);
                     } else if (upperCase.startsWith("SONGWRITER ")) {
-                        this.f5981g = unquote(this.f5977c);
+                        this.text5 = unquote(this.text);
                     }
                 } else {
                     return;
@@ -97,7 +97,7 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
                 return;
             }
         }
-        throw new FileNotFoundException("File " + this.f5978d + " not found!");
+        throw new FileNotFoundException("File " + this.text2 + " not found!");
     }
 
     /* renamed from: b */
@@ -113,15 +113,15 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
 
     /* renamed from: f */
     private CDRWinSheetEntry parseNextTrack() throws IOException {
-        if (this.f5977c == null) {
+        if (this.text == null) {
             return null;
         }
-        String upperCase = this.f5977c.toUpperCase(Locale.US);
+        String upperCase = this.text.toUpperCase(Locale.US);
         CDRWinSheetEntry cDRWinSheetEntry = new CDRWinSheetEntry();
         TextUtils.SimpleStringSplitter simpleStringSplitter = new TextUtils.SimpleStringSplitter(':');
         do {
             if (upperCase.startsWith("TRACK ")) {
-                String substring = this.f5977c.substring("TRACK ".length());
+                String substring = this.text.substring("TRACK ".length());
                 int indexOf = substring.indexOf(32);
                 if (indexOf > 0) {
                     try {
@@ -131,13 +131,13 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
                     }
                 }
             } else if (upperCase.startsWith("INDEX ")) {
-                this.f5977c = this.f5977c.substring("INDEX ".length());
-                int indexOf2 = this.f5977c.indexOf(32);
+                this.text = this.text.substring("INDEX ".length());
+                int indexOf2 = this.text.indexOf(32);
                 if (indexOf2 > 0) {
                     try {
                         int i = indexOf2 + 1;
-                        int parseInt = Integer.parseInt(this.f5977c.substring(0, indexOf2));
-                        simpleStringSplitter.setString(this.f5977c.substring(i).trim());
+                        int parseInt = Integer.parseInt(this.text.substring(0, indexOf2));
+                        simpleStringSplitter.setString(this.text.substring(i).trim());
                         if (simpleStringSplitter.hasNext()) {
                             int parseInt2 = Integer.parseInt(simpleStringSplitter.next()) * 60;
                             if (simpleStringSplitter.hasNext()) {
@@ -161,16 +161,16 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
                     }
                 }
             } else if (upperCase.startsWith("TITLE ")) {
-                cDRWinSheetEntry.setTitle(unquote(this.f5977c));
+                cDRWinSheetEntry.setTitle(unquote(this.text));
             } else if (upperCase.startsWith("PERFORMER ")) {
-                cDRWinSheetEntry.setPerformer(unquote(this.f5977c));
+                cDRWinSheetEntry.setPerformer(unquote(this.text));
             }
-            this.f5977c = this.f5975a.readLine();
-            if (this.f5977c == null) {
+            this.text = this.bufferedReader.readLine();
+            if (this.text == null) {
                 break;
             }
-            this.f5977c = this.f5977c.trim();
-            upperCase = this.f5977c.toUpperCase(Locale.US);
+            this.text = this.text.trim();
+            upperCase = this.text.toUpperCase(Locale.US);
         } while (!upperCase.startsWith("TRACK "));
         if (cDRWinSheetEntry.getIndex00() == cDRWinSheetEntry.getIndex01() && cDRWinSheetEntry.getIndex00() < 0) {
             cDRWinSheetEntry.setIndex00(cDRWinSheetEntry.getStartTime());
@@ -181,7 +181,7 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
 
     @Override // java.util.Iterator
     public boolean hasNext() {
-        return this.f5976b != null;
+        return this.cdrWinSheetEntry != null;
     }
 
     @Override // java.util.Iterator
@@ -190,9 +190,9 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
         if (!hasNext()) {
             throw new IndexOutOfBoundsException("has no more entry.");
         }
-        CDRWinSheetEntry cDRWinSheetEntry = this.f5976b;
+        CDRWinSheetEntry cDRWinSheetEntry = this.cdrWinSheetEntry;
         try {
-            this.f5976b = parseNextTrack();
+            this.cdrWinSheetEntry = parseNextTrack();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -207,10 +207,10 @@ public class CDRWinSheetParser implements Iterator<CDRWinSheetEntry> {
     /* renamed from: e */
     public void close() {
         try {
-            this.f5975a.close();
+            this.bufferedReader.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
-        this.f5975a = null;
+        this.bufferedReader = null;
     }
 }

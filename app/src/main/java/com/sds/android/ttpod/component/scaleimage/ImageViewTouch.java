@@ -15,125 +15,125 @@ import android.widget.ImageView;
 public class ImageViewTouch extends ImageView {
 
     /* renamed from: a */
-    protected Matrix f4795a;
+    protected Matrix matrix;
 
     /* renamed from: b */
-    protected Matrix f4796b;
+    protected Matrix matrix2;
 
     /* renamed from: c */
-    protected final Matrix f4797c;
+    protected final Matrix matrix3;
 
     /* renamed from: d */
-    protected final RotateBitmap f4798d;
+    protected final RotateBitmap rotateBitmap;
 
     /* renamed from: e */
-    protected Handler f4799e;
+    protected Handler handler;
 
     /* renamed from: f */
-    private final float[] f4800f;
+    private final float[] floatArray;
 
     /* renamed from: g */
-    private int f4801g;
+    private int stateValue;
 
     /* renamed from: h */
-    private int f4802h;
+    private int stateValue2;
 
     /* renamed from: i */
-    private float f4803i;
+    private float ratio;
 
     /* renamed from: j */
-    private float f4804j;
+    private float ratio2;
 
     /* renamed from: k */
-    private float f4805k;
+    private float ratio3;
 
     /* renamed from: l */
-    private Runnable f4806l;
+    private Runnable runnable;
 
     /* renamed from: a */
-    public float m5886a() {
-        return this.f4803i;
+    public float getRatio() {
+        return this.ratio;
     }
 
     /* renamed from: b */
-    public float m5873b() {
-        return this.f4804j;
+    public float getRatio2() {
+        return this.ratio2;
     }
 
     @Override // android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        this.f4801g = i3 - i;
-        this.f4802h = i4 - i2;
-        Runnable runnable = this.f4806l;
+        this.stateValue = i3 - i;
+        this.stateValue2 = i4 - i2;
+        Runnable runnable = this.runnable;
         if (runnable != null) {
-            this.f4806l = null;
+            this.runnable = null;
             runnable.run();
         }
-        if (this.f4798d.m5834b() != null) {
-            m5877a(this.f4798d, this.f4795a);
-            setImageMatrix(m5866e());
+        if (this.rotateBitmap.getBitmap() != null) {
+            handleRotateBitmap2(this.rotateBitmap, this.matrix);
+            setImageMatrix(getMatrix());
         }
     }
 
     @Override // android.widget.ImageView
     public void setImageBitmap(Bitmap bitmap) {
-        m5881a(bitmap, 0);
+        handleBitmap2(bitmap, 0);
     }
 
     /* renamed from: a */
-    private void m5881a(Bitmap bitmap, int i) {
+    private void handleBitmap2(Bitmap bitmap, int i) {
         super.setImageBitmap(bitmap);
         Drawable drawable = getDrawable();
         if (drawable != null) {
             drawable.setDither(true);
         }
-        this.f4798d.m5834b();
-        this.f4798d.m5835a(bitmap);
-        this.f4798d.m5836a(i);
+        this.rotateBitmap.getBitmap();
+        this.rotateBitmap.setBitmap(bitmap);
+        this.rotateBitmap.setStateValue(i);
     }
 
     /* renamed from: c */
-    public void m5870c() {
-        m5880a((Bitmap) null, true);
+    public void performAction2() {
+        handleBitmap((Bitmap) null, true);
     }
 
     /* renamed from: a */
-    public void m5880a(Bitmap bitmap, boolean z) {
-        m5876a(new RotateBitmap(bitmap), z);
+    public void handleBitmap(Bitmap bitmap, boolean z) {
+        handleRotateBitmap(new RotateBitmap(bitmap), z);
     }
 
     /* renamed from: a */
-    public void m5876a(final RotateBitmap rotateBitmap, final boolean z) {
+    public void handleRotateBitmap(final RotateBitmap rotateBitmap, final boolean z) {
         if (getWidth() <= 0) {
-            this.f4806l = new Runnable() { // from class: com.sds.android.ttpod.component.scaleimage.ImageViewTouch.1
+            this.runnable = new Runnable() { // from class: com.sds.android.ttpod.component.scaleimage.ImageViewTouch.1
                 @Override // java.lang.Runnable
                 public void run() {
-                    ImageViewTouch.this.m5876a(rotateBitmap, z);
+                    ImageViewTouch.this.handleRotateBitmap(rotateBitmap, z);
                 }
             };
             return;
         }
-        if (rotateBitmap.m5834b() != null) {
-            m5877a(rotateBitmap, this.f4795a);
-            m5881a(rotateBitmap.m5834b(), rotateBitmap.m5837a());
+        if (rotateBitmap.getBitmap() != null) {
+            handleRotateBitmap2(rotateBitmap, this.matrix);
+            handleBitmap2(rotateBitmap.getBitmap(), rotateBitmap.getStateValue());
         } else {
-            this.f4795a.reset();
+            this.matrix.reset();
             setImageBitmap(null);
         }
         if (z) {
-            this.f4796b.reset();
+            this.matrix2.reset();
         }
-        setImageMatrix(m5866e());
-        this.f4805k = m5879a(this.f4795a);
-        this.f4803i = 2.0f;
-        this.f4804j = 1.0f;
+        setImageMatrix(getMatrix());
+        this.ratio3 = computeValue3(this.matrix);
+        this.ratio = 2.0f;
+        this.ratio2 = 1.0f;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m5875a(boolean z, boolean z2) {
-        m5874a(z, z2, false);
+    public void updateContent2(boolean z, boolean z2) {
+        updateContent(z, z2, false);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x004a  */
@@ -143,13 +143,13 @@ public class ImageViewTouch extends ImageView {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private void m5874a(boolean z, boolean z2, boolean z3) {
+    private void updateContent(boolean z, boolean z2, boolean z3) {
         float f = 0;
         float f2 = 0.0f;
-        if (this.f4798d.m5834b() != null) {
-            Matrix m5866e = m5866e();
-            RectF rectF = new RectF(0.0f, 0.0f, this.f4798d.m5834b().getWidth(), this.f4798d.m5834b().getHeight());
-            m5866e.mapRect(rectF);
+        if (this.rotateBitmap.getBitmap() != null) {
+            Matrix getMatrix = getMatrix();
+            RectF rectF = new RectF(0.0f, 0.0f, this.rotateBitmap.getBitmap().getWidth(), this.rotateBitmap.getBitmap().getHeight());
+            getMatrix.mapRect(rectF);
             float height = rectF.height();
             float width = rectF.width();
             if (z2) {
@@ -171,9 +171,9 @@ public class ImageViewTouch extends ImageView {
                         f2 = width2 - rectF.right;
                     }
                 }
-                m5884a(f2, f);
+                handleRatio7(f2, f);
                 if (z3) {
-                    setImageMatrix(m5866e());
+                    setImageMatrix(getMatrix());
                     return;
                 }
                 return;
@@ -181,7 +181,7 @@ public class ImageViewTouch extends ImageView {
             f = 0.0f;
             if (z) {
             }
-            m5884a(f2, f);
+            handleRatio7(f2, f);
             if (z3) {
             }
         }
@@ -189,134 +189,134 @@ public class ImageViewTouch extends ImageView {
 
     public ImageViewTouch(Context context) {
         super(context);
-        this.f4795a = new Matrix();
-        this.f4796b = new Matrix();
-        this.f4797c = new Matrix();
-        this.f4800f = new float[9];
-        this.f4798d = new RotateBitmap(null);
-        this.f4801g = -1;
-        this.f4802h = -1;
-        this.f4799e = new Handler();
-        this.f4806l = null;
-        m5865f();
+        this.matrix = new Matrix();
+        this.matrix2 = new Matrix();
+        this.matrix3 = new Matrix();
+        this.floatArray = new float[9];
+        this.rotateBitmap = new RotateBitmap(null);
+        this.stateValue = -1;
+        this.stateValue2 = -1;
+        this.handler = new Handler();
+        this.runnable = null;
+        performAction();
     }
 
     public ImageViewTouch(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f4795a = new Matrix();
-        this.f4796b = new Matrix();
-        this.f4797c = new Matrix();
-        this.f4800f = new float[9];
-        this.f4798d = new RotateBitmap(null);
-        this.f4801g = -1;
-        this.f4802h = -1;
-        this.f4799e = new Handler();
-        this.f4806l = null;
-        m5865f();
+        this.matrix = new Matrix();
+        this.matrix2 = new Matrix();
+        this.matrix3 = new Matrix();
+        this.floatArray = new float[9];
+        this.rotateBitmap = new RotateBitmap(null);
+        this.stateValue = -1;
+        this.stateValue2 = -1;
+        this.handler = new Handler();
+        this.runnable = null;
+        performAction();
     }
 
     /* renamed from: f */
-    private void m5865f() {
+    private void performAction() {
         setScaleType(ImageView.ScaleType.MATRIX);
     }
 
     /* renamed from: a */
-    protected float m5878a(Matrix matrix, int i) {
-        matrix.getValues(this.f4800f);
-        return this.f4800f[i];
+    protected float computeValue2(Matrix matrix, int i) {
+        matrix.getValues(this.floatArray);
+        return this.floatArray[i];
     }
 
     /* renamed from: a */
-    protected float m5879a(Matrix matrix) {
-        return m5878a(matrix, 0);
+    protected float computeValue3(Matrix matrix) {
+        return computeValue2(matrix, 0);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: d */
-    public float m5868d() {
-        return m5879a(this.f4796b);
+    public float computeValue() {
+        return computeValue3(this.matrix2);
     }
 
     /* renamed from: a */
-    private void m5877a(RotateBitmap rotateBitmap, Matrix matrix) {
+    private void handleRotateBitmap2(RotateBitmap rotateBitmap, Matrix matrix) {
         float width = getWidth();
         float height = getHeight();
-        float m5830f = rotateBitmap.m5830f();
-        float m5831e = rotateBitmap.m5831e();
+        float computeValue = rotateBitmap.computeValue();
+        float computeValue2 = rotateBitmap.computeValue2();
         matrix.reset();
-        float min = Math.min(width / m5830f, height / m5831e);
-        matrix.postConcat(rotateBitmap.m5833c());
+        float min = Math.min(width / computeValue, height / computeValue2);
+        matrix.postConcat(rotateBitmap.getMatrix());
         matrix.postScale(min, min);
-        matrix.postTranslate((width - (m5830f * min)) / 2.0f, (height - (m5831e * min)) / 2.0f);
+        matrix.postTranslate((width - (computeValue * min)) / 2.0f, (height - (computeValue2 * min)) / 2.0f);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: e */
-    public Matrix m5866e() {
-        this.f4797c.set(this.f4795a);
-        this.f4797c.postConcat(this.f4796b);
-        return this.f4797c;
+    public Matrix getMatrix() {
+        this.matrix3.set(this.matrix);
+        this.matrix3.postConcat(this.matrix2);
+        return this.matrix3;
     }
 
     /* renamed from: a */
-    protected void m5883a(float f, float f2, float f3) {
-        if (f > this.f4803i) {
-            f = this.f4803i;
+    protected void handleRatio6(float f, float f2, float f3) {
+        if (f > this.ratio) {
+            f = this.ratio;
         }
-        float m5868d = f / m5868d();
-        this.f4796b.postScale(m5868d, m5868d, f2, f3);
-        setImageMatrix(m5866e());
-        m5875a(true, true);
+        float computeValue = f / computeValue();
+        this.matrix2.postScale(computeValue, computeValue, f2, f3);
+        setImageMatrix(getMatrix());
+        updateContent2(true, true);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m5885a(float f) {
-        m5883a(f, getWidth() / 2.0f, getHeight() / 2.0f);
+    public void handleRatio8(float f) {
+        handleRatio6(f, getWidth() / 2.0f, getHeight() / 2.0f);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public void m5871b(float f, float f2, float f3) {
+    public void handleRatio3(float f, float f2, float f3) {
         float width = getWidth() / 2.0f;
         float height = getHeight() / 2.0f;
-        m5872b(width - f2, height - f3);
-        m5883a(f, width, height);
+        handleRatio4(width - f2, height - f3);
+        handleRatio6(f, width, height);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: c */
-    public void m5869c(float f, float f2, float f3) {
-        float m5868d = f / m5868d();
-        this.f4796b.postScale(m5868d, m5868d, f2, f3);
-        setImageMatrix(m5866e());
+    public void handleRatio2(float f, float f2, float f3) {
+        float computeValue = f / computeValue();
+        this.matrix2.postScale(computeValue, computeValue, f2, f3);
+        setImageMatrix(getMatrix());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: d */
-    public void m5867d(float f, float f2, float f3) {
-        float m5868d = f / m5868d();
-        this.f4796b.postScale(m5868d, m5868d, f2, f3);
-        m5866e();
+    public void handleRatio(float f, float f2, float f3) {
+        float computeValue = f / computeValue();
+        this.matrix2.postScale(computeValue, computeValue, f2, f3);
+        getMatrix();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m5882a(float f, float f2, float f3, float f4) {
+    public void handleRatio5(float f, float f2, float f3, float f4) {
         ScaleAnimation scaleAnimation = new ScaleAnimation(f, f2, f, f2, f3, f4);
         scaleAnimation.setDuration(500L);
         startAnimation(scaleAnimation);
     }
 
     /* renamed from: a */
-    protected void m5884a(float f, float f2) {
-        this.f4796b.postTranslate(f, f2);
+    protected void handleRatio7(float f, float f2) {
+        this.matrix2.postTranslate(f, f2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: b */
-    public void m5872b(float f, float f2) {
-        m5884a(f, f2);
-        setImageMatrix(m5866e());
+    public void handleRatio4(float f, float f2) {
+        handleRatio7(f, f2);
+        setImageMatrix(getMatrix());
     }
 }

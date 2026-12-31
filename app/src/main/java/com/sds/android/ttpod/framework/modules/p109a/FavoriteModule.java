@@ -26,13 +26,13 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-@ObserverCommandID(m4563a = {CommandID.NET_WORK_TYPE_CHANGED, CommandID.LOGIN_FINISHED, CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, CommandID.LOGOUT_FINISHED, CommandID.DO_VERSION_COMPACT_FINISHED})
+@ObserverCommandID(getCommandIDArray = {CommandID.NET_WORK_TYPE_CHANGED, CommandID.LOGIN_FINISHED, CommandID.UPDATE_MEDIA_LIBRARY_CHANGED, CommandID.LOGOUT_FINISHED, CommandID.DO_VERSION_COMPACT_FINISHED})
 /* renamed from: com.sds.android.ttpod.framework.modules.a.a */
 /* loaded from: classes.dex */
 public class FavoriteModule extends BaseModule {
 
     /* renamed from: a */
-    private FavoriteServerManager.OnSyncListener f5735a = new FavoriteServerManager.OnSyncListener() { // from class: com.sds.android.ttpod.framework.modules.a.a.1
+    private FavoriteServerManager.OnSyncListener onSyncListener = new FavoriteServerManager.OnSyncListener() { // from class: com.sds.android.ttpod.framework.modules.a.a.1
         @Override // com.sds.android.ttpod.framework.modules.p109a.FavoriteServerManager.OnSyncListener
         /* renamed from: a */
         public void onSyncComplete() {
@@ -56,7 +56,7 @@ public class FavoriteModule extends BaseModule {
     };
 
     /* renamed from: b */
-    private FavoriteServerManager.OnSyncListener f5736b = new FavoriteServerManager.OnSyncListener() { // from class: com.sds.android.ttpod.framework.modules.a.a.2
+    private FavoriteServerManager.OnSyncListener onSyncListener2 = new FavoriteServerManager.OnSyncListener() { // from class: com.sds.android.ttpod.framework.modules.a.a.2
         @Override // com.sds.android.ttpod.framework.modules.p109a.FavoriteServerManager.OnSyncListener
         /* renamed from: a */
         public void onSyncComplete() {
@@ -139,15 +139,15 @@ public class FavoriteModule extends BaseModule {
     private void initOnlineFavorite() {
         LogUtils.error("FavoriteModule", "initOnlineFavorite");
         FavoriteServerManager.getInstance().init();
-        FavoriteServerManager.getInstance().addPullListener(this.f5736b);
-        FavoriteServerManager.getInstance().addPushListener(this.f5735a);
+        FavoriteServerManager.getInstance().addPullListener(this.onSyncListener2);
+        FavoriteServerManager.getInstance().addPushListener(this.onSyncListener);
     }
 
     /* renamed from: e */
     private void unInitOnlineFavorite() {
         LogUtils.error("FavoriteModule", "unInitOnlineFavorite");
-        FavoriteServerManager.getInstance().removePushListener(this.f5735a);
-        FavoriteServerManager.getInstance().removePullListener(this.f5736b);
+        FavoriteServerManager.getInstance().removePushListener(this.onSyncListener);
+        FavoriteServerManager.getInstance().removePullListener(this.onSyncListener2);
         FavoriteServerManager.getInstance().stop();
         Cache.getInstance().removeOnlineFavMediaIdList();
         notifyFavoriteChanged();

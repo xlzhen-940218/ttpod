@@ -37,7 +37,7 @@ public class HelpFeedbackActivity extends SlidingPagerActivity {
     }
 
     private void initView() {
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         getRootView().setBackgroundResource(17170443);
         this.mPagerTitle.setBackground(getResources().getDrawable(R.drawable.xml_background_tab_feedback));
         this.mPagerTitle.setTextColor(getResources().getColorStateList(R.drawable.xml_tab_text_feedback));
@@ -52,7 +52,7 @@ public class HelpFeedbackActivity extends SlidingPagerActivity {
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
-    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list) {
+    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.ItemHolder> list) {
         Bundle bundle = new Bundle();
         if (getResources().getConfiguration().locale.getCountry().equals("CN") || getResources().getConfiguration().locale.getCountry().equals("TW") || getResources().getConfiguration().locale.getCountry().equals("HK")) {
             bundle.putString(WebFragment.EXTRA_URL, HELP_CONTENT_URL);
@@ -63,13 +63,13 @@ public class HelpFeedbackActivity extends SlidingPagerActivity {
         webFragment.setArguments(bundle);
         webFragment.setPage(SPage.PAGE_SETTING_QUESTION);
         webFragment.initBundle(String.valueOf(SPage.PAGE_SETTING_QUESTION.getValue()), (String) null);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.ttpod_helpbook, 0, webFragment));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.ttpod_helpbook, 0, webFragment));
         FeedbackComposeFragment feedbackComposeFragment = new FeedbackComposeFragment();
         feedbackComposeFragment.initBundle(String.valueOf(SPage.PAGE_SETTING_FEEDBACK.getValue()), (String) null);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.feedback_suggestion, 0, feedbackComposeFragment));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.feedback_suggestion, 0, feedbackComposeFragment));
         FeedbackListFragment feedbackListFragment = new FeedbackListFragment();
         feedbackListFragment.initBundle(String.valueOf(SPage.PAGE_SETTING_MY_FEEDBACK.getValue()), (String) null);
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.my_feedback, 0, feedbackListFragment));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(2L, (int) R.string.my_feedback, 0, feedbackListFragment));
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity, androidx.viewpager.widget.ViewPager.OnPageChangeListener

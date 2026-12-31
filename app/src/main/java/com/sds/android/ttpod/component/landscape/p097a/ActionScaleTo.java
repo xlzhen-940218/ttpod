@@ -7,27 +7,27 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 public class ActionScaleTo extends ActionInterval implements Cloneable {
 
     /* renamed from: e */
-    protected float f4362e;
+    protected float ratio17;
 
     /* renamed from: f */
-    protected float f4363f;
+    protected float ratio18;
 
     /* renamed from: g */
-    protected float f4364g;
+    protected float ratio19;
 
     /* renamed from: h */
-    protected float f4365h;
+    protected float ratio20;
 
     /* renamed from: i */
-    protected float f4366i;
+    protected float ratio21;
 
     /* renamed from: j */
-    protected float f4367j;
+    protected float ratio22;
 
     public ActionScaleTo(float f, float f2, float f3) {
         super(f);
-        this.f4364g = f2;
-        this.f4365h = f3;
+        this.ratio19 = f2;
+        this.ratio20 = f3;
     }
 
     public ActionScaleTo(float f, float f2) {
@@ -36,20 +36,20 @@ public class ActionScaleTo extends ActionInterval implements Cloneable {
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6344a(Scene scene) {
-        super.mo6344a(scene);
-        this.f4362e = scene.m6257m().m6237f();
-        this.f4363f = scene.m6257m().m6234g();
-        this.f4366i = this.f4364g - this.f4362e;
-        this.f4367j = this.f4365h - this.f4363f;
+    public void handleScene2(Scene scene) {
+        super.handleScene2(scene);
+        this.ratio17 = scene.getItemHolder3().getRatio72();
+        this.ratio18 = scene.getItemHolder3().getRatio73();
+        this.ratio21 = this.ratio19 - this.ratio17;
+        this.ratio22 = this.ratio20 - this.ratio18;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: b */
-    public void mo6342b(float f) {
-        this.f4351a.m6257m().m6239e(this.f4362e + (this.f4366i * f));
-        this.f4351a.m6257m().m6236f(this.f4363f + (this.f4367j * f));
+    public void handleRatio15(float f) {
+        this.scene2.getItemHolder3().handleRatio6(this.ratio17 + (this.ratio21 * f));
+        this.scene2.getItemHolder3().handleRatio5(this.ratio18 + (this.ratio22 * f));
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.ActionFiniteTime

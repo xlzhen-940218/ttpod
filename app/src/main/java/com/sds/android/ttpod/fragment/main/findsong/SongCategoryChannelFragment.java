@@ -32,24 +32,24 @@ import java.util.Map;
 public class SongCategoryChannelFragment extends GridViewFragment<OnlineMusicCategoryResult.CategoryData> {
     private static final int REQUEST_SUB_CATEGORY_PAGE = 1;
     private static final int REQUEST_SUB_CATEGORY_PAGE_SIZE = 15;
-    private C1575a mAdapter;
+    private ListItemAdapter24 mAdapter;
     private long mId;
-    private NetworkLoadView.InterfaceC2206b mOnStartLoadingListener;
+    private NetworkLoadView.ActionCallback17 mOnStartLoadingListener;
     private OnlineMusicSubCategoryResult mSubCategoryResult;
     private String mTitle;
 
-    public SongCategoryChannelFragment(FindSongGridSectionListAdapter.C0963a<OnlineMusicCategoryResult.CategoryData> c0963a) {
+    public SongCategoryChannelFragment(FindSongGridSectionListAdapter.ItemHolder<OnlineMusicCategoryResult.CategoryData> c0963a) {
         super(null);
-        this.mAdapter = new C1575a();
-        this.mOnStartLoadingListener = new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.findsong.SongCategoryChannelFragment.1
+        this.mAdapter = new ListItemAdapter24();
+        this.mOnStartLoadingListener = new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.findsong.SongCategoryChannelFragment.1
             @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
             /* renamed from: a */
-            public void mo1678a() {
+            public void performAction64() {
                 SongCategoryChannelFragment.this.requestSubCategory();
             }
         };
-        this.mTitle = c0963a.m7617c();
-        this.mId = c0963a.m7618b();
+        this.mTitle = c0963a.getTextValue();
+        this.mId = c0963a.getTimeMs();
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.GridViewFragment, com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
@@ -78,10 +78,10 @@ public class SongCategoryChannelFragment extends GridViewFragment<OnlineMusicCat
 
     public void updateSubCategory(OnlineMusicSubCategoryResult onlineMusicSubCategoryResult) {
         this.mSubCategoryResult = onlineMusicSubCategoryResult;
-        ResultHelper.m5665a(this, this.mSubCategoryResult, new ResultHelper.InterfaceC1510a<OnlineMusicSubCategoryResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.SongCategoryChannelFragment.2
+        ResultHelper.handleILoadFinished(this, this.mSubCategoryResult, new ResultHelper.ActionCallback<OnlineMusicSubCategoryResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.SongCategoryChannelFragment.2
             @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo5564a(OnlineMusicSubCategoryResult onlineMusicSubCategoryResult2) {
+            public void handleFindSongModuleResult(OnlineMusicSubCategoryResult onlineMusicSubCategoryResult2) {
                 SongCategoryChannelFragment.this.updateSubCategoryView(onlineMusicSubCategoryResult2);
             }
         });
@@ -91,15 +91,15 @@ public class SongCategoryChannelFragment extends GridViewFragment<OnlineMusicCat
     public void updateSubCategoryView(OnlineMusicSubCategoryResult onlineMusicSubCategoryResult) {
         if (onlineMusicSubCategoryResult != null) {
             if (!onlineMusicSubCategoryResult.isSuccess()) {
-                this.mLoadView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadView.setLoadState(NetworkLoadView.StateType.FAILED);
                 return;
             }
             ArrayList<OnlineMusicSubCategoryResult.SubCategoryData> subCategoryList = onlineMusicSubCategoryResult.getSubCategoryList();
             if (subCategoryList != null) {
-                this.mAdapter = new C1575a();
+                this.mAdapter = new ListItemAdapter24();
                 this.mAdapter.setDataList((List) subCategoryList);
                 setGridListAdapter(this.mAdapter);
-                this.mLoadView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+                this.mLoadView.setLoadState(NetworkLoadView.StateType.IDLE);
             }
         }
     }
@@ -151,28 +151,28 @@ public class SongCategoryChannelFragment extends GridViewFragment<OnlineMusicCat
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.SongCategoryChannelFragment$a */
     /* loaded from: classes.dex */
-    public class C1575a extends GridListAdapter<OnlineMusicSubCategoryResult.SubCategoryData> {
-        private C1575a() {
+    public class ListItemAdapter24 extends GridListAdapter<OnlineMusicSubCategoryResult.SubCategoryData> {
+        private ListItemAdapter24() {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.GridListAdapter
         /* renamed from: a */
-        public String mo5568b(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
+        public String buildText3(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
             return subCategoryData.getName();
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.GridListAdapter
         /* renamed from: b  reason: avoid collision after fix types in other method */
-        public String mo5566c(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
+        public String buildText2(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
             return subCategoryData.getCount() == 0 ? "" : this.context.getString(R.string.count_of_media, Integer.valueOf(subCategoryData.getCount()));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.adapter.GridListAdapter
         /* renamed from: c  reason: avoid collision after fix types in other method */
-        public String mo5565d(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
+        public String buildText(OnlineMusicSubCategoryResult.SubCategoryData subCategoryData) {
             return null;
         }
 
@@ -189,7 +189,7 @@ public class SongCategoryChannelFragment extends GridViewFragment<OnlineMusicCat
         /* renamed from: a */
         public void buildDataUI(View view, OnlineMusicSubCategoryResult.SubCategoryData subCategoryData, int i) {
             super.buildDataUI(view, subCategoryData, i);
-            m7607a((GridViewHolder) view.getTag());
+            applyThemeStyle2((GridViewHolder) view.getTag());
         }
     }
 }

@@ -82,7 +82,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
                 RankCategoryFragment.this.showLastPageFooterText();
             } else if (i2 > 0 && i3 >= i2 && i + i2 >= i3 && RankCategoryFragment.this.mCurrentPage < RankCategoryFragment.this.mTotalPages) {
                 if (RankCategoryFragment.this.mFooterView != null) {
-                    RankCategoryFragment.this.mFooterView.m1877a();
+                    RankCategoryFragment.this.mFooterView.performAction4();
                 }
                 RankCategoryFragment.this.requestMusicRankList();
             }
@@ -99,7 +99,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
         super.onCreate(bundle);
         setPage(SPage.PAGE_ONLINE_RANK);
         this.mActiveChannelTitle = Preferences.getOnlineMediaListGroupName();
-        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.m6912a(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
+        if (!StringUtils.isEmpty(this.mActiveChannelTitle) && OnlinePlayingGroupUtils.checkCondition4(this.mActiveChannelTitle) && SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus() == PlayStatus.STATUS_PLAYING) {
             this.mCurrentChannelState = 2;
         }
     }
@@ -119,14 +119,14 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
         this.mListView = (ListView) this.mRootView.findViewById(R.id.market_app_list);
         this.mListView.addHeaderView(initHeadView());
         this.mListView.addFooterView(initHeadView());
-        this.mLoadingView.setOnStartLoadingListener(new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankCategoryFragment.1
+        this.mLoadingView.setOnStartLoadingListener(new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankCategoryFragment.1
             @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
             /* renamed from: a */
-            public void mo1678a() {
+            public void performAction64() {
                 RankCategoryFragment.this.requestMusicRankList();
             }
         });
-        this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+        this.mLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
         this.mListView.setEmptyView(this.mLoadingView);
         this.mListView.setOnScrollListener(this.mOnScrollListener);
         this.mListView.setOnItemClickListener(this);
@@ -194,10 +194,10 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
         MusicRank musicRank = (MusicRank) view.getTag(R.id.view_bind_data);
         if (musicRank != null) {
             isPlayingItem(musicRank);
-            String m6917a = OnlinePlayingGroupUtils.m6917a(musicRank);
-            if (!StringUtils.equals(this.mActiveChannelTitle, m6917a) || this.mActiveChannelId != musicRank.getId()) {
+            String buildText6 = OnlinePlayingGroupUtils.buildText6(musicRank);
+            if (!StringUtils.equals(this.mActiveChannelTitle, buildText6) || this.mActiveChannelId != musicRank.getId()) {
                 this.mActiveChannelId = musicRank.getId();
-                this.mActiveChannelTitle = m6917a;
+                this.mActiveChannelTitle = buildText6;
                 this.mCurrentChannelState = 4;
                 this.mAdapter.notifyDataSetChanged();
             }
@@ -233,7 +233,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
 
     public void updateRankMusicData(MediaItemListResult mediaItemListResult, String str) {
         if (mediaItemListResult == null) {
-            PopupsUtils.m6760a((int) R.string.network_unavailable);
+            PopupsUtils.updateContent((int) R.string.network_unavailable);
         } else if (isVisible()) {
             ArrayList<MediaItem> getDataList = mediaItemListResult.getDataList();
             LogUtils.debug(TAG, "RankCategoryFragment.updateRankMusicList---musicList.size: " + getDataList.size() + " mNetMusicListNeedSynced: " + this.mNetMusicListNeedSynced);
@@ -293,10 +293,10 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
 
     public void updateMusicRanks(MusicRanksResult musicRanksResult, String str) {
         this.mResult = musicRanksResult;
-        ResultHelper.m5665a(this, musicRanksResult, new ResultHelper.InterfaceC1510a<MusicRanksResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankCategoryFragment.2
+        ResultHelper.handleILoadFinished(this, musicRanksResult, new ResultHelper.ActionCallback<MusicRanksResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankCategoryFragment.2
             @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo5564a(MusicRanksResult musicRanksResult2) {
+            public void handleFindSongModuleResult(MusicRanksResult musicRanksResult2) {
                 RankCategoryFragment.this.updateView(musicRanksResult2);
             }
         });
@@ -306,20 +306,20 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
     public void updateView(MusicRanksResult musicRanksResult) {
         if (musicRanksResult != null) {
             if (!musicRanksResult.isSuccess()) {
-                this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
                 return;
             }
             ArrayList<MusicRank> dataList = musicRanksResult.getDataList();
             if (ListUtils.isNotEmpty(dataList)) {
                 updateMusicRanks(dataList, (Integer) 1);
             } else if (ListUtils.isEmpty(this.mMusicRankList)) {
-                this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
             }
         }
     }
 
     private void updateMusicRanks(ArrayList<MusicRank> arrayList, Integer num) {
-        this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+        this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
         hideFooter();
         if (1 == this.mCurrentPage) {
             if (this.mMusicRankList != null) {
@@ -354,7 +354,7 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
 
     /* JADX INFO: Access modifiers changed from: private */
     public boolean isPlayingItem(MusicRank musicRank) {
-        return StringUtils.equals(this.mActiveChannelTitle, OnlinePlayingGroupUtils.m6917a(musicRank));
+        return StringUtils.equals(this.mActiveChannelTitle, OnlinePlayingGroupUtils.buildText6(musicRank));
     }
 
     @Override // com.sds.android.ttpod.fragment.OnPageSelectedListener
@@ -488,13 +488,13 @@ public class RankCategoryFragment extends BaseFragment implements AdapterView.On
     /* JADX INFO: Access modifiers changed from: private */
     public void showLastPageFooterText() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1875a(BaseApplication.getApplication().getString(R.string.last_page_prompt));
+            this.mFooterView.updateContent(BaseApplication.getApplication().getString(R.string.last_page_prompt));
         }
     }
 
     private void hideFooter() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1873c();
+            this.mFooterView.performAction2();
         }
     }
 }

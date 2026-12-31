@@ -12,12 +12,12 @@ import com.sds.android.ttpod.component.landscape.p100d.SizeF;
 public class TextureArtist extends Texture {
     public TextureArtist(String str) {
         super(str);
-        this.f4548c = new SizeF();
-        this.f4549d = new Size();
+        this.sizeF = new SizeF();
+        this.size = new Size();
     }
 
     /* renamed from: a */
-    public void m6166a(Bitmap bitmap) {
+    public void handleBitmap(Bitmap bitmap) {
         Rect rect;
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
@@ -30,19 +30,19 @@ public class TextureArtist extends Texture {
             rect = new Rect(0, 0, height, height);
         }
         int i2 = rect.right - rect.left;
-        int a = m6173a(i2);
-        this.f4548c.m6140a(i2);
-        this.f4548c.m6137b(i2);
-        this.f4549d.m6145a(a);
-        this.f4549d.m6142b(a);
-        this.f4550e = i2 / a;
-        this.f4551f = this.f4550e;
+        int a = computeValue(i2);
+        this.sizeF.setRatio(i2);
+        this.sizeF.setRatio2(i2);
+        this.size.setStateValue(a);
+        this.size.setStateValue2(a);
+        this.ratio = i2 / a;
+        this.ratio2 = this.ratio;
         Bitmap createBitmap = Bitmap.createBitmap(a, a, Bitmap.Config.ARGB_8888);
         createBitmap.setDensity(0);
         createBitmap.eraseColor(0);
         Canvas canvas = new Canvas(createBitmap);
         canvas.setDensity(0);
         canvas.drawBitmap(bitmap, rect, new Rect(0, 0, i2, i2), (Paint) null);
-        m6172a(createBitmap, true);
+        handleBitmap3(createBitmap, true);
     }
 }

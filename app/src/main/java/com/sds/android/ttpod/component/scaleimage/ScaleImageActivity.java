@@ -48,22 +48,22 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
     private ImageButton mDownloadButton;
     private GestureDetector mGestureDetector;
     private TextView mPageShow;
-    private C1324a mPagerAdapter;
+    private ListItemAdapter mPagerAdapter;
     private boolean mPaused;
     private ArrayList<String> mPicList;
     private ImageScaleGestureDetector mScaleGestureDetector;
     private int mStartIndex;
     private ImageViewPager mViewPager;
-    private C1327c myOnScaleGestureListener;
+    private ItemHolder myOnScaleGestureListener;
     private boolean mOnScale = false;
     private boolean mOnPagerScoll = false;
-    private ImageViewPager.InterfaceC1318c mPageChangeListener = new ImageViewPager.InterfaceC1318c() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.2
+    private ImageViewPager.ActionCallback mPageChangeListener = new ImageViewPager.ActionCallback() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.2
         @Override // com.sds.android.ttpod.component.scaleimage.ImageViewPager.InterfaceC1318c
         /* renamed from: a */
-        public void mo5862a(int i, int i2) {
-            ImageViewTouch imageViewTouch = (ImageViewTouch) ScaleImageActivity.this.mPagerAdapter.f4817b.get(i2);
+        public void updateContent24(int i, int i2) {
+            ImageViewTouch imageViewTouch = (ImageViewTouch) ScaleImageActivity.this.mPagerAdapter.sparseArrayCompat.get(i2);
             if (imageViewTouch != null) {
-                imageViewTouch.m5880a(imageViewTouch.f4798d.m5834b(), true);
+                imageViewTouch.handleBitmap(imageViewTouch.rotateBitmap.getBitmap(), true);
             }
             ScaleImageActivity.this.mStartIndex = i;
             ScaleImageActivity.this.updateShowInfo();
@@ -71,13 +71,13 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImageViewPager.InterfaceC1318c
         /* renamed from: a */
-        public void mo5863a(int i, float f, int i2) {
+        public void updateContent25(int i, float f, int i2) {
             ScaleImageActivity.this.mOnPagerScoll = true;
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImageViewPager.InterfaceC1318c
         /* renamed from: a */
-        public void mo5864a(int i) {
+        public void updateContent26(int i) {
             if (i == 1) {
                 ScaleImageActivity.this.mOnPagerScoll = true;
             } else if (i == 2) {
@@ -103,12 +103,12 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
         this.mPageShow.setText("1/" + this.mPicList.size());
         this.mViewPager.setPageMargin(Math.round(getResources().getDisplayMetrics().density * 40.0f));
         this.mViewPager.setPageMarginDrawable(new ColorDrawable(0xff000000));
-        this.mPagerAdapter = new C1324a();
+        this.mPagerAdapter = new ListItemAdapter();
         this.mViewPager.setAdapter(this.mPagerAdapter);
         this.mViewPager.setOnPageChangeListener(this.mPageChangeListener);
         this.mViewPager.setCurrentItem(this.mStartIndex);
         setupOnTouchListeners(this.mViewPager);
-        this.mViewPager.m5913a(this.mStartIndex, false);
+        this.mViewPager.updateContent3(this.mStartIndex, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -156,27 +156,27 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
 
     private void setupOnTouchListeners(View view) {
         if (SDKVersionUtils.sdkThan12()) {
-            this.myOnScaleGestureListener = new C1327c();
+            this.myOnScaleGestureListener = new ItemHolder();
             this.mScaleGestureDetector = new ImageScaleGestureDetector(this, this.myOnScaleGestureListener);
         }
-        this.mGestureDetector = new GestureDetector(this, new C1326b());
+        this.mGestureDetector = new GestureDetector(this, new InternalSimpleOnGestureListener());
         view.setOnTouchListener(new View.OnTouchListener() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.1
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view2, MotionEvent motionEvent) {
-                Bitmap m5834b;
+                Bitmap getBitmap;
                 if (!ScaleImageActivity.this.mOnScale && !ScaleImageActivity.this.mOnPagerScoll) {
                     ScaleImageActivity.this.mGestureDetector.onTouchEvent(motionEvent);
                 }
-                if (SDKVersionUtils.sdkThan12() && (!ScaleImageActivity.this.mOnPagerScoll || ScaleImageActivity.this.myOnScaleGestureListener.f4825e)) {
-                    ScaleImageActivity.this.mScaleGestureDetector.m5846a(motionEvent);
+                if (SDKVersionUtils.sdkThan12() && (!ScaleImageActivity.this.mOnPagerScoll || ScaleImageActivity.this.myOnScaleGestureListener.isEnabled20)) {
+                    ScaleImageActivity.this.mScaleGestureDetector.checkCondition(motionEvent);
                 }
                 ImageViewTouch currentImageView = ScaleImageActivity.this.getCurrentImageView();
                 if (currentImageView != null && !ScaleImageActivity.this.mOnScale) {
-                    Matrix m5866e = currentImageView.m5866e();
-                    RotateBitmap rotateBitmap = currentImageView.f4798d;
-                    if (rotateBitmap != null && (m5834b = rotateBitmap.m5834b()) != null) {
-                        RectF rectF = new RectF(0.0f, 0.0f, m5834b.getWidth(), m5834b.getHeight());
-                        m5866e.mapRect(rectF);
+                    Matrix getMatrix = currentImageView.getMatrix();
+                    RotateBitmap rotateBitmap = currentImageView.rotateBitmap;
+                    if (rotateBitmap != null && (getBitmap = rotateBitmap.getBitmap()) != null) {
+                        RectF rectF = new RectF(0.0f, 0.0f, getBitmap.getWidth(), getBitmap.getHeight());
+                        getMatrix.mapRect(rectF);
                         if (rectF.right <= currentImageView.getWidth() + ScaleImageActivity.MIN_SPACE || rectF.left >= -0.1f) {
                             try {
                                 ScaleImageActivity.this.mViewPager.onTouchEvent(motionEvent);
@@ -204,14 +204,14 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
     public void onDestroy() {
         ImageViewTouch currentImageView = getCurrentImageView();
         if (currentImageView != null) {
-            currentImageView.m5870c();
+            currentImageView.performAction2();
         }
         super.onDestroy();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public ImageViewTouch getCurrentImageView() {
-        return (ImageViewTouch) this.mPagerAdapter.f4817b.get(this.mViewPager.getCurrentItem());
+        return (ImageViewTouch) this.mPagerAdapter.sparseArrayCompat.get(this.mViewPager.getCurrentItem());
     }
 
     @Override // android.view.View.OnClickListener
@@ -223,19 +223,19 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
             }
             final String str = TTPodConfig.getImagePath() + File.separator + FileUtils.getFilenameWithoutExtension(this.mPicList.get(this.mStartIndex)) + ".jpg";
             if (new File(str).exists()) {
-                PopupsUtils.m6721a("图片已存?");
+                PopupsUtils.showPopup2("图片已存?");
                 return;
             }
-            ImageViewTouch m5861a = this.mPagerAdapter.m5861a(this.mStartIndex);
-            ImageCacheUtils.getImageCache().addThreadPool(this.mPicList.get(this.mStartIndex), m5861a.getWidth(), m5861a.getHeight(), new ImageCache.ImageLoadedCallback() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.3
+            ImageViewTouch getImageViewTouch = this.mPagerAdapter.getImageViewTouch(this.mStartIndex);
+            ImageCacheUtils.getImageCache().addThreadPool(this.mPicList.get(this.mStartIndex), getImageViewTouch.getWidth(), getImageViewTouch.getHeight(), new ImageCache.ImageLoadedCallback() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.3
                 @Override // com.sds.android.sdk.core.p057a.ImageCache.InterfaceC0565a
                 /* renamed from: a */
                 public void loaded(String url, int width, int height, final Bitmap bitmap) {
                     if (bitmap == null) {
-                        PopupsUtils.m6721a("请等待图片下载完成后再保?");
+                        PopupsUtils.showPopup2("请等待图片下载完成后再保?");
                         return;
                     }
-                    PopupsUtils.m6721a("图片保存?" + str);
+                    PopupsUtils.showPopup2("图片保存?" + str);
                     TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.3.1
                         /* JADX WARN: Removed duplicated region for block: B:28:0x0036 A[EXC_TOP_SPLITTER, SYNTHETIC] */
                         @Override // java.lang.Runnable
@@ -293,8 +293,8 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity$b */
     /* loaded from: classes.dex */
-    public class C1326b extends GestureDetector.SimpleOnGestureListener {
-        private C1326b() {
+    public class InternalSimpleOnGestureListener extends GestureDetector.SimpleOnGestureListener {
+        private InternalSimpleOnGestureListener() {
         }
 
         @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
@@ -305,9 +305,9 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
             if (!ScaleImageActivity.this.mPaused) {
                 ImageViewTouch currentImageView = ScaleImageActivity.this.getCurrentImageView();
                 if (currentImageView != null) {
-                    currentImageView.m5872b(-f, -f2);
-                    currentImageView.m5875a(true, true);
-                    currentImageView.m5875a(true, true);
+                    currentImageView.handleRatio4(-f, -f2);
+                    currentImageView.updateContent2(true, true);
+                    currentImageView.updateContent2(true, true);
                     return true;
                 }
                 return true;
@@ -326,11 +326,11 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
             if (!ScaleImageActivity.this.mPaused) {
                 ImageViewTouch currentImageView = ScaleImageActivity.this.getCurrentImageView();
                 if (currentImageView != null) {
-                    if (currentImageView.m5868d() > (currentImageView.m5873b() + currentImageView.m5886a()) / 2.0f) {
-                        currentImageView.m5885a(currentImageView.m5873b());
+                    if (currentImageView.computeValue() > (currentImageView.getRatio2() + currentImageView.getRatio()) / 2.0f) {
+                        currentImageView.handleRatio8(currentImageView.getRatio2());
                         return true;
                     }
-                    currentImageView.m5871b(currentImageView.m5886a(), motionEvent.getX(), motionEvent.getY());
+                    currentImageView.handleRatio3(currentImageView.getRatio(), motionEvent.getX(), motionEvent.getY());
                     return true;
                 }
                 return true;
@@ -342,42 +342,42 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity$c */
     /* loaded from: classes.dex */
-    public class C1327c extends ImageScaleGestureDetector.C1331b {
+    public class ItemHolder extends ImageScaleGestureDetector.ItemHolder2 {
 
         /* renamed from: b */
-        private float f4822b;
+        private float ratio15;
 
         /* renamed from: c */
-        private float f4823c;
+        private float ratio16;
 
         /* renamed from: d */
-        private float f4824d;
+        private float ratio17;
 
         /* renamed from: e */
-        private boolean f4825e;
+        private boolean isEnabled20;
 
-        private C1327c() {
-            this.f4825e = false;
+        private ItemHolder() {
+            this.isEnabled20 = false;
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImageScaleGestureDetector.C1331b, com.sds.android.ttpod.component.scaleimage.ImageScaleGestureDetector.InterfaceC1330a
         /* renamed from: b */
-        public void mo5838b(ImageScaleGestureDetector imageScaleGestureDetector) {
+        public void handleImageScaleGestureDetector(ImageScaleGestureDetector imageScaleGestureDetector) {
             ImageViewTouch currentImageView = ScaleImageActivity.this.getCurrentImageView();
             if (currentImageView != null) {
-                this.f4825e = false;
-                if (this.f4822b > currentImageView.m5886a()) {
-                    currentImageView.m5882a(this.f4822b / currentImageView.m5886a(), 1.0f, this.f4823c, this.f4824d);
-                    this.f4822b = currentImageView.m5886a();
-                    currentImageView.m5867d(this.f4822b, this.f4823c, this.f4824d);
-                } else if (this.f4822b < currentImageView.m5873b()) {
-                    currentImageView.m5882a(this.f4822b, currentImageView.m5873b(), this.f4823c, this.f4824d);
-                    this.f4822b = currentImageView.m5873b();
-                    currentImageView.m5867d(this.f4822b, this.f4823c, this.f4824d);
+                this.isEnabled20 = false;
+                if (this.ratio15 > currentImageView.getRatio()) {
+                    currentImageView.handleRatio5(this.ratio15 / currentImageView.getRatio(), 1.0f, this.ratio16, this.ratio17);
+                    this.ratio15 = currentImageView.getRatio();
+                    currentImageView.handleRatio(this.ratio15, this.ratio16, this.ratio17);
+                } else if (this.ratio15 < currentImageView.getRatio2()) {
+                    currentImageView.handleRatio5(this.ratio15, currentImageView.getRatio2(), this.ratio16, this.ratio17);
+                    this.ratio15 = currentImageView.getRatio2();
+                    currentImageView.handleRatio(this.ratio15, this.ratio16, this.ratio17);
                 } else {
-                    currentImageView.m5869c(this.f4822b, this.f4823c, this.f4824d);
+                    currentImageView.handleRatio2(this.ratio15, this.ratio16, this.ratio17);
                 }
-                currentImageView.m5875a(true, true);
+                currentImageView.updateContent2(true, true);
                 currentImageView.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity.c.1
                     @Override // java.lang.Runnable
                     public void run() {
@@ -389,23 +389,23 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImageScaleGestureDetector.C1331b, com.sds.android.ttpod.component.scaleimage.ImageScaleGestureDetector.InterfaceC1330a
         /* renamed from: a */
-        public boolean mo5840a(ImageScaleGestureDetector imageScaleGestureDetector) {
+        public boolean checkCondition11(ImageScaleGestureDetector imageScaleGestureDetector) {
             ScaleImageActivity.this.mOnScale = true;
             return true;
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImageScaleGestureDetector.C1331b, com.sds.android.ttpod.component.scaleimage.ImageScaleGestureDetector.InterfaceC1330a
         /* renamed from: a */
-        public boolean mo5839a(ImageScaleGestureDetector imageScaleGestureDetector, float f, float f2) {
+        public boolean checkCondition10(ImageScaleGestureDetector imageScaleGestureDetector, float f, float f2) {
             ImageViewTouch currentImageView = ScaleImageActivity.this.getCurrentImageView();
             if (currentImageView != null) {
-                this.f4825e = true;
-                float m5868d = currentImageView.m5868d() * imageScaleGestureDetector.m5844b();
-                this.f4822b = m5868d;
-                this.f4823c = f;
-                this.f4824d = f2;
-                if (imageScaleGestureDetector.m5848a()) {
-                    currentImageView.m5869c(m5868d, f, f2);
+                this.isEnabled20 = true;
+                float computeValue = currentImageView.computeValue() * imageScaleGestureDetector.computeValue2();
+                this.ratio15 = computeValue;
+                this.ratio16 = f;
+                this.ratio17 = f2;
+                if (imageScaleGestureDetector.isEnabled7()) {
+                    currentImageView.handleRatio2(computeValue, f, f2);
                 }
             }
             return true;
@@ -415,29 +415,29 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.scaleimage.ScaleImageActivity$a */
     /* loaded from: classes.dex */
-    public class C1324a extends ImagePagerAdapter {
+    public class ListItemAdapter extends ImagePagerAdapter {
 
         /* renamed from: b */
-        private SparseArrayCompat<ImageViewTouch> f4817b;
+        private SparseArrayCompat<ImageViewTouch> sparseArrayCompat;
 
-        private C1324a() {
-            this.f4817b = new SparseArrayCompat<>();
+        private ListItemAdapter() {
+            this.sparseArrayCompat = new SparseArrayCompat<>();
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: a */
-        public int mo5858a() {
+        public int computeValue4() {
             return ScaleImageActivity.this.mPicList.size();
         }
 
         /* renamed from: a */
-        public ImageViewTouch m5861a(int i) {
-            return this.f4817b.get(i);
+        public ImageViewTouch getImageViewTouch(int i) {
+            return this.sparseArrayCompat.get(i);
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: a */
-        public Object mo5855a(View view, int i) {
+        public Object resolveResult(View view, int i) {
             final ImageViewTouch imageViewTouch = new ImageViewTouch(ScaleImageActivity.this);
             imageViewTouch.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             imageViewTouch.setBackgroundColor(0xff000000);
@@ -449,49 +449,49 @@ public class ScaleImageActivity extends BaseActivity implements View.OnClickList
                 /* renamed from: a */
                 public void loaded(String url, int width, int height, Bitmap bitmap) {
                     if (imageViewTouch.getTag().equals(url)) {
-                        imageViewTouch.m5880a(bitmap, true);
+                        imageViewTouch.handleBitmap(bitmap, true);
                     }
                 }
             });
             ((ImageViewPager) view).addView(imageViewTouch);
-            this.f4817b.put(i, imageViewTouch);
+            this.sparseArrayCompat.put(i, imageViewTouch);
             return imageViewTouch;
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: a */
-        public void mo5854a(View view, int i, Object obj) {
+        public void handleView4(View view, int i, Object obj) {
             ImageViewTouch imageViewTouch = (ImageViewTouch) obj;
-            imageViewTouch.m5870c();
+            imageViewTouch.performAction2();
             ((ImageViewPager) view).removeView(imageViewTouch);
-            this.f4817b.remove(i);
+            this.sparseArrayCompat.remove(i);
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: a */
-        public void mo5856a(View view) {
+        public void handleView5(View view) {
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: b */
-        public void mo5850b(View view) {
+        public void handleView3(View view) {
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: a */
-        public boolean mo5853a(View view, Object obj) {
+        public boolean checkCondition12(View view, Object obj) {
             return view == ((ImageViewTouch) obj);
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: b */
-        public Parcelable mo5851b() {
+        public Parcelable getNull() {
             return null;
         }
 
         @Override // com.sds.android.ttpod.component.scaleimage.ImagePagerAdapter
         /* renamed from: a */
-        public void mo5857a(Parcelable parcelable, ClassLoader classLoader) {
+        public void handleParcelable(Parcelable parcelable, ClassLoader classLoader) {
         }
     }
 }

@@ -7,7 +7,7 @@ import android.widget.Checkable;
 public class CheckableActionItem extends ActionItem implements Checkable {
 
     /* renamed from: a */
-    private boolean f3828a;
+    private boolean isEnabled;
 
     public CheckableActionItem(int i, int i2) {
         this(i, i2, false);
@@ -15,28 +15,28 @@ public class CheckableActionItem extends ActionItem implements Checkable {
 
     public CheckableActionItem(int i, int i2, boolean z) {
         super(i, 0, i2);
-        this.f3828a = false;
-        this.f3828a = z;
+        this.isEnabled = false;
+        this.isEnabled = z;
     }
 
     public CheckableActionItem(int i, int i2, int i3, int i4, boolean z) {
         super(i, i2, i3, i4);
-        this.f3828a = false;
-        this.f3828a = z;
+        this.isEnabled = false;
+        this.isEnabled = z;
     }
 
     @Override // android.widget.Checkable
     public boolean isChecked() {
-        return this.f3828a;
+        return this.isEnabled;
     }
 
     @Override // android.widget.Checkable
     public void setChecked(boolean z) {
-        this.f3828a = z;
+        this.isEnabled = z;
     }
 
     @Override // android.widget.Checkable
     public void toggle() {
-        this.f3828a = !this.f3828a;
+        this.isEnabled = !this.isEnabled;
     }
 }

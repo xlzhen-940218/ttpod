@@ -35,7 +35,7 @@ import java.lang.reflect.Method;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public abstract class HeaderPostListFragment extends PostListByIdFragment implements PullToRefreshHelper.InterfaceC2284a {
+public abstract class HeaderPostListFragment extends PostListByIdFragment implements PullToRefreshHelper.ActionCallback26 {
     private static final String KEY_REQUEST_CODE = "request_code";
     private static final int REQUEST_IMAGE_COVER = 4097;
     private int mCachedRequestCode;
@@ -44,7 +44,7 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
         public void onClick(View view) {
             if (HeaderPostListFragment.this.isMe()) {
                 int width = HeaderPostListFragment.this.getActivity().getWindow().getDecorView().getWidth();
-                HeaderPostListFragment.this.mPickImageHelper.m7719a(4097, HeaderPostListFragment.this.getString(R.string.userinfo_change_profile_cover_image), width, width);
+                HeaderPostListFragment.this.mPickImageHelper.updateContent(4097, HeaderPostListFragment.this.getString(R.string.userinfo_change_profile_cover_image), width, width);
             }
         }
     };
@@ -72,7 +72,7 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
         }
         this.mPickImageHelper = new PickImageHelper(getActivity());
         if (bundle != null) {
-            this.mPickImageHelper.m7709b(bundle);
+            this.mPickImageHelper.handleBundle(bundle);
         }
     }
 
@@ -81,14 +81,14 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
         super.onSaveInstanceState(bundle);
         if (bundle != null) {
             bundle.putInt(KEY_REQUEST_CODE, this.mCachedRequestCode);
-            this.mPickImageHelper.m7715a(bundle);
+            this.mPickImageHelper.handleBundle2(bundle);
         }
     }
 
     public void onRestoreInstanceState(Bundle bundle) {
         if (bundle != null) {
             this.mCachedRequestCode = bundle.getInt(KEY_REQUEST_CODE, this.mCachedRequestCode);
-            this.mPickImageHelper.m7709b(bundle);
+            this.mPickImageHelper.handleBundle(bundle);
         }
     }
 
@@ -225,7 +225,7 @@ public abstract class HeaderPostListFragment extends PostListByIdFragment implem
             if (StringUtils.isEmpty(this.mLocalCoverImagePath)) {
                 initCoverLocalPath();
             }
-            this.mPickImageHelper.m7717a(intent == null ? null : intent.getData(), this.mLocalCoverImagePath);
+            this.mPickImageHelper.handleUri(intent == null ? null : intent.getData(), this.mLocalCoverImagePath);
         }
     }
 

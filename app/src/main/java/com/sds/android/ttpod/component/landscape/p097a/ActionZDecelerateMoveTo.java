@@ -7,10 +7,10 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 public class ActionZDecelerateMoveTo extends ActionZMoveTo implements Cloneable {
 
     /* renamed from: e */
-    protected float f4375e;
+    protected float ratio26;
 
     /* renamed from: f */
-    protected float f4376f;
+    protected float ratio27;
 
     public ActionZDecelerateMoveTo(float f, float f2) {
         super(f, f2);
@@ -18,17 +18,17 @@ public class ActionZDecelerateMoveTo extends ActionZMoveTo implements Cloneable 
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionZMoveTo, com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6344a(Scene scene) {
-        super.mo6344a(scene);
-        this.f4375e = 2.0f * this.f4379i;
-        this.f4376f = -this.f4375e;
+    public void handleScene2(Scene scene) {
+        super.handleScene2(scene);
+        this.ratio26 = 2.0f * this.ratio30;
+        this.ratio27 = -this.ratio26;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionZMoveTo, com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: b */
-    public void mo6342b(float f) {
-        this.f4351a.m6257m().m6254a(this.f4377g + (this.f4375e * f) + (((this.f4376f * f) * f) / 2.0f));
+    public void handleRatio15(float f) {
+        this.scene2.getItemHolder3().handleRatio11(this.ratio28 + (this.ratio26 * f) + (((this.ratio27 * f) * f) / 2.0f));
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionZMoveTo

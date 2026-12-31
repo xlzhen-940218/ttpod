@@ -17,13 +17,13 @@ import com.sds.android.ttpod.utils.ThemeUtils;
 /* loaded from: classes.dex */
 public abstract class GridListAdapter<D> extends BaseListAdapter<D> {
     /* renamed from: b */
-    protected abstract String mo5568b(D d);
+    protected abstract String buildText3(D d);
 
     /* renamed from: c */
-    protected abstract String mo5566c(D d);
+    protected abstract String buildText2(D d);
 
     /* renamed from: d */
-    protected abstract String mo5565d(D d);
+    protected abstract String buildText(D d);
 
     @Override // com.sds.android.ttpod.adapter.BaseListAdapter
     /* renamed from: a */
@@ -40,19 +40,19 @@ public abstract class GridListAdapter<D> extends BaseListAdapter<D> {
         D d2 = this.dataList.get(i);
         view.setTag(R.id.view_bind_data, d2);
         GridViewHolder gridViewHolder = (GridViewHolder) view.getTag();
-        gridViewHolder.name.setText(mo5568b(d2));
-        gridViewHolder.number.setText(mo5566c(d2));
-        m7606a(gridViewHolder.playIcon, (D) d2);
-        ImageCacheUtils.displayImage(gridViewHolder.image, mo5565d(d2), DisplayUtils.getWidth() / 2, DisplayUtils.getHeight() / 4, (int) R.drawable.img_music_default_icon);
+        gridViewHolder.name.setText(buildText3(d2));
+        gridViewHolder.number.setText(buildText2(d2));
+        handleAnimationImageView(gridViewHolder.playIcon, (D) d2);
+        ImageCacheUtils.displayImage(gridViewHolder.image, buildText(d2), DisplayUtils.getWidth() / 2, DisplayUtils.getHeight() / 4, (int) R.drawable.img_music_default_icon);
     }
 
     /* renamed from: a */
-    protected void m7606a(AnimationImageView animation, D d) {
+    protected void handleAnimationImageView(AnimationImageView animation, D d) {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m7607a(GridViewHolder c0966a) {
+    public void applyThemeStyle2(GridViewHolder c0966a) {
         ThemeManager.applyTheme(c0966a.getMask(), ThemeElement.TILE_BACKGROUND);
         ThemeUtils.bindViewWithFallback(c0966a.getName(), ThemeElement.TILE_TEXT, ThemeElement.HOME_TEXT);
         ThemeUtils.bindViewWithFallback(c0966a.getNumber(), ThemeElement.TILE_SUB_TEXT, ThemeElement.HOME_SUB_TEXT);

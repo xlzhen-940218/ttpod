@@ -9,10 +9,10 @@ import com.sds.android.sdk.lib.util.LogUtils;
 public class SimpleSlidingTabHost extends SlidingTabHost {
 
     /* renamed from: c */
-    private PagerAdapter f7924c;
+    private PagerAdapter pagerAdapter;
 
     /* renamed from: d */
-    private int f7925d;
+    private int stateValue5;
 
     public SimpleSlidingTabHost(Context context) {
         super(context);
@@ -28,16 +28,16 @@ public class SimpleSlidingTabHost extends SlidingTabHost {
 
     @Override // com.sds.android.ttpod.widget.SlidingTabHost
     /* renamed from: a */
-    public void mo1479a() {
-        m1472a(this.f7924c);
+    public void performAction6() {
+        handlePagerAdapter(this.pagerAdapter);
     }
 
     @Override // com.sds.android.ttpod.widget.SlidingTabHost
     /* renamed from: a */
-    public void mo1478a(int i) {
+    public void updateContent12(int i) {
         LogUtils.debug("SimpleSlidingTabHost", "onTabClick tab=" + i);
-        this.f7999b = i;
-        m1477a(i, 0);
+        this.stateValue28 = i;
+        updateContent11(i, 0);
         invalidate();
         if (this.onPageChangeListener != null) {
             this.onPageChangeListener.onPageSelected(i);
@@ -46,16 +46,16 @@ public class SimpleSlidingTabHost extends SlidingTabHost {
 
     @Override // com.sds.android.ttpod.widget.SlidingTabHost
     protected int getCurrentItem() {
-        return this.f7925d;
+        return this.stateValue5;
     }
 
     @Override // com.sds.android.ttpod.widget.SlidingTabHost
     protected void setCurrentItem(int i) {
-        this.f7925d = i;
+        this.stateValue5 = i;
     }
 
     public void setPagerAdapter(PagerAdapter pagerAdapter) {
-        this.f7924c = pagerAdapter;
-        mo1479a();
+        this.pagerAdapter = pagerAdapter;
+        performAction6();
     }
 }

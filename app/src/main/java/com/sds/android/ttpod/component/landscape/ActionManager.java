@@ -8,87 +8,87 @@ import java.util.Iterator;
 
 /* renamed from: com.sds.android.ttpod.component.landscape.a */
 /* loaded from: classes.dex */
-public final class ActionManager implements Scheduler.InterfaceC1275a {
+public final class ActionManager implements Scheduler.ActionCallback11 {
 
     /* renamed from: a */
-    private static ActionManager f4344a = null;
+    private static ActionManager actionManager = null;
 
     /* renamed from: b */
-    private ArrayList<C1252a> f4345b;
+    private ArrayList<ItemHolder> c1252aList;
 
     /* renamed from: c */
-    private ArrayList<C1252a> f4346c;
+    private ArrayList<ItemHolder> c1252aList2;
 
     /* renamed from: d */
-    private ArrayList<C1252a> f4347d;
+    private ArrayList<ItemHolder> c1252aList3;
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: ActionManager.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.a$a */
     /* loaded from: classes.dex */
-    public class C1252a {
+    public class ItemHolder {
 
         /* renamed from: b */
-        private Scene f4349b;
+        private Scene scene;
 
         /* renamed from: c */
-        private Action f4350c;
+        private Action action;
 
-        private C1252a() {
+        private ItemHolder() {
         }
     }
 
     /* renamed from: a */
-    public static ActionManager m6371a() {
-        if (f4344a == null) {
-            f4344a = new ActionManager();
+    public static ActionManager getActionManager() {
+        if (actionManager == null) {
+            actionManager = new ActionManager();
         }
-        return f4344a;
+        return actionManager;
     }
 
     private ActionManager() {
-        Scheduler.m6112a().m6109a(this, 5);
-        this.f4345b = new ArrayList<>(5);
-        this.f4346c = new ArrayList<>(5);
-        this.f4347d = new ArrayList<>(5);
+        Scheduler.getScheduler().handleInterfaceC1275a(this, 5);
+        this.c1252aList = new ArrayList<>(5);
+        this.c1252aList2 = new ArrayList<>(5);
+        this.c1252aList3 = new ArrayList<>(5);
     }
 
     /* renamed from: b */
-    public void m6368b() {
-        Scheduler.m6112a().m6110a(this);
-        Iterator<C1252a> it = this.f4345b.iterator();
+    public void performAction21() {
+        Scheduler.getScheduler().handleInterfaceC1275a2(this);
+        Iterator<ItemHolder> it = this.c1252aList.iterator();
         while (it.hasNext()) {
-            Scene scene = it.next().f4349b;
+            Scene scene = it.next().scene;
             if (scene != null) {
-                scene.mo6188a();
+                scene.performAction27();
             }
         }
-        this.f4345b.clear();
-        Iterator<C1252a> it2 = this.f4346c.iterator();
+        this.c1252aList.clear();
+        Iterator<ItemHolder> it2 = this.c1252aList2.iterator();
         while (it2.hasNext()) {
-            Scene scene2 = it2.next().f4349b;
+            Scene scene2 = it2.next().scene;
             if (scene2 != null) {
-                scene2.mo6188a();
+                scene2.performAction27();
             }
         }
-        this.f4346c.clear();
-        Iterator<C1252a> it3 = this.f4347d.iterator();
+        this.c1252aList2.clear();
+        Iterator<ItemHolder> it3 = this.c1252aList3.iterator();
         while (it3.hasNext()) {
-            Scene scene3 = it3.next().f4349b;
+            Scene scene3 = it3.next().scene;
             if (scene3 != null) {
-                scene3.mo6188a();
+                scene3.performAction27();
             }
         }
-        this.f4347d.clear();
-        f4344a = null;
+        this.c1252aList3.clear();
+        actionManager = null;
     }
 
     /* renamed from: a */
-    private C1252a m6370a(Scene scene) {
-        Iterator<C1252a> it = this.f4345b.iterator();
+    private ItemHolder getItemHolder4(Scene scene) {
+        Iterator<ItemHolder> it = this.c1252aList.iterator();
         while (it.hasNext()) {
-            C1252a next = it.next();
-            if (scene == next.f4349b) {
+            ItemHolder next = it.next();
+            if (scene == next.scene) {
                 return next;
             }
         }
@@ -96,47 +96,47 @@ public final class ActionManager implements Scheduler.InterfaceC1275a {
     }
 
     /* renamed from: a */
-    public void m6369a(Scene scene, Action action) {
-        C1252a m6370a = m6370a(scene);
-        if (m6370a != null) {
-            if (m6370a.f4350c != action) {
-                this.f4347d.add(m6370a);
-                C1252a c1252a = new C1252a();
-                c1252a.f4349b = scene;
-                c1252a.f4350c = action;
-                this.f4346c.add(c1252a);
+    public void handleScene(Scene scene, Action action) {
+        ItemHolder getItemHolder4 = getItemHolder4(scene);
+        if (getItemHolder4 != null) {
+            if (getItemHolder4.action != action) {
+                this.c1252aList3.add(getItemHolder4);
+                ItemHolder c1252a = new ItemHolder();
+                c1252a.scene = scene;
+                c1252a.action = action;
+                this.c1252aList2.add(c1252a);
             }
         } else {
-            C1252a c1252a2 = new C1252a();
-            c1252a2.f4349b = scene;
-            c1252a2.f4350c = action;
-            this.f4346c.add(c1252a2);
+            ItemHolder c1252a2 = new ItemHolder();
+            c1252a2.scene = scene;
+            c1252a2.action = action;
+            this.c1252aList2.add(c1252a2);
         }
-        action.mo6344a(scene);
+        action.handleScene2(scene);
     }
 
     @Override // com.sds.android.ttpod.component.landscape.Scheduler.InterfaceC1275a
     /* renamed from: a */
-    public void mo6105a(float f) {
-        if (this.f4347d.size() > 0) {
-            Iterator<C1252a> it = this.f4347d.iterator();
+    public void handleRatio13(float f) {
+        if (this.c1252aList3.size() > 0) {
+            Iterator<ItemHolder> it = this.c1252aList3.iterator();
             while (it.hasNext()) {
-                this.f4345b.remove(it.next());
+                this.c1252aList.remove(it.next());
             }
-            this.f4347d.clear();
+            this.c1252aList3.clear();
         }
-        if (this.f4346c.size() > 0) {
-            Iterator<C1252a> it2 = this.f4346c.iterator();
+        if (this.c1252aList2.size() > 0) {
+            Iterator<ItemHolder> it2 = this.c1252aList2.iterator();
             while (it2.hasNext()) {
-                this.f4345b.add(it2.next());
+                this.c1252aList.add(it2.next());
             }
-            this.f4346c.clear();
+            this.c1252aList2.clear();
         }
-        for (int size = this.f4345b.size() - 1; size >= 0; size--) {
-            C1252a c1252a = this.f4345b.get(size);
-            c1252a.f4350c.mo6357a(f);
-            if (c1252a.f4350c.mo6358a()) {
-                this.f4345b.remove(c1252a);
+        for (int size = this.c1252aList.size() - 1; size >= 0; size--) {
+            ItemHolder c1252a = this.c1252aList.get(size);
+            c1252a.action.handleRatio16(f);
+            if (c1252a.action.checkCondition2()) {
+                this.c1252aList.remove(c1252a);
             }
         }
     }

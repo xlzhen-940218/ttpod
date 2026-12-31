@@ -14,7 +14,7 @@ import java.util.HashMap;
 public class SComponentGroup extends SComponent<ViewGroup> implements Container<SComponent> {
 
     /* renamed from: c */
-    private SComponent[] f6447c;
+    private SComponent[] sComponentArray;
 
     public SComponentGroup(KXmlParser kXmlParser, HashMap<String, SBitmap> hashMap, int i) {
         super(kXmlParser, hashMap, i);
@@ -34,8 +34,8 @@ public class SComponentGroup extends SComponent<ViewGroup> implements Container<
     public void setBackground(Context context, ViewGroup viewGroup, SkinCache skinCache) {
         super.setBackground(context, viewGroup, skinCache);
         SkinAbsoluteLayout skinAbsoluteLayout = (SkinAbsoluteLayout) viewGroup;
-        if (this.f6447c != null) {
-            for (SComponent sComponent : this.f6447c) {
+        if (this.sComponentArray != null) {
+            for (SComponent sComponent : this.sComponentArray) {
                 View buildView = sComponent.buildView(context, skinCache);
                 if (buildView != null) {
                     int id = buildView.getId();
@@ -59,6 +59,6 @@ public class SComponentGroup extends SComponent<ViewGroup> implements Container<
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.Container
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void setSkinViews(SComponent[] sComponentArr) {
-        this.f6447c = sComponentArr;
+        this.sComponentArray = sComponentArr;
     }
 }

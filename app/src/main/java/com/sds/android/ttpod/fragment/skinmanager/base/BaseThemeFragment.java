@@ -64,7 +64,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
     private View mOfflineModeView;
     protected StateView mStateView;
     protected String mSubClassTag;
-    protected C1761a mThemeAdapter;
+    protected ListItemAdapter34 mThemeAdapter;
     protected ArrayList<SkinItem> mThemeData;
     protected ListView mThemeListView;
     protected static HashMap<String, SkinItem> sLocalSkinInfoMap = new HashMap<>();
@@ -117,7 +117,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             SkinItem skinItem = (SkinItem) view.getTag();
-            if (skinItem != null && BaseThemeFragment.this.mThemeAdapter.f5554d != skinItem) {
+            if (skinItem != null && BaseThemeFragment.this.mThemeAdapter.skinItem != skinItem) {
                 BaseThemeFragment.this.onThemeItemSelected(skinItem);
             }
         }
@@ -131,10 +131,10 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
             return true;
         }
     };
-    private StateView.InterfaceC2247a mOnRetryRequestListener = new StateView.InterfaceC2247a() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.6
+    private StateView.ActionCallback22 mOnRetryRequestListener = new StateView.ActionCallback22() { // from class: com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.6
         @Override // com.sds.android.ttpod.widget.StateView.InterfaceC2247a
         /* renamed from: a */
-        public void mo1450a() {
+        public void performAction61() {
             BaseThemeFragment.this.loadData();
         }
     };
@@ -190,44 +190,44 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     /* JADX INFO: Access modifiers changed from: private */
     public void performSkinDownloaded(SkinItem skinItem) {
-        ThemeListObserver.getInstance().m5320a(skinItem);
+        ThemeListObserver.getInstance().handleSkinItem4(skinItem);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void performSkinDownloadError(SkinItem skinItem) {
-        ThemeListObserver.getInstance().m5315b(skinItem);
+        ThemeListObserver.getInstance().handleSkinItem3(skinItem);
     }
 
     private void performSkinDownloading(SkinItem skinItem) {
-        ThemeListObserver.getInstance().m5314c(skinItem);
+        ThemeListObserver.getInstance().handleSkinItem2(skinItem);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void performSkinDeleted(SkinItem skinItem) {
-        ThemeListObserver.getInstance().m5313d(skinItem);
+        ThemeListObserver.getInstance().handleSkinItem(skinItem);
     }
 
     private void performCurrentSkinChanged(String str) {
-        ThemeListObserver.getInstance().m5319a(str);
+        ThemeListObserver.getInstance().updateContent2(str);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void performSkinInfoLoaded() {
-        ThemeListObserver.getInstance().m5317b();
+        ThemeListObserver.getInstance().performAction();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void performSkinItemStateChange(String str, int i) {
-        ThemeListObserver.getInstance().m5318a(str, i);
+        ThemeListObserver.getInstance().updateContent(str, i);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void setAdapterDataSource(ArrayList<SkinItem> arrayList) {
-        this.mThemeAdapter.m5339a(arrayList);
+        this.mThemeAdapter.refreshListData16(arrayList);
         if (!this.mIsForLocal) {
             setOnlineSkinInfoMap(arrayList);
         }
-        this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+        this.mStateView.setState(StateView.ResultStatus.SUCCESS);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -243,14 +243,14 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         initThemeAdapter();
-        ThemeListObserver.getInstance().m5321a(this);
+        ThemeListObserver.getInstance().handleSkinOperateListener2(this);
         this.mLoadDataCommandID = getLoadDataCommandID();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onDestroy() {
         super.onDestroy();
-        ThemeListObserver.getInstance().m5316b(this);
+        ThemeListObserver.getInstance().handleSkinOperateListener(this);
         this.mRefreshHandler.removeCallbacksAndMessages(null);
     }
 
@@ -296,7 +296,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     public void updateThemeDownloadingState(DownloadTaskInfo downloadTaskInfo) {
         if (DownloadTaskInfo.TYPE_SKIN.equals(downloadTaskInfo.getType())) {
-            getAdapter().m5341a(downloadTaskInfo);
+            getAdapter().showActionPopup12(downloadTaskInfo);
         }
     }
 
@@ -315,7 +315,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void setUserVisibleHint(boolean z) {
         super.setUserVisibleHint(z);
-        if (z && this.mThemeAdapter != null && this.mThemeAdapter.getCount() > 0 && this.mThemeAdapter.m5350a()) {
+        if (z && this.mThemeAdapter != null && this.mThemeAdapter.getCount() > 0 && this.mThemeAdapter.checkCondition27()) {
             this.mThemeAdapter.notifyDataSetChanged();
         }
         if (this.mIsForLocal && !z && isInEditMode()) {
@@ -325,14 +325,14 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     protected void showLoadingView() {
         if (this.mThemeAdapter.getCount() == 0) {
-            this.mStateView.setState(StateView.EnumC2248b.LOADING);
+            this.mStateView.setState(StateView.ResultStatus.LOADING);
         }
     }
 
     protected void loadData() {
         this.mCachedSkinItems = loadDataFromCache();
         if (this.mCachedSkinItems == null || this.mCachedSkinItems.size() == 0) {
-            this.mStateView.setState(StateView.EnumC2248b.LOADING);
+            this.mStateView.setState(StateView.ResultStatus.LOADING);
         } else {
             this.mCacheMode = true;
             setAdapterDataSource(this.mCachedSkinItems);
@@ -357,7 +357,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     public void toggleEditMode() {
         if (this.mThemeAdapter != null) {
-            this.mThemeAdapter.m5350a();
+            this.mThemeAdapter.checkCondition27();
             this.mThemeAdapter.notifyDataSetChanged();
         }
     }
@@ -371,7 +371,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void checkSkinItem(SkinItem skinItem) {
-        if (!this.mLoadingTheme && skinItem != null && this.mThemeAdapter.m5337b(skinItem)) {
+        if (!this.mLoadingTheme && skinItem != null && this.mThemeAdapter.checkCondition24(skinItem)) {
             //ThemeStatistic.m4901a();
             this.mLoadingTheme = true;
             refreshEditButton();
@@ -407,14 +407,14 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public C1761a getAdapter() {
+    public ListItemAdapter34 getAdapter() {
         return this.mThemeAdapter;
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.SkinOperateListener
     public void onCurrentSkinChanged(String str) {
-        if (!str.equals(this.mThemeAdapter.m5338b())) {
-            this.mThemeAdapter.m5350a();
+        if (!str.equals(this.mThemeAdapter.getText17())) {
+            this.mThemeAdapter.checkCondition27();
             this.mThemeAdapter.notifyDataSetChanged();
         }
     }
@@ -461,13 +461,13 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
     /* JADX INFO: Access modifiers changed from: protected */
     public void tryDownloadSkin(SkinItem skinItem, boolean z) {
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.shake_error_hint);
+            PopupsUtils.updateContent((int) R.string.shake_error_hint);
         } else if (FileUtils.isFile(skinItem.getPath()) && !z) {
-            PopupsUtils.m6760a((int) R.string.skin_file_already_existed);
+            PopupsUtils.updateContent((int) R.string.skin_file_already_existed);
         } else {
             String m3565g = skinItem.getTitle();
             if (sDownloadingSkinMap.containsKey(m3565g)) {
-                PopupsUtils.m6760a((int) R.string.downloading_already);
+                PopupsUtils.updateContent((int) R.string.downloading_already);
                 return;
             }
             SkinItem skinItem2 = sOnlineSkinInfoMap.get(m3565g);
@@ -484,7 +484,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
                 DownloadTaskInfo createDownloadTaskInfo = DownloadUtils.createDownloadTaskInfo(skinUrl, str, 0L, m3565g, DownloadTaskInfo.TYPE_SKIN, false, getStatisticOrigin());
                 sDownloadingSkinQueue.offer(createDownloadTaskInfo);
                 performSkinItemStateChange(m3565g, 3);
-                getAdapter().m5342a(skinItem, createDownloadTaskInfo);
+                getAdapter().handleSkinItem4(skinItem, createDownloadTaskInfo);
                 sSkinDownloadHandler.sendEmptyMessage(1);
                 performSkinDownloading(skinItem2);
             }
@@ -534,13 +534,13 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     /* JADX INFO: Access modifiers changed from: protected */
     public boolean checkIfReloadData(ArrayList<SkinItem> arrayList) {
-        return !ThemeUtils.isSkinListEqual(arrayList, this.mThemeAdapter != null ? this.mThemeAdapter.m5332c() : null);
+        return !ThemeUtils.isSkinListEqual(arrayList, this.mThemeAdapter != null ? this.mThemeAdapter.getSkinItemList() : null);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public ArrayList<SkinItem> getThemeDataList() {
         if (this.mThemeAdapter != null) {
-            return this.mThemeAdapter.m5332c();
+            return this.mThemeAdapter.getSkinItemList();
         }
         return null;
     }
@@ -581,7 +581,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     /* JADX INFO: Access modifiers changed from: protected */
     public boolean isLocalUnSelectedSkinItem(SkinItem skinItem) {
-        return (skinItem == null || skinItem.getType() != 0 || this.mThemeAdapter.m5344a(skinItem)) ? false : true;
+        return (skinItem == null || skinItem.getType() != 0 || this.mThemeAdapter.checkCondition26(skinItem)) ? false : true;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -593,60 +593,60 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
     /* renamed from: com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment$a */
     /* loaded from: classes.dex */
-    public class C1761a extends BaseAdapter {
+    public class ListItemAdapter34 extends BaseAdapter {
 
         /* renamed from: a */
-        private LayoutInflater f5551a;
+        private LayoutInflater layoutInflater6;
 
         /* renamed from: b */
-        protected final int f5552b;
+        protected final int stateValue48;
 
         /* renamed from: c */
-        protected final int f5553c;
+        protected final int stateValue49;
 
         /* renamed from: d */
-        protected SkinItem f5554d;
+        protected SkinItem skinItem;
 
         /* renamed from: e */
-        protected String f5555e = null;
+        protected String text17 = null;
 
-        public C1761a() {
-            m5350a();
-            this.f5551a = LayoutInflater.from(BaseThemeFragment.this.getActivity());
-            this.f5552b = SkinThumbnailCreator.f6693a;
-            this.f5553c = SkinThumbnailCreator.f6694c;
+        public ListItemAdapter34() {
+            checkCondition27();
+            this.layoutInflater6 = LayoutInflater.from(BaseThemeFragment.this.getActivity());
+            this.stateValue48 = SkinThumbnailCreator.CONST_VALUE;
+            this.stateValue49 = SkinThumbnailCreator.CONST_VALUE2;
         }
 
         /* renamed from: a */
-        public boolean m5350a() {
-            String str = this.f5555e;
-            this.f5555e = BaseThemeFragment.getRawSkinPath();
-            return !this.f5555e.equals(str);
+        public boolean checkCondition27() {
+            String str = this.text17;
+            this.text17 = BaseThemeFragment.getRawSkinPath();
+            return !this.text17.equals(str);
         }
 
         /* renamed from: b */
-        public String m5338b() {
-            return this.f5555e;
+        public String getText17() {
+            return this.text17;
         }
 
         /* renamed from: a */
-        public boolean m5344a(SkinItem skinItem) {
-            return this.f5555e.equals(skinItem.getPath());
+        public boolean checkCondition26(SkinItem skinItem) {
+            return this.text17.equals(skinItem.getPath());
         }
 
         /* renamed from: a */
-        public void m5339a(ArrayList<SkinItem> arrayList) {
+        public void refreshListData16(ArrayList<SkinItem> arrayList) {
             if (arrayList != null) {
-                m5329c(arrayList);
+                handleSkinItemList(arrayList);
                 BaseThemeFragment.this.mThemeData = arrayList;
                 notifyDataSetChanged();
             }
         }
 
         /* renamed from: b */
-        public void m5333b(ArrayList<SkinItem> arrayList) {
+        public void refreshListData15(ArrayList<SkinItem> arrayList) {
             if (arrayList != null) {
-                m5329c(arrayList);
+                handleSkinItemList(arrayList);
                 BaseThemeFragment.this.mThemeData.addAll(arrayList);
                 if (BaseThemeFragment.this.mDownloadingCount > 0) {
                     BaseThemeFragment.this.onSkinDownloading(null);
@@ -656,17 +656,17 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         }
 
         /* renamed from: c */
-        public ArrayList<SkinItem> m5332c() {
+        public ArrayList<SkinItem> getSkinItemList() {
             return BaseThemeFragment.this.mThemeData;
         }
 
         /* renamed from: c */
-        private void m5329c(ArrayList<SkinItem> arrayList) {
+        private void handleSkinItemList(ArrayList<SkinItem> arrayList) {
             Iterator<SkinItem> it = arrayList.iterator();
             while (it.hasNext()) {
                 SkinItem next = it.next();
                 String m3564h = next.getFileName();
-                m5327d(next);
+                handleSkinItem2(next);
                 if (BaseThemeFragment.sDownloadingSkinMap.containsKey(m3564h)) {
                     next.setType(3);
                     BaseThemeFragment.access$408(BaseThemeFragment.this);
@@ -675,7 +675,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         }
 
         /* renamed from: d */
-        private void m5327d(SkinItem skinItem) {
+        private void handleSkinItem2(SkinItem skinItem) {
             String m3564h = skinItem.getFileName();
             if (BaseThemeFragment.sDownloadingSkinMap.containsKey(m3564h)) {
                 String savePath = BaseThemeFragment.sDownloadingSkinMap.get(m3564h).getSavePath();
@@ -687,27 +687,27 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         }
 
         /* renamed from: b */
-        public boolean m5337b(SkinItem skinItem) {
+        public boolean checkCondition24(SkinItem skinItem) {
             String m3571b = skinItem.getPath();
-            if ((3 == skinItem.getType()) || m3571b == null || m3571b.equals(this.f5555e)) {
+            if ((3 == skinItem.getType()) || m3571b == null || m3571b.equals(this.text17)) {
                 return false;
             }
-            this.f5554d = skinItem;
-            this.f5555e = skinItem.getPath();
+            this.skinItem = skinItem;
+            this.text17 = skinItem.getPath();
             notifyDataSetChanged();
             //ThemeStatistic.m4887g();
             return true;
         }
 
         /* renamed from: d */
-        public SkinItem m5328d() {
-            return this.f5554d;
+        public SkinItem getSkinItem() {
+            return this.skinItem;
         }
 
         /* renamed from: c */
-        public void m5331c(SkinItem skinItem) {
+        public void refreshListData14(SkinItem skinItem) {
             BaseThemeFragment.this.mThemeData.remove(skinItem);
-            ImageCacheUtils.removeCache(skinItem.getPath(), this.f5552b, this.f5553c);
+            ImageCacheUtils.removeCache(skinItem.getPath(), this.stateValue48, this.stateValue49);
             notifyDataSetChanged();
         }
 
@@ -731,7 +731,7 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         }
 
         /* renamed from: e */
-        public int m5326e() {
+        public int computeValue26() {
             if (BaseThemeFragment.this.mThemeData != null) {
                 return BaseThemeFragment.this.mThemeData.size();
             }
@@ -741,54 +741,54 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         @Override // android.widget.Adapter
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
-                view = m5345a(viewGroup);
+                view = inflateThemeListItem(viewGroup);
             }
-            return m5346a(view, i);
+            return getViewValue8(view, i);
         }
 
         /* renamed from: a */
-        private View m5346a(View view, int i) {
+        private View getViewValue8(View view, int i) {
             ThemeViewHolder[] themeViewHolderArr = (ThemeViewHolder[]) view.getTag();
-            m5347a(m5348a(i, 0), themeViewHolderArr[0]);
-            m5347a(m5348a(i, 1), themeViewHolderArr[1]);
-            m5347a(m5348a(i, 2), themeViewHolderArr[2]);
+            applyThemeStyle10(computeValue27(i, 0), themeViewHolderArr[0]);
+            applyThemeStyle10(computeValue27(i, 1), themeViewHolderArr[1]);
+            applyThemeStyle10(computeValue27(i, 2), themeViewHolderArr[2]);
             return view;
         }
 
         /* renamed from: a */
-        private int m5348a(int i, int i2) {
+        private int computeValue27(int i, int i2) {
             return (i * 3) + i2;
         }
 
         /* renamed from: a */
-        protected View m5345a(ViewGroup viewGroup) {
-            View inflate = this.f5551a.inflate(R.layout.theme_list_item, viewGroup, false);
+        protected View inflateThemeListItem(ViewGroup viewGroup) {
+            View inflate = this.layoutInflater6.inflate(R.layout.theme_list_item, viewGroup, false);
             inflate.setTag(new ThemeViewHolder[]{new ThemeViewHolder(inflate.findViewById(R.id.theme_item1)), new ThemeViewHolder(inflate.findViewById(R.id.theme_item2)), new ThemeViewHolder(inflate.findViewById(R.id.theme_item3))});
             return inflate;
         }
 
         /* renamed from: a */
-        protected void m5347a(int i, ThemeViewHolder themeViewHolder) {
+        protected void applyThemeStyle10(int i, ThemeViewHolder themeViewHolder) {
             SkinItem item = getItem(i);
-            ThemeManager.applyTheme(themeViewHolder.m5387d(), ThemeElement.COMMON_CONTENT_TEXT);
-            View m5383h = themeViewHolder.m5383h();
+            ThemeManager.applyTheme(themeViewHolder.getSkinName(), ThemeElement.COMMON_CONTENT_TEXT);
+            View getViewValue = themeViewHolder.getViewValue();
             if (item != null) {
-                m5383h.setVisibility(View.VISIBLE);
-                m5383h.setTag(item);
-                m5383h.setOnClickListener(BaseThemeFragment.this.mOnItemClickListener);
-                m5383h.setOnLongClickListener(BaseThemeFragment.this.mOnItemLongClickListener);
-                mo5325a(item, themeViewHolder.m5389b());
-                mo5336b(item, themeViewHolder.m5390a());
-                mo5324a(item, themeViewHolder);
-                m5343a(item, themeViewHolder.m5387d());
-                m5330c(item, themeViewHolder.m5382i());
+                getViewValue.setVisibility(View.VISIBLE);
+                getViewValue.setTag(item);
+                getViewValue.setOnClickListener(BaseThemeFragment.this.mOnItemClickListener);
+                getViewValue.setOnLongClickListener(BaseThemeFragment.this.mOnItemLongClickListener);
+                handleSkinItem6(item, themeViewHolder.getImageviewThumb());
+                handleSkinItem7(item, themeViewHolder.getImageviewCheck());
+                executeGetTaskDownloadedLength2(item, themeViewHolder);
+                handleSkinItem5(item, themeViewHolder.getSkinName());
+                handleSkinItem3(item, themeViewHolder.getImageNewSkin());
                 return;
             }
-            m5383h.setVisibility(View.INVISIBLE);
+            getViewValue.setVisibility(View.INVISIBLE);
         }
 
         /* renamed from: c */
-        private void m5330c(SkinItem skinItem, ImageView imageView) {
+        private void handleSkinItem3(SkinItem skinItem, ImageView imageView) {
             if (4 != skinItem.getType()) {
                 imageView.setVisibility(View.GONE);
             } else {
@@ -797,15 +797,15 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         }
 
         /* renamed from: a */
-        protected void mo5325a(SkinItem skinItem, ImageView imageView) {
+        protected void handleSkinItem6(SkinItem skinItem, ImageView imageView) {
         }
 
         /* renamed from: b */
-        protected void mo5336b(SkinItem skinItem, ImageView imageView) {
+        protected void handleSkinItem7(SkinItem skinItem, ImageView imageView) {
             if (imageView != null) {
                 int i = 4;
-                if (this.f5555e.equals(skinItem.getPath())) {
-                    this.f5554d = skinItem;
+                if (this.text17.equals(skinItem.getPath())) {
+                    this.skinItem = skinItem;
                     i = 0;
                 }
                 imageView.setVisibility(i);
@@ -814,34 +814,34 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
 
         /* JADX INFO: Access modifiers changed from: protected */
         /* renamed from: a */
-        public void mo5324a(SkinItem skinItem, ThemeViewHolder themeViewHolder) {
+        public void executeGetTaskDownloadedLength2(SkinItem skinItem, ThemeViewHolder themeViewHolder) {
             int i;
             int i2 = 4;
             int i3 = 0;
-            ProgressBar m5388c = themeViewHolder.m5388c();
-            TextView m5386e = themeViewHolder.m5386e();
-            View m5384g = themeViewHolder.m5384g();
-            View m5381j = themeViewHolder.m5381j();
-            m5381j.setTag(skinItem);
-            m5381j.setVisibility(View.GONE);
-            m5381j.setOnClickListener(null);
-            View m5385f = themeViewHolder.m5385f();
+            ProgressBar getProgressbarSkinDownload = themeViewHolder.getProgressbarSkinDownload();
+            TextView getDownloadHint = themeViewHolder.getDownloadHint();
+            View getDownloadArea = themeViewHolder.getDownloadArea();
+            View getUpdateClickArea = themeViewHolder.getUpdateClickArea();
+            getUpdateClickArea.setTag(skinItem);
+            getUpdateClickArea.setVisibility(View.GONE);
+            getUpdateClickArea.setOnClickListener(null);
+            View getViewDownloadStartIcon = themeViewHolder.getViewDownloadStartIcon();
             if (3 == skinItem.getType()) {
                 if (skinItem.getFileName().equals(BaseThemeFragment.sDownloadingTask != null ? BaseThemeFragment.sDownloadingTask.getFileName() : null)) {
                     BaseThemeFragment.sDownloadingTask.setDownloadLength(((Integer) CommandCenter.getInstance().syncExecute(new Command(CommandID.GET_TASK_DOWNLOADED_LENGTH, BaseThemeFragment.sDownloadingTask), Integer.class)).intValue());
                     if (BaseThemeFragment.this.mEnableRefreshProgressbar) {
-                        m5388c.setProgress(BaseThemeFragment.sDownloadingTask.getDownloadProgress().intValue());
+                        getProgressbarSkinDownload.setProgress(BaseThemeFragment.sDownloadingTask.getDownloadProgress().intValue());
                     }
                 } else {
-                    m5388c.setProgress(0);
+                    getProgressbarSkinDownload.setProgress(0);
                 }
-                m5385f.setVisibility(View.GONE);
+                getViewDownloadStartIcon.setVisibility(View.GONE);
                 i = 0;
             } else if (4 == skinItem.getType()) {
-                m5388c.setProgress(0);
-                m5386e.setText(skinItem.getOnlineSkinItem().getFileSizeStr());
-                m5385f.setBackgroundResource(R.drawable.img_background_skin_start_download);
-                m5385f.setVisibility(View.VISIBLE);
+                getProgressbarSkinDownload.setProgress(0);
+                getDownloadHint.setText(skinItem.getOnlineSkinItem().getFileSizeStr());
+                getViewDownloadStartIcon.setBackgroundResource(R.drawable.img_background_skin_start_download);
+                getViewDownloadStartIcon.setVisibility(View.VISIBLE);
                 i = 4;
                 i2 = 0;
             } else {
@@ -849,33 +849,33 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
                 SkinItem skinItem3 = BaseThemeFragment.sLocalSkinInfoMap.get(skinItem.getSkinKey());
                 if (!BaseThemeFragment.this.mInEditMode && skinItem2 != null && skinItem3 != null) {
                     if (BaseThemeFragment.this.checkUpdateForSkin(skinItem)) {
-                        m5388c.setProgress(0);
-                        m5386e.setText(BaseThemeFragment.this.getResources().getString(R.string.update));
-                        m5385f.setBackgroundResource(R.drawable.img_background_skin_update);
-                        m5385f.setVisibility(View.VISIBLE);
-                        m5381j.setVisibility(View.VISIBLE);
-                        m5381j.setOnClickListener(BaseThemeFragment.this.mUpdateClickListener);
+                        getProgressbarSkinDownload.setProgress(0);
+                        getDownloadHint.setText(BaseThemeFragment.this.getResources().getString(R.string.update));
+                        getViewDownloadStartIcon.setBackgroundResource(R.drawable.img_background_skin_update);
+                        getViewDownloadStartIcon.setVisibility(View.VISIBLE);
+                        getUpdateClickArea.setVisibility(View.VISIBLE);
+                        getUpdateClickArea.setOnClickListener(BaseThemeFragment.this.mUpdateClickListener);
                         i = 4;
                         i2 = 0;
                     } else {
-                        m5385f.setVisibility(View.GONE);
+                        getViewDownloadStartIcon.setVisibility(View.GONE);
                         i = 4;
                         i3 = 8;
                     }
                 } else {
-                    m5385f.setVisibility(View.GONE);
+                    getViewDownloadStartIcon.setVisibility(View.GONE);
                     i = 4;
                     i2 = 0;
                     i3 = 8;
                 }
             }
-            m5386e.setVisibility(i2);
-            m5388c.setVisibility(i);
-            m5384g.setVisibility(i3);
+            getDownloadHint.setVisibility(i2);
+            getProgressbarSkinDownload.setVisibility(i);
+            getDownloadArea.setVisibility(i3);
         }
 
         /* renamed from: a */
-        private void m5343a(SkinItem skinItem, TextView textView) {
+        private void handleSkinItem5(SkinItem skinItem, TextView textView) {
             if (3 == skinItem.getType() && skinItem.getOnlineSkinItem() != null) {
                 textView.setText(skinItem.getOnlineSkinItem().getName());
             } else {
@@ -885,16 +885,16 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
         }
 
         /* renamed from: a */
-        public void m5341a(DownloadTaskInfo downloadTaskInfo) {
+        public void showActionPopup12(DownloadTaskInfo downloadTaskInfo) {
             int intValue = downloadTaskInfo.getState().intValue();
             String fileName = downloadTaskInfo.getFileName();
             SkinItem skinItem = new SkinItem(BaseThemeFragment.sOnlineSkinInfoMap.get(fileName));
             if (intValue == 4) {
                 BaseThemeFragment.this.updateSkinInfoForThemeName(fileName, 0);
-                m5334b(fileName);
-                if (m5340a(fileName)) {
-                    m5335b(downloadTaskInfo);
-                    PopupsUtils.m6721a(fileName + " " + BaseThemeFragment.this.getResources().getString(R.string.download_finished));
+                updateContent46(fileName);
+                if (checkCondition25(fileName)) {
+                    handleDownloadTaskInfo(downloadTaskInfo);
+                    PopupsUtils.showPopup2(fileName + " " + BaseThemeFragment.this.getResources().getString(R.string.download_finished));
                 }
                 if (fileName.equals(BaseThemeFragment.sLastDownloadThemeName)) {
                     BaseThemeFragment.this.checkSkinItem(skinItem);
@@ -908,35 +908,35 @@ public abstract class BaseThemeFragment extends BaseFragment implements EditMode
                     BaseThemeFragment.this.performSkinItemStateChange(fileName, 4);
                 }
                 BaseThemeFragment.sLastDownloadThemeName = null;
-                m5340a(fileName);
+                checkCondition25(fileName);
                 BaseThemeFragment.this.performSkinDownloadError(skinItem);
             }
         }
 
         /* renamed from: b */
-        private void m5335b(DownloadTaskInfo downloadTaskInfo) {
+        private void handleDownloadTaskInfo(DownloadTaskInfo downloadTaskInfo) {
             String savePath = downloadTaskInfo.getSavePath();
             if (savePath.endsWith(BaseThemeFragment.UPDATE_TEMP_SUFFIX)) {
                 String substring = savePath.substring(0, savePath.length() - BaseThemeFragment.UPDATE_TEMP_SUFFIX.length());
                 FileUtils.exists(substring);
                 FileUtils.renameFile(savePath, substring);
-                ImageCacheUtils.removeCache(substring, SkinThumbnailCreator.f6693a, SkinThumbnailCreator.f6694c);
+                ImageCacheUtils.removeCache(substring, SkinThumbnailCreator.CONST_VALUE, SkinThumbnailCreator.CONST_VALUE2);
             }
         }
 
         /* renamed from: b */
-        private void m5334b(String str) {
+        private void updateContent46(String str) {
             SkinItem skinItem = new SkinItem(BaseThemeFragment.sOnlineSkinInfoMap.get(str));
             BaseThemeFragment.sLocalSkinInfoMap.put(skinItem.getSkinKey(), skinItem);
         }
 
         /* renamed from: a */
-        public void m5342a(SkinItem skinItem, DownloadTaskInfo downloadTaskInfo) {
+        public void handleSkinItem4(SkinItem skinItem, DownloadTaskInfo downloadTaskInfo) {
             BaseThemeFragment.sDownloadingSkinMap.put(skinItem.getFileName(), downloadTaskInfo);
         }
 
         /* renamed from: a */
-        public boolean m5340a(String str) {
+        public boolean checkCondition25(String str) {
             return BaseThemeFragment.sDownloadingSkinMap.remove(str) != null;
         }
     }

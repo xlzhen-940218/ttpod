@@ -8,45 +8,45 @@ import android.view.View;
 public abstract class ImagePagerAdapter {
 
     /* renamed from: a */
-    private InterfaceC1329a f4827a;
+    private ActionCallback2 actionCallback24;
 
     /* compiled from: ImagePagerAdapter.java */
     /* renamed from: com.sds.android.ttpod.component.scaleimage.a$a */
     /* loaded from: classes.dex */
-    interface InterfaceC1329a {
+    interface ActionCallback2 {
     }
 
     /* renamed from: a */
-    public abstract int mo5858a();
+    public abstract int computeValue4();
 
     /* renamed from: a */
-    public abstract Object mo5855a(View view, int i);
+    public abstract Object resolveResult(View view, int i);
 
     /* renamed from: a */
-    public abstract void mo5857a(Parcelable parcelable, ClassLoader classLoader);
+    public abstract void handleParcelable(Parcelable parcelable, ClassLoader classLoader);
 
     /* renamed from: a */
-    public abstract void mo5856a(View view);
+    public abstract void handleView5(View view);
 
     /* renamed from: a */
-    public abstract void mo5854a(View view, int i, Object obj);
+    public abstract void handleView4(View view, int i, Object obj);
 
     /* renamed from: a */
-    public abstract boolean mo5853a(View view, Object obj);
+    public abstract boolean checkCondition12(View view, Object obj);
 
     /* renamed from: b */
-    public abstract Parcelable mo5851b();
+    public abstract Parcelable getNull();
 
     /* renamed from: b */
-    public abstract void mo5850b(View view);
+    public abstract void handleView3(View view);
 
     /* renamed from: b */
-    public void m5849b(View view, int i, Object obj) {
+    public void handleView(View view, int i, Object obj) {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m5852a(InterfaceC1329a interfaceC1329a) {
-        this.f4827a = interfaceC1329a;
+    public void setActionCallback24(ActionCallback2 interfaceC1329a) {
+        this.actionCallback24 = interfaceC1329a;
     }
 }

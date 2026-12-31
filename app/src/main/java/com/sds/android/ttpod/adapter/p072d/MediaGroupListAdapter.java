@@ -21,7 +21,7 @@ public class MediaGroupListAdapter extends BaseListAdapter<GroupItem> {
     /* renamed from: a */
     protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
         View inflate = layoutInflater.inflate(R.layout.media_group_item, (ViewGroup) null);
-        inflate.setTag(new C0969a(inflate));
+        inflate.setTag(new CustomThemeObserver(inflate));
         return inflate;
     }
 
@@ -29,73 +29,73 @@ public class MediaGroupListAdapter extends BaseListAdapter<GroupItem> {
     @Override // com.sds.android.ttpod.adapter.BaseListAdapter
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public final void buildDataUI(View view, GroupItem groupItem, int i) {
-        m7578a((C0969a) view.getTag(), groupItem);
+        handleC0969a((CustomThemeObserver) view.getTag(), groupItem);
         view.setEnabled(getData() == null || !StringUtils.equals(groupItem.getGroupID(), getData().getGroupID()));
     }
 
     /* renamed from: a */
-    protected void m7578a(C0969a c0969a, GroupItem groupItem) {
+    protected void handleC0969a(CustomThemeObserver c0969a, GroupItem groupItem) {
         boolean startsWith = groupItem.getGroupID().startsWith(MediaStorage.GROUP_ID_FOLDER_PREFIX);
-        c0969a.m7574e().setVisibility(View.GONE);
-        c0969a.m7576c().setText(startsWith ? FileUtils.getFilenameWithoutExtension(groupItem.getName()) : groupItem.getName());
-        c0969a.m7575d().setText(getContext().getString(R.string.count_of_media, groupItem.getCount()) + (startsWith ? "  " + groupItem.getName() : ""));
-        c0969a.m7577b().setVisibility(groupItem.equals(getData()) ? View.VISIBLE : View.GONE);
+        c0969a.getMenuView2().setVisibility(View.GONE);
+        c0969a.getTitleView2().setText(startsWith ? FileUtils.getFilenameWithoutExtension(groupItem.getName()) : groupItem.getName());
+        c0969a.getSubtitleView().setText(getContext().getString(R.string.count_of_media, groupItem.getCount()) + (startsWith ? "  " + groupItem.getName() : ""));
+        c0969a.getViewPlaystateGroup().setVisibility(groupItem.equals(getData()) ? View.VISIBLE : View.GONE);
     }
 
     /* compiled from: MediaGroupListAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.d.b$a */
     /* loaded from: classes.dex */
-    public static class C0969a extends ThemeManager.ThemeObserver {
+    public static class CustomThemeObserver extends ThemeManager.ThemeObserver {
 
         /* renamed from: a */
-        private TextView f3236a;
+        private TextView titleView2;
 
         /* renamed from: b */
-        private TextView f3237b;
+        private TextView subtitleView;
 
         /* renamed from: c */
-        private IconTextView f3238c;
+        private IconTextView menuView2;
 
         /* renamed from: d */
-        private View f3239d;
+        private View viewPlaystateGroup;
 
         /* renamed from: e */
-        private View f3240e;
+        private View view;
 
-        public C0969a(View view) {
-            this.f3240e = view;
-            this.f3236a = (TextView) view.findViewById(R.id.title_view);
-            this.f3237b = (TextView) view.findViewById(R.id.subtitle_view);
-            this.f3238c = (IconTextView) view.findViewById(R.id.menu_view);
-            this.f3239d = view.findViewById(R.id.view_playstate_group);
+        public CustomThemeObserver(View view) {
+            this.view = view;
+            this.titleView2 = (TextView) view.findViewById(R.id.title_view);
+            this.subtitleView = (TextView) view.findViewById(R.id.subtitle_view);
+            this.menuView2 = (IconTextView) view.findViewById(R.id.menu_view);
+            this.viewPlaystateGroup = view.findViewById(R.id.view_playstate_group);
         }
 
         @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.ThemeObserver
         /* renamed from: a */
         public void onThemeLoaded() {
-            ThemeManager.applyTheme(this.f3236a, ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.applyTheme(this.f3237b, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.applyTheme(this.f3240e, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
+            ThemeManager.applyTheme(this.titleView2, ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(this.subtitleView, ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(this.view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
         }
 
         /* renamed from: b */
-        public View m7577b() {
-            return this.f3239d;
+        public View getViewPlaystateGroup() {
+            return this.viewPlaystateGroup;
         }
 
         /* renamed from: c */
-        public TextView m7576c() {
-            return this.f3236a;
+        public TextView getTitleView2() {
+            return this.titleView2;
         }
 
         /* renamed from: d */
-        public TextView m7575d() {
-            return this.f3237b;
+        public TextView getSubtitleView() {
+            return this.subtitleView;
         }
 
         /* renamed from: e */
-        public IconTextView m7574e() {
-            return this.f3238c;
+        public IconTextView getMenuView2() {
+            return this.menuView2;
         }
     }
 }

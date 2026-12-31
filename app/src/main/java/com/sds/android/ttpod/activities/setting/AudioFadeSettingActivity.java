@@ -19,11 +19,11 @@ public class AudioFadeSettingActivity extends SlidingClosableActivity {
     private static final float ONE_MILLIONSECOND = 1000.0f;
     private static final int STEP = 100;
     private SettingCard mFadeSettingCard;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.AudioFadeSettingActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.AudioFadeSettingActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
-            switch (actionItem.m7005e()) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
+            switch (actionItem.getStateValue()) {
                 case 0:
                     AudioFadeSettingActivity.this.setFadeLength(actionItem, i, 0);
                     return;
@@ -45,9 +45,9 @@ public class AudioFadeSettingActivity extends SlidingClosableActivity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.activity_setting_audio_fade);
-        SettingUtils.m7778a(this);
+        SettingUtils.handleActionBarActivity(this);
         this.mFadeSettingCard = new SettingCard(this, new SettingItem[]{new SettingItem(0, 0, (int) R.string.setting_audio_fade_while_changing_media, (Preferences.getAudioFadeLength() / ONE_MILLIONSECOND) + getString(R.string.setting_audio_fade_length_unit_second), (int) R.drawable.img_setting_right_arrow), new SettingItem(2, 0, (int) R.string.setting_audio_fade_play_pause, (Preferences.getAudioFadePalyPauseLength() / ONE_MILLIONSECOND) + getString(R.string.setting_audio_fade_length_unit_second), (int) R.drawable.img_setting_right_arrow), new SettingItem(3, 0, (int) R.string.setting_audio_fade_seek, (Preferences.getAudioFadeSeekLength() / ONE_MILLIONSECOND) + getString(R.string.setting_audio_fade_length_unit_second), (int) R.drawable.img_setting_right_arrow)}, R.string.setting_audio_fade_in_out_time, this.mOnItemClickListener);
-        ((ViewGroup) findViewById(R.id.setting_card_container_audio_fade)).addView(this.mFadeSettingCard.m6992e());
+        ((ViewGroup) findViewById(R.id.setting_card_container_audio_fade)).addView(this.mFadeSettingCard.getViewValue());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -72,30 +72,30 @@ public class AudioFadeSettingActivity extends SlidingClosableActivity {
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(SeekBarDialog seekBarDialog2) {
-                int m6789b = seekBarDialog2.m6789b();
-                actionItem.m7010a((CharSequence) ((m6789b / AudioFadeSettingActivity.ONE_MILLIONSECOND) + AudioFadeSettingActivity.this.getString(R.string.setting_audio_fade_length_unit_second)));
-                AudioFadeSettingActivity.this.mFadeSettingCard.m7799a((SettingItem) actionItem, i);
+                int getStateValue12 = seekBarDialog2.getStateValue12();
+                actionItem.getT4((CharSequence) ((getStateValue12 / AudioFadeSettingActivity.ONE_MILLIONSECOND) + AudioFadeSettingActivity.this.getString(R.string.setting_audio_fade_length_unit_second)));
+                AudioFadeSettingActivity.this.mFadeSettingCard.handleSettingItem6((SettingItem) actionItem, i);
                 switch (i2) {
                     case 0:
-                        Preferences.setAudioFadeLength(m6789b);
+                        Preferences.setAudioFadeLength(getStateValue12);
                         //StatisticUtils.m4909a("local", "click", "fade-over-cut", m6789b);
                         return;
                     case 1:
                     default:
                         return;
                     case 2:
-                        Preferences.setAudioFadePalyPauseLength(m6789b);
+                        Preferences.setAudioFadePalyPauseLength(getStateValue12);
                         //StatisticUtils.m4909a("local", "click", "fade-over-play", m6789b);
                         return;
                     case 3:
-                        Preferences.setAudioFadeSeekLength(m6789b);
+                        Preferences.setAudioFadeSeekLength(getStateValue12);
                         //StatisticUtils.m4909a("local", "click", "fade-over-adjust", m6789b);
                         return;
                 }
             }
         });
-        seekBarDialog.setTitle(actionItem.m7006d());
-        seekBarDialog.m6792a(1000, 1);
+        seekBarDialog.setTitle(actionItem.getNameValue());
+        seekBarDialog.updateContent2(1000, 1);
         seekBarDialog.show();
     }
 }

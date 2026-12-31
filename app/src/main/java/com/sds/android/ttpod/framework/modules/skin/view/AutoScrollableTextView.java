@@ -31,7 +31,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
     private SpannableStringBuilder spannableStringBuilder;
 
     /* renamed from: d */
-    private Map<String, int[]> f6726d;
+    private Map<String, int[]> intMap;
 
     /* renamed from: e */
     private ArrayList<Object> spanMaps;
@@ -47,7 +47,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
         this.autoScrollEnable = false;
         this.formatString = null;
         this.spannableStringBuilder = new SpannableStringBuilder();
-        this.f6726d = new HashMap();
+        this.intMap = new HashMap();
         this.spanMaps = new ArrayList<>();
         this.spanHashCodeLengthArray = new SparseIntArray();
         this.formatDataArray = new SparseArrayCompat<>();
@@ -58,7 +58,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
         this.autoScrollEnable = false;
         this.formatString = null;
         this.spannableStringBuilder = new SpannableStringBuilder();
-        this.f6726d = new HashMap();
+        this.intMap = new HashMap();
         this.spanMaps = new ArrayList<>();
         this.spanHashCodeLengthArray = new SparseIntArray();
         this.formatDataArray = new SparseArrayCompat<>();
@@ -70,7 +70,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
         this.autoScrollEnable = false;
         this.formatString = null;
         this.spannableStringBuilder = new SpannableStringBuilder();
-        this.f6726d = new HashMap();
+        this.intMap = new HashMap();
         this.spanMaps = new ArrayList<>();
         this.spanHashCodeLengthArray = new SparseIntArray();
         this.formatDataArray = new SparseArrayCompat<>();
@@ -90,7 +90,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
             int i = 0;
             while (i < charSequenceArr.length - 1) {
                 int i2 = i + 1;
-                int[] iArr = this.f6726d.get(String.valueOf(charSequenceArr[i]));
+                int[] iArr = this.intMap.get(String.valueOf(charSequenceArr[i]));
                 if (iArr != null) {
                     CharSequence charSequence = charSequenceArr[i2];
                     if (charSequence == null) {
@@ -100,7 +100,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
                     int length = charSequence.length() + iArr[0];
                     int i3 = length - iArr[1];
                     iArr[1] = length;
-                    for (int[] iArr2 : this.f6726d.values()) {
+                    for (int[] iArr2 : this.intMap.values()) {
                         if (iArr2[0] > iArr[0]) {
                             iArr2[0] = iArr2[0] + i3;
                             iArr2[1] = iArr2[1] + i3;
@@ -115,7 +115,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
 
     /* renamed from: a */
     public boolean hasTextKey(String str) {
-        return this.f6726d.containsKey(str);
+        return this.intMap.containsKey(str);
     }
 
     public void setFormatString(String textContent) {
@@ -123,7 +123,7 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
         String str2;
         Object standard;
         if (!TextUtils.equals(textContent, this.formatString)) {
-            this.f6726d.clear();
+            this.intMap.clear();
             this.spanMaps.clear();
             this.spanHashCodeLengthArray.clear();
             this.formatDataArray.clear();
@@ -172,10 +172,10 @@ public class AutoScrollableTextView extends android.widget.CheckedTextView {
                             arrayList.add(standard);
                         }
                     } else {
-                        int[] iArr = this.f6726d.get(trim);
+                        int[] iArr = this.intMap.get(trim);
                         if (iArr == null) {
                             iArr = new int[2];
-                            this.f6726d.put(trim, iArr);
+                            this.intMap.put(trim, iArr);
                         }
                         iArr[0] = length2;
                         iArr[1] = length2;

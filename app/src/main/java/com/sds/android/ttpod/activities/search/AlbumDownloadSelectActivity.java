@@ -133,7 +133,7 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
 
     private void initViews() {
         this.mListView = (ListView) findViewById(R.id.listview);
-        this.mAdapter = new C0855a();
+        this.mAdapter = new ListItemAdapter10();
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
         this.mListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.2
             @Override // android.widget.AdapterView.OnItemClickListener
@@ -199,12 +199,12 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
         this.mSelectedQuality = this.mOriginQuality;
         SingleChoiceListDialog singleChoiceListDialog = new SingleChoiceListDialog(context, buildAudioQualityActionItems(), (BaseDialog.OnClickListener<SingleChoiceListDialog>) null, (BaseDialog.OnClickListener<SingleChoiceListDialog>) null);
         singleChoiceListDialog.setTitle(R.string.album_download_dialog_title);
-        singleChoiceListDialog.m6778c(this.mOriginQuality.ordinal());
-        singleChoiceListDialog.m6844a(new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.3
+        singleChoiceListDialog.updateContent(this.mOriginQuality.ordinal());
+        singleChoiceListDialog.setActionCallback2(new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.3
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
-                AlbumDownloadSelectActivity.this.mSelectedQuality = AudioQuality.values()[actionItem.m7005e()];
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
+                AlbumDownloadSelectActivity.this.mSelectedQuality = AudioQuality.values()[actionItem.getStateValue()];
                 //SearchStatistic.m4949a(AlbumDownloadSelectActivity.this.mSelectedQuality);
             }
         });
@@ -241,8 +241,8 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity$a */
     /* loaded from: classes.dex */
-    public class C0855a extends BaseAdapter {
-        private C0855a() {
+    public class ListItemAdapter10 extends BaseAdapter {
+        private ListItemAdapter10() {
         }
 
         @Override // android.widget.Adapter
@@ -268,28 +268,28 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
         public View getView(final int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = View.inflate(AlbumDownloadSelectActivity.this, R.layout.album_download_select_item, null);
-                view.setTag(new C0857b(view));
+                view.setTag(new ViewHolder7(view));
             }
-            C0857b c0857b = (C0857b) view.getTag();
+            ViewHolder7 c0857b = (ViewHolder7) view.getTag();
             MediaItem item = getItem(i);
-            c0857b.f2941b.setChecked(AlbumDownloadSelectActivity.this.mSelectedArray.get(i));
-            c0857b.f2941b.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.a.1
+            c0857b.checkedView.setChecked(AlbumDownloadSelectActivity.this.mSelectedArray.get(i));
+            c0857b.checkedView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view2) {
                     AlbumDownloadSelectActivity.this.mSelectedArray.put(i, !AlbumDownloadSelectActivity.this.mSelectedArray.get(i));
                     AlbumDownloadSelectActivity.this.updateAction();
                 }
             });
-            c0857b.f2942c.setText(item.getTitle());
-            c0857b.m7824a(AlbumDownloadSelectActivity.this, item.getArtist(), item.getUseCount().intValue(), true);
-            c0857b.f2944e.setVisibility(View.GONE);
-            c0857b.m7822a(item);
-            c0857b.f2946g.setText(m7825a(item) ? AlbumDownloadSelectActivity.this.getString(R.string.album_song_downloaded) : "");
+            c0857b.titleView.setText(item.getTitle());
+            c0857b.handleContext10(AlbumDownloadSelectActivity.this, item.getArtist(), item.getUseCount().intValue(), true);
+            c0857b.flagMvView.setVisibility(View.GONE);
+            c0857b.handleMediaItem5(item);
+            c0857b.textDownloadState.setText(loadPreferenceValue3(item) ? AlbumDownloadSelectActivity.this.getString(R.string.album_song_downloaded) : "");
             return view;
         }
 
         /* renamed from: a */
-        private boolean m7825a(MediaItem mediaItem) {
+        private boolean loadPreferenceValue3(MediaItem mediaItem) {
             OnlineMediaItem onlineMediaItem = (OnlineMediaItem) JSONUtils.fromJson(mediaItem.getExtra(), OnlineMediaItem.class);
             if (onlineMediaItem == null) {
                 return false;
@@ -301,45 +301,45 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.search.AlbumDownloadSelectActivity$b */
     /* loaded from: classes.dex */
-    private class C0857b {
+    private class ViewHolder7 {
 
         /* renamed from: b */
-        private CheckBox f2941b;
+        private CheckBox checkedView;
 
         /* renamed from: c */
-        private TextView f2942c;
+        private TextView titleView;
 
         /* renamed from: d */
-        private TextView f2943d;
+        private TextView subtitleView;
 
         /* renamed from: e */
-        private ImageView f2944e;
+        private ImageView flagMvView;
 
         /* renamed from: f */
-        private ImageView f2945f;
+        private ImageView flagQualityView;
 
         /* renamed from: g */
-        private TextView f2946g;
+        private TextView textDownloadState;
 
-        public C0857b(View view) {
-            this.f2941b = (CheckBox) view.findViewById(R.id.checked_view);
-            this.f2942c = (TextView) view.findViewById(R.id.title_view);
-            this.f2943d = (TextView) view.findViewById(R.id.subtitle_view);
-            this.f2944e = (ImageView) view.findViewById(R.id.flag_mv_view);
-            this.f2945f = (ImageView) view.findViewById(R.id.flag_quality_view);
-            this.f2946g = (TextView) view.findViewById(R.id.text_download_state);
+        public ViewHolder7(View view) {
+            this.checkedView = (CheckBox) view.findViewById(R.id.checked_view);
+            this.titleView = (TextView) view.findViewById(R.id.title_view);
+            this.subtitleView = (TextView) view.findViewById(R.id.subtitle_view);
+            this.flagMvView = (ImageView) view.findViewById(R.id.flag_mv_view);
+            this.flagQualityView = (ImageView) view.findViewById(R.id.flag_quality_view);
+            this.textDownloadState = (TextView) view.findViewById(R.id.text_download_state);
         }
 
         /* renamed from: a */
-        public void m7822a(MediaItem mediaItem) {
+        public void handleMediaItem5(MediaItem mediaItem) {
             if (mediaItem != null) {
                 AudioQuality quality = mediaItem.quality();
                 if (quality.ordinal() >= AudioQuality.HIGH.ordinal()) {
-                    this.f2945f.setVisibility(View.VISIBLE);
-                    this.f2945f.setImageResource(quality == AudioQuality.LOSSLESS ? R.drawable.img_flag_lossless : R.drawable.img_flag_hq);
+                    this.flagQualityView.setVisibility(View.VISIBLE);
+                    this.flagQualityView.setImageResource(quality == AudioQuality.LOSSLESS ? R.drawable.img_flag_lossless : R.drawable.img_flag_hq);
                     return;
                 }
-                this.f2945f.setVisibility(View.GONE);
+                this.flagQualityView.setVisibility(View.GONE);
             }
         }
 
@@ -351,7 +351,7 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
         /* JADX WARN: Type inference failed for: r1v1, types: [android.widget.TextView] */
         /* JADX WARN: Type inference failed for: r2v0, types: [java.lang.StringBuilder] */
         /* renamed from: a */
-        public void m7824a(Context context, CharSequence charSequence, int i, boolean z) {
+        public void handleContext10(Context context, CharSequence charSequence, int i, boolean z) {
             if (charSequence != null) {
                 CharSequence subSequence = charSequence.length() > 40 ? charSequence.subSequence(0, 40) : charSequence;
                 if (z) {
@@ -359,7 +359,7 @@ public class AlbumDownloadSelectActivity extends SlidingClosableActivity {
                     subSequence = new SpannableString(subSequence + "  " + i);
                     ((SpannableString)subSequence).setSpan(new ImageSpan(context, (int) R.drawable.img_favorite_count_selected, 1), length + 1, length + 2, 33);
                 }
-                this.f2943d.setText(subSequence);
+                this.subtitleView.setText(subSequence);
             }
         }
     }

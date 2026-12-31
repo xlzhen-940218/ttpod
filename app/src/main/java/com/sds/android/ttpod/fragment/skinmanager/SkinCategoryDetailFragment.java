@@ -90,7 +90,7 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
     public void requestData(int i) {
         this.mIsLoading = true;
         if (i > 1) {
-            this.mFooterView.m1877a();
+            this.mFooterView.performAction4();
         }
         loadDataList(i, 12);
         this.mPager.setCurrentPage(i);
@@ -121,18 +121,18 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
                     }
                 }
                 if (arrayList.size() == 0) {
-                    this.mStateView.setState(StateView.EnumC2248b.NO_DATA);
+                    this.mStateView.setState(StateView.ResultStatus.NO_DATA);
                 } else {
                     this.mPager.setTotalPages((int) Math.ceil(data.getSkinsCount() / 12.0d));
                     if (this.mPager.getCurrentPage() > 1) {
-                        this.mThemeAdapter.m5333b(arrayList);
+                        this.mThemeAdapter.refreshListData15(arrayList);
                         setOnlineSkinInfoMap(arrayList);
-                        this.mFooterView.m1873c();
+                        this.mFooterView.performAction2();
                     } else {
                         setAdapterDataSource(arrayList);
                     }
                     this.mThemeAdapter.notifyDataSetChanged();
-                    this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                    this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 }
                 this.mIsErrorNotFirstPage = false;
             } else if (this.mPager.getCurrentPage() > 1) {
@@ -141,7 +141,7 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
                 showNotFirstPageError();
             } else {
                 this.mIsErrorNotFirstPage = false;
-                this.mStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mStateView.setState(StateView.ResultStatus.FAILED);
             }
             this.mIsLoading = false;
         }
@@ -179,7 +179,7 @@ public class SkinCategoryDetailFragment extends ActionBarThemeListFragment {
 
     protected void showNotFirstPageError() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1875a(getResources().getString(R.string.retry_next_page));
+            this.mFooterView.updateContent(getResources().getString(R.string.retry_next_page));
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.skinmanager.SkinCategoryDetailFragment.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {

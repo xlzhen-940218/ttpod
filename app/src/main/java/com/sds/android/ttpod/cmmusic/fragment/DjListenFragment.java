@@ -55,9 +55,9 @@ public class DjListenFragment extends BaseMusicFragment implements View.OnClickL
         if (isViewAccessAble()) {
             this.mItemInfoListTemp = new ArrayList<>();
             try {
-                List<SondContentInfo> m7325a = HotActivityContentJson.m7325a("tag_4", Integer.valueOf(i));
+                List<SondContentInfo> getSondContentInfoList2 = HotActivityContentJson.getSondContentInfoList2("tag_4", Integer.valueOf(i));
                 if (isViewAccessAble()) {
-                    this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7325a));
+                    this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList2));
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -71,9 +71,9 @@ public class DjListenFragment extends BaseMusicFragment implements View.OnClickL
                 @Override // java.lang.Runnable
                 public void run() {
                     DjListenFragment.this.mItemInfoListTemp = new ArrayList();
-                    List<SondContentInfo> m7326a = HotActivityContentJson.m7326a("tag_4");
+                    List<SondContentInfo> getSondContentInfoList3 = HotActivityContentJson.getSondContentInfoList3("tag_4");
                     if (DjListenFragment.this.isViewAccessAble()) {
-                        DjListenFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(m7326a));
+                        DjListenFragment.this.mItemInfoListTemp.addAll(SondContentArrayPut.m7272a(getSondContentInfoList3));
                         DjListenFragment.this.refresh();
                     }
                 }

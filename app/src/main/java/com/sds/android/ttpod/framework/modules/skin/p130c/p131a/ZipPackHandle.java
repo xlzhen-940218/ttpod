@@ -17,16 +17,16 @@ import java.util.zip.ZipFile;
 public class ZipPackHandle extends PackHandle {
 
     /* renamed from: a */
-    private String f6521a;
+    private String text2;
 
     /* renamed from: b */
-    private long f6522b;
+    private long timeMs2;
 
     /* renamed from: c */
-    private ZipFile f6523c;
+    private ZipFile zipFile;
 
     /* renamed from: d */
-    private HashMap<String, ZipEntry> f6524d = new HashMap<>();
+    private HashMap<String, ZipEntry> zipEntryMap = new HashMap<>();
 
     public ZipPackHandle() {
     }
@@ -37,9 +37,9 @@ public class ZipPackHandle extends PackHandle {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.p131a.PackHandle, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        if (this.f6523c != null) {
-            this.f6523c.close();
-            this.f6523c = null;
+        if (this.zipFile != null) {
+            this.zipFile.close();
+            this.zipFile = null;
         }
     }
 
@@ -47,13 +47,13 @@ public class ZipPackHandle extends PackHandle {
     /* renamed from: a */
     public void initTskPackHandleByFile(String str) throws IOException {
         File file = new File(str);
-        this.f6523c = new ZipFile(file);
+        this.zipFile = new ZipFile(file);
         long lastModified = file.lastModified();
-        if (this.f6524d.isEmpty() || !TextUtils.equals(this.f6521a, str) || lastModified != this.f6522b) {
+        if (this.zipEntryMap.isEmpty() || !TextUtils.equals(this.text2, str) || lastModified != this.timeMs2) {
             loadZipEntries();
         }
-        this.f6521a = str;
-        this.f6522b = lastModified;
+        this.text2 = str;
+        this.timeMs2 = lastModified;
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.p131a.PackHandle
@@ -65,18 +65,18 @@ public class ZipPackHandle extends PackHandle {
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.p131a.PackHandle
     /* renamed from: a */
     public boolean streamNotNull() {
-        return this.f6523c != null;
+        return this.zipFile != null;
     }
 
     /* renamed from: b */
     private void loadZipEntries() {
         if (streamNotNull()) {
-            this.f6524d.clear();
-            Enumeration<? extends ZipEntry> entries = this.f6523c.entries();
+            this.zipEntryMap.clear();
+            Enumeration<? extends ZipEntry> entries = this.zipFile.entries();
             while (entries.hasMoreElements()) {
                 ZipEntry nextElement = entries.nextElement();
                 if (!nextElement.isDirectory()) {
-                    this.f6524d.put("/" + nextElement.getName(), nextElement);
+                    this.zipEntryMap.put("/" + nextElement.getName(), nextElement);
                 }
             }
         }
@@ -84,7 +84,7 @@ public class ZipPackHandle extends PackHandle {
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.p131a.PackHandle, java.lang.Iterable
     public Iterator<String> iterator() {
-        return this.f6524d.keySet().iterator();
+        return this.zipEntryMap.keySet().iterator();
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p130c.p131a.PackHandle
@@ -95,7 +95,7 @@ public class ZipPackHandle extends PackHandle {
         ZipEntry findZipEntry = findZipEntry(str);
         if (findZipEntry != null && (size = (int) findZipEntry.getSize()) > 0) {
             bArr = new byte[size];
-            InputStream inputStream = this.f6523c.getInputStream(findZipEntry);
+            InputStream inputStream = this.zipFile.getInputStream(findZipEntry);
             int i = 0;
             do {
                 try {
@@ -114,6 +114,6 @@ public class ZipPackHandle extends PackHandle {
 
     /* renamed from: c */
     private ZipEntry findZipEntry(String str) {
-        return this.f6524d.get(str.toLowerCase(Locale.US));
+        return this.zipEntryMap.get(str.toLowerCase(Locale.US));
     }
 }

@@ -19,10 +19,10 @@ import org.json.JSONObject;
 public class QQWeiboApi extends BaseApi {
 
     /* renamed from: a */
-    private String f7332a;
+    private String text3;
 
     /* renamed from: b */
-    private int f7333b;
+    private int stateValue2;
 
     public QQWeiboApi(String str) {
         super(str);
@@ -30,85 +30,85 @@ public class QQWeiboApi extends BaseApi {
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: b */
-    public ShareResult mo2076b(ShareInfo shareInfo, ApiCallback apiCallback) {
-        String m1928a;
-        List<NameValuePair> m2104a = m2104a(shareInfo);
-        if (StringUtils.isEmpty(shareInfo.m1964c())) {
-            m1928a = ShareHttpUtil.m1929a("https://open.t.qq.com/api/t/add_pic", m2104a);
+    public ShareResult getShareResult(ShareInfo shareInfo, ApiCallback apiCallback) {
+        String buildText2;
+        List<NameValuePair> getNameValuePairList4 = getNameValuePairList4(shareInfo);
+        if (StringUtils.isEmpty(shareInfo.getText2())) {
+            buildText2 = ShareHttpUtil.buildText3("https://open.t.qq.com/api/t/add_pic", getNameValuePairList4);
         } else {
-            m1928a = ShareHttpUtil.m1928a("https://open.t.qq.com/api/t/add_pic", m2104a, (NameValuePair[]) m2103b(shareInfo).toArray(new NameValuePair[0]));
+            buildText2 = ShareHttpUtil.buildText2("https://open.t.qq.com/api/t/add_pic", getNameValuePairList4, (NameValuePair[]) getNameValuePairList3(shareInfo).toArray(new NameValuePair[0]));
         }
         ShareResult shareResult = new ShareResult();
-        if (StringUtils.isEmpty(m1928a)) {
-            shareResult.m2090a("result is empty");
+        if (StringUtils.isEmpty(buildText2)) {
+            shareResult.setTextValue("result is empty");
         } else {
             try {
-                this.f7333b = new JSONObject(m1928a).optInt("ret");
-                if (this.f7333b == 0) {
-                    shareResult.m2091a(1);
-                    shareResult.m2090a(m1928a);
+                this.stateValue2 = new JSONObject(buildText2).optInt("ret");
+                if (this.stateValue2 == 0) {
+                    shareResult.setStateValue(1);
+                    shareResult.setTextValue(buildText2);
                 } else {
-                    shareResult.m2090a(m1928a);
+                    shareResult.setTextValue(buildText2);
                 }
             } catch (JSONException e) {
-                shareResult.m2090a(e.getMessage());
+                shareResult.setTextValue(e.getMessage());
             }
         }
         return shareResult;
     }
 
     /* renamed from: a */
-    private List<NameValuePair> m2104a(ShareInfo shareInfo) {
+    private List<NameValuePair> getNameValuePairList4(ShareInfo shareInfo) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new BasicNameValuePair("oauth_version", "2.a"));
         arrayList.add(new BasicNameValuePair("scope", "all"));
-        arrayList.add(new BasicNameValuePair("access_token", m2110b()));
-        arrayList.add(new BasicNameValuePair("oauth_consumer_key", m2115a()));
-        arrayList.add(new BasicNameValuePair("openid", m2101f()));
+        arrayList.add(new BasicNameValuePair("access_token", getText2()));
+        arrayList.add(new BasicNameValuePair("oauth_consumer_key", getTextValue()));
+        arrayList.add(new BasicNameValuePair("openid", getText3()));
         arrayList.add(new BasicNameValuePair("format", "json"));
         arrayList.add(new BasicNameValuePair("syncflag", "0"));
-        arrayList.add(new BasicNameValuePair("content", shareInfo.m1958e()));
+        arrayList.add(new BasicNameValuePair("content", shareInfo.getText3()));
         arrayList.add(new BasicNameValuePair("compatibleflag", "0"));
         return arrayList;
     }
 
     /* renamed from: b */
-    private List<NameValuePair> m2103b(ShareInfo shareInfo) {
+    private List<NameValuePair> getNameValuePairList3(ShareInfo shareInfo) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new BasicNameValuePair(User.KEY_AVATAR, shareInfo.m1964c()));
+        arrayList.add(new BasicNameValuePair(User.KEY_AVATAR, shareInfo.getText2()));
         return arrayList;
     }
 
     /* renamed from: f */
-    public String m2101f() {
-        return this.f7332a;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: b */
-    public void m2102b(String str) {
-        this.f7332a = str;
+    public void setText3(String str) {
+        this.text3 = str;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: a */
-    public void mo2100a(Bundle bundle) {
-        super.mo2100a(bundle);
-        m2102b(bundle.getString("openid"));
+    public void handleBundle(Bundle bundle) {
+        super.handleBundle(bundle);
+        setText3(bundle.getString("openid"));
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: e */
-    public boolean mo2083e() {
-        if (this.f7333b < 1 || this.f7333b > 4) {
-            return super.mo2083e();
+    public boolean checkCondition6() {
+        if (this.stateValue2 < 1 || this.stateValue2 > 4) {
+            return super.checkCondition6();
         }
         return true;
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: d */
-    public String mo2084d() {
+    public String buildText3() {
         return "TENTCANT_WEIBO_TTPOD_TOKEN";
     }
 }

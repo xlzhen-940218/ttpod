@@ -4,5 +4,5 @@ package com.sds.android.ttpod.component.landscape;
 /* loaded from: classes.dex */
 public interface SizeChange {
     /* renamed from: a */
-    void mo6100a(int i, int i2);
+    void updateContent10(int i, int i2);
 }

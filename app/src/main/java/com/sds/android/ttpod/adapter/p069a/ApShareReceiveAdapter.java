@@ -23,71 +23,71 @@ import java.util.List;
 
 /* renamed from: com.sds.android.ttpod.adapter.a.c */
 /* loaded from: classes.dex */
-public class ApShareReceiveAdapter extends ApShareBaseAdapter implements ShareItemViewHolder.InterfaceC0961a, DataTransferListener {
+public class ApShareReceiveAdapter extends ApShareBaseAdapter implements ShareItemViewHolder.ActionCallback, DataTransferListener {
 
     /* renamed from: b */
-    private Handler f3164b;
+    private Handler handler;
 
     /* renamed from: c */
-    private TransmittableMediaItem.EnumC1381a f3165c;
+    private TransmittableMediaItem.StateType enumC1381a;
 
     /* renamed from: d */
-    private List<TransmittableMediaItem> f3166d;
+    private List<TransmittableMediaItem> transmittableMediaItemList2;
 
     /* renamed from: e */
-    private TransmittableMediaItem f3167e;
+    private TransmittableMediaItem transmittableMediaItem;
 
     /* renamed from: f */
-    private long f3168f;
+    private long timeMs;
 
     public ApShareReceiveAdapter(Context context, Handler handler) {
         super(context);
-        this.f3165c = TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE;
-        this.f3166d = new ArrayList();
-        this.f3164b = handler;
+        this.enumC1381a = TransmittableMediaItem.StateType.TRANSMIT_IDLE;
+        this.transmittableMediaItemList2 = new ArrayList();
+        this.handler = handler;
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: a */
-    protected void mo7642a(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem) {
-        shareItemViewHolder.m7634b(transmittableMediaItem);
+    protected void handleShareItemViewHolder(ShareItemViewHolder shareItemViewHolder, TransmittableMediaItem transmittableMediaItem) {
+        shareItemViewHolder.handleTransmittableMediaItem5(transmittableMediaItem);
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter
     /* renamed from: b */
-    protected int mo7641b() {
+    protected int computeValue25() {
         return 3;
     }
 
     @Override // com.sds.android.ttpod.adapter.p069a.ApShareBaseAdapter, com.sds.android.ttpod.adapter.p069a.ShareItemViewHolder.InterfaceC0961a
     /* renamed from: a */
-    public void mo7630a(final TransmittableMediaItem transmittableMediaItem) {
-        LogUtils.info("ApShareReceiveAdapter", "onActionClicked size=%d title=%s state=%s", Integer.valueOf(this.f3166d.size()), transmittableMediaItem.m5772a().getTitle(), transmittableMediaItem.m5757h().toString());
-        switch (transmittableMediaItem.m5757h()) {
+    public void executeDeleteMediaItem(final TransmittableMediaItem transmittableMediaItem) {
+        LogUtils.info("ApShareReceiveAdapter", "onActionClicked size=%d title=%s state=%s", Integer.valueOf(this.transmittableMediaItemList2.size()), transmittableMediaItem.getMediaItem().getTitle(), transmittableMediaItem.getStateType().toString());
+        switch (transmittableMediaItem.getStateType()) {
             case TRANSMIT_IDLE:
-                this.f3166d.add(transmittableMediaItem);
-                transmittableMediaItem.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMITTING);
+                this.transmittableMediaItemList2.add(transmittableMediaItem);
+                transmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMITTING);
                 break;
             case TRANSMITTING:
             case WAITING:
-                transmittableMediaItem.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE);
-                if (this.f3167e == transmittableMediaItem) {
-                    m7645h(transmittableMediaItem);
-                    this.f3167e = null;
-                    this.f3165c = TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE;
+                transmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_IDLE);
+                if (this.transmittableMediaItem == transmittableMediaItem) {
+                    handleTransmittableMediaItem8(transmittableMediaItem);
+                    this.transmittableMediaItem = null;
+                    this.enumC1381a = TransmittableMediaItem.StateType.TRANSMIT_IDLE;
                 }
-                FileUtils.exists(transmittableMediaItem.m5772a().getLocalDataSource());
+                FileUtils.exists(transmittableMediaItem.getMediaItem().getLocalDataSource());
                 break;
             case TRANSMIT_FINISHED:
-                MessageDialog messageDialog = new MessageDialog(m7660a(), m7660a().getString(R.string.remove_confirm, FileUtils.getFilename(transmittableMediaItem.m5772a().getLocalDataSource())), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.adapter.a.c.1
+                MessageDialog messageDialog = new MessageDialog(getContextValue(), getContextValue().getString(R.string.remove_confirm, FileUtils.getFilename(transmittableMediaItem.getMediaItem().getLocalDataSource())), new BaseDialog.OnClickListener<MessageDialog>() { // from class: com.sds.android.ttpod.adapter.a.c.1
                     @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                     /* renamed from: a  reason: avoid collision after fix types in other method */
                     public void onClick(MessageDialog messageDialog2) {
-                        transmittableMediaItem.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE);
-                        FileUtils.exists(transmittableMediaItem.m5772a().getLocalDataSource());
-                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, transmittableMediaItem.m5772a(), true));
-                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, transmittableMediaItem.m5772a(), true));
-                        transmittableMediaItem.m5771a(0);
+                        transmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_IDLE);
+                        FileUtils.exists(transmittableMediaItem.getMediaItem().getLocalDataSource());
+                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, transmittableMediaItem.getMediaItem(), true));
+                        CommandCenter.getInstance().postInvokeResult(new Command(CommandID.DELETE_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, transmittableMediaItem.getMediaItem(), true));
+                        transmittableMediaItem.setStateValue(0);
                         ApShareReceiveAdapter.this.notifyDataSetChanged();
                     }
                 }, (BaseDialog.OnClickListener<MessageDialog>) null);
@@ -95,87 +95,87 @@ public class ApShareReceiveAdapter extends ApShareBaseAdapter implements ShareIt
                 messageDialog.show();
                 break;
             case TRANSMIT_FAILED:
-                this.f3166d.add(transmittableMediaItem);
-                transmittableMediaItem.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMITTING);
+                this.transmittableMediaItemList2.add(transmittableMediaItem);
+                transmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMITTING);
                 break;
         }
-        m7646e();
+        performAction2();
     }
 
     /* renamed from: h */
-    private void m7645h(TransmittableMediaItem transmittableMediaItem) {
-        this.f3164b.sendMessage(this.f3164b.obtainMessage(ApShareReceiveFragment.WHAT_DOWNLOAD_CANCELED));
-        this.f3165c = TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE;
+    private void handleTransmittableMediaItem8(TransmittableMediaItem transmittableMediaItem) {
+        this.handler.sendMessage(this.handler.obtainMessage(ApShareReceiveFragment.WHAT_DOWNLOAD_CANCELED));
+        this.enumC1381a = TransmittableMediaItem.StateType.TRANSMIT_IDLE;
     }
 
     /* renamed from: e */
-    private void m7646e() {
-        LogUtils.info("ApShareReceiveAdapter", "state = " + this.f3165c + ", size =" + this.f3166d.size());
-        if (this.f3164b != null && this.f3165c == TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE && this.f3166d.size() > 0) {
-            this.f3167e = this.f3166d.remove(0);
-            this.f3164b.sendMessage(m7649a(100, this.f3167e));
+    private void performAction2() {
+        LogUtils.info("ApShareReceiveAdapter", "state = " + this.enumC1381a + ", size =" + this.transmittableMediaItemList2.size());
+        if (this.handler != null && this.enumC1381a == TransmittableMediaItem.StateType.TRANSMIT_IDLE && this.transmittableMediaItemList2.size() > 0) {
+            this.transmittableMediaItem = this.transmittableMediaItemList2.remove(0);
+            this.handler.sendMessage(getMessage(100, this.transmittableMediaItem));
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: d */
-    public void mo7107d(TransmittableMediaItem transmittableMediaItem) {
-        if (transmittableMediaItem != null && transmittableMediaItem.m5772a() != null) {
-            transmittableMediaItem.m5767a(transmittableMediaItem.m5772a().getID());
-            transmittableMediaItem.m5770a(SystemClock.currentThreadTimeMillis());
-            m7658b(transmittableMediaItem);
+    public void handleTransmittableMediaItem(TransmittableMediaItem transmittableMediaItem) {
+        if (transmittableMediaItem != null && transmittableMediaItem.getMediaItem() != null) {
+            transmittableMediaItem.setText4(transmittableMediaItem.getMediaItem().getID());
+            transmittableMediaItem.setTimeMs(SystemClock.currentThreadTimeMillis());
+            refreshListData11(transmittableMediaItem);
         }
-        this.f3168f = SystemClock.elapsedRealtime();
+        this.timeMs = SystemClock.elapsedRealtime();
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: a */
-    public void mo7108a(TransmittableMediaItem transmittableMediaItem, long j) {
-        this.f3165c = TransmittableMediaItem.EnumC1381a.TRANSMITTING;
-        ApShareUtils.m7114a(this.f3159a, transmittableMediaItem, j);
-        if (SystemClock.elapsedRealtime() - this.f3168f > 400) {
+    public void refreshListData6(TransmittableMediaItem transmittableMediaItem, long j) {
+        this.enumC1381a = TransmittableMediaItem.StateType.TRANSMITTING;
+        ApShareUtils.handleTransmittableMediaItemList(this.transmittableMediaItemList, transmittableMediaItem, j);
+        if (SystemClock.elapsedRealtime() - this.timeMs > 400) {
             notifyDataSetChanged();
-            this.f3168f = SystemClock.elapsedRealtime();
+            this.timeMs = SystemClock.elapsedRealtime();
         }
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: e */
-    public void mo7106e(TransmittableMediaItem transmittableMediaItem) {
-        TransmittableMediaItem m7113a = ApShareUtils.m7113a(this.f3159a, transmittableMediaItem.m5772a().getID());
-        if (m7113a != null) {
-            m7113a.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_FINISHED);
-            m7113a.m5771a(100);
+    public void refreshListData5(TransmittableMediaItem transmittableMediaItem) {
+        TransmittableMediaItem getTransmittableMediaItem = ApShareUtils.getTransmittableMediaItem(this.transmittableMediaItemList, transmittableMediaItem.getMediaItem().getID());
+        if (getTransmittableMediaItem != null) {
+            getTransmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_FINISHED);
+            getTransmittableMediaItem.setStateValue(100);
             notifyDataSetChanged();
-            m7113a.m5769a((Velocity) null);
+            getTransmittableMediaItem.setVelocity((Velocity) null);
         }
-        this.f3165c = TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE;
-        m7646e();
+        this.enumC1381a = TransmittableMediaItem.StateType.TRANSMIT_IDLE;
+        performAction2();
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: f */
-    public void mo7105f(TransmittableMediaItem transmittableMediaItem) {
+    public void refreshListData4(TransmittableMediaItem transmittableMediaItem) {
     }
 
     @Override // com.sds.android.ttpod.component.apshare.DataTransferListener
     /* renamed from: g */
-    public void mo7104g(TransmittableMediaItem transmittableMediaItem) {
-        TransmittableMediaItem m7113a = ApShareUtils.m7113a(this.f3159a, transmittableMediaItem.m5772a().getID());
-        if (m7113a != null) {
-            m7113a.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_CANCELLED);
-            m7113a.m5771a(0);
+    public void refreshListData3(TransmittableMediaItem transmittableMediaItem) {
+        TransmittableMediaItem getTransmittableMediaItem = ApShareUtils.getTransmittableMediaItem(this.transmittableMediaItemList, transmittableMediaItem.getMediaItem().getID());
+        if (getTransmittableMediaItem != null) {
+            getTransmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_CANCELLED);
+            getTransmittableMediaItem.setStateValue(0);
             notifyDataSetChanged();
-            m7113a.m5769a((Velocity) null);
+            getTransmittableMediaItem.setVelocity((Velocity) null);
         }
-        this.f3165c = TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE;
-        m7646e();
+        this.enumC1381a = TransmittableMediaItem.StateType.TRANSMIT_IDLE;
+        performAction2();
     }
 
     /* renamed from: a */
-    private Message m7649a(int i, Object obj) {
-        if (this.f3164b != null) {
-            Message obtainMessage = this.f3164b.obtainMessage();
+    private Message getMessage(int i, Object obj) {
+        if (this.handler != null) {
+            Message obtainMessage = this.handler.obtainMessage();
             obtainMessage.what = i;
             obtainMessage.obj = obj;
             return obtainMessage;
@@ -184,30 +184,30 @@ public class ApShareReceiveAdapter extends ApShareBaseAdapter implements ShareIt
     }
 
     /* renamed from: c */
-    public void m7648c() {
-        for (TransmittableMediaItem transmittableMediaItem : this.f3166d) {
-            transmittableMediaItem.m5768a(TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE);
+    public void refreshListData2() {
+        for (TransmittableMediaItem transmittableMediaItem : this.transmittableMediaItemList2) {
+            transmittableMediaItem.setStateType(TransmittableMediaItem.StateType.TRANSMIT_IDLE);
         }
-        this.f3166d.clear();
-        if (this.f3167e != null) {
-            m7645h(this.f3167e);
-            this.f3167e = null;
+        this.transmittableMediaItemList2.clear();
+        if (this.transmittableMediaItem != null) {
+            handleTransmittableMediaItem8(this.transmittableMediaItem);
+            this.transmittableMediaItem = null;
         }
         notifyDataSetChanged();
     }
 
     /* renamed from: d */
-    public void m7647d() {
-        Iterator<TransmittableMediaItem> it = this.f3159a.iterator();
+    public void refreshListData() {
+        Iterator<TransmittableMediaItem> it = this.transmittableMediaItemList.iterator();
         while (it.hasNext()) {
             TransmittableMediaItem next = it.next();
-            TransmittableMediaItem.EnumC1381a m5757h = next.m5757h();
-            if (m5757h == TransmittableMediaItem.EnumC1381a.TRANSMIT_IDLE || m5757h == TransmittableMediaItem.EnumC1381a.TRANSMIT_FAILED) {
-                this.f3166d.add(next);
-                next.m5768a(TransmittableMediaItem.EnumC1381a.WAITING);
+            TransmittableMediaItem.StateType getStateType = next.getStateType();
+            if (getStateType == TransmittableMediaItem.StateType.TRANSMIT_IDLE || getStateType == TransmittableMediaItem.StateType.TRANSMIT_FAILED) {
+                this.transmittableMediaItemList2.add(next);
+                next.setStateType(TransmittableMediaItem.StateType.WAITING);
             }
         }
         notifyDataSetChanged();
-        m7646e();
+        performAction2();
     }
 }

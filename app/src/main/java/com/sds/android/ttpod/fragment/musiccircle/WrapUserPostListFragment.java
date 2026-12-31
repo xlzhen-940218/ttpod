@@ -25,9 +25,9 @@ public class WrapUserPostListFragment extends SlidingClosableFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1704a {
+    public interface ActionCallback43 {
         /* renamed from: a */
-        void mo5428a(TTPodUser tTPodUser);
+        void openTargetFragment2(TTPodUser tTPodUser);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -41,7 +41,7 @@ public class WrapUserPostListFragment extends SlidingClosableFragment {
         long j = arguments.getLong("user_id", -1L);
         if (tTPodUser == null) {
             if (j > 0) {
-                this.mNetworkLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+                this.mNetworkLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
             } else {
                 throw new IllegalArgumentException("user is null, and user_id is invalid");
             }
@@ -53,10 +53,10 @@ public class WrapUserPostListFragment extends SlidingClosableFragment {
 
     private void initNetworkLoadingView(View view) {
         this.mNetworkLoadingView = (NetworkLoadView) view.findViewById(R.id.loading_view);
-        this.mNetworkLoadingView.setOnStartLoadingListener(new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.1
+        this.mNetworkLoadingView.setOnStartLoadingListener(new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.1
             @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
             /* renamed from: a */
-            public void mo1678a() {
+            public void performAction64() {
                 WrapUserPostListFragment.this.requestUserInfo(WrapUserPostListFragment.this.getArguments().getLong("user_id", -1L));
             }
         });
@@ -86,16 +86,16 @@ public class WrapUserPostListFragment extends SlidingClosableFragment {
 
     public void updateUserInfo(TTPodUserResult tTPodUserResult) {
         if (tTPodUserResult != null && tTPodUserResult.isSuccess()) {
-            this.mNetworkLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mNetworkLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
             onGetUserInfo(tTPodUserResult.getData(), "", "");
             return;
         }
         if (EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.userinfo_not_found);
+            PopupsUtils.updateContent((int) R.string.userinfo_not_found);
         } else {
-            PopupsUtils.m6760a((int) R.string.network_unavailable);
+            PopupsUtils.updateContent((int) R.string.network_unavailable);
         }
-        this.mNetworkLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+        this.mNetworkLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
     }
 
     public static WrapUserPostListFragment createUserPostListFragmentByUser(TTPodUser tTPodUser, String str) {

@@ -92,19 +92,19 @@ public class MediaPickerActivity extends SlidingClosableActivity implements Them
 
     /* loaded from: classes.dex */
     public static class MediaPickerFragment extends MediaListFragment implements IEditAble.EditRequestListener {
-        private ActionBarController.C1070a mSelectAction;
+        private ActionBarController.ViewHolder mSelectAction;
 
         @Override // com.sds.android.ttpod.fragment.main.list.MediaListFragment, com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
         public void onCreate(Bundle bundle) {
             super.onCreate(bundle);
             setAutoSelectPlayingMedia(false);
             setEditRequestListener(this);
-            this.mSelectAction = getActionBarController().m7199a((Drawable) null);
-            this.mSelectAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.local.MediaPickerActivity.MediaPickerFragment.1
+            this.mSelectAction = getActionBarController().getViewHolder4((Drawable) null);
+            this.mSelectAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.local.MediaPickerActivity.MediaPickerFragment.1
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */
-                public void mo5433a(ActionBarController.C1070a c1070a) {
-                    if (MediaPickerFragment.this.mSelectAction.m7150f() == null) {
+                public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                    if (MediaPickerFragment.this.mSelectAction.getDataValue() == null) {
                         MediaPickerFragment.this.selectAll();
                         MediaPickerFragment.this.setSelectAllAction();
                         return;
@@ -150,13 +150,13 @@ public class MediaPickerActivity extends SlidingClosableActivity implements Them
 
         /* JADX INFO: Access modifiers changed from: private */
         public void setSelectAllAction() {
-            this.mSelectAction.m7166a((Object) this.mSelectAction);
+            this.mSelectAction.setDataValue((Object) this.mSelectAction);
             ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void setSelectNoneAction() {
-            this.mSelectAction.m7166a((Object) null);
+            this.mSelectAction.setDataValue((Object) null);
             ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
         }
 
@@ -184,7 +184,7 @@ public class MediaPickerActivity extends SlidingClosableActivity implements Them
 
         @Override // com.sds.android.ttpod.fragment.main.list.IEditAble.InterfaceC1677a
         public void onSelectedCountChanged() {
-            getActionBarController().m7193a((CharSequence) getResources().getString(R.string.select_media_with_count, Integer.valueOf(selectedCount())));
+            getActionBarController().updateContent20((CharSequence) getResources().getString(R.string.select_media_with_count, Integer.valueOf(selectedCount())));
         }
     }
 }

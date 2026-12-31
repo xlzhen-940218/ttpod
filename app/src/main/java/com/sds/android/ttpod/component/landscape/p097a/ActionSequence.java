@@ -7,91 +7,91 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 public class ActionSequence extends ActionInterval implements Cloneable {
 
     /* renamed from: e */
-    protected ActionFiniteTime[] f4368e;
+    protected ActionFiniteTime[] actionFiniteTimeArray;
 
     /* renamed from: f */
-    protected float f4369f;
+    protected float ratio23;
 
     /* renamed from: g */
-    protected int f4370g;
+    protected int stateValue8;
 
     public ActionSequence(ActionFiniteTime actionFiniteTime, ActionFiniteTime actionFiniteTime2) {
-        super(actionFiniteTime.f4352b + actionFiniteTime2.f4352b);
-        this.f4368e = new ActionFiniteTime[2];
-        this.f4368e[0] = actionFiniteTime;
-        this.f4368e[1] = actionFiniteTime2;
-        this.f4369f = 0.0f;
-        this.f4370g = 0;
+        super(actionFiniteTime.ratio12 + actionFiniteTime2.ratio12);
+        this.actionFiniteTimeArray = new ActionFiniteTime[2];
+        this.actionFiniteTimeArray[0] = actionFiniteTime;
+        this.actionFiniteTimeArray[1] = actionFiniteTime2;
+        this.ratio23 = 0.0f;
+        this.stateValue8 = 0;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInterval, com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6344a(Scene scene) {
-        super.mo6344a(scene);
-        this.f4369f = this.f4368e[0].f4352b / this.f4352b;
-        this.f4370g = -1;
+    public void handleScene2(Scene scene) {
+        super.handleScene2(scene);
+        this.ratio23 = this.actionFiniteTimeArray[0].ratio12 / this.ratio12;
+        this.stateValue8 = -1;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: b */
-    public void mo6342b(float f) {
-        if (this.f4368e[0].f4352b == 0.0f) {
-            if (this.f4370g == -1) {
-                this.f4368e[0].mo6344a(this.f4351a);
-                this.f4368e[0].mo6342b(1.0f);
-                this.f4368e[1].mo6344a(this.f4351a);
+    public void handleRatio15(float f) {
+        if (this.actionFiniteTimeArray[0].ratio12 == 0.0f) {
+            if (this.stateValue8 == -1) {
+                this.actionFiniteTimeArray[0].handleScene2(this.scene2);
+                this.actionFiniteTimeArray[0].handleRatio15(1.0f);
+                this.actionFiniteTimeArray[1].handleScene2(this.scene2);
             }
-            this.f4368e[1].mo6342b(f);
-            this.f4370g = 1;
-        } else if (this.f4368e[1].f4352b == 0.0f) {
-            if (this.f4370g == -1) {
-                this.f4368e[0].mo6344a(this.f4351a);
+            this.actionFiniteTimeArray[1].handleRatio15(f);
+            this.stateValue8 = 1;
+        } else if (this.actionFiniteTimeArray[1].ratio12 == 0.0f) {
+            if (this.stateValue8 == -1) {
+                this.actionFiniteTimeArray[0].handleScene2(this.scene2);
             }
-            this.f4368e[0].mo6342b(f);
-            this.f4370g = 0;
+            this.actionFiniteTimeArray[0].handleRatio15(f);
+            this.stateValue8 = 0;
             if (Math.abs(f - 1.0f) < 1.0E-6f) {
-                this.f4368e[1].mo6344a(this.f4351a);
-                this.f4368e[1].mo6342b(1.0f);
+                this.actionFiniteTimeArray[1].handleScene2(this.scene2);
+                this.actionFiniteTimeArray[1].handleRatio15(1.0f);
             }
         } else if (Math.abs(f - 1.0f) < 1.0E-6f) {
-            if (this.f4370g == -1) {
-                this.f4368e[0].mo6344a(this.f4351a);
-                this.f4368e[0].mo6342b(1.0f);
-                this.f4368e[1].mo6344a(this.f4351a);
-                this.f4368e[1].mo6342b(1.0f);
-            } else if (this.f4370g == 0) {
-                this.f4368e[0].mo6342b(1.0f);
-                this.f4368e[1].mo6344a(this.f4351a);
-                this.f4368e[1].mo6342b(1.0f);
-            } else if (this.f4370g == 1) {
-                this.f4368e[1].mo6342b(1.0f);
+            if (this.stateValue8 == -1) {
+                this.actionFiniteTimeArray[0].handleScene2(this.scene2);
+                this.actionFiniteTimeArray[0].handleRatio15(1.0f);
+                this.actionFiniteTimeArray[1].handleScene2(this.scene2);
+                this.actionFiniteTimeArray[1].handleRatio15(1.0f);
+            } else if (this.stateValue8 == 0) {
+                this.actionFiniteTimeArray[0].handleRatio15(1.0f);
+                this.actionFiniteTimeArray[1].handleScene2(this.scene2);
+                this.actionFiniteTimeArray[1].handleRatio15(1.0f);
+            } else if (this.stateValue8 == 1) {
+                this.actionFiniteTimeArray[1].handleRatio15(1.0f);
             }
-        } else if (f > this.f4369f) {
-            if (this.f4370g == -1) {
-                this.f4368e[0].mo6344a(this.f4351a);
-                this.f4368e[0].mo6342b(1.0f);
-                this.f4368e[1].mo6344a(this.f4351a);
-            } else if (this.f4370g == 0) {
-                this.f4368e[0].mo6342b(1.0f);
-                this.f4368e[1].mo6344a(this.f4351a);
+        } else if (f > this.ratio23) {
+            if (this.stateValue8 == -1) {
+                this.actionFiniteTimeArray[0].handleScene2(this.scene2);
+                this.actionFiniteTimeArray[0].handleRatio15(1.0f);
+                this.actionFiniteTimeArray[1].handleScene2(this.scene2);
+            } else if (this.stateValue8 == 0) {
+                this.actionFiniteTimeArray[0].handleRatio15(1.0f);
+                this.actionFiniteTimeArray[1].handleScene2(this.scene2);
             }
-            this.f4368e[1].mo6342b((f - this.f4369f) / (1.0f - this.f4369f));
-            this.f4370g = 1;
-        } else if (Math.abs(f - this.f4369f) < 1.0E-6f) {
-            if (this.f4370g == -1) {
-                this.f4368e[0].mo6344a(this.f4351a);
+            this.actionFiniteTimeArray[1].handleRatio15((f - this.ratio23) / (1.0f - this.ratio23));
+            this.stateValue8 = 1;
+        } else if (Math.abs(f - this.ratio23) < 1.0E-6f) {
+            if (this.stateValue8 == -1) {
+                this.actionFiniteTimeArray[0].handleScene2(this.scene2);
             }
-            this.f4368e[0].mo6342b(1.0f);
-            this.f4368e[1].mo6344a(this.f4351a);
-            this.f4368e[1].mo6342b(0.0f);
-            this.f4370g = 1;
+            this.actionFiniteTimeArray[0].handleRatio15(1.0f);
+            this.actionFiniteTimeArray[1].handleScene2(this.scene2);
+            this.actionFiniteTimeArray[1].handleRatio15(0.0f);
+            this.stateValue8 = 1;
         } else {
-            if (this.f4370g == -1) {
-                this.f4368e[0].mo6344a(this.f4351a);
+            if (this.stateValue8 == -1) {
+                this.actionFiniteTimeArray[0].handleScene2(this.scene2);
             }
-            this.f4368e[0].mo6342b(f / this.f4369f);
-            this.f4370g = 0;
+            this.actionFiniteTimeArray[0].handleRatio15(f / this.ratio23);
+            this.stateValue8 = 0;
         }
     }
 
@@ -99,14 +99,14 @@ public class ActionSequence extends ActionInterval implements Cloneable {
     /* renamed from: c */
     public ActionSequence clone() {
         ActionSequence actionSequence = (ActionSequence) super.clone();
-        actionSequence.f4368e = new ActionFiniteTime[2];
-        actionSequence.f4368e[0] = this.f4368e[0].clone();
-        actionSequence.f4368e[1] = this.f4368e[1].clone();
+        actionSequence.actionFiniteTimeArray = new ActionFiniteTime[2];
+        actionSequence.actionFiniteTimeArray[0] = this.actionFiniteTimeArray[0].clone();
+        actionSequence.actionFiniteTimeArray[1] = this.actionFiniteTimeArray[1].clone();
         return actionSequence;
     }
 
     /* renamed from: a */
-    public static ActionSequence m6353a(ActionFiniteTime... actionFiniteTimeArr) {
+    public static ActionSequence getActionSequence(ActionFiniteTime... actionFiniteTimeArr) {
         ActionFiniteTime actionSequence;
         int length = actionFiniteTimeArr.length;
         ActionFiniteTime actionFiniteTime = actionFiniteTimeArr[0];

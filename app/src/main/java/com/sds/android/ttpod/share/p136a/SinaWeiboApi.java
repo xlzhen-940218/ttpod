@@ -23,7 +23,7 @@ import org.json.JSONObject;
 public class SinaWeiboApi extends BaseApi {
 
     /* renamed from: a */
-    private String f7348a;
+    private String text5;
 
     public SinaWeiboApi(String str) {
         super(str);
@@ -31,60 +31,60 @@ public class SinaWeiboApi extends BaseApi {
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: b */
-    public ShareResult mo2076b(ShareInfo shareInfo, ApiCallback apiCallback) {
-        String m1928a;
-        List<NameValuePair> m2086a = m2086a(shareInfo);
-        if (StringUtils.isEmpty(shareInfo.m1964c())) {
-            m1928a = ShareHttpUtil.m1929a("https://upload.api.weibo.com/2/statuses/update.json", m2086a);
+    public ShareResult getShareResult(ShareInfo shareInfo, ApiCallback apiCallback) {
+        String buildText2;
+        List<NameValuePair> getNameValuePairList2 = getNameValuePairList2(shareInfo);
+        if (StringUtils.isEmpty(shareInfo.getText2())) {
+            buildText2 = ShareHttpUtil.buildText3("https://upload.api.weibo.com/2/statuses/update.json", getNameValuePairList2);
         } else {
-            m1928a = ShareHttpUtil.m1928a("https://upload.api.weibo.com/2/statuses/upload.json", m2086a, (NameValuePair[]) m2085b(shareInfo).toArray(new NameValuePair[0]));
+            buildText2 = ShareHttpUtil.buildText2("https://upload.api.weibo.com/2/statuses/upload.json", getNameValuePairList2, (NameValuePair[]) getNameValuePairList(shareInfo).toArray(new NameValuePair[0]));
         }
         ShareResult shareResult = new ShareResult();
-        if (StringUtils.isEmpty(m1928a)) {
-            shareResult.m2090a("result is empty");
+        if (StringUtils.isEmpty(buildText2)) {
+            shareResult.setTextValue("result is empty");
         } else {
             try {
-                this.f7348a = new JSONObject(m1928a).optString("error_code");
-                if (!TextUtils.isEmpty(this.f7348a)) {
-                    shareResult.m2090a(m1928a);
+                this.text5 = new JSONObject(buildText2).optString("error_code");
+                if (!TextUtils.isEmpty(this.text5)) {
+                    shareResult.setTextValue(buildText2);
                 } else {
-                    shareResult.m2091a(1);
-                    shareResult.m2090a(m1928a);
+                    shareResult.setStateValue(1);
+                    shareResult.setTextValue(buildText2);
                 }
             } catch (JSONException e) {
-                shareResult.m2090a(e.getMessage());
+                shareResult.setTextValue(e.getMessage());
             }
         }
         return shareResult;
     }
 
     /* renamed from: a */
-    private List<NameValuePair> m2086a(ShareInfo shareInfo) {
+    private List<NameValuePair> getNameValuePairList2(ShareInfo shareInfo) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new BasicNameValuePair("status", shareInfo.m1958e()));
-        arrayList.add(new BasicNameValuePair("access_token", m2110b()));
+        arrayList.add(new BasicNameValuePair("status", shareInfo.getText3()));
+        arrayList.add(new BasicNameValuePair("access_token", getText2()));
         return arrayList;
     }
 
     /* renamed from: b */
-    private List<NameValuePair> m2085b(ShareInfo shareInfo) {
+    private List<NameValuePair> getNameValuePairList(ShareInfo shareInfo) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new BasicNameValuePair(User.KEY_AVATAR, shareInfo.m1964c()));
+        arrayList.add(new BasicNameValuePair(User.KEY_AVATAR, shareInfo.getText2()));
         return arrayList;
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: d */
-    public String mo2084d() {
+    public String buildText3() {
         return "SINA_TTPOD_TOKEN";
     }
 
     @Override // com.sds.android.ttpod.share.p136a.BaseApi
     /* renamed from: e */
-    public boolean mo2083e() {
-        if (!StringUtils.isEmpty(this.f7348a)) {
+    public boolean checkCondition6() {
+        if (!StringUtils.isEmpty(this.text5)) {
             try {
-                int parseInt = Integer.parseInt(this.f7348a);
+                int parseInt = Integer.parseInt(this.text5);
                 if (parseInt >= 21314 && parseInt <= 21327) {
                     return true;
                 }
@@ -96,16 +96,16 @@ public class SinaWeiboApi extends BaseApi {
     }
 
     /* renamed from: f */
-    public void m2082f() {
+    public void performAction() {
         TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask(null) { // from class: com.sds.android.ttpod.share.a.i.1
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
             /* renamed from: a */
             protected Object inBackground(Object obj) {
-                SinaWeiboFriendShipShowData sinaWeiboFriendShipShowData = (SinaWeiboFriendShipShowData) JSONUtils.fromJson(SinaWeiboApi.this.m2087a(0L, null, 1766187712L, "天天动听"),  SinaWeiboFriendShipShowData.class);
-                if (sinaWeiboFriendShipShowData == null || sinaWeiboFriendShipShowData.m1923a().m1922a()) {
+                SinaWeiboFriendShipShowData sinaWeiboFriendShipShowData = (SinaWeiboFriendShipShowData) JSONUtils.fromJson(SinaWeiboApi.this.buildText(0L, null, 1766187712L, "天天动听"),  SinaWeiboFriendShipShowData.class);
+                if (sinaWeiboFriendShipShowData == null || sinaWeiboFriendShipShowData.getItemHolder().isEnabledState()) {
                     return null;
                 }
-                return SinaWeiboApi.this.m2088a(1766187712L, "天天动听");
+                return SinaWeiboApi.this.buildText2(1766187712L, "天天动听");
             }
 
             @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
@@ -116,24 +116,24 @@ public class SinaWeiboApi extends BaseApi {
     }
 
     /* renamed from: a */
-    public String m2088a(long j, String str) {
+    public String buildText2(long j, String str) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new BasicNameValuePair("source", m2115a()));
-        arrayList.add(new BasicNameValuePair("access_token", m2110b()));
+        arrayList.add(new BasicNameValuePair("source", getTextValue()));
+        arrayList.add(new BasicNameValuePair("access_token", getText2()));
         if (j != 0) {
             arrayList.add(new BasicNameValuePair("uid", String.valueOf(j)));
         }
         if (!TextUtils.isEmpty(str)) {
             arrayList.add(new BasicNameValuePair("screen_name", str));
         }
-        return ShareHttpUtil.m1929a("https://api.weibo.com/2/friendships/create.json", arrayList);
+        return ShareHttpUtil.buildText3("https://api.weibo.com/2/friendships/create.json", arrayList);
     }
 
     /* renamed from: a */
-    public String m2087a(long j, String str, long j2, String str2) {
+    public String buildText(long j, String str, long j2, String str2) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new BasicNameValuePair("source", m2115a()));
-        arrayList.add(new BasicNameValuePair("access_token", m2110b()));
+        arrayList.add(new BasicNameValuePair("source", getTextValue()));
+        arrayList.add(new BasicNameValuePair("access_token", getText2()));
         if (j != 0) {
             arrayList.add(new BasicNameValuePair("source_id", String.valueOf(j)));
         }
@@ -146,6 +146,6 @@ public class SinaWeiboApi extends BaseApi {
         if (!TextUtils.isEmpty(str2)) {
             arrayList.add(new BasicNameValuePair("target_screen_name", str2));
         }
-        return ShareHttpUtil.m1927b("https://api.weibo.com/2/friendships/show.json", arrayList);
+        return ShareHttpUtil.buildText("https://api.weibo.com/2/friendships/show.json", arrayList);
     }
 }

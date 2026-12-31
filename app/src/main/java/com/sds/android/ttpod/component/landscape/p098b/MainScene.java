@@ -25,317 +25,317 @@ import com.sds.android.ttpod.framework.p106a.BitmapUtils;
 
 /* renamed from: com.sds.android.ttpod.component.landscape.b.d */
 /* loaded from: classes.dex */
-public class MainScene extends Scene implements ActionInstant.InterfaceC1253a, NextEffect, LandscapeGestureHelper.InterfaceC1262c, LandscapeGestureHelper.InterfaceC1263d, LandscapeGestureHelper.InterfaceC1264e, LandscapeMediaHelper.InterfaceC1265a, LandscapeMediaHelper.InterfaceC1266b, LandscapeMediaHelper.InterfaceC1267c, LandscapeMediaHelper.InterfaceC1268d, LandscapeMediaHelper.InterfaceC1269e, LyricProvider.InterfaceC1273a, SizeChange {
+public class MainScene extends Scene implements ActionInstant.ActionCallback, NextEffect, LandscapeGestureHelper.ActionCallback7, LandscapeGestureHelper.ActionCallback8, LandscapeGestureHelper.ActionCallback9, LandscapeMediaHelper.ActionCallback2, LandscapeMediaHelper.ActionCallback3, LandscapeMediaHelper.ActionCallback4, LandscapeMediaHelper.ActionCallback5, LandscapeMediaHelper.ActionCallback6, LyricProvider.ActionCallback10, SizeChange {
 
     /* renamed from: A */
-    private ActionSequence f4452A;
+    private ActionSequence actionSequence;
 
     /* renamed from: B */
-    private ActionInstant f4453B;
+    private ActionInstant actionInstant;
 
     /* renamed from: C */
-    private Bitmap f4454C;
+    private Bitmap bitmap2;
 
     /* renamed from: D */
-    private Bitmap f4455D;
+    private Bitmap bitmap3;
 
     /* renamed from: E */
-    private Bitmap f4456E;
+    private Bitmap bitmap4;
 
     /* renamed from: F */
-    private boolean f4457F;
+    private boolean isEnabled16;
 
     /* renamed from: G */
-    private String f4458G;
+    private String text2;
 
     /* renamed from: b */
-    private Context f4461b;
+    private Context context;
 
     /* renamed from: c */
-    private int f4462c;
+    private int stateValue12;
 
     /* renamed from: d */
-    private int f4463d;
+    private int stateValue13;
 
     /* renamed from: g */
-    private Background f4464g;
+    private Background background;
 
     /* renamed from: h */
-    private BaseParticleSystem f4465h;
+    private BaseParticleSystem baseParticleSystem;
 
     /* renamed from: i */
-    private Torus f4466i;
+    private Torus torus;
 
     /* renamed from: j */
-    private Scene f4467j;
+    private Scene scene3;
 
     /* renamed from: k */
-    private PhotoFrame f4468k;
+    private PhotoFrame photoFrame;
 
     /* renamed from: n */
-    private Scene f4469n;
+    private Scene scene4;
 
     /* renamed from: o */
-    private Scene f4470o;
+    private Scene scene5;
 
     /* renamed from: p */
-    private Scene f4471p;
+    private Scene scene6;
 
     /* renamed from: q */
-    private LyricSentence f4472q;
+    private LyricSentence lyricSentence;
 
     /* renamed from: r */
-    private ShowMusicInfoSimple f4473r;
+    private ShowMusicInfoSimple showMusicInfoSimple;
 
     /* renamed from: s */
-    private ActionSequence f4474s;
+    private ActionSequence actionSequence2;
 
     /* renamed from: t */
-    private ActionInstant f4475t;
+    private ActionInstant actionInstant2;
 
     /* renamed from: u */
-    private ActionSequence f4476u;
+    private ActionSequence actionSequence3;
 
     /* renamed from: v */
-    private ActionSequence f4477v;
+    private ActionSequence actionSequence4;
 
     /* renamed from: w */
-    private ActionInstant f4478w;
+    private ActionInstant actionInstant3;
 
     /* renamed from: x */
-    private ActionZRotateTo f4479x;
+    private ActionZRotateTo actionZRotateTo;
 
     /* renamed from: y */
-    private ActionSequence f4480y;
+    private ActionSequence actionSequence5;
 
     /* renamed from: z */
-    private ActionInstant f4481z;
+    private ActionInstant actionInstant4;
 
     /* renamed from: a */
-    private int f4460a = 3;
+    private int stateValue14 = 3;
 
     /* renamed from: H */
-    private long f4459H = 0;
+    private long timeMs3 = 0;
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.Scene, com.sds.android.ttpod.component.landscape.p098b.Node
     /* renamed from: a */
-    public void mo6188a() {
-        super.mo6188a();
-        this.f4464g.mo6188a();
-        this.f4465h.mo6188a();
-        this.f4466i.mo6188a();
-        this.f4467j.mo6188a();
-        this.f4468k.mo6188a();
-        this.f4469n.mo6188a();
-        this.f4470o.mo6188a();
-        this.f4471p.mo6188a();
-        this.f4472q.mo6188a();
-        this.f4473r.mo6188a();
-        this.f4454C.recycle();
+    public void performAction27() {
+        super.performAction27();
+        this.background.performAction27();
+        this.baseParticleSystem.performAction27();
+        this.torus.performAction27();
+        this.scene3.performAction27();
+        this.photoFrame.performAction27();
+        this.scene4.performAction27();
+        this.scene5.performAction27();
+        this.scene6.performAction27();
+        this.lyricSentence.performAction27();
+        this.showMusicInfoSimple.performAction27();
+        this.bitmap2.recycle();
     }
 
     public MainScene(Context context) {
-        this.f4461b = context;
-        m6280f();
-        m6279g();
-        this.f4457F = true;
+        this.context = context;
+        performAction17();
+        performAction16();
+        this.isEnabled16 = true;
     }
 
     /* renamed from: f */
-    private void m6280f() {
+    private void performAction17() {
         BitmapUtils c1780b = new BitmapUtils();
         c1780b.getNewOptions().inScaled = false;
         int m7225c = DisplayUtils.getWidth();
         int m7224d = DisplayUtils.getHeight();
-        this.f4464g = new Background();
-        Bitmap decodeResource = c1780b.decodeResource(this.f4461b.getResources(), R.raw.background, m7225c, m7224d);
+        this.background = new Background();
+        Bitmap decodeResource = c1780b.decodeResource(this.context.getResources(), R.raw.background, m7225c, m7224d);
         if (decodeResource != null) {
             LogUtils.debug("MainScene", "initChildren background bmpWidth=" + decodeResource.getWidth() + " bmpHeight=" + decodeResource.getHeight());
         }
-        this.f4464g.m6324a(decodeResource);
-        m6276a(this.f4464g, 0);
-        if (this.f4460a == 1) {
-            this.f4465h = new BaseParticleSystem(null);
+        this.background.handleBitmap5(decodeResource);
+        handleNode(this.background, 0);
+        if (this.stateValue14 == 1) {
+            this.baseParticleSystem = new BaseParticleSystem(null);
             m7224d = m7225c <= 320 ? 32 : 64;
-            this.f4465h.m6322a(c1780b.decodeResource(this.f4461b.getResources(), R.raw.torus, m7224d, m7224d), true);
-        } else if (this.f4460a == 2) {
-            this.f4465h = new ParticleSystemWithConfig(this.f4461b);
+            this.baseParticleSystem.handleBitmap4(c1780b.decodeResource(this.context.getResources(), R.raw.torus, m7224d, m7224d), true);
+        } else if (this.stateValue14 == 2) {
+            this.baseParticleSystem = new ParticleSystemWithConfig(this.context);
         } else {
-            this.f4465h = new TTPodParticleSystem(this.f4461b);
+            this.baseParticleSystem = new TTPodParticleSystem(this.context);
         }
-        this.f4466i = new Torus();
-        this.f4466i.m6186a(c1780b.decodeResource(this.f4461b.getResources(), R.raw.torus, m7224d, m7224d));
-        this.f4467j = new Scene();
-        if (this.f4465h != null) {
-            this.f4467j.m6276a(this.f4465h, 0);
+        this.torus = new Torus();
+        this.torus.handleBitmap2(c1780b.decodeResource(this.context.getResources(), R.raw.torus, m7224d, m7224d));
+        this.scene3 = new Scene();
+        if (this.baseParticleSystem != null) {
+            this.scene3.handleNode(this.baseParticleSystem, 0);
         }
-        if (this.f4466i != null) {
-            this.f4467j.m6276a(this.f4466i, 10);
+        if (this.torus != null) {
+            this.scene3.handleNode(this.torus, 10);
         }
-        this.f4467j.m6257m().m6248b(-90.0f);
-        this.f4468k = new PhotoFrame();
+        this.scene3.getItemHolder3().handleRatio9(-90.0f);
+        this.photoFrame = new PhotoFrame();
         int i = m7225c <= 320 ? 128 : 256;
-        this.f4454C = c1780b.decodeResource(this.f4461b.getResources(), R.raw.landscape_default, i, i);
-        this.f4469n = new Scene();
-        this.f4469n.m6276a(this.f4467j, 0);
-        if (this.f4468k != null) {
-            this.f4469n.m6276a(this.f4468k, 10);
+        this.bitmap2 = c1780b.decodeResource(this.context.getResources(), R.raw.landscape_default, i, i);
+        this.scene4 = new Scene();
+        this.scene4.handleNode(this.scene3, 0);
+        if (this.photoFrame != null) {
+            this.scene4.handleNode(this.photoFrame, 10);
         }
-        this.f4470o = new Scene();
-        this.f4470o.m6276a(this.f4469n, 0);
-        this.f4470o.m6257m().m6248b(10.0f);
-        this.f4471p = new Scene();
-        this.f4471p.m6276a(this.f4470o, 0);
-        m6276a(this.f4471p, 10);
-        this.f4472q = new LyricSentence();
-        m6276a(this.f4472q, 20);
-        this.f4473r = new ShowMusicInfoSimple();
-        m6276a(this.f4473r, 30);
+        this.scene5 = new Scene();
+        this.scene5.handleNode(this.scene4, 0);
+        this.scene5.getItemHolder3().handleRatio9(10.0f);
+        this.scene6 = new Scene();
+        this.scene6.handleNode(this.scene5, 0);
+        handleNode(this.scene6, 10);
+        this.lyricSentence = new LyricSentence();
+        handleNode(this.lyricSentence, 20);
+        this.showMusicInfoSimple = new ShowMusicInfoSimple();
+        handleNode(this.showMusicInfoSimple, 30);
     }
 
     /* renamed from: g */
-    private void m6279g() {
-        if (this.f4473r != null) {
-            this.f4475t = new ActionInstant();
-            this.f4475t.m6360a((ActionInstant.InterfaceC1253a) this);
-            this.f4474s = ActionSequence.m6353a(new ActionSpawn(new ActionFadeIn(0.001f), new ActionScaleTo(0.001f, 1.0f)), new ActionSpawn(new ActionFadeOut(2.0f), new ActionScaleTo(2.0f, 1.6f)), this.f4475t);
+    private void performAction16() {
+        if (this.showMusicInfoSimple != null) {
+            this.actionInstant2 = new ActionInstant();
+            this.actionInstant2.setActionCallback6((ActionInstant.ActionCallback) this);
+            this.actionSequence2 = ActionSequence.getActionSequence(new ActionSpawn(new ActionFadeIn(0.001f), new ActionScaleTo(0.001f, 1.0f)), new ActionSpawn(new ActionFadeOut(2.0f), new ActionScaleTo(2.0f, 1.6f)), this.actionInstant2);
         }
-        this.f4478w = new ActionInstant();
-        this.f4478w.m6360a((ActionInstant.InterfaceC1253a) this);
-        this.f4479x = new ActionZRotateTo(0.001f, 0.0f);
-        if (this.f4468k != null) {
-            this.f4481z = new ActionInstant();
-            this.f4481z.m6360a((ActionInstant.InterfaceC1253a) this);
-            this.f4480y = ActionSequence.m6353a(new ActionYRotateTo(0.001f, 0.0f), new ActionYRotateTo(0.5f, -90.0f), new ActionYRotateTo(0.001f, 90.0f), this.f4481z, new ActionYRotateTo(0.5f, 0.0f));
+        this.actionInstant3 = new ActionInstant();
+        this.actionInstant3.setActionCallback6((ActionInstant.ActionCallback) this);
+        this.actionZRotateTo = new ActionZRotateTo(0.001f, 0.0f);
+        if (this.photoFrame != null) {
+            this.actionInstant4 = new ActionInstant();
+            this.actionInstant4.setActionCallback6((ActionInstant.ActionCallback) this);
+            this.actionSequence5 = ActionSequence.getActionSequence(new ActionYRotateTo(0.001f, 0.0f), new ActionYRotateTo(0.5f, -90.0f), new ActionYRotateTo(0.001f, 90.0f), this.actionInstant4, new ActionYRotateTo(0.5f, 0.0f));
         }
-        if (this.f4472q != null) {
-            this.f4453B = new ActionInstant();
-            this.f4453B.m6360a((ActionInstant.InterfaceC1253a) this);
-            this.f4452A = ActionSequence.m6353a(new ActionSpawn(new ActionFadeOut(0.25f), new ActionScaleTo(0.25f, 0.7f)), this.f4453B, new ActionSpawn(new ActionFadeIn(0.25f), new ActionScaleTo(0.25f, 1.0f)));
+        if (this.lyricSentence != null) {
+            this.actionInstant = new ActionInstant();
+            this.actionInstant.setActionCallback6((ActionInstant.ActionCallback) this);
+            this.actionSequence = ActionSequence.getActionSequence(new ActionSpawn(new ActionFadeOut(0.25f), new ActionScaleTo(0.25f, 0.7f)), this.actionInstant, new ActionSpawn(new ActionFadeIn(0.25f), new ActionScaleTo(0.25f, 1.0f)));
         }
     }
 
     /* renamed from: h */
-    private void m6278h() {
-        PointF m6255a = this.f4469n.m6257m().m6255a();
-        PointF pointF = new PointF(m6255a.x - 1000.0f, m6255a.y + 200.0f);
-        PointF pointF2 = new PointF(m6255a.x + 1000.0f, m6255a.y + 200.0f);
-        this.f4476u = ActionSequence.m6353a(new ActionSpawn(new ActionMoveTo(0.001f, m6255a), new ActionScaleTo(0.001f, 1.0f)), new ActionSpawn(new ActionMoveTo(0.5f, pointF), new ActionScaleTo(0.5f, 0.5f)), this.f4478w, new ActionMoveTo(0.001f, pointF2), this.f4479x, new ActionSpawn(new ActionMoveTo(0.5f, m6255a), new ActionScaleTo(0.5f, 1.0f)));
-        this.f4477v = ActionSequence.m6353a(new ActionSpawn(new ActionMoveTo(0.001f, m6255a), new ActionScaleTo(0.001f, 1.0f)), new ActionSpawn(new ActionMoveTo(0.5f, pointF2), new ActionScaleTo(0.5f, 0.5f)), this.f4478w, new ActionMoveTo(0.001f, pointF), this.f4479x, new ActionSpawn(new ActionMoveTo(0.5f, m6255a), new ActionScaleTo(0.5f, 1.0f)));
+    private void performAction15() {
+        PointF getPointF = this.scene4.getItemHolder3().getPointF();
+        PointF pointF = new PointF(getPointF.x - 1000.0f, getPointF.y + 200.0f);
+        PointF pointF2 = new PointF(getPointF.x + 1000.0f, getPointF.y + 200.0f);
+        this.actionSequence3 = ActionSequence.getActionSequence(new ActionSpawn(new ActionMoveTo(0.001f, getPointF), new ActionScaleTo(0.001f, 1.0f)), new ActionSpawn(new ActionMoveTo(0.5f, pointF), new ActionScaleTo(0.5f, 0.5f)), this.actionInstant3, new ActionMoveTo(0.001f, pointF2), this.actionZRotateTo, new ActionSpawn(new ActionMoveTo(0.5f, getPointF), new ActionScaleTo(0.5f, 1.0f)));
+        this.actionSequence4 = ActionSequence.getActionSequence(new ActionSpawn(new ActionMoveTo(0.001f, getPointF), new ActionScaleTo(0.001f, 1.0f)), new ActionSpawn(new ActionMoveTo(0.5f, pointF2), new ActionScaleTo(0.5f, 0.5f)), this.actionInstant3, new ActionMoveTo(0.001f, pointF), this.actionZRotateTo, new ActionSpawn(new ActionMoveTo(0.5f, getPointF), new ActionScaleTo(0.5f, 1.0f)));
     }
 
     @Override // com.sds.android.ttpod.component.landscape.SizeChange
     /* renamed from: a */
-    public void mo6100a(int i, int i2) {
-        if (i != this.f4462c) {
-            if (this.f4465h != null && this.f4460a == 3) {
-                ((TTPodParticleSystem) this.f4465h).m6222a(i);
+    public void updateContent10(int i, int i2) {
+        if (i != this.stateValue12) {
+            if (this.baseParticleSystem != null && this.stateValue14 == 3) {
+                ((TTPodParticleSystem) this.baseParticleSystem).updateContent5(i);
             }
-            if (this.f4466i != null) {
-                this.f4466i.m6187a(i);
+            if (this.torus != null) {
+                this.torus.updateContent4(i);
             }
         }
-        if (i2 != this.f4463d && this.f4468k != null) {
-            this.f4468k.m6266b(i2 * 0.4f);
-            this.f4455D = this.f4454C;
-            this.f4468k.m6267a(this.f4455D);
-            this.f4456E = this.f4455D;
+        if (i2 != this.stateValue13 && this.photoFrame != null) {
+            this.photoFrame.handleRatio12(i2 * 0.4f);
+            this.bitmap3 = this.bitmap2;
+            this.photoFrame.handleBitmap3(this.bitmap3);
+            this.bitmap4 = this.bitmap3;
         }
-        if (i != this.f4462c || i2 != this.f4463d) {
-            if (this.f4464g != null) {
-                this.f4464g.m6325a(i, i2);
+        if (i != this.stateValue12 || i2 != this.stateValue13) {
+            if (this.background != null) {
+                this.background.updateContent9(i, i2);
             }
-            this.f4471p.m6257m().m6253a(i * 0.5f, i2 * 0.36f);
-            if (this.f4472q != null) {
-                this.f4472q.m6257m().m6253a(i * 0.5f, i2 * LandscapeData.m6328h());
+            this.scene6.getItemHolder3().handleRatio10(i * 0.5f, i2 * 0.36f);
+            if (this.lyricSentence != null) {
+                this.lyricSentence.getItemHolder3().handleRatio10(i * 0.5f, i2 * LandscapeData.getRatio2());
             }
-            if (this.f4473r != null) {
-                this.f4473r.m6257m().m6253a(i * 0.5f, i2 * LandscapeData.m6327i());
+            if (this.showMusicInfoSimple != null) {
+                this.showMusicInfoSimple.getItemHolder3().handleRatio10(i * 0.5f, i2 * LandscapeData.getRatio3());
             }
-            m6278h();
+            performAction15();
         }
-        this.f4462c = i;
-        this.f4463d = i2;
+        this.stateValue12 = i;
+        this.stateValue13 = i2;
     }
 
     /* renamed from: i */
-    private void m6277i() {
-        if (this.f4456E != this.f4455D && this.f4468k != null && !this.f4455D.isRecycled()) {
-            this.f4468k.m6267a(this.f4455D);
-            this.f4456E = this.f4455D;
+    private void performAction14() {
+        if (this.bitmap4 != this.bitmap3 && this.photoFrame != null && !this.bitmap3.isRecycled()) {
+            this.photoFrame.handleBitmap3(this.bitmap3);
+            this.bitmap4 = this.bitmap3;
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionInstant.InterfaceC1253a
     /* renamed from: a */
-    public void mo6281a(Action action) {
-        if (action == this.f4478w) {
-            m6277i();
-            this.f4457F = true;
-        } else if (action == this.f4481z) {
-            m6277i();
-        } else if (action == this.f4453B) {
-            this.f4472q.m6282a(this.f4458G == null ? "" : this.f4458G);
-        } else if (action == this.f4475t) {
-            this.f4473r.f4498m.m6250a(false);
+    public void handleAction2(Action action) {
+        if (action == this.actionInstant3) {
+            performAction14();
+            this.isEnabled16 = true;
+        } else if (action == this.actionInstant4) {
+            performAction14();
+        } else if (action == this.actionInstant) {
+            this.lyricSentence.updateContent8(this.text2 == null ? "" : this.text2);
+        } else if (action == this.actionInstant2) {
+            this.showMusicInfoSimple.itemHolder.setIsEnabled18(false);
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeMediaHelper.InterfaceC1265a
     /* renamed from: d */
-    public void mo6148d() {
-        this.f4455D = this.f4454C;
+    public void performAction24() {
+        this.bitmap3 = this.bitmap2;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeMediaHelper.InterfaceC1266b
     /* renamed from: a */
-    public void mo6144a(String str, String str2) {
-        if (this.f4473r != null) {
-            this.f4473r.m6223a(str, str2);
-            this.f4473r.f4498m.m6250a(true);
-            this.f4473r.m6264b(this.f4474s);
+    public void updateContent13(String str, String str2) {
+        if (this.showMusicInfoSimple != null) {
+            this.showMusicInfoSimple.updateContent6(str, str2);
+            this.showMusicInfoSimple.itemHolder.setIsEnabled18(true);
+            this.showMusicInfoSimple.handleAction(this.actionSequence2);
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeMediaHelper.InterfaceC1267c
     /* renamed from: a */
-    public void mo6139a(int i) {
+    public void updateContent12(int i) {
         if (i != 12) {
-            this.f4457F = false;
+            this.isEnabled16 = false;
         }
         if (i == 10) {
-            this.f4479x.m6355c((float) (((Math.random() * 2.0d) - 1.0d) * 10.0d));
-            this.f4469n.m6264b(this.f4477v);
+            this.actionZRotateTo.setRatio15((float) (((Math.random() * 2.0d) - 1.0d) * 10.0d));
+            this.scene4.handleAction(this.actionSequence4);
         } else if (i == 11) {
-            this.f4479x.m6355c((float) (((Math.random() * 2.0d) - 1.0d) * 10.0d));
-            this.f4469n.m6264b(this.f4476u);
+            this.actionZRotateTo.setRatio15((float) (((Math.random() * 2.0d) - 1.0d) * 10.0d));
+            this.scene4.handleAction(this.actionSequence3);
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeMediaHelper.InterfaceC1268d
     /* renamed from: a */
-    public void mo6136a(Bitmap bitmap) {
+    public void handleBitmap6(Bitmap bitmap) {
         if (bitmap == null) {
-            bitmap = this.f4454C;
+            bitmap = this.bitmap2;
         }
-        this.f4455D = bitmap;
-        if (this.f4468k != null && this.f4455D != this.f4456E && this.f4457F) {
-            this.f4468k.m6264b(this.f4480y);
+        this.bitmap3 = bitmap;
+        if (this.photoFrame != null && this.bitmap3 != this.bitmap4 && this.isEnabled16) {
+            this.photoFrame.handleAction(this.actionSequence5);
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LyricProvider.InterfaceC1273a
     /* renamed from: a */
-    public void mo6122a(String str, String str2, boolean z) {
-        this.f4458G = str;
-        if (this.f4472q != null) {
-            this.f4472q.m6264b(this.f4452A);
+    public void updateContent11(String str, String str2, boolean z) {
+        this.text2 = str;
+        if (this.lyricSentence != null) {
+            this.lyricSentence.handleAction(this.actionSequence);
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeMediaHelper.InterfaceC1269e
     /* renamed from: a */
-    public void mo6135a(int[] iArr) {
+    public void handleIntArray(int[] iArr) {
         float f;
         float f2;
         float f3 = 0.0f;
@@ -353,39 +353,39 @@ public class MainScene extends Scene implements ActionInstant.InterfaceC1253a, N
             f2 = f4 / 32.0f;
             f = f3 / 4.0f;
         }
-        if (this.f4465h != null && this.f4460a == 3) {
-            ((TTPodParticleSystem) this.f4465h).m6216c(f);
+        if (this.baseParticleSystem != null && this.stateValue14 == 3) {
+            ((TTPodParticleSystem) this.baseParticleSystem).handleRatio3(f);
         }
-        if (this.f4466i != null) {
-            this.f4466i.m6184b(f2);
+        if (this.torus != null) {
+            this.torus.handleRatio2(f2);
         }
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeGestureHelper.InterfaceC1263d
     /* renamed from: c_ */
-    public Scene[] mo6163c_() {
-        return new Scene[]{this.f4470o};
+    public Scene[] getSceneArray2() {
+        return new Scene[]{this.scene5};
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeGestureHelper.InterfaceC1264e
     /* renamed from: c */
-    public Scene[] mo6161c() {
-        return new Scene[]{this.f4471p};
+    public Scene[] getSceneArray() {
+        return new Scene[]{this.scene6};
     }
 
     @Override // com.sds.android.ttpod.component.landscape.LandscapeGestureHelper.InterfaceC1262c
     /* renamed from: d_ */
-    public void mo6165d_() {
-        mo6214f_();
+    public void performAction25() {
+        performAction28();
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p098b.NextEffect
     /* renamed from: f_ */
-    public void mo6214f_() {
-        if (System.currentTimeMillis() - this.f4459H >= 1000) {
-            this.f4459H = System.currentTimeMillis();
-            if (this.f4465h != null && (this.f4465h instanceof ParticleSystemWithConfig)) {
-                ((ParticleSystemWithConfig) this.f4465h).mo6214f_();
+    public void performAction28() {
+        if (System.currentTimeMillis() - this.timeMs3 >= 1000) {
+            this.timeMs3 = System.currentTimeMillis();
+            if (this.baseParticleSystem != null && (this.baseParticleSystem instanceof ParticleSystemWithConfig)) {
+                ((ParticleSystemWithConfig) this.baseParticleSystem).performAction28();
             }
         }
     }

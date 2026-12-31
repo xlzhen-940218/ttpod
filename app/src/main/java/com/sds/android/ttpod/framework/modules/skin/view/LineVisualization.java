@@ -43,16 +43,16 @@ public class LineVisualization extends View {
     private int reflectionMaskEndColor;
 
     /* renamed from: i */
-    private final Rect f6888i;
+    private final Rect rect;
 
     /* renamed from: j */
-    private final Rect f6889j;
+    private final Rect rect2;
 
     /* renamed from: k */
-    private int[] f6890k;
+    private int[] intArray;
 
     /* renamed from: l */
-    private long[] f6891l;
+    private long[] longArray;
 
     /* renamed from: m */
     private int lineDivideWidth;
@@ -64,7 +64,7 @@ public class LineVisualization extends View {
     private int numberOfLine;
 
     /* renamed from: p */
-    private boolean f6895p;
+    private boolean isEnabled;
 
     /* renamed from: q */
     private int width;
@@ -73,19 +73,19 @@ public class LineVisualization extends View {
     private int height;
 
     /* renamed from: s */
-    private Bitmap f6898s;
+    private Bitmap bitmap;
 
     /* renamed from: t */
-    private Bitmap f6899t;
+    private Bitmap bitmap2;
 
     /* renamed from: u */
-    private Bitmap f6900u;
+    private Bitmap bitmap3;
 
     /* renamed from: v */
-    private final Paint f6901v;
+    private final Paint paint;
 
     /* renamed from: w */
-    private Canvas f6902w;
+    private Canvas canvas;
 
     /* compiled from: LineVisualization.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.view.a$a */
@@ -104,14 +104,14 @@ public class LineVisualization extends View {
         this.dotHeight = -1;
         this.reflectionMaskStartColor = 553648127;
         this.reflectionMaskEndColor = 1627389951;
-        this.f6888i = new Rect();
-        this.f6889j = new Rect();
+        this.rect = new Rect();
+        this.rect2 = new Rect();
         this.lineDivideWidth = 5;
         this.lineWidth = 5;
         this.numberOfLine = 0;
-        this.f6895p = false;
-        this.f6901v = new Paint();
-        this.f6902w = new Canvas();
+        this.isEnabled = false;
+        this.paint = new Paint();
+        this.canvas = new Canvas();
     }
 
     public void setNumberOfLine(int i) {
@@ -119,11 +119,11 @@ public class LineVisualization extends View {
         synchronized (this) {
             this.numberOfLine = max;
             int i2 = max << 1;
-            if (this.f6890k == null || this.f6890k.length < i2) {
-                this.f6890k = new int[i2];
+            if (this.intArray == null || this.intArray.length < i2) {
+                this.intArray = new int[i2];
             }
-            if (this.f6891l == null || this.f6891l.length < i2) {
-                this.f6891l = new long[i2];
+            if (this.longArray == null || this.longArray.length < i2) {
+                this.longArray = new long[i2];
             }
         }
     }
@@ -155,10 +155,10 @@ public class LineVisualization extends View {
 
     /* renamed from: a */
     private void resetSpectrum() {
-        if (this.f6899t != null) {
-            int height = this.f6899t.getHeight();
-            this.f6901v.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            this.f6901v.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, height, this.reflectionMaskEndColor, this.reflectionMaskStartColor, Shader.TileMode.CLAMP));
+        if (this.bitmap2 != null) {
+            int height = this.bitmap2.getHeight();
+            this.paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+            this.paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, height, this.reflectionMaskEndColor, this.reflectionMaskStartColor, Shader.TileMode.CLAMP));
         }
     }
 
@@ -188,12 +188,12 @@ public class LineVisualization extends View {
         if (height > 0) {
             long currentTimeMillis = System.currentTimeMillis();
             synchronized (this) {
-                iArr2 = this.f6890k;
-                jArr = this.f6891l;
+                iArr2 = this.intArray;
+                jArr = this.longArray;
                 i = this.numberOfLine;
             }
             if (iArr != null && iArr.length > 0) {
-                this.f6895p = true;
+                this.isEnabled = true;
                 int min = Math.min(iArr.length, i);
                 for (int i2 = 0; i2 < min; i2++) {
                     int i3 = i2 << 1;
@@ -224,13 +224,13 @@ public class LineVisualization extends View {
                         }
                     }
                 }
-            } else if (this.f6895p) {
-                this.f6895p = false;
+            } else if (this.isEnabled) {
+                this.isEnabled = false;
                 for (int i6 = 0; i6 < i; i6++) {
                     int i7 = i6 << 1;
                     int i8 = i7 + 1;
                     if (iArr2[i7] > 0) {
-                        this.f6895p = true;
+                        this.isEnabled = true;
                         if (jArr[i7] == 0) {
                             jArr[i7] = currentTimeMillis;
                         } else {
@@ -241,7 +241,7 @@ public class LineVisualization extends View {
                         }
                     }
                     if (iArr2[i8] > 0) {
-                        this.f6895p = true;
+                        this.isEnabled = true;
                         if (jArr[i8] == 0) {
                             jArr[i8] = 500 + currentTimeMillis;
                         } else {
@@ -252,7 +252,7 @@ public class LineVisualization extends View {
                         }
                     }
                 }
-                if (!this.f6895p) {
+                if (!this.isEnabled) {
                     return;
                 }
             } else {
@@ -264,40 +264,40 @@ public class LineVisualization extends View {
 
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
-        int[] iArr = this.f6890k;
-        if (iArr != null && this.f6898s != null) {
+        int[] iArr = this.intArray;
+        if (iArr != null && this.bitmap != null) {
             int min = Math.min(this.numberOfLine, iArr.length >> 1);
-            int height = this.f6898s.getHeight();
-            int width = this.f6898s.getWidth();
+            int height = this.bitmap.getHeight();
+            int width = this.bitmap.getWidth();
             int abs = Math.abs(this.dotHeight);
             int i = 0;
-            Canvas canvas2 = this.f6902w;
-            canvas2.setBitmap(this.f6899t);
-            this.f6899t.eraseColor(0);
+            Canvas canvas2 = this.canvas;
+            canvas2.setBitmap(this.bitmap2);
+            this.bitmap2.eraseColor(0);
             for (int i2 = 0; i2 < min; i2++) {
                 int i3 = i2 << 1;
                 int i4 = i3 + 1;
                 int i5 = height - iArr[i3];
-                this.f6889j.set(i, i5, i + width, height);
-                this.f6888i.set(0, i5, width, height);
-                canvas2.drawBitmap(this.f6898s, this.f6888i, this.f6889j, (Paint) null);
+                this.rect2.set(i, i5, i + width, height);
+                this.rect.set(0, i5, width, height);
+                canvas2.drawBitmap(this.bitmap, this.rect, this.rect2, (Paint) null);
                 if (abs > 0) {
                     int i6 = height - iArr[i4];
-                    this.f6889j.set(i, i6 - abs, i + width, i6);
-                    this.f6888i.set(0, 0, width, abs);
-                    canvas2.drawBitmap(this.f6898s, this.f6888i, this.f6889j, (Paint) null);
+                    this.rect2.set(i, i6 - abs, i + width, i6);
+                    this.rect.set(0, 0, width, abs);
+                    canvas2.drawBitmap(this.bitmap, this.rect, this.rect2, (Paint) null);
                 }
                 i += this.lineDivideWidth + width;
             }
-            canvas.drawBitmap(this.f6899t, 0.0f, getTopPaddingOffset(), (Paint) null);
+            canvas.drawBitmap(this.bitmap2, 0.0f, getTopPaddingOffset(), (Paint) null);
             if (this.reflectionHeight > 0) {
-                canvas2.setBitmap(this.f6900u);
-                canvas2.drawBitmap(this.f6899t, 0.0f, 0.0f, (Paint) null);
-                canvas2.drawRect(0.0f, 0.0f, this.width, height, this.f6901v);
+                canvas2.setBitmap(this.bitmap3);
+                canvas2.drawBitmap(this.bitmap2, 0.0f, 0.0f, (Paint) null);
+                canvas2.drawRect(0.0f, 0.0f, this.width, height, this.paint);
                 canvas.save();
                 canvas.translate(0.0f, getTopPaddingOffset() + this.divideHeight + height + this.reflectionHeight);
                 canvas.scale(1.0f, -(this.reflectionHeight / height));
-                canvas.drawBitmap(this.f6900u, 0.0f, getTopPaddingOffset(), (Paint) null);
+                canvas.drawBitmap(this.bitmap3, 0.0f, getTopPaddingOffset(), (Paint) null);
                 canvas.restore();
             }
         }
@@ -328,20 +328,20 @@ public class LineVisualization extends View {
     private void recalculateBars() {
         int i = this.lineWidth;
         int i2 = this.height - (this.reflectionHeight > 0 ? this.divideHeight + this.reflectionHeight : 0);
-        if (this.f6898s == null || this.f6898s.getWidth() != i || this.f6898s.getHeight() != i2) {
+        if (this.bitmap == null || this.bitmap.getWidth() != i || this.bitmap.getHeight() != i2) {
             recycle();
             if (i > 0 && i2 > 0) {
-                this.f6898s = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+                this.bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
                 try {
-                    this.f6899t = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_8888);
+                    this.bitmap2 = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_8888);
                 } catch (OutOfMemoryError e) {
-                    this.f6899t = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_4444);
+                    this.bitmap2 = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_4444);
                 }
                 if (this.reflectionHeight > 0) {
                     try {
-                        this.f6900u = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_8888);
+                        this.bitmap3 = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_8888);
                     } catch (OutOfMemoryError e2) {
-                        this.f6900u = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_4444);
+                        this.bitmap3 = Bitmap.createBitmap(this.width, i2, Bitmap.Config.ARGB_4444);
                     }
                 }
                 recycleBitmap();
@@ -352,17 +352,17 @@ public class LineVisualization extends View {
 
     /* renamed from: c */
     private void recycle() {
-        if (this.f6898s != null) {
-            this.f6898s.recycle();
-            this.f6898s = null;
+        if (this.bitmap != null) {
+            this.bitmap.recycle();
+            this.bitmap = null;
         }
-        if (this.f6899t != null) {
-            this.f6899t.recycle();
-            this.f6899t = null;
+        if (this.bitmap2 != null) {
+            this.bitmap2.recycle();
+            this.bitmap2 = null;
         }
-        if (this.f6900u != null) {
-            this.f6900u.recycle();
-            this.f6900u = null;
+        if (this.bitmap3 != null) {
+            this.bitmap3.recycle();
+            this.bitmap3 = null;
         }
     }
 
@@ -381,10 +381,10 @@ public class LineVisualization extends View {
 
     /* renamed from: d */
     private void recycleBitmap() {
-        if (this.f6898s != null) {
-            int width = this.f6898s.getWidth();
-            int height = this.f6898s.getHeight();
-            Canvas canvas = new Canvas(this.f6898s);
+        if (this.bitmap != null) {
+            int width = this.bitmap.getWidth();
+            int height = this.bitmap.getHeight();
+            Canvas canvas = new Canvas(this.bitmap);
             if (this.dotHeight < 0 && this.dotDrawable != null) {
                 this.dotHeight = -Math.max(this.dotDrawable.getIntrinsicHeight(), Math.max(this.lineWidth >> 2, 1));
             }

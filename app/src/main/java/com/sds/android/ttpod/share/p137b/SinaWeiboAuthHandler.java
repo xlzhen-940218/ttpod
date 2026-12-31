@@ -26,39 +26,39 @@ import java.util.HashMap;
 public class SinaWeiboAuthHandler extends AuthHandler {
 
     /* renamed from: b */
-    private AuthCallback f7366b;
+    private AuthCallback authCallback;
 
     /* renamed from: c */
-    private String f7367c;
+    private String name;
 
     /* renamed from: d */
-    private ServiceConnection f7368d;
+    private ServiceConnection serviceConnection;
 
     public SinaWeiboAuthHandler(Activity activity) {
         super(activity);
-        this.f7368d = new ServiceConnection() { // from class: com.sds.android.ttpod.share.b.g.1
+        this.serviceConnection = new ServiceConnection() { // from class: com.sds.android.ttpod.share.b.g.1
             @Override // android.content.ServiceConnection
             public void onServiceDisconnected(ComponentName componentName) {
             }
 
             @Override // android.content.ServiceConnection
             public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-                RemoteSSO m9780a = RemoteSSO.AbstractBinderC0329a.m9780a(iBinder);
+                RemoteSSO getRemoteSSO = RemoteSSO.CustomBinder.getRemoteSSO(iBinder);
                 try {
-                    if (!SinaWeiboAuthHandler.this.m2060a(m9780a.mo9779a(), "all", m9780a.mo9778b())) {
-                        SinaWeiboAuthHandler.this.m2070a(SinaWeiboAuthHandler.this.f7366b, "sso授权失败");
+                    if (!SinaWeiboAuthHandler.this.checkCondition(getRemoteSSO.buildText2(), "all", getRemoteSSO.buildText())) {
+                        SinaWeiboAuthHandler.this.handleAuthCallback(SinaWeiboAuthHandler.this.authCallback, "sso授权失败");
                     }
                 } catch (RemoteException e) {
-                    SinaWeiboAuthHandler.this.m2070a(SinaWeiboAuthHandler.this.f7366b, e.getMessage());
+                    SinaWeiboAuthHandler.this.handleAuthCallback(SinaWeiboAuthHandler.this.authCallback, e.getMessage());
                 }
             }
         };
-        this.f7367c = activity.getApplicationContext().getPackageName();
+        this.name = activity.getApplicationContext().getPackageName();
     }
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: a */
-    public String mo2066a() {
+    public String buildText3() {
         HashMap hashMap = new HashMap();
         hashMap.put("forcelogin", false);
         hashMap.put("client_id", "3374293008");
@@ -71,18 +71,18 @@ public class SinaWeiboAuthHandler extends AuthHandler {
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: c */
-    public void mo2059c(AuthCallback authCallback) {
-        this.f7366b = authCallback;
+    public void showToastMessage(AuthCallback authCallback) {
+        this.authCallback = authCallback;
         Intent intent =  new Intent("com.sina.weibo.remotessoservice");
         intent.setPackage(activity.getPackageName());
-        if (!this.activity.getApplicationContext().bindService(intent, this.f7368d, Context.BIND_AUTO_CREATE)) {
-            m2070a(this.f7366b, "没有安装客户端");
+        if (!this.activity.getApplicationContext().bindService(intent, this.serviceConnection, Context.BIND_AUTO_CREATE)) {
+            handleAuthCallback(this.authCallback, "没有安装客户端");
         }
     }
 
     @Override // com.sds.android.ttpod.share.p137b.AuthHandler
     /* renamed from: a */
-    public void mo2065a(int i, int i2, Intent intent) {
+    public void updateContent(int i, int i2, Intent intent) {
         if (i == 32973) {
             if (i2 == -1) {
                 String stringExtra = intent.getStringExtra("error");
@@ -90,30 +90,30 @@ public class SinaWeiboAuthHandler extends AuthHandler {
                     stringExtra = intent.getStringExtra("error_type");
                 }
                 if (stringExtra != null) {
-                    m2070a(this.f7366b, stringExtra);
+                    handleAuthCallback(this.authCallback, stringExtra);
                     return;
                 }
                 Bundle extras = intent.getExtras();
                 if (extras == null || StringUtils.isEmpty(extras.getString("access_token"))) {
-                    m2070a(this.f7366b, "Sina SSO授权失败");
+                    handleAuthCallback(this.authCallback, "Sina SSO授权失败");
                     return;
                 } else {
-                    m2071a(this.f7366b, intent.getExtras());
+                    handleAuthCallback2(this.authCallback, intent.getExtras());
                     return;
                 }
             }
-            m2070a(this.f7366b, "授权失败");
+            handleAuthCallback(this.authCallback, "授权失败");
         }
     }
 
     /* renamed from: a */
-    private String m2064a(Context context) {
+    private String buildText2(Context context) {
         try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo(this.f7367c, 64);
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo(this.name, 64);
             for (int i = 0; i < packageInfo.signatures.length; i++) {
                 byte[] byteArray = packageInfo.signatures[i].toByteArray();
                 if (byteArray != null) {
-                    return C2135a.m2058a(byteArray);
+                    return ItemHolder.buildText(byteArray);
                 }
             }
             return null;
@@ -124,14 +124,14 @@ public class SinaWeiboAuthHandler extends AuthHandler {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public boolean m2060a(String str, String str2, String str3) {
+    public boolean checkCondition(String str, String str2, String str3) {
         boolean z = true;
         Intent intent = new Intent();
         intent.setClassName(str, str3);
         intent.putExtra("appKey", "3374293008");
         intent.putExtra("redirectUri", "http://ttus.ttpod.com/thirdlogin/sina?code=6aef2d447c0e33be42045115551fbcc4");
-        intent.putExtra("packagename", this.f7367c);
-        intent.putExtra("key_hash", m2064a(this.activity));
+        intent.putExtra("packagename", this.name);
+        intent.putExtra("key_hash", buildText2(this.activity));
         Bundle bundle = new Bundle();
         bundle.putInt("_weibo_command_type", 3);
         bundle.putString("_weibo_transaction", String.valueOf(System.currentTimeMillis()));
@@ -139,20 +139,20 @@ public class SinaWeiboAuthHandler extends AuthHandler {
         if (str2 != null) {
             intent.putExtra("scope", str2);
         }
-        if (m2063a(intent)) {
+        if (checkCondition2(intent)) {
             try {
                 this.activity.startActivityForResult(intent, 32973);
             } catch (ActivityNotFoundException e) {
                 z = false;
             }
-            this.activity.getApplication().unbindService(this.f7368d);
+            this.activity.getApplication().unbindService(this.serviceConnection);
             return z;
         }
         return false;
     }
 
     /* renamed from: a */
-    private boolean m2063a(Intent intent) {
+    private boolean checkCondition2(Intent intent) {
         ResolveInfo resolveActivity = this.activity.getPackageManager().resolveActivity(intent, 0);
         if (resolveActivity == null) {
             return false;
@@ -174,13 +174,13 @@ public class SinaWeiboAuthHandler extends AuthHandler {
     /* compiled from: SinaWeiboAuthHandler.java */
     /* renamed from: com.sds.android.ttpod.share.b.g$a */
     /* loaded from: classes.dex */
-    public static class C2135a {
+    public static class ItemHolder {
 
         /* renamed from: a */
-        private static final char[] f7370a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+        private static final char[] CONST_CHAR_ARRAY = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
         /* renamed from: a */
-        public static String m2058a(byte[] bArr) {
+        public static String buildText(byte[] bArr) {
             try {
                 MessageDigest messageDigest = MessageDigest.getInstance("MD5");
                 messageDigest.update(bArr);
@@ -190,9 +190,9 @@ public class SinaWeiboAuthHandler extends AuthHandler {
                 for (int i2 = 0; i2 < 16; i2++) {
                     byte b = digest[i2];
                     int i3 = i + 1;
-                    cArr[i] = f7370a[(b >>> 4) & 15];
+                    cArr[i] = CONST_CHAR_ARRAY[(b >>> 4) & 15];
                     i = i3 + 1;
-                    cArr[i3] = f7370a[b & 15];
+                    cArr[i3] = CONST_CHAR_ARRAY[b & 15];
                 }
                 return new String(cArr);
             } catch (Exception e) {

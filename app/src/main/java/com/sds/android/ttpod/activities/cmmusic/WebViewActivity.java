@@ -32,13 +32,13 @@ public class WebViewActivity extends SlidingClosableActivity {
 
     private void initActionBar() {
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7179d();
-        actionBarController.m7180c(true);
-        actionBarController.m7178d(R.drawable.cmmusic_img_mine).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.cmmusic.WebViewActivity.1
+        actionBarController.performAction12();
+        actionBarController.updateContent15(true);
+        actionBarController.getViewHolder2(R.drawable.cmmusic_img_mine).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.cmmusic.WebViewActivity.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                CmmusicStatistic.m7304f(SPage.PAGE_NONE.getValue(), SPage.PAGE_NONE.getValue());
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                CmmusicStatistic.updateContent(SPage.PAGE_NONE.getValue(), SPage.PAGE_NONE.getValue());
                 Intent intent = new Intent(WebViewActivity.this, ListenControlActivity.class);
                 Bundle bundle = new Bundle();
                 bundle.putString("pagename", "PersionalListenControl");
@@ -47,11 +47,11 @@ public class WebViewActivity extends SlidingClosableActivity {
                 WebViewActivity.this.finish();
             }
         });
-        actionBarController.m7178d(R.drawable.cmmusic_search).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.cmmusic.WebViewActivity.2
+        actionBarController.getViewHolder2(R.drawable.cmmusic_search).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.cmmusic.WebViewActivity.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
-                CmmusicStatistic.m7305e(SPage.PAGE_NONE.getValue(), SPage.PAGE_NONE.getValue());
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                CmmusicStatistic.updateContent2(SPage.PAGE_NONE.getValue(), SPage.PAGE_NONE.getValue());
                 Intent intent = new Intent(WebViewActivity.this, ListenControlActivity.class);
                 Bundle bundle = new Bundle();
                 bundle.putString("pagename", "SearchPage");

@@ -75,7 +75,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
     private LyricView mLyricView;
     private MediaItem mPlayingMediaItem;
     private PowerManager mPowerManager;
-    private C1282a mTickReceiver;
+    private EventBroadcastReceiver mTickReceiver;
     private boolean mIsReceiverRegistered = false;
     private View mLockScreenLayout = null;
     private AnimTransView mSongImageView = null;
@@ -133,7 +133,7 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
             bindView();
             initView();
             setContentView(this.mLockScreenLayout);
-            this.mTickReceiver = new C1282a(this);
+            this.mTickReceiver = new EventBroadcastReceiver(this);
         } catch (OutOfMemoryError e) {
             e.printStackTrace();
             ImageCacheUtils.getImageCache().evictAll();
@@ -378,19 +378,19 @@ public class LockScreenActivity extends SlidingClosableActivity implements View.
 
     /* renamed from: com.sds.android.ttpod.component.lockscreen.LockScreenActivity$a */
     /* loaded from: classes.dex */
-    private static class C1282a extends BroadcastReceiver {
+    private static class EventBroadcastReceiver extends BroadcastReceiver {
 
         /* renamed from: a */
-        private final WeakReference<LockScreenActivity> f4624a;
+        private final WeakReference<LockScreenActivity> lockScreenActivityRef;
 
-        public C1282a(LockScreenActivity lockScreenActivity) {
-            this.f4624a = new WeakReference<>(lockScreenActivity);
+        public EventBroadcastReceiver(LockScreenActivity lockScreenActivity) {
+            this.lockScreenActivityRef = new WeakReference<>(lockScreenActivity);
         }
 
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
-            if ("android.intent.action.TIME_TICK".equals(intent.getAction()) && this.f4624a.get() != null) {
-                this.f4624a.get().updateTime();
+            if ("android.intent.action.TIME_TICK".equals(intent.getAction()) && this.lockScreenActivityRef.get() != null) {
+                this.lockScreenActivityRef.get().updateTime();
             }
         }
     }

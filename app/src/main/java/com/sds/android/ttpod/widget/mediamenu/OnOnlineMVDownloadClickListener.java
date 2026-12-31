@@ -14,35 +14,35 @@ import com.sds.android.ttpod.widget.expandablelist.ActionExpandableListView;
 public class OnOnlineMVDownloadClickListener implements View.OnClickListener {
 
     /* renamed from: a */
-    private Activity f8388a;
+    private Activity activity;
 
     /* renamed from: b */
-    private MVOnlineData f8389b;
+    private MVOnlineData mvOnlineData;
 
     /* renamed from: c */
-    private ActionExpandableListView f8390c;
+    private ActionExpandableListView actionExpandableListView;
 
     public OnOnlineMVDownloadClickListener(Activity activity, MVOnlineData mVOnlineData, ActionExpandableListView actionExpandableListView) {
-        this.f8388a = activity;
-        this.f8389b = mVOnlineData;
-        this.f8390c = actionExpandableListView;
+        this.activity = activity;
+        this.mvOnlineData = mVOnlineData;
+        this.actionExpandableListView = actionExpandableListView;
     }
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        ListViewUtils.collapseActionViewDelayed(this.f8390c);
-        if (this.f8389b != null && this.f8388a != null) {
+        ListViewUtils.collapseActionViewDelayed(this.actionExpandableListView);
+        if (this.mvOnlineData != null && this.activity != null) {
             //MVStatistic.m5070d();
-            MvManager.showMv(this.f8388a, new MvPopupDialogCallBack() { // from class: com.sds.android.ttpod.widget.mediamenu.b.1
+            MvManager.showMv(this.activity, new MvPopupDialogCallBack() { // from class: com.sds.android.ttpod.widget.mediamenu.b.1
                 @Override // com.sds.android.ttpod.fragment.main.findsong.MvPopupDialogCallBack
                 /* renamed from: a */
                 public void onSuccess() {
-                    OnlineMVFragment.downloadMv(OnOnlineMVDownloadClickListener.this.f8388a, OnOnlineMVDownloadClickListener.this.f8389b);
+                    OnlineMVFragment.downloadMv(OnOnlineMVDownloadClickListener.this.activity, OnOnlineMVDownloadClickListener.this.mvOnlineData);
                 }
 
                 @Override // com.sds.android.ttpod.fragment.main.findsong.MvPopupDialogCallBack
                 /* renamed from: b */
-                public void mo1218b() {
+                public void performAction13() {
                 }
             }, 1);
         }

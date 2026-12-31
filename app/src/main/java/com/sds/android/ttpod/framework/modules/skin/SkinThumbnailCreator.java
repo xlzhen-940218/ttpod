@@ -28,21 +28,21 @@ import org.apache.http.client.methods.HttpGet;
 public class SkinThumbnailCreator extends SkinReader implements Runnable {
 
     /* renamed from: a */
-    public static final int f6693a = DisplayUtils.getWidth() >> 2;
+    public static final int CONST_VALUE = DisplayUtils.getWidth() >> 2;
 
     /* renamed from: c */
-    public static final int f6694c = (int) ((f6693a * 1.5555556f) + 0.5f);
+    public static final int CONST_VALUE2 = (int) ((CONST_VALUE * 1.5555556f) + 0.5f);
 
     /* renamed from: d */
-    private static final String[] f6695d = {"/Preview", "/Preview.jpg", "/Preview.png", "/Background", "/Background.jpg", "/Background.png"};
+    private static final String[] CONST_STRING_ARRAY = {"/Preview", "/Preview.jpg", "/Preview.png", "/Background", "/Background.jpg", "/Background.png"};
 
     /* renamed from: e */
-    private SkinItem f6696e;
+    private SkinItem skinItem;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public SkinThumbnailCreator(SkinItem skinItem) {
-        this.f6696e = null;
-        this.f6696e = skinItem;
+        this.skinItem = null;
+        this.skinItem = skinItem;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:45:0x0089 A[Catch: Exception -> 0x0097, TryCatch #7 {Exception -> 0x0097, blocks: (B:43:0x0080, B:45:0x0089, B:47:0x008e, B:49:0x0093), top: B:71:0x0080 }] */
@@ -180,25 +180,25 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         boolean a;
-        Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(this.f6696e.getPath(), f6693a, f6694c);
-        if ((getCachedBitmap == null && 4 == this.f6696e.getType()) || 3 == this.f6696e.getType()) {
-            OnlineSkinItem m3566f = this.f6696e.getOnlineSkinItem();
+        Bitmap getCachedBitmap = ImageCacheUtils.getCachedBitmap(this.skinItem.getPath(), CONST_VALUE, CONST_VALUE2);
+        if ((getCachedBitmap == null && 4 == this.skinItem.getType()) || 3 == this.skinItem.getType()) {
+            OnlineSkinItem m3566f = this.skinItem.getOnlineSkinItem();
             if (m3566f != null) {
                 decodeOnlineThumbnail(m3566f);
                 return;
             }
             return;
         }
-        if (this.f6696e.type == 0) {
-            a = openSkinFile(this.f6696e.path);
+        if (this.skinItem.type == 0) {
+            a = openSkinFile(this.skinItem.path);
         } else {
-            a = openStream(openResourceStream(this.f6696e.type, this.f6696e.path));
+            a = openStream(openResourceStream(this.skinItem.type, this.skinItem.path));
         }
         if (a && createFromSkinInfo()) {
             if (getCachedBitmap == null) {
                 createFromOnlineItem();
             }
-            notifySkinThumbnailCreated(this.f6696e);
+            notifySkinThumbnailCreated(this.skinItem);
         }
         handleClose();
     }
@@ -209,7 +209,7 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
         if (loadSkinInfo == null) {
             return false;
         }
-        this.f6696e.title = loadSkinInfo.getName();
+        this.skinItem.title = loadSkinInfo.getName();
         return true;
     }
 
@@ -217,7 +217,7 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
     private boolean createFromOnlineItem() {
         Bitmap bitmap;
         byte[] bArr;
-        String[] strArr = f6695d;
+        String[] strArr = CONST_STRING_ARRAY;
         int length = strArr.length;
         int i = 0;
         while (true) {
@@ -239,7 +239,7 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
             }
         }
         if (bitmap != null) {
-            ImageCacheUtils.putCachedBitmap(this.f6696e.getPath(), f6693a, f6694c, bitmap);
+            ImageCacheUtils.putCachedBitmap(this.skinItem.getPath(), CONST_VALUE, CONST_VALUE2, bitmap);
             return true;
         }
         return false;
@@ -250,9 +250,9 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
         Bitmap decodeFile;
         String str = TTPodConfig.getCacheTmpPath() + File.separator + FileUtils.getFilename(onlineSkinItem.getPictureUrl());
         if (saveThumbnailFile(onlineSkinItem.getPictureUrl(), str) && (decodeFile = BitmapFactory.decodeFile(str)) != null) {
-            ImageCacheUtils.putCachedBitmap(this.f6696e.getPath(), f6693a, f6694c, decodeFile);
+            ImageCacheUtils.putCachedBitmap(this.skinItem.getPath(), CONST_VALUE, CONST_VALUE2, decodeFile);
         }
-        notifySkinThumbnailCreated(this.f6696e);
+        notifySkinThumbnailCreated(this.skinItem);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -287,8 +287,8 @@ public class SkinThumbnailCreator extends SkinReader implements Runnable {
 
     /* renamed from: a */
     private Bitmap decodeThumbnailBytes(byte[] bArr) {
-        int i = f6693a;
-        int i2 = f6694c;
+        int i = CONST_VALUE;
+        int i2 = CONST_VALUE2;
         if (bArr == null) {
             return null;
         }

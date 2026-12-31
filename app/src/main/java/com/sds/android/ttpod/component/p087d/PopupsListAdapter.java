@@ -17,42 +17,42 @@ import java.util.List;
 public class PopupsListAdapter<M extends ActionItem> extends BaseAdapter {
 
     /* renamed from: a */
-    private Context f4007a;
+    private Context context;
 
     /* renamed from: b */
-    private List<M> f4008b;
+    private List<M> mList;
 
     public PopupsListAdapter(Context context, List<M> list) {
-        this.f4007a = context;
-        this.f4008b = list;
+        this.context = context;
+        this.mList = list;
     }
 
     /* renamed from: a */
-    public void m6769a(List<M> list) {
-        this.f4008b = list;
+    public void refreshListData2(List<M> list) {
+        this.mList = list;
         notifyDataSetChanged();
     }
 
     /* renamed from: b */
-    public List<M> m6768b() {
-        return this.f4008b;
+    public List<M> getMList() {
+        return this.mList;
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        if (this.f4008b == null) {
+        if (this.mList == null) {
             return 0;
         }
-        return this.f4008b.size();
+        return this.mList.size();
     }
 
     @Override // android.widget.Adapter
     /* renamed from: a */
     public M getItem(int i) {
-        if (this.f4008b == null) {
+        if (this.mList == null) {
             return null;
         }
-        return this.f4008b.get(i);
+        return this.mList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -61,7 +61,7 @@ public class PopupsListAdapter<M extends ActionItem> extends BaseAdapter {
     }
 
     /* renamed from: a */
-    protected int mo6685a() {
+    protected int computeValue() {
         return R.layout.popups_list_item;
     }
 
@@ -69,66 +69,66 @@ public class PopupsListAdapter<M extends ActionItem> extends BaseAdapter {
     public View getView(int i, View view, ViewGroup viewGroup) {
         View view2;
         if (view == null) {
-            view2 = View.inflate(this.f4007a, mo6685a(), null);
-            C1171a c1171a = new C1171a((ViewGroup) view2);
+            view2 = View.inflate(this.context, computeValue(), null);
+            ViewHolder c1171a = new ViewHolder((ViewGroup) view2);
             view2.setTag(c1171a);
-            mo6770a(c1171a);
+            setupClickListeners(c1171a);
         } else {
             view2 = view;
         }
-        m6771a(i, view2);
+        updateContent(i, view2);
         return view2;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void mo6770a(C1171a c1171a) {
+    public void setupClickListeners(ViewHolder c1171a) {
     }
 
     /* renamed from: a */
-    private void m6771a(int i, View view) {
-        C1171a c1171a = (C1171a) view.getTag();
-        if (this.f4008b != null) {
-            M m = this.f4008b.get(i);
-            c1171a.m6765c().setText(m.m7006d());
-            if (TextUtils.isEmpty(m.m7003g())) {
-                c1171a.m6764d().setVisibility(View.GONE);
+    private void updateContent(int i, View view) {
+        ViewHolder c1171a = (ViewHolder) view.getTag();
+        if (this.mList != null) {
+            M m = this.mList.get(i);
+            c1171a.getTitleValue().setText(m.getNameValue());
+            if (TextUtils.isEmpty(m.getTextValue())) {
+                c1171a.getSubtitle().setVisibility(View.GONE);
             } else {
-                c1171a.m6764d().setText(m.m7003g());
+                c1171a.getSubtitle().setText(m.getTextValue());
             }
-            mo6684a(c1171a, m);
+            handleC1171a(c1171a, m);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void mo6684a(C1171a c1171a, M m) {
-        if (c1171a.m6766b() != null || c1171a.m6763e() != null) {
-            int m7001i = m.m7001i();
-            if (ActionItem.EnumC1134a.TITLE_ICON == m.m7000j()) {
-                c1171a.m6762f().setText(m7001i);
-                if (R.string.icon_text_wusun == m7001i) {
-                    c1171a.m6762f().setTextColor(-2185667);
-                } else if (R.string.icon_text_gaozhi == m7001i) {
-                    c1171a.m6762f().setTextColor(-8665764);
+    public void handleC1171a(ViewHolder c1171a, M m) {
+        if (c1171a.getIconLeft() != null || c1171a.getIconRight() != null) {
+            int getStateValue4 = m.getStateValue4();
+            if (ActionItem.StateType2.TITLE_ICON == m.getStateType2()) {
+                c1171a.getTitleIcon().setText(getStateValue4);
+                if (R.string.icon_text_wusun == getStateValue4) {
+                    c1171a.getTitleIcon().setTextColor(-2185667);
+                } else if (R.string.icon_text_gaozhi == getStateValue4) {
+                    c1171a.getTitleIcon().setTextColor(-8665764);
                 }
-                c1171a.m6766b().setVisibility(View.GONE);
-                c1171a.m6763e().setVisibility(View.GONE);
-                c1171a.m6762f().setVisibility(View.VISIBLE);
-            } else if (m.getIcon() == null || ActionItem.EnumC1134a.NO_ICON == m.m7000j()) {
-                c1171a.m6766b().setVisibility(View.GONE);
-                c1171a.m6763e().setVisibility(View.GONE);
-                c1171a.m6762f().setVisibility(View.GONE);
-            } else if (ActionItem.EnumC1134a.LEFT_ICON == m.m7000j()) {
-                c1171a.m6766b().setImageDrawable(m.getIcon());
-                c1171a.m6766b().setVisibility(View.VISIBLE);
-                c1171a.m6763e().setVisibility(View.GONE);
-                c1171a.m6762f().setVisibility(View.GONE);
-            } else if (ActionItem.EnumC1134a.RIGHT_ICON == m.m7000j()) {
-                c1171a.m6763e().setImageDrawable(m.getIcon());
-                c1171a.m6766b().setVisibility(View.GONE);
-                c1171a.m6763e().setVisibility(View.VISIBLE);
-                c1171a.m6762f().setVisibility(View.GONE);
+                c1171a.getIconLeft().setVisibility(View.GONE);
+                c1171a.getIconRight().setVisibility(View.GONE);
+                c1171a.getTitleIcon().setVisibility(View.VISIBLE);
+            } else if (m.getIcon() == null || ActionItem.StateType2.NO_ICON == m.getStateType2()) {
+                c1171a.getIconLeft().setVisibility(View.GONE);
+                c1171a.getIconRight().setVisibility(View.GONE);
+                c1171a.getTitleIcon().setVisibility(View.GONE);
+            } else if (ActionItem.StateType2.LEFT_ICON == m.getStateType2()) {
+                c1171a.getIconLeft().setImageDrawable(m.getIcon());
+                c1171a.getIconLeft().setVisibility(View.VISIBLE);
+                c1171a.getIconRight().setVisibility(View.GONE);
+                c1171a.getTitleIcon().setVisibility(View.GONE);
+            } else if (ActionItem.StateType2.RIGHT_ICON == m.getStateType2()) {
+                c1171a.getIconRight().setImageDrawable(m.getIcon());
+                c1171a.getIconLeft().setVisibility(View.GONE);
+                c1171a.getIconRight().setVisibility(View.VISIBLE);
+                c1171a.getTitleIcon().setVisibility(View.GONE);
             }
         }
     }
@@ -136,71 +136,71 @@ public class PopupsListAdapter<M extends ActionItem> extends BaseAdapter {
     /* compiled from: PopupsListAdapter.java */
     /* renamed from: com.sds.android.ttpod.component.d.c$a */
     /* loaded from: classes.dex */
-    public static class C1171a {
+    public static class ViewHolder {
 
         /* renamed from: a */
-        private ImageView f4009a;
+        private ImageView iconLeft;
 
         /* renamed from: b */
-        private ImageView f4010b;
+        private ImageView iconRight;
 
         /* renamed from: c */
-        private TextView f4011c;
+        private TextView title;
 
         /* renamed from: d */
-        private TextView f4012d;
+        private TextView titleDescription;
 
         /* renamed from: e */
-        private IconTextView f4013e;
+        private IconTextView titleIcon;
 
         /* renamed from: f */
-        private TextView f4014f;
+        private TextView subtitle;
 
         /* renamed from: g */
-        private TextView f4015g;
+        private TextView tvAction;
 
         /* renamed from: h */
-        private ImageView f4016h;
+        private ImageView itemClickArrow;
 
-        public C1171a(ViewGroup viewGroup) {
-            this.f4009a = (ImageView) viewGroup.findViewById(R.id.icon_left);
-            this.f4010b = (ImageView) viewGroup.findViewById(R.id.icon_right);
-            this.f4011c = (TextView) viewGroup.findViewById(R.id.title);
-            this.f4012d = (TextView) viewGroup.findViewById(R.id.title_description);
-            this.f4014f = (TextView) viewGroup.findViewById(R.id.subtitle);
-            this.f4013e = (IconTextView) viewGroup.findViewById(R.id.title_icon);
-            this.f4015g = (TextView) viewGroup.findViewById(R.id.tv_action);
-            this.f4016h = (ImageView) viewGroup.findViewById(R.id.item_click_arrow);
+        public ViewHolder(ViewGroup viewGroup) {
+            this.iconLeft = (ImageView) viewGroup.findViewById(R.id.icon_left);
+            this.iconRight = (ImageView) viewGroup.findViewById(R.id.icon_right);
+            this.title = (TextView) viewGroup.findViewById(R.id.title);
+            this.titleDescription = (TextView) viewGroup.findViewById(R.id.title_description);
+            this.subtitle = (TextView) viewGroup.findViewById(R.id.subtitle);
+            this.titleIcon = (IconTextView) viewGroup.findViewById(R.id.title_icon);
+            this.tvAction = (TextView) viewGroup.findViewById(R.id.tv_action);
+            this.itemClickArrow = (ImageView) viewGroup.findViewById(R.id.item_click_arrow);
         }
 
         /* renamed from: a */
-        public TextView m6767a() {
-            return this.f4015g;
+        public TextView getTvAction() {
+            return this.tvAction;
         }
 
         /* renamed from: b */
-        public ImageView m6766b() {
-            return this.f4009a;
+        public ImageView getIconLeft() {
+            return this.iconLeft;
         }
 
         /* renamed from: c */
-        public TextView m6765c() {
-            return this.f4011c;
+        public TextView getTitleValue() {
+            return this.title;
         }
 
         /* renamed from: d */
-        public TextView m6764d() {
-            return this.f4014f;
+        public TextView getSubtitle() {
+            return this.subtitle;
         }
 
         /* renamed from: e */
-        public ImageView m6763e() {
-            return this.f4010b;
+        public ImageView getIconRight() {
+            return this.iconRight;
         }
 
         /* renamed from: f */
-        public IconTextView m6762f() {
-            return this.f4013e;
+        public IconTextView getTitleIcon() {
+            return this.titleIcon;
         }
     }
 }

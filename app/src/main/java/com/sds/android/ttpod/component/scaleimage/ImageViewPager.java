@@ -35,16 +35,16 @@ import java.util.Comparator;
 public class ImageViewPager extends ViewGroup {
 
     /* renamed from: a */
-    private static final Comparator<C1317b> f4749a = new Comparator<C1317b>() { // from class: com.sds.android.ttpod.component.scaleimage.ImageViewPager.1
+    private static final Comparator<ItemHolder2> CONST_COMPARATOR = new Comparator<ItemHolder2>() { // from class: com.sds.android.ttpod.component.scaleimage.ImageViewPager.1
         @Override // java.util.Comparator
         /* renamed from: a */
-        public int compare(C1317b c1317b, C1317b c1317b2) {
-            return c1317b.f4793c - c1317b2.f4793c;
+        public int compare(ItemHolder2 c1317b, ItemHolder2 c1317b2) {
+            return c1317b.stateValue12 - c1317b2.stateValue12;
         }
     };
 
     /* renamed from: b */
-    private static final Interpolator f4750b = new Interpolator() { // from class: com.sds.android.ttpod.component.scaleimage.ImageViewPager.2
+    private static final Interpolator CONST_INTERPOLATOR = new Interpolator() { // from class: com.sds.android.ttpod.component.scaleimage.ImageViewPager.2
         @Override // android.animation.TimeInterpolator
         public float getInterpolation(float f) {
             float f2 = f - 1.0f;
@@ -53,325 +53,325 @@ public class ImageViewPager extends ViewGroup {
     };
 
     /* renamed from: A */
-    private VelocityTracker f4751A;
+    private VelocityTracker velocityTracker;
 
     /* renamed from: B */
-    private int f4752B;
+    private int stateValue2;
 
     /* renamed from: C */
-    private int f4753C;
+    private int stateValue3;
 
     /* renamed from: D */
-    private float f4754D;
+    private float ratio;
 
     /* renamed from: E */
-    private float f4755E;
+    private float ratio2;
 
     /* renamed from: F */
-    private int f4756F;
+    private int stateValue4;
 
     /* renamed from: G */
-    private boolean f4757G;
+    private boolean isEnabled7;
 
     /* renamed from: H */
-    private EdgeEffectCompat f4758H;
+    private EdgeEffectCompat edgeEffectCompat;
 
     /* renamed from: I */
-    private EdgeEffectCompat f4759I;
+    private EdgeEffectCompat edgeEffectCompat2;
 
     /* renamed from: J */
-    private boolean f4760J;
+    private boolean isEnabled12;
 
     /* renamed from: K */
-    private InterfaceC1318c f4761K;
+    private ActionCallback actionCallback4;
 
     /* renamed from: L */
-    private int f4762L;
+    private int stateValue5;
 
     /* renamed from: c */
-    private final ArrayList<C1317b> f4763c;
+    private final ArrayList<ItemHolder2> c1317bList;
 
     /* renamed from: d */
-    private ImagePagerAdapter f4764d;
+    private ImagePagerAdapter imagePagerAdapter;
 
     /* renamed from: e */
-    private int f4765e;
+    private int stateValue6;
 
     /* renamed from: f */
-    private int f4766f;
+    private int stateValue7;
 
     /* renamed from: g */
-    private Parcelable f4767g;
+    private Parcelable parcelable;
 
     /* renamed from: h */
-    private ClassLoader f4768h;
+    private ClassLoader classLoader;
 
     /* renamed from: i */
-    private Scroller f4769i;
+    private Scroller scroller;
 
     /* renamed from: j */
-    private ImagePagerAdapter.InterfaceC1329a f4770j;
+    private ImagePagerAdapter.ActionCallback2 actionCallback25;
 
     /* renamed from: k */
-    private int f4771k;
+    private int stateValue8;
 
     /* renamed from: l */
-    private Drawable f4772l;
+    private Drawable drawable2;
 
     /* renamed from: m */
-    private int f4773m;
+    private int width;
 
     /* renamed from: n */
-    private int f4774n;
+    private int height;
 
     /* renamed from: o */
-    private boolean f4775o;
+    private boolean isEnabled13;
 
     /* renamed from: p */
-    private boolean f4776p;
+    private boolean isEnabled14;
 
     /* renamed from: q */
-    private boolean f4777q;
+    private boolean isEnabled15;
 
     /* renamed from: r */
-    private boolean f4778r;
+    private boolean isEnabled16;
 
     /* renamed from: s */
-    private int f4779s;
+    private int stateValue9;
 
     /* renamed from: t */
-    private boolean f4780t;
+    private boolean isEnabled17;
 
     /* renamed from: u */
-    private boolean f4781u;
+    private boolean isEnabled18;
 
     /* renamed from: v */
-    private int f4782v;
+    private int stateValue10;
 
     /* renamed from: w */
-    private float f4783w;
+    private float ratio3;
 
     /* renamed from: x */
-    private float f4784x;
+    private float ratio4;
 
     /* renamed from: y */
-    private float f4785y;
+    private float ratio5;
 
     /* renamed from: z */
-    private int f4786z;
+    private int stateValue11;
 
     /* renamed from: com.sds.android.ttpod.component.scaleimage.ImageViewPager$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC1318c {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5864a(int i);
+        void updateContent26(int i);
 
         /* renamed from: a */
-        void mo5863a(int i, float f, int i2);
+        void updateContent25(int i, float f, int i2);
 
         /* renamed from: a */
-        void mo5862a(int i, int i2);
+        void updateContent24(int i, int i2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.component.scaleimage.ImageViewPager$b */
     /* loaded from: classes.dex */
-    public class C1317b {
+    public class ItemHolder2 {
 
         /* renamed from: b */
-        private Object f4792b;
+        private Object data2;
 
         /* renamed from: c */
-        private int f4793c;
+        private int stateValue12;
 
         /* renamed from: d */
-        private boolean f4794d;
+        private boolean isEnabled19;
 
-        private C1317b() {
+        private ItemHolder2() {
         }
     }
 
     public ImageViewPager(Context context) {
         super(context);
-        this.f4763c = new ArrayList<>();
-        this.f4766f = -1;
-        this.f4767g = null;
-        this.f4768h = null;
-        this.f4779s = 1;
-        this.f4786z = -1;
-        this.f4760J = true;
-        this.f4762L = 0;
-        m5918a();
+        this.c1317bList = new ArrayList<>();
+        this.stateValue7 = -1;
+        this.parcelable = null;
+        this.classLoader = null;
+        this.stateValue9 = 1;
+        this.stateValue11 = -1;
+        this.isEnabled12 = true;
+        this.stateValue5 = 0;
+        performAction4();
     }
 
     public ImageViewPager(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f4763c = new ArrayList<>();
-        this.f4766f = -1;
-        this.f4767g = null;
-        this.f4768h = null;
-        this.f4779s = 1;
-        this.f4786z = -1;
-        this.f4760J = true;
-        this.f4762L = 0;
-        m5918a();
+        this.c1317bList = new ArrayList<>();
+        this.stateValue7 = -1;
+        this.parcelable = null;
+        this.classLoader = null;
+        this.stateValue9 = 1;
+        this.stateValue11 = -1;
+        this.isEnabled12 = true;
+        this.stateValue5 = 0;
+        performAction4();
     }
 
     /* renamed from: a */
-    void m5918a() {
+    void performAction4() {
         setWillNotDraw(false);
         setDescendantFocusability(AccessibilityEventCompat.TYPE_GESTURE_DETECTION_START);
         setFocusable(true);
         Context context = getContext();
-        this.f4769i = new Scroller(context, f4750b);
+        this.scroller = new Scroller(context, CONST_INTERPOLATOR);
         ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-        this.f4782v = ViewConfigurationCompat.getScaledPagingTouchSlop(viewConfiguration);
-        this.f4752B = viewConfiguration.getScaledMinimumFlingVelocity();
-        this.f4753C = viewConfiguration.getScaledMaximumFlingVelocity();
-        this.f4758H = new EdgeEffectCompat(context);
-        this.f4759I = new EdgeEffectCompat(context);
-        this.f4754D = context.getResources().getDisplayMetrics().density * 2500.0f;
-        this.f4755E = 0.4f;
-        this.f4756F = Math.round(getResources().getDisplayMetrics().density * 40.0f);
+        this.stateValue10 = ViewConfigurationCompat.getScaledPagingTouchSlop(viewConfiguration);
+        this.stateValue2 = viewConfiguration.getScaledMinimumFlingVelocity();
+        this.stateValue3 = viewConfiguration.getScaledMaximumFlingVelocity();
+        this.edgeEffectCompat = new EdgeEffectCompat(context);
+        this.edgeEffectCompat2 = new EdgeEffectCompat(context);
+        this.ratio = context.getResources().getDisplayMetrics().density * 2500.0f;
+        this.ratio2 = 0.4f;
+        this.stateValue4 = Math.round(getResources().getDisplayMetrics().density * 40.0f);
     }
 
     private void setScrollState(int i) {
-        if (this.f4762L != i) {
-            this.f4762L = i;
-            if (this.f4761K != null) {
-                this.f4761K.mo5864a(i);
+        if (this.stateValue5 != i) {
+            this.stateValue5 = i;
+            if (this.actionCallback4 != null) {
+                this.actionCallback4.updateContent26(i);
             }
         }
     }
 
     public void setAdapter(ImagePagerAdapter imagePagerAdapter) {
-        if (this.f4764d != null) {
-            this.f4764d.m5852a((ImagePagerAdapter.InterfaceC1329a) null);
-            this.f4764d.mo5856a(this);
-            for (int i = 0; i < this.f4763c.size(); i++) {
-                C1317b c1317b = this.f4763c.get(i);
-                this.f4764d.mo5854a(this, c1317b.f4793c, c1317b.f4792b);
+        if (this.imagePagerAdapter != null) {
+            this.imagePagerAdapter.setActionCallback24((ImagePagerAdapter.ActionCallback2) null);
+            this.imagePagerAdapter.handleView5(this);
+            for (int i = 0; i < this.c1317bList.size(); i++) {
+                ItemHolder2 c1317b = this.c1317bList.get(i);
+                this.imagePagerAdapter.handleView4(this, c1317b.stateValue12, c1317b.data2);
             }
-            this.f4764d.mo5850b(this);
-            this.f4763c.clear();
+            this.imagePagerAdapter.handleView3(this);
+            this.c1317bList.clear();
             removeAllViews();
-            this.f4765e = 0;
+            this.stateValue6 = 0;
             scrollTo(0, 0);
         }
-        this.f4764d = imagePagerAdapter;
-        if (this.f4764d != null) {
-            if (this.f4770j == null) {
-                this.f4770j = new C1316a();
+        this.imagePagerAdapter = imagePagerAdapter;
+        if (this.imagePagerAdapter != null) {
+            if (this.actionCallback25 == null) {
+                this.actionCallback25 = new ItemHolder();
             }
-            this.f4764d.m5852a(this.f4770j);
-            this.f4777q = false;
-            if (this.f4766f >= 0) {
-                this.f4764d.mo5857a(this.f4767g, this.f4768h);
-                m5912a(this.f4766f, false, true);
-                this.f4766f = -1;
-                this.f4767g = null;
-                this.f4768h = null;
+            this.imagePagerAdapter.setActionCallback24(this.actionCallback25);
+            this.isEnabled15 = false;
+            if (this.stateValue7 >= 0) {
+                this.imagePagerAdapter.handleParcelable(this.parcelable, this.classLoader);
+                updateContent2(this.stateValue7, false, true);
+                this.stateValue7 = -1;
+                this.parcelable = null;
+                this.classLoader = null;
                 return;
             }
-            m5906b();
+            performAction3();
         }
     }
 
     public ImagePagerAdapter getAdapter() {
-        return this.f4764d;
+        return this.imagePagerAdapter;
     }
 
     public void setCurrentItem(int i) {
-        this.f4777q = false;
-        m5912a(i, !this.f4760J, false);
+        this.isEnabled15 = false;
+        updateContent2(i, !this.isEnabled12, false);
     }
 
     /* renamed from: a */
-    public void m5913a(int i, boolean z) {
-        this.f4777q = false;
-        m5912a(i, z, false);
+    public void updateContent3(int i, boolean z) {
+        this.isEnabled15 = false;
+        updateContent2(i, z, false);
     }
 
     public int getCurrentItem() {
-        return this.f4765e;
+        return this.stateValue6;
     }
 
     /* renamed from: a */
-    void m5912a(int i, boolean z, boolean z2) {
-        m5911a(i, z, z2, 0);
+    void updateContent2(int i, boolean z, boolean z2) {
+        updateContent(i, z, z2, 0);
     }
 
     /* renamed from: a */
-    void m5911a(int i, boolean z, boolean z2, int i2) {
-        int i3 = this.f4765e;
-        if (this.f4764d == null || this.f4764d.mo5858a() <= 0) {
+    void updateContent(int i, boolean z, boolean z2, int i2) {
+        int i3 = this.stateValue6;
+        if (this.imagePagerAdapter == null || this.imagePagerAdapter.computeValue4() <= 0) {
             setScrollingCacheEnabled(false);
-        } else if (!z2 && this.f4765e == i && this.f4763c.size() != 0) {
+        } else if (!z2 && this.stateValue6 == i && this.c1317bList.size() != 0) {
             setScrollingCacheEnabled(false);
         } else {
             if (i < 0) {
                 i = 0;
-            } else if (i >= this.f4764d.mo5858a()) {
-                i = this.f4764d.mo5858a() - 1;
+            } else if (i >= this.imagePagerAdapter.computeValue4()) {
+                i = this.imagePagerAdapter.computeValue4() - 1;
             }
-            int i4 = this.f4779s;
-            if (i > this.f4765e + i4 || i < this.f4765e - i4) {
-                for (int i5 = 0; i5 < this.f4763c.size(); i5++) {
-                    this.f4763c.get(i5).f4794d = true;
+            int i4 = this.stateValue9;
+            if (i > this.stateValue6 + i4 || i < this.stateValue6 - i4) {
+                for (int i5 = 0; i5 < this.c1317bList.size(); i5++) {
+                    this.c1317bList.get(i5).isEnabled19 = true;
                 }
             }
-            boolean z3 = this.f4765e != i;
-            this.f4765e = i;
-            m5906b();
-            int width = (getWidth() + this.f4771k) * i;
+            boolean z3 = this.stateValue6 != i;
+            this.stateValue6 = i;
+            performAction3();
+            int width = (getWidth() + this.stateValue8) * i;
             if (z) {
-                m5915a(width, 0, i2);
-                if (z3 && this.f4761K != null) {
-                    this.f4761K.mo5862a(i, i3);
+                updateContent5(width, 0, i2);
+                if (z3 && this.actionCallback4 != null) {
+                    this.actionCallback4.updateContent24(i, i3);
                     return;
                 }
                 return;
             }
-            if (z3 && this.f4761K != null) {
-                this.f4761K.mo5862a(i, i3);
+            if (z3 && this.actionCallback4 != null) {
+                this.actionCallback4.updateContent24(i, i3);
             }
-            m5902e();
+            performAction2();
             scrollTo(width, 0);
         }
     }
 
-    public void setOnPageChangeListener(InterfaceC1318c interfaceC1318c) {
-        this.f4761K = interfaceC1318c;
+    public void setOnPageChangeListener(ActionCallback interfaceC1318c) {
+        this.actionCallback4 = interfaceC1318c;
     }
 
     public int getOffscreenPageLimit() {
-        return this.f4779s;
+        return this.stateValue9;
     }
 
     public void setOffscreenPageLimit(int i) {
         if (i < 1) {
             i = 1;
         }
-        if (i != this.f4779s) {
-            this.f4779s = i;
-            m5906b();
+        if (i != this.stateValue9) {
+            this.stateValue9 = i;
+            performAction3();
         }
     }
 
     public void setPageMargin(int i) {
-        int i2 = this.f4771k;
-        this.f4771k = i;
+        int i2 = this.stateValue8;
+        this.stateValue8 = i;
         int width = getWidth();
-        m5914a(width, width, i, i2);
+        updateContent4(width, width, i, i2);
         requestLayout();
     }
 
     public int getPageMargin() {
-        return this.f4771k;
+        return this.stateValue8;
     }
 
     public void setPageMarginDrawable(Drawable drawable) {
-        this.f4772l = drawable;
+        this.drawable2 = drawable;
         if (drawable != null) {
             refreshDrawableState();
         }
@@ -385,20 +385,20 @@ public class ImageViewPager extends ViewGroup {
 
     @Override // android.view.View
     protected boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.f4772l;
+        return super.verifyDrawable(drawable) || drawable == this.drawable2;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     protected void drawableStateChanged() {
         super.drawableStateChanged();
-        Drawable drawable = this.f4772l;
+        Drawable drawable = this.drawable2;
         if (drawable != null && drawable.isStateful()) {
             drawable.setState(getDrawableState());
         }
     }
 
     /* renamed from: a */
-    void m5915a(int i, int i2, int i3) {
+    void updateContent5(int i, int i2, int i3) {
         int i4;
         if (getChildCount() == 0) {
             setScrollingCacheEnabled(false);
@@ -409,87 +409,87 @@ public class ImageViewPager extends ViewGroup {
         int i5 = i - scrollX;
         int i6 = i2 - scrollY;
         if (i5 == 0 && i6 == 0) {
-            m5902e();
+            performAction2();
             setScrollState(0);
             return;
         }
         setScrollingCacheEnabled(true);
-        this.f4778r = true;
+        this.isEnabled16 = true;
         setScrollState(2);
-        int abs = (int) ((Math.abs(i5) / (getWidth() + this.f4771k)) * 100.0f);
+        int abs = (int) ((Math.abs(i5) / (getWidth() + this.stateValue8)) * 100.0f);
         int abs2 = Math.abs(i3);
         if (abs2 > 0) {
-            i4 = (int) (((abs / (abs2 / this.f4754D)) * this.f4755E) + abs);
+            i4 = (int) (((abs / (abs2 / this.ratio)) * this.ratio2) + abs);
         } else {
             i4 = abs + 100;
         }
-        this.f4769i.startScroll(scrollX, scrollY, i5, i6, Math.min(i4, 600));
+        this.scroller.startScroll(scrollX, scrollY, i5, i6, Math.min(i4, 600));
         invalidate();
     }
 
     /* renamed from: a */
-    void m5916a(int i, int i2) {
-        C1317b c1317b = new C1317b();
-        c1317b.f4793c = i;
-        c1317b.f4792b = this.f4764d.mo5855a(this, i);
+    void updateContent6(int i, int i2) {
+        ItemHolder2 c1317b = new ItemHolder2();
+        c1317b.stateValue12 = i;
+        c1317b.data2 = this.imagePagerAdapter.resolveResult(this, i);
         if (i2 < 0) {
-            this.f4763c.add(c1317b);
+            this.c1317bList.add(c1317b);
         } else {
-            this.f4763c.add(i2, c1317b);
+            this.c1317bList.add(i2, c1317b);
         }
     }
 
     /* renamed from: b */
-    void m5906b() {
-        C1317b c1317b;
-        if (this.f4764d != null && !this.f4777q && getWindowToken() != null) {
-            this.f4764d.mo5856a(this);
-            int i = this.f4779s;
-            int max = Math.max(0, this.f4765e - i);
-            int min = Math.min(this.f4764d.mo5858a() - 1, i + this.f4765e);
+    void performAction3() {
+        ItemHolder2 c1317b;
+        if (this.imagePagerAdapter != null && !this.isEnabled15 && getWindowToken() != null) {
+            this.imagePagerAdapter.handleView5(this);
+            int i = this.stateValue9;
+            int max = Math.max(0, this.stateValue6 - i);
+            int min = Math.min(this.imagePagerAdapter.computeValue4() - 1, i + this.stateValue6);
             int i2 = 0;
             int i3 = -1;
-            while (i2 < this.f4763c.size()) {
-                C1317b c1317b2 = this.f4763c.get(i2);
-                if ((c1317b2.f4793c < max || c1317b2.f4793c > min) && !c1317b2.f4794d) {
-                    this.f4763c.remove(i2);
+            while (i2 < this.c1317bList.size()) {
+                ItemHolder2 c1317b2 = this.c1317bList.get(i2);
+                if ((c1317b2.stateValue12 < max || c1317b2.stateValue12 > min) && !c1317b2.isEnabled19) {
+                    this.c1317bList.remove(i2);
                     i2--;
-                    this.f4764d.mo5854a(this, c1317b2.f4793c, c1317b2.f4792b);
-                } else if (i3 < min && c1317b2.f4793c > max) {
+                    this.imagePagerAdapter.handleView4(this, c1317b2.stateValue12, c1317b2.data2);
+                } else if (i3 < min && c1317b2.stateValue12 > max) {
                     int i4 = i3 + 1;
                     if (i4 < max) {
                         i4 = max;
                     }
-                    while (i4 <= min && i4 < c1317b2.f4793c) {
-                        m5916a(i4, i2);
+                    while (i4 <= min && i4 < c1317b2.stateValue12) {
+                        updateContent6(i4, i2);
                         i4++;
                         i2++;
                     }
                 }
                 int i5 = i2;
-                int i6 = c1317b2.f4793c;
+                int i6 = c1317b2.stateValue12;
                 int i7 = i5 + 1;
                 i3 = i6;
                 i2 = i7;
             }
-            int i8 = this.f4763c.size() > 0 ? this.f4763c.get(this.f4763c.size() - 1).f4793c : -1;
+            int i8 = this.c1317bList.size() > 0 ? this.c1317bList.get(this.c1317bList.size() - 1).stateValue12 : -1;
             if (i8 < min) {
                 int i9 = i8 + 1;
                 if (i9 <= max) {
                     i9 = max;
                 }
                 while (i9 <= min) {
-                    m5916a(i9, -1);
+                    updateContent6(i9, -1);
                     i9++;
                 }
             }
             int i10 = 0;
             while (true) {
-                if (i10 < this.f4763c.size()) {
-                    if (this.f4763c.get(i10).f4793c != this.f4765e) {
+                if (i10 < this.c1317bList.size()) {
+                    if (this.c1317bList.get(i10).stateValue12 != this.stateValue6) {
                         i10++;
                     } else {
-                        c1317b = this.f4763c.get(i10);
+                        c1317b = this.c1317bList.get(i10);
                         break;
                     }
                 } else {
@@ -497,16 +497,16 @@ public class ImageViewPager extends ViewGroup {
                     break;
                 }
             }
-            this.f4764d.m5849b(this, this.f4765e, c1317b != null ? c1317b.f4792b : null);
-            this.f4764d.mo5850b(this);
+            this.imagePagerAdapter.handleView(this, this.stateValue6, c1317b != null ? c1317b.data2 : null);
+            this.imagePagerAdapter.handleView3(this);
             if (hasFocus()) {
                 View findFocus = findFocus();
-                C1317b m5905b = findFocus != null ? m5905b(findFocus) : null;
-                if (m5905b == null || m5905b.f4793c != this.f4765e) {
+                ItemHolder2 getItemHolder2 = findFocus != null ? getItemHolder2(findFocus) : null;
+                if (getItemHolder2 == null || getItemHolder2.stateValue12 != this.stateValue6) {
                     for (int i11 = 0; i11 < getChildCount(); i11++) {
                         View childAt = getChildAt(i11);
-                        C1317b m5908a = m5908a(childAt);
-                        if (m5908a != null && m5908a.f4793c == this.f4765e && childAt.requestFocus(2)) {
+                        ItemHolder2 getItemHolder22 = getItemHolder22(childAt);
+                        if (getItemHolder22 != null && getItemHolder22.stateValue12 == this.stateValue6 && childAt.requestFocus(2)) {
                             return;
                         }
                     }
@@ -532,13 +532,13 @@ public class ImageViewPager extends ViewGroup {
         });
 
         /* renamed from: a */
-        private int f4787a;
+        private int stateValue13;
 
         /* renamed from: b */
-        private Parcelable f4788b;
+        private Parcelable parcelable2;
 
         /* renamed from: c */
-        private ClassLoader f4789c;
+        private ClassLoader classLoader2;
 
         public SavedState(Parcelable parcelable) {
             super(parcelable);
@@ -547,29 +547,29 @@ public class ImageViewPager extends ViewGroup {
         @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
-            parcel.writeInt(this.f4787a);
-            parcel.writeParcelable(this.f4788b, i);
+            parcel.writeInt(this.stateValue13);
+            parcel.writeParcelable(this.parcelable2, i);
         }
 
         public String toString() {
-            return "FragmentPager.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " position=" + this.f4787a + "}";
+            return "FragmentPager.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " position=" + this.stateValue13 + "}";
         }
 
         SavedState(Parcel parcel, ClassLoader classLoader) {
             super(parcel);
             classLoader = classLoader == null ? getClass().getClassLoader() : classLoader;
-            this.f4787a = parcel.readInt();
-            this.f4788b = parcel.readParcelable(classLoader);
-            this.f4789c = classLoader;
+            this.stateValue13 = parcel.readInt();
+            this.parcelable2 = parcel.readParcelable(classLoader);
+            this.classLoader2 = classLoader;
         }
     }
 
     @Override // android.view.View
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
-        savedState.f4787a = this.f4765e;
-        if (this.f4764d != null) {
-            savedState.f4788b = this.f4764d.mo5851b();
+        savedState.stateValue13 = this.stateValue6;
+        if (this.imagePagerAdapter != null) {
+            savedState.parcelable2 = this.imagePagerAdapter.getNull();
         }
         return savedState;
     }
@@ -582,34 +582,34 @@ public class ImageViewPager extends ViewGroup {
         }
         SavedState savedState = (SavedState) parcelable;
         super.onRestoreInstanceState(savedState.getSuperState());
-        if (this.f4764d != null) {
-            this.f4764d.mo5857a(savedState.f4788b, savedState.f4789c);
-            m5912a(savedState.f4787a, false, true);
+        if (this.imagePagerAdapter != null) {
+            this.imagePagerAdapter.handleParcelable(savedState.parcelable2, savedState.classLoader2);
+            updateContent2(savedState.stateValue13, false, true);
             return;
         }
-        this.f4766f = savedState.f4787a;
-        this.f4767g = savedState.f4788b;
-        this.f4768h = savedState.f4789c;
+        this.stateValue7 = savedState.stateValue13;
+        this.parcelable = savedState.parcelable2;
+        this.classLoader = savedState.classLoader2;
     }
 
     @Override // android.view.ViewGroup
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (this.f4775o) {
+        if (this.isEnabled13) {
             addViewInLayout(view, i, layoutParams);
-            view.measure(this.f4773m, this.f4774n);
+            view.measure(this.width, this.height);
             return;
         }
         super.addView(view, i, layoutParams);
     }
 
     /* renamed from: a */
-    C1317b m5908a(View view) {
+    ItemHolder2 getItemHolder22(View view) {
         int i = 0;
         while (true) {
             int i2 = i;
-            if (i2 < this.f4763c.size()) {
-                C1317b c1317b = this.f4763c.get(i2);
-                if (!this.f4764d.mo5853a(view, c1317b.f4792b)) {
+            if (i2 < this.c1317bList.size()) {
+                ItemHolder2 c1317b = this.c1317bList.get(i2);
+                if (!this.imagePagerAdapter.checkCondition12(view, c1317b.data2)) {
                     i = i2 + 1;
                 } else {
                     return c1317b;
@@ -621,7 +621,7 @@ public class ImageViewPager extends ViewGroup {
     }
 
     /* renamed from: b */
-    C1317b m5905b(View view) {
+    ItemHolder2 getItemHolder2(View view) {
         while (true) {
             ViewParent parent = view.getParent();
             if (parent != this) {
@@ -630,7 +630,7 @@ public class ImageViewPager extends ViewGroup {
                 }
                 view = (View) parent;
             } else {
-                return m5908a(view);
+                return getItemHolder22(view);
             }
         }
         return null;
@@ -639,22 +639,22 @@ public class ImageViewPager extends ViewGroup {
     @Override // android.view.ViewGroup, android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.f4760J = true;
+        this.isEnabled12 = true;
     }
 
     @Override // android.view.View
     protected void onMeasure(int i, int i2) {
         setMeasuredDimension(getDefaultSize(0, i), getDefaultSize(0, i2));
-        this.f4773m = View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), MeasureSpec.EXACTLY);
-        this.f4774n = View.MeasureSpec.makeMeasureSpec((getMeasuredHeight() - getPaddingTop()) - getPaddingBottom(), MeasureSpec.EXACTLY);
-        this.f4775o = true;
-        m5906b();
-        this.f4775o = false;
+        this.width = View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), MeasureSpec.EXACTLY);
+        this.height = View.MeasureSpec.makeMeasureSpec((getMeasuredHeight() - getPaddingTop()) - getPaddingBottom(), MeasureSpec.EXACTLY);
+        this.isEnabled13 = true;
+        performAction3();
+        this.isEnabled13 = false;
         int childCount = getChildCount();
         for (int i3 = 0; i3 < childCount; i3++) {
             View childAt = getChildAt(i3);
             if (childAt.getVisibility() != View.GONE) {
-                childAt.measure(this.f4773m, this.f4774n);
+                childAt.measure(this.width, this.height);
             }
         }
     }
@@ -663,99 +663,99 @@ public class ImageViewPager extends ViewGroup {
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i != i3) {
-            m5914a(i, i3, this.f4771k, this.f4771k);
+            updateContent4(i, i3, this.stateValue8, this.stateValue8);
         }
     }
 
     /* renamed from: a */
-    private void m5914a(int i, int i2, int i3, int i4) {
+    private void updateContent4(int i, int i2, int i3, int i4) {
         int i5 = i + i3;
         if (i2 > 0) {
             int scrollX = getScrollX();
             int i6 = i2 + i4;
             int i7 = (int) ((((scrollX % i6) / i6) + (scrollX / i6)) * i5);
             scrollTo(i7, getScrollY());
-            if (!this.f4769i.isFinished()) {
-                this.f4769i.startScroll(i7, 0, i5 * this.f4765e, 0, this.f4769i.getDuration() - this.f4769i.timePassed());
+            if (!this.scroller.isFinished()) {
+                this.scroller.startScroll(i7, 0, i5 * this.stateValue6, 0, this.scroller.getDuration() - this.scroller.timePassed());
                 return;
             }
             return;
         }
-        int i8 = this.f4765e * i5;
+        int i8 = this.stateValue6 * i5;
         if (i8 != getScrollX()) {
-            m5902e();
+            performAction2();
             scrollTo(i8, getScrollY());
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.f4775o = true;
-        m5906b();
-        this.f4775o = false;
+        this.isEnabled13 = true;
+        performAction3();
+        this.isEnabled13 = false;
         int childCount = getChildCount();
         int i5 = i3 - i;
         for (int i6 = 0; i6 < childCount; i6++) {
             View childAt = getChildAt(i6);
-            C1317b m5908a = m5908a(childAt);
-            if (childAt.getVisibility() != View.GONE && m5908a != null) {
-                int paddingLeft = (m5908a.f4793c * (this.f4771k + i5)) + getPaddingLeft();
+            ItemHolder2 getItemHolder22 = getItemHolder22(childAt);
+            if (childAt.getVisibility() != View.GONE && getItemHolder22 != null) {
+                int paddingLeft = (getItemHolder22.stateValue12 * (this.stateValue8 + i5)) + getPaddingLeft();
                 int paddingTop = getPaddingTop();
                 childAt.layout(paddingLeft, paddingTop, childAt.getMeasuredWidth() + paddingLeft, childAt.getMeasuredHeight() + paddingTop);
             }
         }
-        this.f4760J = false;
+        this.isEnabled12 = false;
     }
 
     @Override // android.view.View
     public void computeScroll() {
-        if (!this.f4769i.isFinished() && this.f4769i.computeScrollOffset()) {
+        if (!this.scroller.isFinished() && this.scroller.computeScrollOffset()) {
             int scrollX = getScrollX();
             int scrollY = getScrollY();
-            int currX = this.f4769i.getCurrX();
-            int currY = this.f4769i.getCurrY();
+            int currX = this.scroller.getCurrX();
+            int currY = this.scroller.getCurrY();
             if (scrollX != currX || scrollY != currY) {
                 scrollTo(currX, currY);
             }
-            if (this.f4761K != null) {
-                int width = getWidth() + this.f4771k;
+            if (this.actionCallback4 != null) {
+                int width = getWidth() + this.stateValue8;
                 int i = currX / width;
                 int i2 = currX % width;
-                this.f4761K.mo5863a(i, i2 / width, i2);
+                this.actionCallback4.updateContent25(i, i2 / width, i2);
             }
             invalidate();
             return;
         }
-        m5902e();
+        performAction2();
     }
 
     /* renamed from: e */
-    private void m5902e() {
-        boolean z = this.f4778r;
+    private void performAction2() {
+        boolean z = this.isEnabled16;
         if (z) {
             setScrollingCacheEnabled(false);
-            this.f4769i.abortAnimation();
+            this.scroller.abortAnimation();
             int scrollX = getScrollX();
             int scrollY = getScrollY();
-            int currX = this.f4769i.getCurrX();
-            int currY = this.f4769i.getCurrY();
+            int currX = this.scroller.getCurrX();
+            int currY = this.scroller.getCurrY();
             if (scrollX != currX || scrollY != currY) {
                 scrollTo(currX, currY);
             }
             setScrollState(0);
         }
-        this.f4777q = false;
-        this.f4778r = false;
+        this.isEnabled15 = false;
+        this.isEnabled16 = false;
         boolean z2 = z;
-        for (int i = 0; i < this.f4763c.size(); i++) {
-            C1317b c1317b = this.f4763c.get(i);
-            if (c1317b.f4794d) {
+        for (int i = 0; i < this.c1317bList.size(); i++) {
+            ItemHolder2 c1317b = this.c1317bList.get(i);
+            if (c1317b.isEnabled19) {
                 z2 = true;
-                c1317b.f4794d = false;
+                c1317b.isEnabled19 = false;
             }
         }
         if (z2) {
-            m5906b();
+            performAction3();
         }
     }
 
@@ -763,70 +763,70 @@ public class ImageViewPager extends ViewGroup {
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction() & 255;
         if (action == 3 || action == 1) {
-            this.f4780t = false;
-            this.f4781u = false;
-            this.f4786z = -1;
+            this.isEnabled17 = false;
+            this.isEnabled18 = false;
+            this.stateValue11 = -1;
             return false;
         }
         if (action != 0) {
-            if (this.f4780t) {
+            if (this.isEnabled17) {
                 return true;
             }
-            if (this.f4781u) {
+            if (this.isEnabled18) {
                 return false;
             }
         }
         switch (action) {
             case 0:
-                this.f4783w = motionEvent.getX();
-                this.f4784x = this.f4783w;
-                this.f4785y = motionEvent.getY();
-                this.f4786z = MotionEventCompat.getPointerId(motionEvent, 0);
-                if (this.f4762L == 2) {
-                    this.f4780t = true;
-                    this.f4781u = false;
+                this.ratio3 = motionEvent.getX();
+                this.ratio4 = this.ratio3;
+                this.ratio5 = motionEvent.getY();
+                this.stateValue11 = MotionEventCompat.getPointerId(motionEvent, 0);
+                if (this.stateValue5 == 2) {
+                    this.isEnabled17 = true;
+                    this.isEnabled18 = false;
                     setScrollState(1);
                     break;
                 } else {
-                    m5902e();
-                    this.f4780t = false;
-                    this.f4781u = false;
+                    performAction2();
+                    this.isEnabled17 = false;
+                    this.isEnabled18 = false;
                     break;
                 }
             case 2:
-                int i = this.f4786z;
+                int i = this.stateValue11;
                 if (i != -1) {
                     int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, i);
                     float x = MotionEventCompat.getX(motionEvent, findPointerIndex);
-                    float f = x - this.f4784x;
+                    float f = x - this.ratio4;
                     float abs = Math.abs(f);
                     float y = MotionEventCompat.getY(motionEvent, findPointerIndex);
-                    float abs2 = Math.abs(y - this.f4785y);
+                    float abs2 = Math.abs(y - this.ratio5);
                     int scrollX = getScrollX();
-                    if ((f <= 0.0f || scrollX != 0) && f < 0.0f && this.f4764d != null && scrollX >= ((this.f4764d.mo5858a() - 1) * getWidth()) - 1) {
+                    if ((f <= 0.0f || scrollX != 0) && f < 0.0f && this.imagePagerAdapter != null && scrollX >= ((this.imagePagerAdapter.computeValue4() - 1) * getWidth()) - 1) {
                     }
-                    if (m5907a(this, false, (int) f, (int) x, (int) y)) {
-                        this.f4784x = x;
-                        this.f4783w = this.f4784x;
-                        this.f4785y = y;
+                    if (checkCondition3(this, false, (int) f, (int) x, (int) y)) {
+                        this.ratio4 = x;
+                        this.ratio3 = this.ratio4;
+                        this.ratio5 = y;
                         return false;
-                    } else if (abs > this.f4782v && abs > abs2) {
-                        this.f4780t = true;
+                    } else if (abs > this.stateValue10 && abs > abs2) {
+                        this.isEnabled17 = true;
                         setScrollState(1);
-                        this.f4784x = x;
+                        this.ratio4 = x;
                         setScrollingCacheEnabled(true);
                         break;
-                    } else if (abs2 > this.f4782v) {
-                        this.f4781u = true;
+                    } else if (abs2 > this.stateValue10) {
+                        this.isEnabled18 = true;
                         break;
                     }
                 }
                 break;
             case 6:
-                m5909a(motionEvent);
+                handleMotionEvent(motionEvent);
                 break;
         }
-        return this.f4780t;
+        return this.isEnabled17;
     }
 
     @Override // android.view.View
@@ -834,110 +834,110 @@ public class ImageViewPager extends ViewGroup {
         boolean z;
         float f;
         boolean r0 = false;
-        if (this.f4757G) {
+        if (this.isEnabled7) {
             return true;
         }
-        if ((motionEvent.getAction() == 0 && motionEvent.getEdgeFlags() != 0) || this.f4764d == null || this.f4764d.mo5858a() == 0) {
+        if ((motionEvent.getAction() == 0 && motionEvent.getEdgeFlags() != 0) || this.imagePagerAdapter == null || this.imagePagerAdapter.computeValue4() == 0) {
             return false;
         }
-        if (this.f4751A == null) {
-            this.f4751A = VelocityTracker.obtain();
+        if (this.velocityTracker == null) {
+            this.velocityTracker = VelocityTracker.obtain();
         }
-        this.f4751A.addMovement(motionEvent);
+        this.velocityTracker.addMovement(motionEvent);
         switch (motionEvent.getAction() & 255) {
             case 0:
-                m5902e();
-                this.f4783w = motionEvent.getX();
-                this.f4784x = this.f4783w;
-                this.f4786z = MotionEventCompat.getPointerId(motionEvent, 0);
+                performAction2();
+                this.ratio3 = motionEvent.getX();
+                this.ratio4 = this.ratio3;
+                this.stateValue11 = MotionEventCompat.getPointerId(motionEvent, 0);
                 break;
             case 1:
-                if (this.f4780t) {
-                    VelocityTracker velocityTracker = this.f4751A;
-                    velocityTracker.computeCurrentVelocity(1000, this.f4753C);
-                    int xVelocity = (int) VelocityTrackerCompat.getXVelocity(velocityTracker, this.f4786z);
-                    this.f4777q = true;
-                    int width = this.f4771k + getWidth();
+                if (this.isEnabled17) {
+                    VelocityTracker velocityTracker = this.velocityTracker;
+                    velocityTracker.computeCurrentVelocity(1000, this.stateValue3);
+                    int xVelocity = (int) VelocityTrackerCompat.getXVelocity(velocityTracker, this.stateValue11);
+                    this.isEnabled15 = true;
+                    int width = this.stateValue8 + getWidth();
                     int scrollX = getScrollX();
                     int i = scrollX / width;
                     int i2 = scrollX % width;
                     if (xVelocity > 0.0f) {
-                        if (width - i2 <= this.f4756F) {
+                        if (width - i2 <= this.stateValue4) {
                             i++;
                         }
-                    } else if (i2 > this.f4756F) {
+                    } else if (i2 > this.stateValue4) {
                         i++;
                     }
-                    m5911a(i, true, true, xVelocity);
-                    this.f4786z = -1;
-                    m5901f();
-                    r0 = this.f4758H.onRelease() | this.f4759I.onRelease();
+                    updateContent(i, true, true, xVelocity);
+                    this.stateValue11 = -1;
+                    performAction();
+                    r0 = this.edgeEffectCompat.onRelease() | this.edgeEffectCompat2.onRelease();
                     break;
                 }
                 break;
             case 2:
-                if (!this.f4780t) {
-                    int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, this.f4786z);
+                if (!this.isEnabled17) {
+                    int findPointerIndex = MotionEventCompat.findPointerIndex(motionEvent, this.stateValue11);
                     if (findPointerIndex < 0) {
                         return true;
                     }
                     float x = MotionEventCompat.getX(motionEvent, findPointerIndex);
-                    float abs = Math.abs(x - this.f4784x);
-                    float abs2 = Math.abs(MotionEventCompat.getY(motionEvent, findPointerIndex) - this.f4785y);
-                    if (abs > this.f4782v && abs > abs2) {
-                        this.f4780t = true;
-                        this.f4784x = x;
+                    float abs = Math.abs(x - this.ratio4);
+                    float abs2 = Math.abs(MotionEventCompat.getY(motionEvent, findPointerIndex) - this.ratio5);
+                    if (abs > this.stateValue10 && abs > abs2) {
+                        this.isEnabled17 = true;
+                        this.ratio4 = x;
                         setScrollState(1);
                         setScrollingCacheEnabled(true);
                     }
                 }
-                if (this.f4780t) {
-                    float x2 = MotionEventCompat.getX(motionEvent, MotionEventCompat.findPointerIndex(motionEvent, this.f4786z));
-                    float f2 = this.f4784x - x2;
-                    this.f4784x = x2;
+                if (this.isEnabled17) {
+                    float x2 = MotionEventCompat.getX(motionEvent, MotionEventCompat.findPointerIndex(motionEvent, this.stateValue11));
+                    float f2 = this.ratio4 - x2;
+                    this.ratio4 = x2;
                     float scrollX2 = getScrollX() + f2;
                     int width2 = getWidth();
-                    int i3 = width2 + this.f4771k;
-                    int mo5858a = this.f4764d.mo5858a() - 1;
-                    float max = Math.max(0, (this.f4765e - 1) * i3);
-                    float min = Math.min(this.f4765e + 1, mo5858a) * i3;
+                    int i3 = width2 + this.stateValue8;
+                    int computeValue4 = this.imagePagerAdapter.computeValue4() - 1;
+                    float max = Math.max(0, (this.stateValue6 - 1) * i3);
+                    float min = Math.min(this.stateValue6 + 1, computeValue4) * i3;
                     if (scrollX2 < max) {
-                        z = max == 0.0f ? this.f4758H.onPull((-scrollX2) / width2) : false;
+                        z = max == 0.0f ? this.edgeEffectCompat.onPull((-scrollX2) / width2) : false;
                         f = max;
                     } else if (scrollX2 > min) {
-                        z = min == ((float) (mo5858a * i3)) ? this.f4759I.onPull((scrollX2 - min) / width2) : false;
+                        z = min == ((float) (computeValue4 * i3)) ? this.edgeEffectCompat2.onPull((scrollX2 - min) / width2) : false;
                         f = min;
                     } else {
                         z = false;
                         f = scrollX2;
                     }
-                    this.f4784x += f - ((int) f);
+                    this.ratio4 += f - ((int) f);
                     scrollTo((int) f, getScrollY());
-                    if (this.f4761K != null) {
+                    if (this.actionCallback4 != null) {
                         int i4 = ((int) f) % i3;
-                        this.f4761K.mo5863a(((int) f) / i3, i4 / i3, i4);
+                        this.actionCallback4.updateContent25(((int) f) / i3, i4 / i3, i4);
                     }
                     r0 = z;
                     break;
                 }
                 break;
             case 3:
-                if (this.f4780t) {
-                    m5912a(this.f4765e, true, true);
-                    this.f4786z = -1;
-                    m5901f();
-                    r0 = this.f4758H.onRelease() | this.f4759I.onRelease();
+                if (this.isEnabled17) {
+                    updateContent2(this.stateValue6, true, true);
+                    this.stateValue11 = -1;
+                    performAction();
+                    r0 = this.edgeEffectCompat.onRelease() | this.edgeEffectCompat2.onRelease();
                     break;
                 }
                 break;
             case 5:
                 int actionIndex = MotionEventCompat.getActionIndex(motionEvent);
-                this.f4784x = MotionEventCompat.getX(motionEvent, actionIndex);
-                this.f4786z = MotionEventCompat.getPointerId(motionEvent, actionIndex);
+                this.ratio4 = MotionEventCompat.getX(motionEvent, actionIndex);
+                this.stateValue11 = MotionEventCompat.getPointerId(motionEvent, actionIndex);
                 break;
             case 6:
-                m5909a(motionEvent);
-                this.f4784x = MotionEventCompat.getX(motionEvent, MotionEventCompat.findPointerIndex(motionEvent, this.f4786z));
+                handleMotionEvent(motionEvent);
+                this.ratio4 = MotionEventCompat.getX(motionEvent, MotionEventCompat.findPointerIndex(motionEvent, this.stateValue11));
                 break;
         }
         if (r0) {
@@ -951,30 +951,30 @@ public class ImageViewPager extends ViewGroup {
         super.draw(canvas);
         boolean z = false;
         int overScrollMode = ViewCompat.getOverScrollMode(this);
-        if (overScrollMode == 0 || (overScrollMode == 1 && this.f4764d != null && this.f4764d.mo5858a() > 1)) {
-            if (!this.f4758H.isFinished()) {
+        if (overScrollMode == 0 || (overScrollMode == 1 && this.imagePagerAdapter != null && this.imagePagerAdapter.computeValue4() > 1)) {
+            if (!this.edgeEffectCompat.isFinished()) {
                 int save = canvas.save();
                 int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
                 canvas.rotate(270.0f);
                 canvas.translate((-height) + getPaddingTop(), 0.0f);
-                this.f4758H.setSize(height, getWidth());
-                z = false | this.f4758H.draw(canvas);
+                this.edgeEffectCompat.setSize(height, getWidth());
+                z = false | this.edgeEffectCompat.draw(canvas);
                 canvas.restoreToCount(save);
             }
-            if (!this.f4759I.isFinished()) {
+            if (!this.edgeEffectCompat2.isFinished()) {
                 int save2 = canvas.save();
                 int width = getWidth();
                 int height2 = (getHeight() - getPaddingTop()) - getPaddingBottom();
-                int mo5858a = this.f4764d != null ? this.f4764d.mo5858a() : 1;
+                int computeValue4 = this.imagePagerAdapter != null ? this.imagePagerAdapter.computeValue4() : 1;
                 canvas.rotate(90.0f);
-                canvas.translate(-getPaddingTop(), ((-mo5858a) * (this.f4771k + width)) + this.f4771k);
-                this.f4759I.setSize(height2, width);
-                z |= this.f4759I.draw(canvas);
+                canvas.translate(-getPaddingTop(), ((-computeValue4) * (this.stateValue8 + width)) + this.stateValue8);
+                this.edgeEffectCompat2.setSize(height2, width);
+                z |= this.edgeEffectCompat2.draw(canvas);
                 canvas.restoreToCount(save2);
             }
         } else {
-            this.f4758H.finish();
-            this.f4759I.finish();
+            this.edgeEffectCompat.finish();
+            this.edgeEffectCompat2.finish();
         }
         if (z) {
             invalidate();
@@ -984,56 +984,56 @@ public class ImageViewPager extends ViewGroup {
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (this.f4771k > 0 && this.f4772l != null) {
+        if (this.stateValue8 > 0 && this.drawable2 != null) {
             int scrollX = getScrollX();
             int width = getWidth();
-            int i = scrollX % (this.f4771k + width);
+            int i = scrollX % (this.stateValue8 + width);
             if (i != 0) {
                 int i2 = (scrollX - i) + width;
-                this.f4772l.setBounds(i2, 0, this.f4771k + i2, getHeight());
-                this.f4772l.draw(canvas);
+                this.drawable2.setBounds(i2, 0, this.stateValue8 + i2, getHeight());
+                this.drawable2.draw(canvas);
             }
         }
     }
 
     /* renamed from: a */
-    private void m5909a(MotionEvent motionEvent) {
+    private void handleMotionEvent(MotionEvent motionEvent) {
         int actionIndex = MotionEventCompat.getActionIndex(motionEvent);
-        if (MotionEventCompat.getPointerId(motionEvent, actionIndex) == this.f4786z) {
+        if (MotionEventCompat.getPointerId(motionEvent, actionIndex) == this.stateValue11) {
             int i = actionIndex == 0 ? 1 : 0;
-            this.f4784x = MotionEventCompat.getX(motionEvent, i);
-            this.f4786z = MotionEventCompat.getPointerId(motionEvent, i);
-            if (this.f4751A != null) {
-                this.f4751A.clear();
+            this.ratio4 = MotionEventCompat.getX(motionEvent, i);
+            this.stateValue11 = MotionEventCompat.getPointerId(motionEvent, i);
+            if (this.velocityTracker != null) {
+                this.velocityTracker.clear();
             }
         }
     }
 
     /* renamed from: f */
-    private void m5901f() {
-        this.f4780t = false;
-        this.f4781u = false;
-        if (this.f4751A != null) {
-            this.f4751A.recycle();
-            this.f4751A = null;
+    private void performAction() {
+        this.isEnabled17 = false;
+        this.isEnabled18 = false;
+        if (this.velocityTracker != null) {
+            this.velocityTracker.recycle();
+            this.velocityTracker = null;
         }
     }
 
     private void setScrollingCacheEnabled(boolean z) {
-        if (this.f4776p != z) {
-            this.f4776p = z;
+        if (this.isEnabled14 != z) {
+            this.isEnabled14 = z;
         }
     }
 
     /* renamed from: a */
-    protected boolean m5907a(View view, boolean z, int i, int i2, int i3) {
+    protected boolean checkCondition3(View view, boolean z, int i, int i2, int i3) {
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
             int scrollX = view.getScrollX();
             int scrollY = view.getScrollY();
             for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
                 View childAt = viewGroup.getChildAt(childCount);
-                if (i2 + scrollX >= childAt.getLeft() && i2 + scrollX < childAt.getRight() && i3 + scrollY >= childAt.getTop() && i3 + scrollY < childAt.getBottom() && m5907a(childAt, true, i, (i2 + scrollX) - childAt.getLeft(), (i3 + scrollY) - childAt.getTop())) {
+                if (i2 + scrollX >= childAt.getLeft() && i2 + scrollX < childAt.getRight() && i3 + scrollY >= childAt.getTop() && i3 + scrollY < childAt.getBottom() && checkCondition3(childAt, true, i, (i2 + scrollX) - childAt.getLeft(), (i3 + scrollY) - childAt.getTop())) {
                     return true;
                 }
             }
@@ -1043,35 +1043,35 @@ public class ImageViewPager extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return super.dispatchKeyEvent(keyEvent) || m5910a(keyEvent);
+        return super.dispatchKeyEvent(keyEvent) || checkCondition4(keyEvent);
     }
 
     /* renamed from: a */
-    public boolean m5910a(KeyEvent keyEvent) {
+    public boolean checkCondition4(KeyEvent keyEvent) {
         if (keyEvent.getAction() != 0) {
             return false;
         }
         switch (keyEvent.getKeyCode()) {
             case 21:
-                return m5917a(17);
+                return checkCondition5(17);
             case 22:
-                return m5917a(66);
+                return checkCondition5(66);
             case 61 /* 61 */:
                 if (keyEvent.hasNoModifiers()) {
-                    return m5917a(2);
+                    return checkCondition5(2);
                 }
                 if (!keyEvent.hasModifiers(1)) {
                     return false;
                 }
-                return m5917a(1);
+                return checkCondition5(1);
             default:
                 return false;
         }
     }
 
     /* renamed from: a */
-    public boolean m5917a(int i) {
-        boolean m5904c;
+    public boolean checkCondition5(int i) {
+        boolean checkCondition2;
         View findFocus = findFocus();
         if (findFocus == this) {
             findFocus = null;
@@ -1080,61 +1080,61 @@ public class ImageViewPager extends ViewGroup {
         if (findNextFocus != null && findNextFocus != findFocus) {
             if (i == 17) {
                 if (findFocus != null && findNextFocus.getLeft() >= findFocus.getLeft()) {
-                    m5904c = m5904c();
+                    checkCondition2 = checkCondition2();
                 } else {
-                    m5904c = findNextFocus.requestFocus();
+                    checkCondition2 = findNextFocus.requestFocus();
                 }
             } else {
                 if (i == 66) {
                     if (findFocus != null && findNextFocus.getLeft() <= findFocus.getLeft()) {
-                        m5904c = m5903d();
+                        checkCondition2 = checkCondition();
                     } else {
-                        m5904c = findNextFocus.requestFocus();
+                        checkCondition2 = findNextFocus.requestFocus();
                     }
                 }
-                m5904c = false;
+                checkCondition2 = false;
             }
         } else if (i == 17 || i == 1) {
-            m5904c = m5904c();
+            checkCondition2 = checkCondition2();
         } else {
             if (i == 66 || i == 2) {
-                m5904c = m5903d();
+                checkCondition2 = checkCondition();
             }
-            m5904c = false;
+            checkCondition2 = false;
         }
-        if (m5904c) {
+        if (checkCondition2) {
             playSoundEffect(SoundEffectConstants.getContantForFocusDirection(i));
         }
-        return m5904c;
+        return checkCondition2;
     }
 
     /* renamed from: c */
-    boolean m5904c() {
-        if (this.f4765e > 0) {
-            m5913a(this.f4765e - 1, true);
+    boolean checkCondition2() {
+        if (this.stateValue6 > 0) {
+            updateContent3(this.stateValue6 - 1, true);
             return true;
         }
         return false;
     }
 
     /* renamed from: d */
-    boolean m5903d() {
-        if (this.f4764d == null || this.f4765e >= this.f4764d.mo5858a() - 1) {
+    boolean checkCondition() {
+        if (this.imagePagerAdapter == null || this.stateValue6 >= this.imagePagerAdapter.computeValue4() - 1) {
             return false;
         }
-        m5913a(this.f4765e + 1, true);
+        updateContent3(this.stateValue6 + 1, true);
         return true;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public void addFocusables(ArrayList<View> arrayList, int i, int i2) {
-        C1317b m5908a;
+        ItemHolder2 getItemHolder22;
         int size = arrayList.size();
         int descendantFocusability = getDescendantFocusability();
         if (descendantFocusability != 393216) {
             for (int i3 = 0; i3 < getChildCount(); i3++) {
                 View childAt = getChildAt(i3);
-                if (childAt.getVisibility() == View.VISIBLE && (m5908a = m5908a(childAt)) != null && m5908a.f4793c == this.f4765e) {
+                if (childAt.getVisibility() == View.VISIBLE && (getItemHolder22 = getItemHolder22(childAt)) != null && getItemHolder22.stateValue12 == this.stateValue6) {
                     childAt.addFocusables(arrayList, i, i2);
                 }
             }
@@ -1148,10 +1148,10 @@ public class ImageViewPager extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public void addTouchables(ArrayList<View> arrayList) {
-        C1317b m5908a;
+        ItemHolder2 getItemHolder22;
         for (int i = 0; i < getChildCount(); i++) {
             View childAt = getChildAt(i);
-            if (childAt.getVisibility() == View.VISIBLE && (m5908a = m5908a(childAt)) != null && m5908a.f4793c == this.f4765e) {
+            if (childAt.getVisibility() == View.VISIBLE && (getItemHolder22 = getItemHolder22(childAt)) != null && getItemHolder22.stateValue12 == this.stateValue6) {
                 childAt.addTouchables(arrayList);
             }
         }
@@ -1160,7 +1160,7 @@ public class ImageViewPager extends ViewGroup {
     @Override // android.view.ViewGroup
     protected boolean onRequestFocusInDescendants(int i, Rect rect) {
         int i2;
-        C1317b m5908a;
+        ItemHolder2 getItemHolder22;
         int i3 = -1;
         int childCount = getChildCount();
         if ((i & 2) != 0) {
@@ -1172,7 +1172,7 @@ public class ImageViewPager extends ViewGroup {
         }
         while (i2 != childCount) {
             View childAt = getChildAt(i2);
-            if (childAt.getVisibility() == View.VISIBLE && (m5908a = m5908a(childAt)) != null && m5908a.f4793c == this.f4765e && childAt.requestFocus(i, rect)) {
+            if (childAt.getVisibility() == View.VISIBLE && (getItemHolder22 = getItemHolder22(childAt)) != null && getItemHolder22.stateValue12 == this.stateValue6 && childAt.requestFocus(i, rect)) {
                 return true;
             }
             i2 += i3;
@@ -1182,11 +1182,11 @@ public class ImageViewPager extends ViewGroup {
 
     @Override // android.view.View
     public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        C1317b m5908a;
+        ItemHolder2 getItemHolder22;
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
-            if (childAt.getVisibility() == View.VISIBLE && (m5908a = m5908a(childAt)) != null && m5908a.f4793c == this.f4765e && childAt.dispatchPopulateAccessibilityEvent(accessibilityEvent)) {
+            if (childAt.getVisibility() == View.VISIBLE && (getItemHolder22 = getItemHolder22(childAt)) != null && getItemHolder22.stateValue12 == this.stateValue6 && childAt.dispatchPopulateAccessibilityEvent(accessibilityEvent)) {
                 return true;
             }
         }
@@ -1195,8 +1195,8 @@ public class ImageViewPager extends ViewGroup {
 
     /* renamed from: com.sds.android.ttpod.component.scaleimage.ImageViewPager$a */
     /* loaded from: classes.dex */
-    private class C1316a implements ImagePagerAdapter.InterfaceC1329a {
-        private C1316a() {
+    private class ItemHolder implements ImagePagerAdapter.ActionCallback2 {
+        private ItemHolder() {
         }
     }
 }

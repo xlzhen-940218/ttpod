@@ -33,42 +33,42 @@ import java.util.concurrent.Future;
 public class ReceiveSongClient {
 
     /* renamed from: b */
-    private DataTransferListener f3720b;
+    private DataTransferListener dataTransferListener;
 
     /* renamed from: c */
-    private Handler f3721c;
+    private Handler handler;
 
     /* renamed from: d */
-    private String f3722d;
+    private String text;
 
     /* renamed from: f */
-    private SocketClient f3724f;
+    private SocketClient socketClient;
 
     /* renamed from: a */
-    private String f3719a = TTPodConfig.getSongPath();
+    private String filePath = TTPodConfig.getSongPath();
 
     /* renamed from: e */
-    private ExecutorService f3723e = Executors.newFixedThreadPool(1);
+    private ExecutorService executorService = Executors.newFixedThreadPool(1);
 
     /* renamed from: g */
-    private boolean f3725g = false;
+    private boolean isEnabled = false;
 
     /* compiled from: ReceiveSongClient.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.e$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1118a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5779a();
+        void performAction14();
     }
 
     public ReceiveSongClient(String str, Handler handler, DataTransferListener dataTransferListener) {
-        this.f3722d = str;
-        this.f3720b = dataTransferListener;
-        this.f3721c = handler;
-        if (TextUtils.isEmpty(this.f3719a)) {
+        this.text = str;
+        this.dataTransferListener = dataTransferListener;
+        this.handler = handler;
+        if (TextUtils.isEmpty(this.filePath)) {
             throw new IllegalArgumentException("storeDir must be valid");
         }
-        File file = new File(this.f3719a);
+        File file = new File(this.filePath);
         if (!file.mkdirs() && !file.isDirectory()) {
             throw new IllegalArgumentException("storeDir must be valid");
         }
@@ -76,23 +76,23 @@ public class ReceiveSongClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7088a(InputStream inputStream) {
+    public void handleInputStream2(InputStream inputStream) {
         try {
             BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
             int parseInt = Integer.parseInt(bufferedReader.readLine());
             LogUtils.info("ReceiveSongClient", "count = " + parseInt);
-            Message obtainMessage = this.f3721c.obtainMessage();
+            Message obtainMessage = this.handler.obtainMessage();
             obtainMessage.what = ApShareReceiveFragment.WHAT_GET_SHARED_LIST_COMPLETE;
             obtainMessage.obj = Integer.valueOf(parseInt);
-            this.f3721c.sendMessage(obtainMessage);
+            this.handler.sendMessage(obtainMessage);
             for (int i = 0; i < parseInt; i++) {
-                final TransmittableMediaItem m7118a = ApShareUtils.m7118a(bufferedReader);
-                if (m7118a != null) {
-                    this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.1
+                final TransmittableMediaItem getTransmittableMediaItem2 = ApShareUtils.getTransmittableMediaItem2(bufferedReader);
+                if (getTransmittableMediaItem2 != null) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.1
                         @Override // java.lang.Runnable
                         public void run() {
-                            if (ReceiveSongClient.this.f3720b != null) {
-                                ReceiveSongClient.this.f3720b.mo7107d(m7118a);
+                            if (ReceiveSongClient.this.dataTransferListener != null) {
+                                ReceiveSongClient.this.dataTransferListener.handleTransmittableMediaItem(getTransmittableMediaItem2);
                             }
                         }
                     });
@@ -110,7 +110,7 @@ public class ReceiveSongClient {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void m7087a(InputStream inputStream, TransmittableMediaItem transmittableMediaItem) {
+    public void handleInputStream(InputStream inputStream, TransmittableMediaItem transmittableMediaItem) {
         long j;
         FileOutputStream fileOutputStream;
         int read;
@@ -120,15 +120,15 @@ public class ReceiveSongClient {
         Throwable th;
         Exception e;
         File file = null;
-        MediaItem m7119a = ApShareUtils.m7119a(transmittableMediaItem.m5772a());
-        final TransmittableMediaItem transmittableMediaItem2 = new TransmittableMediaItem(m7119a);
+        MediaItem getMediaItem = ApShareUtils.getMediaItem(transmittableMediaItem.getMediaItem());
+        final TransmittableMediaItem transmittableMediaItem2 = new TransmittableMediaItem(getMediaItem);
         try {
-            String str = ApShareUtils.m7115a(m7119a.getTitle().trim(), "") + "." + ApShareUtils.m7111b(m7119a.getLocalDataSource());
-            String str2 = this.f3719a.endsWith(File.separator) ? this.f3719a + str : this.f3719a + File.separatorChar + str;
-            m7119a.setLocalDataSource(str2);
+            String str = ApShareUtils.buildText2(getMediaItem.getTitle().trim(), "") + "." + ApShareUtils.buildText(getMediaItem.getLocalDataSource());
+            String str2 = this.filePath.endsWith(File.separator) ? this.filePath + str : this.filePath + File.separatorChar + str;
+            getMediaItem.setLocalDataSource(str2);
             File file2 = new File(str2);
             try {
-                m7089a(file2);
+                handleFile(file2);
                 FileOutputStream fileOutputStream3 = new FileOutputStream(str2);
                 do {
                     try {
@@ -138,16 +138,16 @@ public class ReceiveSongClient {
                         }
                         fileOutputStream3.write(bArr, 0, read);
                         j2 += read;
-                        if (this.f3720b != null) {
+                        if (this.dataTransferListener != null) {
                             long finalJ = j2;
-                            this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.2
+                            this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.2
                                 @Override // java.lang.Runnable
                                 public void run() {
-                                    ReceiveSongClient.this.f3720b.mo7108a(transmittableMediaItem2, finalJ);
+                                    ReceiveSongClient.this.dataTransferListener.refreshListData6(transmittableMediaItem2, finalJ);
                                 }
                             });
                         }
-                        if (j2 >= m7119a.getSize()) {
+                        if (j2 >= getMediaItem.getSize()) {
                             break;
                         }
                     } catch (Exception e1) {
@@ -157,27 +157,27 @@ public class ReceiveSongClient {
                         file = file2;
                         try {
                             LogUtils.error("ReceiveSongClient", e.getMessage(), e);
-                            if (this.f3720b != null && j == m7119a.getSize()) {
-                                this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.3
+                            if (this.dataTransferListener != null && j == getMediaItem.getSize()) {
+                                this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.3
                                     @Override // java.lang.Runnable
                                     public void run() {
-                                        ReceiveSongClient.this.f3720b.mo7106e(transmittableMediaItem2);
+                                        ReceiveSongClient.this.dataTransferListener.refreshListData5(transmittableMediaItem2);
                                     }
                                 });
-                                MediaItem fromLocalFile = MediaItemUtils.fromLocalFile(m7119a.getLocalDataSource());
+                                MediaItem fromLocalFile = MediaItemUtils.fromLocalFile(getMediaItem.getLocalDataSource());
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, fromLocalFile));
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, fromLocalFile));
-                            } else if (this.f3720b != null) {
+                            } else if (this.dataTransferListener != null) {
                                 LogUtils.info("ReceiveSongClient", "[apshare]-transfer canceled");
-                                if (this.f3720b != null) {
-                                    this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.4
+                                if (this.dataTransferListener != null) {
+                                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.4
                                         @Override // java.lang.Runnable
                                         public void run() {
-                                            ReceiveSongClient.this.f3720b.mo7104g(transmittableMediaItem2);
+                                            ReceiveSongClient.this.dataTransferListener.refreshListData3(transmittableMediaItem2);
                                         }
                                     });
                                 }
-                                m7089a(file);
+                                handleFile(file);
                             }
                             if (fileOutputStream != null) {
                                 try {
@@ -193,27 +193,27 @@ public class ReceiveSongClient {
                             th = th1;
                             fileOutputStream2 = fileOutputStream;
                             j2 = j;
-                            if (this.f3720b == null && j2 == m7119a.getSize()) {
-                                this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.3
+                            if (this.dataTransferListener == null && j2 == getMediaItem.getSize()) {
+                                this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.3
                                     @Override // java.lang.Runnable
                                     public void run() {
-                                        ReceiveSongClient.this.f3720b.mo7106e(transmittableMediaItem2);
+                                        ReceiveSongClient.this.dataTransferListener.refreshListData5(transmittableMediaItem2);
                                     }
                                 });
-                                MediaItem m4712a2 = MediaItemUtils.fromLocalFile(m7119a.getLocalDataSource());
+                                MediaItem m4712a2 = MediaItemUtils.fromLocalFile(getMediaItem.getLocalDataSource());
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, m4712a2));
                                 CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, m4712a2));
-                            } else if (this.f3720b != null) {
+                            } else if (this.dataTransferListener != null) {
                                 LogUtils.info("ReceiveSongClient", "[apshare]-transfer canceled");
-                                if (this.f3720b != null) {
-                                    this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.4
+                                if (this.dataTransferListener != null) {
+                                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.4
                                         @Override // java.lang.Runnable
                                         public void run() {
-                                            ReceiveSongClient.this.f3720b.mo7104g(transmittableMediaItem2);
+                                            ReceiveSongClient.this.dataTransferListener.refreshListData3(transmittableMediaItem2);
                                         }
                                     });
                                 }
-                                m7089a(file);
+                                handleFile(file);
                             }
                             if (fileOutputStream2 != null) {
                                 try {
@@ -228,9 +228,9 @@ public class ReceiveSongClient {
                         th = th2;
                         fileOutputStream2 = fileOutputStream3;
                         file = file2;
-                        if (this.f3720b == null) {
+                        if (this.dataTransferListener == null) {
                         }
-                        if (this.f3720b != null) {
+                        if (this.dataTransferListener != null) {
                         }
                         if (fileOutputStream2 != null) {
                         }
@@ -238,28 +238,28 @@ public class ReceiveSongClient {
                     }
                 } while (read > 0);
                 fileOutputStream3.flush();
-                LogUtils.info("ReceiveSongClient", "=== 下载完成..." + m7119a.getTitle() + ", transfer size = " + j2 + " === ");
-                if (this.f3720b != null && j2 == m7119a.getSize()) {
-                    this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.3
+                LogUtils.info("ReceiveSongClient", "=== 下载完成..." + getMediaItem.getTitle() + ", transfer size = " + j2 + " === ");
+                if (this.dataTransferListener != null && j2 == getMediaItem.getSize()) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.3
                         @Override // java.lang.Runnable
                         public void run() {
-                            ReceiveSongClient.this.f3720b.mo7106e(transmittableMediaItem2);
+                            ReceiveSongClient.this.dataTransferListener.refreshListData5(transmittableMediaItem2);
                         }
                     });
-                    MediaItem m4712a3 = MediaItemUtils.fromLocalFile(m7119a.getLocalDataSource());
+                    MediaItem m4712a3 = MediaItemUtils.fromLocalFile(getMediaItem.getLocalDataSource());
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_RECENTLY_ADD, m4712a3));
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.ADD_MEDIA_ITEM, MediaStorage.GROUP_ID_ALL_LOCAL, m4712a3));
-                } else if (this.f3720b != null) {
+                } else if (this.dataTransferListener != null) {
                     LogUtils.info("ReceiveSongClient", "[apshare]-transfer canceled");
-                    if (this.f3720b != null) {
-                        this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.4
+                    if (this.dataTransferListener != null) {
+                        this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.4
                             @Override // java.lang.Runnable
                             public void run() {
-                                ReceiveSongClient.this.f3720b.mo7104g(transmittableMediaItem2);
+                                ReceiveSongClient.this.dataTransferListener.refreshListData3(transmittableMediaItem2);
                             }
                         });
                     }
-                    m7089a(file2);
+                    handleFile(file2);
                 }
                 if (fileOutputStream3 != null) {
                     try {
@@ -287,7 +287,7 @@ public class ReceiveSongClient {
     }
 
     /* renamed from: a */
-    private void m7089a(File file) {
+    private void handleFile(File file) {
         if (file != null && file.exists()) {
             file.delete();
         }
@@ -297,129 +297,129 @@ public class ReceiveSongClient {
     /* compiled from: ReceiveSongClient.java */
     /* renamed from: com.sds.android.ttpod.component.apshare.e$5 */
     /* loaded from: classes.dex */
-    public class CallableC11055 implements Callable<Boolean> {
+    public class ItemHolder implements Callable<Boolean> {
 
         /* renamed from: a */
-        final /* synthetic */ String f3735a;
+        final /* synthetic */ String text2;
 
         /* renamed from: b */
-        final /* synthetic */ ClientModel f3736b;
+        final /* synthetic */ ClientModel clientModel;
 
         /* renamed from: c */
-        final /* synthetic */ InterfaceC1118a f3737c;
+        final /* synthetic */ ActionCallback actionCallback;
 
-        CallableC11055(String str, ClientModel clientModel, InterfaceC1118a interfaceC1118a) {
-            this.f3735a = str;
-            this.f3736b = clientModel;
-            this.f3737c = interfaceC1118a;
+        ItemHolder(String str, ClientModel clientModel, ActionCallback interfaceC1118a) {
+            this.text2 = str;
+            this.clientModel = clientModel;
+            this.actionCallback = interfaceC1118a;
         }
 
         @Override // java.util.concurrent.Callable
         /* renamed from: a */
         public Boolean call() throws Exception {
-            ReceiveSongClient.this.m7082c();
-            ReceiveSongClient.this.f3724f.m7061a(new SocketClient.InterfaceC1127b() { // from class: com.sds.android.ttpod.component.apshare.e.5.1
+            ReceiveSongClient.this.performAction2();
+            ReceiveSongClient.this.socketClient.handleInterfaceC1127b(new SocketClient.ActionCallback3() { // from class: com.sds.android.ttpod.component.apshare.e.5.1
                 @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1127b
                 /* renamed from: a */
-                public void mo5773a(OutputStream outputStream) {
+                public void handleOutputStream2(OutputStream outputStream) {
                     PrintWriter printWriter = new PrintWriter(outputStream);
-                    printWriter.print(CallableC11055.this.f3735a + "\r\n");
-                    printWriter.print(JSONUtils.toJson(CallableC11055.this.f3736b) + "\r\n");
+                    printWriter.print(ItemHolder.this.text2 + "\r\n");
+                    printWriter.print(JSONUtils.toJson(ItemHolder.this.clientModel) + "\r\n");
                     printWriter.flush();
-                    if (CallableC11055.this.f3737c != null) {
-                        ReceiveSongClient.this.f3721c.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.5.1.1
+                    if (ItemHolder.this.actionCallback != null) {
+                        ReceiveSongClient.this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.5.1.1
                             @Override // java.lang.Runnable
                             public void run() {
-                                CallableC11055.this.f3737c.mo5779a();
+                                ItemHolder.this.actionCallback.performAction14();
                             }
                         });
                     }
                 }
             });
-            ReceiveSongClient.this.f3724f.m7062a(new SocketClient.InterfaceC1126a() { // from class: com.sds.android.ttpod.component.apshare.e.5.2
+            ReceiveSongClient.this.socketClient.handleInterfaceC1126a(new SocketClient.ActionCallback2() { // from class: com.sds.android.ttpod.component.apshare.e.5.2
                 @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1126a
                 /* renamed from: a */
-                public void mo7059a(InputStream inputStream) {
+                public void handleInputStream3(InputStream inputStream) {
                     try {
                         String readLine = new BufferedReader(new InputStreamReader(inputStream)).readLine();
                         LogUtils.info("ReceiveSongClient", "msg: " + readLine);
                         if (readLine.equals("black_list")) {
-                            ReceiveSongClient.this.m7080d();
+                            ReceiveSongClient.this.performAction();
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
                 }
             });
-            ReceiveSongClient.this.f3724f.m7060b();
-            return Boolean.valueOf(ReceiveSongClient.this.f3725g);
+            ReceiveSongClient.this.socketClient.performAction();
+            return Boolean.valueOf(ReceiveSongClient.this.isEnabled);
         }
     }
 
     /* renamed from: a */
-    public Future<Boolean> m7085a(String str, ClientModel clientModel, InterfaceC1118a interfaceC1118a) {
-        return this.f3723e.submit(new CallableC11055(str, clientModel, interfaceC1118a));
+    public Future<Boolean> getFuture(String str, ClientModel clientModel, ActionCallback interfaceC1118a) {
+        return this.executorService.submit(new ItemHolder(str, clientModel, interfaceC1118a));
     }
 
     /* renamed from: a */
-    public void m7096a() {
-        LogUtils.info("ReceiveSongClient", "is in black list " + this.f3725g);
-        if (!this.f3725g) {
-            this.f3723e.execute(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.6
+    public void performAction4() {
+        LogUtils.info("ReceiveSongClient", "is in black list " + this.isEnabled);
+        if (!this.isEnabled) {
+            this.executorService.execute(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.6
                 @Override // java.lang.Runnable
                 public void run() {
-                    ReceiveSongClient.this.m7082c();
-                    ReceiveSongClient.this.f3724f.m7061a(new SocketClient.InterfaceC1127b() { // from class: com.sds.android.ttpod.component.apshare.e.6.1
+                    ReceiveSongClient.this.performAction2();
+                    ReceiveSongClient.this.socketClient.handleInterfaceC1127b(new SocketClient.ActionCallback3() { // from class: com.sds.android.ttpod.component.apshare.e.6.1
                         @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1127b
                         /* renamed from: a */
-                        public void mo5773a(OutputStream outputStream) {
-                            ReceiveSongClient.this.m7086a(outputStream, "get_share_song_list");
+                        public void handleOutputStream2(OutputStream outputStream) {
+                            ReceiveSongClient.this.handleOutputStream(outputStream, "get_share_song_list");
                         }
                     });
-                    ReceiveSongClient.this.f3724f.m7062a(new SocketClient.InterfaceC1126a() { // from class: com.sds.android.ttpod.component.apshare.e.6.2
+                    ReceiveSongClient.this.socketClient.handleInterfaceC1126a(new SocketClient.ActionCallback2() { // from class: com.sds.android.ttpod.component.apshare.e.6.2
                         @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1126a
                         /* renamed from: a */
-                        public void mo7059a(InputStream inputStream) {
-                            ReceiveSongClient.this.m7088a(inputStream);
+                        public void handleInputStream3(InputStream inputStream) {
+                            ReceiveSongClient.this.handleInputStream2(inputStream);
                         }
                     });
-                    ReceiveSongClient.this.f3724f.m7060b();
+                    ReceiveSongClient.this.socketClient.performAction();
                 }
             });
         }
     }
 
     /* renamed from: a */
-    public void m7090a(final TransmittableMediaItem transmittableMediaItem) {
-        if (!this.f3725g) {
-            this.f3723e.execute(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.7
+    public void handleTransmittableMediaItem(final TransmittableMediaItem transmittableMediaItem) {
+        if (!this.isEnabled) {
+            this.executorService.execute(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.7
                 @Override // java.lang.Runnable
                 public void run() {
-                    ReceiveSongClient.this.m7082c();
-                    ReceiveSongClient.this.f3724f.m7061a(new SocketClient.InterfaceC1127b() { // from class: com.sds.android.ttpod.component.apshare.e.7.1
+                    ReceiveSongClient.this.performAction2();
+                    ReceiveSongClient.this.socketClient.handleInterfaceC1127b(new SocketClient.ActionCallback3() { // from class: com.sds.android.ttpod.component.apshare.e.7.1
                         @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1127b
                         /* renamed from: a */
-                        public void mo5773a(OutputStream outputStream) {
-                            ReceiveSongClient.this.m7086a(outputStream, "download_song");
-                            ApShareUtils.m7117a(outputStream, transmittableMediaItem);
+                        public void handleOutputStream2(OutputStream outputStream) {
+                            ReceiveSongClient.this.handleOutputStream(outputStream, "download_song");
+                            ApShareUtils.handleOutputStream(outputStream, transmittableMediaItem);
                         }
                     });
-                    ReceiveSongClient.this.f3724f.m7062a(new SocketClient.InterfaceC1126a() { // from class: com.sds.android.ttpod.component.apshare.e.7.2
+                    ReceiveSongClient.this.socketClient.handleInterfaceC1126a(new SocketClient.ActionCallback2() { // from class: com.sds.android.ttpod.component.apshare.e.7.2
                         @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1126a
                         /* renamed from: a */
-                        public void mo7059a(InputStream inputStream) {
-                            ReceiveSongClient.this.m7087a(inputStream, transmittableMediaItem);
+                        public void handleInputStream3(InputStream inputStream) {
+                            ReceiveSongClient.this.handleInputStream(inputStream, transmittableMediaItem);
                         }
                     });
-                    if (ReceiveSongClient.this.f3724f != null && !ReceiveSongClient.this.f3724f.m7063a()) {
-                        ReceiveSongClient.this.f3724f.m7061a(new SocketClient.InterfaceC1127b() { // from class: com.sds.android.ttpod.component.apshare.e.7.3
+                    if (ReceiveSongClient.this.socketClient != null && !ReceiveSongClient.this.socketClient.checkCondition()) {
+                        ReceiveSongClient.this.socketClient.handleInterfaceC1127b(new SocketClient.ActionCallback3() { // from class: com.sds.android.ttpod.component.apshare.e.7.3
                             @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1127b
                             /* renamed from: a */
-                            public void mo5773a(OutputStream outputStream) {
-                                ReceiveSongClient.this.m7086a(outputStream, "over");
+                            public void handleOutputStream2(OutputStream outputStream) {
+                                ReceiveSongClient.this.handleOutputStream(outputStream, "over");
                             }
                         });
-                        ReceiveSongClient.this.f3724f.m7060b();
+                        ReceiveSongClient.this.socketClient.performAction();
                     }
                 }
             });
@@ -427,21 +427,21 @@ public class ReceiveSongClient {
     }
 
     /* renamed from: b */
-    public void m7084b() {
-        if (!this.f3725g) {
+    public void performAction3() {
+        if (!this.isEnabled) {
             new Thread(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.e.8
                 @Override // java.lang.Runnable
                 public void run() {
-                    if (ReceiveSongClient.this.f3724f != null && !ReceiveSongClient.this.f3724f.m7063a()) {
-                        ReceiveSongClient.this.f3724f.m7061a(new SocketClient.InterfaceC1127b() { // from class: com.sds.android.ttpod.component.apshare.e.8.1
+                    if (ReceiveSongClient.this.socketClient != null && !ReceiveSongClient.this.socketClient.checkCondition()) {
+                        ReceiveSongClient.this.socketClient.handleInterfaceC1127b(new SocketClient.ActionCallback3() { // from class: com.sds.android.ttpod.component.apshare.e.8.1
                             @Override // com.sds.android.ttpod.component.apshare.SocketClient.InterfaceC1127b
                             /* renamed from: a */
-                            public void mo5773a(OutputStream outputStream) {
-                                ReceiveSongClient.this.m7086a(outputStream, "download_cancel");
+                            public void handleOutputStream2(OutputStream outputStream) {
+                                ReceiveSongClient.this.handleOutputStream(outputStream, "download_cancel");
                             }
                         });
-                        ReceiveSongClient.this.f3724f.m7060b();
-                        ReceiveSongClient.this.f3724f = null;
+                        ReceiveSongClient.this.socketClient.performAction();
+                        ReceiveSongClient.this.socketClient = null;
                         LogUtils.info("ReceiveSongClient", "client socket closed");
                     }
                 }
@@ -451,7 +451,7 @@ public class ReceiveSongClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7086a(OutputStream outputStream, String str) {
+    public void handleOutputStream(OutputStream outputStream, String str) {
         PrintWriter printWriter = new PrintWriter(outputStream);
         printWriter.print(str + "\r\n");
         printWriter.flush();
@@ -460,15 +460,15 @@ public class ReceiveSongClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m7082c() {
-        if (this.f3724f == null || this.f3724f.m7063a()) {
-            this.f3724f = new SocketClient(this.f3722d, 5001);
+    public void performAction2() {
+        if (this.socketClient == null || this.socketClient.checkCondition()) {
+            this.socketClient = new SocketClient(this.text, 5001);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: d */
-    public synchronized void m7080d() {
-        this.f3725g = true;
+    public synchronized void performAction() {
+        this.isEnabled = true;
     }
 }

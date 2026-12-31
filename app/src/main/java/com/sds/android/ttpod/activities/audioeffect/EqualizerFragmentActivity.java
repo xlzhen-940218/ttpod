@@ -27,7 +27,7 @@ public class EqualizerFragmentActivity extends SlidingPagerActivity {
         super.onCreate(bundle);
         this.mPagerTitle.setShouldExpand(true);
         setTitle(R.string.effect_equalizer_default);
-        ActionBarUtils.m8130a(getActionBarController());
+        ActionBarUtils.handleActionBarController2(getActionBarController());
         this.mPagerTitle.setBackgroundColor(Color.parseColor("#1f2223"));
         this.mPagerTitle.setTextColorResource(R.color.xml_local_media_tab_text_black);
         this.mPagerTitle.setIndicatorColorResource(R.color.effect_blue);
@@ -38,9 +38,9 @@ public class EqualizerFragmentActivity extends SlidingPagerActivity {
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity
-    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.C0998a> list) {
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.effect_equalizer_handpick, 0, Fragment.instantiate(this, EqualizerHandpickFragment.class.getName())));
-        list.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.effect_equalizer_all, 0, Fragment.instantiate(this, EqualizerAllFragment.class.getName())));
+    protected void onBuildFragmentBinderList(List<SlidingTabFragmentPagerAdapter.ItemHolder> list) {
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.effect_equalizer_handpick, 0, Fragment.instantiate(this, EqualizerHandpickFragment.class.getName())));
+        list.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.effect_equalizer_all, 0, Fragment.instantiate(this, EqualizerAllFragment.class.getName())));
     }
 
     @Override // com.sds.android.ttpod.activities.base.SlidingPagerActivity, androidx.viewpager.widget.ViewPager.OnPageChangeListener

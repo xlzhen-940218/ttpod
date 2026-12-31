@@ -71,19 +71,19 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
     private SongCategorySectionView mSongCategorySectionView;
     private ArrayMap<String, Integer> mStatisticMap;
     private boolean mReloadTheme = true;
-    private NetworkLoadView.InterfaceC2206b mSongCategoryStartLoadingListener = new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.MusicLibraryFragment.1
+    private NetworkLoadView.ActionCallback17 mSongCategoryStartLoadingListener = new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.MusicLibraryFragment.1
         @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
         /* renamed from: a */
-        public void mo1678a() {
+        public void performAction64() {
             CommandCenter.getInstance().execute(new Command(CommandID.GET_MUSIC_CATEGORY, 1, 15));
         }
     };
-    private SimpleSongView.InterfaceC2231b mSongCategoryClickListener = new SimpleSongView.InterfaceC2231b() { // from class: com.sds.android.ttpod.fragment.main.MusicLibraryFragment.2
+    private SimpleSongView.ActionCallback20 mSongCategoryClickListener = new SimpleSongView.ActionCallback20() { // from class: com.sds.android.ttpod.fragment.main.MusicLibraryFragment.2
         @Override // com.sds.android.ttpod.widget.SimpleSongView.InterfaceC2231b
         /* renamed from: a */
-        public void mo1537a(Object obj) {
-            if (obj != null && (obj instanceof FindSongGridSectionListAdapter.C0963a)) {
-                MusicLibraryFragment.this.processFindSongCategoryClick((FindSongGridSectionListAdapter.C0963a) obj);
+        public void updateContent41(Object obj) {
+            if (obj != null && (obj instanceof FindSongGridSectionListAdapter.ItemHolder)) {
+                MusicLibraryFragment.this.processFindSongCategoryClick((FindSongGridSectionListAdapter.ItemHolder) obj);
             }
         }
     };
@@ -111,7 +111,7 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
             scrollView.addView(initContainer(layoutInflater));
             scrollView.setVerticalScrollBarEnabled(true);
             this.mNetworkLoadView.setOnStartLoadingListener(this.mSongCategoryStartLoadingListener);
-            this.mNetworkLoadView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+            this.mNetworkLoadView.setLoadState(NetworkLoadView.StateType.LOADING);
         }
         initStatisticMap();
         return this.mRootView;
@@ -121,7 +121,7 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
         View inflate = layoutInflater.inflate(R.layout.music_library_header, (ViewGroup) null);
         ThemeUtils.bindViewWithFallback(inflate.findViewById(R.id.item_picture), ThemeElement.TILE_BACKGROUND, ThemeElement.HOME_BACKGROUND);
         this.mSongCategorySectionView = (SongCategorySectionView) inflate.findViewById(R.id.song_category_section);
-        this.mSongCategorySectionView.m1542a(false);
+        this.mSongCategorySectionView.updateContent33(false);
         this.mSongCategorySectionView.setOnSectionViewItemClickListener(this.mSongCategoryClickListener);
         return inflate;
     }
@@ -156,10 +156,10 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
 
     public void updateResult(OnlineMusicCategoryResult onlineMusicCategoryResult) {
         this.mResult = onlineMusicCategoryResult;
-        ResultHelper.m5665a(this, onlineMusicCategoryResult, new ResultHelper.InterfaceC1510a<OnlineMusicCategoryResult>() { // from class: com.sds.android.ttpod.fragment.main.MusicLibraryFragment.3
+        ResultHelper.handleILoadFinished(this, onlineMusicCategoryResult, new ResultHelper.ActionCallback<OnlineMusicCategoryResult>() { // from class: com.sds.android.ttpod.fragment.main.MusicLibraryFragment.3
             @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
             /* renamed from: a  reason: avoid collision after fix types in other method */
-            public void mo5564a(OnlineMusicCategoryResult onlineMusicCategoryResult2) {
+            public void handleFindSongModuleResult(OnlineMusicCategoryResult onlineMusicCategoryResult2) {
                 MusicLibraryFragment.this.updateView(onlineMusicCategoryResult2);
             }
         });
@@ -169,14 +169,14 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
     public void updateView(OnlineMusicCategoryResult onlineMusicCategoryResult) {
         if (onlineMusicCategoryResult != null) {
             if (!onlineMusicCategoryResult.isSuccess()) {
-                this.mNetworkLoadView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mNetworkLoadView.setLoadState(NetworkLoadView.StateType.FAILED);
                 return;
             }
-            this.mNetworkLoadView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mNetworkLoadView.setLoadState(NetworkLoadView.StateType.IDLE);
             ArrayList<OnlineMusicCategoryResult.CategoryData> categoryList = onlineMusicCategoryResult.getCategoryList();
             if (categoryList != null) {
-                ArrayList<FindSongGridSectionListAdapter.C0963a<OnlineMusicCategoryResult.CategoryData>> convertCategoryDataSectionList = convertCategoryDataSectionList(categoryList);
-                this.mSongCategorySectionView.mo1543a(convertCategoryDataSectionList, convertCategoryDataSectionList.size());
+                ArrayList<FindSongGridSectionListAdapter.ItemHolder<OnlineMusicCategoryResult.CategoryData>> convertCategoryDataSectionList = convertCategoryDataSectionList(categoryList);
+                this.mSongCategorySectionView.handleArrayList(convertCategoryDataSectionList, convertCategoryDataSectionList.size());
             }
         }
     }
@@ -187,31 +187,31 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void processFindSongCategoryClick(FindSongGridSectionListAdapter.C0963a<OnlineMusicCategoryResult.CategoryData> c0963a) {
+    public void processFindSongCategoryClick(FindSongGridSectionListAdapter.ItemHolder<OnlineMusicCategoryResult.CategoryData> c0963a) {
         SAction sAction;
         int i;
         //MusicLibraryStatistic.m5059d();
-        String m7617c = c0963a.m7617c();
+        String getTextValue = c0963a.getTextValue();
         SAction sAction2 = SAction.ACTION_LIBRARY_OTHERS;
-        if (StringUtils.equals(m7617c, CATEGORY_SINGER)) {
-            launchFragment(new SingerCategoryFragment(m7617c, ID_SINGER));
-            i = (int) c0963a.m7618b();
+        if (StringUtils.equals(getTextValue, CATEGORY_SINGER)) {
+            launchFragment(new SingerCategoryFragment(getTextValue, ID_SINGER));
+            i = (int) c0963a.getTimeMs();
             sAction = SAction.ACTION_SINGERS;
-        } else if (StringUtils.equals(m7617c, CATEGORY_RADIO)) {
-            launchFragment(new RadioCategoryFragment(m7617c));
-            i = (int) c0963a.m7618b();
+        } else if (StringUtils.equals(getTextValue, CATEGORY_RADIO)) {
+            launchFragment(new RadioCategoryFragment(getTextValue));
+            i = (int) c0963a.getTimeMs();
             sAction = SAction.ACTION_RADIO;
-        } else if (StringUtils.equals(m7617c, CATEGORY_MV)) {
-            launchFragment(new OnlineMVFragment(m7617c, ID_MV));
-            i = (int) c0963a.m7618b();
+        } else if (StringUtils.equals(getTextValue, CATEGORY_MV)) {
+            launchFragment(new OnlineMVFragment(getTextValue, ID_MV));
+            i = (int) c0963a.getTimeMs();
             sAction = SAction.ACTION_MV;
-        } else if (StringUtils.equals(m7617c, CATEGORY_TTPOD_FM)) {
+        } else if (StringUtils.equals(getTextValue, CATEGORY_TTPOD_FM)) {
             gotoTTPodFMPage();
-            i = (int) c0963a.m7618b();
+            i = (int) c0963a.getTimeMs();
             sAction = sAction2;
         } else {
-            if (StringUtils.equals(m7617c, CATEGORY_CMMUSIC)) {
-                if (CMMusicUtils.m7276a()) {
+            if (StringUtils.equals(getTextValue, CATEGORY_CMMUSIC)) {
+                if (CMMusicUtils.checkCondition()) {
                     //StatisticUtils.m4917a(346, (int) 65537, 1L);
                     getActivity().startActivity(new Intent(getActivity(), ListenContentActivity.class));
                     sAction = sAction2;
@@ -224,7 +224,7 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
             i = 0;
         }
         //MusicLibraryStatistic.m5063b(i, m7617c);
-        Integer num = this.mStatisticMap.get(m7617c);
+        Integer num = this.mStatisticMap.get(getTextValue);
         int intValue = num != null ? num.intValue() : 0;
         if (intValue > 0) {
             //StatisticUtils.m4917a(intValue, (int) 65537, 1L);
@@ -263,19 +263,19 @@ public class MusicLibraryFragment extends BaseFragment implements OnPageSelected
         this.mStatisticMap.put(CATEGORY_YEARS, 432);
     }
 
-    private ArrayList<FindSongGridSectionListAdapter.C0963a<OnlineMusicCategoryResult.CategoryData>> convertCategoryDataSectionList(ArrayList<OnlineMusicCategoryResult.CategoryData> arrayList) {
-        ArrayList<FindSongGridSectionListAdapter.C0963a<OnlineMusicCategoryResult.CategoryData>> arrayList2 = new ArrayList<>();
+    private ArrayList<FindSongGridSectionListAdapter.ItemHolder<OnlineMusicCategoryResult.CategoryData>> convertCategoryDataSectionList(ArrayList<OnlineMusicCategoryResult.CategoryData> arrayList) {
+        ArrayList<FindSongGridSectionListAdapter.ItemHolder<OnlineMusicCategoryResult.CategoryData>> arrayList2 = new ArrayList<>();
         Iterator<OnlineMusicCategoryResult.CategoryData> it = arrayList.iterator();
         while (it.hasNext()) {
             OnlineMusicCategoryResult.CategoryData next = it.next();
             if (next != null) {
-                arrayList2.add(new FindSongGridSectionListAdapter.C0963a<>(next.getName(), next.getCount(), next.getId(), null));
+                arrayList2.add(new FindSongGridSectionListAdapter.ItemHolder<>(next.getName(), next.getCount(), next.getId(), null));
             }
         }
-        if (CMMusicUtils.m7276a()) {
-            arrayList2.add(new FindSongGridSectionListAdapter.C0963a<>(CATEGORY_CMMUSIC, 1, 0L, null));
+        if (CMMusicUtils.checkCondition()) {
+            arrayList2.add(new FindSongGridSectionListAdapter.ItemHolder<>(CATEGORY_CMMUSIC, 1, 0L, null));
         }
-        arrayList2.add(new FindSongGridSectionListAdapter.C0963a<>(CATEGORY_TTPOD_FM, 1, 0L, null));
+        arrayList2.add(new FindSongGridSectionListAdapter.ItemHolder<>(CATEGORY_TTPOD_FM, 1, 0L, null));
         return arrayList2;
     }
 

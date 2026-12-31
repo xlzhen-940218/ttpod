@@ -7,42 +7,42 @@ import com.sds.android.ttpod.component.landscape.p098b.Scene;
 public class ActionInterval extends ActionFiniteTime implements Cloneable {
 
     /* renamed from: c */
-    protected float f4354c;
+    protected float ratio13;
 
     /* renamed from: d */
-    protected boolean f4355d;
+    protected boolean isEnabled15;
 
     /* JADX INFO: Access modifiers changed from: protected */
     public ActionInterval(float f) {
         super(f);
-        this.f4354c = 0.0f;
-        this.f4355d = true;
+        this.ratio13 = 0.0f;
+        this.isEnabled15 = true;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public boolean mo6358a() {
-        return this.f4354c >= this.f4352b;
+    public boolean checkCondition2() {
+        return this.ratio13 >= this.ratio12;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6357a(float f) {
-        if (this.f4355d) {
-            this.f4355d = false;
-            this.f4354c = 0.0f;
+    public void handleRatio16(float f) {
+        if (this.isEnabled15) {
+            this.isEnabled15 = false;
+            this.ratio13 = 0.0f;
         } else {
-            this.f4354c += f;
+            this.ratio13 += f;
         }
-        mo6342b(Math.min(1.0f, this.f4354c / this.f4352b));
+        handleRatio15(Math.min(1.0f, this.ratio13 / this.ratio12));
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.Action
     /* renamed from: a */
-    public void mo6344a(Scene scene) {
-        super.mo6344a(scene);
-        this.f4354c = 0.0f;
-        this.f4355d = true;
+    public void handleScene2(Scene scene) {
+        super.handleScene2(scene);
+        this.ratio13 = 0.0f;
+        this.isEnabled15 = true;
     }
 
     @Override // com.sds.android.ttpod.component.landscape.p097a.ActionFiniteTime

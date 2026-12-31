@@ -4,5 +4,5 @@ package com.sds.android.ttpod.widget;
 /* loaded from: classes.dex */
 public interface DynamicSize {
     /* renamed from: a */
-    void mo1365a(float f);
+    void handleRatio(float f);
 }

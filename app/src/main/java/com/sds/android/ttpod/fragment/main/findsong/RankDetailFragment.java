@@ -41,12 +41,12 @@ import java.util.Map;
 public class RankDetailFragment extends ImageHeaderMusicListFragment {
     private MusicRank mMusicRank;
     private OnlinePlayStatus mOnlinePlayStatus;
-    private C1561b mRankDetailHeader = new C1560a();
+    private ViewHolder18 mRankDetailHeader = new ItemHolder10();
     private MediaItemListResult mResult;
 
     public RankDetailFragment(MusicRank musicRank) {
         this.mMusicRank = musicRank;
-        setPlayingGroupName(OnlinePlayingGroupUtils.m6917a(musicRank));
+        setPlayingGroupName(OnlinePlayingGroupUtils.buildText6(musicRank));
     }
 
     public RankDetailFragment(int i) {
@@ -75,7 +75,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     public void updatePlayStatus(PlayStatus playStatus) {
         if (playStatus != null) {
             this.mOnlinePlayStatus = OnlinePlayStatus.from(playStatus);
-            this.mRankDetailHeader.mo5585a(this.mOnlinePlayStatus == OnlinePlayStatus.PLAYING && isPlayingItem());
+            this.mRankDetailHeader.updateContent67(this.mOnlinePlayStatus == OnlinePlayStatus.PLAYING && isPlayingItem());
         }
     }
 
@@ -87,7 +87,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
                 if (next.getId() == this.mMusicRank.getId()) {
                     this.mMusicRank = next;
                     setupListHeader();
-                    setPlayingGroupName(OnlinePlayingGroupUtils.m6917a(this.mMusicRank));
+                    setPlayingGroupName(OnlinePlayingGroupUtils.buildText6(this.mMusicRank));
                     return;
                 }
             }
@@ -97,10 +97,10 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     public void updateRankDetailResult(MediaItemListResult mediaItemListResult, String str) {
         if (str != null && str.equals(getRequestId())) {
             this.mResult = mediaItemListResult;
-            ResultHelper.m5665a(this, mediaItemListResult, new ResultHelper.InterfaceC1510a<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.1
+            ResultHelper.handleILoadFinished(this, mediaItemListResult, new ResultHelper.ActionCallback<MediaItemListResult>() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.1
                 @Override // com.sds.android.ttpod.fragment.main.ResultHelper.InterfaceC1510a
                 /* renamed from: a  reason: avoid collision after fix types in other method */
-                public void mo5564a(MediaItemListResult mediaItemListResult2) {
+                public void handleFindSongModuleResult(MediaItemListResult mediaItemListResult2) {
                     RankDetailFragment.this.updateRankDetailData(mediaItemListResult2);
                 }
             });
@@ -124,7 +124,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     public void doStatisticMediaClick(MediaItem mediaItem) {
         super.doStatisticMediaClick(mediaItem);
-        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6917a(this.mMusicRank));
+        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.buildText6(this.mMusicRank));
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
@@ -143,7 +143,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     public void onDownloadButtonClick() {
         super.onDownloadButtonClick();
         if (getActivity() != null) {
-            new DownloadMenuHandler(getActivity()).m6926a(this.mediaItemList);
+            new DownloadMenuHandler(getActivity()).showActionPopup(this.mediaItemList);
         }
         //StatisticUtils.m4917a(295, (int) 65537, 1L);
     }
@@ -151,24 +151,24 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        this.mRankDetailHeader.mo5588a();
+        this.mRankDetailHeader.applyThemeStyle17();
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDestroyView() {
         super.onDestroyView();
-        this.mRankDetailHeader.mo5584b();
+        this.mRankDetailHeader.performAction74();
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     protected void setupListHeader() {
-        if (this.mRankDetailHeader instanceof C1560a) {
-            this.mRankDetailHeader = new C1561b(getActivity());
-            this.mRankDetailHeader.mo5587a(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.2
+        if (this.mRankDetailHeader instanceof ItemHolder10) {
+            this.mRankDetailHeader = new ViewHolder18(getActivity());
+            this.mRankDetailHeader.setupClickListeners8(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
                     if (RankDetailFragment.this.isPlayingItem()) {
-                        RankDetailFragment.this.mRankDetailHeader.mo5583b(RankDetailFragment.this.mOnlinePlayStatus == OnlinePlayStatus.PLAYING);
+                        RankDetailFragment.this.mRankDetailHeader.updateContent66(RankDetailFragment.this.mOnlinePlayStatus == OnlinePlayStatus.PLAYING);
                     }
                     RankDetailFragment.this.togglePlayMedia(0L);
                     RankDetailFragment.this.onPlayButtonClick();
@@ -177,7 +177,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
             this.mOnlineMediaListFragment.getListView().addHeaderView(this.mRankDetailHeader.getLayout());
         }
         setTitle(this.mMusicRank.getTitle());
-        this.mRankDetailHeader.mo5586a(this.mMusicRank);
+        this.mRankDetailHeader.handleMusicRank(this.mMusicRank);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -196,7 +196,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onPlayButtonClick() {
-        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.m6917a(this.mMusicRank));
+        Preferences.setOnlineMediaListGroupName(OnlinePlayingGroupUtils.buildText6(this.mMusicRank));
        // RankStatistic.m4967a(this.mMusicRank.getId(), this.mMusicRank.getTitle());
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_RANK_DETAIL_PLAY_ALL.getValue(), SPage.PAGE_RANK_DETAIL.getValue(), 0).append(BaseFragment.KEY_SONG_LIST_ID, Integer.valueOf(this.mMusicRank.getId())).append("title", this.mMusicRank.getTitle()).post();
     }
@@ -206,7 +206,7 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment$b */
     /* loaded from: classes.dex */
-    public static class C1561b {
+    public static class ViewHolder18 {
 
         /* renamed from: a */
         protected ImageView headerPictureImageView;
@@ -223,10 +223,10 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
         /* renamed from: e */
         private View headerImageLayout;
 
-        public C1561b() {
+        public ViewHolder18() {
         }
 
-        public C1561b(Context context) {
+        public ViewHolder18(Context context) {
             this.headerImageLayout = View.inflate(context, R.layout.find_song_list_image_header, null);
             this.headerDateTextView = (TextView) this.headerImageLayout.findViewById(R.id.find_song_list_image_header_date);
             this.headerPictureImageView = (ImageView) this.headerImageLayout.findViewById(R.id.find_song_list_image_header_pic);
@@ -248,38 +248,38 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
         }
 
         /* renamed from: a */
-        public void mo5586a(MusicRank musicRank) {
+        public void handleMusicRank(MusicRank musicRank) {
             this.headerSummaryTextView.setText(musicRank.getDetail());
             this.headerDateTextView.setText(musicRank.getTime());
             ImageCacheUtils.displayImage(this.headerPictureImageView, StringUtils.isEmpty(musicRank.getBigPicUrl()) ? musicRank.getPicUrl() : musicRank.getBigPicUrl(), DisplayUtils.getWidth(), DisplayUtils.getHeight() / 2, (int) R.drawable.img_background_ttpod_music_large_logo);
         }
 
         /* renamed from: a */
-        public void mo5585a(boolean z) {
+        public void updateContent67(boolean z) {
             this.headerPlayImageView.clearAnimation();
             this.headerPlayImageView.setEnabled(true);
             this.headerPlayImageView.setSelected(z);
         }
 
         /* renamed from: a */
-        public void mo5587a(View.OnClickListener onClickListener) {
+        public void setupClickListeners8(View.OnClickListener onClickListener) {
             this.headerPlayImageView.setOnClickListener(onClickListener);
         }
 
         /* renamed from: b */
-        public void mo5583b(boolean z) {
+        public void updateContent66(boolean z) {
             this.headerPlayImageView.clearAnimation();
             this.headerPlayImageView.setSelected(z);
         }
 
         /* renamed from: a */
-        public void mo5588a() {
+        public void applyThemeStyle17() {
             ThemeManager.applyTheme(this.headerImageLayout, ThemeElement.TILE_BACKGROUND);
             ThemeManager.applyTheme(this.headerSummaryTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
         }
 
         /* renamed from: b */
-        public void mo5584b() {
+        public void performAction74() {
             ViewUtils.clearBackgroundCallback(this.headerImageLayout);
         }
     }
@@ -287,38 +287,38 @@ public class RankDetailFragment extends ImageHeaderMusicListFragment {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment$a */
     /* loaded from: classes.dex */
-    public static final class C1560a extends C1561b {
-        private C1560a() {
+    public static final class ItemHolder10 extends ViewHolder18 {
+        private ItemHolder10() {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.C1561b
         /* renamed from: a */
-        public void mo5586a(MusicRank musicRank) {
+        public void handleMusicRank(MusicRank musicRank) {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.C1561b
         /* renamed from: a */
-        public void mo5585a(boolean z) {
+        public void updateContent67(boolean z) {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.C1561b
         /* renamed from: a */
-        public void mo5587a(View.OnClickListener onClickListener) {
+        public void setupClickListeners8(View.OnClickListener onClickListener) {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.C1561b
         /* renamed from: b */
-        public void mo5583b(boolean z) {
+        public void updateContent66(boolean z) {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.C1561b
         /* renamed from: a */
-        public void mo5588a() {
+        public void applyThemeStyle17() {
         }
 
         @Override // com.sds.android.ttpod.fragment.main.findsong.RankDetailFragment.C1561b
         /* renamed from: b */
-        public void mo5584b() {
+        public void performAction74() {
         }
     }
 

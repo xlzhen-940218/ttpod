@@ -46,7 +46,7 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
         super.onCreate(bundle);
         MediaItem m3225N = Cache.getInstance().getCurrentPlayMediaItem();
         if (m3225N.isNull()) {
-            PopupsUtils.m6721a("没有播放的歌曲信息");
+            PopupsUtils.showPopup2("没有播放的歌曲信息");
             finish();
             return;
         }
@@ -63,12 +63,12 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
         this.mRootView = findViewById(R.id.layout_root);
         this.mRootView.setOnClickListener(this);
         this.mLoadView = (NetworkLoadView) findViewById(R.id.layout_loading);
-        this.mLoadView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
-        this.mLoadView.setOnStartLoadingListener(new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.activities.PictureManagerActivity.1
+        this.mLoadView.setLoadState(NetworkLoadView.StateType.IDLE);
+        this.mLoadView.setOnStartLoadingListener(new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.activities.PictureManagerActivity.1
             @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
             /* renamed from: a */
-            public void mo1678a() {
-                if (!PictureManagerActivity.this.mAdapter.m7687c()) {
+            public void performAction64() {
+                if (!PictureManagerActivity.this.mAdapter.isEnabledState()) {
                     PictureManagerActivity.this.doSearchArtistPicture();
                 }
             }
@@ -83,7 +83,7 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
         String m8397o = FileUtils.removeWrongCharacter(artist);
         this.mArtistEditText.setText(m8397o);
         this.mArtistEditText.setHint("请输入歌手名");
-        this.mAdapter.m7694a(m3225N, m8397o);
+        this.mAdapter.handleMediaItem(m3225N, m8397o);
         this.mArtistEditText.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.activities.PictureManagerActivity.2
             @Override // java.lang.Runnable
             public void run() {
@@ -133,7 +133,7 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
-        if (this.mAdapter != null && this.mAdapter.m7701a() && StringUtils.equals(this.mAdapter.m7691b().getID(), Cache.getInstance().getCurrentPlayMediaItem().getID())) {
+        if (this.mAdapter != null && this.mAdapter.isEnabled2() && StringUtils.equals(this.mAdapter.getMediaItem().getID(), Cache.getInstance().getCurrentPlayMediaItem().getID())) {
             localSearchArtist();
         }
         super.onDestroy();
@@ -159,7 +159,7 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
     public void doSearchArtistPicture() {
         final String obj = this.mArtistEditText.getText().toString();
         if (StringUtils.isEmpty(obj)) {
-            PopupsUtils.m6721a("歌手名不能为空");
+            PopupsUtils.showPopup2("歌手名不能为空");
             return;
         }
         this.mInputMgr.hideSoftInputFromWindow(this.mArtistEditText.getWindowToken(), 0);
@@ -167,7 +167,7 @@ public class PictureManagerActivity extends BaseActivity implements View.OnClick
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {
                 if (i == -1) {
-                    PictureManagerActivity.this.mAdapter.m7693a(obj);
+                    PictureManagerActivity.this.mAdapter.refreshListData(obj);
                 }
             }
         });

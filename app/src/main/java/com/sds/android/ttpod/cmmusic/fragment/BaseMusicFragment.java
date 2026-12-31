@@ -37,8 +37,8 @@ public abstract class BaseMusicFragment extends BaseFragment implements AbsListV
                         } else if ("2".equals(str)) {
                             Toast.makeText(BaseMusicFragment.this.getActivity(), BaseMusicFragment.this.getString(R.string.pleasechecknetwork), Toast.LENGTH_SHORT).show();
                             return;
-                        } else if (CMMusicUtils.m7276a() && !"0".equals(str)) {
-                            CmMusicSdkInitCode.m7343a(BaseMusicFragment.this.getActivity());
+                        } else if (CMMusicUtils.checkCondition() && !"0".equals(str)) {
+                            CmMusicSdkInitCode.handleContext(BaseMusicFragment.this.getActivity());
                             return;
                         } else {
                             return;

@@ -12,14 +12,14 @@ import java.io.RandomAccessFile;
 public class RandomAccessFileInputStream extends InputStream implements Closeable {
 
     /* renamed from: a */
-    private RandomAccessFile f6513a;
+    private RandomAccessFile randomAccessFile;
 
     /* renamed from: b */
-    private long f6514b;
+    private long timeMs;
 
     public RandomAccessFileInputStream(File file, String str) throws FileNotFoundException {
-        this.f6514b = 0L;
-        this.f6513a = new RandomAccessFile(file, str);
+        this.timeMs = 0L;
+        this.randomAccessFile = new RandomAccessFile(file, str);
     }
 
     public RandomAccessFileInputStream(String str, String str2) throws FileNotFoundException {
@@ -28,38 +28,38 @@ public class RandomAccessFileInputStream extends InputStream implements Closeabl
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        this.f6513a.close();
+        this.randomAccessFile.close();
     }
 
     @Override // java.io.InputStream
     public long skip(long j) throws IOException {
-        return this.f6513a.skipBytes((int) j);
+        return this.randomAccessFile.skipBytes((int) j);
     }
 
     @Override // java.io.InputStream
     public int read() throws IOException {
-        return this.f6513a.read();
+        return this.randomAccessFile.read();
     }
 
     @Override // java.io.InputStream
     public int read(byte[] bArr) throws IOException {
-        return this.f6513a.read(bArr);
+        return this.randomAccessFile.read(bArr);
     }
 
     @Override // java.io.InputStream
     public int read(byte[] bArr, int i, int i2) throws IOException {
-        return this.f6513a.read(bArr, i, i2);
+        return this.randomAccessFile.read(bArr, i, i2);
     }
 
     @Override // java.io.InputStream
     public int available() throws IOException {
-        return (int) (this.f6513a.length() - this.f6513a.getFilePointer());
+        return (int) (this.randomAccessFile.length() - this.randomAccessFile.getFilePointer());
     }
 
     @Override // java.io.InputStream
     public synchronized void mark(int i) {
         try {
-            this.f6514b = this.f6513a.getFilePointer();
+            this.timeMs = this.randomAccessFile.getFilePointer();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -67,7 +67,7 @@ public class RandomAccessFileInputStream extends InputStream implements Closeabl
 
     @Override // java.io.InputStream
     public synchronized void reset() throws IOException {
-        this.f6513a.seek(this.f6514b);
+        this.randomAccessFile.seek(this.timeMs);
     }
 
     @Override // java.io.InputStream

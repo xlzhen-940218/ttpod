@@ -60,7 +60,7 @@ public class SearchFragment extends SlidingClosableFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.SearchFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1490a {
+    public interface ActionCallback37 {
         void search(String str, String str2);
     }
 
@@ -91,10 +91,10 @@ public class SearchFragment extends SlidingClosableFragment {
             this.mImageSearchView.setOnClickListener(this.mOnClickListener);
             this.mHotwordStateView = (StateView) this.mRootView.findViewById(R.id.loadingView_hotword);
             this.mHotwordGridView = (SimpleGridView) this.mRootView.findViewById(R.id.hot_words);
-            this.mHotwordStateView.setOnRetryRequestListener(new StateView.InterfaceC2247a() { // from class: com.sds.android.ttpod.fragment.main.SearchFragment.2
+            this.mHotwordStateView.setOnRetryRequestListener(new StateView.ActionCallback22() { // from class: com.sds.android.ttpod.fragment.main.SearchFragment.2
                 @Override // com.sds.android.ttpod.widget.StateView.InterfaceC2247a
                 /* renamed from: a */
-                public void mo1450a() {
+                public void performAction61() {
                     SearchFragment.this.requestHotWord();
                 }
             });
@@ -103,7 +103,7 @@ public class SearchFragment extends SlidingClosableFragment {
                 startSearch(this.mSearchWord);
             }
         }
-        getActionBarController().m7189b(R.string.search);
+        getActionBarController().updateContent18(R.string.search);
         return this.mRootView;
     }
 
@@ -205,10 +205,10 @@ public class SearchFragment extends SlidingClosableFragment {
                     refreshDisplayHotWord();
                 }
                 this.mHotwords = list;
-                this.mHotwordStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mHotwordStateView.setState(StateView.ResultStatus.SUCCESS);
                 Cache.getInstance().setHotwordsCache(list);
             } else if (this.mHotwords.size() < 8) {
-                this.mHotwordStateView.setState(StateView.EnumC2248b.FAILED);
+                this.mHotwordStateView.setState(StateView.ResultStatus.FAILED);
             }
         }
     }
@@ -233,7 +233,7 @@ public class SearchFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void requestHotWord() {
         if (this.mHotwords.size() >= 8) {
-            this.mHotwordStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mHotwordStateView.setState(StateView.ResultStatus.SUCCESS);
             return;
         }
         LogUtils.debug(TAG, "request hotwords");
@@ -241,9 +241,9 @@ public class SearchFragment extends SlidingClosableFragment {
         if (getHotwordsCache.size() >= 8) {
             this.mHotwords = getHotwordsCache;
             refreshDisplayHotWord();
-            this.mHotwordStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mHotwordStateView.setState(StateView.ResultStatus.SUCCESS);
         } else {
-            this.mHotwordStateView.setState(StateView.EnumC2248b.LOADING);
+            this.mHotwordStateView.setState(StateView.ResultStatus.LOADING);
         }
         CommandCenter.getInstance().execute(new Command(CommandID.START_SEARCH_HOT_WORDS, new Object[0]));
     }

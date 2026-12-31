@@ -27,12 +27,12 @@ public abstract class BaseSlidingTabFragment extends SlidingClosableFragment imp
 
     /* renamed from: com.sds.android.ttpod.fragment.base.BaseSlidingTabFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1421a {
+    public interface ActionCallback34 {
         /* renamed from: a */
-        void m5717a(int i);
+        void updateContent50(int i);
     }
 
-    protected abstract List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders();
+    protected abstract List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders();
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -106,7 +106,7 @@ public abstract class BaseSlidingTabFragment extends SlidingClosableFragment imp
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDestroyView() {
         if (this.mPagerAdapter != null) {
-            this.mPagerAdapter.m7428a();
+            this.mPagerAdapter.performAction();
         }
         super.onDestroyView();
     }

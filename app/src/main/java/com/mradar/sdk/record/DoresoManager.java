@@ -9,16 +9,16 @@ import java.util.concurrent.Future;
 public class DoresoManager {
 
     /* renamed from: a */
-    private Context f2206a;
+    private Context context;
 
     /* renamed from: b */
-    private String f2207b;
+    private String text;
 
     /* renamed from: c */
     private MRadarSdkListener mRadarSdkListener;
 
     /* renamed from: d */
-    private Future<?> f2209d;
+    private Future<?> future;
 
     /* renamed from: e */
     private Record record;
@@ -30,16 +30,16 @@ public class DoresoManager {
     private OnlineRecognizer onlineRecognizer;
 
     /* renamed from: h */
-    private long f2213h;
+    private long timeMs;
 
     /* renamed from: i */
-    private int f2214i;
+    private int stateValue;
 
     public DoresoManager(Context context, String str) {
-        this.f2206a = context;
-        this.f2207b = str;
+        this.context = context;
+        this.text = str;
         if (!MRadarSdk.IsAdvance) {
-            new GetIpAddress(this.f2206a).execute(new Void[0]);
+            new GetIpAddress(this.context).execute(new Void[0]);
         }
     }
 
@@ -49,51 +49,51 @@ public class DoresoManager {
     }
 
     /* renamed from: a */
-    public void m8997a(File file) {
-        if (this.f2214i == 0) {
-            this.f2214i = 1;
+    public void handleFile(File file) {
+        if (this.stateValue == 0) {
+            this.stateValue = 1;
             if (this.onlineRecognizer != null) {
                 this.onlineRecognizer.reqCancel();
                 this.onlineRecognizer = null;
-                this.f2209d.cancel(false);
+                this.future.cancel(false);
             }
-            this.onlineRecognizer = new OnlineRecognizer(this.f2206a, this.f2207b, this.f2213h, file, this.mRadarSdkListener);
-            this.f2209d = MRadarSdkThreadPoll.getInstance().getThreadPool().submit(this.onlineRecognizer);
+            this.onlineRecognizer = new OnlineRecognizer(this.context, this.text, this.timeMs, file, this.mRadarSdkListener);
+            this.future = MRadarSdkThreadPoll.getInstance().getThreadPool().submit(this.onlineRecognizer);
             if (!MRadarSdk.IsLocation) {
-                new GetIpAddress(this.f2206a).execute(new Void[0]);
+                new GetIpAddress(this.context).execute(new Void[0]);
             }
         }
     }
 
     /* renamed from: a */
     public void onRecordEnd() {
-        if (this.f2214i == 1) {
+        if (this.stateValue == 1) {
             if (this.onlineRecognizer != null) {
                 this.onlineRecognizer.reqStop();
             }
-        } else if (this.f2214i == 2) {
+        } else if (this.stateValue == 2) {
             if (this.record != null) {
                 this.record.reqStop();
             }
-        } else if (this.f2214i == 3 && this.offlineRecognizer != null) {
+        } else if (this.stateValue == 3 && this.offlineRecognizer != null) {
             this.offlineRecognizer.reqStop();
         }
-        this.f2214i = 0;
+        this.stateValue = 0;
     }
 
     /* renamed from: b */
-    public void m8996b() {
-        if (this.f2214i == 1) {
+    public void performAction() {
+        if (this.stateValue == 1) {
             if (this.onlineRecognizer != null) {
                 this.onlineRecognizer.reqCancel();
             }
-        } else if (this.f2214i == 2) {
+        } else if (this.stateValue == 2) {
             if (this.record != null) {
                 this.record.reqCancel();
             }
-        } else if (this.f2214i == 3 && this.offlineRecognizer != null) {
+        } else if (this.stateValue == 3 && this.offlineRecognizer != null) {
             this.offlineRecognizer.reqCancel();
         }
-        this.f2214i = 0;
+        this.stateValue = 0;
     }
 }

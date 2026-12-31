@@ -13,24 +13,24 @@ import java.io.OutputStream;
 public class SendSongHandler implements Runnable {
 
     /* renamed from: a */
-    private TransmittableMediaItem f3752a;
+    private TransmittableMediaItem transmittableMediaItem;
 
     /* renamed from: b */
-    private OutputStream f3753b;
+    private OutputStream outputStream;
 
     /* renamed from: c */
-    private DataTransferListener f3754c;
+    private DataTransferListener dataTransferListener;
 
     /* renamed from: d */
-    private Handler f3755d = new Handler(Looper.getMainLooper());
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     /* renamed from: e */
-    private boolean f3756e = false;
+    private boolean isEnabled = false;
 
     public SendSongHandler(OutputStream outputStream, DataTransferListener dataTransferListener, TransmittableMediaItem transmittableMediaItem) {
-        this.f3752a = transmittableMediaItem;
-        this.f3753b = outputStream;
-        this.f3754c = dataTransferListener;
+        this.transmittableMediaItem = transmittableMediaItem;
+        this.outputStream = outputStream;
+        this.dataTransferListener = dataTransferListener;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x010c  */
@@ -39,23 +39,23 @@ public class SendSongHandler implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public void run() {
-        MediaItem m5772a = null;
+        MediaItem getMediaItem = null;
         Throwable th;
         FileInputStream fileInputStream;
         Exception e;
         int i = 0;
         byte[] bArr = new byte[32768];
         try {
-            fileInputStream = new FileInputStream(this.f3752a.m5772a().getLocalDataSource());
+            fileInputStream = new FileInputStream(this.transmittableMediaItem.getMediaItem().getLocalDataSource());
         } catch (Exception e1) {
             e = e1;
             fileInputStream = null;
         } catch (Throwable th1) {
             th = th1;
             fileInputStream = null;
-            if (this.f3754c == null) {
+            if (this.dataTransferListener == null) {
             }
-            if (this.f3754c != null) {
+            if (this.dataTransferListener != null) {
             }
             try {
                 fileInputStream.close();
@@ -66,45 +66,45 @@ public class SendSongHandler implements Runnable {
         }
         try {
             try {
-                if (this.f3754c != null) {
-                    this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.1
+                if (this.dataTransferListener != null) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.1
                         @Override // java.lang.Runnable
                         public void run() {
-                            SendSongHandler.this.f3754c.mo7107d(SendSongHandler.this.f3752a);
+                            SendSongHandler.this.dataTransferListener.handleTransmittableMediaItem(SendSongHandler.this.transmittableMediaItem);
                         }
                     });
                 }
                 while (true) {
                     int read = fileInputStream.read(bArr);
-                    if (read <= 0 || this.f3756e) {
+                    if (read <= 0 || this.isEnabled) {
                         break;
                     }
-                    this.f3753b.write(bArr, 0, read);
+                    this.outputStream.write(bArr, 0, read);
                     i += read;
-                    if (this.f3754c != null) {
+                    if (this.dataTransferListener != null) {
                         final long j = i;
-                        this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.2
+                        this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.2
                             @Override // java.lang.Runnable
                             public void run() {
-                                SendSongHandler.this.f3754c.mo7108a(SendSongHandler.this.f3752a, j);
+                                SendSongHandler.this.dataTransferListener.refreshListData6(SendSongHandler.this.transmittableMediaItem, j);
                             }
                         });
                     }
                 }
-                this.f3753b.flush();
-                LogUtils.info("SendSongHandler", "结束传送歌曲: " + m5772a.getTitle() + ", transfer ratio = " + (i / m5772a.getSize()));
-                if (this.f3754c != null && i == this.f3752a.m5772a().getSize()) {
-                    this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.3
+                this.outputStream.flush();
+                LogUtils.info("SendSongHandler", "结束传送歌曲: " + getMediaItem.getTitle() + ", transfer ratio = " + (i / getMediaItem.getSize()));
+                if (this.dataTransferListener != null && i == this.transmittableMediaItem.getMediaItem().getSize()) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.3
                         @Override // java.lang.Runnable
                         public void run() {
-                            SendSongHandler.this.f3754c.mo7106e(SendSongHandler.this.f3752a);
+                            SendSongHandler.this.dataTransferListener.refreshListData5(SendSongHandler.this.transmittableMediaItem);
                         }
                     });
-                } else if (this.f3754c != null) {
-                    this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.4
+                } else if (this.dataTransferListener != null) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.4
                         @Override // java.lang.Runnable
                         public void run() {
-                            SendSongHandler.this.f3754c.mo7105f(SendSongHandler.this.f3752a);
+                            SendSongHandler.this.dataTransferListener.refreshListData4(SendSongHandler.this.transmittableMediaItem);
                         }
                     });
                 }
@@ -115,18 +115,18 @@ public class SendSongHandler implements Runnable {
                 }
             } catch (Throwable th2) {
                 th = th2;
-                if (this.f3754c == null && i == this.f3752a.m5772a().getSize()) {
-                    this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.3
+                if (this.dataTransferListener == null && i == this.transmittableMediaItem.getMediaItem().getSize()) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.3
                         @Override // java.lang.Runnable
                         public void run() {
-                            SendSongHandler.this.f3754c.mo7106e(SendSongHandler.this.f3752a);
+                            SendSongHandler.this.dataTransferListener.refreshListData5(SendSongHandler.this.transmittableMediaItem);
                         }
                     });
-                } else if (this.f3754c != null) {
-                    this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.4
+                } else if (this.dataTransferListener != null) {
+                    this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.4
                         @Override // java.lang.Runnable
                         public void run() {
-                            SendSongHandler.this.f3754c.mo7105f(SendSongHandler.this.f3752a);
+                            SendSongHandler.this.dataTransferListener.refreshListData4(SendSongHandler.this.transmittableMediaItem);
                         }
                     });
                 }
@@ -136,18 +136,18 @@ public class SendSongHandler implements Runnable {
         } catch (Exception e4) {
             e = e4;
             e.printStackTrace();
-            if (this.f3754c != null && i == this.f3752a.m5772a().getSize()) {
-                this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.3
+            if (this.dataTransferListener != null && i == this.transmittableMediaItem.getMediaItem().getSize()) {
+                this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.3
                     @Override // java.lang.Runnable
                     public void run() {
-                        SendSongHandler.this.f3754c.mo7106e(SendSongHandler.this.f3752a);
+                        SendSongHandler.this.dataTransferListener.refreshListData5(SendSongHandler.this.transmittableMediaItem);
                     }
                 });
-            } else if (this.f3754c != null) {
-                this.f3755d.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.4
+            } else if (this.dataTransferListener != null) {
+                this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.f.4
                     @Override // java.lang.Runnable
                     public void run() {
-                        SendSongHandler.this.f3754c.mo7105f(SendSongHandler.this.f3752a);
+                        SendSongHandler.this.dataTransferListener.refreshListData4(SendSongHandler.this.transmittableMediaItem);
                     }
                 });
             }
@@ -160,7 +160,7 @@ public class SendSongHandler implements Runnable {
     }
 
     /* renamed from: a */
-    public synchronized void m7075a() {
-        this.f3756e = true;
+    public synchronized void performAction() {
+        this.isEnabled = true;
     }
 }

@@ -43,19 +43,19 @@ public class SlidingTabHost extends HorizontalScrollView {
     private int dividerPaddingStrokeWidth;
 
     /* renamed from: B */
-    private int f7988B;
+    private int stateValue14;
 
     /* renamed from: C */
     private ColorStateList colorStateList;
 
     /* renamed from: D */
-    private Typeface f7990D;
+    private Typeface typeface;
 
     /* renamed from: E */
-    private int f7991E;
+    private int stateValue15;
 
     /* renamed from: F */
-    private int f7992F;
+    private int stateValue27;
 
     /* renamed from: G */
     private int tabBackground;
@@ -64,40 +64,40 @@ public class SlidingTabHost extends HorizontalScrollView {
     private Locale locale;
 
     /* renamed from: I */
-    private boolean f7995I;
+    private boolean isEnabled;
 
     /* renamed from: J */
-    private Rect f7996J;
+    private Rect rect;
 
     /* renamed from: K */
-    private boolean f7997K;
+    private boolean isEnabled2;
 
     /* renamed from: a */
     protected ViewPager.OnPageChangeListener onPageChangeListener;
 
     /* renamed from: b */
-    protected int f7999b;
+    protected int stateValue28;
 
     /* renamed from: d */
-    private final LinearLayout.LayoutParams f8000d;
+    private final LinearLayout.LayoutParams layoutParams;
 
     /* renamed from: e */
-    private final LinearLayout.LayoutParams f8001e;
+    private final LinearLayout.LayoutParams layoutParams2;
 
     /* renamed from: f */
-    private final OnPageChangeListener f8002f;
+    private final OnPageChangeListener onPageChangeListener2;
 
     /* renamed from: g */
-    private LinearLayout f8003g;
+    private LinearLayout linearLayout;
 
     /* renamed from: h */
     private ViewPager viewPager;
 
     /* renamed from: i */
-    private int f8005i;
+    private int stateValue29;
 
     /* renamed from: j */
-    private float f8006j;
+    private float ratio6;
 
     /* renamed from: k */
     private Paint underlinePaint;
@@ -106,7 +106,7 @@ public class SlidingTabHost extends HorizontalScrollView {
     private Paint dividerPaddingPaint;
 
     /* renamed from: m */
-    private boolean f8009m;
+    private boolean isEnabled3;
 
     /* renamed from: n */
     private int indicatorColor;
@@ -149,12 +149,12 @@ public class SlidingTabHost extends HorizontalScrollView {
 
     /* renamed from: com.sds.android.ttpod.widget.SlidingTabHost$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2244a {
+    public interface ActionCallback2 {
         /* renamed from: b */
-        int mo1459b(int i);
+        int computeValue2(int i);
 
         /* renamed from: c */
-        int mo1458c(int i);
+        int computeValue(int i);
     }
 
     public SlidingTabHost(Context context) {
@@ -168,10 +168,10 @@ public class SlidingTabHost extends HorizontalScrollView {
     @SuppressLint("ResourceType")
     public SlidingTabHost(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8002f = new OnPageChangeListener();
-        this.f7999b = 0;
-        this.f8006j = 0.0f;
-        this.f8009m = false;
+        this.onPageChangeListener2 = new OnPageChangeListener();
+        this.stateValue28 = 0;
+        this.ratio6 = 0.0f;
+        this.isEnabled3 = false;
         this.indicatorColor = -10066330;
         this.drawable = null;
         this.underlineColor = 0;
@@ -186,14 +186,14 @@ public class SlidingTabHost extends HorizontalScrollView {
         this.dividerPadding = 0;
         this.tabPaddingLeftRight = 5;
         this.dividerPaddingStrokeWidth = 0;
-        this.f7988B = 12;
+        this.stateValue14 = 12;
         this.colorStateList = ColorStateList.valueOf(-10066330);
-        this.f7990D = null;
-        this.f7991E = 0;
-        this.f7992F = 0;
+        this.typeface = null;
+        this.stateValue15 = 0;
+        this.stateValue27 = 0;
         this.tabBackground = R.drawable.xml_background_tab_item;
-        this.f7996J = new Rect();
-        this.f7997K = false;
+        this.rect = new Rect();
+        this.isEnabled2 = false;
         setFillViewport(true);
         setWillNotDraw(false);
         DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
@@ -206,9 +206,9 @@ public class SlidingTabHost extends HorizontalScrollView {
         this.dividerPadding = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, this.dividerPadding, displayMetrics);
         this.tabPaddingLeftRight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, this.tabPaddingLeftRight, displayMetrics);
         this.dividerPaddingStrokeWidth = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, this.dividerPaddingStrokeWidth, displayMetrics);
-        this.f7988B = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, this.f7988B, displayMetrics);
+        this.stateValue14 = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, this.stateValue14, displayMetrics);
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, textAttr);
-        this.f7988B = obtainStyledAttributes.getDimensionPixelSize(0, this.f7988B);
+        this.stateValue14 = obtainStyledAttributes.getDimensionPixelSize(0, this.stateValue14);
         @SuppressLint("ResourceType") ColorStateList colorStateList = obtainStyledAttributes.getColorStateList(1);
         if (colorStateList != null) {
             this.colorStateList = colorStateList;
@@ -235,25 +235,25 @@ public class SlidingTabHost extends HorizontalScrollView {
         this.dividerPaddingPaint = new Paint();
         this.dividerPaddingPaint.setAntiAlias(true);
         this.dividerPaddingPaint.setStrokeWidth(this.dividerPaddingStrokeWidth);
-        this.f8000d = new LinearLayout.LayoutParams(-2, -1);
-        this.f8001e = new LinearLayout.LayoutParams(0, -1, 1.0f);
+        this.layoutParams = new LinearLayout.LayoutParams(-2, -1);
+        this.layoutParams2 = new LinearLayout.LayoutParams(0, -1, 1.0f);
         if (this.locale == null) {
             this.locale = getResources().getConfiguration().locale;
         }
-        this.f8003g = new LinearLayout(context);
-        this.f8003g.setOrientation(0);
-        this.f8003g.setLayoutParams(new FrameLayout.LayoutParams(-1, this.tabHeight));
-        addView(this.f8003g);
+        this.linearLayout = new LinearLayout(context);
+        this.linearLayout.setOrientation(0);
+        this.linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-1, this.tabHeight));
+        addView(this.linearLayout);
         postDelayed(new Runnable() { // from class: com.sds.android.ttpod.widget.SlidingTabHost.1
             @Override // java.lang.Runnable
             public void run() {
-                SlidingTabHost.this.f8003g.getHitRect(SlidingTabHost.this.f7996J);
+                SlidingTabHost.this.linearLayout.getHitRect(SlidingTabHost.this.rect);
             }
         }, 200L);
     }
 
     public void setTabLayoutAverageSpace(boolean z) {
-        this.f7995I = z;
+        this.isEnabled = z;
     }
 
     public void setViewPager(ViewPager viewPager) {
@@ -262,10 +262,10 @@ public class SlidingTabHost extends HorizontalScrollView {
             throw new IllegalStateException("ViewPager does not have adapter instance.");
         }
         if (this.viewPager.getAdapter() instanceof SlidingTabFragmentPagerAdapter) {
-            ((SlidingTabFragmentPagerAdapter) this.viewPager.getAdapter()).m7427a(this.viewPager.getCurrentItem());
+            ((SlidingTabFragmentPagerAdapter) this.viewPager.getAdapter()).updateContent(this.viewPager.getCurrentItem());
         }
-        viewPager.setOnPageChangeListener(this.f8002f);
-        mo1479a();
+        viewPager.setOnPageChangeListener(this.onPageChangeListener2);
+        performAction6();
     }
 
     public void setOnPageChangeListener(ViewPager.OnPageChangeListener onPageChangeListener) {
@@ -277,32 +277,32 @@ public class SlidingTabHost extends HorizontalScrollView {
     }
 
     /* renamed from: a */
-    public void mo1479a() {
-        m1472a(this.viewPager.getAdapter());
+    public void performAction6() {
+        handlePagerAdapter(this.viewPager.getAdapter());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m1472a(PagerAdapter pagerAdapter) {
-        this.f8003g.removeAllViews();
-        this.f8005i = pagerAdapter.getCount();
-        if (getCurrentItem() >= this.f8005i) {
-            setCurrentItem(this.f8005i - 1);
+    public void handlePagerAdapter(PagerAdapter pagerAdapter) {
+        this.linearLayout.removeAllViews();
+        this.stateValue29 = pagerAdapter.getCount();
+        if (getCurrentItem() >= this.stateValue29) {
+            setCurrentItem(this.stateValue29 - 1);
         }
-        if (pagerAdapter instanceof InterfaceC2244a) {
-            for (int i = 0; i < this.f8005i; i++) {
-                m1476a(i, ((InterfaceC2244a) pagerAdapter).mo1458c(i), ((InterfaceC2244a) pagerAdapter).mo1459b(i), pagerAdapter.getPageTitle(i));
+        if (pagerAdapter instanceof ActionCallback2) {
+            for (int i = 0; i < this.stateValue29; i++) {
+                updateContent10(i, ((ActionCallback2) pagerAdapter).computeValue(i), ((ActionCallback2) pagerAdapter).computeValue2(i), pagerAdapter.getPageTitle(i));
             }
         } else {
-            for (int i2 = 0; i2 < this.f8005i; i2++) {
-                m1474a(i2, pagerAdapter.getPageTitle(i2).toString(), 0);
+            for (int i2 = 0; i2 < this.stateValue29; i2++) {
+                setupClickListeners4(i2, pagerAdapter.getPageTitle(i2).toString(), 0);
             }
         }
-        m1468b();
-        this.f8009m = false;
-        this.f7999b = getCurrentItem();
-        m1477a(this.f7999b, 0);
-        m1473a(this.f7999b, true);
+        performAction5();
+        this.isEnabled3 = false;
+        this.stateValue28 = getCurrentItem();
+        updateContent11(this.stateValue28, 0);
+        updateContent8(this.stateValue28, true);
     }
 
     protected int getCurrentItem() {
@@ -315,22 +315,22 @@ public class SlidingTabHost extends HorizontalScrollView {
 
     @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.f7996J.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-            this.f7997K = false;
+        if (this.rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+            this.isEnabled2 = false;
             return super.onInterceptTouchEvent(motionEvent);
         }
-        this.f7997K = true;
+        this.isEnabled2 = true;
         return true;
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.f7997K && super.onTouchEvent(motionEvent);
+        return !this.isEnabled2 && super.onTouchEvent(motionEvent);
     }
 
     /* renamed from: a */
-    public void m1475a(int i, CharSequence charSequence) {
-        View childAt = this.f8003g.getChildAt(i);
+    public void updateContent9(int i, CharSequence charSequence) {
+        View childAt = this.linearLayout.getChildAt(i);
         if (childAt instanceof TextView) {
             ((TextView) childAt).setText(charSequence);
             return;
@@ -339,18 +339,18 @@ public class SlidingTabHost extends HorizontalScrollView {
     }
 
     /* renamed from: a */
-    private void m1476a(int i, int i2, int i3, CharSequence charSequence) {
+    private void updateContent10(int i, int i2, int i3, CharSequence charSequence) {
         if (i2 != 0) {
-            m1474a(i, getContext().getText(i2), i3);
+            setupClickListeners4(i, getContext().getText(i2), i3);
         } else if (charSequence == null) {
-            m1466b(i, i3);
+            setupClickListeners3(i, i3);
         } else {
-            m1474a(i, charSequence, i3);
+            setupClickListeners4(i, charSequence, i3);
         }
     }
 
     /* renamed from: a */
-    private void m1474a(final int i, CharSequence charSequence, int i2) {
+    private void setupClickListeners4(final int i, CharSequence charSequence, int i2) {
         TextView textView = new TextView(getContext());
         textView.setText(charSequence);
         textView.setFocusable(true);
@@ -360,36 +360,36 @@ public class SlidingTabHost extends HorizontalScrollView {
         textView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SlidingTabHost.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                SlidingTabHost.this.mo1478a(i);
+                SlidingTabHost.this.updateContent12(i);
             }
         });
-        this.f8003g.addView(textView);
+        this.linearLayout.addView(textView);
     }
 
     /* renamed from: b */
-    private void m1466b(final int i, int i2) {
+    private void setupClickListeners3(final int i, int i2) {
         ImageButton imageButton = new ImageButton(getContext());
         imageButton.setFocusable(true);
         imageButton.setImageResource(i2);
         imageButton.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SlidingTabHost.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                SlidingTabHost.this.mo1478a(i);
+                SlidingTabHost.this.updateContent12(i);
             }
         });
-        this.f8003g.addView(imageButton);
+        this.linearLayout.addView(imageButton);
     }
 
     /* renamed from: a */
-    protected void mo1478a(int i) {
+    protected void updateContent12(int i) {
         setCurrentItem(i);
     }
 
     /* renamed from: b */
-    private void m1468b() {
-        for (int i = 0; i < this.f8005i; i++) {
-            View childAt = this.f8003g.getChildAt(i);
-            childAt.setLayoutParams(this.f7995I ? this.f8001e : this.f8000d);
+    private void performAction5() {
+        for (int i = 0; i < this.stateValue29; i++) {
+            View childAt = this.linearLayout.getChildAt(i);
+            childAt.setLayoutParams(this.isEnabled ? this.layoutParams2 : this.layoutParams);
             childAt.setBackgroundResource(this.tabBackground);
             if (this.shouldExpand) {
                 childAt.setPadding(0, 0, 0, 0);
@@ -398,8 +398,8 @@ public class SlidingTabHost extends HorizontalScrollView {
             }
             if (childAt instanceof TextView) {
                 TextView textView = (TextView) childAt;
-                textView.setTextSize(0, this.f7988B);
-                textView.setTypeface(this.f7990D, this.f7991E);
+                textView.setTextSize(0, this.stateValue14);
+                textView.setTypeface(this.typeface, this.stateValue15);
                 textView.setTextColor(this.colorStateList);
                 if (this.textAllCaps) {
                     if (SDKVersionUtils.sdkThan14()) {
@@ -418,33 +418,33 @@ public class SlidingTabHost extends HorizontalScrollView {
         if (this.shouldExpand && MeasureSpec.getMode(i) != MeasureSpec.UNSPECIFIED) {
             int measuredWidth = getMeasuredWidth();
             int i3 = 0;
-            for (int i4 = 0; i4 < this.f8005i; i4++) {
-                i3 += this.f8003g.getChildAt(i4).getMeasuredWidth();
+            for (int i4 = 0; i4 < this.stateValue29; i4++) {
+                i3 += this.linearLayout.getChildAt(i4).getMeasuredWidth();
             }
-            if (!this.f8009m && i3 > 0 && measuredWidth > 0) {
+            if (!this.isEnabled3 && i3 > 0 && measuredWidth > 0) {
                 if (i3 <= measuredWidth) {
-                    for (int i5 = 0; i5 < this.f8005i; i5++) {
-                        this.f8003g.getChildAt(i5).setLayoutParams(this.f8001e);
+                    for (int i5 = 0; i5 < this.stateValue29; i5++) {
+                        this.linearLayout.getChildAt(i5).setLayoutParams(this.layoutParams2);
                     }
                 }
-                this.f8009m = true;
+                this.isEnabled3 = true;
             }
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m1477a(int i, int i2) {
-        if (this.f8005i != 0) {
+    public void updateContent11(int i, int i2) {
+        if (this.stateValue29 != 0) {
             if (this.scrollOffset < 0) {
-                this.scrollOffset = this.f8003g.getChildAt(0).getWidth();
+                this.scrollOffset = this.linearLayout.getChildAt(0).getWidth();
             }
-            int left = this.f8003g.getChildAt(i).getLeft() + i2;
+            int left = this.linearLayout.getChildAt(i).getLeft() + i2;
             if (i > 0 || i2 > 0) {
                 left -= this.scrollOffset;
             }
-            if (left != this.f7992F) {
-                this.f7992F = left;
+            if (left != this.stateValue27) {
+                this.stateValue27 = left;
                 scrollTo(left, 0);
             }
         }
@@ -455,25 +455,25 @@ public class SlidingTabHost extends HorizontalScrollView {
         View childAt = null;
         Bitmap bitmap;
         super.onDraw(canvas);
-        if (!isInEditMode() && this.f8005i != 0) {
+        if (!isInEditMode() && this.stateValue29 != 0) {
             int height = getHeight();
             if (this.drawable == null || (this.drawable instanceof ColorDrawable)) {
                 this.indicatorColor = this.drawable == null ? this.indicatorColor : ThemeManager.getColorFromDrawable((ColorDrawable) this.drawable);
                 this.underlinePaint.setColor(this.indicatorColor);
-                View childAt2 = this.f8003g.getChildAt(this.f7999b);
+                View childAt2 = this.linearLayout.getChildAt(this.stateValue28);
                 float left = childAt2.getLeft();
                 float right = childAt2.getRight();
-                if (this.f8006j > 0.0f && this.f7999b < this.f8005i - 1) {
-                    View childAt3 = this.f8003g.getChildAt(this.f7999b + 1);
-                    left = (left * (1.0f - this.f8006j)) + (childAt3.getLeft() * this.f8006j);
-                    right = (childAt3.getRight() * this.f8006j) + ((1.0f - this.f8006j) * right);
+                if (this.ratio6 > 0.0f && this.stateValue28 < this.stateValue29 - 1) {
+                    View childAt3 = this.linearLayout.getChildAt(this.stateValue28 + 1);
+                    left = (left * (1.0f - this.ratio6)) + (childAt3.getLeft() * this.ratio6);
+                    right = (childAt3.getRight() * this.ratio6) + ((1.0f - this.ratio6) * right);
                 }
                 canvas.drawRect(left, (height - this.indicatorHeight) - this.indicatorPaddingBottom, right, height - this.indicatorPaddingBottom, this.underlinePaint);
                 this.underlinePaint.setColor(this.underlineColor);
-                canvas.drawRect(0.0f, height - this.underlineHeight, this.f8003g.getWidth(), height, this.underlinePaint);
+                canvas.drawRect(0.0f, height - this.underlineHeight, this.linearLayout.getWidth(), height, this.underlinePaint);
             } else {
-                float left2 = this.f8003g.getChildAt(this.f7999b).getLeft();
-                float left3 = (this.f8006j <= 0.0f || this.f7999b >= this.f8005i + (-1)) ? left2 : (left2 * (1.0f - this.f8006j)) + (this.f8003g.getChildAt(this.f7999b + 1).getLeft() * this.f8006j);
+                float left2 = this.linearLayout.getChildAt(this.stateValue28).getLeft();
+                float left3 = (this.ratio6 <= 0.0f || this.stateValue28 >= this.stateValue29 + (-1)) ? left2 : (left2 * (1.0f - this.ratio6)) + (this.linearLayout.getChildAt(this.stateValue28 + 1).getLeft() * this.ratio6);
                 if ((this.drawable instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) this.drawable).getBitmap()) != null) {
                     canvas.drawBitmap(bitmap, (Rect) null, new RectF(left3, 0.0f, childAt.getWidth() + left3, childAt.getHeight()), (Paint) null);
                 }
@@ -482,8 +482,8 @@ public class SlidingTabHost extends HorizontalScrollView {
             int i = 0;
             while (true) {
                 int i2 = i;
-                if (i2 < this.f8005i - 1) {
-                    View childAt4 = this.f8003g.getChildAt(i2);
+                if (i2 < this.stateValue29 - 1) {
+                    View childAt4 = this.linearLayout.getChildAt(i2);
                     if (this.dividerPaddingStrokeWidth > 0) {
                         canvas.drawLine(childAt4.getRight(), this.dividerPadding, childAt4.getRight(), height - this.dividerPadding, this.dividerPaddingPaint);
                     }
@@ -497,18 +497,18 @@ public class SlidingTabHost extends HorizontalScrollView {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m1467b(int i) {
-        if (this.f7999b != i) {
-            m1473a(this.f7999b, false);
-            this.f7999b = i;
-            m1473a(this.f7999b, true);
+    public void updateContent7(int i) {
+        if (this.stateValue28 != i) {
+            updateContent8(this.stateValue28, false);
+            this.stateValue28 = i;
+            updateContent8(this.stateValue28, true);
         }
     }
 
     /* renamed from: a */
-    private void m1473a(int i, boolean z) {
-        if (i >= 0 && i < this.f8003g.getChildCount()) {
-            this.f8003g.getChildAt(i).setSelected(z);
+    private void updateContent8(int i, boolean z) {
+        if (i >= 0 && i < this.linearLayout.getChildCount()) {
+            this.linearLayout.getChildAt(i).setSelected(z);
         }
     }
 
@@ -520,11 +520,11 @@ public class SlidingTabHost extends HorizontalScrollView {
 
         @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
         public void onPageScrolled(int i, float f, int i2) {
-            SlidingTabHost.this.m1467b(i);
-            SlidingTabHost.this.f8006j = f;
-            View childAt = SlidingTabHost.this.f8003g.getChildAt(i);
+            SlidingTabHost.this.updateContent7(i);
+            SlidingTabHost.this.ratio6 = f;
+            View childAt = SlidingTabHost.this.linearLayout.getChildAt(i);
             if (childAt != null) {
-                SlidingTabHost.this.m1477a(i, (int) (childAt.getWidth() * f));
+                SlidingTabHost.this.updateContent11(i, (int) (childAt.getWidth() * f));
                 SlidingTabHost.this.invalidate();
                 if (SlidingTabHost.this.onPageChangeListener != null) {
                     SlidingTabHost.this.onPageChangeListener.onPageScrolled(i, f, i2);
@@ -535,7 +535,7 @@ public class SlidingTabHost extends HorizontalScrollView {
         @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
         public void onPageScrollStateChanged(int i) {
             if (i == 0) {
-                SlidingTabHost.this.m1477a(SlidingTabHost.this.getCurrentItem(), 0);
+                SlidingTabHost.this.updateContent11(SlidingTabHost.this.getCurrentItem(), 0);
             }
             if (SlidingTabHost.this.onPageChangeListener != null) {
                 SlidingTabHost.this.onPageChangeListener.onPageScrollStateChanged(i);
@@ -547,7 +547,7 @@ public class SlidingTabHost extends HorizontalScrollView {
             if (SlidingTabHost.this.onPageChangeListener != null) {
                 SlidingTabHost.this.onPageChangeListener.onPageSelected(i);
                 if (SlidingTabHost.this.viewPager.getAdapter() instanceof SlidingTabFragmentPagerAdapter) {
-                    ((SlidingTabFragmentPagerAdapter) SlidingTabHost.this.viewPager.getAdapter()).m7427a(i);
+                    ((SlidingTabFragmentPagerAdapter) SlidingTabHost.this.viewPager.getAdapter()).updateContent(i);
                 }
             }
         }
@@ -649,29 +649,29 @@ public class SlidingTabHost extends HorizontalScrollView {
     }
 
     public void setTextSize(int i) {
-        this.f7988B = i;
-        m1468b();
+        this.stateValue14 = i;
+        performAction5();
     }
 
     public int getTextSize() {
-        return this.f7988B;
+        return this.stateValue14;
     }
 
     public void setTextColor(int i) {
         this.colorStateList = ColorStateList.valueOf(i);
-        m1468b();
+        performAction5();
     }
 
     public void setTextColor(ColorStateList colorStateList) {
         if (colorStateList != null) {
             this.colorStateList = colorStateList;
-            m1468b();
+            performAction5();
         }
     }
 
     public void setTextColorResource(int i) {
         this.colorStateList = getResources().getColorStateList(i);
-        m1468b();
+        performAction5();
     }
 
     public int getTextColor() {
@@ -693,7 +693,7 @@ public class SlidingTabHost extends HorizontalScrollView {
 
     public void setTabPaddingLeftRight(int i) {
         this.tabPaddingLeftRight = i;
-        m1468b();
+        performAction5();
     }
 
     public int getTabPaddingLeftRight() {
@@ -704,14 +704,14 @@ public class SlidingTabHost extends HorizontalScrollView {
     public void onRestoreInstanceState(Parcelable parcelable) {
         SavedState savedState = (SavedState) parcelable;
         super.onRestoreInstanceState(savedState.getSuperState());
-        this.f7999b = savedState.f8028a;
+        this.stateValue28 = savedState.stateValue30;
         requestLayout();
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.View
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
-        savedState.f8028a = this.f7999b;
+        savedState.stateValue30 = this.stateValue28;
         return savedState;
     }
 
@@ -733,7 +733,7 @@ public class SlidingTabHost extends HorizontalScrollView {
         };
 
         /* renamed from: a */
-        private int f8028a;
+        private int stateValue30;
 
         public SavedState(Parcelable parcelable) {
             super(parcelable);
@@ -741,13 +741,13 @@ public class SlidingTabHost extends HorizontalScrollView {
 
         private SavedState(Parcel parcel) {
             super(parcel);
-            this.f8028a = parcel.readInt();
+            this.stateValue30 = parcel.readInt();
         }
 
         @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
-            parcel.writeInt(this.f8028a);
+            parcel.writeInt(this.stateValue30);
         }
     }
 }

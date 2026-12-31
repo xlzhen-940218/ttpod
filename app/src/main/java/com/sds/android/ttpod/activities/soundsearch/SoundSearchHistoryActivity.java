@@ -16,12 +16,12 @@ public class SoundSearchHistoryActivity extends SoundSearchMediaListActivity {
     @Override // com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity, com.sds.android.ttpod.activities.base.SlidingClosableActivity, com.sds.android.ttpod.activities.base.ActionBarActivity, com.sds.android.ttpod.framework.base.BaseActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        getActionBarController().m7179d();
+        getActionBarController().performAction12();
         setTitle(R.string.soundsearch_history);
     }
 
     @Override // com.sds.android.ttpod.activities.soundsearch.SoundSearchMediaListActivity
-    protected void onBindData(final SoundSearchMediaListActivity.C0896a c0896a) {
+    protected void onBindData(final SoundSearchMediaListActivity.ListItemAdapter12 c0896a) {
         new SoundSearchHistory(new OnLoadListener<List<SoundSearchInfo>>() { // from class: com.sds.android.ttpod.activities.soundsearch.SoundSearchHistoryActivity.1
             @Override // com.sds.android.ttpod.framework.modules.p122d.OnLoadListener
             /* renamed from: a  reason: avoid collision after fix types in other method */
@@ -30,10 +30,10 @@ public class SoundSearchHistoryActivity extends SoundSearchMediaListActivity {
                 int size = list.size();
                 for (int i = 0; i < size; i++) {
                     SoundSearchInfo soundSearchInfo = list.get(i);
-                    soundSearchInfo.m5823f().setFav(MediaItemUtils.isFavorite(soundSearchInfo.m5823f()));
+                    soundSearchInfo.getMediaItem().setFav(MediaItemUtils.isFavorite(soundSearchInfo.getMediaItem()));
                     soundSearchInfoArr[i] = soundSearchInfo;
                 }
-                c0896a.m7771a(soundSearchInfoArr);
+                c0896a.refreshListData28(soundSearchInfoArr);
             }
         });
     }

@@ -50,7 +50,7 @@ public class SkinCache extends SkinReader {
     private SerializableSkin serializableSkin = null;
 
     /* renamed from: g */
-    private SSkinInfo f6650g = null;
+    private SSkinInfo sSkinInfo = null;
 
     /* renamed from: h */
     private long lastModified = 0;
@@ -291,7 +291,7 @@ public class SkinCache extends SkinReader {
 
     /* renamed from: f */
     public SSkinInfo getSkinInfo() {
-        return this.serializableSkin == null ? this.f6650g : this.serializableSkin.cloneSSKinInfo();
+        return this.serializableSkin == null ? this.sSkinInfo : this.serializableSkin.cloneSSKinInfo();
     }
 
     /* renamed from: g */
@@ -336,7 +336,7 @@ public class SkinCache extends SkinReader {
         this.typefaceMaps.clear();
         this.path = null;
         this.serializableSkin = null;
-        this.f6650g = null;
+        this.sSkinInfo = null;
         this.lastModified = 0L;
         this.name = null;
         this.type = 0;

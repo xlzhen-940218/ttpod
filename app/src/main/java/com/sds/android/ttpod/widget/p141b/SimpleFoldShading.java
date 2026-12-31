@@ -10,29 +10,29 @@ import androidx.core.view.ViewCompat;
 public class SimpleFoldShading implements FoldShading {
 
     /* renamed from: a */
-    private final Paint f8239a = new Paint();
+    private final Paint paint = new Paint();
 
     public SimpleFoldShading() {
-        this.f8239a.setColor(0xff000000);
+        this.paint.setColor(0xff000000);
     }
 
     @Override // com.sds.android.ttpod.widget.p141b.FoldShading
     /* renamed from: a */
-    public void mo1363a(Canvas canvas, Rect rect, float f, int i) {
+    public void handleCanvas2(Canvas canvas, Rect rect, float f, int i) {
     }
 
     @Override // com.sds.android.ttpod.widget.p141b.FoldShading
     /* renamed from: b */
-    public void mo1362b(Canvas canvas, Rect rect, float f, int i) {
-        float m1364a = m1364a(f, i);
-        if (m1364a > 0.0f) {
-            this.f8239a.setAlpha((int) (m1364a * 192.0f));
-            canvas.drawRect(rect, this.f8239a);
+    public void handleCanvas(Canvas canvas, Rect rect, float f, int i) {
+        float computeValue = computeValue(f, i);
+        if (computeValue > 0.0f) {
+            this.paint.setAlpha((int) (computeValue * 192.0f));
+            canvas.drawRect(rect, this.paint);
         }
     }
 
     /* renamed from: a */
-    private float m1364a(float f, int i) {
+    private float computeValue(float f, int i) {
         if (i == 48) {
             if (f <= -90.0f || f >= 0.0f) {
                 return 0.0f;

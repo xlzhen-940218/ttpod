@@ -52,7 +52,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class CommentsFragment extends SlidingClosableFragment implements EmoticonsWithInputLayout.InterfaceC1207a {
+public class CommentsFragment extends SlidingClosableFragment implements EmoticonsWithInputLayout.ActionCallback2 {
     private static final int CONTEXT_ACTION_ITEM_REPLAY_ID = 1;
     private static final int FIRST_PAGE = 1;
     private static final int PAGE_SIZE = 20;
@@ -64,7 +64,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
     private View mRootView;
     private ArrayList<Comment> mCommentsDetails = new ArrayList<>();
     private List<Long> mCommentsIds = new ArrayList();
-    private final C0782a mCommentAdapter = new C0782a();
+    private final ListItemAdapter7 mCommentAdapter = new ListItemAdapter7();
     private Pager mPager = new Pager();
     private boolean mCanRequestWhenScroll = false;
     private AbsListView.OnScrollListener mOnScrollListener = new AbsListView.OnScrollListener() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.5
@@ -83,9 +83,9 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
 
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.CommentsFragment$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC0785b {
+    public interface ActionCallback29 {
         /* renamed from: a */
-        void mo5429a(long j, long j2);
+        void openTargetFragment3(long j, long j2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -100,10 +100,10 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
 
     private void initCenterLoadingView() {
         this.mCenterLoadingViewForFirstPage = (StateView) this.mRootView.findViewById(R.id.state_loading_view);
-        this.mCenterLoadingViewForFirstPage.setOnRetryRequestListener(new StateView.InterfaceC2247a() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.1
+        this.mCenterLoadingViewForFirstPage.setOnRetryRequestListener(new StateView.ActionCallback22() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.1
             @Override // com.sds.android.ttpod.widget.StateView.InterfaceC2247a
             /* renamed from: a */
-            public void mo1450a() {
+            public void performAction61() {
                 CommentsFragment.this.requestBegin();
             }
         });
@@ -111,7 +111,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
 
     private void initEmotionInputLayout() {
         this.mEmoticonsWithInputLayout = (EmoticonsWithInputLayout) this.mRootView.findViewById(R.id.layout_comment_input);
-        this.mEmoticonsWithInputLayout.m6664a(getSlidingContainer(), this.mRootView.findViewById(R.id.layout_empty), this);
+        this.mEmoticonsWithInputLayout.bindViews(getSlidingContainer(), this.mRootView.findViewById(R.id.layout_empty), this);
     }
 
     private void initListView(View view) {
@@ -136,7 +136,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view2, MotionEvent motionEvent) {
                 CommentsFragment.this.mEmoticonsWithInputLayout.setIsShowCommentAvatarAnimation(true);
-                CommentsFragment.this.mEmoticonsWithInputLayout.m6663b();
+                CommentsFragment.this.mEmoticonsWithInputLayout.performAction6();
                 return false;
             }
         });
@@ -152,8 +152,8 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
             }
         });
         this.mFooterLoadingViewForNextPage.onThemeLoaded();
-        listView.addFooterView(this.mFooterLoadingViewForNextPage.m7934a());
-        this.mFooterLoadingViewForNextPage.m7934a().setVisibility(View.GONE);
+        listView.addFooterView(this.mFooterLoadingViewForNextPage.getView11());
+        this.mFooterLoadingViewForNextPage.getView11().setVisibility(View.GONE);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
@@ -174,24 +174,24 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onResume() {
         super.onResume();
-        this.mEmoticonsWithInputLayout.m6660c();
+        this.mEmoticonsWithInputLayout.performAction5();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onBackPressed() {
         super.onBackPressed();
-        this.mEmoticonsWithInputLayout.m6658d();
+        this.mEmoticonsWithInputLayout.checkCondition6();
     }
 
     private void displayCommentCount(int i) {
-        getActionBarController().m7193a((CharSequence) String.format("%s (%d)", getString(R.string.musiccircle_comment), Integer.valueOf(i)));
+        getActionBarController().updateContent20((CharSequence) String.format("%s (%d)", getString(R.string.musiccircle_comment), Integer.valueOf(i)));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void requestBegin() {
         if (this.mCommentsIds.isEmpty()) {
-            this.mCenterLoadingViewForFirstPage.setState(StateView.EnumC2248b.LOADING);
+            this.mCenterLoadingViewForFirstPage.setState(StateView.ResultStatus.LOADING);
         }
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_COMMENT_IDS_BY_POST_ID, Long.valueOf(getPostId()), origin()));
     }
@@ -200,7 +200,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
         if (idListResult.isSuccess()) {
             if (idListResult.getDataList().isEmpty()) {
                 displayCommentCount(0);
-                this.mCenterLoadingViewForFirstPage.setState(StateView.EnumC2248b.NO_DATA);
+                this.mCenterLoadingViewForFirstPage.setState(StateView.ResultStatus.NO_DATA);
                 return;
             }
             this.mCommentsIds = idListResult.getDataList();
@@ -209,7 +209,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
             requestCommentsDetailsByPage(1);
             return;
         }
-        this.mCenterLoadingViewForFirstPage.setState(StateView.EnumC2248b.FAILED);
+        this.mCenterLoadingViewForFirstPage.setState(StateView.ResultStatus.FAILED);
     }
 
     private void requestCommentsDetailsByPage(int i) {
@@ -236,18 +236,18 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
 
     private void updateCenterLoadingView() {
         if (this.mCommentsDetails.isEmpty() && !this.mPager.hasMorePages()) {
-            this.mCenterLoadingViewForFirstPage.setState(StateView.EnumC2248b.NO_DATA);
+            this.mCenterLoadingViewForFirstPage.setState(StateView.ResultStatus.NO_DATA);
             return;
         }
-        this.mCenterLoadingViewForFirstPage.setState(StateView.EnumC2248b.SUCCESS);
+        this.mCenterLoadingViewForFirstPage.setState(StateView.ResultStatus.SUCCESS);
         this.mCenterLoadingViewForFirstPage.setVisibility(View.GONE);
     }
 
     private void onLoadCommentsDetailFailed() {
         if (isFirstPage()) {
-            this.mCenterLoadingViewForFirstPage.setState(StateView.EnumC2248b.FAILED);
+            this.mCenterLoadingViewForFirstPage.setState(StateView.ResultStatus.FAILED);
         } else {
-            this.mFooterLoadingViewForNextPage.m7932a(true, 8, getString(R.string.load_comment_fail));
+            this.mFooterLoadingViewForNextPage.updateContent56(true, 8, getString(R.string.load_comment_fail));
         }
     }
 
@@ -258,12 +258,12 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
     /* JADX INFO: Access modifiers changed from: private */
     public void requestNextPageWhenScrollToBottom() {
         if (this.mPager.hasMorePages()) {
-            this.mFooterLoadingViewForNextPage.m7934a().setVisibility(View.VISIBLE);
-            this.mFooterLoadingViewForNextPage.m7932a(false, 0, getString(R.string.loading));
+            this.mFooterLoadingViewForNextPage.getView11().setVisibility(View.VISIBLE);
+            this.mFooterLoadingViewForNextPage.updateContent56(false, 0, getString(R.string.loading));
             requestCommentsDetailsByPage(this.mPager.getCurrentPage());
             return;
         }
-        this.mListView.removeFooterView(this.mFooterLoadingViewForNextPage.m7934a());
+        this.mListView.removeFooterView(this.mFooterLoadingViewForNextPage.getView11());
         this.mListView.setOnScrollListener(null);
     }
 
@@ -279,7 +279,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
-        this.mEmoticonsWithInputLayout.m6656e();
+        this.mEmoticonsWithInputLayout.applyThemeStyle();
         this.mCenterLoadingViewForFirstPage.onThemeLoaded();
         this.mFooterLoadingViewForNextPage.onThemeLoaded();
         ThemeUtils.applyIconTextColor((IconTextView) this.mRootView.findViewById(R.id.comment_empty_icon), ThemeElement.COMMON_TITLE_TEXT);
@@ -292,7 +292,7 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
     @Override // com.sds.android.ttpod.component.emoticons.EmoticonsWithInputLayout.InterfaceC1207a
     public void onSend(String str) {
         if (!EnvironmentUtils.DeviceConfig.isConnected()) {
-            PopupsUtils.m6760a((int) R.string.network_error);
+            PopupsUtils.updateContent((int) R.string.network_error);
             this.mEmoticonsWithInputLayout.setSendEnable(true);
         } else if (Preferences.getUserInfo() == null) {
             EntryUtils.launchLogin(true);
@@ -319,8 +319,8 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
             /* renamed from: a */
             public void onRequestSuccess(CommentResult commentResult) {
                 if (commentResult.isSuccess()) {
-                    CommentsFragment.this.mEmoticonsWithInputLayout.m6668a();
-                    PopupsUtils.m6760a((int) R.string.comment_send_success);
+                    CommentsFragment.this.mEmoticonsWithInputLayout.performAction7();
+                    PopupsUtils.updateContent((int) R.string.comment_send_success);
                 }
             }
 
@@ -364,10 +364,10 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showDeleteConfirmDialog(final Comment comment) {
-        PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(2, 0, "删除评论")}, "评论", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.8
+        PopupsUtils.getListDialog(getActivity(), new ActionItem[]{new ActionItem(2, 0, "删除评论")}, "评论", new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.8
             @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
             /* renamed from: a */
-            public void mo5409a(ActionItem actionItem, int i) {
+            public void savePreferenceValue5(ActionItem actionItem, int i) {
                 CommentsFragment.this.deleteComment(comment);
             }
         });
@@ -409,8 +409,8 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.CommentsFragment$a */
     /* loaded from: classes.dex */
-    public class C0782a extends BaseAdapter {
-        private C0782a() {
+    public class ListItemAdapter7 extends BaseAdapter {
+        private ListItemAdapter7() {
         }
 
         @Override // android.widget.Adapter
@@ -437,78 +437,78 @@ public class CommentsFragment extends SlidingClosableFragment implements Emotico
             }
             CommentViewHolder commentViewHolder = (CommentViewHolder) view.getTag();
             ThemeManager.applyTheme(view, ThemeElement.SONG_LIST_ITEM_BACKGROUND);
-            ThemeManager.applyTheme(commentViewHolder.m7565b(), ThemeElement.SONG_LIST_ITEM_TEXT);
-            ThemeManager.applyTheme(commentViewHolder.m7564c(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            ThemeManager.applyTheme(commentViewHolder.m7563d(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
-            m7991d(i, commentViewHolder);
-            m7992c(i, commentViewHolder);
-            m7993b(i, commentViewHolder);
-            m7998a(i, commentViewHolder);
+            ThemeManager.applyTheme(commentViewHolder.getTvUserName(), ThemeElement.SONG_LIST_ITEM_TEXT);
+            ThemeManager.applyTheme(commentViewHolder.getTvTweet(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            ThemeManager.applyTheme(commentViewHolder.getTvTime(), ThemeElement.SONG_LIST_ITEM_SUB_TEXT);
+            updateContent57(i, commentViewHolder);
+            updateContent58(i, commentViewHolder);
+            updateContent59(i, commentViewHolder);
+            setupClickListeners7(i, commentViewHolder);
             return view;
         }
 
         /* renamed from: a */
-        private void m7998a(final int i, CommentViewHolder commentViewHolder) {
-            commentViewHolder.m7566a().setVFlagVisible(m7994b(i) != null && m7994b(i).isVerified());
-            commentViewHolder.m7566a().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.a.1
+        private void setupClickListeners7(final int i, CommentViewHolder commentViewHolder) {
+            commentViewHolder.getImageAvatar().setVFlagVisible(getTtPodUser(i) != null && getTtPodUser(i).isVerified());
+            commentViewHolder.getImageAvatar().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    CommentsFragment.this.gotoUserHome(C0782a.this.m7994b(i));
+                    CommentsFragment.this.gotoUserHome(ListItemAdapter7.this.getTtPodUser(i));
                 }
             });
-            ImageCacheUtils.displayImage(commentViewHolder.m7566a(), m7994b(i) == null ? "" : m7994b(i).getAvatarUrl(), commentViewHolder.m7566a().getWidth(), commentViewHolder.m7566a().getHeight(), (int) R.drawable.img_avatar_default);
+            ImageCacheUtils.displayImage(commentViewHolder.getImageAvatar(), getTtPodUser(i) == null ? "" : getTtPodUser(i).getAvatarUrl(), commentViewHolder.getImageAvatar().getWidth(), commentViewHolder.getImageAvatar().getHeight(), (int) R.drawable.img_avatar_default);
         }
 
         /* renamed from: b */
-        private void m7993b(int i, CommentViewHolder commentViewHolder) {
-            commentViewHolder.m7565b().setText(m7994b(i) == null ? "" : m7994b(i).getNickName());
+        private void updateContent59(int i, CommentViewHolder commentViewHolder) {
+            commentViewHolder.getTvUserName().setText(getTtPodUser(i) == null ? "" : getTtPodUser(i).getNickName());
         }
 
         /* renamed from: c */
-        private void m7992c(int i, CommentViewHolder commentViewHolder) {
+        private void updateContent58(int i, CommentViewHolder commentViewHolder) {
             long createTimeInSecond = getItem(i).getCreateTimeInSecond();
-            commentViewHolder.m7563d().setText(createTimeInSecond > 0 ? TimeUtils.formatRelativeTime(CommentsFragment.this.getActivity(), createTimeInSecond) : "");
+            commentViewHolder.getTvTime().setText(createTimeInSecond > 0 ? TimeUtils.formatRelativeTime(CommentsFragment.this.getActivity(), createTimeInSecond) : "");
         }
 
         /* renamed from: d */
-        private void m7991d(int i, CommentViewHolder commentViewHolder) {
-            commentViewHolder.m7564c().setText(m7997a(getItem(i)));
+        private void updateContent57(int i, CommentViewHolder commentViewHolder) {
+            commentViewHolder.getTvTweet().setText(resolveResult3(getItem(i)));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: b */
-        public TTPodUser m7994b(int i) {
+        public TTPodUser getTtPodUser(int i) {
             return getItem(i).getUser();
         }
 
         /* renamed from: a */
-        private CharSequence m7997a(Comment comment) {
+        private CharSequence resolveResult3(Comment comment) {
             CharSequence tweet = comment.getTweet();
             TTPodUser replyTo = comment.getReplyTo();
             if (replyTo != null && comment.getCommentId() != 0) {
-                tweet = m7995a(tweet, replyTo);
+                tweet = getSpannableString(tweet, replyTo);
             }
-            SpannableString m6641a = EmoticonConversionUtil.m6639b().m6641a(CommentsFragment.this.getActivity(), tweet);
-            return m6641a == null ? "" : m6641a;
+            SpannableString getSpannableString = EmoticonConversionUtil.getEmoticonConversionUtil().getSpannableString(CommentsFragment.this.getActivity(), tweet);
+            return getSpannableString == null ? "" : getSpannableString;
         }
 
         /* renamed from: a */
-        private SpannableString m7995a(CharSequence charSequence, TTPodUser tTPodUser) {
+        private SpannableString getSpannableString(CharSequence charSequence, TTPodUser tTPodUser) {
             String nickName = tTPodUser.getNickName();
             if (tTPodUser.isVerified()) {
                 nickName = nickName + "v";
             }
             SpannableString spannableString = new SpannableString(String.format("回复 %1$s: %2$s", nickName, charSequence));
-            int length = CommentViewHolder.f3244a + tTPodUser.getNickName().length();
-            MessageClickableSpan messageClickableSpan = new MessageClickableSpan(tTPodUser, new WrapUserPostListFragment.InterfaceC1704a() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.a.2
+            int length = CommentViewHolder.CONST_VALUE + tTPodUser.getNickName().length();
+            MessageClickableSpan messageClickableSpan = new MessageClickableSpan(tTPodUser, new WrapUserPostListFragment.ActionCallback43() { // from class: com.sds.android.ttpod.activities.musiccircle.CommentsFragment.a.2
                 @Override // com.sds.android.ttpod.fragment.musiccircle.WrapUserPostListFragment.InterfaceC1704a
                 /* renamed from: a */
-                public void mo5428a(TTPodUser tTPodUser2) {
+                public void openTargetFragment2(TTPodUser tTPodUser2) {
                     CommentsFragment.this.gotoUserHome(tTPodUser2);
                 }
             });
-            MessageClickableSpan.m7917a(CommentsFragment.this.getHighLightColor());
-            spannableString.setSpan(messageClickableSpan, CommentViewHolder.f3244a, length, 33);
+            MessageClickableSpan.setStateValue(CommentsFragment.this.getHighLightColor());
+            spannableString.setSpan(messageClickableSpan, CommentViewHolder.CONST_VALUE, length, 33);
             if (tTPodUser.isVerified()) {
                 spannableString.setSpan(new ImageSpan(CommentsFragment.this.getActivity(), (int) R.drawable.img_user_v, 1), length, length + 1, 33);
             }

@@ -75,7 +75,7 @@ public class ListViewUtils {
         return actionExpandableListView != null && actionExpandableListView.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.a.m.1
             @Override // java.lang.Runnable
             public void run() {
-                actionExpandableListView.mo1259f();
+                actionExpandableListView.checkCondition6();
             }
         }, 200L);
     }

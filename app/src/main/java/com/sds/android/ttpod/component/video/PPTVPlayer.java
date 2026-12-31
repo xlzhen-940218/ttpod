@@ -18,19 +18,19 @@ public class PPTVPlayer extends BasePlayer {
 
     @Override // com.sds.android.ttpod.component.video.BasePlayer
     /* renamed from: b */
-    protected String mo5788b() {
+    protected String buildText3() {
         return "PPTVPlugin";
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: c */
-    public String mo5781c() {
+    public String buildText2() {
         return "com.pplive.androidphone";
     }
 
     @Override // com.sds.android.ttpod.component.video.VideoPlayerInterface
     /* renamed from: a */
-    public void mo5782a(Context context, String str, String str2) {
+    public void handleContext(Context context, String str, String str2) {
         LogUtils.error("PPTVPlayer", "playVideo url=" + str);
         Intent intent = new Intent("android.intent.action.VIEW");
         intent.setData(Uri.parse(str));

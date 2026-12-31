@@ -40,7 +40,7 @@ import org.apache.http.client.methods.HttpGet;
 public final class SplashModule extends BaseModule {
 
     /* renamed from: a */
-    private long f6286a;
+    private long timeMs2;
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -97,7 +97,7 @@ public final class SplashModule extends BaseModule {
                             j2 = 4000;
                         }
                         if (decodeSplashFile != null && FileUtils.exists((String) null) && Preferences.isSplashAudioEnabled()) {
-                            SplashModule.this.f6286a = System.currentTimeMillis();
+                            SplashModule.this.timeMs2 = System.currentTimeMillis();
                             SplashModule.this.playSplashAudio((String) null);
                             i = getVersion;
                             bitmap = decodeSplashFile;
@@ -284,7 +284,7 @@ public final class SplashModule extends BaseModule {
             @Override // com.sds.android.ttpod.framework.modules.p125g.MediaPlayerWrapper.OnPlaybackCompleteListener
             /* renamed from: a */
             public void onPlaybackComplete() {
-                long currentTimeMillis = System.currentTimeMillis() - SplashModule.this.f6286a;
+                long currentTimeMillis = System.currentTimeMillis() - SplashModule.this.timeMs2;
                 if (currentTimeMillis < 1500) {
                     CommandCenter.getInstance().executeDelayed(new Command(CommandID.FINISH_SPLASH, new Object[0]), ModuleID.SPLASH, (int) (1500 - currentTimeMillis));
                 } else {

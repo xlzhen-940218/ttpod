@@ -11,28 +11,28 @@ import com.sds.android.ttpod.R;
 public class RectangleImageView extends ImageView {
 
     /* renamed from: a */
-    private float f7871a;
+    private float ratio;
 
     public RectangleImageView(Context context) {
         super(context);
-        this.f7871a = 1.54f;
+        this.ratio = 1.54f;
     }
 
     public RectangleImageView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7871a = 1.54f;
-        m1571a(context, attributeSet);
+        this.ratio = 1.54f;
+        handleContext(context, attributeSet);
     }
 
     public RectangleImageView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7871a = 1.54f;
-        m1571a(context, attributeSet);
+        this.ratio = 1.54f;
+        handleContext(context, attributeSet);
     }
 
     /* renamed from: a */
-    private void m1571a(Context context, AttributeSet attributeSet) {
-        setAspectRatio(context.obtainStyledAttributes(attributeSet, R.styleable.RectangleImageView).getFloat(R.styleable.RectangleImageView_aspect_ratio, this.f7871a));
+    private void handleContext(Context context, AttributeSet attributeSet) {
+        setAspectRatio(context.obtainStyledAttributes(attributeSet, R.styleable.RectangleImageView).getFloat(R.styleable.RectangleImageView_aspect_ratio, this.ratio));
     }
 
     @Override // android.widget.ImageView, android.view.View
@@ -43,7 +43,7 @@ public class RectangleImageView extends ImageView {
         if (mode == 0) {
             throw new IllegalStateException("Width must have an exact value or MATCH_PARENT mode=" + mode + " width=" + size);
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (size / this.f7871a), 1073741824);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (size / this.ratio), 1073741824);
         super.onMeasure(i, makeMeasureSpec);
         if (getScaleType() == ImageView.ScaleType.FIT_CENTER && (drawable = getDrawable()) != null) {
             int intrinsicWidth = drawable.getIntrinsicWidth();
@@ -60,7 +60,7 @@ public class RectangleImageView extends ImageView {
 
     public void setAspectRatio(float f) {
         if (f > 0.0f) {
-            this.f7871a = f;
+            this.ratio = f;
         }
     }
 }

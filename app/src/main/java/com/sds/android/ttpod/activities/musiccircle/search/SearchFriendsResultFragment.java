@@ -34,7 +34,7 @@ public class SearchFriendsResultFragment extends SlidingClosableFragment {
     }
 
     private void initView() {
-        getActionBarController().m7189b(R.string.musiccircle_search_result);
+        getActionBarController().updateContent18(R.string.musiccircle_search_result);
         if (getArguments() != null && TextUtils.isEmpty(getArguments().getString("search_content"))) {
             throw new IllegalArgumentException("search content must not be null and length >= 0");
         }
@@ -62,9 +62,9 @@ public class SearchFriendsResultFragment extends SlidingClosableFragment {
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // com.sds.android.ttpod.adapter.p073e.UserListAdapter
                 /* renamed from: a */
-                public void mo5434a(UserInfoViewHolder userInfoViewHolder, TTPodUser tTPodUser) {
-                    super.mo5434a(userInfoViewHolder,  tTPodUser);
-                    userInfoViewHolder.m7433d().setVisibility(View.GONE);
+                public void executeIsFollowed(UserInfoViewHolder userInfoViewHolder, TTPodUser tTPodUser) {
+                    super.executeIsFollowed(userInfoViewHolder,  tTPodUser);
+                    userInfoViewHolder.getUserExtraInfo2().setVisibility(View.GONE);
                 }
             };
         }

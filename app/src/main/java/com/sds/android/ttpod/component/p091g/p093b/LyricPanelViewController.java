@@ -15,23 +15,23 @@ import com.sds.android.ttpod.media.mediastore.MediaItem;
 public class LyricPanelViewController extends PanelViewController implements LyricView.TouchListener {
 
     /* renamed from: a */
-    protected TTPodButton f4252a;
+    protected TTPodButton ttPodButton;
 
     /* renamed from: b */
-    private Paint.Align f4253b;
+    private Paint.Align align2;
 
     public LyricPanelViewController(Context context, String str) {
         super(context, str);
-        this.f4253b = Paint.Align.CENTER;
+        this.align2 = Paint.Align.CENTER;
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b_ */
-    public void mo6403b_() {
-        super.mo6403b_();
+    public void performAction13() {
+        super.performAction13();
         if (this.lyricShowView != null) {
             setRepeatListener((View) this.lyricShowView, true);
-            this.f4253b = this.lyricShowView.getAlign();
+            this.align2 = this.lyricShowView.getAlign();
             this.lyricShowView.setEnabled(true);
             this.lyricShowView.setTouchListener(this);
         }
@@ -39,43 +39,43 @@ public class LyricPanelViewController extends PanelViewController implements Lyr
 
     @Override // com.sds.android.ttpod.framework.modules.skin.view.LyricView.InterfaceC1998c
     /* renamed from: a */
-    public void mo3408a(long j) {
+    public void updateContent22(long j) {
         if (this.skinEventHandler != null) {
-            this.skinEventHandler.mo3717a(14, Long.valueOf(j));
-            this.skinEventHandler.mo3717a(4, null);
+            this.skinEventHandler.requestSetPosition(14, Long.valueOf(j));
+            this.skinEventHandler.requestSetPosition(4, null);
         }
     }
 
     @Override // com.sds.android.ttpod.framework.modules.skin.view.LyricView.InterfaceC1998c
     /* renamed from: a */
-    public void mo3409a(int i) {
+    public void updateContent23(int i) {
         if (this.skinEventHandler != null) {
-            this.skinEventHandler.mo3717a(8, null);
+            this.skinEventHandler.requestSetPosition(8, null);
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b */
-    public void mo6441b() {
+    public void savePreferenceValue() {
         if (this.lyricShowView != null) {
             this.lyricShowView.setTouchListener(null);
         }
-        super.mo6441b();
+        super.savePreferenceValue();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6447a(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
-        super.mo6447a(mediaItem, bitmap, lyric);
-        m6510b(Preferences.getLyricAlignment());
-        m6523h(Preferences.getLyricFontSize());
+    public void savePreferenceValue2(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
+        super.savePreferenceValue2(mediaItem, bitmap, lyric);
+        updateContent3(Preferences.getLyricAlignment());
+        updateContent4(Preferences.getLyricFontSize());
     }
 
     /* renamed from: b */
-    private void m6510b(int i) {
+    private void updateContent3(int i) {
         if (this.lyricShowView != null) {
             if (i < 0) {
-                this.lyricShowView.setAlign(this.f4253b);
+                this.lyricShowView.setAlign(this.align2);
             } else {
                 this.lyricShowView.setAlign(Paint.Align.values()[i]);
             }
@@ -84,12 +84,12 @@ public class LyricPanelViewController extends PanelViewController implements Lyr
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6456a(View view) {
-        PlayerPortraitViewController c = m6469c();
-        if (view == this.f4252a && c != null) {
-            c.m6405w();
+    public void handleView6(View view) {
+        PlayerPortraitViewController c = getPlayerPortraitViewController();
+        if (view == this.ttPodButton && c != null) {
+            c.performAction2();
         } else {
-            super.mo6456a(view);
+            super.handleView6(view);
         }
     }
 
@@ -99,8 +99,8 @@ public class LyricPanelViewController extends PanelViewController implements Lyr
     public void initTTPodButtonView(Object obj, TTPodButton tTPodButton) {
         super.initTTPodButtonView(obj, tTPodButton);
         if ("LyricAdjustButton".equals(obj)) {
-            this.f4252a = tTPodButton;
-            this.f4252a.setContentDescription("play_page_lyric_adjust");
+            this.ttPodButton = tTPodButton;
+            this.ttPodButton.setContentDescription("play_page_lyric_adjust");
         }
     }
 }

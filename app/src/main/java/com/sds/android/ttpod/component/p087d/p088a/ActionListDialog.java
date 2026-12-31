@@ -12,29 +12,29 @@ import java.util.List;
 public class ActionListDialog extends ListDialog<ActionItem> {
 
     /* renamed from: a */
-    private InterfaceC1142a f3875a;
+    private ActionCallback actionCallback;
 
     /* renamed from: b */
-    private ActionListAdapter f3876b;
+    private ActionListAdapter actionListAdapter;
 
     /* compiled from: ActionListDialog.java */
     /* renamed from: com.sds.android.ttpod.component.d.a.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1142a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void mo5775a(ActionItem actionItem);
+        void handleActionItem(ActionItem actionItem);
     }
 
-    public ActionListDialog(Context context, List<ActionItem> list, InterfaceC1142a interfaceC1142a, OnClickListener<? extends ListDialog> onClickListener, OnClickListener<? extends ListDialog> onClickListener2) {
+    public ActionListDialog(Context context, List<ActionItem> list, ActionCallback interfaceC1142a, OnClickListener<? extends ListDialog> onClickListener, OnClickListener<? extends ListDialog> onClickListener2) {
         super(context, list, onClickListener, onClickListener2);
-        this.f3875a = interfaceC1142a;
-        this.f3876b.m6907a(this.f3875a);
+        this.actionCallback = interfaceC1142a;
+        this.actionListAdapter.setActionCallback(this.actionCallback);
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.ListDialog
     /* renamed from: a */
-    protected PopupsListAdapter<ActionItem> mo6782a(Context context, List<ActionItem> list) {
-        this.f3876b = new ActionListAdapter(context, list);
-        return this.f3876b;
+    protected PopupsListAdapter<ActionItem> getPopupsListAdapter(Context context, List<ActionItem> list) {
+        this.actionListAdapter = new ActionListAdapter(context, list);
+        return this.actionListAdapter;
     }
 }

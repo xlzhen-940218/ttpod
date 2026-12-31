@@ -49,14 +49,14 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
     private static final int PAGE_SIZE = 20;
     private static final long REFRESH_INTERVAL = 300000;
     private MessageEntryAdapter mAdapter;
-    private C0804a mCommentNoticeHeader;
+    private ViewHolder6 mCommentNoticeHeader;
     private boolean mIsRefreshing;
     private DragUpdateListView mListView;
     private NewNoticeCount mNewNoticeCount;
     private SlidingClosableFragment mOriginFragment;
-    private C0804a mRepostNoticeHeader;
+    private ViewHolder6 mRepostNoticeHeader;
     private int mRequestCode;
-    private C0804a mSystemNoticeHeader;
+    private ViewHolder6 mSystemNoticeHeader;
     private List<PrivateMessageOverView> mPrivateMessages = new ArrayList();
     private Handler mRefreshHandler = new Handler();
     private RequestState mRequestState = RequestState.IDLE;
@@ -98,14 +98,14 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        getActionBarController().m7189b(R.string.musiccircle_entry_title);
+        getActionBarController().updateContent18(R.string.musiccircle_entry_title);
         this.mNewNoticeCount = (NewNoticeCount) getArguments().getSerializable("new_notice_count");
         this.mRequestCode = getArguments().getInt("id");
         View inflate = layoutInflater.inflate(R.layout.musiccircle_message_entry, viewGroup, false);
         View inflate2 = layoutInflater.inflate(R.layout.musiccircle_message_entry_header, (ViewGroup) null, false);
-        this.mRepostNoticeHeader = new C0804a(inflate2.findViewById(R.id.repost_notice));
-        this.mCommentNoticeHeader = new C0804a(inflate2.findViewById(R.id.comment_notice));
-        this.mSystemNoticeHeader = new C0804a(inflate2.findViewById(R.id.system_notice));
+        this.mRepostNoticeHeader = new ViewHolder6(inflate2.findViewById(R.id.repost_notice));
+        this.mCommentNoticeHeader = new ViewHolder6(inflate2.findViewById(R.id.comment_notice));
+        this.mSystemNoticeHeader = new ViewHolder6(inflate2.findViewById(R.id.system_notice));
         bindNoticeHeader(this.mRepostNoticeHeader, getString(R.string.musiccircle_notice), 0, R.drawable.img_musiccircle_message_entry_notice, this.mHeaderItemClickListener);
         bindNoticeHeader(this.mCommentNoticeHeader, getString(R.string.musiccircle_comment), 0, R.drawable.img_musiccircle_message_entry_comment, this.mHeaderItemClickListener);
         bindNoticeHeader(this.mSystemNoticeHeader, getString(R.string.musiccircle_system_notice), 0, R.drawable.img_musiccircle_message_entry_system, this.mHeaderItemClickListener);
@@ -114,7 +114,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
         this.mListView.setOnItemClickListener(this);
         this.mListView.setOnItemLongClickListener(this);
         this.mListView.setOnScrollListener(this);
-        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.1
+        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.1
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 if (MessageEntryFragment.this.mRequestState != RequestState.REQUESTING) {
@@ -131,7 +131,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onResume() {
         super.onResume();
-        CheckerManager.m7949a().m7941c();
+        CheckerManager.getCheckerManager().performAction4();
         refreshNewNoticeCount();
         this.mRefreshHandler.postDelayed(this.mRefreshNewNoticeCountRunnable, REFRESH_INTERVAL);
     }
@@ -140,12 +140,12 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
     public void flushCountViewFlag() {
         if (this.mNewNoticeCount != null) {
             int newRepostCount = this.mNewNoticeCount.getNewRepostCount() + this.mNewNoticeCount.getNewFollowerCount();
-            this.mRepostNoticeHeader.f2809b.setText(String.valueOf(newRepostCount));
-            this.mRepostNoticeHeader.f2809b.setVisibility(newRepostCount > 0 ? View.VISIBLE : View.GONE);
-            this.mCommentNoticeHeader.f2809b.setText(String.valueOf(this.mNewNoticeCount.getNewCommentCount()));
-            this.mCommentNoticeHeader.f2809b.setVisibility(this.mNewNoticeCount.getNewCommentCount() > 0 ? View.VISIBLE : View.GONE);
-            this.mSystemNoticeHeader.f2809b.setText(String.valueOf(this.mNewNoticeCount.getSystemNoticeCount()));
-            this.mSystemNoticeHeader.f2809b.setVisibility(this.mNewNoticeCount.getSystemNoticeCount() <= 0 ? View.GONE : View.VISIBLE);
+            this.mRepostNoticeHeader.textCount.setText(String.valueOf(newRepostCount));
+            this.mRepostNoticeHeader.textCount.setVisibility(newRepostCount > 0 ? View.VISIBLE : View.GONE);
+            this.mCommentNoticeHeader.textCount.setText(String.valueOf(this.mNewNoticeCount.getNewCommentCount()));
+            this.mCommentNoticeHeader.textCount.setVisibility(this.mNewNoticeCount.getNewCommentCount() > 0 ? View.VISIBLE : View.GONE);
+            this.mSystemNoticeHeader.textCount.setText(String.valueOf(this.mNewNoticeCount.getSystemNoticeCount()));
+            this.mSystemNoticeHeader.textCount.setVisibility(this.mNewNoticeCount.getSystemNoticeCount() <= 0 ? View.GONE : View.VISIBLE);
         }
     }
 
@@ -167,7 +167,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
                     if (MessageEntryFragment.this.isViewAccessAble()) {
                         MessageEntryFragment.this.mNewNoticeCount = newNoticeCountResult.getData();
                         MessageEntryFragment.this.flushCountViewFlag();
-                        MessageEntryFragment.this.mListView.m1336b();
+                        MessageEntryFragment.this.mListView.performAction();
                     }
                 }
 
@@ -176,7 +176,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
                 public void onRequestFailure(NewNoticeCountResult newNoticeCountResult) {
                     if (MessageEntryFragment.this.isViewAccessAble()) {
                         MessageEntryFragment.this.mNewNoticeCount = null;
-                        MessageEntryFragment.this.mListView.m1336b();
+                        MessageEntryFragment.this.mListView.performAction();
                         //ErrorStatistic.m5232g(getNoticeTips.getFinalUri());
                     }
                 }
@@ -187,15 +187,15 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         super.onPause();
-        CheckerManager.m7949a().m7943b();
+        CheckerManager.getCheckerManager().performAction5();
     }
 
-    private void bindNoticeHeader(C0804a c0804a, String str, int i, int i2, View.OnClickListener onClickListener) {
-        c0804a.f2811d.setImageResource(i2);
-        c0804a.f2810c.setText(str);
-        c0804a.f2809b.setText(String.valueOf(i));
-        c0804a.f2812e.setOnClickListener(onClickListener);
-        c0804a.f2809b.setVisibility(View.GONE);
+    private void bindNoticeHeader(ViewHolder6 c0804a, String str, int i, int i2, View.OnClickListener onClickListener) {
+        c0804a.imageAvatar2.setImageResource(i2);
+        c0804a.tvText.setText(str);
+        c0804a.textCount.setText(String.valueOf(i));
+        c0804a.view12.setOnClickListener(onClickListener);
+        c0804a.textCount.setVisibility(View.GONE);
     }
 
     @Override // android.support.v4.app.Fragment
@@ -242,17 +242,17 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
         int getDataPosition = ListViewUtils.getDataPosition(this.mListView.getHeaderViewsCount(), i, this.mAdapter.getCount());
         if (getDataPosition > -1) {
             final PrivateMessageOverView item = this.mAdapter.getItem(getDataPosition);
-            PopupsUtils.m6725a(getActivity(), new ActionItem[]{new ActionItem(1, 0, "删除")}, "删除信息", new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.5
+            PopupsUtils.getListDialog(getActivity(), new ActionItem[]{new ActionItem(1, 0, "删除")}, "删除信息", new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.5
                 @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
                 /* renamed from: a */
-                public void mo5409a(ActionItem actionItem, int i2) {
+                public void savePreferenceValue5(ActionItem actionItem, int i2) {
                     TTPodUser getUserInfo;
-                    if (actionItem.m7005e() == 1 && (getUserInfo = Preferences.getUserInfo()) != null) {
+                    if (actionItem.getStateValue() == 1 && (getUserInfo = Preferences.getUserInfo()) != null) {
                         final Request<BaseResult> deleteMessageList = PrivateMessageAPI.deleteMessageList(getUserInfo.getAccessToken(), item.getUser().getUserId());
                         deleteMessageList.executeAsync(new RequestCallback<BaseResult>() { // from class: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment.5.1
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestSuccess(BaseResult baseResult) {
-                                PopupsUtils.m6721a("删除成功");
+                                PopupsUtils.showPopup2("删除成功");
                                 int size = MessageEntryFragment.this.mPrivateMessages.size() - 1;
                                 while (true) {
                                     if (size < 0) {
@@ -269,7 +269,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
 
                             @Override // com.sds.android.sdk.lib.request.RequestCallback
                             public void onRequestFailure(BaseResult baseResult) {
-                                PopupsUtils.m6721a("删除失败");
+                                PopupsUtils.showPopup2("删除失败");
                                 //ErrorStatistic.m5232g(deleteMessageList.getFinalUri());
                             }
                         });
@@ -316,7 +316,7 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
                 this.mRequestState = RequestState.REQUESTED_FAIL;
             }
             this.mIsRefreshing = false;
-            this.mListView.m1336b();
+            this.mListView.performAction();
         }
     }
 
@@ -372,25 +372,25 @@ public class MessageEntryFragment extends SlidingClosableFragment implements Abs
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.message.MessageEntryFragment$a */
     /* loaded from: classes.dex */
-    public class C0804a {
+    public class ViewHolder6 {
 
         /* renamed from: b */
-        private TextView f2809b;
+        private TextView textCount;
 
         /* renamed from: c */
-        private TextView f2810c;
+        private TextView tvText;
 
         /* renamed from: d */
-        private ImageView f2811d;
+        private ImageView imageAvatar2;
 
         /* renamed from: e */
-        private View f2812e;
+        private View view12;
 
-        public C0804a(View view) {
-            this.f2812e = view;
-            this.f2809b = (TextView) view.findViewById(R.id.text_count);
-            this.f2810c = (TextView) view.findViewById(R.id.tv_text);
-            this.f2811d = (ImageView) view.findViewById(R.id.image_avatar);
+        public ViewHolder6(View view) {
+            this.view12 = view;
+            this.textCount = (TextView) view.findViewById(R.id.text_count);
+            this.tvText = (TextView) view.findViewById(R.id.tv_text);
+            this.imageAvatar2 = (ImageView) view.findViewById(R.id.image_avatar);
         }
     }
 }

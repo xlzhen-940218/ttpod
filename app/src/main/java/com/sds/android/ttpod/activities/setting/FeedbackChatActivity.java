@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 /* loaded from: classes.dex */
 public class FeedbackChatActivity extends SlidingClosableActivity {
     public static final String FEEDBACK_ITEM = "feedback_item";
-    private C0877b mAdapter;
+    private ListItemAdapter11 mAdapter;
     private Button mBtnSend;
     private EditText mEtInput;
     private FeedbackItem mFeedbackItem;
@@ -52,8 +52,8 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         this.mFeedbackItem = (FeedbackItem) getIntent().getSerializableExtra(FEEDBACK_ITEM);
         setContentView(R.layout.activity_feedback_chat);
-        getActionBarController().m7189b(R.string.add_feedback_description);
-        getActionBarController().m7179d();
+        getActionBarController().updateContent18(R.string.add_feedback_description);
+        getActionBarController().performAction12();
         initViews();
     }
 
@@ -73,33 +73,33 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
         if (EnvironmentUtils.DeviceConfig.isConnected()) {
             requestNewestMessage(this.mNewMessageTimestamp, null);
         } else {
-            PopupsUtils.m6760a((int) R.string.network_error);
+            PopupsUtils.updateContent((int) R.string.network_error);
         }
     }
 
     public void onRequestMessagesFinished(BaseResultRest baseResultRest, List list, Boolean bool) {
-        this.mListView.m1336b();
+        this.mListView.performAction();
         if (baseResultRest.isConnected()) {
             if (bool.booleanValue()) {
                 List<FeedbackMessage> b = this.mAdapter.getDataList();
                 b.addAll(list);
                 this.mAdapter.setDataList((List) b);
             } else {
-                this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+                this.mStateView.setState(StateView.ResultStatus.SUCCESS);
                 this.mAdapter.setDataList(list);
                 if (list.size() > 0) {
                     this.mNewMessageTimestamp = Long.valueOf(((FeedbackMessage) list.get(list.size() - 1)).getTimestamp() + 1);
                 }
             }
         } else {
-            PopupsUtils.m6760a((int) R.string.request_feedback_message_fail);
+            PopupsUtils.updateContent((int) R.string.request_feedback_message_fail);
         }
         this.mRequestState = RequestState.IDLE;
         this.mIsRequestingMessage = false;
     }
 
     public void onSendMessageFinish(BaseResultRest baseResultRest, FeedbackMessage feedbackMessage) {
-        this.mListView.m1336b();
+        this.mListView.performAction();
         if (baseResultRest.getCode() == 201) {
             synchronized (this.mAdapter) {
                 this.mAdapter.getDataList().add(feedbackMessage);
@@ -108,7 +108,7 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
             this.mAdapter.notifyDataSetChanged();
             this.mEtInput.setText("");
         } else {
-            PopupsUtils.m6760a((int) R.string.send_feedback_message_fail);
+            PopupsUtils.updateContent((int) R.string.send_feedback_message_fail);
         }
         this.mBtnSend.setClickable(true);
     }
@@ -128,7 +128,7 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
                     }
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
         this.mStateView = (StateView) findViewById(R.id.chat_loadingview);
@@ -137,22 +137,22 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
-                    FeedbackChatActivity.this.mStateView.setState(StateView.EnumC2248b.LOADING);
+                    FeedbackChatActivity.this.mStateView.setState(StateView.ResultStatus.LOADING);
                     FeedbackChatActivity.this.requestNewestMessage();
                     return;
                 }
-                PopupsUtils.m6760a((int) R.string.network_error);
+                PopupsUtils.updateContent((int) R.string.network_error);
             }
         });
         this.mListView = (DragUpdateListView) this.mStateView.findViewById(R.id.dragupdate_listview);
-        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.InterfaceC2273c() { // from class: com.sds.android.ttpod.activities.setting.FeedbackChatActivity.3
+        this.mListView.setOnStartRefreshListener(new DragUpdateHelper.ActionCallback24() { // from class: com.sds.android.ttpod.activities.setting.FeedbackChatActivity.3
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2273c
             public void onStartRefreshEvent() {
                 FeedbackChatActivity.this.requestNewestMessage(FeedbackChatActivity.this.mNewMessageTimestamp, null);
             }
         });
         this.mListView.setTranscriptMode(2);
-        this.mAdapter = new C0877b();
+        this.mAdapter = new ListItemAdapter11();
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
     }
 
@@ -173,15 +173,15 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.setting.FeedbackChatActivity$b */
     /* loaded from: classes.dex */
-    public class C0877b extends BaseListAdapter<FeedbackMessage> {
-        C0877b() {
+    public class ListItemAdapter11 extends BaseListAdapter<FeedbackMessage> {
+        ListItemAdapter11() {
         }
 
         @Override // com.sds.android.ttpod.adapter.BaseListAdapter
         /* renamed from: a */
         protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             View inflate = layoutInflater.inflate(R.layout.feedback_chat_item, (ViewGroup) null);
-            inflate.setTag(new C0878c(inflate));
+            inflate.setTag(new ViewHolder9(inflate));
             return inflate;
         }
 
@@ -189,31 +189,31 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
         @Override // com.sds.android.ttpod.adapter.BaseListAdapter
         /* renamed from: a  reason: avoid collision after fix types in other method */
         public void buildDataUI(View view, FeedbackMessage feedbackMessage, int i) {
-            C0876a c0876a;
-            C0878c c0878c = (C0878c) view.getTag();
+            ViewHolder8 c0876a;
+            ViewHolder9 c0878c = (ViewHolder9) view.getTag();
             boolean z = 1 == feedbackMessage.getMsgSource();
-            if (i == 0 || m7809a(feedbackMessage.getTimestamp(), getItem(i - 1).getTimestamp())) {
-                c0878c.f2978c.setText(TimeUtils.formatDateWithWeekday(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
-                c0878c.f2978c.setVisibility(View.VISIBLE);
+            if (i == 0 || checkCondition30(feedbackMessage.getTimestamp(), getItem(i - 1).getTimestamp())) {
+                c0878c.tvChatDate.setText(TimeUtils.formatDateWithWeekday(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
+                c0878c.tvChatDate.setVisibility(View.VISIBLE);
             } else {
-                c0878c.f2978c.setVisibility(View.GONE);
+                c0878c.tvChatDate.setVisibility(View.GONE);
             }
             if (z) {
-                C0876a c0876a2 = c0878c.f2979d;
-                c0878c.f2980e.f2972b.setVisibility(View.GONE);
+                ViewHolder8 c0876a2 = c0878c.viewHolder8;
+                c0878c.viewHolder82.view13.setVisibility(View.GONE);
                 c0876a = c0876a2;
             } else {
-                C0876a c0876a3 = c0878c.f2980e;
-                c0878c.f2979d.f2972b.setVisibility(View.GONE);
+                ViewHolder8 c0876a3 = c0878c.viewHolder82;
+                c0878c.viewHolder8.view13.setVisibility(View.GONE);
                 c0876a = c0876a3;
             }
-            c0876a.f2972b.setVisibility(View.VISIBLE);
-            c0876a.f2973c.setText(feedbackMessage.getContent());
-            c0876a.f2974d.setText(TimeUtils.formatHourMinute(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
+            c0876a.view13.setVisibility(View.VISIBLE);
+            c0876a.textContent2.setText(feedbackMessage.getContent());
+            c0876a.textTime2.setText(TimeUtils.formatHourMinute(TimeUnit.MILLISECONDS.toSeconds(feedbackMessage.getTimestamp())));
         }
 
         /* renamed from: a */
-        private boolean m7809a(long j, long j2) {
+        private boolean checkCondition30(long j, long j2) {
             return new Date(j).getDate() > new Date(j2).getDate();
         }
     }
@@ -221,46 +221,46 @@ public class FeedbackChatActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.setting.FeedbackChatActivity$c */
     /* loaded from: classes.dex */
-    public class C0878c {
+    public class ViewHolder9 {
 
         /* renamed from: b */
-        private TextView f2977b;
+        private TextView tvStaffName;
 
         /* renamed from: c */
-        private TextView f2978c;
+        private TextView tvChatDate;
 
         /* renamed from: d */
-        private C0876a f2979d;
+        private ViewHolder8 viewHolder8;
 
         /* renamed from: e */
-        private C0876a f2980e;
+        private ViewHolder8 viewHolder82;
 
-        public C0878c(View view) {
-            this.f2977b = (TextView) view.findViewById(R.id.tv_staff_name);
-            this.f2978c = (TextView) view.findViewById(R.id.tv_chat_date);
-            this.f2979d = new C0876a(view.findViewById(R.id.chatting_left));
-            this.f2980e = new C0876a(view.findViewById(R.id.chatting_right));
+        public ViewHolder9(View view) {
+            this.tvStaffName = (TextView) view.findViewById(R.id.tv_staff_name);
+            this.tvChatDate = (TextView) view.findViewById(R.id.tv_chat_date);
+            this.viewHolder8 = new ViewHolder8(view.findViewById(R.id.chatting_left));
+            this.viewHolder82 = new ViewHolder8(view.findViewById(R.id.chatting_right));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.activities.setting.FeedbackChatActivity$a */
     /* loaded from: classes.dex */
-    public class C0876a {
+    public class ViewHolder8 {
 
         /* renamed from: b */
-        private View f2972b;
+        private View view13;
 
         /* renamed from: c */
-        private TextView f2973c;
+        private TextView textContent2;
 
         /* renamed from: d */
-        private TextView f2974d;
+        private TextView textTime2;
 
-        public C0876a(View view) {
-            this.f2972b = view;
-            this.f2973c = (TextView) view.findViewById(R.id.text_content);
-            this.f2974d = (TextView) view.findViewById(R.id.text_time);
+        public ViewHolder8(View view) {
+            this.view13 = view;
+            this.textContent2 = (TextView) view.findViewById(R.id.text_content);
+            this.textTime2 = (TextView) view.findViewById(R.id.text_time);
         }
     }
 }

@@ -12,13 +12,13 @@ import com.sds.android.ttpod.framework.modules.skin.p130c.ClipBitmapDrawable;
 public class SizeChangeableListView extends ListView {
 
     /* renamed from: a */
-    private InterfaceC2233a f7945a;
+    private ActionCallback actionCallback;
 
     /* renamed from: com.sds.android.ttpod.widget.SizeChangeableListView$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2233a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void m1535a(View view, int i, int i2, int i3, int i4);
+        void handleView(View view, int i, int i2, int i3, int i4);
     }
 
     public SizeChangeableListView(Context context, AttributeSet attributeSet) {
@@ -29,8 +29,8 @@ public class SizeChangeableListView extends ListView {
         super(context, attributeSet, i);
     }
 
-    public void setOnSizeChangedListener(InterfaceC2233a interfaceC2233a) {
-        this.f7945a = interfaceC2233a;
+    public void setOnSizeChangedListener(ActionCallback interfaceC2233a) {
+        this.actionCallback = interfaceC2233a;
     }
 
     @Override // android.widget.ListView, android.widget.AbsListView, android.view.View
@@ -40,8 +40,8 @@ public class SizeChangeableListView extends ListView {
         if (background instanceof ClipBitmapDrawable) {
             ((ClipBitmapDrawable) background).setClipScale(i, i2);
         }
-        if (this.f7945a != null) {
-            this.f7945a.m1535a(this, i, i2, i3, i4);
+        if (this.actionCallback != null) {
+            this.actionCallback.handleView(this, i, i2, i3, i4);
         }
     }
 

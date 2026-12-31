@@ -11,58 +11,58 @@ import com.sds.android.ttpod.component.landscape.p100d.SizeF;
 public abstract class Texture {
 
     /* renamed from: a */
-    protected String f4546a;
+    protected String text;
 
     /* renamed from: b */
-    protected int f4547b;
+    protected int stateValue;
 
     /* renamed from: c */
-    protected SizeF f4548c;
+    protected SizeF sizeF;
 
     /* renamed from: d */
-    protected Size f4549d;
+    protected Size size;
 
     /* renamed from: e */
-    protected float f4550e;
+    protected float ratio;
 
     /* renamed from: f */
-    protected float f4551f;
+    protected float ratio2;
 
     public Texture(String str) {
-        this.f4546a = str;
+        this.text = str;
     }
 
     /* renamed from: a */
-    public int m6175a() {
-        return this.f4547b;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: b */
-    public SizeF m6171b() {
-        return this.f4548c;
+    public SizeF getSizeF() {
+        return this.sizeF;
     }
 
     /* renamed from: c */
-    public float m6170c() {
-        return this.f4550e;
+    public float getRatio() {
+        return this.ratio;
     }
 
     /* renamed from: d */
-    public float m6169d() {
-        return this.f4551f;
+    public float getRatio2() {
+        return this.ratio2;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m6172a(Bitmap bitmap, boolean z) {
+    public void handleBitmap3(Bitmap bitmap, boolean z) {
         int[] iArr = new int[1];
-        if (this.f4547b != 0) {
-            iArr[0] = this.f4547b;
+        if (this.stateValue != 0) {
+            iArr[0] = this.stateValue;
             GLES10.glDeleteTextures(1, iArr, 0);
         }
         GLES10.glGenTextures(1, iArr, 0);
-        this.f4547b = iArr[0];
-        GLES10.glBindTexture(3553, this.f4547b);
+        this.stateValue = iArr[0];
+        GLES10.glBindTexture(3553, this.stateValue);
         GLES10.glTexParameterf(3553, 10241, 9729.0f);
         GLES10.glTexParameterf(3553, 10240, 9729.0f);
         GLES10.glTexParameterf(3553, 10242, 10497.0f);
@@ -75,7 +75,7 @@ public abstract class Texture {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public int m6173a(int i) {
+    public int computeValue(int i) {
         int i2 = i - 1;
         int i3 = i2 | (i2 >> 1);
         int i4 = i3 | (i3 >> 2);

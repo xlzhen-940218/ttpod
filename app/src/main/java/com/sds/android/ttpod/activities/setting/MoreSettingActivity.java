@@ -37,27 +37,27 @@ public class MoreSettingActivity extends SlidingClosableActivity {
     private static final int ID_PLAY_WHILE_STARTING = 4;
     private static final int ID_RECEIVE_PUSH_MESSAGE = 6;
     private static final int ID_SHOW_APP_RECOMMEND_MENU = 7;
-    private ActionItem.InterfaceC1135b mOnItemClickListener = new ActionItem.InterfaceC1135b() { // from class: com.sds.android.ttpod.activities.setting.MoreSettingActivity.1
+    private ActionItem.ActionCallback mOnItemClickListener = new ActionItem.ActionCallback() { // from class: com.sds.android.ttpod.activities.setting.MoreSettingActivity.1
         @Override // com.sds.android.ttpod.component.p085b.ActionItem.InterfaceC1135b
         /* renamed from: a */
-        public void mo5409a(ActionItem actionItem, int i) {
+        public void savePreferenceValue5(ActionItem actionItem, int i) {
             boolean z = false;
             if (actionItem instanceof Checkable) {
                 z = ((Checkable) actionItem).isChecked();
             }
-            switch (actionItem.m7005e()) {
+            switch (actionItem.getStateValue()) {
                 case 1:
                     Preferences.setAutoOrientateEnabled(z);
                     //LocalStatistic.m5105b(z);
                     //SUserUtils.m4955a(SAction.ACTION_SETTING_LANDSCAPE, z);
                     return;
                 case 2:
-                    SettingUtils.m7779a(MoreSettingActivity.this, NotificationSettingActivity.class, actionItem.m7006d());
+                    SettingUtils.openTargetActivity(MoreSettingActivity.this, NotificationSettingActivity.class, actionItem.getNameValue());
                     //LocalStatistic.m5092n();
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_NOTIFICATION, SPage.PAGE_SETTING_NOTIFICATION);
                     return;
                 case 3:
-                    SettingUtils.m7779a(MoreSettingActivity.this, BacklightSettingActivity.class, actionItem.m7006d());
+                    SettingUtils.openTargetActivity(MoreSettingActivity.this, BacklightSettingActivity.class, actionItem.getNameValue());
                     //LocalStatistic.m5091o();
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_BACKLIGHT, SPage.PAGE_SETTING_BACKLIGHT);
                     return;
@@ -93,12 +93,12 @@ public class MoreSettingActivity extends SlidingClosableActivity {
                     return;
                 case 9:
                     LogcatUtils.startLogcat();
-                    PopupsUtils.m6721a(MoreSettingActivity.this.getResources().getString(R.string.setting_logcat_msg) + LogcatUtils.getLogFilePath());
+                    PopupsUtils.showPopup2(MoreSettingActivity.this.getResources().getString(R.string.setting_logcat_msg) + LogcatUtils.getLogFilePath());
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_SAVE_LOG, SPage.PAGE_NONE);
                     return;
                 case 10:
                     LogcatUtils.clearLogs();
-                    PopupsUtils.m6721a(MoreSettingActivity.this.getResources().getString(R.string.setting_log_clear));
+                    PopupsUtils.showPopup2(MoreSettingActivity.this.getResources().getString(R.string.setting_log_clear));
                     //SUserUtils.m4956a(SAction.ACTION_SETTING_DELETE_LOG, SPage.PAGE_NONE);
                     return;
                 default:
@@ -113,9 +113,9 @@ public class MoreSettingActivity extends SlidingClosableActivity {
         super.onCreate(bundle);
         setPage(SPage.PAGE_SETTING_MORE);
         setContentView(R.layout.activity_setting_other);
-        SettingUtils.m7778a(this);
-        ((ViewGroup) findViewById(R.id.setting_card_container_other)).addView(buildMoreCard().m6992e());
-        ((ViewGroup) findViewById(R.id.setting_card_container_other)).addView(buildSaveLogCard().m6992e());
+        SettingUtils.handleActionBarActivity(this);
+        ((ViewGroup) findViewById(R.id.setting_card_container_other)).addView(buildMoreCard().getViewValue());
+        ((ViewGroup) findViewById(R.id.setting_card_container_other)).addView(buildSaveLogCard().getViewValue());
     }
 
     private SettingCard buildMoreCard() {
@@ -153,11 +153,11 @@ public class MoreSettingActivity extends SlidingClosableActivity {
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(MultiChoiceListDialog multiChoiceListDialog2) {
-                List<CheckableActionItem> m6813e = multiChoiceListDialog2.m6813e();
+                List<CheckableActionItem> getCheckableActionItemList = multiChoiceListDialog2.getCheckableActionItemList();
                 StringBuilder sb = new StringBuilder();
                 sb.append("[");
-                for (CheckableActionItem checkableActionItem : m6813e) {
-                    int e = checkableActionItem.m7005e();
+                for (CheckableActionItem checkableActionItem : getCheckableActionItemList) {
+                    int e = checkableActionItem.getStateValue();
                     if (1 == e) {
                         ShortcutUtil.installShortcut(MoreSettingActivity.this, EntryActivity.class, R.drawable.img_ttpod, R.string.ttpod);
                     } else if (2 == e) {

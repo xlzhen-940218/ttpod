@@ -21,42 +21,42 @@ import com.sds.android.ttpod.utils.ThemeUtils;
 public class StateView extends FrameLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
-    private View f8044a;
+    private View view6;
 
     /* renamed from: b */
-    private ViewGroup f8045b;
+    private ViewGroup viewGroup2;
 
     /* renamed from: c */
-    private View f8046c;
+    private View view7;
 
     /* renamed from: d */
-    private View f8047d;
+    private View view8;
 
     /* renamed from: e */
-    private View f8048e;
+    private View onlineRefreshAnimation2;
 
     /* renamed from: f */
-    private TextView f8049f;
+    private TextView onlineRefreshText2;
 
     /* renamed from: g */
-    private Animation f8050g;
+    private Animation animation4;
 
     /* renamed from: h */
-    private InterfaceC2247a f8051h;
+    private ActionCallback22 actionCallback222;
 
     /* renamed from: i */
-    private View.OnClickListener f8052i;
+    private View.OnClickListener onClickListener11;
 
     /* renamed from: com.sds.android.ttpod.widget.StateView$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2247a {
+    public interface ActionCallback22 {
         /* renamed from: a */
-        void mo1450a();
+        void performAction61();
     }
 
     /* renamed from: com.sds.android.ttpod.widget.StateView$b */
     /* loaded from: classes.dex */
-    public enum EnumC2248b {
+    public enum ResultStatus {
         LOADING,
         SUCCESS,
         FAILED,
@@ -73,11 +73,11 @@ public class StateView extends FrameLayout implements ThemeManager.OnThemeLoaded
 
     public StateView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8052i = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.StateView.1
+        this.onClickListener11 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.StateView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (StateView.this.f8051h != null) {
-                    StateView.this.f8051h.mo1450a();
+                if (StateView.this.actionCallback222 != null) {
+                    StateView.this.actionCallback222.performAction61();
                 }
             }
         };
@@ -88,94 +88,94 @@ public class StateView extends FrameLayout implements ThemeManager.OnThemeLoaded
         int nodata_view_id = obtainStyledAttributes.getResourceId(R.styleable.StateView_nodata_view, -1);
         LayoutInflater from = LayoutInflater.from(context);
         if (failed_view_id != -1) {
-            this.f8046c = from.inflate(failed_view_id, (ViewGroup) null);
-            addView(this.f8046c, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            this.f8046c.setOnClickListener(this.f8052i);
+            this.view7 = from.inflate(failed_view_id, (ViewGroup) null);
+            addView(this.view7, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            this.view7.setOnClickListener(this.onClickListener11);
         }
         if (success_view_id != -1) {
-            this.f8045b = (ViewGroup) from.inflate(success_view_id, (ViewGroup) null);
-            addView(this.f8045b, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            this.viewGroup2 = (ViewGroup) from.inflate(success_view_id, (ViewGroup) null);
+            addView(this.viewGroup2, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
         if (loading_view_id != -1) {
-            this.f8044a = from.inflate(loading_view_id, (ViewGroup) null);
-            addView(this.f8044a, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            this.view6 = from.inflate(loading_view_id, (ViewGroup) null);
+            addView(this.view6, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
         if (nodata_view_id != -1) {
-            this.f8047d = from.inflate(nodata_view_id, (ViewGroup) null);
-            addView(this.f8047d, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            this.view8 = from.inflate(nodata_view_id, (ViewGroup) null);
+            addView(this.view8, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        this.f8048e = this.f8044a.findViewById(R.id.online_refresh_animation);
-        this.f8049f = (TextView) this.f8044a.findViewById(R.id.online_refresh_text);
-        this.f8050g = AnimationUtils.loadAnimation(context, R.anim.rotate);
-        setState(EnumC2248b.SUCCESS);
+        this.onlineRefreshAnimation2 = this.view6.findViewById(R.id.online_refresh_animation);
+        this.onlineRefreshText2 = (TextView) this.view6.findViewById(R.id.online_refresh_text);
+        this.animation4 = AnimationUtils.loadAnimation(context, R.anim.rotate);
+        setState(ResultStatus.SUCCESS);
     }
 
     public void setFailedView(View view) {
-        if (this.f8046c != null) {
+        if (this.view7 != null) {
             removeView(view);
         }
-        this.f8046c = view;
-        if (this.f8046c != null) {
-            this.f8046c.setOnClickListener(this.f8052i);
+        this.view7 = view;
+        if (this.view7 != null) {
+            this.view7.setOnClickListener(this.onClickListener11);
         }
         addView(view);
     }
 
     public void setSuccessView(View view) {
-        if (this.f8045b != null) {
+        if (this.viewGroup2 != null) {
             removeView(view);
         }
-        this.f8045b = (ViewGroup) view;
+        this.viewGroup2 = (ViewGroup) view;
         addView(view);
     }
 
     public void setLoadingView(View view) {
-        if (this.f8044a != null) {
-            removeView(this.f8044a);
+        if (this.view6 != null) {
+            removeView(this.view6);
         }
-        this.f8044a = view;
+        this.view6 = view;
         addView(view);
     }
 
     public void setNodataView(View view) {
-        if (this.f8047d != null) {
-            removeView(this.f8047d);
+        if (this.view8 != null) {
+            removeView(this.view8);
         }
-        this.f8047d = view;
+        this.view8 = view;
         addView(view);
     }
 
-    public void setState(EnumC2248b enumC2248b) {
-        if (this.f8044a != null) {
-            this.f8044a.setVisibility(enumC2248b == EnumC2248b.LOADING ? View.VISIBLE : View.GONE);
+    public void setState(ResultStatus enumC2248b) {
+        if (this.view6 != null) {
+            this.view6.setVisibility(enumC2248b == ResultStatus.LOADING ? View.VISIBLE : View.GONE);
         }
-        if (this.f8045b != null) {
-            this.f8045b.setVisibility(enumC2248b == EnumC2248b.SUCCESS ? View.VISIBLE : View.GONE);
+        if (this.viewGroup2 != null) {
+            this.viewGroup2.setVisibility(enumC2248b == ResultStatus.SUCCESS ? View.VISIBLE : View.GONE);
         }
-        if (this.f8046c != null) {
-            this.f8046c.setVisibility(enumC2248b == EnumC2248b.FAILED ? View.VISIBLE : View.GONE);
+        if (this.view7 != null) {
+            this.view7.setVisibility(enumC2248b == ResultStatus.FAILED ? View.VISIBLE : View.GONE);
         }
-        if (this.f8047d != null) {
-            this.f8047d.setVisibility(enumC2248b != EnumC2248b.NO_DATA ? View.GONE : View.VISIBLE);
+        if (this.view8 != null) {
+            this.view8.setVisibility(enumC2248b != ResultStatus.NO_DATA ? View.GONE : View.VISIBLE);
         }
-        if (enumC2248b == EnumC2248b.LOADING) {
-            this.f8048e.startAnimation(this.f8050g);
+        if (enumC2248b == ResultStatus.LOADING) {
+            this.onlineRefreshAnimation2.startAnimation(this.animation4);
         } else {
-            this.f8048e.clearAnimation();
+            this.onlineRefreshAnimation2.clearAnimation();
         }
     }
 
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         ThemeManager.applyTheme(this, "BackgroundMaskColor");
-        m1451b();
-        ThemeManager.applyTheme(this.f8044a, "BackgroundMaskColor");
-        m1453a();
+        bindViews3();
+        ThemeManager.applyTheme(this.view6, "BackgroundMaskColor");
+        applyThemeStyle5();
         ColorStateList getColorStateList = ThemeManager.getColorStateList(ThemeElement.COMMON_CONTENT_TEXT);
         if (getColorStateList != null) {
-            this.f8049f.setTextColor(getColorStateList);
-            if (this.f8046c != null && (this.f8046c instanceof ViewGroup)) {
-                ViewGroup viewGroup = (ViewGroup) this.f8046c;
+            this.onlineRefreshText2.setTextColor(getColorStateList);
+            if (this.view7 != null && (this.view7 instanceof ViewGroup)) {
+                ViewGroup viewGroup = (ViewGroup) this.view7;
                 int childCount = viewGroup.getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     View childAt = viewGroup.getChildAt(i);
@@ -188,30 +188,30 @@ public class StateView extends FrameLayout implements ThemeManager.OnThemeLoaded
     }
 
     /* renamed from: a */
-    private void m1453a() {
+    private void applyThemeStyle5() {
         IconTextView iconTextView;
-        ThemeManager.applyTheme(this.f8047d, "BackgroundMaskColor");
-        if (this.f8047d != null && (iconTextView = (IconTextView) this.f8047d.findViewById(R.id.icon_no_data)) != null) {
+        ThemeManager.applyTheme(this.view8, "BackgroundMaskColor");
+        if (this.view8 != null && (iconTextView = (IconTextView) this.view8.findViewById(R.id.icon_no_data)) != null) {
             ThemeUtils.applyIconTextColor(iconTextView, ThemeElement.TILE_SUB_TEXT);
         }
     }
 
     /* renamed from: b */
-    private void m1451b() {
-        ThemeManager.applyTheme(this.f8046c, "BackgroundMaskColor");
-        if (this.f8046c != null) {
-            IconTextView iconTextView = (IconTextView) this.f8046c.findViewById(R.id.no_media_icon);
+    private void bindViews3() {
+        ThemeManager.applyTheme(this.view7, "BackgroundMaskColor");
+        if (this.view7 != null) {
+            IconTextView iconTextView = (IconTextView) this.view7.findViewById(R.id.no_media_icon);
             if (iconTextView != null) {
                 ThemeUtils.applyIconTextColor(iconTextView, ThemeElement.SONG_LIST_ITEM_TEXT);
             }
-            TextView textView = (TextView) this.f8046c.findViewById(R.id.textview_load_failed);
+            TextView textView = (TextView) this.view7.findViewById(R.id.textview_load_failed);
             if (textView != null) {
                 ThemeManager.applyTheme(textView, ThemeElement.SONG_LIST_ITEM_TEXT);
             }
         }
     }
 
-    public void setOnRetryRequestListener(InterfaceC2247a interfaceC2247a) {
-        this.f8051h = interfaceC2247a;
+    public void setOnRetryRequestListener(ActionCallback22 interfaceC2247a) {
+        this.actionCallback222 = interfaceC2247a;
     }
 }

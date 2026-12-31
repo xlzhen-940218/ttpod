@@ -52,43 +52,43 @@ public class LyricView extends View implements OnMeasureTextListener {
     private int width;
 
     /* renamed from: B */
-    private int f6735B;
+    private int stateValue3;
 
     /* renamed from: C */
-    private int f6736C;
+    private int stateValue4;
 
     /* renamed from: D */
-    private int f6737D;
+    private int stateValue5;
 
     /* renamed from: E */
-    private int f6738E;
+    private int stateValue6;
 
     /* renamed from: F */
-    private int f6739F;
+    private int stateValue7;
 
     /* renamed from: G */
-    private int f6740G;
+    private int stateValue8;
 
     /* renamed from: H */
-    private int f6741H;
+    private int stateValue9;
 
     /* renamed from: I */
     private int lrcLineIndex;
 
     /* renamed from: J */
-    private int f6743J;
+    private int stateValue10;
 
     /* renamed from: K */
-    private int f6744K;
+    private int stateValue11;
 
     /* renamed from: L */
-    private int f6745L;
+    private int stateValue12;
 
     /* renamed from: M */
-    private int f6746M;
+    private int stateValue13;
 
     /* renamed from: N */
-    private int f6747N;
+    private int stateValue14;
 
     /* renamed from: O */
     private int currentColor = Color.YELLOW;
@@ -97,10 +97,10 @@ public class LyricView extends View implements OnMeasureTextListener {
     private int prevTextColor = Color.WHITE;//当前的下一句歌词的颜色
 
     /* renamed from: Q */
-    private boolean f6750Q;
+    private boolean isEnabled7;
 
     /* renamed from: R */
-    private Rect f6751R;
+    private Rect rect3;
 
     /* renamed from: S */
     private Rect currentPlayTimeRect;
@@ -112,13 +112,13 @@ public class LyricView extends View implements OnMeasureTextListener {
     private int fadeEdgeLength;
 
     /* renamed from: V */
-    private Rect f6755V;
+    private Rect rect4;
 
     /* renamed from: W */
-    private Rect f6756W;
+    private Rect rect5;
 
     /* renamed from: Z */
-    private boolean f6757Z;
+    private boolean isEnabled8;
 
     /* renamed from: a */
     private Context context;
@@ -127,13 +127,13 @@ public class LyricView extends View implements OnMeasureTextListener {
     private int currentLrcIndex;
 
     /* renamed from: aB */
-    private int f6760aB;
+    private int stateValue15;
 
     /* renamed from: aC */
     private TouchListener touchListener;
 
     /* renamed from: aE */
-    private int f6762aE;
+    private int stateValue16;
 
     /* renamed from: aF */
     private boolean mtvOrSingle;
@@ -154,7 +154,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     private BroadcastReceiver screenOnOffBroadcastReceiver;
 
     /* renamed from: aa */
-    private int f6769aa;
+    private int stateValue17;
 
     /* renamed from: ab */
     private int colorStrokeNormal;
@@ -163,25 +163,25 @@ public class LyricView extends View implements OnMeasureTextListener {
     private int colorStrokeSelected;
 
     /* renamed from: ad */
-    private Bitmap f6772ad;
+    private Bitmap bitmap2;
 
     /* renamed from: ae */
-    private Bitmap f6773ae;
+    private Bitmap bitmap3;
 
     /* renamed from: af */
-    private Bitmap f6774af;
+    private Bitmap bitmap4;
 
     /* renamed from: ag */
-    private Bitmap f6775ag;
+    private Bitmap bitmap5;
 
     /* renamed from: ah */
-    private int f6776ah;
+    private int stateValue18;
 
     /* renamed from: ai */
-    private int f6777ai;
+    private int stateValue19;
 
     /* renamed from: aj */
-    private boolean f6778aj;
+    private boolean isEnabled9;
 
     /* renamed from: ak */
     private boolean mtvStroke;
@@ -199,19 +199,19 @@ public class LyricView extends View implements OnMeasureTextListener {
     private int colorGradientUHost;
 
     /* renamed from: ap */
-    private int f6784ap;
+    private int stateValue20;
 
     /* renamed from: aq */
-    private int f6785aq;
+    private int stateValue21;
 
     /* renamed from: ar */
-    private LinearGradient f6786ar;
+    private LinearGradient linearGradient;
 
     /* renamed from: as */
-    private LinearGradient f6787as;
+    private LinearGradient linearGradient2;
 
     /* renamed from: at */
-    private LinearGradient f6788at;
+    private LinearGradient linearGradient3;
 
     /* renamed from: au */
     private LinearGradient gradientUHost;
@@ -223,7 +223,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     private String[] countDownTexts;
 
     /* renamed from: ax */
-    private boolean f6792ax;
+    private boolean isPlaying;
 
     /* renamed from: ay */
     private int upX;
@@ -301,7 +301,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     private TextPaint highlightTextPaint;
 
     /* renamed from: y */
-    private int f6818y;
+    private int stateValue22;
 
     /* renamed from: z */
     private TextPaint currentTextPaint;
@@ -310,16 +310,16 @@ public class LyricView extends View implements OnMeasureTextListener {
     /* loaded from: classes.dex */
     public interface TouchListener {
         /* renamed from: a */
-        void mo3409a(int i);
+        void updateContent23(int i);
 
         /* renamed from: a */
-        void mo3408a(long j);
+        void updateContent22(long j);
     }
 
     /* renamed from: b */
-    static /* synthetic */ int m3456b(LyricView lyricView) {
-        int i = lyricView.f6762aE + 1;
-        lyricView.f6762aE = i;
+    static /* synthetic */ int computeValue4(LyricView lyricView) {
+        int i = lyricView.stateValue16 + 1;
+        lyricView.stateValue16 = i;
         return i;
     }
 
@@ -517,14 +517,14 @@ public class LyricView extends View implements OnMeasureTextListener {
         this.defaultColorHighlight = -256;
         this.defaultFontSizeNormal = 0.0f;
         this.defaultFontSizeHighlight = 0.0f;
-        this.f6751R = new Rect();
+        this.rect3 = new Rect();
         this.currentPlayTimeRect = new Rect();
-        this.f6755V = new Rect();
-        this.f6756W = new Rect();
+        this.rect4 = new Rect();
+        this.rect5 = new Rect();
         this.mtvStroke = true;
         this.mtvGradient = true;
         this.countDownTexts = new String[]{"", "●", "●●", "●●●", "●●●●", "●●●●●"};
-        this.f6792ax = false;
+        this.isPlaying = false;
         this.handler = new Handler(Looper.getMainLooper()) { // from class: com.sds.android.ttpod.framework.modules.skin.view.LyricView.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
@@ -534,7 +534,7 @@ public class LyricView extends View implements OnMeasureTextListener {
                         return;
                     case 2:
                         try {
-                            new FormatLyricTask(LyricView.this.lyric, LyricView.m3456b(LyricView.this)).execute(new Void[0]);
+                            new FormatLyricTask(LyricView.this.lyric, LyricView.computeValue4(LyricView.this)).execute(new Void[0]);
                             return;
                         } catch (NoClassDefFoundError e) {
                             LogUtils.debug("LyricView", "lyric format error: no class def found, reason:" + e.toString());
@@ -635,7 +635,7 @@ public class LyricView extends View implements OnMeasureTextListener {
         this.normalLyricText = this.context.getString(R.string.lyric_ttpod);
         this.lyricStatusText = this.normalLyricText;
         int scaledTouchSlop = ViewConfiguration.get(this.context).getScaledTouchSlop();
-        this.f6818y = scaledTouchSlop * scaledTouchSlop;
+        this.stateValue22 = scaledTouchSlop * scaledTouchSlop;
         int dp1 = (int) applyDimension(1, 1.0f);
         this.highlightTextPaint.setStrokeCap(Paint.Cap.ROUND);
         this.highlightTextPaint.setStrokeJoin(Paint.Join.ROUND);
@@ -655,14 +655,14 @@ public class LyricView extends View implements OnMeasureTextListener {
         this.defaultColorHighlight = -256;
         this.defaultFontSizeNormal = 0.0f;
         this.defaultFontSizeHighlight = 0.0f;
-        this.f6751R = new Rect();
+        this.rect3 = new Rect();
         this.currentPlayTimeRect = new Rect();
-        this.f6755V = new Rect();
-        this.f6756W = new Rect();
+        this.rect4 = new Rect();
+        this.rect5 = new Rect();
         this.mtvStroke = true;
         this.mtvGradient = true;
         this.countDownTexts = new String[]{"", "●", "●●", "●●●", "●●●●", "●●●●●"};
-        this.f6792ax = false;
+        this.isPlaying = false;
         this.handler = new Handler(Looper.getMainLooper()) { // from class: com.sds.android.ttpod.framework.modules.skin.view.LyricView.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
@@ -672,7 +672,7 @@ public class LyricView extends View implements OnMeasureTextListener {
                         return;
                     case 2:
                         try {
-                            new FormatLyricTask(LyricView.this.lyric, LyricView.m3456b(LyricView.this)).execute(new Void[0]);
+                            new FormatLyricTask(LyricView.this.lyric, LyricView.computeValue4(LyricView.this)).execute(new Void[0]);
                             return;
                         } catch (NoClassDefFoundError e) {
                             LogUtils.debug("LyricView", "lyric format error: no class def found, reason:" + e.toString());
@@ -767,24 +767,24 @@ public class LyricView extends View implements OnMeasureTextListener {
     /* renamed from: b */
     public void imageRecycle(boolean z) {
         if (z) {
-            if (this.f6772ad != null) {
-                this.f6772ad.recycle();
-                this.f6772ad = null;
+            if (this.bitmap2 != null) {
+                this.bitmap2.recycle();
+                this.bitmap2 = null;
             }
-            if (this.f6773ae != null) {
-                this.f6773ae.recycle();
-                this.f6773ae = null;
+            if (this.bitmap3 != null) {
+                this.bitmap3.recycle();
+                this.bitmap3 = null;
                 return;
             }
             return;
         }
-        if (this.f6774af != null) {
-            this.f6774af.recycle();
-            this.f6774af = null;
+        if (this.bitmap4 != null) {
+            this.bitmap4.recycle();
+            this.bitmap4 = null;
         }
-        if (this.f6775ag != null) {
-            this.f6775ag.recycle();
-            this.f6775ag = null;
+        if (this.bitmap5 != null) {
+            this.bitmap5.recycle();
+            this.bitmap5 = null;
         }
     }
 
@@ -792,7 +792,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     /* renamed from: k */
     public void updateLayoutMetrics() {
         if (getWidth() != 0 && getHeight() != 0) {
-            this.f6746M = -1;
+            this.stateValue13 = -1;
             imageRecycle(true);
             imageRecycle(false);
             if (this.lyricDisplayEnum == LyricDisplayEnum.MTV) {
@@ -816,27 +816,27 @@ public class LyricView extends View implements OnMeasureTextListener {
 
     /* renamed from: l */
     private void clearLyricCache() {
-        this.f6786ar = null;
-        this.f6787as = null;
-        this.f6788at = null;
+        this.linearGradient = null;
+        this.linearGradient2 = null;
+        this.linearGradient3 = null;
         this.gradientUHost = null;
         this.gradientUGuest = null;
     }
 
     /* renamed from: m */
     private void updateFadeEdgeSize() {
-        int i = this.f6739F >> 3;
+        int i = this.stateValue7 >> 3;
         this.gradientUGuest = null;
-        int i2 = this.mtvStroke ? i : this.f6755V.top + i;
-        int i3 = this.mtvStroke ? this.f6739F - i : this.f6755V.bottom - i;
-        this.f6786ar = new LinearGradient(0.0f, i2, 0.0f, i3, this.colorGradientUGuest, this.textColor, Shader.TileMode.CLAMP);
-        this.f6787as = new LinearGradient(0.0f, i2, 0.0f, i3, this.colorGradientUHost, this.colorHighlight, Shader.TileMode.CLAMP);
-        int i4 = this.mtvStroke ? i : this.f6756W.top + i;
-        int i5 = this.mtvStroke ? this.f6739F - i : this.f6756W.bottom - i;
-        this.f6788at = new LinearGradient(0.0f, i4, 0.0f, i5, this.colorGradientUGuest, this.textColor, Shader.TileMode.CLAMP);
+        int i2 = this.mtvStroke ? i : this.rect4.top + i;
+        int i3 = this.mtvStroke ? this.stateValue7 - i : this.rect4.bottom - i;
+        this.linearGradient = new LinearGradient(0.0f, i2, 0.0f, i3, this.colorGradientUGuest, this.textColor, Shader.TileMode.CLAMP);
+        this.linearGradient2 = new LinearGradient(0.0f, i2, 0.0f, i3, this.colorGradientUHost, this.colorHighlight, Shader.TileMode.CLAMP);
+        int i4 = this.mtvStroke ? i : this.rect5.top + i;
+        int i5 = this.mtvStroke ? this.stateValue7 - i : this.rect5.bottom - i;
+        this.linearGradient3 = new LinearGradient(0.0f, i4, 0.0f, i5, this.colorGradientUGuest, this.textColor, Shader.TileMode.CLAMP);
         this.gradientUHost = new LinearGradient(0.0f, i4, 0.0f, i5, this.colorGradientUHost, this.colorHighlight, Shader.TileMode.CLAMP);
-        this.f6776ah = -1;
-        this.f6777ai = -1;
+        this.stateValue18 = -1;
+        this.stateValue19 = -1;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -845,7 +845,7 @@ public class LyricView extends View implements OnMeasureTextListener {
         boolean z2 = true;
         if (this.formattedLyric != null) {
             if (z) {
-                this.f6750Q = true;
+                this.isEnabled7 = true;
             }
             if (this.lyricDisplayEnum == LyricDisplayEnum.MTV) {
                 if (z) {
@@ -874,17 +874,17 @@ public class LyricView extends View implements OnMeasureTextListener {
         int mo3628a = this.formattedLyric.getIndexByLrcTime(this.playingTime);
         if (mo3628a < 0) {
             this.lrcLineIndex = 0;
-            this.f6743J = 1;
-            this.f6784ap = -1;
-            this.f6785aq = -1;
-            if (this.f6746M != 0) {
-                this.f6746M = 0;
-                this.f6757Z = true;
+            this.stateValue10 = 1;
+            this.stateValue20 = -1;
+            this.stateValue21 = -1;
+            if (this.stateValue13 != 0) {
+                this.stateValue13 = 0;
+                this.isEnabled8 = true;
                 return true;
             }
             return false;
         }
-        this.f6757Z = (mo3628a & 1) == 0;
+        this.isEnabled8 = (mo3628a & 1) == 0;
         Sentence mo3629a = this.formattedLyric.getCurrentIndex(mo3628a);
         int mo3636f = mo3629a.getDuration();
         int mo3637e = (int) (this.playingTime - mo3629a.getNextTime());
@@ -894,41 +894,41 @@ public class LyricView extends View implements OnMeasureTextListener {
             if (i >= this.countDownTexts.length) {
                 i = 0;
             }
-            if (this.f6757Z && i != this.f6784ap) {
-                this.f6784ap = i;
-                this.f6776ah = -1;
+            if (this.isEnabled8 && i != this.stateValue20) {
+                this.stateValue20 = i;
+                this.stateValue18 = -1;
                 z = true;
-            } else if (!this.f6757Z && i != this.f6785aq) {
-                this.f6785aq = i;
-                this.f6777ai = -1;
+            } else if (!this.isEnabled8 && i != this.stateValue21) {
+                this.stateValue21 = i;
+                this.stateValue19 = -1;
                 z = true;
             }
-            if (getCharCountAtTime == 0 && this.f6746M == getCharCountAtTime) {
+            if (getCharCountAtTime == 0 && this.stateValue13 == getCharCountAtTime) {
                 return z;
             }
-            this.f6746M = getCharCountAtTime;
+            this.stateValue13 = getCharCountAtTime;
             scrollToLine(true, mo3628a);
             if ((mo3636f < 1000 && mo3637e >= 500) || (mo3636f < 1000 && mo3637e >= (mo3636f >> 1))) {
                 scrollToLine(false, mo3628a + 1);
                 return true;
-            } else if (!this.f6757Z) {
-                this.f6743J = mo3628a <= 2 ? 1 : mo3628a - 1;
+            } else if (!this.isEnabled8) {
+                this.stateValue10 = mo3628a <= 2 ? 1 : mo3628a - 1;
                 return true;
             } else {
                 this.lrcLineIndex = mo3628a > 2 ? mo3628a - 1 : 0;
                 return true;
             }
         }
-        this.f6784ap = -1;
-        this.f6785aq = -1;
+        this.stateValue20 = -1;
+        this.stateValue21 = -1;
         z = false;
         if (getCharCountAtTime == 0) {
         }
-        this.f6746M = getCharCountAtTime;
+        this.stateValue13 = getCharCountAtTime;
         scrollToLine(true, mo3628a);
         if (mo3636f < 1000) {
         }
-        if (!this.f6757Z) {
+        if (!this.isEnabled8) {
         }
         return z;
     }
@@ -936,13 +936,13 @@ public class LyricView extends View implements OnMeasureTextListener {
     /* renamed from: a */
     private void scrollToLine(boolean z, int i) {
         if (z) {
-            if (this.f6757Z) {
+            if (this.isEnabled8) {
                 this.lrcLineIndex = i;
             } else {
-                this.f6743J = i;
+                this.stateValue10 = i;
             }
-        } else if (this.f6757Z) {
-            this.f6743J = i;
+        } else if (this.isEnabled8) {
+            this.stateValue10 = i;
         } else {
             this.lrcLineIndex = i;
         }
@@ -960,7 +960,7 @@ public class LyricView extends View implements OnMeasureTextListener {
         boolean z;
         int mo3628a = this.formattedLyric.getIndexByLrcTime(this.playingTime);
         this.lrcLineIndex = mo3628a;
-        this.f6745L = 0;
+        this.stateValue12 = 0;
         Sentence mo3629a = this.formattedLyric.getCurrentIndex(mo3628a);
         int i3 = (int) this.playingTime;
         if (mo3628a >= 0) {
@@ -977,32 +977,32 @@ public class LyricView extends View implements OnMeasureTextListener {
             mo3637e = 1;
         }
         if (this.slowScroll) {
-            this.f6747N = this.f6735B - ((this.f6739F * i) / mo3637e);
+            this.stateValue14 = this.stateValue3 - ((this.stateValue7 * i) / mo3637e);
         } else if (i >= 0 && i < 1000) {
-            this.f6747N = (this.f6735B + this.f6738E) - ((this.f6739F * i) / (mo3637e < 1000 ? mo3637e : 1000));
+            this.stateValue14 = (this.stateValue3 + this.stateValue6) - ((this.stateValue7 * i) / (mo3637e < 1000 ? mo3637e : 1000));
         } else {
-            this.f6747N = this.f6735B - this.f6738E;
+            this.stateValue14 = this.stateValue3 - this.stateValue6;
         }
-        int i4 = this.f6737D >> 1;
-        int i5 = this.f6747N;
+        int i4 = this.stateValue5 >> 1;
+        int i5 = this.stateValue14;
         while (i4 > 0 && this.lrcLineIndex > 0) {
-            int i6 = i5 - this.f6739F;
+            int i6 = i5 - this.stateValue7;
             this.lrcLineIndex--;
             i4--;
             if (i2 == this.formattedLyric.getCurrentIndex(this.lrcLineIndex).getIndex()) {
-                this.f6745L++;
+                this.stateValue12++;
                 i5 = i6;
             } else {
                 i5 = i6;
             }
         }
-        boolean z2 = this.f6750Q;
+        boolean z2 = this.isEnabled7;
         if (this.kalaok) {
             int getCharCountAtTime = mo3629a == null ? 0 : mo3629a.getCharCountAtTime(i);
-            if (getCharCountAtTime != this.f6746M) {
-                this.f6746M = getCharCountAtTime;
+            if (getCharCountAtTime != this.stateValue13) {
+                this.stateValue13 = getCharCountAtTime;
                 z = true;
-                if (this.f6744K == i5 || z) {
+                if (this.stateValue11 == i5 || z) {
                     if (this.lrcLineIndex >= 0) {
                         if (this.fadeColor && i >= 0 && i < 1000) {
                             if (mo3637e >= 1000) {
@@ -1018,18 +1018,18 @@ public class LyricView extends View implements OnMeasureTextListener {
                             }
                         }
                     }
-                    this.f6744K = i5;
+                    this.stateValue11 = i5;
                     return true;
                 }
                 return z;
             }
         }
         z = z2;
-        if (this.f6744K == i5) {
+        if (this.stateValue11 == i5) {
         }
         if (this.lrcLineIndex >= 0) {
         }
-        this.f6744K = i5;
+        this.stateValue11 = i5;
         return true;
     }
 
@@ -1073,8 +1073,8 @@ public class LyricView extends View implements OnMeasureTextListener {
     /* renamed from: d */
     public void setMtvMode(boolean z) {
         if (z && this.lyricDisplayEnum == LyricDisplayEnum.MTV) {
-            this.f6777ai = -1;
-            this.f6776ah = -1;
+            this.stateValue19 = -1;
+            this.stateValue18 = -1;
         }
         setTextAlign();
         postInvalidate();
@@ -1118,7 +1118,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     }
 
     public void setPlayingTime(long playingTime) {
-        if (!this.screenOfOrOn && playingTime != this.playingTime && !this.f6792ax) {
+        if (!this.screenOfOrOn && playingTime != this.playingTime && !this.isPlaying) {
             if (playingTime < 10) {
                 playingTime = 10;
             }
@@ -1210,17 +1210,17 @@ public class LyricView extends View implements OnMeasureTextListener {
         updateTypeface();
         this.normalTextPaint.setFakeBoldText(false);
         this.highlightTextPaint.setFakeBoldText(false);
-        this.f6738E = this.f6739F >> 1;
+        this.stateValue6 = this.stateValue7 >> 1;
         this.width = getWidth() - 20;
         int height = getHeight();
-        this.f6751R.left = 10;
-        this.f6751R.right = this.f6751R.left + this.width;
-        this.f6736C = height >> 1;
-        this.f6737D = (height / this.f6739F) + 2;
-        this.f6735B = this.f6736C + this.f6739F;
-        this.currentPlayTimeRect.left = this.f6751R.left;
-        this.currentPlayTimeRect.bottom = this.f6736C - ((int) applyDimension(1, 1.0f));
-        this.currentPlayTimeRect.top = this.currentPlayTimeRect.bottom - this.f6739F;
+        this.rect3.left = 10;
+        this.rect3.right = this.rect3.left + this.width;
+        this.stateValue4 = height >> 1;
+        this.stateValue5 = (height / this.stateValue7) + 2;
+        this.stateValue3 = this.stateValue4 + this.stateValue7;
+        this.currentPlayTimeRect.left = this.rect3.left;
+        this.currentPlayTimeRect.bottom = this.stateValue4 - ((int) applyDimension(1, 1.0f));
+        this.currentPlayTimeRect.top = this.currentPlayTimeRect.bottom - this.stateValue7;
         this.currentTextWidth = measureLrcTextWidth("00:00");
         this.currentPlayTimeRect.right = this.currentPlayTimeRect.left + 20 + this.currentTextWidth;
     }
@@ -1238,13 +1238,13 @@ public class LyricView extends View implements OnMeasureTextListener {
         Paint.FontMetrics fontMetrics2 = this.highlightTextPaint.getFontMetrics();
         int i = (int) (fontMetrics.bottom - fontMetrics.top);
         int i2 = (int) (fontMetrics2.bottom - fontMetrics2.top);
-        this.f6739F = this.textSizeHighlight >= this.textSizeNormal ? i2 : i;
-        this.f6739F += this.f6739F >> 2;
-        if (this.f6739F < 2) {
-            this.f6739F = 2;
+        this.stateValue7 = this.textSizeHighlight >= this.textSizeNormal ? i2 : i;
+        this.stateValue7 += this.stateValue7 >> 2;
+        if (this.stateValue7 < 2) {
+            this.stateValue7 = 2;
         }
-        this.f6740G = ((this.f6739F - i) >> 1) + ((int) fontMetrics.bottom);
-        this.f6741H = ((this.f6739F - i2) >> 1) + ((int) fontMetrics2.bottom);
+        this.stateValue8 = ((this.stateValue7 - i) >> 1) + ((int) fontMetrics.bottom);
+        this.stateValue9 = ((this.stateValue7 - i2) >> 1) + ((int) fontMetrics2.bottom);
         setTextAlign();
     }
 
@@ -1254,20 +1254,20 @@ public class LyricView extends View implements OnMeasureTextListener {
         this.normalTextPaint.setFakeBoldText(true);
         this.highlightTextPaint.setFakeBoldText(true);
         this.width = getWidth() - 12;
-        this.f6769aa = this.width - (this.width >> 2);
+        this.stateValue17 = this.width - (this.width >> 2);
         int height = getHeight();
-        int i = height - this.f6739F;
-        this.f6756W.set(6, i, this.width + 6, height);
+        int i = height - this.stateValue7;
+        this.rect5.set(6, i, this.width + 6, height);
         if (this.mtvPositionDown) {
-            this.f6755V.set(6, i - this.f6739F, this.width + 6, i);
+            this.rect4.set(6, i - this.stateValue7, this.width + 6, i);
         } else {
-            this.f6755V.set(6, 0, this.width + 6, this.f6739F);
+            this.rect4.set(6, 0, this.width + 6, this.stateValue7);
         }
-        this.f6751R.set(6, 0, this.width + 6, height);
-        this.f6777ai = -1;
-        this.f6776ah = -1;
-        this.f6784ap = -1;
-        this.f6785aq = -1;
+        this.rect3.set(6, 0, this.width + 6, height);
+        this.stateValue19 = -1;
+        this.stateValue18 = -1;
+        this.stateValue20 = -1;
+        this.stateValue21 = -1;
     }
 
     @Override // android.view.View
@@ -1281,24 +1281,24 @@ public class LyricView extends View implements OnMeasureTextListener {
                 drawMtvLyrics(canvas);
             } else {
                 drawScrollLyrics(canvas);
-                if (this.f6792ax && this.lyricDisplayEnum == LyricDisplayEnum.Normal) {
+                if (this.isPlaying && this.lyricDisplayEnum == LyricDisplayEnum.Normal) {
                     drawSeekLine(canvas);
                 }
             }
             canvas.restoreToCount(save);
         }
-        this.f6750Q = false;
+        this.isEnabled7 = false;
     }
 
     /* renamed from: a */
     private void drawSeekLine(Canvas canvas) {
-        canvas.drawLine(this.f6751R.left, this.f6736C, this.f6751R.right, this.f6736C, this.highlightTextPaint);
+        canvas.drawLine(this.rect3.left, this.stateValue4, this.rect3.right, this.stateValue4, this.highlightTextPaint);
         this.highlightTextPaint.setColor(Color.argb(128, 0, 0, 0));
         canvas.drawRect(this.currentPlayTimeRect, this.highlightTextPaint);
         this.highlightTextPaint.setColor(this.colorHighlight);
         String curPlayTimeStr = getCurPlayTimeStr();
         this.highlightTextPaint.setTextAlign(Paint.Align.CENTER);
-        canvas.drawText(curPlayTimeStr, this.currentPlayTimeRect.centerX(), this.currentPlayTimeRect.bottom - this.f6741H, this.highlightTextPaint);
+        canvas.drawText(curPlayTimeStr, this.currentPlayTimeRect.centerX(), this.currentPlayTimeRect.bottom - this.stateValue9, this.highlightTextPaint);
         setTextAlign();
     }
 
@@ -1312,8 +1312,8 @@ public class LyricView extends View implements OnMeasureTextListener {
     private void drawNoLyricHint(Canvas canvas) {
         int height = 0;
         Paint.FontMetrics fontMetrics = this.normalTextPaint.getFontMetrics();
-        this.f6751R.bottom = this.f6735B - this.f6738E;
-        this.f6751R.top = this.f6751R.bottom - this.f6739F;
+        this.rect3.bottom = this.stateValue3 - this.stateValue6;
+        this.rect3.top = this.rect3.bottom - this.stateValue7;
         if (this.lyricDisplayEnum == LyricDisplayEnum.Single) {
             drawShadowText(canvas, this.normalLyricText, this.normalTextPaint, this.textColor, measureLrcTextWidth(this.normalLyricText));
         } else if (this.lyricDisplayEnum == LyricDisplayEnum.Normal) {
@@ -1323,21 +1323,21 @@ public class LyricView extends View implements OnMeasureTextListener {
                 drawAlignedText(canvas, this.lyricStatusText, this.highlightTextPaint, this.colorHighlight, measureLrcTextWidth(this.lyricStatusText));
                 this.highlightTextPaint.setTextAlign(this.align);
                 this.highlightTextPaint.setUnderlineText(false);
-                this.f6751R.bottom += this.f6738E;
-                this.f6751R.top -= this.f6738E;
+                this.rect3.bottom += this.stateValue6;
+                this.rect3.top -= this.stateValue6;
                 return;
             }
             drawShadowText(canvas, this.lyricStatusText, this.normalTextPaint, this.textColor, measureLrcTextWidth(this.lyricStatusText));
         } else {
-            this.f6751R.set(6, 0, this.width + 6, getHeight());
+            this.rect3.set(6, 0, this.width + 6, getHeight());
             int computeAlignedX = computeAlignedX(measureLrcTextWidth(this.lyricStatusText));
             this.normalTextPaint.setColor(-1);
-            int i = (int) ((this.f6751R.bottom - ((height - ((int) (fontMetrics.bottom - fontMetrics.top))) >> 1)) - this.normalTextPaint.getFontMetrics().descent);
+            int i = (int) ((this.rect3.bottom - ((height - ((int) (fontMetrics.bottom - fontMetrics.top))) >> 1)) - this.normalTextPaint.getFontMetrics().descent);
             if (this.gradientUGuest == null) {
-                int i2 = this.f6739F >> 3;
-                this.gradientUGuest = new LinearGradient(0.0f, (i - this.f6739F) + i2, 0.0f, i - i2, this.colorGradientUGuest, this.textColor, Shader.TileMode.CLAMP);
+                int i2 = this.stateValue7 >> 3;
+                this.gradientUGuest = new LinearGradient(0.0f, (i - this.stateValue7) + i2, 0.0f, i - i2, this.colorGradientUGuest, this.textColor, Shader.TileMode.CLAMP);
             }
-            drawKaraokeText(canvas, this.lyricStatusText, false, computeAlignedX, i + this.f6740G, false, false);
+            drawKaraokeText(canvas, this.lyricStatusText, false, computeAlignedX, i + this.stateValue8, false, false);
         }
     }
 
@@ -1350,15 +1350,15 @@ public class LyricView extends View implements OnMeasureTextListener {
     private void drawAlignedText(Canvas canvas, String str, TextPaint textPaint, int i, int i2) {
         int computeAlignedX = computeAlignedX(i2);
         textPaint.setColor(i);
-        canvas.drawText(str, computeAlignedX, this.f6751R.bottom - this.f6741H, textPaint);
+        canvas.drawText(str, computeAlignedX, this.rect3.bottom - this.stateValue9, textPaint);
     }
 
     /* renamed from: b */
     private void drawShadowText(Canvas canvas, String str, TextPaint textPaint, int color, int i2) {
-        int i3 = textPaint == this.highlightTextPaint ? this.f6741H : this.f6740G;
+        int i3 = textPaint == this.highlightTextPaint ? this.stateValue9 : this.stateValue8;
         int computeHintX = computeHintX(i2);
         textPaint.setColor(color);
-        canvas.drawText(str, computeHintX, this.f6751R.bottom - i3, textPaint);
+        canvas.drawText(str, computeHintX, this.rect3.bottom - i3, textPaint);
     }
 
     /* renamed from: a */
@@ -1366,32 +1366,32 @@ public class LyricView extends View implements OnMeasureTextListener {
         int computeHintX = computeHintX(i);
         int computeAlignedX = computeAlignedX(i);
         canvas.save();
-        canvas.clipRect(computeAlignedX, this.f6751R.top, this.f6746M + computeAlignedX, this.f6751R.bottom);
+        canvas.clipRect(computeAlignedX, this.rect3.top, this.stateValue13 + computeAlignedX, this.rect3.bottom);
         this.highlightTextPaint.setColor(this.colorHighlight);
-        canvas.drawText(str, computeHintX, this.f6751R.bottom - this.f6741H, this.highlightTextPaint);
+        canvas.drawText(str, computeHintX, this.rect3.bottom - this.stateValue9, this.highlightTextPaint);
         canvas.restore();
         canvas.save();
-        canvas.clipRect(computeAlignedX + this.f6746M, this.f6751R.top, this.f6751R.right, this.f6751R.bottom);
+        canvas.clipRect(computeAlignedX + this.stateValue13, this.rect3.top, this.rect3.right, this.rect3.bottom);
         this.highlightTextPaint.setColor(this.textColor);
-        canvas.drawText(str, computeHintX, this.f6751R.bottom - this.f6741H, this.highlightTextPaint);
+        canvas.drawText(str, computeHintX, this.rect3.bottom - this.stateValue9, this.highlightTextPaint);
         canvas.restore();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.sds.android.ttpod.framework.modules.skin.view.LyricView$3 */
     /* loaded from: classes.dex */
-    public static /* synthetic */ class C19953 {
+    public static /* synthetic */ class ItemHolder {
 
         /* renamed from: a */
-        static final /* synthetic */ int[] f6822a = new int[Paint.Align.values().length];
+        static final /* synthetic */ int[] CONST_INT_ARRAY2 = new int[Paint.Align.values().length];
 
         static {
             try {
-                f6822a[Paint.Align.CENTER.ordinal()] = 1;
+                CONST_INT_ARRAY2[Paint.Align.CENTER.ordinal()] = 1;
             } catch (NoSuchFieldError e) {
             }
             try {
-                f6822a[Paint.Align.RIGHT.ordinal()] = 2;
+                CONST_INT_ARRAY2[Paint.Align.RIGHT.ordinal()] = 2;
             } catch (NoSuchFieldError e2) {
             }
         }
@@ -1399,12 +1399,12 @@ public class LyricView extends View implements OnMeasureTextListener {
 
     /* renamed from: b */
     private int computeHintX(int i) {
-        int i2 = this.f6751R.left;
-        switch (C19953.f6822a[this.align.ordinal()]) {
+        int i2 = this.rect3.left;
+        switch (ItemHolder.CONST_INT_ARRAY2[this.align.ordinal()]) {
             case 1:
                 return i2 + (this.width >> 1);
             case 2:
-                return this.f6751R.right;
+                return this.rect3.right;
             default:
                 return i2;
         }
@@ -1412,12 +1412,12 @@ public class LyricView extends View implements OnMeasureTextListener {
 
     /* renamed from: c */
     private int computeAlignedX(int i) {
-        int i2 = this.f6751R.left;
-        switch (C19953.f6822a[this.align.ordinal()]) {
+        int i2 = this.rect3.left;
+        switch (ItemHolder.CONST_INT_ARRAY2[this.align.ordinal()]) {
             case 1:
                 return i2 + ((this.width - i) >> 1);
             case 2:
-                return this.f6751R.right - i;
+                return this.rect3.right - i;
             default:
                 return i2;
         }
@@ -1430,7 +1430,7 @@ public class LyricView extends View implements OnMeasureTextListener {
         TextPaint textPaint;
         int i3;
         int i4 = this.lrcLineIndex;
-        int i5 = this.f6744K;
+        int i5 = this.stateValue11;
         int lrcLineSize = this.formattedLyric.getLrcLineSize();
         int lrcLineIndex = this.formattedLyric.getCurrentIndex();
         if (lrcLineIndex < 0) {
@@ -1441,17 +1441,17 @@ public class LyricView extends View implements OnMeasureTextListener {
         if (this.fadeEdgeLength <= 0 || this.lyricDisplayEnum != LyricDisplayEnum.Normal) {
             i2 = 0;
         } else {
-            i2 = canvas.saveLayer(this.f6751R.left, 0.0f, this.f6751R.right, getHeight(), null, Canvas.ALL_SAVE_FLAG);
+            i2 = canvas.saveLayer(this.rect3.left, 0.0f, this.rect3.right, getHeight(), null, Canvas.ALL_SAVE_FLAG);
         }
         int i6 = 0;
-        while (i6 < this.f6737D && i4 < lrcLineSize) {
+        while (i6 < this.stateValue5 && i4 < lrcLineSize) {
             if (i4 >= 0) {
                 Sentence sentence = this.formattedLyric.getCurrentIndex(i4);
                 int sentenceIndex = sentence.getIndex();
                 String mo3635g = sentence.getCurrentLrcText();
                 if (mo3635g.length() != 0) {
-                    this.f6751R.bottom = i5;
-                    this.f6751R.top = i5 - this.f6739F;
+                    this.rect3.bottom = i5;
+                    this.rect3.top = i5 - this.stateValue7;
                     int color = this.textColor;
                     int mo3640a = sentence.getLrcTextWidth();
                     if (i4 == lrcLineIndex) {
@@ -1459,7 +1459,7 @@ public class LyricView extends View implements OnMeasureTextListener {
                             drawCenteredHintText(canvas, mo3635g, mo3640a);
                         } else {
                             int nextColor = this.currentColor;
-                            if (this.lyricDisplayEnum == LyricDisplayEnum.Normal && this.f6745L != 0) {
+                            if (this.lyricDisplayEnum == LyricDisplayEnum.Normal && this.stateValue12 != 0) {
                                 nextColor = this.colorHighlight;
                             }
                             drawShadowText(canvas, mo3635g, this.highlightTextPaint, nextColor, mo3640a);
@@ -1471,13 +1471,13 @@ public class LyricView extends View implements OnMeasureTextListener {
                     } else {
                         TextPaint textPaint2 = this.normalTextPaint;
                         if (sentenceIndex == index - 1) {
-                            color = this.f6745L == 0 ? this.prevTextColor : this.textColor;
+                            color = this.stateValue12 == 0 ? this.prevTextColor : this.textColor;
                         }
                         if (sentenceIndex == index) {
                             if (this.kalaok) {
                                 i3 = i4 < lrcLineIndex ? this.colorHighlight : this.textColor;
                             } else {
-                                i3 = this.f6745L == 0 ? this.currentColor : this.colorHighlight;
+                                i3 = this.stateValue12 == 0 ? this.currentColor : this.colorHighlight;
                             }
                             textPaint = this.highlightTextPaint;
                             color = i3;
@@ -1489,17 +1489,17 @@ public class LyricView extends View implements OnMeasureTextListener {
                 }
             }
             i6++;
-            i5 = this.f6739F + i5;
+            i5 = this.stateValue7 + i5;
             i4++;
         }
         if (this.fadeEdgeLength > 0 && this.lyricDisplayEnum == LyricDisplayEnum.Normal) {
             Paint paint = new Paint(1);
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
             paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, this.fadeEdgeLength, 0, (int) 0xff000000, Shader.TileMode.CLAMP));
-            canvas.drawRect(this.f6751R.left, 0.0f, this.f6751R.right, this.fadeEdgeLength, paint);
+            canvas.drawRect(this.rect3.left, 0.0f, this.rect3.right, this.fadeEdgeLength, paint);
             int height = getHeight();
             paint.setShader(new LinearGradient(0.0f, height - this.fadeEdgeLength, 0.0f, height, (int) 0xff000000, 0, Shader.TileMode.CLAMP));
-            canvas.drawRect(this.f6751R.left, height - this.fadeEdgeLength, this.f6751R.right, height, paint);
+            canvas.drawRect(this.rect3.left, height - this.fadeEdgeLength, this.rect3.right, height, paint);
             paint.setXfermode(null);
             canvas.restoreToCount(i2);
         }
@@ -1510,8 +1510,8 @@ public class LyricView extends View implements OnMeasureTextListener {
         boolean z;
         boolean z2;
         boolean z3;
-        boolean z4 = this.f6757Z;
-        if (this.f6757Z || this.lrcLineIndex >= this.f6743J) {
+        boolean z4 = this.isEnabled8;
+        if (this.isEnabled8 || this.lrcLineIndex >= this.stateValue10) {
             z = true;
         } else {
             z4 = true;
@@ -1520,56 +1520,56 @@ public class LyricView extends View implements OnMeasureTextListener {
         int mo3630a = this.formattedLyric.getLrcLineSize();
         if (this.lrcLineIndex < mo3630a) {
             Sentence mo3629a = this.formattedLyric.getCurrentIndex(this.lrcLineIndex);
-            this.f6751R.set(this.f6755V);
+            this.rect3.set(this.rect4);
             int mo3640a = mo3629a.getLrcTextWidth();
             int i = mo3640a - this.width;
-            if (this.f6784ap < 0) {
-                if (this.f6757Z && i > 0) {
-                    int i2 = this.f6746M - this.f6769aa;
+            if (this.stateValue20 < 0) {
+                if (this.isEnabled8 && i > 0) {
+                    int i2 = this.stateValue13 - this.stateValue17;
                     if (i2 > 0) {
                         if (i2 <= i) {
                             i = i2;
                         }
-                        this.f6751R.left -= i;
+                        this.rect3.left -= i;
                     }
                 } else if (!z && mo3640a > this.width) {
-                    this.f6751R.left -= i;
+                    this.rect3.left -= i;
                 }
             }
             drawMtvLine(canvas, z4, mo3629a.getCurrentLrcText(), true, z);
-            this.f6776ah = this.lrcLineIndex;
+            this.stateValue18 = this.lrcLineIndex;
         }
-        boolean z5 = !this.f6757Z;
-        if (!this.f6757Z || this.lrcLineIndex <= this.f6743J) {
+        boolean z5 = !this.isEnabled8;
+        if (!this.isEnabled8 || this.lrcLineIndex <= this.stateValue10) {
             z2 = z5;
             z3 = true;
         } else {
             z2 = true;
             z3 = false;
         }
-        if (this.f6743J < mo3630a) {
-            Sentence mo3629a2 = this.formattedLyric.getCurrentIndex(this.f6743J);
-            this.f6751R.set(this.f6756W);
+        if (this.stateValue10 < mo3630a) {
+            Sentence mo3629a2 = this.formattedLyric.getCurrentIndex(this.stateValue10);
+            this.rect3.set(this.rect5);
             int mo3640a2 = mo3629a2.getLrcTextWidth() - this.width;
-            if (this.f6785aq < 0) {
+            if (this.stateValue21 < 0) {
                 if (mo3640a2 <= 0) {
-                    this.f6751R.left -= mo3640a2;
-                } else if (!this.f6757Z) {
-                    int i3 = this.f6746M - this.f6769aa;
+                    this.rect3.left -= mo3640a2;
+                } else if (!this.isEnabled8) {
+                    int i3 = this.stateValue13 - this.stateValue17;
                     if (i3 > 0) {
                         if (i3 <= mo3640a2) {
                             mo3640a2 = i3;
                         }
-                        this.f6751R.left -= mo3640a2;
+                        this.rect3.left -= mo3640a2;
                     }
-                } else if (this.lrcLineIndex > this.f6743J) {
-                    this.f6751R.left -= mo3640a2;
+                } else if (this.lrcLineIndex > this.stateValue10) {
+                    this.rect3.left -= mo3640a2;
                 }
             }
             drawMtvLine(canvas, z2, mo3629a2.getCurrentLrcText(), false, z3);
-            this.f6777ai = this.f6743J;
+            this.stateValue19 = this.stateValue10;
         }
-        this.f6778aj = this.f6757Z;
+        this.isEnabled9 = this.isEnabled8;
     }
 
     /* renamed from: a */
@@ -1587,52 +1587,52 @@ public class LyricView extends View implements OnMeasureTextListener {
         Canvas canvas3;
         Canvas canvas4;
         Canvas canvas5 = null;
-        if (z2 && (this.f6776ah != this.lrcLineIndex || (this.f6757Z && !this.f6778aj))) {
+        if (z2 && (this.stateValue18 != this.lrcLineIndex || (this.isEnabled8 && !this.isEnabled9))) {
             imageRecycle(true);
             int mo3467a = measureLrcTextWidth(str) + 12;
             try {
-                this.f6772ad = Bitmap.createBitmap(mo3467a, this.f6739F, Bitmap.Config.ARGB_8888);
-                canvas3 = new Canvas(this.f6772ad);
+                this.bitmap2 = Bitmap.createBitmap(mo3467a, this.stateValue7, Bitmap.Config.ARGB_8888);
+                canvas3 = new Canvas(this.bitmap2);
             } catch (Throwable th) {
-                this.f6772ad = null;
+                this.bitmap2 = null;
                 canvas3 = null;
             }
             try {
-                this.f6773ae = Bitmap.createBitmap(mo3467a, this.f6739F, Bitmap.Config.ARGB_8888);
-                canvas4 = new Canvas(this.f6773ae);
+                this.bitmap3 = Bitmap.createBitmap(mo3467a, this.stateValue7, Bitmap.Config.ARGB_8888);
+                canvas4 = new Canvas(this.bitmap3);
             } catch (Throwable th2) {
-                this.f6773ae = null;
+                this.bitmap3 = null;
                 canvas4 = null;
             }
             canvas = canvas4;
             canvas5 = canvas3;
-        } else if (z2 || (this.f6777ai == this.f6743J && (this.f6757Z || !this.f6778aj))) {
+        } else if (z2 || (this.stateValue19 == this.stateValue10 && (this.isEnabled8 || !this.isEnabled9))) {
             canvas = null;
         } else {
             imageRecycle(false);
             int mo3467a2 = measureLrcTextWidth(str) + 12;
             try {
-                this.f6774af = Bitmap.createBitmap(mo3467a2, this.f6739F, Bitmap.Config.ARGB_8888);
-                canvas2 = new Canvas(this.f6774af);
+                this.bitmap4 = Bitmap.createBitmap(mo3467a2, this.stateValue7, Bitmap.Config.ARGB_8888);
+                canvas2 = new Canvas(this.bitmap4);
             } catch (Throwable th3) {
-                this.f6774af = null;
+                this.bitmap4 = null;
                 canvas2 = null;
             }
             try {
-                this.f6775ag = Bitmap.createBitmap(mo3467a2, this.f6739F, Bitmap.Config.ARGB_8888);
-                canvas = new Canvas(this.f6775ag);
+                this.bitmap5 = Bitmap.createBitmap(mo3467a2, this.stateValue7, Bitmap.Config.ARGB_8888);
+                canvas = new Canvas(this.bitmap5);
                 canvas5 = canvas2;
             } catch (Throwable th4) {
-                this.f6775ag = null;
+                this.bitmap5 = null;
                 canvas = null;
                 canvas5 = canvas2;
             }
         }
         if (canvas5 != null) {
-            drawKaraokeText(canvas5, str, z, 6, this.f6739F, false, z2);
+            drawKaraokeText(canvas5, str, z, 6, this.stateValue7, false, z2);
         }
         if (canvas != null) {
-            drawKaraokeText(canvas, str, z, 6, this.f6739F, true, z2);
+            drawKaraokeText(canvas, str, z, 6, this.stateValue7, true, z2);
         }
     }
 
@@ -1640,7 +1640,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     private void drawKaraokeText(Canvas canvas, String text, boolean playing, int x, int i2, boolean selected, boolean z3) {
         LinearGradient linearGradient;
         TextPaint textPaint = playing ? this.highlightTextPaint : this.normalTextPaint;
-        int y = i2 - (playing ? this.f6741H : this.f6740G);
+        int y = i2 - (playing ? this.stateValue9 : this.stateValue8);
         if (this.mtvStroke) {
             textPaint.setColor(selected ? this.colorStrokeSelected : this.colorStrokeNormal);
             drawTextWithStroke(text, x, y, canvas, textPaint);
@@ -1648,7 +1648,7 @@ public class LyricView extends View implements OnMeasureTextListener {
         textPaint.setColor(selected ? this.colorHighlight : this.textColor);
         if (this.mtvGradient) {
             if (this.formattedLyric != null || this.gradientUGuest == null) {
-                linearGradient = selected ? z3 ? this.f6787as : this.gradientUHost : z3 ? this.f6786ar : this.f6788at;
+                linearGradient = selected ? z3 ? this.linearGradient2 : this.gradientUHost : z3 ? this.linearGradient : this.linearGradient3;
             } else {
                 linearGradient = this.gradientUGuest;
             }
@@ -1674,7 +1674,7 @@ public class LyricView extends View implements OnMeasureTextListener {
     private void drawMtvLine(Canvas canvas, boolean z, String str, boolean z2, boolean z3) {
         String str2;
         boolean z4;
-        int i = z2 ? this.f6784ap : this.f6785aq;
+        int i = z2 ? this.stateValue20 : this.stateValue21;
         if (i >= 0) {
             z4 = false;
             str2 = this.countDownTexts[i];
@@ -1688,19 +1688,19 @@ public class LyricView extends View implements OnMeasureTextListener {
         if (this.mtvStroke) {
             renderMtvLineCache(z4, str, z2);
             if (i >= 0) {
-                canvas.translate(0.0f, this.f6751R.top);
-                drawKaraokeText(canvas, str2, false, this.f6751R.left, this.f6739F, false, z2);
-                canvas.translate(0.0f, -this.f6751R.top);
+                canvas.translate(0.0f, this.rect3.top);
+                drawKaraokeText(canvas, str2, false, this.rect3.left, this.stateValue7, false, z2);
+                canvas.translate(0.0f, -this.rect3.top);
             } else {
-                drawBitmapSafe(canvas, z2 ? this.f6772ad : this.f6774af, this.f6751R.left - 6, this.f6751R.top, (Paint) null);
+                drawBitmapSafe(canvas, z2 ? this.bitmap2 : this.bitmap4, this.rect3.left - 6, this.rect3.top, (Paint) null);
             }
         } else {
             if (z3) {
                 canvas.save();
-                canvas.clipRect(this.f6751R.left + this.f6746M, this.f6751R.top, this.f6751R.right + 6, this.f6751R.bottom);
+                canvas.clipRect(this.rect3.left + this.stateValue13, this.rect3.top, this.rect3.right + 6, this.rect3.bottom);
             }
             if (!z4 || z3) {
-                drawKaraokeText(canvas, str2, z4, this.f6751R.left, this.f6751R.bottom, false, z2);
+                drawKaraokeText(canvas, str2, z4, this.rect3.left, this.rect3.bottom, false, z2);
             }
             if (z3) {
                 canvas.restore();
@@ -1709,12 +1709,12 @@ public class LyricView extends View implements OnMeasureTextListener {
         if (z4) {
             if (z3) {
                 canvas.save();
-                canvas.clipRect(this.f6751R.left - 6, this.f6751R.top, this.f6751R.left + this.f6746M, this.f6751R.bottom);
+                canvas.clipRect(this.rect3.left - 6, this.rect3.top, this.rect3.left + this.stateValue13, this.rect3.bottom);
             }
             if (this.mtvStroke) {
-                drawBitmapSafe(canvas, z2 ? this.f6773ae : this.f6775ag, this.f6751R.left - 6, this.f6751R.top, (Paint) null);
+                drawBitmapSafe(canvas, z2 ? this.bitmap3 : this.bitmap5, this.rect3.left - 6, this.rect3.top, (Paint) null);
             } else {
-                drawKaraokeText(canvas, str, true, this.f6751R.left, this.f6751R.bottom, true, z2);
+                drawKaraokeText(canvas, str, true, this.rect3.left, this.rect3.bottom, true, z2);
             }
             if (z3) {
                 canvas.restore();
@@ -1747,7 +1747,7 @@ public class LyricView extends View implements OnMeasureTextListener {
             i = this.defaultColorHighlight;
         }
         this.colorHighlight = i;
-        this.f6746M = 0;
+        this.stateValue13 = 0;
         formatLyricAsync(true);
     }
 
@@ -1825,20 +1825,20 @@ public class LyricView extends View implements OnMeasureTextListener {
                     if (this.formattedLyric == null && isReadyToDrawLyric() && this.touchListener != null) {
                         int distanceX = x - this.upX;
                         int distanceY = y - this.upY;
-                        if (this.f6751R.contains(x, y) && (distanceX * distanceX) + (distanceY * distanceY) < this.f6818y) {
-                            this.touchListener.mo3409a(this.state);
+                        if (this.rect3.contains(x, y) && (distanceX * distanceX) + (distanceY * distanceY) < this.stateValue22) {
+                            this.touchListener.updateContent23(this.state);
                             z = true;
                             break;
                         }
                     }
-                    if (this.f6792ax) {
+                    if (this.isPlaying) {
                         finishSeekDrag(y);
                         z = true;
                         break;
                     }
                     break;
                 case 2:
-                    if (this.f6792ax) {
+                    if (this.isPlaying) {
                         try {
                             handleTouchUp(y);
                         } catch (NullPointerException e) {
@@ -1858,7 +1858,7 @@ public class LyricView extends View implements OnMeasureTextListener {
                     }
                     break;
                 case 3:
-                    if (this.f6792ax) {
+                    if (this.isPlaying) {
                     }
                     break;
             }
@@ -1882,10 +1882,10 @@ public class LyricView extends View implements OnMeasureTextListener {
         int i2;
         int i3 = 1;
         if (this.formattedLyric != null) {
-            this.f6792ax = true;
+            this.isPlaying = true;
             this.upY = upY;
             this.currentLrcIndex = this.formattedLyric.getCurrentIndex();
-            this.f6760aB = this.f6747N;
+            this.stateValue15 = this.stateValue14;
             if (!this.slowScroll) {
                 int i4 = (int) this.playingTime;
                 if (this.currentLrcIndex >= 0) {
@@ -1901,7 +1901,7 @@ public class LyricView extends View implements OnMeasureTextListener {
                         i2 = i4;
                     }
                 }
-                this.f6760aB = this.f6735B - ((i2 * this.f6739F) / i3);
+                this.stateValue15 = this.stateValue3 - ((i2 * this.stateValue7) / i3);
             }
         }
     }
@@ -1912,28 +1912,28 @@ public class LyricView extends View implements OnMeasureTextListener {
         int mo3636f;
         long mo3637e;
         if (this.formattedLyric == null) {
-            this.f6792ax = false;
+            this.isPlaying = false;
             return;
         }
         int i3 = i - this.upY;
-        int i4 = this.f6735B - i3;
+        int i4 = this.stateValue3 - i3;
         int i5 = this.currentLrcIndex;
-        int i6 = this.f6760aB;
-        int i7 = this.f6739F + i6;
-        int i8 = i3 / this.f6739F;
+        int i6 = this.stateValue15;
+        int i7 = this.stateValue7 + i6;
+        int i8 = i3 / this.stateValue7;
         int i9 = i5 - i8;
-        int i10 = i6 - (this.f6739F * i8);
-        int i11 = this.f6739F + i10;
+        int i10 = i6 - (this.stateValue7 * i8);
+        int i11 = this.stateValue7 + i10;
         if (i3 > 0) {
             if (i4 < i10) {
                 i2 = i9 - 1;
-                i10 -= this.f6739F;
+                i10 -= this.stateValue7;
             }
             i2 = i9;
         } else {
             if (i4 >= i11) {
                 int i12 = i9 + 1;
-                int i13 = this.f6739F + i11;
+                int i13 = this.stateValue7 + i11;
                 i2 = i12;
                 i10 = i11;
             }
@@ -1956,7 +1956,7 @@ public class LyricView extends View implements OnMeasureTextListener {
                 mo3636f = mo3629a.getDuration();
                 mo3637e = mo3629a.getNextTime();
             }
-            this.playingTime = mo3637e + ((mo3636f * i14) / this.f6739F);
+            this.playingTime = mo3637e + ((mo3636f * i14) / this.stateValue7);
             if (this.playingTime < 10) {
                 this.playingTime = 10L;
             } else if (this.playingTime > this.lyric.getLrcLastTime()) {
@@ -1978,10 +1978,10 @@ public class LyricView extends View implements OnMeasureTextListener {
 
     /* renamed from: f */
     private void finishSeekDrag(int i) {
-        this.f6792ax = false;
+        this.isPlaying = false;
         invalidate();
         if (this.touchListener != null) {
-            this.touchListener.mo3408a(this.playingTime);
+            this.touchListener.updateContent22(this.playingTime);
         }
     }
 
@@ -1994,24 +1994,24 @@ public class LyricView extends View implements OnMeasureTextListener {
     private class FormatLyricTask extends AsyncTask<Void, Void, FormattedLyric> {
 
         /* renamed from: b */
-        private Lyric f6824b;
+        private Lyric lyric3;
 
         /* renamed from: c */
-        private int f6825c;
+        private int stateValue23;
 
         public FormatLyricTask(Lyric lyric, int i) {
-            this.f6824b = lyric;
-            this.f6825c = i;
+            this.lyric3 = lyric;
+            this.stateValue23 = i;
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.os.AsyncTask
         /* renamed from: a */
         public FormattedLyric doInBackground(Void... voidArr) {
-            if (this.f6824b == null) {
+            if (this.lyric3 == null) {
                 return null;
             }
-            return this.f6824b.getFormatterLyric(LyricView.this.lyricDisplayEnum == LyricDisplayEnum.MTV ? 2 : 1
+            return this.lyric3.getFormatterLyric(LyricView.this.lyricDisplayEnum == LyricDisplayEnum.MTV ? 2 : 1
                     , LyricView.this.width, LyricView.this);
         }
 
@@ -2024,15 +2024,15 @@ public class LyricView extends View implements OnMeasureTextListener {
         @Override // android.os.AsyncTask
         /* renamed from: a */
         public void onPostExecute(FormattedLyric formattedLyric) {
-            if (LyricView.this.f6762aE == this.f6825c) {
+            if (LyricView.this.stateValue16 == this.stateValue23) {
                 if (formattedLyric == null || formattedLyric.getLrcLineSize() <= 0) {
                     LyricView.this.handler.sendMessageDelayed(LyricView.this.handler.obtainMessage(3, 7, 0), 0L);
                     return;
                 }
                 LyricView.this.formattedLyric = formattedLyric;
                 LyricView.this.formatLyricAsync(true);
-                LyricView.this.f6776ah = -1;
-                LyricView.this.f6777ai = -1;
+                LyricView.this.stateValue18 = -1;
+                LyricView.this.stateValue19 = -1;
             }
         }
     }

@@ -32,7 +32,7 @@ public class WebActivity extends SlidingClosableActivity {
             if (StringUtils.isEmpty(string)) {
                 string = "";
             }
-            actionBarController.m7193a((CharSequence) string);
+            actionBarController.updateContent20((CharSequence) string);
             if (!bundle2.getBoolean(WebFragment.EXTRA_ENABLE_SLIDING_CLOSABLE, true)) {
                 setSlidingCloseMode(0);
             }

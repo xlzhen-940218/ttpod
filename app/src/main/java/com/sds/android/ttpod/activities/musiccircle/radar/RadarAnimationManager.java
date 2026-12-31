@@ -39,106 +39,106 @@ import java.util.Random;
 public class RadarAnimationManager implements View.OnClickListener {
 
     /* renamed from: C */
-    private InterfaceC0838a f2872C;
+    private ActionCallback3 actionCallback3;
 
     /* renamed from: D */
-    private WrapUserPostListFragment.InterfaceC1704a f2873D;
+    private WrapUserPostListFragment.ActionCallback43 actionCallback43;
 
     /* renamed from: a */
-    private Activity f2874a;
+    private Activity activity;
 
     /* renamed from: b */
-    private View f2875b;
+    private View view;
 
     /* renamed from: e */
-    private FrameLayout f2878e;
+    private FrameLayout layoutRadar;
 
     /* renamed from: f */
-    private ImageView f2879f;
+    private ImageView radarLineView;
 
     /* renamed from: g */
-    private RadarAnimation f2880g;
+    private RadarAnimation radarAnimation;
 
     /* renamed from: h */
-    private Button f2881h;
+    private Button rescan;
 
     /* renamed from: o */
-    private int f2888o;
+    private int stateValue;
 
     /* renamed from: v */
-    private List<AlikeTTPodUser> f2895v;
+    private List<AlikeTTPodUser> alikeTTPodUserList;
 
     /* renamed from: w */
-    private List<DrawView> f2896w;
+    private List<DrawView> drawViewList;
 
     /* renamed from: x */
-    private TextSwitcher f2897x;
+    private TextSwitcher info;
 
     /* renamed from: z */
-    private String[] f2899z;
+    private String[] stringArray;
 
     /* renamed from: c */
-    private int f2876c = 0;
+    private int stateValue2 = 0;
 
     /* renamed from: d */
-    private EnumC0840c f2877d = EnumC0840c.NONE;
+    private ResultStatus resultStatus = ResultStatus.NONE;
 
     /* renamed from: i */
-    private ImageView[] f2882i = new ImageView[4];
+    private ImageView[] imageViewArray = new ImageView[4];
 
     /* renamed from: j */
-    private RelativeLayout[] f2883j = new RelativeLayout[4];
+    private RelativeLayout[] relativeLayoutArray = new RelativeLayout[4];
 
     /* renamed from: k */
-    private Point[] f2884k = new Point[4];
+    private Point[] pointArray = new Point[4];
 
     /* renamed from: l */
-    private double[] f2885l = new double[4];
+    private double[] doubleArray = new double[4];
 
     /* renamed from: m */
-    private boolean[] f2886m = new boolean[4];
+    private boolean[] booleanArray = new boolean[4];
 
     /* renamed from: n */
-    private Map<Object, Object> f2887n = new HashMap();
+    private Map<Object, Object> objectMap = new HashMap();
 
     /* renamed from: p */
-    private int f2889p = 4;
+    private int stateValue3 = 4;
 
     /* renamed from: q */
-    private int f2890q = 0;
+    private int stateValue4 = 0;
 
     /* renamed from: r */
-    private List<Number> f2891r = new ArrayList();
+    private List<Number> numberList = new ArrayList();
 
     /* renamed from: s */
-    private List<Number> f2892s = new ArrayList();
+    private List<Number> numberList2 = new ArrayList();
 
     /* renamed from: t */
-    private int f2893t = 0;
+    private int stateValue5 = 0;
 
     /* renamed from: u */
-    private int f2894u = 0;
+    private int stateValue6 = 0;
 
     /* renamed from: y */
-    private int f2898y = 0;
+    private int stateValue7 = 0;
 
     /* renamed from: A */
-    private int f2870A = 0;
+    private int stateValue8 = 0;
 
     /* renamed from: B */
-    private int f2871B = 0;
+    private int stateValue9 = 0;
 
     /* compiled from: RadarAnimationManager.java */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.radar.c$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC0838a {
+    public interface ActionCallback3 {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: RadarAnimationManager.java */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.radar.c$c */
     /* loaded from: classes.dex */
-    public enum EnumC0840c {
+    public enum ResultStatus {
         ERROR,
         NONE,
         HAS_RESULT,
@@ -146,38 +146,38 @@ public class RadarAnimationManager implements View.OnClickListener {
     }
 
     /* renamed from: a */
-    public void m7886a(WrapUserPostListFragment.InterfaceC1704a interfaceC1704a) {
-        this.f2873D = interfaceC1704a;
+    public void setActionCallback43(WrapUserPostListFragment.ActionCallback43 interfaceC1704a) {
+        this.actionCallback43 = interfaceC1704a;
     }
 
     /* renamed from: a */
-    public void m7902a() {
-        this.f2879f.clearAnimation();
-        this.f2887n.clear();
-        this.f2891r.clear();
-        this.f2892s.clear();
-        this.f2895v.clear();
-        m7858t();
+    public void performAction19() {
+        this.radarLineView.clearAnimation();
+        this.objectMap.clear();
+        this.numberList.clear();
+        this.numberList2.clear();
+        this.alikeTTPodUserList.clear();
+        performAction6();
     }
 
     /* renamed from: b */
-    public void m7884b() {
-        this.f2880g = new RadarAnimation();
-        this.f2880g.setRepeatMode(1);
-        this.f2880g.setRepeatCount(-1);
-        this.f2880g.setInterpolator(new LinearInterpolator());
-        this.f2880g.m7903a(new RadarAnimation.InterfaceC0831a() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.1
+    public void performAction18() {
+        this.radarAnimation = new RadarAnimation();
+        this.radarAnimation.setRepeatMode(1);
+        this.radarAnimation.setRepeatCount(-1);
+        this.radarAnimation.setInterpolator(new LinearInterpolator());
+        this.radarAnimation.setActionCallback2(new RadarAnimation.ActionCallback2() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.1
             @Override // com.sds.android.ttpod.activities.musiccircle.radar.RadarAnimation.InterfaceC0831a
             /* renamed from: a */
-            public void mo7851a(float f) {
-                RadarAnimationManager.this.m7901a(f);
+            public void handleRatio2(float f) {
+                RadarAnimationManager.this.handleRatio(f);
             }
         });
-        this.f2880g.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.2
+        this.radarAnimation.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.2
             @Override // android.view.animation.Animation.AnimationListener
             public void onAnimationStart(Animation animation) {
-                if (RadarAnimationManager.this.f2877d != EnumC0840c.HAS_RESULT) {
-                    RadarAnimationManager.this.m7855w();
+                if (RadarAnimationManager.this.resultStatus != ResultStatus.HAS_RESULT) {
+                    RadarAnimationManager.this.performAction3();
                 }
             }
 
@@ -187,222 +187,222 @@ public class RadarAnimationManager implements View.OnClickListener {
 
             @Override // android.view.animation.Animation.AnimationListener
             public void onAnimationRepeat(Animation animation) {
-                RadarAnimationManager.this.m7871g();
+                RadarAnimationManager.this.performAction14();
             }
         });
-        this.f2879f.startAnimation(this.f2880g);
-        m7867k();
+        this.radarLineView.startAnimation(this.radarAnimation);
+        executeRequestAlikeUsers();
     }
 
     /* renamed from: f */
-    private void m7873f() {
-        Collections.shuffle(this.f2891r);
+    private void performAction15() {
+        Collections.shuffle(this.numberList);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7901a(float f) {
-        if (this.f2890q >= this.f2889p && this.f2889p != 0) {
-            this.f2877d = EnumC0840c.FINISH;
+    public void handleRatio(float f) {
+        if (this.stateValue4 >= this.stateValue3 && this.stateValue3 != 0) {
+            this.resultStatus = ResultStatus.FINISH;
         }
-        ImageView m7883b = m7883b(f);
-        if (m7883b != null) {
-            TextView textView = (TextView) this.f2883j[this.f2898y].findViewById(R.id.info1);
-            LogUtils.debug("TEST", "get point view to display.... : " + m7883b + " status: " + this.f2877d);
-            m7883b.setVisibility(View.VISIBLE);
-            if (this.f2877d == EnumC0840c.HAS_RESULT && m7900a(this.f2898y)) {
+        ImageView getImageView2 = getImageView2(f);
+        if (getImageView2 != null) {
+            TextView textView = (TextView) this.relativeLayoutArray[this.stateValue7].findViewById(R.id.info1);
+            LogUtils.debug("TEST", "get point view to display.... : " + getImageView2 + " status: " + this.resultStatus);
+            getImageView2.setVisibility(View.VISIBLE);
+            if (this.resultStatus == ResultStatus.HAS_RESULT && checkCondition2(this.stateValue7)) {
                 if (!StringUtils.isEmpty(textView.getText().toString())) {
-                    LogUtils.debug("TEST", "is allow to display... : " + this.f2898y);
-                    Animation m7864n = m7864n();
-                    m7883b.startAnimation(m7864n);
-                    this.f2887n.put(m7864n, new C0839b(m7883b, this.f2898y));
-                    this.f2890q++;
-                    this.f2886m[this.f2898y] = true;
-                } else if (this.f2898y < this.f2895v.size()) {
-                    LogUtils.error("TEST", "error in radar animation, wrong result:" + this.f2898y + " name: " + this.f2895v.get(this.f2898y).getNickName() + " fans: " + this.f2895v.get(this.f2898y).getFollowersCount() + " same song: " + this.f2895v.get(this.f2898y).getSameSongCount());
+                    LogUtils.debug("TEST", "is allow to display... : " + this.stateValue7);
+                    Animation getAnimationValue2 = getAnimationValue2();
+                    getImageView2.startAnimation(getAnimationValue2);
+                    this.objectMap.put(getAnimationValue2, new ItemViewHolder(getImageView2, this.stateValue7));
+                    this.stateValue4++;
+                    this.booleanArray[this.stateValue7] = true;
+                } else if (this.stateValue7 < this.alikeTTPodUserList.size()) {
+                    LogUtils.error("TEST", "error in radar animation, wrong result:" + this.stateValue7 + " name: " + this.alikeTTPodUserList.get(this.stateValue7).getNickName() + " fans: " + this.alikeTTPodUserList.get(this.stateValue7).getFollowersCount() + " same song: " + this.alikeTTPodUserList.get(this.stateValue7).getSameSongCount());
                 } else {
-                    LogUtils.error("TEST", "error in radar animation, wrong scope: " + this.f2898y + " data size: " + this.f2895v.size());
+                    LogUtils.error("TEST", "error in radar animation, wrong scope: " + this.stateValue7 + " data size: " + this.alikeTTPodUserList.size());
                 }
             } else {
                 LogUtils.debug("TEST", "hideFlashAnimation start...");
-                m7883b.startAnimation(m7863o());
-                this.f2886m[this.f2898y] = true;
+                getImageView2.startAnimation(getAnimationValue());
+                this.booleanArray[this.stateValue7] = true;
             }
-            m7870h();
+            performAction13();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: g */
-    public void m7871g() {
-        LogUtils.debug("TEST", "onAnimationRepeat, count: " + this.f2876c + " status: " + this.f2877d + " display count: " + this.f2890q);
-        this.f2876c++;
-        if (this.f2876c >= 4) {
-            if (this.f2890q > 0) {
-                this.f2877d = EnumC0840c.FINISH;
-                LogUtils.debug("TEST", "set Status to FINISH, repeat count: " + this.f2876c + " display count: " + this.f2890q);
+    public void performAction14() {
+        LogUtils.debug("TEST", "onAnimationRepeat, count: " + this.stateValue2 + " status: " + this.resultStatus + " display count: " + this.stateValue4);
+        this.stateValue2++;
+        if (this.stateValue2 >= 4) {
+            if (this.stateValue4 > 0) {
+                this.resultStatus = ResultStatus.FINISH;
+                LogUtils.debug("TEST", "set Status to FINISH, repeat count: " + this.stateValue2 + " display count: " + this.stateValue4);
             } else {
-                this.f2877d = EnumC0840c.ERROR;
+                this.resultStatus = ResultStatus.ERROR;
             }
         }
-        if (this.f2877d == EnumC0840c.FINISH) {
-            if (this.f2889p == 0) {
-                LogUtils.debug("TEST", "handleErrorStatus: " + this.f2877d + " resultCount: " + this.f2889p);
-                m7868j();
+        if (this.resultStatus == ResultStatus.FINISH) {
+            if (this.stateValue3 == 0) {
+                LogUtils.debug("TEST", "handleErrorStatus: " + this.resultStatus + " resultCount: " + this.stateValue3);
+                showActionPopup();
                 return;
             }
-            m7869i();
-        } else if (this.f2877d == EnumC0840c.ERROR) {
-            LogUtils.debug("TEST", "handleErrorStatus: " + this.f2877d);
-            m7868j();
-        } else if (this.f2890q == 0) {
-            m7854x();
-            if (this.f2877d != EnumC0840c.HAS_RESULT) {
-                m7855w();
+            performAction12();
+        } else if (this.resultStatus == ResultStatus.ERROR) {
+            LogUtils.debug("TEST", "handleErrorStatus: " + this.resultStatus);
+            showActionPopup();
+        } else if (this.stateValue4 == 0) {
+            performAction2();
+            if (this.resultStatus != ResultStatus.HAS_RESULT) {
+                performAction3();
             }
         }
     }
 
     /* renamed from: h */
-    private void m7870h() {
-        int i = this.f2871B;
-        this.f2871B = i + 1;
+    private void performAction13() {
+        int i = this.stateValue9;
+        this.stateValue9 = i + 1;
         if (i % 2 == 0) {
-            this.f2870A %= this.f2899z.length;
-            TextSwitcher textSwitcher = this.f2897x;
-            String[] strArr = this.f2899z;
-            int i2 = this.f2870A;
-            this.f2870A = i2 + 1;
+            this.stateValue8 %= this.stringArray.length;
+            TextSwitcher textSwitcher = this.info;
+            String[] strArr = this.stringArray;
+            int i2 = this.stateValue8;
+            this.stateValue8 = i2 + 1;
             textSwitcher.setText(strArr[i2]);
         }
     }
 
     /* renamed from: i */
-    private void m7869i() {
-        this.f2879f.clearAnimation();
-        this.f2897x.setVisibility(View.GONE);
-        this.f2881h.setVisibility(View.VISIBLE);
+    private void performAction12() {
+        this.radarLineView.clearAnimation();
+        this.info.setVisibility(View.GONE);
+        this.rescan.setVisibility(View.VISIBLE);
     }
 
     /* renamed from: j */
-    private void m7868j() {
-        this.f2879f.clearAnimation();
-        this.f2879f.setVisibility(View.INVISIBLE);
-        PopupsUtils.m6721a("知音少，弦断有谁听？");
-        this.f2878e.setBackgroundResource(R.drawable.img_musiccircle_radar_error);
-        this.f2897x.setVisibility(View.GONE);
-        this.f2881h.setVisibility(View.VISIBLE);
+    private void showActionPopup() {
+        this.radarLineView.clearAnimation();
+        this.radarLineView.setVisibility(View.INVISIBLE);
+        PopupsUtils.showPopup2("知音少，弦断有谁听？");
+        this.layoutRadar.setBackgroundResource(R.drawable.img_musiccircle_radar_error);
+        this.info.setVisibility(View.GONE);
+        this.rescan.setVisibility(View.VISIBLE);
     }
 
     /* renamed from: c */
-    public void m7880c() {
-        m7860r();
-        this.f2879f.setVisibility(View.VISIBLE);
-        this.f2881h.setVisibility(View.GONE);
-        this.f2897x.setText("");
-        this.f2897x.setVisibility(View.VISIBLE);
-        this.f2878e.setBackgroundResource(R.drawable.img_musiccircle_radar);
-        m7859s();
-        m7858t();
-        m7884b();
-        MusicCircleStatistic.m7965j();
+    public void performAction17() {
+        performAction8();
+        this.radarLineView.setVisibility(View.VISIBLE);
+        this.rescan.setVisibility(View.GONE);
+        this.info.setText("");
+        this.info.setVisibility(View.VISIBLE);
+        this.layoutRadar.setBackgroundResource(R.drawable.img_musiccircle_radar);
+        performAction7();
+        performAction6();
+        performAction18();
+        MusicCircleStatistic.performAction12();
     }
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        if (this.f2881h == view) {
-            m7880c();
+        if (this.rescan == view) {
+            performAction17();
         }
     }
 
     /* renamed from: k */
-    private void m7867k() {
+    private void executeRequestAlikeUsers() {
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_ALIKE_USERS, "alike"));
     }
 
     /* renamed from: a */
-    public void m7892a(AlikeUserListResult alikeUserListResult) {
-        if (m7882b(alikeUserListResult)) {
-            m7885a(alikeUserListResult.getDataList());
+    public void handleAlikeUserListResult(AlikeUserListResult alikeUserListResult) {
+        if (checkCondition(alikeUserListResult)) {
+            handleAlikeTTPodUserList(alikeUserListResult.getDataList());
         }
     }
 
     /* renamed from: b */
-    private boolean m7882b(AlikeUserListResult alikeUserListResult) {
+    private boolean checkCondition(AlikeUserListResult alikeUserListResult) {
         return alikeUserListResult.getCode() == 1 && alikeUserListResult.getDataList() != null && alikeUserListResult.getDataList().size() >= 1 && alikeUserListResult.getDataList().size() <= 4;
     }
 
     public RadarAnimationManager(Activity activity, View view) {
-        this.f2874a = activity;
-        this.f2875b = view;
+        this.activity = activity;
+        this.view = view;
     }
 
     /* renamed from: d */
-    public void m7877d() {
-        this.f2881h = (Button) this.f2875b.findViewById(R.id.rescan);
-        this.f2899z = this.f2874a.getResources().getStringArray(R.array.poetry);
-        this.f2881h.setOnClickListener(this);
-        this.f2881h.setVisibility(View.GONE);
-        this.f2878e = (FrameLayout) this.f2875b.findViewById(R.id.layout_radar);
-        this.f2879f = (ImageView) this.f2875b.findViewById(R.id.radar_line_view);
-        this.f2882i[0] = (ImageView) this.f2875b.findViewById(R.id.point1);
-        this.f2882i[1] = (ImageView) this.f2875b.findViewById(R.id.point2);
-        this.f2882i[2] = (ImageView) this.f2875b.findViewById(R.id.point3);
-        this.f2882i[3] = (ImageView) this.f2875b.findViewById(R.id.point4);
-        this.f2883j[0] = (RelativeLayout) this.f2875b.findViewById(R.id.layout_user_info1);
-        this.f2883j[1] = (RelativeLayout) this.f2875b.findViewById(R.id.layout_user_info2);
-        this.f2883j[2] = (RelativeLayout) this.f2875b.findViewById(R.id.layout_user_info3);
-        this.f2883j[3] = (RelativeLayout) this.f2875b.findViewById(R.id.layout_user_info4);
-        this.f2897x = (TextSwitcher) this.f2875b.findViewById(R.id.info);
-        this.f2897x.setFactory(new ViewSwitcher.ViewFactory() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.3
+    public void bindViews2() {
+        this.rescan = (Button) this.view.findViewById(R.id.rescan);
+        this.stringArray = this.activity.getResources().getStringArray(R.array.poetry);
+        this.rescan.setOnClickListener(this);
+        this.rescan.setVisibility(View.GONE);
+        this.layoutRadar = (FrameLayout) this.view.findViewById(R.id.layout_radar);
+        this.radarLineView = (ImageView) this.view.findViewById(R.id.radar_line_view);
+        this.imageViewArray[0] = (ImageView) this.view.findViewById(R.id.point1);
+        this.imageViewArray[1] = (ImageView) this.view.findViewById(R.id.point2);
+        this.imageViewArray[2] = (ImageView) this.view.findViewById(R.id.point3);
+        this.imageViewArray[3] = (ImageView) this.view.findViewById(R.id.point4);
+        this.relativeLayoutArray[0] = (RelativeLayout) this.view.findViewById(R.id.layout_user_info1);
+        this.relativeLayoutArray[1] = (RelativeLayout) this.view.findViewById(R.id.layout_user_info2);
+        this.relativeLayoutArray[2] = (RelativeLayout) this.view.findViewById(R.id.layout_user_info3);
+        this.relativeLayoutArray[3] = (RelativeLayout) this.view.findViewById(R.id.layout_user_info4);
+        this.info = (TextSwitcher) this.view.findViewById(R.id.info);
+        this.info.setFactory(new ViewSwitcher.ViewFactory() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.3
             @Override // android.widget.ViewSwitcher.ViewFactory
             public View makeView() {
-                TextView textView = new TextView(RadarAnimationManager.this.f2874a);
+                TextView textView = new TextView(RadarAnimationManager.this.activity);
                 textView.setGravity(49);
                 textView.setTextSize(20.0f);
                 return textView;
             }
         });
-        Animation loadAnimation = AnimationUtils.loadAnimation(this.f2874a, android.R.anim.fade_in);
-        Animation loadAnimation2 = AnimationUtils.loadAnimation(this.f2874a, android.R.anim.fade_out);
-        this.f2897x.setInAnimation(loadAnimation);
-        this.f2897x.setOutAnimation(loadAnimation2);
-        m7866l();
-        this.f2895v = new ArrayList();
-        this.f2896w = new ArrayList();
-        m7859s();
-        m7858t();
-        m7854x();
-        m7855w();
-        m7865m();
+        Animation loadAnimation = AnimationUtils.loadAnimation(this.activity, android.R.anim.fade_in);
+        Animation loadAnimation2 = AnimationUtils.loadAnimation(this.activity, android.R.anim.fade_out);
+        this.info.setInAnimation(loadAnimation);
+        this.info.setOutAnimation(loadAnimation2);
+        performAction11();
+        this.alikeTTPodUserList = new ArrayList();
+        this.drawViewList = new ArrayList();
+        performAction7();
+        performAction6();
+        performAction2();
+        performAction3();
+        performAction10();
     }
 
     /* renamed from: l */
-    private void m7866l() {
-        this.f2891r.add(0);
-        this.f2891r.add(1);
-        this.f2891r.add(2);
-        this.f2891r.add(3);
+    private void performAction11() {
+        this.numberList.add(0);
+        this.numberList.add(1);
+        this.numberList.add(2);
+        this.numberList.add(3);
     }
 
     /* renamed from: m */
-    private void m7865m() {
-        this.f2870A = m7898a(this.f2899z.length - 1, 0);
-        if (this.f2870A % 2 == 1) {
-            this.f2870A++;
+    private void performAction10() {
+        this.stateValue8 = computeValue4(this.stringArray.length - 1, 0);
+        if (this.stateValue8 % 2 == 1) {
+            this.stateValue8++;
         }
     }
 
     /* renamed from: n */
-    private Animation m7864n() {
-        Animation loadAnimation = AnimationUtils.loadAnimation(this.f2874a, R.anim.flash_show_animation);
+    private Animation getAnimationValue2() {
+        Animation loadAnimation = AnimationUtils.loadAnimation(this.activity, R.anim.flash_show_animation);
         loadAnimation.setAnimationListener(new Animation.AnimationListener() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.4
             @Override // android.view.animation.Animation.AnimationListener
             public void onAnimationStart(Animation animation) {
                 LogUtils.debug("TEST", " showFlashAnimation start...");
-                C0839b c0839b = (C0839b) RadarAnimationManager.this.f2887n.get(animation);
+                ItemViewHolder c0839b = (ItemViewHolder) RadarAnimationManager.this.objectMap.get(animation);
                 if (c0839b != null) {
-                    RadarAnimationManager.this.m7894a((View) c0839b.m7849a(), c0839b.m7847b());
+                    RadarAnimationManager.this.handleView((View) c0839b.getImageView(), c0839b.getStateValue10());
                 }
             }
 
@@ -418,59 +418,59 @@ public class RadarAnimationManager implements View.OnClickListener {
     }
 
     /* renamed from: o */
-    private Animation m7863o() {
-        Animation loadAnimation = AnimationUtils.loadAnimation(this.f2874a, R.anim.flash_hide_animation);
+    private Animation getAnimationValue() {
+        Animation loadAnimation = AnimationUtils.loadAnimation(this.activity, R.anim.flash_hide_animation);
         loadAnimation.setFillAfter(true);
         return loadAnimation;
     }
 
     /* renamed from: a */
-    public void m7885a(List<AlikeTTPodUser> list) {
-        if (!this.f2891r.isEmpty()) {
-            this.f2895v.addAll(list);
-            this.f2889p = this.f2895v.size();
-            this.f2890q = 0;
-            if (this.f2889p > 4) {
-                this.f2889p = 4;
+    public void handleAlikeTTPodUserList(List<AlikeTTPodUser> list) {
+        if (!this.numberList.isEmpty()) {
+            this.alikeTTPodUserList.addAll(list);
+            this.stateValue3 = this.alikeTTPodUserList.size();
+            this.stateValue4 = 0;
+            if (this.stateValue3 > 4) {
+                this.stateValue3 = 4;
             }
-            this.f2892s.clear();
-            for (int i = 0; i < this.f2889p; i++) {
-                this.f2892s.add(this.f2891r.get(i));
+            this.numberList2.clear();
+            for (int i = 0; i < this.stateValue3; i++) {
+                this.numberList2.add(this.numberList.get(i));
             }
-            LogUtils.debug("TEST", "return " + this.f2889p + " result!list size:" + list.size() + " index: " + this.f2892s.toString());
-            this.f2877d = EnumC0840c.HAS_RESULT;
-            m7854x();
-            m7862p();
-            MusicCircleStatistic.m7986a(this.f2889p);
+            LogUtils.debug("TEST", "return " + this.stateValue3 + " result!list size:" + list.size() + " index: " + this.numberList2.toString());
+            this.resultStatus = ResultStatus.HAS_RESULT;
+            performAction2();
+            bindViews();
+            MusicCircleStatistic.updateContent13(this.stateValue3);
         }
     }
 
     /* renamed from: e */
-    public void m7875e() {
-        this.f2877d = EnumC0840c.ERROR;
+    public void performAction16() {
+        this.resultStatus = ResultStatus.ERROR;
     }
 
     /* renamed from: a */
-    public void m7891a(InterfaceC0838a interfaceC0838a) {
-        this.f2872C = interfaceC0838a;
+    public void setActionCallback3(ActionCallback3 interfaceC0838a) {
+        this.actionCallback3 = interfaceC0838a;
     }
 
     /* renamed from: p */
-    private void m7862p() {
+    private void bindViews() {
         int i = 0;
         int i2 = 0;
-        while (i < this.f2889p) {
-            Number number = this.f2891r.get(i);
+        while (i < this.stateValue3) {
+            Number number = this.numberList.get(i);
             LogUtils.debug("TEST", "show number: " + number.intValue());
-            RelativeLayout relativeLayout = this.f2883j[number.intValue()];
+            RelativeLayout relativeLayout = this.relativeLayoutArray[number.intValue()];
             relativeLayout.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.5
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    RadarAnimationManager.this.f2873D.mo5428a((AlikeTTPodUser) view.getTag());
+                    RadarAnimationManager.this.actionCallback43.openTargetFragment2((AlikeTTPodUser) view.getTag());
                 }
             });
             int i3 = i2 + 1;
-            AlikeTTPodUser alikeTTPodUser = this.f2895v.get(i2);
+            AlikeTTPodUser alikeTTPodUser = this.alikeTTPodUserList.get(i2);
             relativeLayout.setTag(alikeTTPodUser);
             ((TextView) relativeLayout.findViewById(R.id.user_name)).setText(alikeTTPodUser.getNickName());
             ((TextView) relativeLayout.findViewById(R.id.info1)).setText("粉丝：" + alikeTTPodUser.getFollowersCount());
@@ -485,21 +485,21 @@ public class RadarAnimationManager implements View.OnClickListener {
     }
 
     /* renamed from: b */
-    private ImageView m7883b(float f) {
+    private ImageView getImageView2(float f) {
         for (int i = 0; i < 4; i++) {
-            double d = this.f2885l[i];
-            if (f >= d && !this.f2886m[i]) {
-                int m7879c = m7879c((float) d);
-                this.f2898y = m7879c;
-                return this.f2882i[m7879c];
+            double d = this.doubleArray[i];
+            if (f >= d && !this.booleanArray[i]) {
+                int computeValue2 = computeValue2((float) d);
+                this.stateValue7 = computeValue2;
+                return this.imageViewArray[computeValue2];
             }
         }
         return null;
     }
 
     /* renamed from: a */
-    private boolean m7900a(int i) {
-        for (Number number : this.f2892s) {
+    private boolean checkCondition2(int i) {
+        for (Number number : this.numberList2) {
             if (i == number.intValue()) {
                 return true;
             }
@@ -508,154 +508,154 @@ public class RadarAnimationManager implements View.OnClickListener {
     }
 
     /* renamed from: c */
-    private int m7879c(float f) {
+    private int computeValue2(float f) {
         return (int) (f / 90.0f);
     }
 
     /* renamed from: q */
-    private void m7861q() {
+    private void performAction9() {
         for (int i = 0; i < 4; i++) {
-            m7893a(this.f2882i[i], i);
+            handleImageView(this.imageViewArray[i], i);
         }
     }
 
     /* renamed from: r */
-    private void m7860r() {
-        this.f2877d = EnumC0840c.NONE;
-        this.f2889p = 0;
-        this.f2890q = 0;
-        this.f2876c = 0;
-        this.f2871B = 0;
-        this.f2887n.clear();
-        this.f2895v.clear();
-        m7854x();
-        m7865m();
+    private void performAction8() {
+        this.resultStatus = ResultStatus.NONE;
+        this.stateValue3 = 0;
+        this.stateValue4 = 0;
+        this.stateValue2 = 0;
+        this.stateValue9 = 0;
+        this.objectMap.clear();
+        this.alikeTTPodUserList.clear();
+        performAction2();
+        performAction10();
     }
 
     /* renamed from: s */
-    private void m7859s() {
-        for (RelativeLayout relativeLayout : this.f2883j) {
+    private void performAction7() {
+        for (RelativeLayout relativeLayout : this.relativeLayoutArray) {
             relativeLayout.setVisibility(View.INVISIBLE);
         }
-        for (ImageView imageView : this.f2882i) {
+        for (ImageView imageView : this.imageViewArray) {
             imageView.setVisibility(View.INVISIBLE);
         }
     }
 
     /* renamed from: t */
-    private void m7858t() {
-        RelativeLayout relativeLayout = (RelativeLayout) this.f2875b.findViewById(R.id.root);
-        for (DrawView drawView : this.f2896w) {
+    private void performAction6() {
+        RelativeLayout relativeLayout = (RelativeLayout) this.view.findViewById(R.id.root);
+        for (DrawView drawView : this.drawViewList) {
             drawView.setVisibility(View.GONE);
-            drawView.m7916a();
+            drawView.performAction();
             relativeLayout.removeView(drawView);
         }
-        this.f2896w.clear();
+        this.drawViewList.clear();
     }
 
     /* renamed from: u */
-    private void m7857u() {
-        if (this.f2893t == 0 || this.f2893t == 128) {
+    private void performAction5() {
+        if (this.stateValue5 == 0 || this.stateValue5 == 128) {
             Rect rect = new Rect();
-            this.f2879f.getGlobalVisibleRect(rect);
-            this.f2893t = (rect.width() / 2) - 10;
+            this.radarLineView.getGlobalVisibleRect(rect);
+            this.stateValue5 = (rect.width() / 2) - 10;
         }
-        if (this.f2893t <= 0) {
-            this.f2893t = 128;
+        if (this.stateValue5 <= 0) {
+            this.stateValue5 = 128;
         }
-        LogUtils.debug("TEST", "radar radius: " + this.f2893t);
+        LogUtils.debug("TEST", "radar radius: " + this.stateValue5);
     }
 
     /* renamed from: v */
-    private void m7856v() {
-        if (this.f2894u == 0) {
+    private void performAction4() {
+        if (this.stateValue6 == 0) {
             Rect rect = new Rect();
-            this.f2882i[0].getGlobalVisibleRect(rect);
-            this.f2894u = rect.width() / 2;
+            this.imageViewArray[0].getGlobalVisibleRect(rect);
+            this.stateValue6 = rect.width() / 2;
         }
-        if (this.f2894u < 0) {
-            this.f2894u = 10;
+        if (this.stateValue6 < 0) {
+            this.stateValue6 = 10;
         }
-        LogUtils.debug("TEST", "point radius: " + this.f2894u);
+        LogUtils.debug("TEST", "point radius: " + this.stateValue6);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: w */
-    public void m7855w() {
-        m7873f();
-        m7857u();
-        m7856v();
-        m7853y();
-        m7861q();
+    public void performAction3() {
+        performAction15();
+        performAction5();
+        performAction4();
+        performAction();
+        performAction9();
     }
 
     /* renamed from: x */
-    private void m7854x() {
+    private void performAction2() {
         LogUtils.debug("TEST", "resetPointAngleFlag...");
         for (int i = 0; i < 4; i++) {
-            this.f2886m[i] = false;
+            this.booleanArray[i] = false;
         }
     }
 
     /* renamed from: y */
-    private void m7853y() {
-        int i = this.f2893t - (this.f2894u * 2);
-        int i2 = (this.f2893t / 3) + 1;
-        m7854x();
+    private void performAction() {
+        int i = this.stateValue5 - (this.stateValue6 * 2);
+        int i2 = (this.stateValue5 / 3) + 1;
+        performAction2();
         for (int i3 = 0; i3 < 4; i3++) {
-            int m7898a = m7898a(i, i2);
-            double m7898a2 = m7898a(70, 20);
-            int sin = (int) (m7898a * Math.sin(Math.toRadians(m7898a2)));
-            int cos = (int) (m7898a * Math.cos(Math.toRadians(m7898a2)));
-            this.f2884k[i3] = new Point(sin, cos);
-            this.f2885l[i3] = m7896a(this.f2884k[i3]) + (i3 * 90);
-            LogUtils.debug("TEST", "r: " + m7898a + " x: " + sin + " y:" + cos + " a: " + m7898a2 + " an: " + this.f2885l[i3]);
+            int computeValue4 = computeValue4(i, i2);
+            double m7898a2 = computeValue4(70, 20);
+            int sin = (int) (computeValue4 * Math.sin(Math.toRadians(m7898a2)));
+            int cos = (int) (computeValue4 * Math.cos(Math.toRadians(m7898a2)));
+            this.pointArray[i3] = new Point(sin, cos);
+            this.doubleArray[i3] = computeValue3(this.pointArray[i3]) + (i3 * 90);
+            LogUtils.debug("TEST", "r: " + computeValue4 + " x: " + sin + " y:" + cos + " a: " + m7898a2 + " an: " + this.doubleArray[i3]);
         }
     }
 
     /* renamed from: a */
-    private double m7896a(Point point) {
+    private double computeValue3(Point point) {
         return Math.atan2(point.x, point.y) * 57.29577951308232d;
     }
 
     /* renamed from: a */
-    private void m7893a(ImageView imageView, int i) {
+    private void handleImageView(ImageView imageView, int i) {
         imageView.setVisibility(View.INVISIBLE);
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
         switch (i) {
             case 0:
-                layoutParams.setMargins(this.f2884k[0].x, 0, 0, this.f2884k[0].y);
+                layoutParams.setMargins(this.pointArray[0].x, 0, 0, this.pointArray[0].y);
                 break;
             case 1:
-                layoutParams.setMargins(this.f2884k[1].x, this.f2884k[1].y, 0, 0);
+                layoutParams.setMargins(this.pointArray[1].x, this.pointArray[1].y, 0, 0);
                 break;
             case 2:
-                layoutParams.setMargins(0, this.f2884k[2].y, this.f2884k[2].x, 0);
+                layoutParams.setMargins(0, this.pointArray[2].y, this.pointArray[2].x, 0);
                 break;
             default:
-                layoutParams.setMargins(0, 0, this.f2884k[3].x, this.f2884k[3].y);
+                layoutParams.setMargins(0, 0, this.pointArray[3].x, this.pointArray[3].y);
                 break;
         }
         imageView.setLayoutParams(layoutParams);
     }
 
     /* renamed from: a */
-    private int m7898a(int i, int i2) {
+    private int computeValue4(int i, int i2) {
         return new Random().nextInt(i - i2) + i2;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7894a(View view, int i) {
+    public void handleView(View view, int i) {
         float width;
         float f;
-        int dimension = ((int) this.f2874a.getResources().getDimension(R.dimen.dialog_header_height)) + m7852z();
-        int[] m7895a = m7895a(view);
-        ImageView imageView = (ImageView) this.f2883j[i].findViewById(R.id.avatar);
-        int[] m7895a2 = m7895a(imageView);
+        int dimension = ((int) this.activity.getResources().getDimension(R.dimen.dialog_header_height)) + computeValue();
+        int[] getIntArray = getIntArray(view);
+        ImageView imageView = (ImageView) this.relativeLayoutArray[i].findViewById(R.id.avatar);
+        int[] m7895a2 = getIntArray(imageView);
         m7895a2[1] = m7895a2[1] - dimension;
-        float width2 = m7895a[0] + (view.getWidth() / 2);
-        float height = (m7895a[1] + (view.getHeight() / 2)) - dimension;
+        float width2 = getIntArray[0] + (view.getWidth() / 2);
+        float height = (getIntArray[1] + (view.getHeight() / 2)) - dimension;
         switch (i) {
             case 0:
                 width = m7895a2[0] + imageView.getWidth();
@@ -671,73 +671,73 @@ public class RadarAnimationManager implements View.OnClickListener {
                 f = imageView.getHeight() + m7895a2[1];
                 break;
         }
-        m7899a(i, width2, height, width, f);
+        updateContent2(i, width2, height, width, f);
     }
 
     /* renamed from: a */
-    private int[] m7895a(View view) {
+    private int[] getIntArray(View view) {
         int[] iArr = new int[2];
         view.getLocationInWindow(iArr);
         return iArr;
     }
 
     /* renamed from: z */
-    private int m7852z() {
-        if (this.f2888o == 0) {
+    private int computeValue() {
+        if (this.stateValue == 0) {
             Rect rect = new Rect();
-            this.f2874a.getWindow().getDecorView().getWindowVisibleDisplayFrame(rect);
-            this.f2888o = rect.top;
+            this.activity.getWindow().getDecorView().getWindowVisibleDisplayFrame(rect);
+            this.stateValue = rect.top;
         }
-        return this.f2888o;
+        return this.stateValue;
     }
 
     /* renamed from: a */
-    private void m7899a(int i, float f, float f2, float f3, float f4) {
-        DrawView drawView = new DrawView(this.f2874a, i, new DrawView.InterfaceC0830a() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.6
+    private void updateContent2(int i, float f, float f2, float f3, float f4) {
+        DrawView drawView = new DrawView(this.activity, i, new DrawView.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.radar.c.6
             @Override // com.sds.android.ttpod.activities.musiccircle.radar.DrawView.InterfaceC0830a
             /* renamed from: a */
-            public void mo7850a(int i2, int i3, int i4) {
-                RadarAnimationManager.this.m7897a(i2, i3, i4);
+            public void updateContent3(int i2, int i3, int i4) {
+                RadarAnimationManager.this.updateContent(i2, i3, i4);
             }
         });
-        ((RelativeLayout) this.f2875b.findViewById(R.id.root)).addView(drawView);
-        this.f2896w.add(drawView);
-        drawView.m7915a(f, f3, f2, f4);
+        ((RelativeLayout) this.view.findViewById(R.id.root)).addView(drawView);
+        this.drawViewList.add(drawView);
+        drawView.handleRatio(f, f3, f2, f4);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7897a(int i, int i2, int i3) {
-        this.f2883j[i].setVisibility(View.VISIBLE);
+    public void updateContent(int i, int i2, int i3) {
+        this.relativeLayoutArray[i].setVisibility(View.VISIBLE);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: RadarAnimationManager.java */
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.radar.c$b */
     /* loaded from: classes.dex */
-    public class C0839b {
+    public class ItemViewHolder {
 
         /* renamed from: b */
-        private ImageView f2907b;
+        private ImageView imageView;
 
         /* renamed from: c */
-        private int f2908c;
+        private int stateValue10;
 
-        public C0839b(ImageView imageView, int i) {
-            this.f2907b = imageView;
-            this.f2908c = i;
+        public ItemViewHolder(ImageView imageView, int i) {
+            this.imageView = imageView;
+            this.stateValue10 = i;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public ImageView m7849a() {
-            return this.f2907b;
+        public ImageView getImageView() {
+            return this.imageView;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: b */
-        public int m7847b() {
-            return this.f2908c;
+        public int getStateValue10() {
+            return this.stateValue10;
         }
     }
 }

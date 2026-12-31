@@ -8,72 +8,72 @@ import java.util.Iterator;
 public final class ShowFrame {
 
     /* renamed from: d */
-    private static ShowFrame f4617d;
+    private static ShowFrame showFrame;
 
     /* renamed from: a */
-    private long f4618a;
+    private long timeMs;
 
     /* renamed from: b */
-    private int f4619b = 0;
+    private int stateValue = 0;
 
     /* renamed from: c */
-    private ArrayList<InterfaceC1279a> f4620c = new ArrayList<>();
+    private ArrayList<ActionCallback> interfaceC1279aList = new ArrayList<>();
 
     /* compiled from: ShowFrame.java */
     /* renamed from: com.sds.android.ttpod.component.landscape.temporary.a$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1279a {
+    public interface ActionCallback {
         /* renamed from: a */
-        void m6089a(float f);
+        void handleRatio(float f);
     }
 
     /* renamed from: a */
-    public static ShowFrame m6094a() {
-        if (f4617d == null) {
-            f4617d = new ShowFrame();
+    public static ShowFrame getShowFrame() {
+        if (showFrame == null) {
+            showFrame = new ShowFrame();
         }
-        return f4617d;
+        return showFrame;
     }
 
     private ShowFrame() {
     }
 
     /* renamed from: b */
-    public void m6093b() {
-        this.f4620c.clear();
+    public void performAction4() {
+        this.interfaceC1279aList.clear();
     }
 
     /* renamed from: c */
-    public void m6092c() {
-        m6093b();
-        f4617d = null;
+    public void performAction3() {
+        performAction4();
+        showFrame = null;
     }
 
     /* renamed from: d */
-    public void m6091d() {
-        this.f4619b = 0;
+    public void performAction2() {
+        this.stateValue = 0;
     }
 
     /* renamed from: e */
-    public void m6090e() {
-        if (this.f4620c.size() > 0) {
-            if (this.f4619b == 0) {
-                this.f4618a = System.currentTimeMillis();
-                this.f4619b = 1;
-            } else if (this.f4619b == 50) {
+    public void performAction() {
+        if (this.interfaceC1279aList.size() > 0) {
+            if (this.stateValue == 0) {
+                this.timeMs = System.currentTimeMillis();
+                this.stateValue = 1;
+            } else if (this.stateValue == 50) {
                 long currentTimeMillis = System.currentTimeMillis();
-                int i = 50000 / ((int) (currentTimeMillis - this.f4618a));
-                Iterator<InterfaceC1279a> it = this.f4620c.iterator();
+                int i = 50000 / ((int) (currentTimeMillis - this.timeMs));
+                Iterator<ActionCallback> it = this.interfaceC1279aList.iterator();
                 while (it.hasNext()) {
-                    InterfaceC1279a next = it.next();
+                    ActionCallback next = it.next();
                     if (next != null) {
-                        next.m6089a(i);
+                        next.handleRatio(i);
                     }
                 }
-                this.f4618a = currentTimeMillis;
-                this.f4619b = 1;
+                this.timeMs = currentTimeMillis;
+                this.stateValue = 1;
             } else {
-                this.f4619b++;
+                this.stateValue++;
             }
         }
     }

@@ -5,69 +5,69 @@ package com.sds.android.ttpod.cmmusic.p078b;
 public class SondContentInfo {
 
     /* renamed from: a */
-    private String f3478a;
+    private String text;
 
     /* renamed from: b */
-    private String f3479b;
+    private String text2;
 
     /* renamed from: c */
-    private String f3480c;
+    private String text3;
 
     /* renamed from: d */
-    private String f3481d;
+    private String text4;
 
     /* renamed from: e */
-    private String f3482e;
+    private String text5;
 
     /* renamed from: f */
-    private String f3483f;
+    private String text6;
 
     public SondContentInfo() {
     }
 
     public SondContentInfo(String str, String str2, String str3, String str4) {
-        this.f3478a = str;
-        this.f3479b = str2;
-        this.f3480c = str3;
-        this.f3483f = str4;
+        this.text = str;
+        this.text2 = str2;
+        this.text3 = str3;
+        this.text6 = str4;
     }
 
     public SondContentInfo(String str, String str2, String str3, String str4, String str5, String str6) {
-        this.f3478a = str;
-        this.f3479b = str2;
-        this.f3480c = str3;
-        this.f3481d = str4;
-        this.f3482e = str5;
-        this.f3483f = str6;
+        this.text = str;
+        this.text2 = str2;
+        this.text3 = str3;
+        this.text4 = str4;
+        this.text5 = str5;
+        this.text6 = str6;
     }
 
     /* renamed from: a */
-    public String m7342a() {
-        return this.f3478a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public String m7341b() {
-        return this.f3479b;
+    public String getText2() {
+        return this.text2;
     }
 
     /* renamed from: c */
-    public String m7340c() {
-        return this.f3480c;
+    public String getText3() {
+        return this.text3;
     }
 
     /* renamed from: d */
-    public String m7339d() {
-        return this.f3481d;
+    public String getText4() {
+        return this.text4;
     }
 
     /* renamed from: e */
-    public String m7338e() {
-        return this.f3482e;
+    public String getText5() {
+        return this.text5;
     }
 
     /* renamed from: f */
-    public String m7337f() {
-        return this.f3483f;
+    public String getText6() {
+        return this.text6;
     }
 }

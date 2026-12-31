@@ -11,10 +11,10 @@ import java.lang.reflect.Array;
 public class EqualizerAnimationWaveView extends EqualizerIndicatorWaveView {
 
     /* renamed from: c */
-    private float[][] f8108c;
+    private float[][] floatArray;
 
     /* renamed from: d */
-    private Handler f8109d;
+    private Handler handler;
 
     public EqualizerAnimationWaveView(Context context) {
         this(context, null);
@@ -28,30 +28,30 @@ public class EqualizerAnimationWaveView extends EqualizerIndicatorWaveView {
 
     public EqualizerAnimationWaveView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8109d = new Handler(Looper.getMainLooper()) { // from class: com.sds.android.ttpod.widget.audioeffect.EqualizerAnimationWaveView.1
+        this.handler = new Handler(Looper.getMainLooper()) { // from class: com.sds.android.ttpod.widget.audioeffect.EqualizerAnimationWaveView.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
-                EqualizerAnimationWaveView.this.setWaveValue(EqualizerAnimationWaveView.this.f8108c[message.arg1]);
+                EqualizerAnimationWaveView.this.setWaveValue(EqualizerAnimationWaveView.this.floatArray[message.arg1]);
                 if (message.arg1 + 1 < 6) {
-                    EqualizerAnimationWaveView.this.f8109d.sendMessageDelayed(EqualizerAnimationWaveView.this.f8109d.obtainMessage(100, message.arg1 + 1, 0), 100L);
+                    EqualizerAnimationWaveView.this.handler.sendMessageDelayed(EqualizerAnimationWaveView.this.handler.obtainMessage(100, message.arg1 + 1, 0), 100L);
                 }
             }
         };
-        this.f8108c = (float[][]) Array.newInstance(Float.TYPE, 6, 10);
+        this.floatArray = (float[][]) Array.newInstance(Float.TYPE, 6, 10);
         setWillNotDraw(false);
     }
 
     public void setAnimationWaveValue(short[] sArr) {
-        this.f8109d.removeMessages(100);
+        this.handler.removeMessages(100);
         for (int i = 0; i < 10; i++) {
-            m1417a(this.f8111a[i], sArr[i], this.f8108c, i);
+            handleRatio(this.floatArray2[i], sArr[i], this.floatArray, i);
         }
-        setWaveValue(this.f8108c[0]);
-        this.f8109d.sendMessageDelayed(this.f8109d.obtainMessage(100, 1, 0), 100L);
+        setWaveValue(this.floatArray[0]);
+        this.handler.sendMessageDelayed(this.handler.obtainMessage(100, 1, 0), 100L);
     }
 
     /* renamed from: a */
-    private void m1417a(float f, float f2, float[][] fArr, int i) {
+    private void handleRatio(float f, float f2, float[][] fArr, int i) {
         float f3 = (f2 - f) / 6.0f;
         for (int i2 = 0; i2 < 6; i2++) {
             fArr[i2][i] = ((i2 + 1) * f3) + f;
@@ -60,8 +60,8 @@ public class EqualizerAnimationWaveView extends EqualizerIndicatorWaveView {
 
     @Override // com.sds.android.ttpod.widget.audioeffect.EqualizerIndicatorWaveView, com.sds.android.ttpod.widget.audioeffect.EqualizerBaseWaveView
     /* renamed from: a */
-    public void mo1411a(int i, float f) {
-        this.f8109d.removeMessages(100);
-        super.mo1411a(i, f);
+    public void updateContent(int i, float f) {
+        this.handler.removeMessages(100);
+        super.updateContent(i, f);
     }
 }

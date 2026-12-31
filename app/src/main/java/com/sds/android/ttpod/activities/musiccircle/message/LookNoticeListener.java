@@ -7,5 +7,5 @@ import com.sds.android.cloudapi.ttpod.data.Post;
 /* loaded from: classes.dex */
 public interface LookNoticeListener {
     /* renamed from: a */
-    void mo7541a(Notice notice, Post post);
+    void handleNotice(Notice notice, Post post);
 }

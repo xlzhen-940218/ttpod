@@ -7,7 +7,7 @@ public interface IThemeEditable {
     /* compiled from: IThemeEditable.java */
     /* renamed from: com.sds.android.ttpod.component.soundsearch.b$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1333a {
+    public interface ActionCallback2 {
         void onRemoveRequested();
 
         void onSelectedCountChanged();

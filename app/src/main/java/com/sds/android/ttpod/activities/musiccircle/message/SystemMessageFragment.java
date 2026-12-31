@@ -36,7 +36,7 @@ public class SystemMessageFragment extends SlidingClosableFragment {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        getActionBarController().m7189b(R.string.musiccircle_system_notice);
+        getActionBarController().updateContent18(R.string.musiccircle_system_notice);
         View inflate = layoutInflater.inflate(R.layout.musiccircle_message_layout, viewGroup, false);
         this.mStateView = (StateView) inflate.findViewById(R.id.musiccircle_message_loading_view);
         this.mListView = (DragUpdateListView) this.mStateView.findViewById(R.id.dragupdate_listview);
@@ -49,14 +49,14 @@ public class SystemMessageFragment extends SlidingClosableFragment {
     private void loadErrorView() {
         View inflate = View.inflate(getActivity(), R.layout.loadingview_failed, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         inflate.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.activities.musiccircle.message.SystemMessageFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (EnvironmentUtils.DeviceConfig.isConnected()) {
                     SystemMessageFragment.this.requestSystemMessage();
                 } else {
-                    PopupsUtils.m6760a((int) R.string.network_error);
+                    PopupsUtils.updateContent((int) R.string.network_error);
                 }
             }
         });
@@ -65,7 +65,7 @@ public class SystemMessageFragment extends SlidingClosableFragment {
     private void loadNoDataView() {
         View inflate = View.inflate(getActivity(), R.layout.musiccircle_message_empty, null);
         this.mStateView.setFailedView(inflate);
-        this.mStateView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateView.setState(StateView.ResultStatus.FAILED);
         ((TextView) inflate.findViewById(R.id.note2)).setVisibility(View.VISIBLE);
     }
 
@@ -84,7 +84,7 @@ public class SystemMessageFragment extends SlidingClosableFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void requestSystemMessage() {
-        this.mStateView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateView.setState(StateView.ResultStatus.LOADING);
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_SYSTEM_NOTICES, 0L, 20, "system_message"));
     }
 
@@ -102,7 +102,7 @@ public class SystemMessageFragment extends SlidingClosableFragment {
                 toggleFailedView();
                 return;
             }
-            this.mStateView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateView.setState(StateView.ResultStatus.SUCCESS);
             this.mSystemNotices.clear();
             this.mSystemNotices = dataList;
             this.mAdapter.setDataList((List) this.mSystemNotices);

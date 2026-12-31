@@ -24,7 +24,7 @@ public class SystemMessageAdapter extends BaseListAdapter<SystemNotice> {
     /* renamed from: a */
     protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
         View inflate = layoutInflater.inflate(R.layout.musiccircle_system_message_item, (ViewGroup) null, false);
-        inflate.setTag(new C0985a(inflate));
+        inflate.setTag(new ViewHolder4(inflate));
         return inflate;
     }
 
@@ -32,36 +32,36 @@ public class SystemMessageAdapter extends BaseListAdapter<SystemNotice> {
     @Override // com.sds.android.ttpod.adapter.BaseListAdapter
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public void buildDataUI(View view, SystemNotice systemNotice, int i) {
-        C0985a c0985a = (C0985a) view.getTag();
-        c0985a.f3311b.setText(TimeUtils.formatDateWithWeekday(systemNotice.getTimeStamp()));
-        c0985a.f3312c.setText(systemNotice.getTitle());
-        c0985a.f3313d.setText(systemNotice.getMessage());
-        ImageCacheUtils.displayImage(c0985a.f3314e, systemNotice.getPicture(), c0985a.f3314e.getWidth(), c0985a.f3314e.getHeight(), (int) R.drawable.img_avatar_default);
+        ViewHolder4 c0985a = (ViewHolder4) view.getTag();
+        c0985a.messageTime.setText(TimeUtils.formatDateWithWeekday(systemNotice.getTimeStamp()));
+        c0985a.messageTitle.setText(systemNotice.getTitle());
+        c0985a.messageContent.setText(systemNotice.getMessage());
+        ImageCacheUtils.displayImage(c0985a.messagePic, systemNotice.getPicture(), c0985a.messagePic.getWidth(), c0985a.messagePic.getHeight(), (int) R.drawable.img_avatar_default);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: SystemMessageAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.e.a.f$a */
     /* loaded from: classes.dex */
-    public class C0985a {
+    public class ViewHolder4 {
 
         /* renamed from: b */
-        private TextView f3311b;
+        private TextView messageTime;
 
         /* renamed from: c */
-        private TextView f3312c;
+        private TextView messageTitle;
 
         /* renamed from: d */
-        private TextView f3313d;
+        private TextView messageContent;
 
         /* renamed from: e */
-        private ImageView f3314e;
+        private ImageView messagePic;
 
-        public C0985a(View view) {
-            this.f3311b = (TextView) view.findViewById(R.id.message_time);
-            this.f3312c = (TextView) view.findViewById(R.id.message_title);
-            this.f3313d = (TextView) view.findViewById(R.id.message_content);
-            this.f3314e = (ImageView) view.findViewById(R.id.message_pic);
+        public ViewHolder4(View view) {
+            this.messageTime = (TextView) view.findViewById(R.id.message_time);
+            this.messageTitle = (TextView) view.findViewById(R.id.message_title);
+            this.messageContent = (TextView) view.findViewById(R.id.message_content);
+            this.messagePic = (ImageView) view.findViewById(R.id.message_pic);
         }
     }
 }

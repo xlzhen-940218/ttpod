@@ -112,7 +112,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
         public void onDateSet(DatePicker datePicker, int i, int i2, int i3) {
             BirthdayDate birthdayDate = new BirthdayDate(i, i2, i3);
             if (!new BirthdayDate(UserInfoActivity.this.mUser.getBirthdayInSecond()).equals(birthdayDate)) {
-                UserInfoActivity.this.mUser.setBirthday(birthdayDate.m7724d());
+                UserInfoActivity.this.mUser.setBirthday(birthdayDate.computeValue4());
                 UserInfoActivity.this.setBirthdayAndConstellation(birthdayDate);
             }
         }
@@ -230,15 +230,15 @@ public class UserInfoActivity extends SlidingClosableActivity {
 
     private void cropPhoto(int i, Intent intent) {
         if (i == 1) {
-            this.mPickImageHelper.m7717a(intent != null ? intent.getData() : null, this.mLocalCoverImagePath);
+            this.mPickImageHelper.handleUri(intent != null ? intent.getData() : null, this.mLocalCoverImagePath);
         } else if (i == 2) {
-            this.mPickImageHelper.m7717a(intent != null ? intent.getData() : null, this.mLocalAvatarImagePath);
+            this.mPickImageHelper.handleUri(intent != null ? intent.getData() : null, this.mLocalAvatarImagePath);
         }
     }
 
     public void modifyNickNameFinished(CommonResult commonResult) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
             this.mUser.setNickName(commonResult.getMessage());
@@ -247,15 +247,15 @@ public class UserInfoActivity extends SlidingClosableActivity {
         }
         BaseResult baseResult = (BaseResult) commonResult.getResultObj();
         if (baseResult.getCode() == 30307) {
-            PopupsUtils.m6721a(getString(R.string.userinfo_nickname_has_been_used, new Object[]{commonResult.getMessage()}));
-        } else if (!ResultUtils.m7706a(this, baseResult)) {
-            PopupsUtils.m6721a(baseResult.getMessage());
+            PopupsUtils.showPopup2(getString(R.string.userinfo_nickname_has_been_used, new Object[]{commonResult.getMessage()}));
+        } else if (!ResultUtils.loadPreferenceValue(this, baseResult)) {
+            PopupsUtils.showPopup2(baseResult.getMessage());
         }
     }
 
     public void modifyUserEmailFinished(CommonResult commonResult) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
             this.mUser.setUserName(commonResult.getMessage());
@@ -266,42 +266,42 @@ public class UserInfoActivity extends SlidingClosableActivity {
         BaseResult baseResult = (BaseResult) commonResult.getResultObj();
         int code = baseResult.getCode();
         if (30307 == code || 30308 == code) {
-            PopupsUtils.m6721a(getString(R.string.userinfo_email_has_been_used, new Object[]{commonResult.getMessage()}));
+            PopupsUtils.showPopup2(getString(R.string.userinfo_email_has_been_used, new Object[]{commonResult.getMessage()}));
         } else if (30302 == code) {
-            PopupsUtils.m6760a((int) R.string.userinfo_password_error);
+            PopupsUtils.updateContent((int) R.string.userinfo_password_error);
         } else if (30310 == code) {
-            PopupsUtils.m6760a((int) R.string.email_format);
+            PopupsUtils.updateContent((int) R.string.email_format);
         } else {
-            PopupsUtils.m6721a(baseResult.getMessage());
+            PopupsUtils.showPopup2(baseResult.getMessage());
         }
     }
 
     public void modifyPasswordFinished(CommonResult commonResult) {
         if (status() == 2) {
-            PopupsUtils.m6761a();
+            PopupsUtils.performAction();
         }
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
-            PopupsUtils.m6721a("修改密码成功");
+            PopupsUtils.showPopup2("修改密码成功");
         } else {
-            PopupsUtils.m6760a((int) R.string.userinfo_password_mismatch);
+            PopupsUtils.updateContent((int) R.string.userinfo_password_mismatch);
         }
     }
 
     public void modifyCoverFinished(CommonResult commonResult) {
         setCover();
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
-            PopupsUtils.m6721a(getString(R.string.userinfo_modify_cover_ok));
+            PopupsUtils.showPopup2(getString(R.string.userinfo_modify_cover_ok));
         } else {
-            PopupsUtils.m6721a(getString(R.string.userinfo_modify_cover_failed) + ((BaseResult) commonResult.getResultObj()).getMessage());
+            PopupsUtils.showPopup2(getString(R.string.userinfo_modify_cover_failed) + ((BaseResult) commonResult.getResultObj()).getMessage());
         }
     }
 
     public void modifyAvatarFinished(CommonResult commonResult) {
         setAvatar();
         if (commonResult.getErrCode() == ErrCode.ErrNone) {
-            PopupsUtils.m6721a(getString(R.string.userinfo_modify_avatar_ok));
+            PopupsUtils.showPopup2(getString(R.string.userinfo_modify_avatar_ok));
         } else {
-            PopupsUtils.m6721a(getString(R.string.userinfo_modify_avatar_failed) + ((BaseResult) commonResult.getResultObj()).getMessage());
+            PopupsUtils.showPopup2(getString(R.string.userinfo_modify_avatar_failed) + ((BaseResult) commonResult.getResultObj()).getMessage());
         }
     }
 
@@ -361,7 +361,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: private */
     public void setBirthdayAndConstellation(BirthdayDate birthdayDate) {
         this.mTextBirthday.setText(birthdayDate.toString());
-        this.mTextConstellation.setText(birthdayDate.m7722f());
+        this.mTextConstellation.setText(birthdayDate.computeValue2());
     }
 
     private void setVip(int i) {
@@ -387,15 +387,15 @@ public class UserInfoActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onClickAvatar() {
-        this.mPickImageHelper.m7719a(2, getString(R.string.userinfo_change_avatar_image), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height));
-        MusicCircleStatistic.m7977c();
+        this.mPickImageHelper.updateContent(2, getString(R.string.userinfo_change_avatar_image), (int) getResources().getDimension(R.dimen.avatar_width), (int) getResources().getDimension(R.dimen.avatar_height));
+        MusicCircleStatistic.performAction19();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onClickProfileCover() {
         int width = getWindow().getDecorView().getWidth();
-        MusicCircleStatistic.m7982b();
-        this.mPickImageHelper.m7719a(1, getString(R.string.userinfo_change_profile_cover_image), width, width);
+        MusicCircleStatistic.performAction20();
+        this.mPickImageHelper.updateContent(1, getString(R.string.userinfo_change_profile_cover_image), width, width);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -406,19 +406,19 @@ public class UserInfoActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onClickEmail() {
-        EditTextDialog editTextDialog = new EditTextDialog(this, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(0, "", this.mUser.getUserName(), getString(R.string.userinfo_input_email)), new EditTextDialog.C1144a(1, "", "", getString(R.string.userinfo_input_current_password))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.user.UserInfoActivity.4
+        EditTextDialog editTextDialog = new EditTextDialog(this, new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(0, "", this.mUser.getUserName(), getString(R.string.userinfo_input_email)), new EditTextDialog.ItemHolder(1, "", "", getString(R.string.userinfo_input_current_password))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.user.UserInfoActivity.4
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(EditTextDialog editTextDialog2) {
-                String obj = editTextDialog2.m6902c(0).m6896d().toString();
-                String obj2 = editTextDialog2.m6902c(1).m6896d().toString();
-                if (!obj.equals(UserInfoActivity.this.mUser.getUserName()) && ValidateUtil.m7704a(obj, R.string.use_name_hint_text, R.string.email_format, null, 0, ValidateUtil.f3111a) && ValidateUtil.m7704a(obj2, R.string.pass_word_hint_text, R.string.password_length, null, 0, ValidateUtil.f3114d)) {
+                String obj = editTextDialog2.getItemHolder2(0).getText2().toString();
+                String obj2 = editTextDialog2.getItemHolder2(1).getText2().toString();
+                if (!obj.equals(UserInfoActivity.this.mUser.getUserName()) && ValidateUtil.checkCondition(obj, R.string.use_name_hint_text, R.string.email_format, null, 0, ValidateUtil.CONST_ACTION_CALLBACK) && ValidateUtil.checkCondition(obj2, R.string.pass_word_hint_text, R.string.password_length, null, 0, ValidateUtil.CONST_ACTION_CALLBACK4)) {
                     if (UserInfoActivity.this.mUser.getIsLocalBind() == null || "0".equals(UserInfoActivity.this.mUser.getIsLocalBind().toString())) {
                         CommandCenter.getInstance().execute(new Command(CommandID.BIND_USER_EMAIL, obj, obj2));
                     } else {
                         CommandCenter.getInstance().execute(new Command(CommandID.MODIFY_USER_EMAIL, obj, obj2));
                     }
-                    PopupsUtils.m6734a((Context) UserInfoActivity.this, UserInfoActivity.this.getString(R.string.loading));
+                    PopupsUtils.showActionPopup6((Context) UserInfoActivity.this, UserInfoActivity.this.getString(R.string.loading));
                 }
             }
         }, null);
@@ -428,15 +428,15 @@ public class UserInfoActivity extends SlidingClosableActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onClickPassword() {
-        EditTextDialog editTextDialog = new EditTextDialog(this, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(0, "", "", getString(R.string.userinfo_input_current_password)), new EditTextDialog.C1144a(1, "", "", getString(R.string.userinfo_input_new_password))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.user.UserInfoActivity.5
+        EditTextDialog editTextDialog = new EditTextDialog(this, new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(0, "", "", getString(R.string.userinfo_input_current_password)), new EditTextDialog.ItemHolder(1, "", "", getString(R.string.userinfo_input_new_password))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.user.UserInfoActivity.5
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(EditTextDialog editTextDialog2) {
-                String obj = editTextDialog2.m6902c(0).m6896d().toString();
-                String obj2 = editTextDialog2.m6902c(1).m6896d().toString();
-                if (ValidateUtil.m7704a(obj, R.string.pass_word_hint_text, R.string.password_length, null, 0, ValidateUtil.f3114d) && ValidateUtil.m7704a(obj2, R.string.pass_word_hint_text, R.string.password_length, null, 0, ValidateUtil.f3114d) && !obj.equals(obj2)) {
+                String obj = editTextDialog2.getItemHolder2(0).getText2().toString();
+                String obj2 = editTextDialog2.getItemHolder2(1).getText2().toString();
+                if (ValidateUtil.checkCondition(obj, R.string.pass_word_hint_text, R.string.password_length, null, 0, ValidateUtil.CONST_ACTION_CALLBACK4) && ValidateUtil.checkCondition(obj2, R.string.pass_word_hint_text, R.string.password_length, null, 0, ValidateUtil.CONST_ACTION_CALLBACK4) && !obj.equals(obj2)) {
                     CommandCenter.getInstance().execute(new Command(CommandID.MODIFY_PASSWORD, obj, obj2));
-                    PopupsUtils.m6734a((Context) UserInfoActivity.this, UserInfoActivity.this.getString(R.string.loading));
+                    PopupsUtils.showActionPopup6((Context) UserInfoActivity.this, UserInfoActivity.this.getString(R.string.loading));
                 }
             }
         }, null);
@@ -456,7 +456,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
             birthdayDate = birthdayDate2;
         } else {
             if (birthdayDate2 != null) {
-                LogUtils.debug(TAG, "data:" + birthdayDate2.m7727a() + "-" + birthdayDate2.m7726b() + "-" + birthdayDate2.m7725c());
+                LogUtils.debug(TAG, "data:" + birthdayDate2.getStateValue() + "-" + birthdayDate2.getStateValue2() + "-" + birthdayDate2.getStateValue3());
             }
             Calendar calendar = Calendar.getInstance();
             int i = calendar.get(2);
@@ -466,12 +466,12 @@ public class UserInfoActivity extends SlidingClosableActivity {
             }
             birthdayDate = new BirthdayDate(i2, i, calendar.get(5));
         }
-        new DatePickerDialog(this, this.mOnDateSetListener, birthdayDate.m7727a(), birthdayDate.m7726b(), birthdayDate.m7725c()).show();
-        MusicCircleStatistic.m7970f();
+        new DatePickerDialog(this, this.mOnDateSetListener, birthdayDate.getStateValue(), birthdayDate.getStateValue2(), birthdayDate.getStateValue3()).show();
+        MusicCircleStatistic.performAction16();
     }
 
     private boolean validBirthdayDate(BirthdayDate birthdayDate) {
-        return birthdayDate != null && birthdayDate.m7727a() > DEFAULT_START_YEAR && birthdayDate.m7727a() < DEFAULT_END_YEAR && birthdayDate.m7726b() >= 0 && birthdayDate.m7726b() < 12 && birthdayDate.m7725c() > 0 && birthdayDate.m7725c() <= 31;
+        return birthdayDate != null && birthdayDate.getStateValue() > DEFAULT_START_YEAR && birthdayDate.getStateValue() < DEFAULT_END_YEAR && birthdayDate.getStateValue2() >= 0 && birthdayDate.getStateValue2() < 12 && birthdayDate.getStateValue3() > 0 && birthdayDate.getStateValue3() <= 31;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -481,29 +481,29 @@ public class UserInfoActivity extends SlidingClosableActivity {
             i = R.id.radiobutton_userinfo_sex_female;
         }
         this.mRadioGroupSex.check(i);
-        MusicCircleStatistic.m7972e();
+        MusicCircleStatistic.performAction17();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onClickNickName() {
-        EditTextDialog editTextDialog = new EditTextDialog(this, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(0, "", this.mUser.getNickName(), getString(R.string.userinfo_input_nickname))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.user.UserInfoActivity.6
+        EditTextDialog editTextDialog = new EditTextDialog(this, new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(0, "", this.mUser.getNickName(), getString(R.string.userinfo_input_nickname))}, R.string.save, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.user.UserInfoActivity.6
             @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
             /* renamed from: a  reason: avoid collision after fix types in other method */
             public void onClick(EditTextDialog editTextDialog2) {
-                String obj = editTextDialog2.m6902c(0).m6896d().toString();
-                if (!obj.equals(UserInfoActivity.this.mUser.getNickName()) && ValidateUtil.m7704a(obj, R.string.nickname_hint_text, R.string.nick_name_restriction, null, 0, ValidateUtil.f3113c)) {
+                String obj = editTextDialog2.getItemHolder2(0).getText2().toString();
+                if (!obj.equals(UserInfoActivity.this.mUser.getNickName()) && ValidateUtil.checkCondition(obj, R.string.nickname_hint_text, R.string.nick_name_restriction, null, 0, ValidateUtil.CONST_ACTION_CALLBACK3)) {
                     if (SensitiveWordUtils.getInstance(UserInfoActivity.this).containsSensitiveWord(obj)) {
-                        PopupsUtils.m6721a("内容含有敏感词，请重新输入");
+                        PopupsUtils.showPopup2("内容含有敏感词，请重新输入");
                         return;
                     }
                     CommandCenter.getInstance().execute(new Command(CommandID.MODIFY_NICKNAME, obj));
-                    PopupsUtils.m6734a((Context) UserInfoActivity.this, UserInfoActivity.this.getString(R.string.loading));
+                    PopupsUtils.showActionPopup6((Context) UserInfoActivity.this, UserInfoActivity.this.getString(R.string.loading));
                 }
             }
         }, null);
         editTextDialog.setTitle(R.string.userinfo_modify_nickname_title);
         editTextDialog.show();
-        MusicCircleStatistic.m7974d();
+        MusicCircleStatistic.performAction18();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -512,7 +512,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
         super.onSaveInstanceState(bundle);
         if (bundle != null) {
             bundle.putInt(KEY_REQUEST_CODE, this.mCachedRequestCode);
-            this.mPickImageHelper.m7715a(bundle);
+            this.mPickImageHelper.handleBundle2(bundle);
         }
     }
 
@@ -522,7 +522,7 @@ public class UserInfoActivity extends SlidingClosableActivity {
         super.onRestoreInstanceState(bundle);
         if (bundle != null) {
             this.mCachedRequestCode = bundle.getInt(KEY_REQUEST_CODE, this.mCachedRequestCode);
-            this.mPickImageHelper.m7709b(bundle);
+            this.mPickImageHelper.handleBundle(bundle);
         }
     }
 }

@@ -22,7 +22,7 @@ public class BlueToothUtils {
             if (isBluetoothSupported(context)) {
                 startBluetoothShare(context, fileArr);
             } else {
-                PopupsUtils.m6760a((int) R.string.bluetooth_unsupport);
+                PopupsUtils.updateContent((int) R.string.bluetooth_unsupport);
             }
         }
     }

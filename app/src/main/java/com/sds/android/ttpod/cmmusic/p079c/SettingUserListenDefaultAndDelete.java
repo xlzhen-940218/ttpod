@@ -9,11 +9,11 @@ import org.json.JSONObject;
 /* loaded from: classes.dex */
 public class SettingUserListenDefaultAndDelete {
     /* renamed from: a */
-    public static String m7317a(String str) {
+    public static String buildText(String str) {
         try {
-            List<NameValuePair> m7335a = BaseNameValue.m7335a();
-            m7335a.add(new BasicNameValuePair("crbtId", str));
-            JSONObject jSONObject = new JSONObject(BaseNameValue.m7333a("http://open.ttpod.com/api/cl/query", m7335a, "/1.0/crbt/box/default"));
+            List<NameValuePair> getNameValuePairList3 = BaseNameValue.getNameValuePairList3();
+            getNameValuePairList3.add(new BasicNameValuePair("crbtId", str));
+            JSONObject jSONObject = new JSONObject(BaseNameValue.buildText("http://open.ttpod.com/api/cl/query", getNameValuePairList3, "/1.0/crbt/box/default"));
             jSONObject.getString("resCode");
             return jSONObject.getString("resMsg");
         } catch (Exception e) {

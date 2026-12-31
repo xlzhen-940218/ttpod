@@ -22,55 +22,55 @@ import java.util.HashMap;
 public abstract class ViewEventController extends ViewController implements EventCallback {
 
     /* renamed from: W */
-    protected PlayStatus f4246W;
+    protected PlayStatus playStatus2;
 
     /* renamed from: X */
-    protected PlayStatus f4247X;
+    protected PlayStatus playStatus3;
 
     /* renamed from: Y */
-    private int f4248Y;
+    private int stateValue;
 
     /* renamed from: a */
-    private final HashMap<String, EventExecutor> f4249a;
+    private final HashMap<String, EventExecutor> eventExecutorMap;
 
     /* renamed from: b */
-    private final Rect f4250b;
+    private final Rect rect2;
 
     /* renamed from: c */
-    private int f4251c;
+    private int stateValue2;
 
     /* renamed from: e */
-    public abstract int mo6467e();
+    public abstract int computeValue3();
 
     /* renamed from: f */
-    public abstract int mo6466f();
+    public abstract int computeValue2();
 
     public ViewEventController(Context context, String str) {
         super(context, str);
-        this.f4249a = new HashMap<>(10);
-        this.f4250b = new Rect();
-        this.f4246W = PlayStatus.STATUS_PAUSED;
+        this.eventExecutorMap = new HashMap<>(10);
+        this.rect2 = new Rect();
+        this.playStatus2 = PlayStatus.STATUS_PAUSED;
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: a */
-    public void mo6518a(String[] strArr, AnimationCommand animationCommand) {
+    public void handleStringArray6(String[] strArr, AnimationCommand animationCommand) {
         for (String str : strArr) {
-            View a = mo6445a(str);
+            View a = getViewValue(str);
             if (a != null) {
                 a.setVisibility(View.VISIBLE);
-                m6521a(a, animationCommand);
+                handleView(a, animationCommand);
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: b */
-    public void mo6514b(String[] strArr, AnimationCommand animationCommand) {
+    public void handleStringArray3(String[] strArr, AnimationCommand animationCommand) {
         for (String str : strArr) {
-            View a = mo6445a(str);
+            View a = getViewValue(str);
             if (a != null && a.getVisibility() == View.VISIBLE) {
-                m6521a(a, animationCommand);
+                handleView(a, animationCommand);
                 a.setVisibility(View.INVISIBLE);
             }
         }
@@ -78,25 +78,25 @@ public abstract class ViewEventController extends ViewController implements Even
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: a */
-    public void mo6516a(String[] strArr, boolean z, AnimationCommand animationCommand) {
+    public void handleStringArray5(String[] strArr, boolean z, AnimationCommand animationCommand) {
         for (String str : strArr) {
-            View a = mo6445a(str);
+            View a = getViewValue(str);
             if (a != null) {
                 a.setEnabled(z);
-                m6521a(a, animationCommand);
+                handleView(a, animationCommand);
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: a */
-    public void mo6520a(String[] strArr, int i, int i2, int i3, AnimationCommand animationCommand) {
+    public void handleStringArray8(String[] strArr, int i, int i2, int i3, AnimationCommand animationCommand) {
         int i4;
         int i5;
-        int i6 = i + this.f4251c;
-        int i7 = i2 + this.f4248Y;
+        int i6 = i + this.stateValue2;
+        int i7 = i2 + this.stateValue;
         for (String str : strArr) {
-            View a = mo6445a(str);
+            View a = getViewValue(str);
             if (a != null) {
                 int[] iArr = (int[]) a.getTag(R.id.tag_layout_offset);
                 if (iArr != null) {
@@ -111,7 +111,7 @@ public abstract class ViewEventController extends ViewController implements Even
                 if (left != 0 || top != 0) {
                     a.offsetLeftAndRight(left);
                     a.offsetTopAndBottom(top);
-                    m6522a(a, -left, 0, -top, 0, i3, animationCommand);
+                    handleView2(a, -left, 0, -top, 0, i3, animationCommand);
                 }
             }
         }
@@ -119,14 +119,14 @@ public abstract class ViewEventController extends ViewController implements Even
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: b */
-    public void mo6515b(String[] strArr, int i, int i2, int i3, AnimationCommand animationCommand) {
-        if (i != 0 || i2 != 0 || animationCommand.m6587b() != 0) {
+    public void handleStringArray4(String[] strArr, int i, int i2, int i3, AnimationCommand animationCommand) {
+        if (i != 0 || i2 != 0 || animationCommand.computeValue2() != 0) {
             for (String str : strArr) {
-                View a = mo6445a(str);
+                View a = getViewValue(str);
                 if (a != null) {
                     a.offsetLeftAndRight(i);
                     a.offsetTopAndBottom(i2);
-                    m6522a(a, -i, 0, -i2, 0, i3, animationCommand);
+                    handleView2(a, -i, 0, -i2, 0, i3, animationCommand);
                 }
             }
         }
@@ -134,27 +134,27 @@ public abstract class ViewEventController extends ViewController implements Even
 
     /* JADX WARN: Multi-variable type inference failed */
     /* renamed from: a */
-    private void m6522a(View view, int i, int i2, int i3, int i4, int i5, AnimationCommand animationCommand) {
+    private void handleView2(View view, int i, int i2, int i3, int i4, int i5, AnimationCommand animationCommand) {
         if (view.isShown()) {
-            Animation m6594a = animationCommand.m6594a();
+            Animation getAnimationSet = animationCommand.getAnimationSet();
             if (i5 > 0) {
                 TranslateAnimation translateAnimation = new TranslateAnimation(i, i2, i3, i4);
                 translateAnimation.setDuration(i5);
-                if (!view.getGlobalVisibleRect(this.f4250b)) {
-                    m6594a = translateAnimation;
-                } else if (m6594a instanceof AnimationSet) {
-                    ((AnimationSet)m6594a).addAnimation(translateAnimation);
-                } else if (m6594a != null) {
+                if (!view.getGlobalVisibleRect(this.rect2)) {
+                    getAnimationSet = translateAnimation;
+                } else if (getAnimationSet instanceof AnimationSet) {
+                    ((AnimationSet)getAnimationSet).addAnimation(translateAnimation);
+                } else if (getAnimationSet != null) {
                     AnimationSet animationSet = new AnimationSet(false);
-                    animationSet.addAnimation(m6594a);
+                    animationSet.addAnimation(getAnimationSet);
                     animationSet.addAnimation(translateAnimation);
-                    m6594a = animationSet;
+                    getAnimationSet = animationSet;
                 } else {
-                    m6594a = translateAnimation;
+                    getAnimationSet = translateAnimation;
                 }
             }
-            if (m6594a != null) {
-                view.startAnimation(m6594a);
+            if (getAnimationSet != null) {
+                view.startAnimation(getAnimationSet);
             } else {
                 view.invalidate();
             }
@@ -162,11 +162,11 @@ public abstract class ViewEventController extends ViewController implements Even
     }
 
     /* renamed from: a */
-    private void m6521a(View view, AnimationCommand animationCommand) {
-        if (view.isShown() && view.getGlobalVisibleRect(this.f4250b)) {
-            AnimationSet m6594a = animationCommand.m6594a();
-            if (m6594a != null) {
-                view.startAnimation(m6594a);
+    private void handleView(View view, AnimationCommand animationCommand) {
+        if (view.isShown() && view.getGlobalVisibleRect(this.rect2)) {
+            AnimationSet getAnimationSet = animationCommand.getAnimationSet();
+            if (getAnimationSet != null) {
+                view.startAnimation(getAnimationSet);
             } else {
                 view.invalidate();
             }
@@ -175,24 +175,24 @@ public abstract class ViewEventController extends ViewController implements Even
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: c */
-    public void mo6513c(String[] strArr, AnimationCommand animationCommand) {
+    public void handleStringArray2(String[] strArr, AnimationCommand animationCommand) {
         for (String str : strArr) {
-            View a = mo6445a(str);
+            View a = getViewValue(str);
             if (a != null) {
-                m6521a(a, animationCommand);
+                handleView(a, animationCommand);
             }
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p092a.EventCallback
     /* renamed from: a */
-    public void mo6519a(String[] strArr, int i, int i2, AnimationCommand animationCommand) {
+    public void handleStringArray7(String[] strArr, int i, int i2, AnimationCommand animationCommand) {
         int i3;
         int i4;
-        int i5 = i + this.f4251c;
-        int i6 = i2 + this.f4248Y;
+        int i5 = i + this.stateValue2;
+        int i6 = i2 + this.stateValue;
         for (String str : strArr) {
-            View a = mo6445a(str);
+            View a = getViewValue(str);
             if (a != null) {
                 a.setVisibility(View.VISIBLE);
                 int[] iArr = (int[]) a.getTag(R.id.tag_layout_offset);
@@ -205,18 +205,18 @@ public abstract class ViewEventController extends ViewController implements Even
                 }
                 a.offsetLeftAndRight(i4 - a.getLeft());
                 a.offsetTopAndBottom(i3 - a.getTop());
-                m6521a(a, animationCommand);
+                handleView(a, animationCommand);
                 a.invalidate();
             }
         }
     }
 
     /* renamed from: a */
-    public void m6517a(String[] strArr, EventExecutor eventExecutor) {
+    public void handleStringArray(String[] strArr, EventExecutor eventExecutor) {
         if (strArr != null && eventExecutor != null) {
-            eventExecutor.m6563a(this);
+            eventExecutor.handleEventCallback(this);
             for (String str : strArr) {
-                this.f4249a.put(str, eventExecutor);
+                this.eventExecutorMap.put(str, eventExecutor);
             }
         }
     }
@@ -225,21 +225,21 @@ public abstract class ViewEventController extends ViewController implements Even
     /* renamed from: a */
     public void onMetaChange(MediaItem mediaItem) {
         super.onMetaChange(mediaItem);
-        mo6434b("OnMetaChange");
+        updateContent10("OnMetaChange");
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: r */
     public void onPanelShow() {
         super.onPanelShow();
-        mo6434b("OnPanelShow");
+        updateContent10("OnPanelShow");
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: q */
     public void onPanelDisappear() {
         super.onPanelDisappear();
-        mo6434b("OnPanelDisappear");
+        updateContent10("OnPanelDisappear");
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
@@ -247,37 +247,37 @@ public abstract class ViewEventController extends ViewController implements Even
     public void onPlayModeChange(PlayMode playMode) {
         if (getPlayMode() != playMode) {
             super.onPlayModeChange(playMode);
-            mo6434b("OnPlayModeChange");
+            updateContent10("OnPlayModeChange");
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6446a(PlayStatus playStatus) {
+    public void handlePlayStatus2(PlayStatus playStatus) {
         String str = null;
-        super.mo6446a(playStatus);
-        if (PlayStatus.STATUS_STOPPED != playStatus && this.f4247X != playStatus) {
-            this.f4247X = playStatus;
-            mo6434b("OnPlayStateChange");
-            if (this.f4246W == null || playStatus != this.f4246W) {
-                this.f4246W = null;
+        super.handlePlayStatus2(playStatus);
+        if (PlayStatus.STATUS_STOPPED != playStatus && this.playStatus3 != playStatus) {
+            this.playStatus3 = playStatus;
+            updateContent10("OnPlayStateChange");
+            if (this.playStatus2 == null || playStatus != this.playStatus2) {
+                this.playStatus2 = null;
                 if (PlayStatus.STATUS_PLAYING == playStatus) {
                     str = "OnPlay";
                 } else if (PlayStatus.STATUS_PAUSED == playStatus) {
                     str = "OnPause";
                 }
                 if (str != null) {
-                    mo6434b(str);
+                    updateContent10(str);
                 }
             }
         }
     }
 
     /* renamed from: b */
-    public void mo6434b(String str) {
-        EventExecutor eventExecutor = this.f4249a.get(str);
+    public void updateContent10(String str) {
+        EventExecutor eventExecutor = this.eventExecutorMap.get(str);
         if (eventExecutor != null) {
-            eventExecutor.m6564a(mo6467e(), mo6466f());
+            eventExecutor.updateContent(computeValue3(), computeValue2());
         }
     }
 
@@ -290,30 +290,30 @@ public abstract class ViewEventController extends ViewController implements Even
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6456a(View view) {
-        super.mo6456a(view);
+    public void handleView6(View view) {
+        super.handleView6(view);
         Object tag = view.getTag(R.id.tag_event_on_click);
         if (tag != null) {
-            mo6434b(tag.toString());
+            updateContent10(tag.toString());
         }
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6457a(Bitmap bitmap) {
-        super.mo6457a(bitmap);
-        mo6434b(bitmap == null ? "OnArtUnload" : "OnArtLoad");
+    public void handleBitmap4(Bitmap bitmap) {
+        super.handleBitmap4(bitmap);
+        updateContent10(bitmap == null ? "OnArtUnload" : "OnArtLoad");
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: a */
-    public void mo6451a(Lyric lyric) {
-        super.mo6451a(lyric);
-        mo6434b(lyric == null ? "OnLyricUnload" : "OnLyricLoad");
+    public void handleLyric2(Lyric lyric) {
+        super.handleLyric2(lyric);
+        updateContent10(lyric == null ? "OnLyricUnload" : "OnLyricLoad");
     }
 
     /* renamed from: i */
-    public void m6512i(int i) {
-        this.f4251c = i;
+    public void setStateValue2(int i) {
+        this.stateValue2 = i;
     }
 }

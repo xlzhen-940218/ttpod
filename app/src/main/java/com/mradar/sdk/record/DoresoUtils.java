@@ -27,7 +27,7 @@ public class DoresoUtils {
     /* renamed from: a */
     public static Map<String, String> m8993a(Context context) {
         HashMap hashMap = new HashMap();
-        switch (m8988c(context)) {
+        switch (computeValue(context)) {
             case 0:
                 hashMap.put("compress_quality", "10");
                 hashMap.put("network_type", "wifi");
@@ -44,25 +44,25 @@ public class DoresoUtils {
                 hashMap.put("compress_quality", "8");
                 break;
         }
-        hashMap.put("deviceId", m8984g(context));
-        hashMap.put("device_model", m8995a());
-        hashMap.put("device_os", m8990b());
+        hashMap.put("deviceId", buildText(context));
+        hashMap.put("device_model", buildText6());
+        hashMap.put("device_os", buildText5());
         hashMap.put("pre_recorder", MRadarSdk.IsAdvance ? "1" : "0");
-        hashMap.put("app_version", m8985f(context));
+        hashMap.put("app_version", buildText2(context));
         if (MRadarSdk.IsLocation) {
-            hashMap.put("coordinate", m8987d(context));
+            hashMap.put("coordinate", buildText4(context));
         }
         return hashMap;
     }
 
     /* renamed from: b */
-    public static boolean m8989b(Context context) {
+    public static boolean checkCondition(Context context) {
         NetworkInfo activeNetworkInfo = ((ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE)).getActiveNetworkInfo();
         return activeNetworkInfo != null && activeNetworkInfo.isAvailable();
     }
 
     /* renamed from: c */
-    protected static int m8988c(Context context) {
+    protected static int computeValue(Context context) {
         NetworkInfo activeNetworkInfo = ((ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE)).getActiveNetworkInfo();
         if (activeNetworkInfo != null && activeNetworkInfo.getType() != 1) {
             return (activeNetworkInfo.getSubtype() == 1 || activeNetworkInfo.getSubtype() == 4 || activeNetworkInfo.getSubtype() == 2) ? 1 : 2;
@@ -71,7 +71,7 @@ public class DoresoUtils {
     }
 
     /* renamed from: f */
-    private static String m8985f(Context context) {
+    private static String buildText2(Context context) {
         try {
             return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
         } catch (PackageManager.NameNotFoundException e) {
@@ -81,23 +81,23 @@ public class DoresoUtils {
     }
 
     /* renamed from: g */
-    private static String m8984g(Context context) {
+    private static String buildText(Context context) {
         return ((TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE)).getDeviceId();
     }
 
     /* renamed from: a */
-    private static String m8995a() {
+    private static String buildText6() {
         return Build.MODEL.replaceAll(" ", "_");
     }
 
     /* renamed from: b */
-    private static String m8990b() {
+    private static String buildText5() {
         return Build.VERSION.RELEASE;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public static double m8991a(byte[] bArr, int i) {
+    public static double computeValue2(byte[] bArr, int i) {
         int i2 = 0;
         float f = 0.0f;
         int i3 = i >> 3;
@@ -112,7 +112,7 @@ public class DoresoUtils {
     }
 
     /* renamed from: d */
-    public static String m8987d(Context context) {
+    public static String buildText4(Context context) {
         Location lastKnownLocation;
         LocationManager locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         Criteria criteria = new Criteria();
@@ -130,13 +130,13 @@ public class DoresoUtils {
         if (bestProvider != null && (lastKnownLocation = locationManager.getLastKnownLocation(bestProvider)) != null) {
             double latitude = lastKnownLocation.getLatitude();
             double longitude = lastKnownLocation.getLongitude();
-            return "(" + m8994a(latitude, 2) + "," + m8994a(longitude, 2) + ")";
+            return "(" + computeValue3(latitude, 2) + "," + computeValue3(longitude, 2) + ")";
         }
         return "(-1,-1)";
     }
 
     /* renamed from: a */
-    public static double m8994a(double d, int i) {
+    public static double computeValue3(double d, int i) {
         if (i >= 0) {
             int i2 = 1;
             for (int i3 = 0; i3 < i; i3++) {
@@ -148,12 +148,12 @@ public class DoresoUtils {
     }
 
     /* renamed from: e */
-    public static String m8986e(Context context) {
+    public static String buildText3(Context context) {
         return "http://" + context.getSharedPreferences("ip", 0).getString("default", MRadarSdk.ip);
     }
 
     /* renamed from: a */
-    public static boolean m8992a(Context context, String str) {
+    public static boolean loadPreferenceValue(Context context, String str) {
         if (TextUtils.isEmpty(str)) {
             return false;
         }

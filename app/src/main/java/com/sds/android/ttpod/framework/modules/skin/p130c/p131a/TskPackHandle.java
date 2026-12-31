@@ -30,7 +30,7 @@ public class TskPackHandle extends PackHandle {
     private HashMap<String, int[]> skinResourceMaps = null;
 
     /* renamed from: f */
-    private ArrayList f6520f = new ArrayList(10);
+    private ArrayList arrayList = new ArrayList(10);
 
     public TskPackHandle() {
     }

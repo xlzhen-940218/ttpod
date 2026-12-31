@@ -4,5 +4,5 @@ package com.sds.android.ttpod.share.p136a;
 /* loaded from: classes.dex */
 public interface ApiCallback {
     /* renamed from: a */
-    void mo1987a(ShareResult shareResult);
+    void handleShareResult(ShareResult shareResult);
 }

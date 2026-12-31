@@ -47,15 +47,15 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: classes.dex */
-public class MusicCircleEntryFragment extends HeaderPostListFragment implements CheckObserver, PostListByIdFragment.InterfaceC1690a {
+public class MusicCircleEntryFragment extends HeaderPostListFragment implements CheckObserver, PostListByIdFragment.ActionCallback42 {
     private static final int POST_CACHE_SIZE = 10;
     private static final int REQUEST_CODE_MESSAGE = 1;
-    private ActionBarController.C1070a mAddFriendsAction;
+    private ActionBarController.ViewHolder mAddFriendsAction;
     private Handler mHandler = new Handler();
     private boolean mHasNewData;
     private NewNoticeCount mNewNoticeCount;
     private View mOfflineModeView;
-    private ActionBarController.C1070a mRefreshAction;
+    private ActionBarController.ViewHolder mRefreshAction;
     private TTPodUser mUser;
 
     @Override // com.sds.android.ttpod.fragment.musiccircle.HeaderPostListFragment, com.sds.android.ttpod.fragment.musiccircle.PostListFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
@@ -89,25 +89,25 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     private void initActionBar() {
         setActionVisible();
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7189b(R.string.music_circle_title);
+        actionBarController.updateContent18(R.string.music_circle_title);
         actionBarController.onThemeLoaded();
     }
 
     private void setActionVisible() {
-        this.mRefreshAction.m7155c(false);
-        this.mAddFriendsAction.m7155c(true);
+        this.mRefreshAction.updateContent11(false);
+        this.mAddFriendsAction.updateContent11(true);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onResume() {
         super.onResume();
         if (this.mUser == null) {
-            CheckerManager.m7949a().m7943b();
-            CheckerManager.m7949a().m7942b(this);
+            CheckerManager.getCheckerManager().performAction5();
+            CheckerManager.getCheckerManager().handleCheckObserver2(this);
             finish();
         } else {
-            CheckerManager.m7949a().m7941c();
-            CheckerManager.m7949a().m7947a(this);
+            CheckerManager.getCheckerManager().performAction4();
+            CheckerManager.getCheckerManager().handleCheckObserver3(this);
         }
         //OnlineMediaStatistic.m5045a("music-circle");
     }
@@ -115,8 +115,8 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onPause() {
         super.onPause();
-        CheckerManager.m7949a().m7943b();
-        CheckerManager.m7949a().m7942b(this);
+        CheckerManager.getCheckerManager().performAction5();
+        CheckerManager.getCheckerManager().handleCheckObserver2(this);
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
@@ -129,7 +129,7 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     public void onDestroyView() {
         super.onDestroyView();
         this.mOfflineModeView = null;
-        this.mAddFriendsAction.m7167a((ActionBarController.InterfaceC1072b) null);
+        this.mAddFriendsAction.setActionCallback((ActionBarController.ActionCallback) null);
         setOnRequestDataListener(null);
         this.mHandler.removeCallbacksAndMessages(null);
     }
@@ -155,7 +155,7 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     @Override // com.sds.android.ttpod.activities.musiccircle.p068a.CheckObserver
     public void onCheckFinished(Checker checker, BaseResult baseResult) {
         if (checker instanceof MusicCircleChecker) {
-            PopupsUtils.m6721a("有新的数据，可下拉刷新。");
+            PopupsUtils.showPopup2("有新的数据，可下拉刷新。");
         } else if (checker instanceof MessageChecker) {
             this.mNewNoticeCount = ((NewNoticeCountResult) baseResult).getData();
         }
@@ -167,7 +167,7 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
         if (i == 1 && i2 == -1) {
             this.mNewNoticeCount = (NewNoticeCount) intent.getSerializableExtra("new_notice_count");
             if (this.mNewNoticeCount == null || this.mNewNoticeCount.getNewMessageTotalCount() == 0) {
-                CheckerManager.m7949a().m7944a(MessageChecker.class);
+                CheckerManager.getCheckerManager().handleClass(MessageChecker.class);
             }
         }
     }
@@ -193,12 +193,12 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     protected void addCustomActions() {
         ActionBarController actionBarController = getActionBarController();
-        this.mRefreshAction = actionBarController.m7178d(R.drawable.img_actionitem_refresh);
-        this.mAddFriendsAction = actionBarController.m7178d(R.drawable.img_musiccircle_find_friend);
-        this.mAddFriendsAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.musiccircle.MusicCircleEntryFragment.2
+        this.mRefreshAction = actionBarController.getViewHolder2(R.drawable.img_actionitem_refresh);
+        this.mAddFriendsAction = actionBarController.getViewHolder2(R.drawable.img_musiccircle_find_friend);
+        this.mAddFriendsAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.musiccircle.MusicCircleEntryFragment.2
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 Preferences.setShowMusiccircleFindFriendGuide(false);
                 MusicCircleEntryFragment.this.setFindFriendGuideStubVisible(false);
                 MusicCircleEntryFragment.this.launchFragment(new FindFriendsFragment());
@@ -260,15 +260,15 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
 
     private void startRefreshAnimation() {
         if (this.mRefreshAction != null) {
-            this.mRefreshAction.m7155c(true);
-            this.mRefreshAction.m7152e();
+            this.mRefreshAction.updateContent11(true);
+            this.mRefreshAction.performAction9();
         }
     }
 
     private void stopRefreshAnimation() {
         if (this.mRefreshAction != null) {
-            this.mRefreshAction.m7149g();
-            this.mRefreshAction.m7155c(false);
+            this.mRefreshAction.performAction8();
+            this.mRefreshAction.updateContent11(false);
         }
     }
 
@@ -335,9 +335,9 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
         if (getUser() != null) {
             CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_TIMELINE_USER_POST_IDS, onLoadOrigin()));
         }
-        CheckerManager m7949a = CheckerManager.m7949a();
-        m7949a.m7944a(MusicCircleChecker.class);
-        m7949a.m7939d();
+        CheckerManager getCheckerManager = CheckerManager.getCheckerManager();
+        getCheckerManager.handleClass(MusicCircleChecker.class);
+        getCheckerManager.performAction3();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -388,7 +388,7 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment
     public void onPlayEvent(Post post) {
         super.onPlayEvent(post);
-        MusicCircleStatistic.m7984a(post.getPostId(), post.getUser().getNickName());
+        MusicCircleStatistic.updateContent11(post.getPostId(), post.getUser().getNickName());
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CIRCLE_CLICK_PLAY_POST.getValue(), SPage.PAGE_CIRCLE_MY_HOME.getValue()).append(BaseFragment.KEY_SONG_LIST_ID, Long.valueOf(post.getPostId())).append("song_list_name", post.getTitleName()).post();
     }
 
@@ -396,7 +396,7 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment
     public void onEntryDetail(Post post) {
         super.onEntryDetail(post);
-        MusicCircleStatistic.m7979b(post.getPostId(), post.getUser().getNickName());
+        MusicCircleStatistic.updateContent7(post.getPostId(), post.getUser().getNickName());
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CIRCLE_CLICK_POST.getValue(), SPage.PAGE_CIRCLE_MY_HOME.getValue()).append(BaseFragment.KEY_SONG_LIST_ID, Long.valueOf(post.getPostId())).append("song_list_name", post.getTitleName()).post();
     }
 
@@ -404,7 +404,7 @@ public class MusicCircleEntryFragment extends HeaderPostListFragment implements 
     @Override // com.sds.android.ttpod.fragment.musiccircle.PostListFragment
     public void onFavoriteEvent(Post post, boolean z) {
         super.onFavoriteEvent(post, z);
-        MusicCircleStatistic.m7976c(post.getPostId(), post.getUser().getNickName());
+        MusicCircleStatistic.updateContent5(post.getPostId(), post.getUser().getNickName());
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CIRCLE_CLICK_POST_FAVOR.getValue(), SPage.PAGE_CIRCLE_MY_HOME.getValue()).append(BaseFragment.KEY_SONG_LIST_ID, Long.valueOf(post.getPostId())).append("song_list_name", post.getTitleName()).append("status", Integer.valueOf(z ? 1 : 0)).post();
     }
 

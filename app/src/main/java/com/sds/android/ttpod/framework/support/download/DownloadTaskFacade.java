@@ -213,7 +213,7 @@ public final class DownloadTaskFacade {
                 i = it.next().getMaxConcurrentCount() + i2;
             } else {
                 this.sqliteDbWrapper.init(BaseApplication.getApplication());
-                DownloadGroupQueue.m2407a(i2);
+                DownloadGroupQueue.updateContent(i2);
                 return;
             }
         }
@@ -225,7 +225,7 @@ public final class DownloadTaskFacade {
             loadPendingTasks(c2067a);
         }
         this.downloadQueues.clear();
-        DownloadGroupQueue.m2408a();
+        DownloadGroupQueue.performAction();
     }
 
     /* renamed from: a */
@@ -412,14 +412,14 @@ public final class DownloadTaskFacade {
         private int runningCount = 0;
 
         /* renamed from: a */
-        static void m2407a(int i) {
+        static void updateContent(int i) {
             if (!Manager.getInstance().threadPoolExist("download_manger")) {
                 Manager.getInstance().addThreadPool("download_manger", i);
             }
         }
 
         /* renamed from: a */
-        static void m2408a() {
+        static void performAction() {
             if (Manager.getInstance().threadPoolExist("download_manger")) {
                 Manager.getInstance().removeThreadPoolByName("download_manger");
             }

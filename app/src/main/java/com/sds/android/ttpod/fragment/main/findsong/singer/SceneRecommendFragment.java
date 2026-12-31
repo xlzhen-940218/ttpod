@@ -44,34 +44,34 @@ public abstract class SceneRecommendFragment extends ImageHeaderMusicListFragmen
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment
     protected void setupListHeader() {
         this.mDetailHeader = new SceneRecommendHeader(getActivity(), getLayoutInflater(null), this.mOnlineMediaListFragment.getListView());
-        this.mOnlineMediaListFragment.getListView().addHeaderView(this.mDetailHeader.m5490a());
-        this.mDetailHeader.m5489a(this.mViewOnClickListener);
+        this.mOnlineMediaListFragment.getListView().addHeaderView(this.mDetailHeader.getViewValue());
+        this.mDetailHeader.setupClickListeners(this.mViewOnClickListener);
         this.mUpdateListLoadView = new MusiccircleFooter(getLayoutInflater(null), null);
-        this.mOnlineMediaListFragment.getListView().addFooterView(this.mUpdateListLoadView.m7934a());
+        this.mOnlineMediaListFragment.getListView().addFooterView(this.mUpdateListLoadView.getView11());
     }
 
     @Override // com.sds.android.ttpod.fragment.main.findsong.base.ImageHeaderMusicListFragment, com.sds.android.ttpod.framework.base.BaseFragment, com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
     public void onThemeLoaded() {
         super.onThemeLoaded();
         if (this.mDetailHeader != null) {
-            this.mDetailHeader.m5483d();
+            this.mDetailHeader.applyThemeStyle();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void showSecondLoadView() {
-        this.mOnlineMediaListFragment.getStateView().setState(StateView.EnumC2248b.SUCCESS);
-        this.mUpdateListLoadView.m7932a(false, 0, getString(R.string.loading));
+        this.mOnlineMediaListFragment.getStateView().setState(StateView.ResultStatus.SUCCESS);
+        this.mUpdateListLoadView.updateContent56(false, 0, getString(R.string.loading));
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void removeSecondLoadView() {
-        this.mUpdateListLoadView.m7932a(false, 8, "");
-        this.mOnlineMediaListFragment.getListView().removeFooterView(this.mUpdateListLoadView.m7934a());
+        this.mUpdateListLoadView.updateContent56(false, 8, "");
+        this.mOnlineMediaListFragment.getListView().removeFooterView(this.mUpdateListLoadView.getView11());
     }
 
     protected void doNextPageAction() {
-        this.mDetailHeader.m5485b();
+        this.mDetailHeader.performAction2();
         this.mOnlineMediaListFragment.repeatPageRequestData();
     }
 

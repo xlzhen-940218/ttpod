@@ -16,17 +16,17 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 public class WXEntryActivity extends Activity implements IWXAPIEventHandler {
 
     /* renamed from: a */
-    private static ApiCallback f8446a;
+    private static ApiCallback apiCallback;
 
     /* renamed from: b */
-    private IWXAPI f8447b;
+    private IWXAPI iwxapi;
 
     @Override // android.app.Activity
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.f8447b = WXAPIFactory.createWXAPI(getApplicationContext(), "wx35c4036acd33a2bc", true);
-        this.f8447b.registerApp("wx35c4036acd33a2bc");
-        this.f8447b.handleIntent(getIntent(), this);
+        this.iwxapi = WXAPIFactory.createWXAPI(getApplicationContext(), "wx35c4036acd33a2bc", true);
+        this.iwxapi.registerApp("wx35c4036acd33a2bc");
+        this.iwxapi.handleIntent(getIntent(), this);
     }
 
     @Override // com.tencent.mm.opensdk.openapi.IWXAPIEventHandler
@@ -37,37 +37,37 @@ public class WXEntryActivity extends Activity implements IWXAPIEventHandler {
     public void onResp(BaseResp baseResp) {
         switch (baseResp.errCode) {
             case -4:
-                m1131a(f8446a, new ShareResult(0, "发送被拒绝"));
+                handleApiCallback(apiCallback, new ShareResult(0, "发送被拒绝"));
                 break;
             case -3:
             case -1:
             default:
-                m1131a(f8446a, new ShareResult(0, "发送返回"));
+                handleApiCallback(apiCallback, new ShareResult(0, "发送返回"));
                 break;
             case -2:
-                m1131a(f8446a, new ShareResult(0, "取消分享"));
+                handleApiCallback(apiCallback, new ShareResult(0, "取消分享"));
                 break;
             case 0:
-                m1131a(f8446a, new ShareResult(1, "分享成功"));
+                handleApiCallback(apiCallback, new ShareResult(1, "分享成功"));
                 break;
         }
         finish();
     }
 
     /* renamed from: a */
-    private void m1131a(ApiCallback apiCallback, ShareResult shareResult) {
+    private void handleApiCallback(ApiCallback apiCallback, ShareResult shareResult) {
         if (apiCallback != null) {
-            apiCallback.mo1987a(shareResult);
+            apiCallback.handleShareResult(shareResult);
         }
     }
 
     @Override // android.app.Activity
     public void onNewIntent(Intent intent) {
-        this.f8447b.handleIntent(intent, this);
+        this.iwxapi.handleIntent(intent, this);
     }
 
     /* renamed from: a */
-    public static void m1132a(ApiCallback apiCallback) {
-        f8446a = apiCallback;
+    public static void setApiCallback(ApiCallback apiCallback) {
+        apiCallback = apiCallback;
     }
 }

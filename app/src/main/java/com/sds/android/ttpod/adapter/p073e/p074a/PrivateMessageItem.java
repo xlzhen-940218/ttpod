@@ -7,50 +7,50 @@ import com.sds.android.cloudapi.ttpod.data.TTPodUser;
 public class PrivateMessageItem {
 
     /* renamed from: a */
-    private TTPodUser f3305a;
+    private TTPodUser ttPodUser;
 
     /* renamed from: b */
-    private long f3306b;
+    private long timeMs;
 
     /* renamed from: c */
-    private String f3307c;
+    private String text;
 
     /* renamed from: d */
-    private int f3308d;
+    private int stateValue;
 
     /* renamed from: e */
-    private String f3309e;
+    private String text2;
 
     public PrivateMessageItem(TTPodUser tTPodUser, String str, long j, String str2, int i) {
-        this.f3305a = tTPodUser;
-        this.f3306b = j;
-        this.f3307c = str2;
-        this.f3308d = i;
-        this.f3309e = str;
+        this.ttPodUser = tTPodUser;
+        this.timeMs = j;
+        this.text = str2;
+        this.stateValue = i;
+        this.text2 = str;
     }
 
     /* renamed from: a */
-    public String m7512a() {
-        return this.f3307c;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: b */
-    public long m7511b() {
-        return this.f3306b;
+    public long getTimeMs() {
+        return this.timeMs;
     }
 
     /* renamed from: c */
-    public int m7510c() {
-        return this.f3308d;
+    public int getStateValue() {
+        return this.stateValue;
     }
 
     /* renamed from: d */
-    public String m7509d() {
-        return this.f3309e;
+    public String getText2() {
+        return this.text2;
     }
 
     /* renamed from: e */
-    public TTPodUser m7508e() {
-        return this.f3305a;
+    public TTPodUser getTtPodUser() {
+        return this.ttPodUser;
     }
 }

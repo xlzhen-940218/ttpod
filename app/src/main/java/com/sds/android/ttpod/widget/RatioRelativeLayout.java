@@ -21,14 +21,14 @@ public class RatioRelativeLayout extends RelativeLayout {
         super(context);
         this.ratio_width = 1;
         this.ratio_height = 1;
-        m1573a(context, null, 0);
+        handleContext(context, null, 0);
     }
 
     public RatioRelativeLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.ratio_width = 1;
         this.ratio_height = 1;
-        m1573a(context, attributeSet, 0);
+        handleContext(context, attributeSet, 0);
     }
 
     @TargetApi(11)
@@ -36,11 +36,11 @@ public class RatioRelativeLayout extends RelativeLayout {
         super(context, attributeSet, i);
         this.ratio_width = 1;
         this.ratio_height = 1;
-        m1573a(context, attributeSet, i);
+        handleContext(context, attributeSet, i);
     }
 
     /* renamed from: a */
-    private void m1573a(Context context, AttributeSet attributeSet, int i) {
+    private void handleContext(Context context, AttributeSet attributeSet, int i) {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RatioView, i, 0);
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {

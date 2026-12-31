@@ -33,7 +33,7 @@ public class DoresoMusicTrack implements Parcelable {
     private long duration;
 
     /* renamed from: id */
-    private String f1070id;
+    private String text;
     private String md5;
     private String musicpath;
     private String name;
@@ -42,11 +42,11 @@ public class DoresoMusicTrack implements Parcelable {
     private int type;
 
     public String getId() {
-        return this.f1070id;
+        return this.text;
     }
 
     public void setId(String id) {
-        this.f1070id = id;
+        this.text = id;
     }
 
     public String getName() {

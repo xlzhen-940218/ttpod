@@ -13,22 +13,22 @@ import com.sds.android.ttpod.framework.modules.skin.p130c.ValueParser;
 public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
 
     /* renamed from: a */
-    private int f6666a;
+    private int stateValue;
 
     /* renamed from: b */
     private int zOrder;
 
     /* renamed from: c */
-    private int f6668c;
+    private int stateValue2;
 
     /* renamed from: d */
-    private int f6669d;
+    private int stateValue3;
 
     /* renamed from: e */
-    private int f6670e;
+    private int stateValue4;
 
     /* renamed from: f */
-    private int f6671f;
+    private int stateValue5;
 
     /* renamed from: g */
     private int left;
@@ -49,7 +49,7 @@ public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
     private int paddingBottom;
 
     /* renamed from: m */
-    private int f6678m;
+    private int stateValue6;
 
     /* renamed from: a */
     public static SkinLayoutParams getSkinLayoutParams(View view) {
@@ -86,8 +86,8 @@ public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
 
     public SkinLayoutParams(KXmlParser kXmlParser, int i) {
         super(0, 0);
-        this.f6666a = 0;
-        this.f6678m = -1;
+        this.stateValue = 0;
+        this.stateValue6 = -1;
         Rect position = ValueParser.xmlToRect(kXmlParser.getAttributeValue(null, "Position"), (Rect) null);
         if (position != null) {
             this.left = position.left;
@@ -99,17 +99,17 @@ public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
         if (positionAnchor != null) {
             String trim = positionAnchor.trim();
             if (trim.equals("Center") || trim.contains("Center|") || trim.contains("Center ")) {
-                this.f6666a = 1;
+                this.stateValue = 1;
             } else {
                 if (trim.contains("Right")) {
-                    this.f6666a |= 8;
+                    this.stateValue |= 8;
                 } else if (trim.contains("CenterHorizontal")) {
-                    this.f6666a |= 2;
+                    this.stateValue |= 2;
                 }
                 if (trim.contains("Bottom")) {
-                    this.f6666a |= 16;
+                    this.stateValue |= 16;
                 } else if (trim.contains("CenterVertical")) {
-                    this.f6666a |= 4;
+                    this.stateValue |= 4;
                 }
             }
         }
@@ -166,54 +166,54 @@ public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
         setRight(getRight() - ValueParser.getSize(this.rightMargin, i));
         setBottom(getBottom() - ValueParser.getSize(this.bottomMargin, i2));
         view.setPadding(ValueParser.getSize(this.paddingLeft, getRight), ValueParser.getSize(this.paddingTop, getBottom), ValueParser.getSize(this.paddingRight, getRight), ValueParser.getSize(this.paddingBottom, getBottom));
-        if (this.f6678m >= 0) {
-            offsetPosition(this.f6678m * i, 0);
+        if (this.stateValue6 >= 0) {
+            offsetPosition(this.stateValue6 * i, 0);
         }
     }
 
     /* renamed from: a */
     public int getLayoutAlign() {
-        return this.f6666a;
+        return this.stateValue;
     }
 
     /* renamed from: a */
     public void setLeft(int i) {
-        this.f6668c = i;
+        this.stateValue2 = i;
     }
 
     /* renamed from: b */
     public void setTop(int i) {
-        this.f6669d = i;
+        this.stateValue3 = i;
     }
 
     /* renamed from: c */
     public void setRight(int i) {
-        this.f6670e = i;
+        this.stateValue4 = i;
     }
 
     /* renamed from: d */
     public void setBottom(int i) {
-        this.f6671f = i;
+        this.stateValue5 = i;
     }
 
     /* renamed from: b */
     public int getLeft() {
-        return this.f6668c;
+        return this.stateValue2;
     }
 
     /* renamed from: c */
     public int getTop() {
-        return this.f6669d;
+        return this.stateValue3;
     }
 
     /* renamed from: d */
     public int getRight() {
-        return this.f6670e;
+        return this.stateValue4;
     }
 
     /* renamed from: e */
     public int getBottom() {
-        return this.f6671f;
+        return this.stateValue5;
     }
 
     /* renamed from: f */
@@ -223,19 +223,19 @@ public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
 
     /* renamed from: g */
     public int getScaleMode() {
-        return this.f6678m;
+        return this.stateValue6;
     }
 
     /* renamed from: e */
     public void setScaleMode(int i) {
-        this.f6678m = i;
+        this.stateValue6 = i;
     }
 
     /* renamed from: a */
     public void offsetPosition(int i, int i2) {
-        this.f6668c += i;
-        this.f6670e += i;
-        this.f6669d += i2;
-        this.f6671f += i2;
+        this.stateValue2 += i;
+        this.stateValue4 += i;
+        this.stateValue3 += i2;
+        this.stateValue5 += i2;
     }
 }

@@ -59,12 +59,12 @@ public class FilePickerActivity extends SlidingClosableActivity {
     public static final String KEY_EXTRA_SELECTED_FILES = "selected_files";
     public static final String KEY_EXTRA_SHOW_FILE_TYPE = "key_file_or_directory";
     private static final String TAG = "FilePickerActivity";
-    private C0750b mAdapter;
+    private ListItemAdapter4 mAdapter;
     private int mConfirmButtonTextId;
     private String mEntryPath;
     private boolean mIsNewFolderEnable;
     private ListView mListView;
-    private ActionBarController.C1070a mSelectAction;
+    private ActionBarController.ViewHolder mSelectAction;
     private TextView mTextViewHeader;
     private TextView mTextViewHeaderIcon;
     private int mToastId;
@@ -102,10 +102,10 @@ public class FilePickerActivity extends SlidingClosableActivity {
                 if (getDataPosition <= -1) {
                     return;
                 }
-                if (FileUtils.isDir(FilePickerActivity.this.mAdapter.getItem(getDataPosition).f2692a)) {
-                    FilePickerActivity.this.mAdapter.m8028a(FilePickerActivity.this.mAdapter.getItem(getDataPosition).f2692a, false, getDataPosition, FilePickerActivity.EMPTY_STRING_LIST);
+                if (FileUtils.isDir(FilePickerActivity.this.mAdapter.getItem(getDataPosition).text14)) {
+                    FilePickerActivity.this.mAdapter.updateContent61(FilePickerActivity.this.mAdapter.getItem(getDataPosition).text14, false, getDataPosition, FilePickerActivity.EMPTY_STRING_LIST);
                 } else {
-                    FilePickerActivity.this.mAdapter.m8029a(FilePickerActivity.this.mAdapter.getItem(getDataPosition).f2692a);
+                    FilePickerActivity.this.mAdapter.refreshListData32(FilePickerActivity.this.mAdapter.getItem(getDataPosition).text14);
                 }
             }
         });
@@ -118,54 +118,54 @@ public class FilePickerActivity extends SlidingClosableActivity {
         Button button = (Button) findViewById(R.id.button_filepicker_confirm);
         button.setOnClickListener(this.mOnClickListener);
         button.setText(this.mConfirmButtonTextId);
-        this.mAdapter = new C0750b(this.mEntryPath);
+        this.mAdapter = new ListItemAdapter4(this.mEntryPath);
         this.mListView.setAdapter((ListAdapter) this.mAdapter);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setSelectAllAction() {
-        this.mSelectAction.m7166a((Object) this.mSelectAction);
+        this.mSelectAction.setDataValue((Object) this.mSelectAction);
         this.mSelectAction.setImageText(R.string.icon_checked);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setSelectNoneAction() {
-        this.mSelectAction.m7166a((Object) null);
+        this.mSelectAction.setDataValue((Object) null);
         this.mSelectAction.setImageText(R.string.icon_unchecked);
     }
 
     private void initActionBar() {
         ActionBarController actionBarController = getActionBarController();
         if (isMultiMode()) {
-            this.mSelectAction = actionBarController.m7198a((Drawable) null, "selectAction");
+            this.mSelectAction = actionBarController.getViewHolder3((Drawable) null, "selectAction");
             this.mSelectAction.setTextColor(getResources().getColorStateList(R.color.default_action_bar_color));
             setSelectNoneAction();
-            this.mSelectAction.m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.2
+            this.mSelectAction.setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.2
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */
-                public void mo5433a(ActionBarController.C1070a c1070a) {
-                    if (c1070a.m7150f() == null) {
-                        FilePickerActivity.this.mAdapter.m8027a(true);
+                public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                    if (c1070a.getDataValue() == null) {
+                        FilePickerActivity.this.mAdapter.refreshListData31(true);
                         FilePickerActivity.this.setSelectAllAction();
                         return;
                     }
-                    FilePickerActivity.this.mAdapter.m8027a(false);
+                    FilePickerActivity.this.mAdapter.refreshListData31(false);
                     FilePickerActivity.this.setSelectNoneAction();
                 }
             });
         } else {
-            actionBarController.m7178d(R.drawable.img_mediascan_filepicker_new_folder).m7167a(new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.3
+            actionBarController.getViewHolder2(R.drawable.img_mediascan_filepicker_new_folder).setActionCallback(new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.3
                 @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
                 /* renamed from: a */
-                public void mo5433a(ActionBarController.C1070a c1070a) {
-                    EditTextDialog editTextDialog = new EditTextDialog(FilePickerActivity.this, new EditTextDialog.C1144a[]{new EditTextDialog.C1144a(1, FilePickerActivity.this.getString(R.string.folder), "", FilePickerActivity.this.getString(R.string.new_folder_hint))}, R.string.create, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.3.1
+                public void showActionPopup(ActionBarController.ViewHolder c1070a) {
+                    EditTextDialog editTextDialog = new EditTextDialog(FilePickerActivity.this, new EditTextDialog.ItemHolder[]{new EditTextDialog.ItemHolder(1, FilePickerActivity.this.getString(R.string.folder), "", FilePickerActivity.this.getString(R.string.new_folder_hint))}, R.string.create, new BaseDialog.OnClickListener<EditTextDialog>() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.3.1
                         @Override // com.sds.android.ttpod.common.p082a.BaseDialog.InterfaceC1064a
                         /* renamed from: a  reason: avoid collision after fix types in other method */
                         public void onClick(EditTextDialog editTextDialog2) {
-                            String obj = editTextDialog2.m6902c(1).m6896d().toString();
+                            String obj = editTextDialog2.getItemHolder2(1).getText2().toString();
                             String obj2 = FilePickerActivity.this.mTextViewHeader.getText().toString();
-                            PopupsUtils.m6721a(new File(obj2.endsWith("/") ? new StringBuilder().append(obj2).append(obj).toString() : new StringBuilder().append(obj2).append("/").append(obj).toString()).mkdir() ? FilePickerActivity.this.getString(R.string.new_folder_success) : FilePickerActivity.this.getString(R.string.new_folder_fail));
-                            FilePickerActivity.this.mAdapter.m8028a(obj2, false, 0, FilePickerActivity.EMPTY_STRING_LIST);
+                            PopupsUtils.showPopup2(new File(obj2.endsWith("/") ? new StringBuilder().append(obj2).append(obj).toString() : new StringBuilder().append(obj2).append("/").append(obj).toString()).mkdir() ? FilePickerActivity.this.getString(R.string.new_folder_success) : FilePickerActivity.this.getString(R.string.new_folder_fail));
+                            FilePickerActivity.this.mAdapter.updateContent61(obj2, false, 0, FilePickerActivity.EMPTY_STRING_LIST);
                         }
                     }, null);
                     editTextDialog.setTitle(FilePickerActivity.this.getString(R.string.new_folder_title));
@@ -173,7 +173,7 @@ public class FilePickerActivity extends SlidingClosableActivity {
                 }
             });
         }
-        actionBarController.m7179d();
+        actionBarController.performAction12();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -266,15 +266,15 @@ public class FilePickerActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: private */
     public void saveSelectAndFinish() {
         Intent intent = new Intent();
-        String[] m8036a = this.mAdapter.m8036a();
-        if (m8036a == null || m8036a.length == 0) {
-            PopupsUtils.m6760a(this.mToastId);
+        String[] getStringArray = this.mAdapter.getStringArray();
+        if (getStringArray == null || getStringArray.length == 0) {
+            PopupsUtils.updateContent(this.mToastId);
             return;
         }
         if (isMultiMode()) {
-            intent.putExtra(KEY_EXTRA_SELECTED_FILES, m8036a);
+            intent.putExtra(KEY_EXTRA_SELECTED_FILES, getStringArray);
         } else {
-            intent.putExtra(KEY_EXTRA_SELECTED_FILES, m8036a[0]);
+            intent.putExtra(KEY_EXTRA_SELECTED_FILES, getStringArray[0]);
         }
         setResult(-1, intent);
         finish();
@@ -283,10 +283,10 @@ public class FilePickerActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: private */
     public boolean doUpperPath() {
         File parentFile;
-        if (StringUtils.isEmpty(this.mAdapter.f2697d) || (parentFile = new File(this.mAdapter.f2697d).getParentFile()) == null) {
+        if (StringUtils.isEmpty(this.mAdapter.text13) || (parentFile = new File(this.mAdapter.text13).getParentFile()) == null) {
             return false;
         }
-        this.mAdapter.m8028a(parentFile.getAbsolutePath(), true, 0, EMPTY_STRING_LIST);
+        this.mAdapter.updateContent61(parentFile.getAbsolutePath(), true, 0, EMPTY_STRING_LIST);
         return true;
     }
 
@@ -298,19 +298,19 @@ public class FilePickerActivity extends SlidingClosableActivity {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.activities.mediascan.FilePickerActivity$b */
     /* loaded from: classes.dex */
-    public final class C0750b extends BaseAdapter {
+    public final class ListItemAdapter4 extends BaseAdapter {
 
         /* renamed from: d */
-        private String f2697d;
+        private String text13;
 
         /* renamed from: b */
-        private C0749a[] f2695b = new C0749a[0];
+        private ItemHolder7[] c0749aArray = new ItemHolder7[0];
 
         /* renamed from: c */
-        private int f2696c = 0;
+        private int stateValue37 = 0;
 
         /* renamed from: e */
-        private FileFilter f2698e = new FileFilter() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.2
+        private FileFilter fileFilter = new FileFilter() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.2
             @Override // java.io.FileFilter
             public boolean accept(File file) {
                 if (file.isDirectory()) {
@@ -325,7 +325,7 @@ public class FilePickerActivity extends SlidingClosableActivity {
         };
 
         /* renamed from: f */
-        private final Comparator<File> f2699f = new Comparator<File>() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.3
+        private final Comparator<File> comparator = new Comparator<File>() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.3
             @Override // java.util.Comparator
             /* renamed from: a */
             public int compare(File file, File file2) {
@@ -340,42 +340,42 @@ public class FilePickerActivity extends SlidingClosableActivity {
             }
         };
 
-        public C0750b(String str) {
-            this.f2697d = "";
-            this.f2697d = str;
+        public ListItemAdapter4(String str) {
+            this.text13 = "";
+            this.text13 = str;
             if (FilePickerActivity.this.isMultiMode()) {
-                m8028a(str, false, 0, FilePickerActivity.EMPTY_STRING_LIST);
+                updateContent61(str, false, 0, FilePickerActivity.EMPTY_STRING_LIST);
                 return;
             }
             ArrayList arrayList = new ArrayList(1);
             arrayList.add(str);
-            m8028a(FileUtils.getParentPath(str), false, 0, arrayList);
+            updateContent61(FileUtils.getParentPath(str), false, 0, arrayList);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m8026a(C0749a[] c0749aArr) {
-            this.f2695b = c0749aArr;
-            this.f2696c = 0;
+        public void refreshListData30(ItemHolder7[] c0749aArr) {
+            this.c0749aArray = c0749aArr;
+            this.stateValue37 = 0;
             notifyDataSetChanged();
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m8027a(boolean z) {
+        public void refreshListData31(boolean z) {
             int count = getCount();
-            this.f2696c = z ? count : 0;
+            this.stateValue37 = z ? count : 0;
             if (count > 0) {
                 for (int i = 0; i < count; i++) {
-                    getItem(i).f2693b = z;
+                    getItem(i).isEnabled40 = z;
                 }
-                m8023b(z);
+                updateContent60(z);
                 FilePickerActivity.this.mAdapter.notifyDataSetChanged();
             }
         }
 
         /* renamed from: b */
-        private void m8023b(boolean z) {
+        private void updateContent60(boolean z) {
             if (FilePickerActivity.this.isMultiMode()) {
                 if (z) {
                     FilePickerActivity.this.setSelectAllAction();
@@ -387,15 +387,15 @@ public class FilePickerActivity extends SlidingClosableActivity {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public String[] m8036a() {
+        public String[] getStringArray() {
             int count = getCount();
             if (count <= 0) {
                 return null;
             }
             ArrayList arrayList = new ArrayList();
             for (int i = 0; i < count; i++) {
-                if (getItem(i).f2693b) {
-                    arrayList.add(getItem(i).f2692a);
+                if (getItem(i).isEnabled40) {
+                    arrayList.add(getItem(i).text14);
                 }
             }
             return (String[]) arrayList.toArray(new String[arrayList.size()]);
@@ -403,32 +403,32 @@ public class FilePickerActivity extends SlidingClosableActivity {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m8029a(String str) {
-            C0749a[] c0749aArr;
-            for (C0749a c0749a : this.f2695b) {
+        public void refreshListData32(String str) {
+            ItemHolder7[] c0749aArr;
+            for (ItemHolder7 c0749a : this.c0749aArray) {
                 if (FilePickerActivity.this.isMultiMode()) {
-                    if (str.equals(c0749a.f2692a)) {
-                        if (c0749a.f2693b) {
-                            this.f2696c--;
-                            c0749a.f2693b = false;
+                    if (str.equals(c0749a.text14)) {
+                        if (c0749a.isEnabled40) {
+                            this.stateValue37--;
+                            c0749a.isEnabled40 = false;
                         } else {
-                            this.f2696c++;
-                            c0749a.f2693b = true;
+                            this.stateValue37++;
+                            c0749a.isEnabled40 = true;
                         }
                     }
                 } else {
-                    c0749a.f2693b = str.equals(c0749a.f2692a);
+                    c0749a.isEnabled40 = str.equals(c0749a.text14);
                 }
             }
             if (FilePickerActivity.this.isMultiMode()) {
-                m8023b(this.f2696c == getCount());
+                updateContent60(this.stateValue37 == getCount());
             }
             FilePickerActivity.this.mAdapter.notifyDataSetChanged();
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m8028a(String str, final boolean z, final int i, final List<String> list) {
+        public void updateContent61(String str, final boolean z, final int i, final List<String> list) {
             File file;
             if (TextUtils.isEmpty(str)) {
                 file = FilePickerActivity.EXTERNAL_STORAGE_DIRECTORY;
@@ -438,41 +438,41 @@ public class FilePickerActivity extends SlidingClosableActivity {
             if (!file.exists() && !file.mkdirs()) {
                 LogUtils.debug(FilePickerActivity.TAG, "create " + file + " failed.");
             } else if (file.isDirectory()) {
-                if (FilePickerActivity.this.isMultiMode() && FilePickerActivity.this.mSelectAction.m7150f() != null) {
+                if (FilePickerActivity.this.isMultiMode() && FilePickerActivity.this.mSelectAction.getDataValue() != null) {
                     FilePickerActivity.this.setSelectNoneAction();
                 }
                 final File file2 = file;
-                TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<File, C0749a[]>(file) { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.1
+                TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<File, ItemHolder7[]>(file) { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.1
                     /* JADX INFO: Access modifiers changed from: protected */
                     @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                     /* renamed from: a  reason: avoid collision after fix types in other method */
-                    public C0749a[] inBackground(File file3) {
+                    public ItemHolder7[] inBackground(File file3) {
                         if (file3 == null || !file3.isDirectory()) {
                             return null;
                         }
-                        File[] listFiles = file3.listFiles(C0750b.this.f2698e);
+                        File[] listFiles = file3.listFiles(ListItemAdapter4.this.fileFilter);
                         if (listFiles != null && listFiles.length > 0) {
-                            Arrays.sort(listFiles, C0750b.this.f2699f);
+                            Arrays.sort(listFiles, ListItemAdapter4.this.comparator);
                         }
-                        return C0749a.m8038a(listFiles);
+                        return ItemHolder7.getC0749aArray(listFiles);
                     }
 
                     /* JADX INFO: Access modifiers changed from: protected */
                     @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
                     /* renamed from: a */
-                    public void postExecute(C0749a[] c0749aArr) {
+                    public void postExecute(ItemHolder7[] c0749aArr) {
                         if (c0749aArr == null || c0749aArr.length == 0) {
-                            FilePickerActivity.this.mTextViewHeader.setText(C0750b.this.f2697d);
-                            C0750b.this.m8029a(file2.getAbsolutePath());
+                            FilePickerActivity.this.mTextViewHeader.setText(ListItemAdapter4.this.text13);
+                            ListItemAdapter4.this.refreshListData32(file2.getAbsolutePath());
                             return;
                         }
-                        for (C0749a c0749a : c0749aArr) {
-                            c0749a.f2693b = list.contains(c0749a.f2692a);
+                        for (ItemHolder7 c0749a : c0749aArr) {
+                            c0749a.isEnabled40 = list.contains(c0749a.text14);
                         }
-                        C0750b.this.f2697d = file2.getAbsolutePath();
-                        FilePickerActivity.this.mTextViewHeader.setText(C0750b.this.f2697d);
+                        ListItemAdapter4.this.text13 = file2.getAbsolutePath();
+                        FilePickerActivity.this.mTextViewHeader.setText(ListItemAdapter4.this.text13);
                         FilePickerActivity.this.mTextViewHeaderIcon.setVisibility(file2.getParentFile() == null ? View.INVISIBLE : View.VISIBLE);
-                        FilePickerActivity.this.mAdapter.m8026a(c0749aArr);
+                        FilePickerActivity.this.mAdapter.refreshListData30(c0749aArr);
                         if (z) {
                             if (!FilePickerActivity.this.mPositionsStack.isEmpty()) {
                                 FilePickerActivity.this.mListView.setSelection(((Integer) FilePickerActivity.this.mPositionsStack.pop()).intValue());
@@ -489,16 +489,16 @@ public class FilePickerActivity extends SlidingClosableActivity {
 
         @Override // android.widget.Adapter
         public int getCount() {
-            if (this.f2695b == null) {
+            if (this.c0749aArray == null) {
                 return 0;
             }
-            return this.f2695b.length;
+            return this.c0749aArray.length;
         }
 
         @Override // android.widget.Adapter
         /* renamed from: a */
-        public C0749a getItem(int i) {
-            return this.f2695b[i];
+        public ItemHolder7 getItem(int i) {
+            return this.c0749aArray[i];
         }
 
         @Override // android.widget.Adapter
@@ -508,35 +508,35 @@ public class FilePickerActivity extends SlidingClosableActivity {
 
         @Override // android.widget.Adapter
         public View getView(final int i, View view, ViewGroup viewGroup) {
-            C0755c c0755c;
+            ItemViewHolder3 c0755c;
             if (view == null) {
                 view = LayoutInflater.from(FilePickerActivity.this).inflate(R.layout.mediascan_filepicker_item, viewGroup, false);
-                C0755c c0755c2 = new C0755c((TextView) view.findViewById(R.id.textview_mediascan_filepicker_item_folder), (TextView) view.findViewById(R.id.textview_mediascan_filepicker_item_title), (IconTextView) view.findViewById(R.id.itv_mediascan_filepicker_item));
+                ItemViewHolder3 c0755c2 = new ItemViewHolder3((TextView) view.findViewById(R.id.textview_mediascan_filepicker_item_folder), (TextView) view.findViewById(R.id.textview_mediascan_filepicker_item_title), (IconTextView) view.findViewById(R.id.itv_mediascan_filepicker_item));
                 view.setTag(c0755c2);
                 c0755c = c0755c2;
             } else {
-                c0755c = (C0755c) view.getTag();
+                c0755c = (ItemViewHolder3) view.getTag();
             }
-            C0749a item = getItem(i);
-            c0755c.f2711c.setOnCheckedChangeListener(null);
-            c0755c.f2711c.setChecked(item.f2693b);
-            c0755c.f2711c.setContentDescription("" + i);
-            c0755c.f2711c.setOnCheckedChangeListener(new IconTextView.OnCheckedChangeListener() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.4
+            ItemHolder7 item = getItem(i);
+            c0755c.iconTextView.setOnCheckedChangeListener(null);
+            c0755c.iconTextView.setChecked(item.isEnabled40);
+            c0755c.iconTextView.setContentDescription("" + i);
+            c0755c.iconTextView.setOnCheckedChangeListener(new IconTextView.OnCheckedChangeListener() { // from class: com.sds.android.ttpod.activities.mediascan.FilePickerActivity.b.4
                 @Override // com.sds.android.ttpod.common.widget.IconTextView.OnCheckedChangeListener
                 /* renamed from: a */
                 public void onCheckedChanged(IconTextView iconTextView, boolean z, boolean z2) {
-                    if (i < C0750b.this.f2695b.length && i >= 0) {
-                        C0750b.this.m8029a(C0750b.this.getItem(i).f2692a);
+                    if (i < ListItemAdapter4.this.c0749aArray.length && i >= 0) {
+                        ListItemAdapter4.this.refreshListData32(ListItemAdapter4.this.getItem(i).text14);
                     }
                 }
             });
-            c0755c.f2710b.setText(FileUtils.getFilename(item.f2692a));
-            if (new File(item.f2692a).isDirectory()) {
-                c0755c.f2709a.setBackgroundResource(R.drawable.img_mediascan_item_folder);
-                c0755c.f2709a.setText("");
+            c0755c.textView3.setText(FileUtils.getFilename(item.text14));
+            if (new File(item.text14).isDirectory()) {
+                c0755c.textView2.setBackgroundResource(R.drawable.img_mediascan_item_folder);
+                c0755c.textView2.setText("");
             } else {
-                c0755c.f2709a.setBackgroundResource(R.drawable.img_mediascan_item_file);
-                c0755c.f2709a.setText(FileUtils.getSuffix(item.f2692a.toUpperCase(Locale.US)));
+                c0755c.textView2.setBackgroundResource(R.drawable.img_mediascan_item_file);
+                c0755c.textView2.setText(FileUtils.getSuffix(item.text14.toUpperCase(Locale.US)));
             }
             return view;
         }
@@ -544,55 +544,55 @@ public class FilePickerActivity extends SlidingClosableActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.mediascan.FilePickerActivity$c */
     /* loaded from: classes.dex */
-    private static final class C0755c {
+    private static final class ItemViewHolder3 {
 
         /* renamed from: a */
-        private TextView f2709a;
+        private TextView textView2;
 
         /* renamed from: b */
-        private TextView f2710b;
+        private TextView textView3;
 
         /* renamed from: c */
-        private IconTextView f2711c;
+        private IconTextView iconTextView;
 
-        private C0755c(TextView textView, TextView textView2, IconTextView iconTextView) {
-            this.f2709a = textView;
-            this.f2710b = textView2;
-            this.f2711c = iconTextView;
-            this.f2711c.setText(R.string.icon_unchecked, R.string.icon_checked);
-            this.f2711c.setCheckable(true);
+        private ItemViewHolder3(TextView textView, TextView textView2, IconTextView iconTextView) {
+            this.textView2 = textView;
+            this.textView3 = textView2;
+            this.iconTextView = iconTextView;
+            this.iconTextView.setText(R.string.icon_unchecked, R.string.icon_checked);
+            this.iconTextView.setCheckable(true);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: com.sds.android.ttpod.activities.mediascan.FilePickerActivity$a */
     /* loaded from: classes.dex */
-    public static final class C0749a {
+    public static final class ItemHolder7 {
 
         /* renamed from: a */
-        private String f2692a;
+        private String text14;
 
         /* renamed from: b */
-        private boolean f2693b;
+        private boolean isEnabled40;
 
-        private C0749a(String str) {
+        private ItemHolder7(String str) {
             this(str, false);
         }
 
-        private C0749a(String str, boolean z) {
-            this.f2692a = str;
-            this.f2693b = z;
+        private ItemHolder7(String str, boolean z) {
+            this.text14 = str;
+            this.isEnabled40 = z;
         }
 
         /* renamed from: a */
-        public static C0749a[] m8038a(File[] fileArr) {
+        public static ItemHolder7[] getC0749aArray(File[] fileArr) {
             if (fileArr == null || fileArr.length == 0) {
                 return null;
             }
             int length = fileArr.length;
-            C0749a[] c0749aArr = new C0749a[length];
+            ItemHolder7[] c0749aArr = new ItemHolder7[length];
             for (int i = 0; i < length; i++) {
-                c0749aArr[i] = new C0749a(fileArr[i].getAbsolutePath());
+                c0749aArr[i] = new ItemHolder7(fileArr[i].getAbsolutePath());
             }
             return c0749aArr;
         }

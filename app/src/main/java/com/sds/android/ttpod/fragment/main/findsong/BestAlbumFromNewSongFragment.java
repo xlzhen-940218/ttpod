@@ -50,21 +50,21 @@ public class BestAlbumFromNewSongFragment extends SlidingClosableFragment {
         this.mViewPager = (ViewPager) this.mRootView.findViewById(R.id.viewpager);
         this.mSlidingTabHost = (SlidingTabHost) this.mRootView.findViewById(R.id.sliding_tabs_host_best_album);
         this.mStateLoadingView = (StateView) this.mRootView.findViewById(R.id.best_album_load_view);
-        this.mStateLoadingView.setOnRetryRequestListener(new StateView.InterfaceC2247a() { // from class: com.sds.android.ttpod.fragment.main.findsong.BestAlbumFromNewSongFragment.1
+        this.mStateLoadingView.setOnRetryRequestListener(new StateView.ActionCallback22() { // from class: com.sds.android.ttpod.fragment.main.findsong.BestAlbumFromNewSongFragment.1
             @Override // com.sds.android.ttpod.widget.StateView.InterfaceC2247a
             /* renamed from: a */
-            public void mo1450a() {
+            public void performAction61() {
                 BestAlbumFromNewSongFragment.this.loadData();
             }
         });
-        getActionBarController().m7189b(R.string.best_album);
+        getActionBarController().updateContent18(R.string.best_album);
         loadData();
         return this.mRootView;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void loadData() {
-        this.mStateLoadingView.setState(StateView.EnumC2248b.LOADING);
+        this.mStateLoadingView.setState(StateView.ResultStatus.LOADING);
         CommandCenter.getInstance().execute(new Command(CommandID.REQUEST_NEW_SONG_CATEGORY_PUBLISH_LIST, new Object[0]));
     }
 
@@ -85,11 +85,11 @@ public class BestAlbumFromNewSongFragment extends SlidingClosableFragment {
         if (firstPublishNewSongCategoryResult.isSuccess()) {
             this.mResult = firstPublishNewSongCategoryResult;
             bindView();
-            this.mStateLoadingView.setState(StateView.EnumC2248b.SUCCESS);
+            this.mStateLoadingView.setState(StateView.ResultStatus.SUCCESS);
             this.mStateLoadingView.setVisibility(View.GONE);
             return;
         }
-        this.mStateLoadingView.setState(StateView.EnumC2248b.FAILED);
+        this.mStateLoadingView.setState(StateView.ResultStatus.FAILED);
     }
 
     private void attachSlidingTabHost(SlidingTabHost slidingTabHost, ViewPager viewPager) {
@@ -116,14 +116,14 @@ public class BestAlbumFromNewSongFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onDestroyView() {
         if (this.mMainFragmentPagerAdapter != null) {
-            this.mMainFragmentPagerAdapter.m7428a();
+            this.mMainFragmentPagerAdapter.performAction();
         }
         super.onDestroyView();
         if (this.mResult != null && this.mResult.getSingleList() == null) {
         }
     }
 
-    private List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {
+    private List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders() {
         ArrayList arrayList = new ArrayList();
         ArrayList<MusicCircleFirstPublish> singleList = this.mResult.getSingleList();
         Iterator<MusicCircleFirstPublish> it = singleList.iterator();
@@ -132,7 +132,7 @@ public class BestAlbumFromNewSongFragment extends SlidingClosableFragment {
             PostDetailFragment createById = PostDetailFragment.createById(next.getMsgId(), "BestAlbum");
             createById.initBundle(next.getTitle(), String.valueOf(next.getMsgId()));
             createById.setPage(next.getTitle());
-            arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, next.getTitle(), 0, createById));
+            arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, next.getTitle(), 0, createById));
         }
         this.mViewPager.setOffscreenPageLimit(singleList.size());
         return arrayList;

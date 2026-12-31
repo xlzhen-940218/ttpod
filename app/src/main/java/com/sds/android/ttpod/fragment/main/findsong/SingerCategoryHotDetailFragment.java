@@ -32,7 +32,7 @@ public class SingerCategoryHotDetailFragment extends ListLoadingFragment<SingerD
 
     public SingerCategoryHotDetailFragment(String str, int i) {
         super(CommandID.GET_SINGER_CATEGORY_DETAIL, CommandID.UPDATE_SINGER_CATEGORY_DETAIL, null);
-        setAdapter(new C1571a());
+        setAdapter(new ListItemAdapter23());
         this.mId = i;
         this.mTitle = str;
     }
@@ -90,13 +90,13 @@ public class SingerCategoryHotDetailFragment extends ListLoadingFragment<SingerD
 
     /* renamed from: com.sds.android.ttpod.fragment.main.findsong.SingerCategoryHotDetailFragment$a */
     /* loaded from: classes.dex */
-    private class C1571a extends BaseListAdapter<SingerData> {
+    private class ListItemAdapter23 extends BaseListAdapter<SingerData> {
 
         /* renamed from: e */
-        private View.OnClickListener f5240e;
+        private View.OnClickListener onClickListener14;
 
-        private C1571a() {
-            this.f5240e = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.SingerCategoryHotDetailFragment.a.1
+        private ListItemAdapter23() {
+            this.onClickListener14 = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.SingerCategoryHotDetailFragment.a.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
                     SingerCategoryHotDetailFragment.this.performSingerClick((SingerData) view.getTag(R.id.view_bind_data));
@@ -117,7 +117,7 @@ public class SingerCategoryHotDetailFragment extends ListLoadingFragment<SingerD
         /* renamed from: a */
         protected View getConvertView(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             View inflate = this.layoutInflater.inflate(R.layout.singer_hot_list_item, viewGroup, false);
-            inflate.setTag(new NewSongPublishFragment.C1542b[]{new NewSongPublishFragment.C1542b(inflate.findViewById(R.id.song_item1)), new NewSongPublishFragment.C1542b(inflate.findViewById(R.id.song_item2)), new NewSongPublishFragment.C1542b(inflate.findViewById(R.id.song_item3)), new NewSongPublishFragment.C1542b(inflate.findViewById(R.id.song_item4))});
+            inflate.setTag(new NewSongPublishFragment.ViewHolder17[]{new NewSongPublishFragment.ViewHolder17(inflate.findViewById(R.id.song_item1)), new NewSongPublishFragment.ViewHolder17(inflate.findViewById(R.id.song_item2)), new NewSongPublishFragment.ViewHolder17(inflate.findViewById(R.id.song_item3)), new NewSongPublishFragment.ViewHolder17(inflate.findViewById(R.id.song_item4))});
             return inflate;
         }
 
@@ -126,45 +126,45 @@ public class SingerCategoryHotDetailFragment extends ListLoadingFragment<SingerD
         /* renamed from: a  reason: avoid collision after fix types in other method */
         public void buildDataUI(View view, SingerData singerData, int i) {
             if (this.dataList != null) {
-                NewSongPublishFragment.C1542b[] c1542bArr = (NewSongPublishFragment.C1542b[]) view.getTag();
+                NewSongPublishFragment.ViewHolder17[] c1542bArr = (NewSongPublishFragment.ViewHolder17[]) view.getTag();
                 int i2 = i * 4;
-                m5574a(c1542bArr[0], i2);
-                m5574a(c1542bArr[1], i2 + 1);
-                m5574a(c1542bArr[2], i2 + 2);
-                m5574a(c1542bArr[3], i2 + 3);
+                applyThemeStyle12(c1542bArr[0], i2);
+                applyThemeStyle12(c1542bArr[1], i2 + 1);
+                applyThemeStyle12(c1542bArr[2], i2 + 2);
+                applyThemeStyle12(c1542bArr[3], i2 + 3);
             }
         }
 
         /* renamed from: a */
-        private void m5574a(NewSongPublishFragment.C1542b c1542b, int i) {
+        private void applyThemeStyle12(NewSongPublishFragment.ViewHolder17 c1542b, int i) {
             if (c1542b != null && i < this.dataList.size()) {
                 SingerData singerData = (SingerData) this.dataList.get(i);
-                m5573a(c1542b, true);
-                c1542b.m5608d().setVisibility(View.INVISIBLE);
-                c1542b.m5612b().setText(singerData.getName());
-                c1542b.m5614a().setTag(R.id.view_bind_data, singerData);
-                c1542b.m5614a().setOnClickListener(this.f5240e);
-                ThemeManager.applyTheme(c1542b.m5612b(), ThemeElement.COMMON_CONTENT_TEXT);
-                ImageView m5610c = c1542b.m5610c();
-                if (!ListViewUtils.setPlaceholderIfScrolling(m5610c, (int) R.drawable.img_background_song_publish)) {
+                handleC1542b(c1542b, true);
+                c1542b.getFirstPublishFlag().setVisibility(View.INVISIBLE);
+                c1542b.getItemName2().setText(singerData.getName());
+                c1542b.getItemClickView().setTag(R.id.view_bind_data, singerData);
+                c1542b.getItemClickView().setOnClickListener(this.onClickListener14);
+                ThemeManager.applyTheme(c1542b.getItemName2(), ThemeElement.COMMON_CONTENT_TEXT);
+                ImageView getItemPicture2 = c1542b.getItemPicture2();
+                if (!ListViewUtils.setPlaceholderIfScrolling(getItemPicture2, (int) R.drawable.img_background_song_publish)) {
                     int m7225c = DisplayUtils.getWidth() / 4;
-                    ImageCacheUtils.displayImage(m5610c, ArtistUtils.getSingerPicUrl(singerData.getId()), m7225c, m7225c, (int) R.drawable.img_background_song_publish, (int) R.anim.fade_in);
+                    ImageCacheUtils.displayImage(getItemPicture2, ArtistUtils.getSingerPicUrl(singerData.getId()), m7225c, m7225c, (int) R.drawable.img_background_song_publish, (int) R.anim.fade_in);
                     return;
                 }
                 return;
             }
-            m5573a(c1542b, false);
+            handleC1542b(c1542b, false);
         }
 
         /* renamed from: a */
         @SuppressLint("WrongConstant")
-        private void m5573a(NewSongPublishFragment.C1542b c1542b, boolean z) {
+        private void handleC1542b(NewSongPublishFragment.ViewHolder17 c1542b, boolean z) {
             if (c1542b != null) {
                 int i = z ? 0 : 4;
-                c1542b.m5608d().setVisibility(i);
-                c1542b.m5612b().setVisibility(i);
-                c1542b.m5614a().setVisibility(i);
-                c1542b.m5610c().setVisibility(i);
+                c1542b.getFirstPublishFlag().setVisibility(i);
+                c1542b.getItemName2().setVisibility(i);
+                c1542b.getItemClickView().setVisibility(i);
+                c1542b.getItemPicture2().setVisibility(i);
             }
         }
     }

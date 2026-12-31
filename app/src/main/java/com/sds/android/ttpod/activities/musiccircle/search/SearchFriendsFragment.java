@@ -30,7 +30,7 @@ public class SearchFriendsFragment extends SlidingClosableFragment {
     }
 
     private void initView(View view) {
-        getActionBarController().m7189b(R.string.musiccircle_search_title);
+        getActionBarController().updateContent18(R.string.musiccircle_search_title);
         this.mSearchContentInput = (EditText) view.findViewById(R.id.edittext_username);
         this.mSearchContentInput.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: com.sds.android.ttpod.activities.musiccircle.search.SearchFriendsFragment.1
             @Override // android.widget.TextView.OnEditorActionListener
@@ -44,10 +44,10 @@ public class SearchFriendsFragment extends SlidingClosableFragment {
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
                 SearchFriendsFragment.this.search();
-                MusicCircleStatistic.m7960o();
+                MusicCircleStatistic.performAction7();
             }
         });
-        MusicCircleStatistic.m7961n();
+        MusicCircleStatistic.performAction8();
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -58,7 +58,7 @@ public class SearchFriendsFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onBackPressed() {
         super.onBackPressed();
-        MusicCircleStatistic.m7959p();
+        MusicCircleStatistic.performAction6();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -66,7 +66,7 @@ public class SearchFriendsFragment extends SlidingClosableFragment {
         if (EnvironmentUtils.DeviceConfig.isConnected()) {
             String obj = this.mSearchContentInput.getText().toString();
             if (StringUtils.isEmpty(obj)) {
-                PopupsUtils.m6760a((int) R.string.social_search_empty);
+                PopupsUtils.updateContent((int) R.string.social_search_empty);
                 return;
             }
             Bundle bundle = new Bundle();
@@ -77,7 +77,7 @@ public class SearchFriendsFragment extends SlidingClosableFragment {
             hideSoftInput();
             return;
         }
-        PopupsUtils.m6760a((int) R.string.network_error);
+        PopupsUtils.updateContent((int) R.string.network_error);
     }
 
     private void hideSoftInput() {

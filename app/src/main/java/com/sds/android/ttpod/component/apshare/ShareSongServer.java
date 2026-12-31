@@ -21,48 +21,48 @@ import java.util.concurrent.Executors;
 
 /* renamed from: com.sds.android.ttpod.component.apshare.g */
 /* loaded from: classes.dex */
-public class ShareSongServer implements SocketServer.InterfaceC1130b {
+public class ShareSongServer implements SocketServer.ActionCallback2 {
 
     /* renamed from: c */
-    private DataTransferListener f3764c;
+    private DataTransferListener dataTransferListener;
 
     /* renamed from: d */
-    private ClientConnectListener f3765d;
+    private ClientConnectListener clientConnectListener;
 
     /* renamed from: e */
-    private List<MediaItem> f3766e;
+    private List<MediaItem> mediaItemList;
 
     /* renamed from: f */
-    private SocketServer f3767f;
+    private SocketServer socketServer;
 
     /* renamed from: h */
-    private List<String> f3769h;
+    private List<String> stringList;
 
     /* renamed from: a */
-    private ExecutorService f3762a = Executors.newFixedThreadPool(3);
+    private ExecutorService executorService = Executors.newFixedThreadPool(3);
 
     /* renamed from: b */
-    private ExecutorService f3763b = Executors.newFixedThreadPool(3);
+    private ExecutorService executorService2 = Executors.newFixedThreadPool(3);
 
     /* renamed from: g */
-    private Handler f3768g = new Handler(Looper.getMainLooper());
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     public ShareSongServer(List<MediaItem> list, DataTransferListener dataTransferListener, ClientConnectListener clientConnectListener, int i) {
-        this.f3766e = list;
-        this.f3764c = dataTransferListener;
-        this.f3765d = clientConnectListener;
-        this.f3767f = new SocketServer(this, i);
+        this.mediaItemList = list;
+        this.dataTransferListener = dataTransferListener;
+        this.clientConnectListener = clientConnectListener;
+        this.socketServer = new SocketServer(this, i);
     }
 
     @Override // com.sds.android.ttpod.component.apshare.SocketServer.InterfaceC1130b
     /* renamed from: a */
-    public void mo5777a(final Socket socket) {
-        this.f3762a.execute(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.g.1
+    public void handleSocket2(final Socket socket) {
+        this.executorService.execute(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.g.1
             @Override // java.lang.Runnable
             public void run() {
                 try {
                     try {
-                        ShareSongServer.this.m7065b(socket);
+                        ShareSongServer.this.handleSocket(socket);
                         try {
                             if (socket != null && socket.isClosed()) {
                                 socket.close();
@@ -101,7 +101,7 @@ public class ShareSongServer implements SocketServer.InterfaceC1130b {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void m7065b(Socket socket) throws Exception {
+    public void handleSocket(Socket socket) throws Exception {
          SendSongHandler sendSongHandler;
         Exception e;
         String readLine;
@@ -109,17 +109,17 @@ public class ShareSongServer implements SocketServer.InterfaceC1130b {
         String readLine2 = bufferedReader.readLine();
         LogUtils.info("ShareSongServer", "server receive message: " + readLine2 + ", tid = " + Process.myTid());
         if (readLine2.equals("get_share_song_list")) {
-            m7068a(socket.getOutputStream());
+            handleOutputStream2(socket.getOutputStream());
         } else if (readLine2.equals("download_song")) {
             try {
-                sendSongHandler = new SendSongHandler(socket.getOutputStream(), this.f3764c, ApShareUtils.m7118a(bufferedReader));
+                sendSongHandler = new SendSongHandler(socket.getOutputStream(), this.dataTransferListener, ApShareUtils.getTransmittableMediaItem2(bufferedReader));
             } catch (Exception e2) {
                 sendSongHandler = null;
                 e = e2;
             }
             try {
                 SendSongHandler finalSendSongHandler = sendSongHandler;
-                this.f3763b.submit(new Callable<Boolean>() { // from class: com.sds.android.ttpod.component.apshare.g.2
+                this.executorService2.submit(new Callable<Boolean>() { // from class: com.sds.android.ttpod.component.apshare.g.2
                     @Override // java.util.concurrent.Callable
                     /* renamed from: a */
                     public Boolean call() throws Exception {
@@ -138,27 +138,27 @@ public class ShareSongServer implements SocketServer.InterfaceC1130b {
             readLine = bufferedReader.readLine();
             LogUtils.info("ShareSongServer", "msg: " + readLine);
             if (!readLine.equals("download_cancel")) {
-                sendSongHandler.m7075a();
+                sendSongHandler.performAction();
             }
         } else if (readLine2.equals("who_am_i") || readLine2.equals("disconnect")) {
-            if (this.f3769h != null && this.f3769h.contains(socket.getInetAddress().toString().replace("/", ""))) {
-                m7067a(socket.getOutputStream(), "black_list");
+            if (this.stringList != null && this.stringList.contains(socket.getInetAddress().toString().replace("/", ""))) {
+                handleOutputStream(socket.getOutputStream(), "black_list");
                 return;
             }
-            m7069a(bufferedReader, readLine2);
-            m7067a(socket.getOutputStream(), "end");
+            handleBufferedReader(bufferedReader, readLine2);
+            handleOutputStream(socket.getOutputStream(), "end");
         }
     }
 
     /* renamed from: a */
-    private void m7068a(OutputStream outputStream) {
+    private void handleOutputStream2(OutputStream outputStream) {
         try {
-            if (this.f3766e != null) {
+            if (this.mediaItemList != null) {
                 PrintWriter printWriter = new PrintWriter(outputStream);
-                printWriter.print(this.f3766e.size() + "\r\n");
+                printWriter.print(this.mediaItemList.size() + "\r\n");
                 printWriter.flush();
-                for (MediaItem mediaItem : this.f3766e) {
-                    ApShareUtils.m7117a(outputStream, new TransmittableMediaItem(mediaItem));
+                for (MediaItem mediaItem : this.mediaItemList) {
+                    ApShareUtils.handleOutputStream(outputStream, new TransmittableMediaItem(mediaItem));
                 }
             }
         } catch (Exception e) {
@@ -167,17 +167,17 @@ public class ShareSongServer implements SocketServer.InterfaceC1130b {
     }
 
     /* renamed from: a */
-    private void m7069a(BufferedReader bufferedReader, final String str) {
+    private void handleBufferedReader(BufferedReader bufferedReader, final String str) {
         try {
             final ClientModel clientModel = (ClientModel) JSONUtils.fromJson(bufferedReader.readLine(), ClientModel.class);
-            if (clientModel != null && this.f3765d != null && this.f3768g != null) {
-                this.f3768g.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.g.3
+            if (clientModel != null && this.clientConnectListener != null && this.handler != null) {
+                this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.component.apshare.g.3
                     @Override // java.lang.Runnable
                     public void run() {
                         if (str.equals("who_am_i")) {
-                            ShareSongServer.this.f3765d.onConnected(clientModel);
+                            ShareSongServer.this.clientConnectListener.onConnected(clientModel);
                         } else if (str.equals("disconnect")) {
-                            ShareSongServer.this.f3765d.onDisconnected(clientModel);
+                            ShareSongServer.this.clientConnectListener.onDisconnected(clientModel);
                         }
                     }
                 });
@@ -188,19 +188,19 @@ public class ShareSongServer implements SocketServer.InterfaceC1130b {
     }
 
     /* renamed from: a */
-    private void m7067a(OutputStream outputStream, String str) {
+    private void handleOutputStream(OutputStream outputStream, String str) {
         PrintWriter printWriter = new PrintWriter(outputStream);
         printWriter.print(str + "\r\n");
         printWriter.flush();
     }
 
     /* renamed from: a */
-    public void m7072a() {
-        this.f3767f.m7058a();
+    public void performAction3() {
+        this.socketServer.performAction2();
     }
 
     /* renamed from: a */
-    public void m7066a(List<String> list) {
-        this.f3769h = list;
+    public void setStringList(List<String> list) {
+        this.stringList = list;
     }
 }

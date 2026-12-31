@@ -12,39 +12,39 @@ import com.sds.android.ttpod.common.p082a.BaseDialog;
 public class SeekBarDialog extends BaseDialog {
 
     /* renamed from: a */
-    private TextView f3990a;
+    private TextView dialogDisplay;
 
     /* renamed from: b */
-    private SeekBar f3991b;
+    private SeekBar dialogSeekbar;
 
     /* renamed from: c */
-    private String f3992c;
+    private String text5;
 
     /* renamed from: d */
-    private int f3993d;
+    private int stateValue12;
 
     /* renamed from: e */
-    private int f3994e;
+    private int stateValue13;
 
     /* renamed from: f */
-    private int f3995f;
+    private int stateValue14;
 
     /* renamed from: g */
-    private int f3996g;
+    private int stateValue15;
 
     /* renamed from: h */
-    private int f3997h;
+    private int stateValue16;
 
     /* renamed from: i */
-    private int f3998i;
+    private int stateValue17;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public SeekBarDialog(Context context, int i, int i2, int i3, int i4, String str, OnClickListener<SeekBarDialog> onClickListener) {
         super(context);
         int i5;
         int i6 = 1000;
-        this.f3997h = 1;
-        this.f3998i = 1;
+        this.stateValue16 = 1;
+        this.stateValue17 = 1;
         if (i3 <= i) {
             throw new IllegalArgumentException("maxProgress must be > minProgress");
         }
@@ -58,38 +58,38 @@ public class SeekBarDialog extends BaseDialog {
             throw new IllegalArgumentException("step must be > 0");
         }
         setOKCancelButton(R.string.ok, onClickListener, R.string.cancel, (OnClickListener) null);
-        this.f3992c = str;
-        this.f3993d = i2;
-        this.f3994e = i3 - i;
-        if (this.f3994e <= 1000) {
-            this.f3996g = 1000 / this.f3994e;
-            this.f3995f = this.f3996g * i;
-            i5 = this.f3996g * this.f3993d;
+        this.text5 = str;
+        this.stateValue12 = i2;
+        this.stateValue13 = i3 - i;
+        if (this.stateValue13 <= 1000) {
+            this.stateValue15 = 1000 / this.stateValue13;
+            this.stateValue14 = this.stateValue15 * i;
+            i5 = this.stateValue15 * this.stateValue12;
         } else {
-            this.f3996g = i4;
-            this.f3995f = i;
+            this.stateValue15 = i4;
+            this.stateValue14 = i;
             i6 = i3 - i;
-            i5 = this.f3993d - i;
+            i5 = this.stateValue12 - i;
         }
-        this.f3991b.setMax(i6);
-        this.f3991b.setProgress(i5);
-        m6784e();
-        this.f3991b.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.component.d.a.p.1
+        this.dialogSeekbar.setMax(i6);
+        this.dialogSeekbar.setProgress(i5);
+        performAction();
+        this.dialogSeekbar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.component.d.a.p.1
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onProgressChanged(SeekBar seekBar, int i7, boolean z) {
-                if (SeekBarDialog.this.f3994e <= 1000) {
-                    int i8 = (SeekBarDialog.this.f3995f + i7) / SeekBarDialog.this.f3996g;
-                    if (SeekBarDialog.this.f3993d != i8) {
-                        SeekBarDialog.this.f3993d = i8;
-                        SeekBarDialog.this.m6784e();
+                if (SeekBarDialog.this.stateValue13 <= 1000) {
+                    int i8 = (SeekBarDialog.this.stateValue14 + i7) / SeekBarDialog.this.stateValue15;
+                    if (SeekBarDialog.this.stateValue12 != i8) {
+                        SeekBarDialog.this.stateValue12 = i8;
+                        SeekBarDialog.this.performAction();
                         return;
                     }
                     return;
                 }
-                int i9 = ((i7 / SeekBarDialog.this.f3996g) * SeekBarDialog.this.f3996g) + SeekBarDialog.this.f3995f;
-                if (SeekBarDialog.this.f3993d != i9) {
-                    SeekBarDialog.this.f3993d = i9;
-                    SeekBarDialog.this.m6784e();
+                int i9 = ((i7 / SeekBarDialog.this.stateValue15) * SeekBarDialog.this.stateValue15) + SeekBarDialog.this.stateValue14;
+                if (SeekBarDialog.this.stateValue12 != i9) {
+                    SeekBarDialog.this.stateValue12 = i9;
+                    SeekBarDialog.this.performAction();
                 }
             }
 
@@ -104,35 +104,35 @@ public class SeekBarDialog extends BaseDialog {
     }
 
     /* renamed from: a */
-    public void m6792a(int i, int i2) {
-        this.f3997h = i;
-        this.f3998i = i2;
-        m6784e();
+    public void updateContent2(int i, int i2) {
+        this.stateValue16 = i;
+        this.stateValue17 = i2;
+        performAction();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: e */
-    public void m6784e() {
+    public void performAction() {
         String str;
-        if (this.f3997h == 1) {
-            str = this.f3993d + this.f3992c;
+        if (this.stateValue16 == 1) {
+            str = this.stateValue12 + this.text5;
         } else {
-            str = ((1.0f * this.f3993d) / this.f3997h) + this.f3992c;
+            str = ((1.0f * this.stateValue12) / this.stateValue16) + this.text5;
         }
-        this.f3990a.setText(str);
+        this.dialogDisplay.setText(str);
     }
 
     /* renamed from: b */
-    public int m6789b() {
-        return this.f3993d;
+    public int getStateValue12() {
+        return this.stateValue12;
     }
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog
     /* renamed from: a */
     protected View inflate(Context context) {
         View inflate = View.inflate(context, R.layout.dialog_body_seekbar, null);
-        this.f3990a = (TextView) inflate.findViewById(R.id.dialog_display);
-        this.f3991b = (SeekBar) inflate.findViewById(R.id.dialog_seekbar);
+        this.dialogDisplay = (TextView) inflate.findViewById(R.id.dialog_display);
+        this.dialogSeekbar = (SeekBar) inflate.findViewById(R.id.dialog_seekbar);
         return inflate;
     }
 

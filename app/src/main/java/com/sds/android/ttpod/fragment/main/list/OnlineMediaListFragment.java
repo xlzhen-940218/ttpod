@@ -46,8 +46,8 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
     protected DataListFooterView mFooterView;
     private String mModule;
     protected View mNodataView;
-    private InterfaceC1666a mOnDataRequestListener;
-    private InterfaceC1668c mOnNextPageListener;
+    private ActionCallback40 mOnDataRequestListener;
+    private ActionCallback41 mOnNextPageListener;
     private String mOrigin;
     private String mPlayingGroupID;
     private String mPlayingMediaID;
@@ -74,9 +74,9 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC1666a {
+    public interface ActionCallback40 {
         /* renamed from: a */
-        void mo5420a();
+        void performAction72();
     }
 
     /* renamed from: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment$b */
@@ -84,9 +84,9 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC1668c {
+    public interface ActionCallback41 {
         /* renamed from: a */
-        void mo5452a(int i);
+        void updateContent64(int i);
     }
 
     public String getOrigin() {
@@ -150,7 +150,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
             setViewTagHolder(view);
         }
         MediaItemViewHolder mediaItemViewHolder = (MediaItemViewHolder) view.getTag();
-        mediaItemViewHolder.m6970a(this.mListView, mediaItem, i, (this.mMediaItemList instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) this.mMediaItemList).isLoadFinished());
+        mediaItemViewHolder.handleActionExpandableListView(this.mListView, mediaItem, i, (this.mMediaItemList instanceof AsyncLoadMediaItemList) && ((AsyncLoadMediaItemList) this.mMediaItemList).isLoadFinished());
         if (StringUtils.isEmpty(this.mPlayingGroupID)) {
             this.mPlayingGroupID = Preferences.getLocalGroupId();
         }
@@ -160,8 +160,8 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         if (!StringUtils.equals(this.mGroupID, this.mPlayingGroupID) || !StringUtils.equals(this.mPlayingMediaID, mediaItem.getID())) {
             z = false;
         }
-        mediaItemViewHolder.m6971a(mediaItem, this.mPlayStatus, z);
-        mediaItemViewHolder.m6962c(mediaItem);
+        mediaItemViewHolder.handleMediaItem(mediaItem, this.mPlayStatus, z);
+        mediaItemViewHolder.applyThemeStyle6(mediaItem);
         setMenuClickEvent(mediaItem, mediaItemViewHolder);
         view.setSelected(z);
         return view;
@@ -190,7 +190,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
 
     private void setMediaMenu(final MediaItem mediaItem, MediaItemMenuHolder mediaItemMenuHolder, final int i) {
         boolean hasOutList = mediaItem.hasOutList();
-        mediaItemMenuHolder.m6977a(mediaItem);
+        mediaItemMenuHolder.handleMediaItem2(mediaItem);
         View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
@@ -207,12 +207,12 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
                 OnlineMediaListFragment.this.showRightContextMenu(mediaItem);
             }
         };
-        if (mediaItemMenuHolder.m6981a() != null) {
-            MediaMenuLayout m6981a = mediaItemMenuHolder.m6981a();
+        if (mediaItemMenuHolder.getMediaMenuLayout() != null) {
+            MediaMenuLayout getMediaMenuLayout = mediaItemMenuHolder.getMediaMenuLayout();
             if (!hasOutList) {
                 onClickListener = onClickListener2;
             }
-            m6981a.m1231a(R.id.media_menu_download, onClickListener);
+            getMediaMenuLayout.setupClickListeners(R.id.media_menu_download, onClickListener);
         }
     }
 
@@ -289,7 +289,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
     @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
     public void onReloadData() {
         if (this.mOnDataRequestListener != null) {
-            this.mOnDataRequestListener.mo5420a();
+            this.mOnDataRequestListener.performAction72();
         }
     }
 
@@ -358,7 +358,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
     public void popupCopyrightDialog(MediaItem mediaItem) {
         //SearchStatistic.m4948a(mediaItem);
         //new SUserEvent("PAGE_CLICK", SAction.ACTION_CLICK_SHOW_COPYRIGHT_DIALOG.getValue(), SPage.PAGE_DIALOG_COPYRIGHT.getValue()).post();
-        new CensorHandler(getActivity(), mediaItem).m6949a();
+        new CensorHandler(getActivity(), mediaItem).performAction3();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -398,7 +398,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         if (this.mOrigin != null && this.mModule != null) {
             //StatisticUtils.m4907a(this.mModule, "menu", this.mOrigin, 0L, //OnlineMediaStatistic.m5029f(), mediaItem.getTitle(), UUID.randomUUID().toString());
         }
-        new DownloadMenuHandler(getActivity()).m6927a(mediaItem, getDownloadOrigin());
+        new DownloadMenuHandler(getActivity()).savePreferenceValue(mediaItem, getDownloadOrigin());
     }
 
     @Override // com.sds.android.ttpod.fragment.main.list.AbsMediaListFragment
@@ -426,7 +426,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
             if (this.mPager.getCurrentPage() > 1) {
                 getMediaItemList().addAll(list);
                 if (this.mFooterView != null) {
-                    this.mFooterView.m1873c();
+                    this.mFooterView.performAction2();
                 }
             } else {
                 setMediaList(list);
@@ -457,27 +457,27 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         final StateView stateView = getStateView();
         if (list == null) {
             if (num.intValue() == -1) {
-                stateView.setState(StateView.EnumC2248b.LOADING);
+                stateView.setState(StateView.ResultStatus.LOADING);
                 return;
             }
-            stateView.setState(StateView.EnumC2248b.FAILED);
+            stateView.setState(StateView.ResultStatus.FAILED);
             configFailedView(getFailedView());
         } else if (list.size() == 0) {
             if (num.intValue() == 1) {
-                stateView.setState(StateView.EnumC2248b.NO_DATA);
+                stateView.setState(StateView.ResultStatus.NO_DATA);
                 configNodataView(this.mNodataView);
                 return;
             }
-            stateView.setState(StateView.EnumC2248b.LOADING);
+            stateView.setState(StateView.ResultStatus.LOADING);
             stateView.postDelayed(new Runnable() { // from class: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.6
                 @Override // java.lang.Runnable
                 public void run() {
-                    stateView.setState(StateView.EnumC2248b.FAILED);
+                    stateView.setState(StateView.ResultStatus.FAILED);
                     OnlineMediaListFragment.this.configFailedView(OnlineMediaListFragment.this.getFailedView());
                 }
             }, 200L);
         } else if (list.size() > 0) {
-            stateView.setState(StateView.EnumC2248b.SUCCESS);
+            stateView.setState(StateView.ResultStatus.SUCCESS);
             configListFooterView(getListFooterView());
         }
     }
@@ -517,13 +517,13 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
             if (i >= 1 && i >= this.mPager.getStartPage() && i <= this.mPager.getLastPage()) {
                 this.mIsLoading = true;
                 if (this.mFooterView != null && this.mNeedShowFootAnimation) {
-                    this.mFooterView.m1877a();
+                    this.mFooterView.performAction4();
                     this.mFooterView.setOnClickListener(null);
                 }
                 onRequestPage(i);
                 this.mPager.setCurrentPage(i);
                 if (this.mOnNextPageListener != null) {
-                    this.mOnNextPageListener.mo5452a(i);
+                    this.mOnNextPageListener.updateContent64(i);
                 }
             }
         }
@@ -535,14 +535,14 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
 
     public void showLastPageFooterText() {
         if (this.mFooterView != null && getMediaItemList() != null) {
-            this.mFooterView.m1875a(getString(R.string.count_of_media, Integer.valueOf(getMediaItemList().size())));
+            this.mFooterView.updateContent(getString(R.string.count_of_media, Integer.valueOf(getMediaItemList().size())));
             this.mFooterView.setOnClickListener(null);
         }
     }
 
     private void showNotFirstPageError() {
         if (this.mFooterView != null) {
-            this.mFooterView.m1874b();
+            this.mFooterView.performAction3();
             this.mFooterView.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.list.OnlineMediaListFragment.8
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
@@ -564,7 +564,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         this.mPager.setTotalPages(VIPPolicy.Entry.MAX_LIMIT);
     }
 
-    public void setOnNextPageListener(InterfaceC1668c interfaceC1668c) {
+    public void setOnNextPageListener(ActionCallback41 interfaceC1668c) {
         this.mOnNextPageListener = interfaceC1668c;
     }
 
@@ -580,7 +580,7 @@ public class OnlineMediaListFragment extends AbsMediaListFragment {
         }
     }
 
-    public void setOnDataRequestListener(InterfaceC1666a interfaceC1666a) {
+    public void setOnDataRequestListener(ActionCallback40 interfaceC1666a) {
         this.mOnDataRequestListener = interfaceC1666a;
     }
 

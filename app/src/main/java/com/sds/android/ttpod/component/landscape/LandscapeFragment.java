@@ -86,12 +86,12 @@ public class LandscapeFragment extends BasePlayerFragment {
                 if (id == R.id.button_share) {
                     if (!Cache.getInstance().getCurrentPlayMediaItem().isNull()) {
                         if (LandscapeFragment.this.mScreenCapture != null) {
-                            LandscapeFragment.this.mScreenCapture.m6134a();
+                            LandscapeFragment.this.mScreenCapture.performAction4();
                             return;
                         }
                         Bitmap createBitmap = Bitmap.createBitmap(LandscapeFragment.this.mLandscapeView.getWidth(), LandscapeFragment.this.mLandscapeView.getHeight(), Bitmap.Config.RGB_565);
                         LandscapeFragment.this.mLandscapeView.draw(new Canvas(createBitmap));
-                        PopupsUtils.m6754a(LandscapeFragment.this.getActivity(), Cache.getInstance().getCurrentPlayMediaItem(), createBitmap);
+                        PopupsUtils.handleActivity4(LandscapeFragment.this.getActivity(), Cache.getInstance().getCurrentPlayMediaItem(), createBitmap);
                         return;
                     }
                 } else if (id == R.id.imagebutton_previous_landscape) {
@@ -109,12 +109,12 @@ public class LandscapeFragment extends BasePlayerFragment {
                 } else if (id == R.id.gesture || id == R.id.animtransview_landscape_old || id == R.id.lyricview_landscape_old) {
                     LandscapeFragment.this.toggleMenu();
                 } else if (id == R.id.switch_effect) {
-                    final Scene m6118b = SceneManager.m6121a().m6118b();
-                    if (m6118b != null && (m6118b instanceof NextEffect)) {
+                    final Scene getScene = SceneManager.getSceneManager().getScene();
+                    if (getScene != null && (getScene instanceof NextEffect)) {
                         LandscapeFragment.this.mGLSurfaceView.queueEvent(new Runnable() { // from class: com.sds.android.ttpod.component.landscape.LandscapeFragment.2.1
                             @Override // java.lang.Runnable
                             public void run() {
-                                ((NextEffect) m6118b).mo6214f_();
+                                ((NextEffect) getScene).performAction28();
                             }
                         });
                     }
@@ -128,13 +128,13 @@ public class LandscapeFragment extends BasePlayerFragment {
     private LyricView.TouchListener mLyricTouchListener = new LyricView.TouchListener() { // from class: com.sds.android.ttpod.component.landscape.LandscapeFragment.3
         @Override // com.sds.android.ttpod.framework.modules.skin.view.LyricView.InterfaceC1998c
         /* renamed from: a */
-        public void mo3408a(long j) {
+        public void updateContent22(long j) {
             CommandCenter.getInstance().execute(new Command(CommandID.SET_POSITION, Integer.valueOf((int) j)));
         }
 
         @Override // com.sds.android.ttpod.framework.modules.skin.view.LyricView.InterfaceC1998c
         /* renamed from: a */
-        public void mo3409a(int i) {
+        public void updateContent23(int i) {
         }
     };
 
@@ -143,7 +143,7 @@ public class LandscapeFragment extends BasePlayerFragment {
         super.playMediaChanged();
         Bitmap currentArtistBitmap = getCurrentArtistBitmap();
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6159a(currentArtistBitmap);
+            this.mMediaHelper.handleBitmap(currentArtistBitmap);
         }
         if (this.mLandscapeAnimTransView != null) {
             this.mLandscapeAnimTransView.setImageBitmap(currentArtistBitmap);
@@ -155,7 +155,7 @@ public class LandscapeFragment extends BasePlayerFragment {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         LogUtils.debug(TAG, "onCreate looklyric");
-        LandscapeData.m6335a(getActivity());
+        LandscapeData.handleContext(getActivity());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -193,7 +193,7 @@ public class LandscapeFragment extends BasePlayerFragment {
         LandscapeLockerIcon landscapeLockerIcon = (LandscapeLockerIcon) this.mLandscapeView.findViewById(R.id.icon_locker);
         landscapeLockerIcon.setOnOffDrawable(getResources().getDrawable(R.drawable.xml_button_lock_landscape)
                 , getResources().getDrawable(R.drawable.xml_button_unlock_landscape));
-        landscapeLockerIcon.m6375a();
+        landscapeLockerIcon.performAction();
         landscapeLockerIcon.setOnLockerStateChangeListener(new LandscapeLockerIcon.OnLockerStateChangeListener() { // from class: com.sds.android.ttpod.component.landscape.LandscapeFragment.5
             @Override // com.sds.android.ttpod.component.landscape.LandscapeLockerIcon.InterfaceC1250a
             /* renamed from: a */
@@ -230,7 +230,7 @@ public class LandscapeFragment extends BasePlayerFragment {
         this.mHideTopMenuAnimal.addAnimation(alphaAnimation2);
         this.mHideBottomMenuAnimal = new AnimationSet(false);
         this.mHideBottomMenuAnimal.addAnimation(alphaAnimation2);
-        this.mDialog = new DialogC1248a(getActivity(), R.style.Dialog_FullScreen);
+        this.mDialog = new DialogImpl(getActivity(), R.style.Dialog_FullScreen);
         this.mDialog.requestWindowFeature(1);
         this.mLandscapeView.setKeepScreenOn(Preferences.isBacklightLandscapeEnabled());
         return this.mLandscapeView;
@@ -301,7 +301,7 @@ public class LandscapeFragment extends BasePlayerFragment {
             this.mLyricView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
         }
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6160a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
+            this.mMediaHelper.updateContent3(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
         }
     }
 
@@ -309,7 +309,7 @@ public class LandscapeFragment extends BasePlayerFragment {
     public void setArtistBitmap(Bitmap bitmap, String str) {
         super.setArtistBitmap(bitmap, str);
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6159a(bitmap);
+            this.mMediaHelper.handleBitmap(bitmap);
         }
         if (this.mLandscapeAnimTransView != null) {
             this.mLandscapeAnimTransView.setImageBitmap(bitmap);
@@ -320,7 +320,7 @@ public class LandscapeFragment extends BasePlayerFragment {
     public void artistBitmapSearchStarted() {
         super.artistBitmapSearchStarted();
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6159a((Bitmap) null);
+            this.mMediaHelper.handleBitmap((Bitmap) null);
         }
         if (this.mLandscapeAnimTransView != null) {
             this.mLandscapeAnimTransView.setImageBitmap(null);
@@ -335,7 +335,7 @@ public class LandscapeFragment extends BasePlayerFragment {
             this.mLyricView.setLyric(getCurrentLyric());
         }
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6158a(getCurrentLyric());
+            this.mMediaHelper.handleLyric2(getCurrentLyric());
         }
     }
 
@@ -374,7 +374,7 @@ public class LandscapeFragment extends BasePlayerFragment {
     @Override // com.sds.android.ttpod.fragment.main.BasePlayerFragment
     public void updatePlayMediaInfo() {
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6157a(Cache.getInstance().getCurrentPlayMediaItem(), 0);
+            this.mMediaHelper.handleMediaItem(Cache.getInstance().getCurrentPlayMediaItem(), 0);
         }
     }
 
@@ -390,7 +390,7 @@ public class LandscapeFragment extends BasePlayerFragment {
             this.mLyricView.setState(1);
         }
         if (this.mMediaHelper != null) {
-            this.mMediaHelper.m6158a((Lyric) null);
+            this.mMediaHelper.handleLyric2((Lyric) null);
         }
     }
 
@@ -470,8 +470,8 @@ public class LandscapeFragment extends BasePlayerFragment {
             this.mLandscapeContent.removeAllViews();
             this.mMediaHelper = null;
             this.mScreenCapture = null;
-            ShowFrame.m6094a().m6092c();
-            SceneManager.m6121a().m6114f();
+            ShowFrame.getShowFrame().performAction3();
+            SceneManager.getSceneManager().performAction();
         }
     }
 
@@ -494,19 +494,19 @@ public class LandscapeFragment extends BasePlayerFragment {
             gestureView.setGestureScale(landscapeGestureHelper);
             gestureView.setGestureState(landscapeGestureHelper);
             this.mMediaHelper = new LandscapeMediaHelper(getActivity());
-            this.mMediaHelper.m6160a(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
-            this.mMediaHelper.m6157a(Cache.getInstance().getCurrentPlayMediaItem(), 0);
+            this.mMediaHelper.updateContent3(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
+            this.mMediaHelper.handleMediaItem(Cache.getInstance().getCurrentPlayMediaItem(), 0);
             updatePlayStatus(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayStatus());
-            this.mMediaHelper.m6159a(getCurrentArtistBitmap());
-            this.mMediaHelper.m6158a(getCurrentLyric());
-            this.mScreenCapture = new LandscapeScreenCaptureHelper(new LandscapeScreenCaptureHelper.InterfaceC1271a() { // from class: com.sds.android.ttpod.component.landscape.LandscapeFragment.6
+            this.mMediaHelper.handleBitmap(getCurrentArtistBitmap());
+            this.mMediaHelper.handleLyric2(getCurrentLyric());
+            this.mScreenCapture = new LandscapeScreenCaptureHelper(new LandscapeScreenCaptureHelper.ActionCallback() { // from class: com.sds.android.ttpod.component.landscape.LandscapeFragment.6
                 @Override // com.sds.android.ttpod.component.landscape.LandscapeScreenCaptureHelper.InterfaceC1271a
                 /* renamed from: a */
-                public void mo6131a(Bitmap bitmap) {
-                    PopupsUtils.m6754a(LandscapeFragment.this.getActivity(), Cache.getInstance().getCurrentPlayMediaItem(), bitmap);
+                public void showActionPopup2(Bitmap bitmap) {
+                    PopupsUtils.handleActivity4(LandscapeFragment.this.getActivity(), Cache.getInstance().getCurrentPlayMediaItem(), bitmap);
                 }
             });
-            SceneManager.m6121a().m6115e();
+            SceneManager.getSceneManager().performAction2();
             this.mGLSurfaceView.onResume();
         }
     }
@@ -544,14 +544,14 @@ public class LandscapeFragment extends BasePlayerFragment {
 
     /* renamed from: com.sds.android.ttpod.component.landscape.LandscapeFragment$a */
     /* loaded from: classes.dex */
-    private class DialogC1248a extends Dialog {
+    private class DialogImpl extends Dialog {
 
         /* renamed from: b */
-        private boolean f4341b;
+        private boolean isEnabled6;
 
-        public DialogC1248a(Context context, int i) {
+        public DialogImpl(Context context, int i) {
             super(context, i);
-            this.f4341b = false;
+            this.isEnabled6 = false;
         }
 
         @Override // android.app.Dialog, android.view.KeyEvent.Callback
@@ -565,11 +565,11 @@ public class LandscapeFragment extends BasePlayerFragment {
                 } else {
                     return super.onKeyDown(i, keyEvent);
                 }
-                this.f4341b = false;
+                this.isEnabled6 = false;
                 return true;
             }
-            this.f4341b = i == 25 || i == 24;
-            if (this.f4341b || super.onKeyDown(i, keyEvent)) {
+            this.isEnabled6 = i == 25 || i == 24;
+            if (this.isEnabled6 || super.onKeyDown(i, keyEvent)) {
                 z = true;
             }
             return z;
@@ -577,8 +577,8 @@ public class LandscapeFragment extends BasePlayerFragment {
 
         @Override // android.app.Dialog, android.view.KeyEvent.Callback
         public boolean onKeyUp(int i, KeyEvent keyEvent) {
-            boolean z = this.f4341b;
-            this.f4341b = false;
+            boolean z = this.isEnabled6;
+            this.isEnabled6 = false;
             switch (i) {
                 case 24:
                     if (z) {

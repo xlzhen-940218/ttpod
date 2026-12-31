@@ -16,8 +16,8 @@ import org.apache.http.util.EntityUtils;
 /* loaded from: classes.dex */
 public class MusicSerchQuery {
     /* renamed from: a */
-    public static List<SondContentInfo> m7321a(String str, String str2, String str3) {
-        CmmusicStatistic.m7310b(str);
+    public static List<SondContentInfo> getSondContentInfoList2(String str, String str2, String str3) {
+        CmmusicStatistic.updateContent7(str);
         try {
             HttpPost httpPost = new HttpPost("http://open.ttpod.com/api/cailing/search/" + str);
             ArrayList arrayList = new ArrayList();
@@ -28,7 +28,7 @@ public class MusicSerchQuery {
             if (execute.getStatusLine().getStatusCode() != 200) {
                 return null;
             }
-            return BaseNameValue.m7334a(EntityUtils.toString(execute.getEntity()));
+            return BaseNameValue.getSondContentInfoList(EntityUtils.toString(execute.getEntity()));
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -36,7 +36,7 @@ public class MusicSerchQuery {
     }
 
     /* renamed from: a */
-    public static List<SondContentInfo> m7320a(String str, String str2, String str3, String str4) {
+    public static List<SondContentInfo> getSondContentInfoList(String str, String str2, String str3, String str4) {
         try {
             HttpPost httpPost = new HttpPost("http://open.ttpod.com/api/cailing/search/" + str + "/" + str4);
             ArrayList arrayList = new ArrayList();
@@ -47,7 +47,7 @@ public class MusicSerchQuery {
             if (execute.getStatusLine().getStatusCode() != 200) {
                 return null;
             }
-            return BaseNameValue.m7334a(EntityUtils.toString(execute.getEntity()));
+            return BaseNameValue.getSondContentInfoList(EntityUtils.toString(execute.getEntity()));
         } catch (Exception e) {
             e.printStackTrace();
             return null;

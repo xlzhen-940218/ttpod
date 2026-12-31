@@ -16,121 +16,121 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 public class PropertyValuesHolder implements Cloneable {
 
     /* renamed from: i */
-    private static final TypeEvaluator f4664i = new IntEvaluator();
+    private static final TypeEvaluator CONST_TYPE_EVALUATOR = new IntEvaluator();
 
     /* renamed from: j */
-    private static final TypeEvaluator f4665j = new FloatEvaluator();
+    private static final TypeEvaluator CONST_TYPE_EVALUATOR2 = new FloatEvaluator();
 
     /* renamed from: k */
-    private static Class[] f4666k = {Float.TYPE, Float.class, Double.TYPE, Integer.TYPE, Double.class, Integer.class};
+    private static Class[] classArray = {Float.TYPE, Float.class, Double.TYPE, Integer.TYPE, Double.class, Integer.class};
 
     /* renamed from: l */
-    private static Class[] f4667l = {Integer.TYPE, Integer.class, Float.TYPE, Double.TYPE, Float.class, Double.class};
+    private static Class[] classArray2 = {Integer.TYPE, Integer.class, Float.TYPE, Double.TYPE, Float.class, Double.class};
 
     /* renamed from: m */
-    private static Class[] f4668m = {Double.TYPE, Double.class, Float.TYPE, Integer.TYPE, Float.class, Integer.class};
+    private static Class[] classArray3 = {Double.TYPE, Double.class, Float.TYPE, Integer.TYPE, Float.class, Integer.class};
 
     /* renamed from: n */
-    private static final HashMap<Class, HashMap<String, Method>> f4669n = new HashMap<>();
+    private static final HashMap<Class, HashMap<String, Method>> CONST_METHOD_MAP = new HashMap<>();
 
     /* renamed from: o */
-    private static final HashMap<Class, HashMap<String, Method>> f4670o = new HashMap<>();
+    private static final HashMap<Class, HashMap<String, Method>> CONST_METHOD_MAP2 = new HashMap<>();
 
     /* renamed from: a */
-    String f4671a;
+    String text;
 
     /* renamed from: b */
-    protected Property f4672b;
+    protected Property property;
 
     /* renamed from: c */
-    Method f4673c;
+    Method method;
 
     /* renamed from: d */
-    Class f4674d;
+    Class fieldVal;
 
     /* renamed from: e */
-    KeyframeSet f4675e;
+    KeyframeSet keyframeSet;
 
     /* renamed from: f */
-    final ReentrantReadWriteLock f4676f;
+    final ReentrantReadWriteLock reentrantReadWriteLock;
 
     /* renamed from: g */
-    final Object[] f4677g;
+    final Object[] objectArray;
 
     /* renamed from: h */
-    private Method f4678h;
+    private Method method2;
 
     /* renamed from: p */
-    private TypeEvaluator f4679p;
+    private TypeEvaluator typeEvaluator;
 
     /* renamed from: q */
-    private Object f4680q;
+    private Object data;
 
     private PropertyValuesHolder(String str) {
-        this.f4673c = null;
-        this.f4678h = null;
-        this.f4675e = null;
-        this.f4676f = new ReentrantReadWriteLock();
-        this.f4677g = new Object[1];
-        this.f4671a = str;
+        this.method = null;
+        this.method2 = null;
+        this.keyframeSet = null;
+        this.reentrantReadWriteLock = new ReentrantReadWriteLock();
+        this.objectArray = new Object[1];
+        this.text = str;
     }
 
     private PropertyValuesHolder(Property property) {
-        this.f4673c = null;
-        this.f4678h = null;
-        this.f4675e = null;
-        this.f4676f = new ReentrantReadWriteLock();
-        this.f4677g = new Object[1];
-        this.f4672b = property;
+        this.method = null;
+        this.method2 = null;
+        this.keyframeSet = null;
+        this.reentrantReadWriteLock = new ReentrantReadWriteLock();
+        this.objectArray = new Object[1];
+        this.property = property;
         if (property != null) {
-            this.f4671a = property.m5964a();
+            this.text = property.getTextValue();
         }
     }
 
     /* renamed from: a */
-    public static PropertyValuesHolder m6018a(String str, int... iArr) {
-        return new C1302b(str, iArr);
+    public static PropertyValuesHolder getPropertyValuesHolder(String str, int... iArr) {
+        return new CustomPropertyValuesHolder2(str, iArr);
     }
 
     /* renamed from: a */
-    public static PropertyValuesHolder m6025a(Property<?, Integer> property, int... iArr) {
-        return new C1302b(property, iArr);
+    public static PropertyValuesHolder getPropertyValuesHolder3(Property<?, Integer> property, int... iArr) {
+        return new CustomPropertyValuesHolder2(property, iArr);
     }
 
     /* renamed from: a */
-    public static PropertyValuesHolder m6019a(String str, float... fArr) {
-        return new C1301a(str, fArr);
+    public static PropertyValuesHolder getPropertyValuesHolder2(String str, float... fArr) {
+        return new CustomPropertyValuesHolder(str, fArr);
     }
 
     /* renamed from: a */
-    public static PropertyValuesHolder m6026a(Property<?, Float> property, float... fArr) {
-        return new C1301a(property, fArr);
+    public static PropertyValuesHolder getPropertyValuesHolder4(Property<?, Float> property, float... fArr) {
+        return new CustomPropertyValuesHolder(property, fArr);
     }
 
     /* renamed from: a */
-    public void mo6009a(int... iArr) {
-        this.f4674d = Integer.TYPE;
-        this.f4675e = KeyframeSet.m6063a(iArr);
+    public void updateContent3(int... iArr) {
+        this.fieldVal = Integer.TYPE;
+        this.keyframeSet = KeyframeSet.getKeyframeSet(iArr);
     }
 
     /* renamed from: a */
-    public void mo6014a(float... fArr) {
-        this.f4674d = Float.TYPE;
-        this.f4675e = KeyframeSet.m6064a(fArr);
+    public void updateContent4(float... fArr) {
+        this.fieldVal = Float.TYPE;
+        this.keyframeSet = KeyframeSet.getKeyframeSet2(fArr);
     }
 
     /* renamed from: a */
-    private Method m6024a(Class cls, String str, Class cls2) {
+    private Method getMethod2(Class cls, String str, Class cls2) {
         Method method;
         Class<?>[] clsArr;
         Method method2 = null;
-        String m6020a = m6020a(str, this.f4671a);
+        String buildText = buildText(str, this.text);
         if (cls2 == null) {
             try {
-                return cls.getMethod(m6020a, (Class<?>[]) null);
+                return cls.getMethod(buildText, (Class<?>[]) null);
             } catch (NoSuchMethodException e) {
                 try {
-                    method = cls.getDeclaredMethod(m6020a, (Class<?>[]) null);
+                    method = cls.getDeclaredMethod(buildText, (Class<?>[]) null);
                 } catch (NoSuchMethodException e2) {
                     method = null;
                 }
@@ -139,99 +139,99 @@ public class PropertyValuesHolder implements Cloneable {
             }
         }
         Class<?>[] clsArr2 = new Class[1];
-        if (this.f4674d.equals(Float.class)) {
-            clsArr = f4666k;
-        } else if (this.f4674d.equals(Integer.class)) {
-            clsArr = f4667l;
+        if (this.fieldVal.equals(Float.class)) {
+            clsArr = classArray;
+        } else if (this.fieldVal.equals(Integer.class)) {
+            clsArr = classArray2;
         } else {
-            clsArr = this.f4674d.equals(Double.class) ? f4668m : new Class[]{this.f4674d};
+            clsArr = this.fieldVal.equals(Double.class) ? classArray3 : new Class[]{this.fieldVal};
         }
         for (Class<?> cls3 : clsArr) {
             clsArr2[0] = cls3;
             try {
-                method2 = cls.getMethod(m6020a, clsArr2);
-                this.f4674d = cls3;
+                method2 = cls.getMethod(buildText, clsArr2);
+                this.fieldVal = cls3;
                 return method2;
             } catch (NoSuchMethodException e4) {
                 try {
-                    method2 = cls.getDeclaredMethod(m6020a, clsArr2);
+                    method2 = cls.getDeclaredMethod(buildText, clsArr2);
                     method2.setAccessible(true);
-                    this.f4674d = cls3;
+                    this.fieldVal = cls3;
                     return method2;
                 } catch (NoSuchMethodException e5) {
                 }
             }
         }
-        LogUtils.error("PropertyValuesHolder", "Couldn't find setter/getter for property " + this.f4671a + " with value type " + this.f4674d);
+        LogUtils.error("PropertyValuesHolder", "Couldn't find setter/getter for property " + this.text + " with value type " + this.fieldVal);
         return method2;
     }
 
     /* renamed from: a */
-    private Method m6023a(Class cls, HashMap<Class, HashMap<String, Method>> hashMap, String str, Class cls2) {
+    private Method getMethod(Class cls, HashMap<Class, HashMap<String, Method>> hashMap, String str, Class cls2) {
         Method method = null;
         try {
-            this.f4676f.writeLock().lock();
+            this.reentrantReadWriteLock.writeLock().lock();
             HashMap<String, Method> hashMap2 = hashMap.get(cls);
             if (hashMap2 != null) {
-                method = hashMap2.get(this.f4671a);
+                method = hashMap2.get(this.text);
             }
             if (method == null) {
-                method = m6024a(cls, str, cls2);
+                method = getMethod2(cls, str, cls2);
                 if (hashMap2 == null) {
                     hashMap2 = new HashMap<>();
                     hashMap.put(cls, hashMap2);
                 }
-                hashMap2.put(this.f4671a, method);
+                hashMap2.put(this.text, method);
             }
             Method method2 = method;
             return method2;
         } finally {
-            this.f4676f.writeLock().unlock();
+            this.reentrantReadWriteLock.writeLock().unlock();
         }
     }
 
     /* renamed from: a */
-    void mo6010a(Class cls) {
-        this.f4673c = m6023a(cls, f4669n, "set", this.f4674d);
+    void handleClass2(Class cls) {
+        this.method = getMethod(cls, CONST_METHOD_MAP, "set", this.fieldVal);
     }
 
     /* renamed from: b */
-    private void m6016b(Class cls) {
-        this.f4678h = m6023a(cls, f4670o, "get", null);
+    private void handleClass(Class cls) {
+        this.method2 = getMethod(cls, CONST_METHOD_MAP2, "get", null);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void m6022a(Object obj) {
-        if (this.f4672b != null) {
+    public void updateContent(Object obj) {
+        if (this.property != null) {
             try {
-                this.f4672b.mo5963a(obj);
-                Iterator<Keyframe> it = this.f4675e.f4644e.iterator();
+                this.property.getInteger(obj);
+                Iterator<Keyframe> it = this.keyframeSet.keyframeList.iterator();
                 while (it.hasNext()) {
                     Keyframe next = it.next();
-                    if (!next.m6081a()) {
-                        next.mo6071a(this.f4672b.mo5963a(obj));
+                    if (!next.isEnabledState()) {
+                        next.updateContent(this.property.getInteger(obj));
                     }
                 }
                 return;
             } catch (ClassCastException e) {
-                LogUtils.error("PropertyValuesHolder", "No such property (" + this.f4672b.m5964a() + ") on target object " + obj + ". Trying reflection instead");
-                this.f4672b = null;
+                LogUtils.error("PropertyValuesHolder", "No such property (" + this.property.getTextValue() + ") on target object " + obj + ". Trying reflection instead");
+                this.property = null;
             }
         }
         Class<?> cls = obj.getClass();
-        if (this.f4673c == null) {
-            mo6010a((Class) cls);
+        if (this.method == null) {
+            handleClass2((Class) cls);
         }
-        Iterator<Keyframe> it2 = this.f4675e.f4644e.iterator();
+        Iterator<Keyframe> it2 = this.keyframeSet.keyframeList.iterator();
         while (it2.hasNext()) {
             Keyframe next2 = it2.next();
-            if (!next2.m6081a()) {
-                if (this.f4678h == null) {
-                    m6016b((Class) cls);
+            if (!next2.isEnabledState()) {
+                if (this.method2 == null) {
+                    handleClass((Class) cls);
                 }
                 try {
-                    next2.mo6071a(this.f4678h.invoke(obj, new Object[0]));
+                    next2.updateContent(this.method2.invoke(obj, new Object[0]));
                 } catch (IllegalAccessException e2) {
                     LogUtils.error("PropertyValuesHolder", e2.toString());
                 } catch (InvocationTargetException e3) {
@@ -246,10 +246,10 @@ public class PropertyValuesHolder implements Cloneable {
     public PropertyValuesHolder clone() {
         try {
             PropertyValuesHolder propertyValuesHolder = (PropertyValuesHolder) super.clone();
-            propertyValuesHolder.f4671a = this.f4671a;
-            propertyValuesHolder.f4672b = this.f4672b;
-            propertyValuesHolder.f4675e = this.f4675e.clone();
-            propertyValuesHolder.f4679p = this.f4679p;
+            propertyValuesHolder.text = this.text;
+            propertyValuesHolder.property = this.property;
+            propertyValuesHolder.keyframeSet = this.keyframeSet.clone();
+            propertyValuesHolder.typeEvaluator = this.typeEvaluator;
             return propertyValuesHolder;
         } catch (CloneNotSupportedException e) {
             return null;
@@ -258,14 +258,14 @@ public class PropertyValuesHolder implements Cloneable {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void mo6008b(Object obj) {
-        if (this.f4672b != null) {
-            this.f4672b.mo5962a(obj, mo6007d());
+    public void updateContent2(Object obj) {
+        if (this.property != null) {
+            this.property.handleT3(obj, resolveResult());
         }
-        if (this.f4673c != null) {
+        if (this.method != null) {
             try {
-                this.f4677g[0] = mo6007d();
-                this.f4673c.invoke(obj, this.f4677g);
+                this.objectArray[0] = resolveResult();
+                this.method.invoke(obj, this.objectArray);
             } catch (IllegalAccessException e) {
                 LogUtils.error("PropertyValuesHolder", e.toString());
             } catch (InvocationTargetException e2) {
@@ -276,53 +276,53 @@ public class PropertyValuesHolder implements Cloneable {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: b */
-    public void m6017b() {
+    public void performAction() {
         TypeEvaluator typeEvaluator;
-        if (this.f4679p == null) {
-            if (this.f4674d == Integer.class) {
-                typeEvaluator = f4664i;
+        if (this.typeEvaluator == null) {
+            if (this.fieldVal == Integer.class) {
+                typeEvaluator = CONST_TYPE_EVALUATOR;
             } else {
-                typeEvaluator = this.f4674d == Float.class ? f4665j : null;
+                typeEvaluator = this.fieldVal == Float.class ? CONST_TYPE_EVALUATOR2 : null;
             }
-            this.f4679p = typeEvaluator;
+            this.typeEvaluator = typeEvaluator;
         }
-        if (this.f4679p != null) {
-            this.f4675e.m6065a(this.f4679p);
+        if (this.typeEvaluator != null) {
+            this.keyframeSet.setTypeEvaluator(this.typeEvaluator);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: a */
-    public void mo6011a(float f) {
-        this.f4680q = this.f4675e.mo6066a(f);
+    public void handleRatio(float f) {
+        this.data = this.keyframeSet.resolveResult(f);
     }
 
     /* renamed from: a */
-    public void m6021a(String str) {
-        this.f4671a = str;
+    public void setTextValue(String str) {
+        this.text = str;
     }
 
     /* renamed from: a */
-    public void m6027a(Property property) {
-        this.f4672b = property;
+    public void setProperty(Property property) {
+        this.property = property;
     }
 
     /* renamed from: c */
-    public String m6015c() {
-        return this.f4671a;
+    public String getTextValue() {
+        return this.text;
     }
 
     /* renamed from: d */
-    Object mo6007d() {
-        return this.f4680q;
+    Object resolveResult() {
+        return this.data;
     }
 
     public String toString() {
-        return this.f4671a + ": " + this.f4675e.toString();
+        return this.text + ": " + this.keyframeSet.toString();
     }
 
     /* renamed from: a */
-    static String m6020a(String str, String str2) {
+    static String buildText(String str, String str2) {
         if (str2 != null && str2.length() != 0) {
             char upperCase = Character.toUpperCase(str2.charAt(0));
             return str + upperCase + str2.substring(1);
@@ -333,69 +333,69 @@ public class PropertyValuesHolder implements Cloneable {
     /* compiled from: PropertyValuesHolder.java */
     /* renamed from: com.sds.android.ttpod.component.lockscreen.a.a.j$b */
     /* loaded from: classes.dex */
-    static class C1302b extends PropertyValuesHolder {
+    static class CustomPropertyValuesHolder2 extends PropertyValuesHolder {
 
         /* renamed from: h */
-        IntKeyframeSet f4684h;
+        IntKeyframeSet intKeyframeSet;
 
         /* renamed from: i */
-        int f4685i;
+        int stateValue;
 
         /* renamed from: j */
-        private IntProperty f4686j;
+        private IntProperty intProperty;
 
-        public C1302b(String str, int... iArr) {
+        public CustomPropertyValuesHolder2(String str, int... iArr) {
             super(str);
-            mo6009a(iArr);
+            updateContent3(iArr);
         }
 
-        public C1302b(Property property, int... iArr) {
+        public CustomPropertyValuesHolder2(Property property, int... iArr) {
             super(property);
-            mo6009a(iArr);
+            updateContent3(iArr);
             if (property instanceof IntProperty) {
-                this.f4686j = (IntProperty) this.f4672b;
+                this.intProperty = (IntProperty) this.property;
             }
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: a */
-        public void mo6009a(int... iArr) {
-            super.mo6009a(iArr);
-            this.f4684h = (IntKeyframeSet) this.f4675e;
+        public void updateContent3(int... iArr) {
+            super.updateContent3(iArr);
+            this.intKeyframeSet = (IntKeyframeSet) this.keyframeSet;
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: a */
-        public void mo6011a(float f) {
-            this.f4685i = this.f4684h.m6082b(f);
+        public void handleRatio(float f) {
+            this.stateValue = this.intKeyframeSet.computeValue(f);
         }
 
         @Override
             // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
             /* renamed from: d */
-        Object mo6007d() {
-            return Integer.valueOf(this.f4685i);
+        Object resolveResult() {
+            return Integer.valueOf(this.stateValue);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: e */
-        public C1302b clone() {
-            C1302b c1302b = (C1302b) super.clone();
-            c1302b.f4684h = (IntKeyframeSet) c1302b.f4675e;
+        public CustomPropertyValuesHolder2 clone() {
+            CustomPropertyValuesHolder2 c1302b = (CustomPropertyValuesHolder2) super.clone();
+            c1302b.intKeyframeSet = (IntKeyframeSet) c1302b.keyframeSet;
             return c1302b;
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: b */
-        public void mo6008b(Object obj) {
-            if (this.f4686j != null) {
-                this.f4686j.mo5966a((IntProperty) obj, this.f4685i);
-            } else if (this.f4672b != null) {
-                this.f4672b.mo5962a(obj, Integer.valueOf(this.f4685i));
-            } else if (this.f4673c != null) {
+        public void updateContent2(Object obj) {
+            if (this.intProperty != null) {
+                this.intProperty.handleView((IntProperty) obj, this.stateValue);
+            } else if (this.property != null) {
+                this.property.handleT3(obj, Integer.valueOf(this.stateValue));
+            } else if (this.method != null) {
                 try {
-                    this.f4677g[0] = Integer.valueOf(this.f4685i);
-                    this.f4673c.invoke(obj, this.f4677g);
+                    this.objectArray[0] = Integer.valueOf(this.stateValue);
+                    this.method.invoke(obj, this.objectArray);
                 } catch (IllegalAccessException e) {
                     LogUtils.error("PropertyValuesHolder", e.toString());
                 } catch (InvocationTargetException e2) {
@@ -407,9 +407,9 @@ public class PropertyValuesHolder implements Cloneable {
         @Override
             // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
             /* renamed from: a */
-        void mo6010a(Class cls) {
-            if (this.f4672b == null) {
-                super.mo6010a(cls);
+        void handleClass2(Class cls) {
+            if (this.property == null) {
+                super.handleClass2(cls);
             }
         }
     }
@@ -417,69 +417,69 @@ public class PropertyValuesHolder implements Cloneable {
     /* compiled from: PropertyValuesHolder.java */
     /* renamed from: com.sds.android.ttpod.component.lockscreen.a.a.j$a */
     /* loaded from: classes.dex */
-    static class C1301a extends PropertyValuesHolder {
+    static class CustomPropertyValuesHolder extends PropertyValuesHolder {
 
         /* renamed from: h */
-        FloatKeyframeSet f4681h;
+        FloatKeyframeSet floatKeyframeSet;
 
         /* renamed from: i */
-        float f4682i;
+        float ratio;
 
         /* renamed from: j */
-        private FloatProperty f4683j;
+        private FloatProperty floatProperty;
 
-        public C1301a(String str, float... fArr) {
+        public CustomPropertyValuesHolder(String str, float... fArr) {
             super(str);
-            mo6014a(fArr);
+            updateContent4(fArr);
         }
 
-        public C1301a(Property property, float... fArr) {
+        public CustomPropertyValuesHolder(Property property, float... fArr) {
             super(property);
-            mo6014a(fArr);
+            updateContent4(fArr);
             if (property instanceof FloatProperty) {
-                this.f4683j = (FloatProperty) this.f4672b;
+                this.floatProperty = (FloatProperty) this.property;
             }
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: a */
-        public void mo6014a(float... fArr) {
-            super.mo6014a(fArr);
-            this.f4681h = (FloatKeyframeSet) this.f4675e;
+        public void updateContent4(float... fArr) {
+            super.updateContent4(fArr);
+            this.floatKeyframeSet = (FloatKeyframeSet) this.keyframeSet;
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: a */
-        public void mo6011a(float f) {
-            this.f4682i = this.f4681h.m6085b(f);
+        public void handleRatio(float f) {
+            this.ratio = this.floatKeyframeSet.computeValue2(f);
         }
 
         @Override
             // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
             /* renamed from: d */
-        Object mo6007d() {
-            return Float.valueOf(this.f4682i);
+        Object resolveResult() {
+            return Float.valueOf(this.ratio);
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: e */
-        public C1301a clone() {
-            C1301a c1301a = (C1301a) super.clone();
-            c1301a.f4681h = (FloatKeyframeSet) c1301a.f4675e;
+        public CustomPropertyValuesHolder clone() {
+            CustomPropertyValuesHolder c1301a = (CustomPropertyValuesHolder) super.clone();
+            c1301a.floatKeyframeSet = (FloatKeyframeSet) c1301a.keyframeSet;
             return c1301a;
         }
 
         @Override // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
         /* renamed from: b */
-        public void mo6008b(Object obj) {
-            if (this.f4683j != null) {
-                this.f4683j.mo5968a((FloatProperty) obj, this.f4682i);
-            } else if (this.f4672b != null) {
-                this.f4672b.mo5962a(obj, Float.valueOf(this.f4682i));
-            } else if (this.f4673c != null) {
+        public void updateContent2(Object obj) {
+            if (this.floatProperty != null) {
+                this.floatProperty.handleView2((FloatProperty) obj, this.ratio);
+            } else if (this.property != null) {
+                this.property.handleT3(obj, Float.valueOf(this.ratio));
+            } else if (this.method != null) {
                 try {
-                    this.f4677g[0] = Float.valueOf(this.f4682i);
-                    this.f4673c.invoke(obj, this.f4677g);
+                    this.objectArray[0] = Float.valueOf(this.ratio);
+                    this.method.invoke(obj, this.objectArray);
                 } catch (IllegalAccessException e) {
                     LogUtils.error("PropertyValuesHolder", e.toString());
                 } catch (InvocationTargetException e2) {
@@ -491,9 +491,9 @@ public class PropertyValuesHolder implements Cloneable {
         @Override
             // com.sds.android.ttpod.component.lockscreen.p101a.p102a.PropertyValuesHolder
             /* renamed from: a */
-        void mo6010a(Class cls) {
-            if (this.f4672b == null) {
-                super.mo6010a(cls);
+        void handleClass2(Class cls) {
+            if (this.property == null) {
+                super.handleClass2(cls);
             }
         }
     }

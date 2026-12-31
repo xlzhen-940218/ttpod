@@ -7,30 +7,30 @@ import java.util.List;
 
 /* renamed from: com.sds.android.ttpod.adapter.f.d */
 /* loaded from: classes.dex */
-public class TabPagerAdapter extends PagerAdapter implements SlidingTabHost.InterfaceC2244a {
+public class TabPagerAdapter extends PagerAdapter implements SlidingTabHost.ActionCallback2 {
 
     /* renamed from: a */
-    private List<C1004a> f3410a;
+    private List<ItemHolder2> c1004aList;
 
-    public TabPagerAdapter(List<C1004a> list) {
-        this.f3410a = list;
+    public TabPagerAdapter(List<ItemHolder2> list) {
+        this.c1004aList = list;
     }
 
     @Override // com.sds.android.ttpod.widget.SlidingTabHost.InterfaceC2244a
     /* renamed from: b */
-    public int mo1459b(int i) {
-        return this.f3410a.get(i).m7392b();
+    public int computeValue2(int i) {
+        return this.c1004aList.get(i).getStateValue4();
     }
 
     @Override // com.sds.android.ttpod.widget.SlidingTabHost.InterfaceC2244a
     /* renamed from: c */
-    public int mo1458c(int i) {
-        return this.f3410a.get(i).m7393a();
+    public int computeValue(int i) {
+        return this.c1004aList.get(i).getStateValue3();
     }
 
     @Override // android.support.v4.view.PagerAdapter
     public int getCount() {
-        return this.f3410a.size();
+        return this.c1004aList.size();
     }
 
     @Override // android.support.v4.view.PagerAdapter
@@ -41,31 +41,31 @@ public class TabPagerAdapter extends PagerAdapter implements SlidingTabHost.Inte
     /* compiled from: TabPagerAdapter.java */
     /* renamed from: com.sds.android.ttpod.adapter.f.d$a */
     /* loaded from: classes.dex */
-    public static class C1004a {
+    public static class ItemHolder2 {
 
         /* renamed from: a */
-        private long f3411a;
+        private long timeMs2;
 
         /* renamed from: b */
-        private int f3412b;
+        private int stateValue3;
 
         /* renamed from: c */
-        private int f3413c;
+        private int stateValue4;
 
-        public C1004a(long j, int i, int i2) {
-            this.f3411a = j;
-            this.f3412b = i;
-            this.f3413c = i2;
+        public ItemHolder2(long j, int i, int i2) {
+            this.timeMs2 = j;
+            this.stateValue3 = i;
+            this.stateValue4 = i2;
         }
 
         /* renamed from: a */
-        public int m7393a() {
-            return this.f3412b;
+        public int getStateValue3() {
+            return this.stateValue3;
         }
 
         /* renamed from: b */
-        public int m7392b() {
-            return this.f3413c;
+        public int getStateValue4() {
+            return this.stateValue4;
         }
     }
 }

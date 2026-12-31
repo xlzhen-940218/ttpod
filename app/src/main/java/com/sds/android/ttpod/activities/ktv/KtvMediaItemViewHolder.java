@@ -13,50 +13,50 @@ import java.util.ArrayList;
 public class KtvMediaItemViewHolder extends MediaItemViewHolder implements View.OnClickListener {
 
     /* renamed from: a */
-    private Button f2635a;
+    private Button buttonKtv;
 
     /* renamed from: b */
-    private Context f2636b;
+    private Context context2;
 
     /* renamed from: c */
-    private MediaItem f2637c;
+    private MediaItem mediaItem;
 
     /* renamed from: d */
-    private View f2638d;
+    private View menuView3;
 
     public KtvMediaItemViewHolder(View view) {
         super(view);
-        this.f2636b = view.getContext();
-        this.f2638d = view.findViewById(R.id.menu_view);
-        this.f2635a = (Button) view.findViewById(R.id.button_ktv);
-        this.f2635a.setOnClickListener(this);
+        this.context2 = view.getContext();
+        this.menuView3 = view.findViewById(R.id.menu_view);
+        this.buttonKtv = (Button) view.findViewById(R.id.button_ktv);
+        this.buttonKtv.setOnClickListener(this);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void m8122a(boolean z) {
+    public void updateContent3(boolean z) {
         if (z) {
-            this.f2635a.setVisibility(View.VISIBLE);
-            this.f2638d.setVisibility(View.GONE);
+            this.buttonKtv.setVisibility(View.VISIBLE);
+            this.menuView3.setVisibility(View.GONE);
             return;
         }
-        this.f2635a.setVisibility(View.GONE);
-        this.f2638d.setVisibility(View.VISIBLE);
+        this.buttonKtv.setVisibility(View.GONE);
+        this.menuView3.setVisibility(View.VISIBLE);
     }
 
     @Override // com.sds.android.ttpod.component.p085b.MediaItemViewHolder
     /* renamed from: a */
     public void updateFlagQuality(MediaItem mediaItem) {
         super.updateFlagQuality(mediaItem);
-        this.f2637c = mediaItem;
+        this.mediaItem = mediaItem;
     }
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        if (this.f2637c != null && this.f2636b != null) {
+        if (this.mediaItem != null && this.context2 != null) {
             ArrayList arrayList = new ArrayList();
-            arrayList.add(new KtvSongInfo(this.f2637c.getTitle(), this.f2637c.getArtist()));
-            KtvSongControl.m8118a().m8115a(this.f2636b, arrayList);
+            arrayList.add(new KtvSongInfo(this.mediaItem.getTitle(), this.mediaItem.getArtist()));
+            KtvSongControl.getKtvSongControl().savePreferenceValue3(this.context2, arrayList);
         }
     }
 }

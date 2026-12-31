@@ -53,7 +53,7 @@ public class AlbumIntroduceFragment extends SlidingClosableFragment {
     }
 
     private void initActionBar() {
-        getActionBarController().m7189b(R.string.album_introduce);
+        getActionBarController().updateContent18(R.string.album_introduce);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment

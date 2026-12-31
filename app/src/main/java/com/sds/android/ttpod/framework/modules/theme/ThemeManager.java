@@ -29,7 +29,7 @@ import java.lang.reflect.Field;
 public class ThemeManager {
 
     /* renamed from: a */
-    private static ThemeFramework.ThemeData f6960a = null;
+    private static ThemeFramework.ThemeData themeData = null;
 
     /* compiled from: ThemeManager.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.theme.c$b */
@@ -40,10 +40,10 @@ public class ThemeManager {
 
     /* renamed from: a */
     public static ColorDrawable getBackgroundColorDrawable() {
-        if (f6960a == null) {
+        if (themeData == null) {
             loadCurrentTheme();
         }
-        return f6960a.getBackgroundColorDrawable();
+        return themeData.getBackgroundColorDrawable();
     }
 
     /* renamed from: a */
@@ -81,8 +81,8 @@ public class ThemeManager {
     }
 
     /* renamed from: b */
-    public static ThemeFramework.AbstractTheme m3258b(String str) {
-        return m3264a(ThemeElement.parsePanelId(str), ThemeElement.parseElementId(str), false);
+    public static ThemeFramework.AbstractTheme getAbstractTheme(String str) {
+        return getAbstractTheme2(ThemeElement.parsePanelId(str), ThemeElement.parseElementId(str), false);
     }
 
     /* renamed from: a */
@@ -92,10 +92,10 @@ public class ThemeManager {
         }
         String parsePanelId = ThemeElement.parsePanelId(str);
         String parseElementId = ThemeElement.parseElementId(str);
-        ThemeFramework.AbstractTheme m3258b = m3258b(str);
-        if (m3258b != null) {
-            int m3287e = m3258b.getWidth();
-            int m3286f = m3258b.getHeight();
+        ThemeFramework.AbstractTheme getAbstractTheme = getAbstractTheme(str);
+        if (getAbstractTheme != null) {
+            int m3287e = getAbstractTheme.getWidth();
+            int m3286f = getAbstractTheme.getHeight();
             if (m3287e > 0) {
                 i = m3287e;
             }
@@ -165,21 +165,21 @@ public class ThemeManager {
 
     /* renamed from: a */
     private static Object getThemeObjectByPanel(String title, String description, boolean z, boolean z2) {
-        if (f6960a == null) {
+        if (themeData == null) {
             loadCurrentTheme();
         }
         Drawable drawable = null;
-        if (f6960a != null) {
+        if (themeData != null) {
             if (description.equals("BackgroundMaskColor")) {
-                return f6960a.getBackgroundColorDrawable();
+                return themeData.getBackgroundColorDrawable();
             }
             if (z) {
-                drawable = f6960a.getImageDrawable(title, description);
+                drawable = themeData.getImageDrawable(title, description);
             }
             if (drawable == null) {
-                Object getPanelElementObject = f6960a.getPanelElementObject(title, description);
+                Object getPanelElementObject = themeData.getPanelElementObject(title, description);
                 if (z2 && getPanelElementObject == null && !title.equals(ThemeElement.PANEL_COMMON)) {
-                    return f6960a.getCommonThemeObject(title, description);
+                    return themeData.getCommonThemeObject(title, description);
                 }
                 return getPanelElementObject;
             }
@@ -190,12 +190,12 @@ public class ThemeManager {
     }
 
     /* renamed from: a */
-    private static ThemeFramework.AbstractTheme m3264a(String str, String str2, boolean z) {
-        if (f6960a == null) {
+    private static ThemeFramework.AbstractTheme getAbstractTheme2(String str, String str2, boolean z) {
+        if (themeData == null) {
             loadCurrentTheme();
         }
-        if (f6960a != null) {
-            return f6960a.getPanelElementTheme(str, str2);
+        if (themeData != null) {
+            return themeData.getPanelElementTheme(str, str2);
         }
         LogUtils.error("Theme", "no theme in the system");
         return null;
@@ -234,10 +234,10 @@ public class ThemeManager {
 
     /* renamed from: b */
     public static void releaseThemeData() {
-        if (f6960a != null) {
-            f6960a.release();
+        if (themeData != null) {
+            themeData.release();
         }
-        f6960a = null;
+        themeData = null;
     }
 
     /* renamed from: c */
@@ -246,7 +246,7 @@ public class ThemeManager {
         if (TextUtils.isEmpty(getSkinPath)) {
             getSkinPath = Preferences.getFirstSkinItemPath();
         }
-        f6960a = ThemeFramework.ThemeData.loadThemeData(new SkinCache(getSkinPath));
+        themeData = ThemeFramework.ThemeData.loadThemeData(new SkinCache(getSkinPath));
     }
 
     /* renamed from: a */
@@ -340,14 +340,14 @@ public class ThemeManager {
     public static abstract class ThemeObserver {
 
         /* renamed from: a */
-        private String f6961a = null;
+        private String text18 = null;
 
         /* renamed from: a */
         protected abstract void onThemeLoaded();
 
         /* renamed from: b */
         private boolean isThemeChanged(String str) {
-            return !StringUtils.equals(this.f6961a, str);
+            return !StringUtils.equals(this.text18, str);
         }
 
         /* renamed from: a */
@@ -356,7 +356,7 @@ public class ThemeManager {
                 throw new NullPointerException("Theme file path can't be null.");
             }
             if (isThemeChanged(str)) {
-                this.f6961a = str;
+                this.text18 = str;
                 onThemeLoaded();
             }
         }

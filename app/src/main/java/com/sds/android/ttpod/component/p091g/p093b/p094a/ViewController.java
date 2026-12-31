@@ -100,19 +100,19 @@ public class ViewController {
     protected AnimationImageView netSearchingView;
 
     /* renamed from: U */
-    protected PlayStatus f4209U;
+    protected PlayStatus playStatus;
 
     /* renamed from: V */
     protected PlayMode playMode;
 
     /* renamed from: W */
-    private Lyric f4211W;
+    private Lyric lyric2;
 
     /* renamed from: ab */
-    private String f4217ab;
+    private String text;
 
     /* renamed from: c */
-    private Bitmap f4220c;
+    private Bitmap bitmap;
 
     /* renamed from: d */
     protected String controllerName;
@@ -181,25 +181,25 @@ public class ViewController {
     protected TextView titleView;
 
     /* renamed from: a */
-    private final StringBuilder f4215a = new StringBuilder();
+    private final StringBuilder stringBuilder = new StringBuilder();
 
     /* renamed from: b */
-    private final Rect f4219b = new Rect();
+    private final Rect rect = new Rect();
 
     /* renamed from: X */
     private ArrayList<AutoScrollableTextView> autoScrollableTextViews = new ArrayList<>();
 
     /* renamed from: Y */
-    private boolean f4213Y = false;
+    private boolean isEnabled5 = false;
 
     /* renamed from: Z */
     private boolean audioProgressSeekbarTouch = false;
 
     /* renamed from: aa */
-    private final View$OnClickListenerC1222a f4216aa = new View$OnClickListenerC1222a();
+    private final View$OnClickListenerC1222a viewOnClickListenerC1222a = new View$OnClickListenerC1222a();
 
     /* renamed from: ac */
-    private boolean f4218ac = false;
+    private boolean isEnabled6 = false;
 
     /* renamed from: e */
     protected HashMap<String, View> keyViewMaps = new HashMap<>();
@@ -215,15 +215,15 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    public View mo6445a(String str) {
+    public View getViewValue(String str) {
         return this.keyViewMaps.get(str);
     }
 
     /* renamed from: c */
-    public void m6529c(View view) {
+    public void handleView4(View view) {
         if (view != null) {
             if (view.getTag() == null) {
-                m6524e(view);
+                resolveResult(view);
             }
             this.keyViewMaps.put(view.getTag().toString(), view);
         }
@@ -240,7 +240,7 @@ public class ViewController {
     }
 
     /* renamed from: H */
-    public void m6545H() {
+    public void performAction8() {
         this.autoScrollableTextViews.clear();
         for (View view : getViews()) {
             initSetView(view);
@@ -298,7 +298,7 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    protected void m6536a(Object obj, TextView textView) {
+    protected void updateContent8(Object obj, TextView textView) {
         if ("Title".equals(obj)) {
             this.titleView = textView;
         } else if ("Duration".equals(obj)) {
@@ -326,7 +326,7 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    protected void m6535a(Object obj, Icon icon) {
+    protected void updateContent7(Object obj, Icon icon) {
         if ("RepeatIcon".equals(obj)) {
             this.repeatIcon = icon;
             this.repeatIcon.setContentDescription("play_page_play_mode");
@@ -354,7 +354,7 @@ public class ViewController {
         if (view instanceof TTPodButton) {
             initTTPodButtonView(tag, (TTPodButton) view);
         } else if (view instanceof TextView) {
-            m6536a(tag, (TextView) view);
+            updateContent8(tag, (TextView) view);
         } else if (view instanceof SeekBar) {
             if ("Guage".equals(tag)) {
                 this.audioProgressSeekbar = (SeekBar) view;
@@ -363,7 +363,7 @@ public class ViewController {
                 this.volumeSeekView = (SeekBar) view;
             }
         } else if (view instanceof Icon) {
-            m6535a(tag, (Icon) view);
+            updateContent7(tag, (Icon) view);
         } else if ("AlbumCover".equals(tag)) {
             if (view instanceof TTImageSwitcher) {
                 this.albumCoverSwitcher = (TTImageSwitcher) view;
@@ -393,13 +393,13 @@ public class ViewController {
     }
 
     /* renamed from: b_ */
-    public void mo6403b_() {
+    public void performAction13() {
         SeekBar.OnSeekBarChangeListener onSeekBarChangeListener = new SeekBar.OnSeekBarChangeListener() { // from class: com.sds.android.ttpod.component.g.b.a.b.1
             @Override // android.widget.SeekBar.OnSeekBarChangeListener
             public void onStopTrackingTouch(SeekBar seekBar) {
                 if (seekBar == ViewController.this.audioProgressSeekbar) {
                     if (ViewController.this.skinEventHandler != null) {
-                        ViewController.this.skinEventHandler.mo3717a(4, null);
+                        ViewController.this.skinEventHandler.requestSetPosition(4, null);
                     }
                     ViewController.this.audioProgressSeekbarTouch = false;
                 }
@@ -416,9 +416,9 @@ public class ViewController {
             public void onProgressChanged(SeekBar seekBar, int i, boolean z) {
                 if (ViewController.this.skinEventHandler != null) {
                     if (seekBar == ViewController.this.volumeSeekView) {
-                        ViewController.this.skinEventHandler.mo3717a(10, Integer.valueOf(i));
+                        ViewController.this.skinEventHandler.requestSetPosition(10, Integer.valueOf(i));
                     } else if (seekBar == ViewController.this.audioProgressSeekbar && ViewController.this.audioProgressSeekbarTouch) {
-                        ViewController.this.skinEventHandler.mo3717a(14, Integer.valueOf(i));
+                        ViewController.this.skinEventHandler.requestSetPosition(14, Integer.valueOf(i));
                     }
                 }
             }
@@ -438,9 +438,9 @@ public class ViewController {
     /* renamed from: a */
     public void setRepeatListener(View view, boolean z) {
         if (z) {
-            view.setOnClickListener(this.f4216aa);
+            view.setOnClickListener(this.viewOnClickListenerC1222a);
             if (view instanceof TTPodButton) {
-                ((TTPodButton) view).setRepeatListener(this.f4216aa);
+                ((TTPodButton) view).setRepeatListener(this.viewOnClickListenerC1222a);
                 return;
             }
             return;
@@ -451,7 +451,7 @@ public class ViewController {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void mo6456a(View view) {
+    public void handleView6(View view) {
         int i = 0;
         if (this.skinEventHandler != null) {
             if (view == this.playButton) {
@@ -492,7 +492,7 @@ public class ViewController {
             } else if (view == this.sleepIcon) {
                 i = 5;
             } else if (view == this.repeatIcon) {
-                this.f4213Y = true;
+                this.isEnabled5 = true;
                 i = 6;
             } else if (view != this.menuButton) {
                 if (view == this.listButton) {
@@ -515,30 +515,30 @@ public class ViewController {
                 }
             }
             if (-1 != i) {
-                this.skinEventHandler.mo3717a(i, null);
+                this.skinEventHandler.requestSetPosition(i, null);
             }
         }
     }
 
     /* renamed from: c */
-    protected void m6528c(View view, int i) {
+    protected void handleView3(View view, int i) {
         if (view == this.nextSongButton) {
             if (i == -1) {
-                this.skinEventHandler.mo3717a(4, null);
+                this.skinEventHandler.requestSetPosition(4, null);
             } else {
-                this.skinEventHandler.mo3717a(15, Long.valueOf(Math.min(15000L, m6541a(this.nextSongButton.getRepeatInterval(), i))));
+                this.skinEventHandler.requestSetPosition(15, Long.valueOf(Math.min(15000L, computeValue(this.nextSongButton.getRepeatInterval(), i))));
             }
         } else if (view == this.prevSongButton) {
             if (i == -1) {
-                this.skinEventHandler.mo3717a(4, null);
+                this.skinEventHandler.requestSetPosition(4, null);
             } else {
-                this.skinEventHandler.mo3717a(15, Long.valueOf(-Math.min(15000L, m6541a(this.prevSongButton.getRepeatInterval(), i))));
+                this.skinEventHandler.requestSetPosition(15, Long.valueOf(-Math.min(15000L, computeValue(this.prevSongButton.getRepeatInterval(), i))));
             }
         }
     }
 
     /* renamed from: e */
-    private Object m6524e(View view) {
+    private Object resolveResult(View view) {
         String view2 = view.toString();
         String substring = view2.substring(view2.lastIndexOf(".") + 1);
         view.setTag(substring);
@@ -546,23 +546,23 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    private long m6541a(long j, int i) {
+    private long computeValue(long j, int i) {
         return (long) (500 + ((((float) j) / 5000.0f) * 15000.0f * i));
     }
 
     /* renamed from: a */
-    public void mo6459a(long playingTime, float progress) {
+    public void updateContent14(long playingTime, float progress) {
         if (viewVisible(this.audioProgressSeekbar) && !this.audioProgressSeekbarTouch) {
             this.audioProgressSeekbar.setProgress((int) playingTime);
             this.audioProgressSeekbar.setSecondaryProgress((int) (this.audioProgressSeekbar.getMax() * progress));
         }
         if (viewVisible(this.lapseView) || viewVisible(this.lapseDuration)) {
-            String formatElapsedTime = DateUtils.formatElapsedTime(this.f4215a, TimeUnit.SECONDS.convert(playingTime, TimeUnit.MILLISECONDS));
+            String formatElapsedTime = DateUtils.formatElapsedTime(this.stringBuilder, TimeUnit.SECONDS.convert(playingTime, TimeUnit.MILLISECONDS));
             if (viewVisible(this.lapseView) && !TextUtils.equals(formatElapsedTime, this.lapseView.getText())) {
                 this.lapseView.setText(formatElapsedTime);
             }
-            if (this.f4217ab != null && viewVisible(this.lapseDuration)) {
-                String str = formatElapsedTime + " - " + this.f4217ab;
+            if (this.text != null && viewVisible(this.lapseDuration)) {
+                String str = formatElapsedTime + " - " + this.text;
                 if (!TextUtils.equals(str, this.lapseDuration.getText())) {
                     this.lapseDuration.setText(str);
                 }
@@ -582,15 +582,15 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    public void mo6446a(PlayStatus playStatus) {
-        if (this.f4209U != playStatus) {
-            this.f4209U = playStatus;
-            m6531b(playStatus);
+    public void handlePlayStatus2(PlayStatus playStatus) {
+        if (this.playStatus != playStatus) {
+            this.playStatus = playStatus;
+            handlePlayStatus(playStatus);
         }
     }
 
     /* renamed from: b */
-    private void m6531b(PlayStatus playStatus) {
+    private void handlePlayStatus(PlayStatus playStatus) {
         if (this.playButton != null) {
             this.playButton.setVisibility(PlayStatus.STATUS_PLAYING == playStatus ? View.INVISIBLE : View.VISIBLE);
         }
@@ -600,7 +600,7 @@ public class ViewController {
     }
 
     /* renamed from: a_ */
-    public void mo6442a_(int i) {
+    public void updateContent12(int i) {
         if (this.lyricShowView != null) {
             this.lyricShowView.reformatLyric();
         }
@@ -612,18 +612,18 @@ public class ViewController {
         if (this.repeatIcon != null) {
             this.repeatIcon.setState(playMode.ordinal());
         }
-        if (this.f4213Y) {
-            this.f4213Y = false;
+        if (this.isEnabled5) {
+            this.isEnabled5 = false;
         }
     }
 
     /* renamed from: a */
     public void onMetaChange(MediaItem mediaItem) {
-        m6537a(mediaItem, false);
+        handleMediaItem3(mediaItem, false);
     }
 
     /* renamed from: a */
-    public void mo6443a(boolean z) {
+    public void updateContent13(boolean z) {
         if (this.favoriteIcon != null) {
             this.favoriteIcon.setState(z ? 1 : 0);
         }
@@ -635,11 +635,11 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    private void m6537a(MediaItem mediaItem, boolean z) {
-        m6527c(mediaItem);
-        m6532b(mediaItem);
-        m6534b(mediaItem.getDuration().intValue());
-        mo6443a(mediaItem.getFav());
+    private void handleMediaItem3(MediaItem mediaItem, boolean z) {
+        handleMediaItem(mediaItem);
+        handleMediaItem2(mediaItem);
+        updateContent6(mediaItem.getDuration().intValue());
+        updateContent13(mediaItem.getFav());
         if (z && this.lyricShowView != null) {
             String getCurrentLyricPath = Cache.getInstance().getCurrentLyricPath(mediaItem);
             boolean isSameLyricPath = this.lyricShowView.isSameLyricPath(getCurrentLyricPath);
@@ -651,7 +651,7 @@ public class ViewController {
     }
 
     /* renamed from: b */
-    private void m6532b(MediaItem mediaItem) {
+    private void handleMediaItem2(MediaItem mediaItem) {
         if (this.sampleRateView != null) {
             this.sampleRateView.setText(String.format("%.1f", Float.valueOf(mediaItem.getSampleRate().intValue() / 1000.0f)));
         }
@@ -661,7 +661,7 @@ public class ViewController {
     }
 
     /* renamed from: c */
-    private void m6527c(MediaItem mediaItem) {
+    private void handleMediaItem(MediaItem mediaItem) {
         CharSequence title = TTTextUtils.validateString(this.context, mediaItem.getTitle());
         CharSequence artist = TTTextUtils.validateString(this.context, mediaItem.getArtist());
         CharSequence album = TTTextUtils.validateString(this.context, mediaItem.getAlbum());
@@ -680,24 +680,24 @@ public class ViewController {
     }
 
     /* renamed from: b */
-    private void m6534b(int i) {
+    private void updateContent6(int i) {
         if (this.audioProgressSeekbar != null) {
             this.audioProgressSeekbar.setMax(i);
         }
-        this.f4217ab = DateUtils.formatElapsedTime(this.f4215a, TimeUnit.SECONDS.convert(i, TimeUnit.MILLISECONDS));
+        this.text = DateUtils.formatElapsedTime(this.stringBuilder, TimeUnit.SECONDS.convert(i, TimeUnit.MILLISECONDS));
         if (this.durationView != null) {
-            this.durationView.setText(this.f4217ab);
+            this.durationView.setText(this.text);
         }
     }
 
     /* renamed from: J */
-    public boolean m6543J() {
-        return this.f4218ac;
+    public boolean isEnabled6() {
+        return this.isEnabled6;
     }
 
     /* renamed from: a */
-    public void mo6447a(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
-        m6537a(mediaItem, true);
+    public void savePreferenceValue2(MediaItem mediaItem, Bitmap bitmap, Lyric lyric) {
+        handleMediaItem3(mediaItem, true);
         if (this.lyricShowView != null) {
             this.lyricShowView.setFadeColor(Preferences.isLyricFade());
             this.lyricShowView.setKalaOK(Preferences.kalaOkEnabled());
@@ -705,19 +705,19 @@ public class ViewController {
             if (this.lyricShowView.getDisplayMode() != LyricView.LyricDisplayEnum.MTV || !this.lyricShowView.getColorBySkin()) {
                 this.lyricShowView.setColorHighlight(Preferences.getLyricHighlightColor());
             }
-            m6523h(Preferences.getLyricFontSize());
+            updateContent4(Preferences.getLyricFontSize());
         }
-        if (this.f4220c != bitmap) {
-            mo6457a(bitmap);
+        if (this.bitmap != bitmap) {
+            handleBitmap4(bitmap);
         }
-        if (this.f4211W != lyric) {
-            mo6451a(lyric);
+        if (this.lyric2 != lyric) {
+            handleLyric2(lyric);
         }
-        this.f4218ac = true;
+        this.isEnabled6 = true;
     }
 
     /* renamed from: d */
-    public void mo6428d(int i) {
+    public void updateContent9(int i) {
         if (this.lyricShowView != null) {
             if (this.lyricShowView.getDisplayMode() != LyricView.LyricDisplayEnum.MTV || !this.lyricShowView.getColorBySkin()) {
                 this.lyricShowView.setColorHighlight(i);
@@ -726,7 +726,7 @@ public class ViewController {
     }
 
     /* renamed from: h */
-    public void m6523h(int i) {
+    public void updateContent4(int i) {
         if (this.lyricShowView != null) {
             this.lyricShowView.setHighlightTextSize(0, this.lyricShowView.getDefaultFontSizeHighlight() + i);
             this.lyricShowView.setNormalTextSize(0, this.lyricShowView.getDefaultFontSizeNormal() + i);
@@ -734,63 +734,63 @@ public class ViewController {
     }
 
     /* renamed from: d */
-    public void m6525d(boolean z) {
+    public void updateContent5(boolean z) {
         if (this.sleepIcon != null) {
             this.sleepIcon.setState(z ? 1 : 0);
         }
     }
 
     /* renamed from: a */
-    public void mo6451a(Lyric lyric) {
-        m6533b(lyric);
+    public void handleLyric2(Lyric lyric) {
+        handleLyric(lyric);
     }
 
     /* renamed from: m */
-    public void mo6415m() {
+    public void performAction17() {
         if (this.lyricShowView != null) {
             this.lyricShowView.setState(2);
         }
     }
 
     /* renamed from: h */
-    public void mo6423h() {
-        m6533b((Lyric) null);
+    public void performAction22() {
+        handleLyric((Lyric) null);
         if (this.lyricShowView != null) {
             this.lyricShowView.setState(4);
         }
     }
 
     /* renamed from: j */
-    public void mo6421j() {
+    public void performAction20() {
         if (this.lyricShowView != null) {
             this.lyricShowView.setState(5);
         }
     }
 
     /* renamed from: k */
-    public void mo6419k() {
+    public void performAction19() {
         if (this.lyricShowView != null) {
             this.lyricShowView.setState(6);
         }
     }
 
     /* renamed from: l */
-    public void mo6417l() {
+    public void performAction18() {
         if (this.lyricShowView != null) {
             this.lyricShowView.setState(1);
         }
     }
 
     /* renamed from: i */
-    public void mo6422i() {
+    public void performAction21() {
         if (this.lyricShowView != null) {
             this.lyricShowView.setState(8);
         }
     }
 
     /* renamed from: b */
-    private void m6533b(Lyric lyric) {
-        this.f4211W = lyric;
+    private void handleLyric(Lyric lyric) {
+        this.lyric2 = lyric;
         if (this.lyricShowView != null) {
             this.lyricShowView.setLyric(lyric);
             this.lyricShowView.setPlayingTime(SupportFactory.getInstance(BaseApplication.getApplication()).getPlayPosition().intValue());
@@ -798,18 +798,18 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    public void mo6457a(Bitmap bitmap) {
+    public void handleBitmap4(Bitmap bitmap) {
         if (this.albumCoverSwitcher != null || this.albumCoverAnimTransView != null) {
             Object[] objArr = new Object[2];
             objArr[0] = Boolean.valueOf(bitmap != null);
             objArr[1] = getClass().getSimpleName();
             LogUtils.debug("ViewController", "loadArtistPicture artistPic bitmap!=null_%b page=%s", objArr);
         }
-        m6530c(bitmap);
+        handleBitmap2(bitmap);
     }
 
     /* renamed from: b */
-    public void mo6438b(Bitmap bitmap) {
+    public void handleBitmap3(Bitmap bitmap) {
         if (this.albumCoverSwitcher != null) {
             this.albumCoverSwitcher.setImageBitmap(bitmap);
         }
@@ -819,20 +819,20 @@ public class ViewController {
     }
 
     /* renamed from: p */
-    public void mo6411p() {
+    public void performAction14() {
     }
 
     /* renamed from: n */
-    public void mo6413n() {
+    public void performAction16() {
     }
 
     /* renamed from: o */
-    public void mo6412o() {
+    public void performAction15() {
     }
 
     /* renamed from: c */
-    private void m6530c(Bitmap bitmap) {
-        this.f4220c = bitmap;
+    private void handleBitmap2(Bitmap bitmap) {
+        this.bitmap = bitmap;
         if (this.albumCoverSwitcher != null) {
             this.albumCoverSwitcher.setImageBitmap(bitmap);
         }
@@ -842,7 +842,7 @@ public class ViewController {
     }
 
     /* renamed from: b */
-    public void mo6439b(int i, int i2) {
+    public void updateContent11(int i, int i2) {
         if (this.volumeSeekView != null) {
             this.volumeSeekView.setMax(i2);
             this.volumeSeekView.setProgress(i);
@@ -858,7 +858,7 @@ public class ViewController {
     }
 
     /* renamed from: b */
-    public void mo6441b() {
+    public void savePreferenceValue() {
         this.playButton = null;
         this.pauseButton = null;
         this.prevSongButton = null;
@@ -878,12 +878,12 @@ public class ViewController {
     }
 
     /* renamed from: a */
-    public void mo6452a(SkinEventHandler skinEventHandler) {
+    public void handleSkinEventHandler(SkinEventHandler skinEventHandler) {
         this.skinEventHandler = skinEventHandler;
     }
 
     /* renamed from: K */
-    public LineVisualization m6542K() {
+    public LineVisualization getVisualizationView() {
         return this.visualizationView;
     }
 
@@ -898,12 +898,12 @@ public class ViewController {
         @Override // com.sds.android.ttpod.framework.modules.skin.view.TTPodButton.InterfaceC2007a
         /* renamed from: a */
         public void onClick(View view, long differenceTime, int clickCount) {
-            ViewController.this.m6528c(view, clickCount);
+            ViewController.this.handleView3(view, clickCount);
         }
 
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            ViewController.this.mo6456a(view);
+            ViewController.this.handleView6(view);
         }
     }
 }

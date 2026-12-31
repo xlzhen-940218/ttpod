@@ -41,9 +41,9 @@ public abstract class FriendsFragment extends UserListFragment<TTPodUser> {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.sds.android.ttpod.adapter.p073e.UserListAdapter
             /* renamed from: a */
-            public void mo5434a(UserInfoViewHolder userInfoViewHolder, TTPodUser tTPodUser) {
-                super.mo5434a(userInfoViewHolder, tTPodUser);
-                userInfoViewHolder.m7433d().setVisibility(View.GONE);
+            public void executeIsFollowed(UserInfoViewHolder userInfoViewHolder, TTPodUser tTPodUser) {
+                super.executeIsFollowed(userInfoViewHolder, tTPodUser);
+                userInfoViewHolder.getUserExtraInfo2().setVisibility(View.GONE);
             }
         };
     }

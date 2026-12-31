@@ -19,51 +19,51 @@ import java.util.List;
 public class EditTextDialog extends ScrollableDialog {
 
     /* renamed from: a */
-    private ViewGroup f3877a;
+    private ViewGroup viewGroup;
 
     /* renamed from: b */
-    private int f3878b;
+    private int stateValue;
 
     /* renamed from: c */
-    private List<EditText> f3879c;
+    private List<EditText> editTextList;
 
-    public EditTextDialog(Context context, C1144a[] c1144aArr, int i, OnClickListener<EditTextDialog> onClickListener, int i2, OnClickListener<EditTextDialog> onClickListener2) {
+    public EditTextDialog(Context context, ItemHolder[] c1144aArr, int i, OnClickListener<EditTextDialog> onClickListener, int i2, OnClickListener<EditTextDialog> onClickListener2) {
         super(context);
-        this.f3879c = new ArrayList();
+        this.editTextList = new ArrayList();
         if (c1144aArr != null) {
-            this.f3878b = c1144aArr.length;
-            if (this.f3878b > 0) {
-                for (C1144a c1144a : c1144aArr) {
-                    m6904a(c1144a);
+            this.stateValue = c1144aArr.length;
+            if (this.stateValue > 0) {
+                for (ItemHolder c1144a : c1144aArr) {
+                    bindViews5(c1144a);
                 }
             }
         }
         setOKCancelButton(i, onClickListener, i2, onClickListener2);
     }
 
-    public EditTextDialog(Context context, C1144a[] c1144aArr, int i, OnClickListener<EditTextDialog> onClickListener, OnClickListener<EditTextDialog> onClickListener2) {
+    public EditTextDialog(Context context, ItemHolder[] c1144aArr, int i, OnClickListener<EditTextDialog> onClickListener, OnClickListener<EditTextDialog> onClickListener2) {
         this(context, c1144aArr, i, onClickListener, R.string.cancel, onClickListener2);
     }
 
     @Override // com.sds.android.ttpod.component.p087d.p088a.ScrollableDialog
     /* renamed from: b */
-    protected View mo6793b(Context context) {
-        this.f3877a = (ViewGroup) View.inflate(context, R.layout.dialog_body_edittext, null);
-        return this.f3877a;
+    protected View getViewValue(Context context) {
+        this.viewGroup = (ViewGroup) View.inflate(context, R.layout.dialog_body_edittext, null);
+        return this.viewGroup;
     }
 
     /* renamed from: a */
-    private void m6904a(C1144a c1144a) {
+    private void bindViews5(ItemHolder c1144a) {
         if (c1144a != null) {
             View inflate = View.inflate(getContext(), R.layout.dialog_body_edittext_item, null);
             EditText editText = (EditText) inflate.findViewById(R.id.input_text);
             editText.setTag(c1144a);
-            this.f3879c.add(editText);
-            m6905a((TextView) inflate.findViewById(R.id.input_label), editText, c1144a);
-            if (c1144a.f3889h) {
+            this.editTextList.add(editText);
+            handleTextView((TextView) inflate.findViewById(R.id.input_label), editText, c1144a);
+            if (c1144a.isEnabled) {
                 editText.setVisibility(View.GONE);
                 final TextView textView = (TextView) inflate.findViewById(R.id.tv_text);
-                textView.setText(c1144a.m6896d());
+                textView.setText(c1144a.getText2());
                 textView.setVisibility(View.VISIBLE);
                 TextView textView2 = (TextView) inflate.findViewById(R.id.tv_copy);
                 textView2.setVisibility(View.VISIBLE);
@@ -71,39 +71,39 @@ public class EditTextDialog extends ScrollableDialog {
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
                         ClipboardUtils.copyToClipboard(BaseApplication.getApplication(), textView.getText());
-                        PopupsUtils.m6721a("已复制到剪贴板");
+                        PopupsUtils.showPopup2("已复制到剪贴板");
                     }
                 };
                 textView.setOnClickListener(onClickListener);
                 textView2.setOnClickListener(onClickListener);
             }
-            this.f3877a.addView(inflate);
+            this.viewGroup.addView(inflate);
         }
     }
 
     /* renamed from: a */
-    private void m6905a(TextView textView, EditText editText, C1144a c1144a) {
-        editText.setImeOptions(this.f3878b == this.f3879c.size() ? 6 : 5);
-        editText.setText(c1144a.m6896d());
-        editText.setSelection(c1144a.m6896d().length());
-        editText.setHint(c1144a.m6895e());
-        editText.setInputType(c1144a.m6894f());
-        editText.setGravity(c1144a.m6893g());
-        if (c1144a.m6892h() > 0) {
-            editText.setFilters(new InputFilter[]{new InputFilter.LengthFilter(c1144a.m6892h())});
+    private void handleTextView(TextView textView, EditText editText, ItemHolder c1144a) {
+        editText.setImeOptions(this.stateValue == this.editTextList.size() ? 6 : 5);
+        editText.setText(c1144a.getText2());
+        editText.setSelection(c1144a.getText2().length());
+        editText.setHint(c1144a.getText3());
+        editText.setInputType(c1144a.getStateValue3());
+        editText.setGravity(c1144a.getStateValue4());
+        if (c1144a.getStateValue5() > 0) {
+            editText.setFilters(new InputFilter[]{new InputFilter.LengthFilter(c1144a.getStateValue5())});
         }
-        CharSequence m6897c = c1144a.m6897c();
-        if (TextUtils.isEmpty(m6897c)) {
+        CharSequence getTextValue = c1144a.getTextValue();
+        if (TextUtils.isEmpty(getTextValue)) {
             textView.setVisibility(View.GONE);
         } else {
-            textView.setText(m6897c);
+            textView.setText(getTextValue);
         }
     }
 
     @Override // com.sds.android.ttpod.common.p082a.BaseDialog, android.app.Dialog, android.content.DialogInterface
     public void dismiss() {
         super.dismiss();
-        this.f3879c.clear();
+        this.editTextList.clear();
     }
 
     @Override // android.app.Dialog, android.content.DialogInterface
@@ -120,11 +120,11 @@ public class EditTextDialog extends ScrollableDialog {
     }
 
     /* renamed from: c */
-    public C1144a m6902c(int i) {
-        for (EditText editText : this.f3879c) {
-            C1144a c1144a = (C1144a) editText.getTag();
-            if (c1144a.m6898b() == i) {
-                c1144a.m6899a(editText.getText());
+    public ItemHolder getItemHolder2(int i) {
+        for (EditText editText : this.editTextList) {
+            ItemHolder c1144a = (ItemHolder) editText.getTag();
+            if (c1144a.getStateValue2() == i) {
+                c1144a.setText2(editText.getText());
                 return c1144a;
             }
         }
@@ -134,96 +134,96 @@ public class EditTextDialog extends ScrollableDialog {
     /* compiled from: EditTextDialog.java */
     /* renamed from: com.sds.android.ttpod.component.d.a.b$a */
     /* loaded from: classes.dex */
-    public static class C1144a {
+    public static class ItemHolder {
 
         /* renamed from: a */
-        private int f3882a;
+        private int stateValue2;
 
         /* renamed from: b */
-        private CharSequence f3883b;
+        private CharSequence text;
 
         /* renamed from: c */
-        private CharSequence f3884c;
+        private CharSequence text2;
 
         /* renamed from: d */
-        private CharSequence f3885d;
+        private CharSequence text3;
 
         /* renamed from: e */
-        private int f3886e;
+        private int stateValue3;
 
         /* renamed from: f */
-        private int f3887f;
+        private int stateValue4;
 
         /* renamed from: g */
-        private int f3888g;
+        private int stateValue5;
 
         /* renamed from: h */
-        private boolean f3889h;
+        private boolean isEnabled;
 
         /* renamed from: a */
-        public C1144a m6901a() {
-            this.f3889h = true;
+        public ItemHolder getItemHolder() {
+            this.isEnabled = true;
             return this;
         }
 
-        public C1144a(int i, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        public ItemHolder(int i, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
             this(i, charSequence, charSequence2, charSequence3, 1, 19);
         }
 
-        public C1144a(int i, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i2, int i3) {
+        public ItemHolder(int i, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i2, int i3) {
             this(i, charSequence, charSequence2, charSequence3, i2, i3, -1);
         }
 
-        public C1144a(int i, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i2, int i3, int i4) {
-            this.f3886e = 1;
-            this.f3887f = 19;
-            this.f3882a = i;
-            this.f3883b = charSequence;
-            this.f3884c = charSequence2;
-            this.f3885d = charSequence3;
-            this.f3886e = i2;
-            this.f3887f = i3;
-            this.f3888g = i4;
+        public ItemHolder(int i, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i2, int i3, int i4) {
+            this.stateValue3 = 1;
+            this.stateValue4 = 19;
+            this.stateValue2 = i;
+            this.text = charSequence;
+            this.text2 = charSequence2;
+            this.text3 = charSequence3;
+            this.stateValue3 = i2;
+            this.stateValue4 = i3;
+            this.stateValue5 = i4;
         }
 
         /* renamed from: b */
-        public int m6898b() {
-            return this.f3882a;
+        public int getStateValue2() {
+            return this.stateValue2;
         }
 
         /* renamed from: c */
-        public CharSequence m6897c() {
-            return this.f3883b;
+        public CharSequence getTextValue() {
+            return this.text;
         }
 
         /* renamed from: d */
-        public CharSequence m6896d() {
-            return this.f3884c;
+        public CharSequence getText2() {
+            return this.text2;
         }
 
         /* renamed from: a */
-        public void m6899a(CharSequence charSequence) {
-            this.f3884c = charSequence;
+        public void setText2(CharSequence charSequence) {
+            this.text2 = charSequence;
         }
 
         /* renamed from: e */
-        public CharSequence m6895e() {
-            return this.f3885d;
+        public CharSequence getText3() {
+            return this.text3;
         }
 
         /* renamed from: f */
-        public int m6894f() {
-            return this.f3886e;
+        public int getStateValue3() {
+            return this.stateValue3;
         }
 
         /* renamed from: g */
-        public int m6893g() {
-            return this.f3887f;
+        public int getStateValue4() {
+            return this.stateValue4;
         }
 
         /* renamed from: h */
-        public int m6892h() {
-            return this.f3888g;
+        public int getStateValue5() {
+            return this.stateValue5;
         }
     }
 }

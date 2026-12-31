@@ -13,94 +13,94 @@ import com.sds.android.ttpod.media.player.PlayStatus;
 public abstract class BasePlayerViewController extends ViewEventController {
 
     /* renamed from: ab */
-    private static final int[] f4178ab = new int[0];
+    private static final int[] CONST_INT_ARRAY = new int[0];
 
     /* renamed from: Y */
-    private boolean f4179Y;
+    private boolean isEnabled2;
 
     /* renamed from: Z */
-    private boolean f4180Z;
+    private boolean isEnabled3;
 
     /* renamed from: a */
-    private final Object f4181a;
+    private final Object data;
 
     /* renamed from: aa */
-    private boolean f4182aa;
+    private boolean isShowing;
 
     /* renamed from: ac */
-    private int[] f4183ac;
+    private int[] intArray;
 
     /* renamed from: b */
-    private C1220a f4184b;
+    private CustomThread customThread;
 
     /* renamed from: c */
-    protected LineVisualization f4185c;
+    protected LineVisualization lineVisualization;
 
     /* renamed from: a */
     public abstract View getMultiScreenLayout();
 
     public BasePlayerViewController(Context context, String str) {
         super(context, str);
-        this.f4181a = new Object();
-        this.f4179Y = false;
-        this.f4180Z = false;
-        this.f4182aa = false;
+        this.data = new Object();
+        this.isEnabled2 = false;
+        this.isEnabled3 = false;
+        this.isShowing = false;
     }
 
     /* renamed from: x */
-    public void m6551x() {
-        this.f4182aa = true;
+    public void performAction10() {
+        this.isShowing = true;
     }
 
     /* renamed from: y */
-    public void m6550y() {
-        this.f4182aa = false;
-        m6558B();
+    public void performAction9() {
+        this.isShowing = false;
+        performAction11();
     }
 
     /* renamed from: z */
-    public boolean m6549z() {
-        return this.f4180Z;
+    public boolean isEnabled3() {
+        return this.isEnabled3;
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: b */
-    public void mo6441b() {
-        synchronized (this.f4181a) {
-            if (this.f4184b != null) {
-                this.f4184b.interrupt();
-                this.f4184b = null;
+    public void savePreferenceValue() {
+        synchronized (this.data) {
+            if (this.customThread != null) {
+                this.customThread.interrupt();
+                this.customThread = null;
             }
         }
         this.menuButton = null;
         this.listButton = null;
         this.playerButton = null;
         this.visualizationView = null;
-        super.mo6441b();
+        super.savePreferenceValue();
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: r */
     public void onPanelShow() {
-        if (!m6549z()) {
-            this.f4180Z = true;
+        if (!isEnabled3()) {
+            this.isEnabled3 = true;
             super.onPanelShow();
-            m6559A();
+            performAction12();
         }
     }
 
     /* renamed from: A */
-    protected void m6559A() {
-        if (this.f4185c == null) {
-            this.f4185c = this.visualizationView;
+    protected void performAction12() {
+        if (this.lineVisualization == null) {
+            this.lineVisualization = this.visualizationView;
         }
-        if (this.f4185c != null) {
-            if (this.f4184b == null || this.f4184b.isInterrupted()) {
-                this.f4185c.setOnActiveListener(new LineVisualization.OnActiveListener() { // from class: com.sds.android.ttpod.component.g.b.a.a.1
+        if (this.lineVisualization != null) {
+            if (this.customThread == null || this.customThread.isInterrupted()) {
+                this.lineVisualization.setOnActiveListener(new LineVisualization.OnActiveListener() { // from class: com.sds.android.ttpod.component.g.b.a.a.1
                     @Override // com.sds.android.ttpod.framework.modules.skin.view.LineVisualization.InterfaceC2008a
                     /* renamed from: a */
                     public void active() {
-                        BasePlayerViewController.this.m6558B();
+                        BasePlayerViewController.this.performAction11();
                     }
 
                     @Override // com.sds.android.ttpod.framework.modules.skin.view.LineVisualization.InterfaceC2008a
@@ -108,20 +108,20 @@ public abstract class BasePlayerViewController extends ViewEventController {
                     public void inactive() {
                     }
                 });
-                this.f4184b = new C1220a();
-                this.f4184b.start();
+                this.customThread = new CustomThread();
+                this.customThread.start();
                 return;
             }
-            m6558B();
+            performAction11();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: B */
-    public final void m6558B() {
-        if (m6549z() && m6557C()) {
-            synchronized (this.f4181a) {
-                this.f4181a.notifyAll();
+    public final void performAction11() {
+        if (isEnabled3() && checkCondition()) {
+            synchronized (this.data) {
+                this.data.notifyAll();
             }
         }
     }
@@ -129,26 +129,26 @@ public abstract class BasePlayerViewController extends ViewEventController {
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController, com.sds.android.ttpod.component.p091g.p093b.p094a.ViewController
     /* renamed from: q */
     public void onPanelDisappear() {
-        if (m6549z()) {
-            this.f4180Z = false;
+        if (isEnabled3()) {
+            this.isEnabled3 = false;
             super.onPanelDisappear();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: C */
-    public boolean m6557C() {
-        return !this.f4182aa && viewVisible(this.f4185c) && this.f4185c.isEnabled();
+    public boolean checkCondition() {
+        return !this.isShowing && viewVisible(this.lineVisualization) && this.lineVisualization.isEnabled();
     }
 
     /* renamed from: c */
-    public void m6552c(boolean z) {
-        this.f4179Y = z;
+    public void setIsEnabled2(boolean z) {
+        this.isEnabled2 = z;
     }
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController
     /* renamed from: e */
-    public int mo6467e() {
+    public int computeValue3() {
         View mo6461a = getMultiScreenLayout();
         if (mo6461a == null) {
             return 0;
@@ -158,7 +158,7 @@ public abstract class BasePlayerViewController extends ViewEventController {
 
     @Override // com.sds.android.ttpod.component.p091g.p093b.p094a.ViewEventController
     /* renamed from: f */
-    public int mo6466f() {
+    public int computeValue2() {
         View mo6461a = getMultiScreenLayout();
         if (mo6461a == null) {
             return 0;
@@ -167,37 +167,37 @@ public abstract class BasePlayerViewController extends ViewEventController {
     }
 
     /* renamed from: c */
-    public void mo6432c() {
+    public void showActionPopup2() {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: BasePlayerViewController.java */
     /* renamed from: com.sds.android.ttpod.component.g.b.a.a$a */
     /* loaded from: classes.dex */
-    public final class C1220a extends Thread {
+    public final class CustomThread extends Thread {
 
         /* renamed from: b */
-        private boolean f4188b;
+        private boolean isEnabled4;
 
-        public C1220a() {
+        public CustomThread() {
             super("visualization thread");
-            this.f4188b = false;
+            this.isEnabled4 = false;
             Process.setThreadPriority(0);
         }
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
-            while (!this.f4188b) {
+            while (!this.isEnabled4) {
                 long currentTimeMillis = System.currentTimeMillis();
-                if (BasePlayerViewController.this.m6549z() && BasePlayerViewController.this.m6557C()) {
-                    int numberOfLine = BasePlayerViewController.this.f4185c.getNumberOfLine();
-                    if (BasePlayerViewController.this.f4183ac == null || BasePlayerViewController.this.f4183ac.length != numberOfLine) {
-                        BasePlayerViewController.this.f4183ac = new int[numberOfLine];
+                if (BasePlayerViewController.this.isEnabled3() && BasePlayerViewController.this.checkCondition()) {
+                    int numberOfLine = BasePlayerViewController.this.lineVisualization.getNumberOfLine();
+                    if (BasePlayerViewController.this.intArray == null || BasePlayerViewController.this.intArray.length != numberOfLine) {
+                        BasePlayerViewController.this.intArray = new int[numberOfLine];
                     }
-                    if (BasePlayerViewController.this.f4209U != PlayStatus.STATUS_PLAYING || !SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentFreq(BasePlayerViewController.this.f4183ac, numberOfLine)) {
-                        BasePlayerViewController.this.f4185c.updateSpectrumData(BasePlayerViewController.f4178ab);
+                    if (BasePlayerViewController.this.playStatus != PlayStatus.STATUS_PLAYING || !SupportFactory.getInstance(BaseApplication.getApplication()).getCurrentFreq(BasePlayerViewController.this.intArray, numberOfLine)) {
+                        BasePlayerViewController.this.lineVisualization.updateSpectrumData(BasePlayerViewController.CONST_INT_ARRAY);
                     } else {
-                        BasePlayerViewController.this.f4185c.updateSpectrumData(BasePlayerViewController.this.f4183ac);
+                        BasePlayerViewController.this.lineVisualization.updateSpectrumData(BasePlayerViewController.this.intArray);
                     }
                     try {
                         Thread.sleep(Math.max(50 - (System.currentTimeMillis() - currentTimeMillis), 20L));
@@ -210,10 +210,10 @@ public abstract class BasePlayerViewController extends ViewEventController {
                     } catch (Exception e2) {
                         e2.printStackTrace();
                     }
-                    synchronized (BasePlayerViewController.this.f4181a) {
-                        if (!BasePlayerViewController.this.m6557C()) {
+                    synchronized (BasePlayerViewController.this.data) {
+                        if (!BasePlayerViewController.this.checkCondition()) {
                             try {
-                                BasePlayerViewController.this.f4181a.wait();
+                                BasePlayerViewController.this.data.wait();
                             } catch (InterruptedException e3) {
                                 return;
                             }
@@ -225,13 +225,13 @@ public abstract class BasePlayerViewController extends ViewEventController {
 
         @Override // java.lang.Thread
         public void interrupt() {
-            this.f4188b = true;
+            this.isEnabled4 = true;
             super.interrupt();
         }
 
         @Override // java.lang.Thread
         public boolean isInterrupted() {
-            return this.f4188b || super.isInterrupted();
+            return this.isEnabled4 || super.isInterrupted();
         }
     }
 }

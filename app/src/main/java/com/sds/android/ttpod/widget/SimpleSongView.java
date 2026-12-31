@@ -24,79 +24,79 @@ import java.util.ArrayList;
 public abstract class SimpleSongView extends FrameLayout implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: l */
-    private static final int f7926l = (int) (0.4d * DisplayUtils.getHeight());
+    private static final int CONST_VALUE6 = (int) (0.4d * DisplayUtils.getHeight());
 
     /* renamed from: a */
-    protected TextView f7927a;
+    protected TextView findSongSectionTitle;
 
     /* renamed from: b */
-    protected SimpleGridView f7928b;
+    protected SimpleGridView findSongSectionGridView;
 
     /* renamed from: c */
-    protected ColorStateList f7929c;
+    protected ColorStateList colorStateList;
 
     /* renamed from: d */
-    protected TextView f7930d;
+    protected TextView textChangeData;
 
     /* renamed from: e */
-    protected View f7931e;
+    protected View layoutTitle;
 
     /* renamed from: f */
-    protected View f7932f;
+    protected View layoutGridview;
 
     /* renamed from: g */
-    protected Pager f7933g;
+    protected Pager pager;
 
     /* renamed from: h */
-    protected Integer f7934h;
+    protected Integer integer;
 
     /* renamed from: i */
-    protected View.OnClickListener f7935i;
+    protected View.OnClickListener onClickListener10;
 
     /* renamed from: j */
-    protected InterfaceC2230a f7936j;
+    protected ActionCallback19 actionCallback19;
 
     /* renamed from: k */
-    protected InterfaceC2232c f7937k;
+    protected ActionCallback21 actionCallback21;
 
     /* renamed from: m */
-    private InterfaceC2231b f7938m;
+    private ActionCallback20 actionCallback20;
 
     /* renamed from: n */
-    private ImageView f7939n;
+    private ImageView imageChangeDataAnim;
 
     /* renamed from: o */
-    private Animation f7940o;
+    private Animation animation3;
 
     /* renamed from: p */
-    private View.OnLongClickListener f7941p;
+    private View.OnLongClickListener onLongClickListener2;
 
     /* renamed from: com.sds.android.ttpod.widget.SimpleSongView$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2230a {
+    public interface ActionCallback19 {
         /* renamed from: a */
-        void m1538a(int i, int i2);
+        void updateContent32(int i, int i2);
     }
 
     /* renamed from: com.sds.android.ttpod.widget.SimpleSongView$b */
     /* loaded from: classes.dex */
-    public interface InterfaceC2231b {
+    public interface ActionCallback20 {
         /* renamed from: a */
-        void mo1537a(Object obj);
+        void updateContent41(Object obj);
     }
 
     /* renamed from: com.sds.android.ttpod.widget.SimpleSongView$c */
     /* loaded from: classes.dex */
-    public interface InterfaceC2232c {
+    public interface ActionCallback21 {
         /* renamed from: a */
-        void m1536a(Object obj);
+        void updateContent31(Object obj);
     }
 
     /* renamed from: a */
-    protected abstract int mo1457a();
+    protected abstract int computeValue22();
 
     /* renamed from: b */
-    protected abstract void mo1456b(View view, Object obj);
+    protected abstract void applyThemeStyle7(View view, Object obj);
 
     public SimpleSongView(Context context) {
         this(context, null);
@@ -104,136 +104,136 @@ public abstract class SimpleSongView extends FrameLayout implements ThemeManager
 
     public SimpleSongView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7938m = null;
-        this.f7935i = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.2
+        this.actionCallback20 = null;
+        this.onClickListener10 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (SimpleSongView.this.f7938m != null) {
-                    SimpleSongView.this.f7938m.mo1537a(view.getTag(R.id.view_bind_data));
+                if (SimpleSongView.this.actionCallback20 != null) {
+                    SimpleSongView.this.actionCallback20.updateContent41(view.getTag(R.id.view_bind_data));
                 }
             }
         };
-        this.f7941p = new View.OnLongClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.3
+        this.onLongClickListener2 = new View.OnLongClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.3
             @Override // android.view.View.OnLongClickListener
             public boolean onLongClick(View view) {
-                if (SimpleSongView.this.f7937k != null) {
-                    SimpleSongView.this.f7937k.m1536a(view.getTag(R.id.view_bind_data));
+                if (SimpleSongView.this.actionCallback21 != null) {
+                    SimpleSongView.this.actionCallback21.updateContent31(view.getTag(R.id.view_bind_data));
                     return true;
                 }
                 return true;
             }
         };
-        mo1547a(context);
+        initFindSongInnerSectionLayout(context);
     }
 
     public SimpleSongView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7938m = null;
-        this.f7935i = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.2
+        this.actionCallback20 = null;
+        this.onClickListener10 = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (SimpleSongView.this.f7938m != null) {
-                    SimpleSongView.this.f7938m.mo1537a(view.getTag(R.id.view_bind_data));
+                if (SimpleSongView.this.actionCallback20 != null) {
+                    SimpleSongView.this.actionCallback20.updateContent41(view.getTag(R.id.view_bind_data));
                 }
             }
         };
-        this.f7941p = new View.OnLongClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.3
+        this.onLongClickListener2 = new View.OnLongClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.3
             @Override // android.view.View.OnLongClickListener
             public boolean onLongClick(View view) {
-                if (SimpleSongView.this.f7937k != null) {
-                    SimpleSongView.this.f7937k.m1536a(view.getTag(R.id.view_bind_data));
+                if (SimpleSongView.this.actionCallback21 != null) {
+                    SimpleSongView.this.actionCallback21.updateContent31(view.getTag(R.id.view_bind_data));
                     return true;
                 }
                 return true;
             }
         };
-        mo1547a(context);
+        initFindSongInnerSectionLayout(context);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* renamed from: a */
-    public void mo1547a(Context context) {
+    public void initFindSongInnerSectionLayout(Context context) {
         LayoutInflater.from(context).inflate(R.layout.find_song_inner_section_layout, (ViewGroup) this, true);
-        this.f7927a = (TextView) findViewById(R.id.find_song_section_title);
-        this.f7931e = findViewById(R.id.layout_title);
-        this.f7933g = new Pager();
-        this.f7930d = (TextView) findViewById(R.id.text_change_data);
-        this.f7930d.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.1
+        this.findSongSectionTitle = (TextView) findViewById(R.id.find_song_section_title);
+        this.layoutTitle = findViewById(R.id.layout_title);
+        this.pager = new Pager();
+        this.textChangeData = (TextView) findViewById(R.id.text_change_data);
+        this.textChangeData.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.SimpleSongView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (SimpleSongView.this.f7936j != null) {
-                    SimpleSongView.this.m1539c();
-                    SimpleSongView.this.f7936j.m1538a(SimpleSongView.this.f7933g.getCurrentPage(), SimpleSongView.this.f7934h.intValue());
+                if (SimpleSongView.this.actionCallback19 != null) {
+                    SimpleSongView.this.performAction39();
+                    SimpleSongView.this.actionCallback19.updateContent32(SimpleSongView.this.pager.getCurrentPage(), SimpleSongView.this.integer.intValue());
                 }
             }
         });
-        this.f7939n = (ImageView) findViewById(R.id.image_change_data_anim);
-        this.f7940o = AnimationUtils.loadAnimation(context, R.anim.unlimited_rotate);
-        this.f7940o.setRepeatCount(-1);
-        this.f7932f = findViewById(R.id.layout_gridview);
-        this.f7928b = (SimpleGridView) findViewById(R.id.find_song_section_grid_view);
-        this.f7927a.setText(mo1457a());
+        this.imageChangeDataAnim = (ImageView) findViewById(R.id.image_change_data_anim);
+        this.animation3 = AnimationUtils.loadAnimation(context, R.anim.unlimited_rotate);
+        this.animation3.setRepeatCount(-1);
+        this.layoutGridview = findViewById(R.id.layout_gridview);
+        this.findSongSectionGridView = (SimpleGridView) findViewById(R.id.find_song_section_grid_view);
+        this.findSongSectionTitle.setText(computeValue22());
         onThemeLoaded();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m1539c() {
-        this.f7930d.setVisibility(View.GONE);
-        this.f7939n.setVisibility(View.VISIBLE);
-        this.f7939n.startAnimation(this.f7940o);
+    public void performAction39() {
+        this.textChangeData.setVisibility(View.GONE);
+        this.imageChangeDataAnim.setVisibility(View.VISIBLE);
+        this.imageChangeDataAnim.startAnimation(this.animation3);
     }
 
     public void onThemeLoaded() {
-        ThemeManager.applyTheme(this.f7927a, ThemeElement.TILE_TEXT);
-        ThemeManager.applyTheme(this.f7930d, ThemeElement.TILE_TEXT);
-        ThemeManager.applyTheme(this.f7931e, ThemeElement.TILE_MASK);
-        ThemeManager.applyTheme(this.f7932f, ThemeElement.TILE_BACKGROUND);
+        ThemeManager.applyTheme(this.findSongSectionTitle, ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.textChangeData, ThemeElement.TILE_TEXT);
+        ThemeManager.applyTheme(this.layoutTitle, ThemeElement.TILE_MASK);
+        ThemeManager.applyTheme(this.layoutGridview, ThemeElement.TILE_BACKGROUND);
     }
 
     /* renamed from: a */
-    public void mo1543a(ArrayList arrayList, int i) {
+    public void handleArrayList(ArrayList arrayList, int i) {
         if (!ListUtils.isEmpty(arrayList)) {
             int size = arrayList.size();
             if (size > i) {
                 size = i - 1;
             }
-            this.f7928b.removeAllViews();
-            this.f7928b.setVisibility(View.VISIBLE);
+            this.findSongSectionGridView.removeAllViews();
+            this.findSongSectionGridView.setVisibility(View.VISIBLE);
             for (int i2 = 0; i2 < size; i2++) {
                 Object obj = arrayList.get(i2);
-                View mo1541b = mo1541b();
-                mo1541b.setTag(R.id.view_tag_index, Integer.valueOf(i2));
-                mo1456b(mo1541b, obj);
-                this.f7928b.addView(mo1541b);
-                mo1546a(mo1541b, obj);
+                View getViewValue7 = getViewValue7();
+                getViewValue7.setTag(R.id.view_tag_index, Integer.valueOf(i2));
+                applyThemeStyle7(getViewValue7, obj);
+                this.findSongSectionGridView.addView(getViewValue7);
+                bindViews6(getViewValue7, obj);
             }
         }
     }
 
-    public void setOnSectionViewItemClickListener(InterfaceC2231b interfaceC2231b) {
-        this.f7938m = interfaceC2231b;
+    public void setOnSectionViewItemClickListener(ActionCallback20 interfaceC2231b) {
+        this.actionCallback20 = interfaceC2231b;
     }
 
     public int getSectionItemCount() {
-        return this.f7928b.getChildCount();
+        return this.findSongSectionGridView.getChildCount();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public void setSectionItemTextColor(ColorStateList colorStateList) {
-        if (this.f7928b != null && this.f7928b.getChildCount() != 0) {
-            m1545a((ViewGroup) this.f7928b, colorStateList);
+        if (this.findSongSectionGridView != null && this.findSongSectionGridView.getChildCount() != 0) {
+            handleViewGroup((ViewGroup) this.findSongSectionGridView, colorStateList);
         }
     }
 
     /* renamed from: a */
-    private void m1545a(ViewGroup viewGroup, ColorStateList colorStateList) {
+    private void handleViewGroup(ViewGroup viewGroup, ColorStateList colorStateList) {
         if (viewGroup != null && viewGroup.getChildCount() != 0) {
             int childCount = viewGroup.getChildCount();
             for (int i = 0; i < childCount; i++) {
                 View childAt = viewGroup.getChildAt(i);
                 if (childAt instanceof ViewGroup) {
-                    m1545a((ViewGroup) childAt, colorStateList);
+                    handleViewGroup((ViewGroup) childAt, colorStateList);
                 } else if (childAt instanceof TextView) {
                     ((TextView) childAt).setTextColor(colorStateList);
                 }
@@ -242,61 +242,61 @@ public abstract class SimpleSongView extends FrameLayout implements ThemeManager
     }
 
     /* renamed from: b */
-    protected View mo1541b() {
+    protected View getViewValue7() {
         View inflate = View.inflate(getContext(), R.layout.picture_with_bottom_text, null);
         TextView textView = (TextView) inflate.findViewById(R.id.item_name);
-        if (this.f7929c != null) {
-            textView.setTextColor(this.f7929c);
+        if (this.colorStateList != null) {
+            textView.setTextColor(this.colorStateList);
         }
         return inflate;
     }
 
     /* renamed from: a */
-    protected void mo1546a(View view, Object obj) {
+    protected void bindViews6(View view, Object obj) {
         View findViewById = view.findViewById(R.id.item_click_view);
         findViewById.setTag(R.id.view_bind_data, obj);
-        findViewById.setOnClickListener(this.f7935i);
-        findViewById.setOnLongClickListener(this.f7941p);
+        findViewById.setOnClickListener(this.onClickListener10);
+        findViewById.setOnLongClickListener(this.onLongClickListener2);
     }
 
-    public void setOnChangeDataClickListener(InterfaceC2230a interfaceC2230a) {
-        this.f7936j = interfaceC2230a;
+    public void setOnChangeDataClickListener(ActionCallback19 interfaceC2230a) {
+        this.actionCallback19 = interfaceC2230a;
     }
 
-    public void setOnSectionViewItemLongClickListener(InterfaceC2232c interfaceC2232c) {
-        this.f7937k = interfaceC2232c;
+    public void setOnSectionViewItemLongClickListener(ActionCallback21 interfaceC2232c) {
+        this.actionCallback21 = interfaceC2232c;
     }
 
     public void setTitle(String str) {
-        this.f7927a.setText(str);
+        this.findSongSectionTitle.setText(str);
     }
 
     /* renamed from: a */
-    public void m1542a(boolean z) {
-        this.f7931e.setVisibility(z ? View.VISIBLE : View.GONE);
+    public void updateContent33(boolean z) {
+        this.layoutTitle.setVisibility(z ? View.VISIBLE : View.GONE);
     }
 
     public TextView getChangeDataTextView() {
-        return this.f7930d;
+        return this.textChangeData;
     }
 
     public String getTitle() {
-        return this.f7927a == null ? "" : this.f7927a.getText().toString();
+        return this.findSongSectionTitle == null ? "" : this.findSongSectionTitle.getText().toString();
     }
 
     public void setPager(Extra extra) {
         int getAllPage = extra.getAllPage();
-        if (this.f7933g.getCurrentPage() == 1) {
+        if (this.pager.getCurrentPage() == 1) {
             if (getAllPage == 0) {
                 getAllPage = 1;
             }
-            this.f7933g.setTotalPages(getAllPage);
+            this.pager.setTotalPages(getAllPage);
         }
-        this.f7933g.setCurrentPage(this.f7933g.getCurrentPage() >= this.f7933g.getLastPage() ? 1 : this.f7933g.getNextPage());
-        this.f7930d.setVisibility(getAllPage > 1 ? View.VISIBLE : View.INVISIBLE);
+        this.pager.setCurrentPage(this.pager.getCurrentPage() >= this.pager.getLastPage() ? 1 : this.pager.getNextPage());
+        this.textChangeData.setVisibility(getAllPage > 1 ? View.VISIBLE : View.INVISIBLE);
     }
 
     public void setPageSize(Integer num) {
-        this.f7934h = num;
+        this.integer = num;
     }
 }

@@ -9,21 +9,21 @@ public class OrmTextHistory {
     public static final String CONTENT = "desc";
 
     /* renamed from: ID */
-    public static final String f1066ID = "_id";
+    public static final String ID = "_id";
     public static final String TABLE_NAME = "searchhistory";
     @DatabaseField(columnName = "desc")
     private String content;
     @DatabaseField(columnName = "_id", generatedId = true)
 
     /* renamed from: id */
-    private long f1067id;
+    private long timeMs;
 
     public long getId() {
-        return this.f1067id;
+        return this.timeMs;
     }
 
     public void setId(long id) {
-        this.f1067id = id;
+        this.timeMs = id;
     }
 
     public String getContent() {

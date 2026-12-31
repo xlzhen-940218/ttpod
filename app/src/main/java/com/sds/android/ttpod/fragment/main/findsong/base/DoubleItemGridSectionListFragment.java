@@ -26,25 +26,25 @@ import java.util.Map;
 /* loaded from: classes.dex */
 public abstract class DoubleItemGridSectionListFragment<D> extends SlidingClosableFragment {
     protected FindSongGridSectionListAdapter<D> mAdapter;
-    private ArrayList<FindSongGridSectionListAdapter.C0963a<D>> mListDataList;
+    private ArrayList<FindSongGridSectionListAdapter.ItemHolder<D>> mListDataList;
     private ListView mListView;
     private NetworkLoadView mLoadingView;
     private CommandID mRequestId;
     private CommandID mResponseId;
     private boolean mDataLoading = false;
-    private NetworkLoadView.InterfaceC2206b mOnLoadingViewStartLoadingListener = new NetworkLoadView.InterfaceC2206b() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.DoubleItemGridSectionListFragment.1
+    private NetworkLoadView.ActionCallback17 mOnLoadingViewStartLoadingListener = new NetworkLoadView.ActionCallback17() { // from class: com.sds.android.ttpod.fragment.main.findsong.base.DoubleItemGridSectionListFragment.1
         @Override // com.sds.android.ttpod.widget.NetworkLoadView.InterfaceC2206b
         /* renamed from: a */
-        public void mo1678a() {
+        public void performAction64() {
             if (DoubleItemGridSectionListFragment.this.mListDataList != null) {
-                DoubleItemGridSectionListFragment.this.mAdapter.m7623a((ArrayList) DoubleItemGridSectionListFragment.this.mListDataList);
+                DoubleItemGridSectionListFragment.this.mAdapter.refreshListData((ArrayList) DoubleItemGridSectionListFragment.this.mListDataList);
             } else {
                 DoubleItemGridSectionListFragment.this.requestDataList();
             }
         }
     };
 
-    protected abstract ArrayList<FindSongGridSectionListAdapter.C0963a<D>> convertDataList(ArrayList arrayList);
+    protected abstract ArrayList<FindSongGridSectionListAdapter.ItemHolder<D>> convertDataList(ArrayList arrayList);
 
     protected abstract String onLoadTitleText();
 
@@ -84,7 +84,7 @@ public abstract class DoubleItemGridSectionListFragment<D> extends SlidingClosab
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.framework.base.BaseFragment, androidx.fragment.app.Fragment
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
-        getActionBarController().m7193a((CharSequence) onLoadTitleText());
+        getActionBarController().updateContent20((CharSequence) onLoadTitleText());
         this.mLoadingView = (NetworkLoadView) view.findViewById(R.id.market_load_view);
         this.mListView = (ListView) view.findViewById(R.id.market_app_list);
         this.mListView.setOnScrollListener(new ListViewUtils.ScrollStateListener());
@@ -116,41 +116,41 @@ public abstract class DoubleItemGridSectionListFragment<D> extends SlidingClosab
         if (isViewAccessAble()) {
             this.mDataLoading = false;
             if (arrayList == null) {
-                this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
                 return;
             }
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
             this.mListDataList = arrayList;
             this.mListDataList = convertDataList(arrayList);
             if (this.mListDataList == null) {
-                this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
             } else {
-                this.mAdapter.m7623a((ArrayList) this.mListDataList);
+                this.mAdapter.refreshListData((ArrayList) this.mListDataList);
             }
         }
     }
 
     public void updateRadioList(DataListResult dataListResult) {
-        ArrayList<FindSongGridSectionListAdapter.C0963a<D>> dataList = dataListResult.getDataList();
+        ArrayList<FindSongGridSectionListAdapter.ItemHolder<D>> dataList = dataListResult.getDataList();
         if (isViewAccessAble()) {
             this.mDataLoading = false;
             if (ListUtils.isEmpty(dataList)) {
-                this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
                 return;
             }
-            this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+            this.mLoadingView.setLoadState(NetworkLoadView.StateType.IDLE);
             this.mListDataList = dataList;
             this.mListDataList = convertDataList(dataList);
             if (this.mListDataList == null) {
-                this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                this.mLoadingView.setLoadState(NetworkLoadView.StateType.FAILED);
             } else {
-                this.mAdapter.m7623a((ArrayList) this.mListDataList);
+                this.mAdapter.refreshListData((ArrayList) this.mListDataList);
             }
         }
     }
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onLoadFinished() {
-        this.mLoadingView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+        this.mLoadingView.setLoadState(NetworkLoadView.StateType.LOADING);
     }
 }

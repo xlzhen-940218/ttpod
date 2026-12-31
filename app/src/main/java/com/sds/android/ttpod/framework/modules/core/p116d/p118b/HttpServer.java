@@ -16,28 +16,28 @@ import java.util.StringTokenizer;
 class HttpServer {
 
     /* renamed from: h */
-    private static Hashtable<String, String> f6008h = new Hashtable<>();
+    private static Hashtable<String, String> hashtable = new Hashtable<>();
 
     /* renamed from: a */
-    private String f6009a;
+    private String text;
 
     /* renamed from: b */
-    private int f6010b;
+    private int stateValue;
 
     /* renamed from: c */
-    private String f6011c;
+    private String text2;
 
     /* renamed from: d */
-    private final ServerSocket f6012d;
+    private final ServerSocket serverSocket;
 
     /* renamed from: e */
-    private Thread f6013e;
+    private Thread thread;
 
     /* renamed from: f */
-    private File f6014f;
+    private File file;
 
     /* renamed from: g */
-    private final OnTransmissionCompleteListener f6015g;
+    private final OnTransmissionCompleteListener onTransmissionCompleteListener;
 
     /* compiled from: HttpServer.java */
     /* renamed from: com.sds.android.ttpod.framework.modules.core.d.b.b$a */
@@ -50,7 +50,7 @@ class HttpServer {
     static {
         StringTokenizer stringTokenizer = new StringTokenizer("css\t\ttext/css htm\t\ttext/html html\t\ttext/html gif\t\timage/gif jpg\t\timage/jpeg jpeg\t\timage/jpeg png\t\timage/png ico\t\timage/x-icon swf\t\tapplication/x-shockwave-flash js\t\t\tapplication/javascript ");
         while (stringTokenizer.hasMoreTokens()) {
-            f6008h.put(stringTokenizer.nextToken(), stringTokenizer.nextToken());
+            hashtable.put(stringTokenizer.nextToken(), stringTokenizer.nextToken());
         }
     }
 
@@ -58,18 +58,18 @@ class HttpServer {
         if (interfaceC1874a == null) {
             throw new IllegalArgumentException("callback must not be null!!");
         }
-        this.f6015g = interfaceC1874a;
-        this.f6009a = str;
-        this.f6010b = i;
-        this.f6014f = new File(str2);
-        this.f6011c = str3;
-        this.f6012d = new ServerSocket(this.f6010b, 0, InetAddress.getByName(this.f6009a));
-        this.f6013e = new Thread(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.d.b.b.1
+        this.onTransmissionCompleteListener = interfaceC1874a;
+        this.text = str;
+        this.stateValue = i;
+        this.file = new File(str2);
+        this.text2 = str3;
+        this.serverSocket = new ServerSocket(this.stateValue, 0, InetAddress.getByName(this.text));
+        this.thread = new Thread(new Runnable() { // from class: com.sds.android.ttpod.framework.modules.core.d.b.b.1
             @Override // java.lang.Runnable
             public void run() {
                 while (true) {
                     try {
-                        new HttpSession(HttpServer.this.f6012d.accept(), HttpServer.this);
+                        new HttpSession(HttpServer.this.serverSocket.accept(), HttpServer.this);
                     } catch (IOException e) {
                         e.printStackTrace();
                         return;
@@ -81,18 +81,18 @@ class HttpServer {
 
     /* renamed from: a */
     public void startServer() {
-        if (this.f6013e.isAlive()) {
+        if (this.thread.isAlive()) {
             throw new IllegalStateException("already started!");
         }
-        this.f6013e.setDaemon(true);
-        this.f6013e.start();
+        this.thread.setDaemon(true);
+        this.thread.start();
     }
 
     /* renamed from: b */
     public void stopServer() {
         try {
-            this.f6012d.close();
-            this.f6013e.join();
+            this.serverSocket.close();
+            this.thread.join();
         } catch (IOException e) {
             e.printStackTrace();
         } catch (InterruptedException e2) {
@@ -103,7 +103,7 @@ class HttpServer {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: c */
     public String getServerUrl() {
-        return this.f6011c;
+        return this.text2;
     }
 
     /* renamed from: a */
@@ -119,15 +119,15 @@ class HttpServer {
             String str4 = (String) propertyNames2.nextElement();
             LogUtils.debug("HttpServer", "Parameters: '" + str4 + "' = '" + properties2.getProperty(str4) + "'");
         }
-        HttpResponse m4210a = m4210a(str, properties, this.f6014f);
-        if (m4210a.getStatus() == "200 OK") {
-            this.f6015g.onTransmissionComplete();
+        HttpResponse getHttpResponse = getHttpResponse(str, properties, this.file);
+        if (getHttpResponse.getStatus() == "200 OK") {
+            this.onTransmissionCompleteListener.onTransmissionComplete();
         }
-        return m4210a;
+        return getHttpResponse;
     }
 
     /* renamed from: a */
-    HttpResponse m4210a(String str, Properties properties, File file) {
+    HttpResponse getHttpResponse(String str, Properties properties, File file) {
         HttpResponse httpResponse;
         String replace = str.trim().replace(File.separatorChar, '/');
         if (replace.indexOf(63) >= 0) {
@@ -150,7 +150,7 @@ class HttpServer {
         if (httpResponse == null) {
             try {
                 int lastIndexOf = file2.getCanonicalPath().lastIndexOf(46);
-                String str2 = lastIndexOf >= 0 ? f6008h.get(file2.getCanonicalPath().substring(lastIndexOf + 1).toLowerCase()) : null;
+                String str2 = lastIndexOf >= 0 ? hashtable.get(file2.getCanonicalPath().substring(lastIndexOf + 1).toLowerCase()) : null;
                 HttpResponse httpResponse4 = new HttpResponse("200 OK", str2 == null ? "application/octet-stream" : str2, new FileInputStream(file2));
                 httpResponse4.addHeader("Content-Length", "" + file2.length());
                 return httpResponse4;

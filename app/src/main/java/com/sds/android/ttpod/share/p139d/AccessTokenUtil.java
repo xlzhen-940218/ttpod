@@ -10,7 +10,7 @@ import com.sds.android.cloudapi.ttpod.data.FeedbackItem;
 /* loaded from: classes.dex */
 public class AccessTokenUtil {
     /* renamed from: a */
-    public static void m1940a(Context context, String str, Bundle bundle) {
+    public static void savePreferenceValue2(Context context, String str, Bundle bundle) {
         try {
             String string = bundle.getString("access_token");
             String string2 = bundle.getString("expires_in");
@@ -26,7 +26,7 @@ public class AccessTokenUtil {
     }
 
     /* renamed from: b */
-    public static void m1939b(Context context, String str, Bundle bundle) {
+    public static void savePreferenceValue(Context context, String str, Bundle bundle) {
         try {
             SharedPreferences sharedPreferences = context.getSharedPreferences(str, 0);
             String string = sharedPreferences.getString("access_token", "");
@@ -41,7 +41,7 @@ public class AccessTokenUtil {
     }
 
     /* renamed from: a */
-    public static void m1941a(Context context, String str) {
+    public static void savePreferenceValue3(Context context, String str) {
         context.getSharedPreferences(str, 0).edit().clear().commit();
     }
 }

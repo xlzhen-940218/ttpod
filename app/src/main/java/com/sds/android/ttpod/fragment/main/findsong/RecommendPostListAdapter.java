@@ -22,7 +22,7 @@ import java.util.ArrayList;
 /* loaded from: classes.dex */
 public abstract class RecommendPostListAdapter extends BaseListAdapter<RecommendPost> {
     /* renamed from: a */
-    protected abstract void mo5504a(RecommendPost recommendPost, RecommendPostViewHolder recommendPostViewHolder, int i);
+    protected abstract void handleRecommendPost2(RecommendPost recommendPost, RecommendPostViewHolder recommendPostViewHolder, int i);
 
     public RecommendPostListAdapter(Context context) {
         super(context, new ArrayList());
@@ -41,33 +41,33 @@ public abstract class RecommendPostListAdapter extends BaseListAdapter<Recommend
     /* renamed from: a  reason: avoid collision after fix types in other method */
     public final void buildDataUI(View view, RecommendPost recommendPost, int i) {
         RecommendPostViewHolder recommendPostViewHolder = (RecommendPostViewHolder) view.getTag();
-        m5503a(recommendPostViewHolder);
-        recommendPostViewHolder.m5500a().setText(recommendPost.getAuthor());
-        m5501a(recommendPostViewHolder, recommendPost.getListenCount());
-        m5507a(recommendPostViewHolder.m5496e(), recommendPost);
-        m5506a(recommendPostViewHolder.m5495f(), recommendPost.getReason());
-        m5502a(recommendPostViewHolder, recommendPost, i);
-        m5505a(recommendPost, recommendPostViewHolder.m5493h());
+        applyThemeStyle3(recommendPostViewHolder);
+        recommendPostViewHolder.getTvAuthor().setText(recommendPost.getAuthor());
+        handleRecommendPostViewHolder(recommendPostViewHolder, recommendPost.getListenCount());
+        handleTextView2(recommendPostViewHolder.getTextTime(), recommendPost);
+        handleTextView(recommendPostViewHolder.getTextTweet(), recommendPost.getReason());
+        setupClickListeners(recommendPostViewHolder, recommendPost, i);
+        handleRecommendPost(recommendPost, recommendPostViewHolder.getPic());
     }
 
     /* renamed from: a */
-    private void m5501a(RecommendPostViewHolder recommendPostViewHolder, String str) {
+    private void handleRecommendPostViewHolder(RecommendPostViewHolder recommendPostViewHolder, String str) {
         if (!StringUtils.isEmpty(str)) {
-            recommendPostViewHolder.m5498c().setVisibility(View.VISIBLE);
-            recommendPostViewHolder.m5499b().setText(str);
+            recommendPostViewHolder.getLayoutCount().setVisibility(View.VISIBLE);
+            recommendPostViewHolder.getTvCount().setText(str);
             return;
         }
-        recommendPostViewHolder.m5498c().setVisibility(View.GONE);
+        recommendPostViewHolder.getLayoutCount().setVisibility(View.GONE);
     }
 
     /* renamed from: a */
-    private void m5507a(TextView textView, RecommendPost recommendPost) {
+    private void handleTextView2(TextView textView, RecommendPost recommendPost) {
         long time = recommendPost.getTime();
         textView.setText(time > 0 ? TimeUtils.formatRelativeTime(getContext(), time) : "");
     }
 
     /* renamed from: a */
-    private void m5506a(TextView textView, String str) {
+    private void handleTextView(TextView textView, String str) {
         if (!StringUtils.isEmpty(str)) {
             textView.setVisibility(View.VISIBLE);
             textView.setText(str);
@@ -77,7 +77,7 @@ public abstract class RecommendPostListAdapter extends BaseListAdapter<Recommend
     }
 
     /* renamed from: a */
-    private void m5505a(RecommendPost recommendPost, ImageView imageView) {
+    private void handleRecommendPost(RecommendPost recommendPost, ImageView imageView) {
         if (!StringUtils.isEmpty(recommendPost.getPicUrl())) {
             ImageCacheUtils.displayImage(imageView, recommendPost.getPicUrl(), imageView.getWidth(), imageView.getHeight(), (int) R.drawable.img_musiccircle_post_pic_default);
         } else {
@@ -86,23 +86,23 @@ public abstract class RecommendPostListAdapter extends BaseListAdapter<Recommend
     }
 
     /* renamed from: a */
-    public void m5503a(RecommendPostViewHolder recommendPostViewHolder) {
-        ThemeManager.applyTheme(recommendPostViewHolder.m5492i(), ThemeElement.CARD_BACKGROUND);
-        ThemeManager.applyTheme(recommendPostViewHolder.m5491j(), ThemeElement.CARD_CONTROL_BACKGROUND);
-        ThemeManager.applyTheme(recommendPostViewHolder.m5497d(), ThemeElement.CARD_TEXT);
-        ThemeManager.applyTheme(recommendPostViewHolder.m5495f(), ThemeElement.CARD_SUB_TEXT);
+    public void applyThemeStyle3(RecommendPostViewHolder recommendPostViewHolder) {
+        ThemeManager.applyTheme(recommendPostViewHolder.getLayoutContainer(), ThemeElement.CARD_BACKGROUND);
+        ThemeManager.applyTheme(recommendPostViewHolder.getLayoutDiscoveryListItem(), ThemeElement.CARD_CONTROL_BACKGROUND);
+        ThemeManager.applyTheme(recommendPostViewHolder.getTvTitle(), ThemeElement.CARD_TEXT);
+        ThemeManager.applyTheme(recommendPostViewHolder.getTextTweet(), ThemeElement.CARD_SUB_TEXT);
     }
 
     /* renamed from: a */
-    private void m5502a(final RecommendPostViewHolder recommendPostViewHolder, final RecommendPost recommendPost, final int i) {
+    private void setupClickListeners(final RecommendPostViewHolder recommendPostViewHolder, final RecommendPost recommendPost, final int i) {
         String name;
         int type = recommendPost.getType();
         OnlineMediaItem mediaItem = recommendPost.getMediaItem();
-        m5508a(recommendPostViewHolder.m5494g(), recommendPost);
-        recommendPostViewHolder.m5494g().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.c.1
+        handleImageView(recommendPostViewHolder.getIvPlayPause(), recommendPost);
+        recommendPostViewHolder.getIvPlayPause().setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.fragment.main.findsong.c.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                RecommendPostListAdapter.this.mo5504a(recommendPost, recommendPostViewHolder, i);
+                RecommendPostListAdapter.this.handleRecommendPost2(recommendPost, recommendPostViewHolder, i);
             }
         });
         if (type < MusiccircleContentType.DJ.value() && type > 0) {
@@ -110,10 +110,10 @@ public abstract class RecommendPostListAdapter extends BaseListAdapter<Recommend
         } else {
             name = recommendPost.getName();
         }
-        recommendPostViewHolder.m5497d().setText(name);
+        recommendPostViewHolder.getTvTitle().setText(name);
     }
 
     /* renamed from: a */
-    protected void m5508a(ImageView imageView, RecommendPost recommendPost) {
+    protected void handleImageView(ImageView imageView, RecommendPost recommendPost) {
     }
 }

@@ -27,82 +27,82 @@ import java.util.List;
 public class HotwordView extends ViewGroup {
 
     /* renamed from: a */
-    private static final int f7704a = DisplayUtils.dp2px(4);
+    private static final int CONST_VALUE = DisplayUtils.dp2px(4);
 
     /* renamed from: b */
-    private int f7705b;
+    private int sizePx;
 
     /* renamed from: c */
-    private int f7706c;
+    private int stateValue;
 
     /* renamed from: d */
-    private int f7707d;
+    private int stateValue2;
 
     /* renamed from: e */
-    private boolean f7708e;
+    private boolean isEnabled;
 
     /* renamed from: f */
-    private InterfaceC2194a f7709f;
+    private ActionCallback2 actionCallback2;
 
     /* renamed from: g */
-    private View.OnClickListener f7710g;
+    private View.OnClickListener onClickListener;
 
     /* renamed from: com.sds.android.ttpod.widget.HotwordView$a */
     /* loaded from: classes.dex */
-    public interface InterfaceC2194a {
+    public interface ActionCallback2 {
         /* renamed from: a */
-        void mo1726a(String str);
+        void updateContent43(String str);
     }
 
     public HotwordView(Context context) {
         super(context);
-        this.f7708e = false;
-        this.f7710g = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HotwordView.2
+        this.isEnabled = false;
+        this.onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HotwordView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (HotwordView.this.f7709f != null) {
-                    HotwordView.this.f7709f.mo1726a(((TextView) view).getText().toString());
+                if (HotwordView.this.actionCallback2 != null) {
+                    HotwordView.this.actionCallback2.updateContent43(((TextView) view).getText().toString());
                 }
             }
         };
-        m1730a(context);
+        handleContext(context);
     }
 
     public HotwordView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.f7708e = false;
-        this.f7710g = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HotwordView.2
+        this.isEnabled = false;
+        this.onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HotwordView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (HotwordView.this.f7709f != null) {
-                    HotwordView.this.f7709f.mo1726a(((TextView) view).getText().toString());
+                if (HotwordView.this.actionCallback2 != null) {
+                    HotwordView.this.actionCallback2.updateContent43(((TextView) view).getText().toString());
                 }
             }
         };
-        m1730a(context);
+        handleContext(context);
     }
 
     public HotwordView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f7708e = false;
-        this.f7710g = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HotwordView.2
+        this.isEnabled = false;
+        this.onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.widget.HotwordView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (HotwordView.this.f7709f != null) {
-                    HotwordView.this.f7709f.mo1726a(((TextView) view).getText().toString());
+                if (HotwordView.this.actionCallback2 != null) {
+                    HotwordView.this.actionCallback2.updateContent43(((TextView) view).getText().toString());
                 }
             }
         };
-        m1730a(context);
+        handleContext(context);
     }
 
     /* renamed from: a */
-    private void m1730a(Context context) {
-        this.f7705b = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8.0f, getResources().getDisplayMetrics());
+    private void handleContext(Context context) {
+        this.sizePx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8.0f, getResources().getDisplayMetrics());
     }
 
     public void setMargin(int i) {
-        this.f7705b = i;
+        this.sizePx = i;
         requestLayout();
     }
 
@@ -120,7 +120,7 @@ public class HotwordView extends ViewGroup {
                 View childAt = getChildAt(i6);
                 int measuredWidth = childAt.getMeasuredWidth();
                 if (i5 > 0) {
-                    i5 += this.f7705b;
+                    i5 += this.sizePx;
                 }
                 if (i5 == 0 || i5 + measuredWidth <= i8) {
                     childAt.layout(i5, i9, i5 + measuredWidth, i9 + measuredHeight);
@@ -128,10 +128,10 @@ public class HotwordView extends ViewGroup {
                     i6++;
                 } else {
                     i7++;
-                    i9 += this.f7705b + measuredHeight;
+                    i9 += this.sizePx + measuredHeight;
                     i5 = 0;
                 }
-                if (this.f7708e && i7 >= this.f7707d) {
+                if (this.isEnabled && i7 >= this.stateValue2) {
                     break;
                 }
             }
@@ -148,36 +148,36 @@ public class HotwordView extends ViewGroup {
         int size = View.MeasureSpec.getSize(i);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE);
         if (childCount > 0) {
-            this.f7706c = 1;
+            this.stateValue = 1;
             int i3 = 0;
             for (int i4 = 0; i4 < childCount; i4++) {
                 View childAt = getChildAt(i4);
                 childAt.measure(makeMeasureSpec, makeMeasureSpec);
                 int measuredWidth = i3 + childAt.getMeasuredWidth();
                 if (measuredWidth < size) {
-                    i3 = measuredWidth + this.f7705b;
+                    i3 = measuredWidth + this.sizePx;
                 } else {
-                    this.f7706c++;
+                    this.stateValue++;
                     i3 = childAt.getMeasuredWidth();
                 }
             }
             int measuredHeight = getChildAt(0).getMeasuredHeight();
-            if (this.f7708e) {
-                this.f7706c = this.f7707d;
+            if (this.isEnabled) {
+                this.stateValue = this.stateValue2;
             }
-            setMeasuredDimension(size, (measuredHeight * this.f7706c) + (this.f7705b * (this.f7706c - 1)));
+            setMeasuredDimension(size, (measuredHeight * this.stateValue) + (this.sizePx * (this.stateValue - 1)));
             return;
         }
         super.onMeasure(i, i2);
     }
 
     public void setRows(int i) {
-        this.f7707d = i;
-        this.f7708e = true;
+        this.stateValue2 = i;
+        this.isEnabled = true;
     }
 
     /* renamed from: a */
-    private void m1731a(int i) {
+    private void updateContent(int i) {
         int childCount = getChildCount();
         if (childCount > i) {
             for (int i2 = childCount - 1; i2 >= i; i2--) {
@@ -185,16 +185,16 @@ public class HotwordView extends ViewGroup {
             }
         } else if (childCount < i) {
             while (childCount < i) {
-                addView(m1728b(childCount));
+                addView(getViewValue(childCount));
                 childCount++;
             }
         }
     }
 
     /* renamed from: b */
-    private View m1728b(int i) {
+    private View getViewValue(int i) {
         View inflate = View.inflate(getContext(), R.layout.fragment_search_result_hotword, null);
-        inflate.setOnClickListener(this.f7710g);
+        inflate.setOnClickListener(this.onClickListener);
         setTheme(inflate);
         return inflate;
     }
@@ -209,7 +209,7 @@ public class HotwordView extends ViewGroup {
         } else {
             i = size;
         }
-        m1731a(i);
+        updateContent(i);
         if (i > 0) {
             Collections.sort(list, new Comparator<Billboards>() { // from class: com.sds.android.ttpod.widget.HotwordView.1
                 @Override // java.util.Comparator
@@ -234,15 +234,15 @@ public class HotwordView extends ViewGroup {
             i = size;
         }
         if (i > 0) {
-            m1731a(i);
+            updateContent(i);
             for (int i2 = 0; i2 < i; i2++) {
                 ((TextView) getChildAt(i2)).setText(list.get(i2));
             }
         }
     }
 
-    public void setListener(InterfaceC2194a interfaceC2194a) {
-        this.f7709f = interfaceC2194a;
+    public void setListener(ActionCallback2 interfaceC2194a) {
+        this.actionCallback2 = interfaceC2194a;
     }
 
     private void setTheme(View view) {
@@ -258,11 +258,11 @@ public class HotwordView extends ViewGroup {
     public Drawable getBackgroundDrawable() {
         ShapeDrawable shapeDrawable;
         ShapeDrawable shapeDrawable2;
-        ThemeFramework.AbstractTheme m3258b = ThemeManager.m3258b(ThemeElement.TILE_MASK);
-        if (m3258b instanceof ThemeFramework.ColorTheme) {
-            ColorDrawable colorDrawable = (ColorDrawable) m3258b.getWildCardDrawable();
-            ColorDrawable colorDrawable2 = (ColorDrawable) m3258b.getSelectedDrawable();
-            float[] fArr = {f7704a, f7704a, f7704a, f7704a, f7704a, f7704a, f7704a, f7704a};
+        ThemeFramework.AbstractTheme getAbstractTheme = ThemeManager.getAbstractTheme(ThemeElement.TILE_MASK);
+        if (getAbstractTheme instanceof ThemeFramework.ColorTheme) {
+            ColorDrawable colorDrawable = (ColorDrawable) getAbstractTheme.getWildCardDrawable();
+            ColorDrawable colorDrawable2 = (ColorDrawable) getAbstractTheme.getSelectedDrawable();
+            float[] fArr = {CONST_VALUE, CONST_VALUE, CONST_VALUE, CONST_VALUE, CONST_VALUE, CONST_VALUE, CONST_VALUE, CONST_VALUE};
             if (colorDrawable != null) {
                 ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(fArr, null, null));
                 shapeDrawable3.getPaint().setColor(ThemeManager.getColorFromDrawable(colorDrawable));
@@ -292,7 +292,7 @@ public class HotwordView extends ViewGroup {
     }
 
     /* renamed from: a */
-    public void m1732a() {
+    public void performAction() {
         for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
             setTheme(getChildAt(childCount));
         }

@@ -20,7 +20,7 @@ public class BackgroundItem implements Serializable {
     protected String imagePath;
 
     /* renamed from: b */
-    private String f6928b;
+    private String text;
 
     /* renamed from: c */
     private String imageName;
@@ -29,13 +29,13 @@ public class BackgroundItem implements Serializable {
     private ResourceTypeEnum resourceTypeEnum;
 
     /* renamed from: e */
-    private transient Drawable f6931e;
+    private transient Drawable drawable;
 
     /* renamed from: f */
-    private Bitmap f6932f;
+    private Bitmap bitmap;
 
     /* renamed from: g */
-    private Bitmap f6933g;
+    private Bitmap bitmap2;
 
     /* renamed from: h */
     private OnlineSkinItem onlineSkinItem;
@@ -101,7 +101,7 @@ public class BackgroundItem implements Serializable {
     }
 
     public BackgroundItem(String str) {
-        this.f6928b = str;
+        this.text = str;
         if (str != null) {
             this.imageName = str.substring(str.lastIndexOf(File.separator) + 1);
             if (str.startsWith("assets://")) {
@@ -116,27 +116,27 @@ public class BackgroundItem implements Serializable {
 
     /* renamed from: a */
     public void setDrawable(Drawable drawable) {
-        this.f6931e = drawable;
+        this.drawable = drawable;
     }
 
     /* renamed from: e */
     public Drawable getDrawable() {
-        return this.f6931e;
+        return this.drawable;
     }
 
     /* renamed from: f */
     public Bitmap getThumbnailBitmap() {
-        return this.f6932f;
+        return this.bitmap;
     }
 
     /* renamed from: a */
     public void setBlurBitmap(Bitmap bitmap) {
-        this.f6933g = bitmap;
+        this.bitmap2 = bitmap;
     }
 
     /* renamed from: g */
     public Bitmap getBlurBitmap() {
-        return this.f6933g;
+        return this.bitmap2;
     }
 
     @NonNull

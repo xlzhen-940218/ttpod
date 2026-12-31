@@ -15,13 +15,13 @@ import com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper;
 public class DragUpdateScrollView extends ScrollView implements ThemeManager.OnThemeLoadedListener {
 
     /* renamed from: a */
-    private DragUpdateHelper f8274a;
+    private DragUpdateHelper dragUpdateHelper;
 
     /* renamed from: b */
-    private int[] f8275b;
+    private int[] intArray2;
 
     /* renamed from: c */
-    private DragUpdateHelper.InterfaceC2272b f8276c;
+    private DragUpdateHelper.ActionCallback23 actionCallback233;
 
     public DragUpdateScrollView(Context context, AttributeSet attributeSet) {
         this(context, attributeSet, 0);
@@ -29,30 +29,30 @@ public class DragUpdateScrollView extends ScrollView implements ThemeManager.OnT
 
     public DragUpdateScrollView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.f8274a = null;
-        this.f8275b = new int[2];
-        this.f8276c = new DragUpdateHelper.InterfaceC2272b() { // from class: com.sds.android.ttpod.widget.dragupdatelist.DragUpdateScrollView.1
+        this.dragUpdateHelper = null;
+        this.intArray2 = new int[2];
+        this.actionCallback233 = new DragUpdateHelper.ActionCallback23() { // from class: com.sds.android.ttpod.widget.dragupdatelist.DragUpdateScrollView.1
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2272b
             /* renamed from: a */
-            public boolean mo1303a() {
+            public boolean checkCondition21() {
                 int[] iArr = new int[2];
                 DragUpdateScrollView.this.getChildAt(0).getLocationOnScreen(iArr);
-                return iArr[1] + DragUpdateScrollView.this.f8274a.m1317c() > DragUpdateScrollView.this.f8275b[1];
+                return iArr[1] + DragUpdateScrollView.this.dragUpdateHelper.computeValue10() > DragUpdateScrollView.this.intArray2[1];
             }
 
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2272b
             /* renamed from: b */
-            public void mo1301b() {
+            public void performAction60() {
                 int[] iArr = new int[2];
                 DragUpdateScrollView.this.getChildAt(0).getLocationOnScreen(iArr);
                 if (DragUpdateScrollView.this.getScrollY() != 0) {
-                    DragUpdateScrollView.this.scrollTo(0, (DragUpdateScrollView.this.f8275b[1] - iArr[1]) / 2);
+                    DragUpdateScrollView.this.scrollTo(0, (DragUpdateScrollView.this.intArray2[1] - iArr[1]) / 2);
                 }
             }
 
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2272b
             /* renamed from: a */
-            public void mo1302a(View view) {
+            public void handleView14(View view) {
                 if (DragUpdateScrollView.this.getChildCount() > 0) {
                     View childAt = DragUpdateScrollView.this.getChildAt(0);
                     if (childAt instanceof ViewGroup) {
@@ -63,33 +63,33 @@ public class DragUpdateScrollView extends ScrollView implements ThemeManager.OnT
 
             @Override // com.sds.android.ttpod.widget.dragupdatelist.DragUpdateHelper.InterfaceC2272b
             /* renamed from: c */
-            public void mo1300c() {
+            public void performAction59() {
                 if (DragUpdateScrollView.this.getScrollY() != 0) {
                     DragUpdateScrollView.this.scrollTo(0, 0);
                 }
             }
         };
-        this.f8274a = new DragUpdateHelper();
-        this.f8274a.m1323a(context, this.f8276c);
+        this.dragUpdateHelper = new DragUpdateHelper();
+        this.dragUpdateHelper.handleContext6(context, this.actionCallback233);
         setWillNotDraw(true);
     }
 
     @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        getLocationOnScreen(this.f8275b);
+        getLocationOnScreen(this.intArray2);
     }
 
-    public void setOnStartRefreshListener(DragUpdateHelper.InterfaceC2273c interfaceC2273c) {
-        this.f8274a.m1320a(interfaceC2273c);
+    public void setOnStartRefreshListener(DragUpdateHelper.ActionCallback24 interfaceC2273c) {
+        this.dragUpdateHelper.setActionCallback242(interfaceC2273c);
     }
 
     public void setLoadingTitleColor(int i) {
-        this.f8274a.m1324a(i);
+        this.dragUpdateHelper.updateContent30(i);
     }
 
     public void setLoadingTitleColor(ColorStateList colorStateList) {
-        this.f8274a.m1322a(colorStateList);
+        this.dragUpdateHelper.handleColorStateList3(colorStateList);
     }
 
     @Override // com.sds.android.ttpod.framework.modules.theme.ThemeManager.OnThemeLoadedListener
@@ -100,12 +100,12 @@ public class DragUpdateScrollView extends ScrollView implements ThemeManager.OnT
     @Override // android.view.ViewGroup, android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.f8274a.m1319b();
+        this.dragUpdateHelper.performAction37();
     }
 
     @Override // android.widget.ScrollView, android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
-        this.f8274a.m1321a(motionEvent);
+        this.dragUpdateHelper.handleMotionEvent8(motionEvent);
         return super.onTouchEvent(motionEvent);
     }
 }

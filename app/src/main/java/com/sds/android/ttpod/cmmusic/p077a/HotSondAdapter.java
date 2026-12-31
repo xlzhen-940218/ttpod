@@ -43,82 +43,82 @@ import java.util.List;
 public class HotSondAdapter extends BaseAdapter implements View.OnClickListener {
 
     /* renamed from: g */
-    private static WeakReference<HotSondAdapter> f3421g;
+    private static WeakReference<HotSondAdapter> hotSondAdapterRef;
 
     /* renamed from: h */
-    private static LayoutInflater f3422h = null;
+    private static LayoutInflater layoutInflater = null;
 
     /* renamed from: c */
-    private Context f3425c;
+    private Context context;
 
     /* renamed from: d */
-    private ArrayList<HashMap<String, String>> f3426d;
+    private ArrayList<HashMap<String, String>> stringList;
 
     /* renamed from: j */
-    private String f3430j;
+    private String text;
 
     /* renamed from: l */
-    private Dialog f3432l;
+    private Dialog dialog;
 
     /* renamed from: m */
-    private String f3433m;
+    private String text2;
 
     /* renamed from: a */
-    private AsyncTaskC1019a f3423a = null;
+    private BackgroundTask backgroundTask = null;
 
     /* renamed from: b */
-    private CustomProgressDialog f3424b = null;
+    private CustomProgressDialog customProgressDialog = null;
 
     /* renamed from: e */
-    private HashMap<String, String> f3427e = new HashMap<>();
+    private HashMap<String, String> stringMap = new HashMap<>();
 
     /* renamed from: f */
-    private BaseDeviceGetInfo f3428f = GetDeviceInfo.m7273a();
+    private BaseDeviceGetInfo baseDeviceGetInfo = GetDeviceInfo.getBaseDeviceGetInfo();
 
     /* renamed from: i */
-    private int f3429i = -1;
+    private int stateValue = -1;
 
     /* renamed from: k */
-    private Handler f3431k = new Handler(Looper.getMainLooper());
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     /* renamed from: n */
-    private Handler f3434n = new Handler() { // from class: com.sds.android.ttpod.cmmusic.a.a.5
+    private Handler handler2 = new Handler() { // from class: com.sds.android.ttpod.cmmusic.a.a.5
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             try {
                 switch (message.what) {
                     case 1:
-                        HotSondAdapter.this.f3428f = (BaseDeviceGetInfo) message.obj;
-                        HotSondAdapter.this.f3432l = new Dialog(HotSondAdapter.this.f3425c, R.style.DialogStyle);
-                        HotSondAdapter.this.f3432l.setContentView(HotSondAdapter.this.m7385a());
-                        HotSondAdapter.this.f3432l.show();
+                        HotSondAdapter.this.baseDeviceGetInfo = (BaseDeviceGetInfo) message.obj;
+                        HotSondAdapter.this.dialog = new Dialog(HotSondAdapter.this.context, R.style.DialogStyle);
+                        HotSondAdapter.this.dialog.setContentView(HotSondAdapter.this.bindViews2());
+                        HotSondAdapter.this.dialog.show();
                         break;
                     case 6:
                         HashMap hashMap = (HashMap) message.obj;
-                        HotSondAdapter.this.m7366b((String) hashMap.get("cailing_id"), (String) hashMap.get("resource_name"), (String) hashMap.get("resource_songer"));
+                        HotSondAdapter.this.updateContent((String) hashMap.get("cailing_id"), (String) hashMap.get("resource_name"), (String) hashMap.get("resource_songer"));
                         break;
                     case 7:
-                        Toast.makeText(HotSondAdapter.this.f3425c, HotSondAdapter.this.f3425c.getString(R.string.notcmcccard), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(HotSondAdapter.this.context, HotSondAdapter.this.context.getString(R.string.notcmcccard), Toast.LENGTH_SHORT).show();
                         break;
                     case 8:
-                        Toast.makeText(HotSondAdapter.this.f3425c, ((BaseDeviceGetInfo) message.obj).m7283i(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(HotSondAdapter.this.context, ((BaseDeviceGetInfo) message.obj).getText9(), Toast.LENGTH_SHORT).show();
                         break;
                     case 9:
-                        HotSondAdapter.this.f3432l = new Dialog(HotSondAdapter.this.f3425c, R.style.DialogStyle);
-                        HotSondAdapter.this.f3432l.setContentView(HotSondAdapter.this.m7376a((BaseDeviceGetInfo) message.obj));
-                        HotSondAdapter.this.f3432l.show();
+                        HotSondAdapter.this.dialog = new Dialog(HotSondAdapter.this.context, R.style.DialogStyle);
+                        HotSondAdapter.this.dialog.setContentView(HotSondAdapter.this.bindViews((BaseDeviceGetInfo) message.obj));
+                        HotSondAdapter.this.dialog.show();
                         break;
                     case 12:
-                        Toast.makeText(HotSondAdapter.this.f3425c, HotSondAdapter.this.f3425c.getString(R.string.networkinstable), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(HotSondAdapter.this.context, HotSondAdapter.this.context.getString(R.string.networkinstable), Toast.LENGTH_SHORT).show();
                         break;
                     case 13:
                         BaseDeviceGetInfo baseDeviceGetInfo = (BaseDeviceGetInfo) message.obj;
                         if (baseDeviceGetInfo != null) {
-                            if (baseDeviceGetInfo.m7283i() != null) {
-                                Toast.makeText(HotSondAdapter.this.f3425c, baseDeviceGetInfo.m7283i(), Toast.LENGTH_SHORT).show();
+                            if (baseDeviceGetInfo.getText9() != null) {
+                                Toast.makeText(HotSondAdapter.this.context, baseDeviceGetInfo.getText9(), Toast.LENGTH_SHORT).show();
                                 break;
                             } else {
-                                Toast.makeText(HotSondAdapter.this.f3425c, HotSondAdapter.this.f3425c.getString(R.string.openfuctionfailure), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(HotSondAdapter.this.context, HotSondAdapter.this.context.getString(R.string.openfuctionfailure), Toast.LENGTH_SHORT).show();
                                 break;
                             }
                         }
@@ -131,26 +131,26 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
     };
 
     public HotSondAdapter(Context context, ArrayList<HashMap<String, String>> arrayList, String str) {
-        this.f3425c = context;
-        this.f3426d = arrayList;
-        this.f3430j = str;
-        f3422h = (LayoutInflater) this.f3425c.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        this.context = context;
+        this.stringList = arrayList;
+        this.text = str;
+        layoutInflater = (LayoutInflater) this.context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
     }
 
     @Override // android.widget.Adapter
     public int getCount() {
-        if (this.f3426d == null) {
+        if (this.stringList == null) {
             return 0;
         }
-        return this.f3426d.size();
+        return this.stringList.size();
     }
 
     @Override // android.widget.Adapter
     public Object getItem(int i) {
-        if (this.f3426d == null) {
+        if (this.stringList == null) {
             return null;
         }
-        return this.f3426d.get(i);
+        return this.stringList.get(i);
     }
 
     @Override // android.widget.Adapter
@@ -161,33 +161,33 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
     @Override // android.widget.Adapter
     public View getView(final int i, View view, ViewGroup viewGroup) {
         if (view == null) {
-            view = f3422h.inflate(R.layout.cmmusic_list_row, (ViewGroup) null);
+            view = layoutInflater.inflate(R.layout.cmmusic_list_row, (ViewGroup) null);
         }
         LinearLayout linearLayout = (LinearLayout) view.findViewById(R.id.list_item_play);
         Button button = (Button) view.findViewById(R.id.btn_soundplay);
         ImageView imageView = (ImageView) view.findViewById(R.id.image_paying);
-        HashMap<String, String> hashMap = this.f3426d.get(i);
+        HashMap<String, String> hashMap = this.stringList.get(i);
         ((TextView) view.findViewById(R.id.text_resource_name)).setText(hashMap.get("resource_name"));
         ((TextView) view.findViewById(R.id.text_resource_songer)).setText(hashMap.get("resource_songer"));
         linearLayout.setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.cmmusic.a.a.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                HotSondAdapter.m7355l(HotSondAdapter.this);
-                HotSondAdapter.this.f3429i = i;
-                HotSondAdapter.this.m7374a((HashMap) HotSondAdapter.this.f3426d.get(i));
+                HotSondAdapter.handleHotSondAdapter(HotSondAdapter.this);
+                HotSondAdapter.this.stateValue = i;
+                HotSondAdapter.this.handleFinal((HashMap) HotSondAdapter.this.stringList.get(i));
             }
         });
         ((Button) view.findViewById(R.id.btn_soundbuy)).setOnClickListener(new View.OnClickListener() { // from class: com.sds.android.ttpod.cmmusic.a.a.2
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                HotSondAdapter.this.m7384a(i);
+                HotSondAdapter.this.updateContent3(i);
             }
         });
-        if (this.f3429i == i) {
+        if (this.stateValue == i) {
             view.setBackgroundColor(Color.parseColor("#EAF4F6"));
             imageView.setVisibility(View.VISIBLE);
             button.setBackgroundResource(R.drawable.cmmusic_shiting_ing);
-            linearLayout.setTag(this.f3430j);
+            linearLayout.setTag(this.text);
         } else {
             view.setBackgroundColor(-1);
             imageView.setVisibility(View.INVISIBLE);
@@ -197,28 +197,28 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
     }
 
     /* renamed from: a */
-    public void m7372a(boolean z) {
+    public void refreshListData(boolean z) {
         if (!z) {
-            this.f3429i = -1;
+            this.stateValue = -1;
         }
         notifyDataSetChanged();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7374a(final HashMap<String, String> hashMap) {
-        CmmusicStatistic.m7312a(this.f3430j, hashMap.get("resource_name"));
+    public void handleFinal(final HashMap<String, String> hashMap) {
+        CmmusicStatistic.updateContent9(this.text, hashMap.get("resource_name"));
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.a.a.3
             @Override // java.lang.Runnable
             public void run() {
-                BaseDeviceGetInfo m7327a = GetPreListen.m7327a((String) hashMap.get("cailing_id"));
-                if (HotSondAdapter.this.f3434n != null && HotSondAdapter.this.f3431k != null) {
-                    if (m7327a.m7281k() != null) {
-                        HotSondAdapter.this.m7375a(m7327a.m7281k(), (String) hashMap.get("resource_name"), (String) hashMap.get("resource_songer"));
-                    } else if (StringUtils.equals(m7327a.m7285h(), "999011")) {
+                BaseDeviceGetInfo getBaseDeviceGetInfo = GetPreListen.getBaseDeviceGetInfo((String) hashMap.get("cailing_id"));
+                if (HotSondAdapter.this.handler2 != null && HotSondAdapter.this.handler != null) {
+                    if (getBaseDeviceGetInfo.getText11() != null) {
+                        HotSondAdapter.this.updateContent2(getBaseDeviceGetInfo.getText11(), (String) hashMap.get("resource_name"), (String) hashMap.get("resource_songer"));
+                    } else if (StringUtils.equals(getBaseDeviceGetInfo.getText8(), "999011")) {
                         Message message = new Message();
                         message.what = 7;
-                        HotSondAdapter.this.f3434n.sendMessage(message);
+                        HotSondAdapter.this.handler2.sendMessage(message);
                     }
                 }
             }
@@ -227,14 +227,14 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7375a(final String str, final String str2, final String str3) {
-        this.f3431k.post(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.a.a.4
+    public void updateContent2(final String str, final String str2, final String str3) {
+        this.handler.post(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.a.a.4
             @Override // java.lang.Runnable
             public void run() {
                 ArrayList arrayList = new ArrayList();
                 if (!StringUtils.isEmpty(str)) {
                     arrayList.add(MediaItemUtils.createStreamMediaItem(str, str2, str3, 0));
-                    HotSondAdapter.this.m7373a(arrayList, 0);
+                    HotSondAdapter.this.requestSyncNetTemporaryGroup(arrayList, 0);
                 }
             }
         });
@@ -242,7 +242,7 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public boolean m7373a(List<MediaItem> list, int i) {
+    public boolean requestSyncNetTemporaryGroup(List<MediaItem> list, int i) {
         if (list == null || list.size() <= 0) {
             return false;
         }
@@ -256,12 +256,12 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7384a(int i) {
-        this.f3427e = this.f3426d.get(i);
-        CmmusicStatistic.m7309b(this.f3430j, this.f3427e.get("resource_name"));
+    public void updateContent3(int i) {
+        this.stringMap = this.stringList.get(i);
+        CmmusicStatistic.updateContent6(this.text, this.stringMap.get("resource_name"));
         try {
-            this.f3423a = new AsyncTaskC1019a();
-            this.f3423a.execute(new Integer[0]);
+            this.backgroundTask = new BackgroundTask();
+            this.backgroundTask.execute(new Integer[0]);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -269,29 +269,29 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public View m7385a() {
-        View inflate = View.inflate(this.f3425c, R.layout.cmmusic_open_cailing_fuction_activity, null);
+    public View bindViews2() {
+        View inflate = View.inflate(this.context, R.layout.cmmusic_open_cailing_fuction_activity, null);
         inflate.findViewById(R.id.btn_cancel_opencailing).setOnClickListener(this);
         inflate.findViewById(R.id.btn_confirm_opencailing).setOnClickListener(this);
-        ((TextView) inflate.findViewById(R.id.text_coloropenprice)).setText(this.f3425c.getString(R.string.cailingopenorder) + "5" + this.f3425c.getString(R.string.opencailingprice));
+        ((TextView) inflate.findViewById(R.id.text_coloropenprice)).setText(this.context.getString(R.string.cailingopenorder) + "5" + this.context.getString(R.string.opencailingprice));
         return inflate;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public View m7376a(BaseDeviceGetInfo baseDeviceGetInfo) {
-        View inflate = View.inflate(this.f3425c, R.layout.cmmusic_listen_order_check_activity, null);
+    public View bindViews(BaseDeviceGetInfo baseDeviceGetInfo) {
+        View inflate = View.inflate(this.context, R.layout.cmmusic_listen_order_check_activity, null);
         TextView textView = (TextView) inflate.findViewById(R.id.text_songname_orderpage);
         TextView textView2 = (TextView) inflate.findViewById(R.id.text_singername_orderpage);
         TextView textView3 = (TextView) inflate.findViewById(R.id.text_price_orderpage);
         TextView textView4 = (TextView) inflate.findViewById(R.id.text_invaliddate_orderpage);
-        textView.setText(((Object) textView.getText()) + baseDeviceGetInfo.m7278n());
-        textView2.setText(((Object) textView2.getText()) + baseDeviceGetInfo.m7277o());
-        textView3.setText(((Object) textView3.getText()) + String.valueOf(Integer.valueOf(baseDeviceGetInfo.m7279m()).intValue() / 100) + this.f3425c.getString(R.string.price));
-        textView4.setText(((Object) textView4.getText()) + baseDeviceGetInfo.m7280l());
+        textView.setText(((Object) textView.getText()) + baseDeviceGetInfo.getText14());
+        textView2.setText(((Object) textView2.getText()) + baseDeviceGetInfo.getText15());
+        textView3.setText(((Object) textView3.getText()) + String.valueOf(Integer.valueOf(baseDeviceGetInfo.getText13()).intValue() / 100) + this.context.getString(R.string.price));
+        textView4.setText(((Object) textView4.getText()) + baseDeviceGetInfo.getText12());
         inflate.findViewById(R.id.btn_cancel_orderpage).setOnClickListener(this);
         inflate.findViewById(R.id.btn_submit_orderpage).setOnClickListener(this);
-        this.f3433m = baseDeviceGetInfo.m7282j();
+        this.text2 = baseDeviceGetInfo.getText10();
         return inflate;
     }
 
@@ -299,73 +299,73 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
     public void onClick(View view) {
         int id = view.getId();
         if (R.id.btn_cancel_opencailing == id) {
-            this.f3432l.dismiss();
+            this.dialog.dismiss();
         } else if (R.id.btn_confirm_opencailing == id) {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.a.a.6
                 @Override // java.lang.Runnable
                 public void run() {
-                    BaseDeviceGetInfo m7330a = CaiLingFuctionOpenAndCancel.m7330a();
-                    if (HotSondAdapter.this.f3434n != null) {
+                    BaseDeviceGetInfo getBaseDeviceGetInfo3 = CaiLingFuctionOpenAndCancel.getBaseDeviceGetInfo3();
+                    if (HotSondAdapter.this.handler2 != null) {
                         Message message = new Message();
-                        message.obj = m7330a;
+                        message.obj = getBaseDeviceGetInfo3;
                         message.what = 13;
-                        HotSondAdapter.this.f3434n.sendMessage(message);
+                        HotSondAdapter.this.handler2.sendMessage(message);
                     }
                 }
             });
-            this.f3432l.dismiss();
+            this.dialog.dismiss();
         } else if (R.id.btn_cancel_orderpage == id) {
-            this.f3432l.dismiss();
+            this.dialog.dismiss();
         } else if (R.id.btn_submit_orderpage == id) {
             TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.a.a.7
                 @Override // java.lang.Runnable
                 public void run() {
-                    BaseDeviceGetInfo m7273a = GetDeviceInfo.m7273a();
-                    m7273a.m7294c(HotSondAdapter.this.f3433m);
-                    BaseDeviceGetInfo m7323a = ListenOrderInfo.m7323a(m7273a);
-                    if (HotSondAdapter.this.f3434n != null) {
+                    BaseDeviceGetInfo getBaseDeviceGetInfo = GetDeviceInfo.getBaseDeviceGetInfo();
+                    getBaseDeviceGetInfo.setText10(HotSondAdapter.this.text2);
+                    BaseDeviceGetInfo getBaseDeviceGetInfo2 = ListenOrderInfo.getBaseDeviceGetInfo2(getBaseDeviceGetInfo);
+                    if (HotSondAdapter.this.handler2 != null) {
                         Message message = new Message();
                         message.what = 13;
-                        message.obj = m7323a;
-                        HotSondAdapter.this.f3434n.sendMessage(message);
+                        message.obj = getBaseDeviceGetInfo2;
+                        HotSondAdapter.this.handler2.sendMessage(message);
                     }
                 }
             });
-            this.f3432l.dismiss();
+            this.dialog.dismiss();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m7371b() {
-        if (this.f3424b == null) {
-            this.f3424b = CustomProgressDialog.m7275a(this.f3425c);
-            this.f3424b.m7274a(this.f3425c.getResources().getString(R.string.loding));
+    public void performAction() {
+        if (this.customProgressDialog == null) {
+            this.customProgressDialog = CustomProgressDialog.getCustomProgressDialog2(this.context);
+            this.customProgressDialog.getCustomProgressDialog(this.context.getResources().getString(R.string.loding));
         }
-        this.f3424b.show();
+        this.customProgressDialog.show();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: c */
-    public void m7365c() {
-        if (this.f3424b != null) {
-            this.f3424b.dismiss();
-            this.f3424b = null;
+    public void dismissPopup() {
+        if (this.customProgressDialog != null) {
+            this.customProgressDialog.dismiss();
+            this.customProgressDialog = null;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: b */
-    public void m7366b(final String str, final String str2, final String str3) {
+    public void updateContent(final String str, final String str2, final String str3) {
         TaskScheduler.start(new Runnable() { // from class: com.sds.android.ttpod.cmmusic.a.a.8
             @Override // java.lang.Runnable
             public void run() {
-                BaseDeviceGetInfo m7322a = ListenOrderInfo.m7322a(str, str2, str3);
-                if (HotSondAdapter.this.f3434n != null) {
+                BaseDeviceGetInfo getBaseDeviceGetInfo = ListenOrderInfo.getBaseDeviceGetInfo(str, str2, str3);
+                if (HotSondAdapter.this.handler2 != null) {
                     Message message = new Message();
-                    message.obj = m7322a;
+                    message.obj = getBaseDeviceGetInfo;
                     message.what = 9;
-                    HotSondAdapter.this.f3434n.sendMessage(message);
+                    HotSondAdapter.this.handler2.sendMessage(message);
                 }
             }
         });
@@ -373,24 +373,24 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: l */
-    public static void m7355l(HotSondAdapter hotSondAdapter) {
-        if (f3421g != null && f3421g.get() != null) {
-            f3421g.get().m7372a(false);
+    public static void handleHotSondAdapter(HotSondAdapter hotSondAdapter) {
+        if (hotSondAdapterRef != null && hotSondAdapterRef.get() != null) {
+            hotSondAdapterRef.get().refreshListData(false);
         }
-        hotSondAdapter.m7372a(true);
-        f3421g = new WeakReference<>(hotSondAdapter);
+        hotSondAdapter.refreshListData(true);
+        hotSondAdapterRef = new WeakReference<>(hotSondAdapter);
     }
 
     /* compiled from: HotSondAdapter.java */
     /* renamed from: com.sds.android.ttpod.cmmusic.a.a$a */
     /* loaded from: classes.dex */
-    public class AsyncTaskC1019a extends AsyncTask<Integer, String, Integer> {
-        public AsyncTaskC1019a() {
+    public class BackgroundTask extends AsyncTask<Integer, String, Integer> {
+        public BackgroundTask() {
         }
 
         @Override // android.os.AsyncTask
         protected void onCancelled() {
-            HotSondAdapter.this.m7365c();
+            HotSondAdapter.this.dismissPopup();
             super.onCancelled();
         }
 
@@ -399,46 +399,46 @@ public class HotSondAdapter extends BaseAdapter implements View.OnClickListener 
         /* renamed from: a */
         public Integer doInBackground(Integer... numArr) {
             try {
-                BaseDeviceGetInfo m7328b = CaiLingFuctionOpenAndCancel.m7328b();
-                if (m7328b.m7285h() == null) {
+                BaseDeviceGetInfo getBaseDeviceGetInfo = CaiLingFuctionOpenAndCancel.getBaseDeviceGetInfo();
+                if (getBaseDeviceGetInfo.getText8() == null) {
                     Message message = new Message();
                     message.what = 12;
-                    HotSondAdapter.this.f3434n.sendMessage(message);
+                    HotSondAdapter.this.handler2.sendMessage(message);
                 } else {
                     Message message2 = new Message();
-                    if (m7328b.m7285h().equals("100100") || m7328b.m7285h().equals("999011")) {
-                        message2.obj = m7328b;
+                    if (getBaseDeviceGetInfo.getText8().equals("100100") || getBaseDeviceGetInfo.getText8().equals("999011")) {
+                        message2.obj = getBaseDeviceGetInfo;
                         message2.what = 1;
-                    } else if (m7328b.m7285h().equals("000000")) {
-                        message2.obj = HotSondAdapter.this.f3427e;
+                    } else if (getBaseDeviceGetInfo.getText8().equals("000000")) {
+                        message2.obj = HotSondAdapter.this.stringMap;
                         message2.what = 6;
-                    } else if (m7328b.m7285h().equals("999011")) {
+                    } else if (getBaseDeviceGetInfo.getText8().equals("999011")) {
                         message2.what = 7;
-                    } else if (m7328b.m7285h().equals("999003")) {
+                    } else if (getBaseDeviceGetInfo.getText8().equals("999003")) {
                         message2.what = 7;
                     } else {
-                        message2.obj = m7328b;
+                        message2.obj = getBaseDeviceGetInfo;
                         message2.what = 8;
                     }
-                    HotSondAdapter.this.f3434n.sendMessage(message2);
+                    HotSondAdapter.this.handler2.sendMessage(message2);
                 }
             } catch (Exception e) {
                 e.printStackTrace();
-                Toast.makeText(HotSondAdapter.this.f3425c, HotSondAdapter.this.f3425c.getResources().getString(R.string.networkinstable), Toast.LENGTH_SHORT).show();
+                Toast.makeText(HotSondAdapter.this.context, HotSondAdapter.this.context.getResources().getString(R.string.networkinstable), Toast.LENGTH_SHORT).show();
             }
             return null;
         }
 
         @Override // android.os.AsyncTask
         protected void onPreExecute() {
-            HotSondAdapter.this.m7371b();
+            HotSondAdapter.this.performAction();
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.os.AsyncTask
         /* renamed from: a */
         public void onPostExecute(Integer num) {
-            HotSondAdapter.this.m7365c();
+            HotSondAdapter.this.dismissPopup();
         }
     }
 }

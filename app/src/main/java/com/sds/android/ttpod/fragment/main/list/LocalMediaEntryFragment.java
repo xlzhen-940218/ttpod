@@ -63,7 +63,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     private ProgressBar mProgressBar;
     private boolean mRegisteredBroadcast;
     private View mRootView;
-    private ActionBarController.C1070a mSelectAction;
+    private ActionBarController.ViewHolder mSelectAction;
     private int mSkipCount;
     protected SlidingTabHost mSlidingTabHost;
     private int mSuccessCount;
@@ -71,12 +71,12 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     private TextView mTvSubtitle;
     private TextView mTvTitle;
     protected ViewPager mViewPager;
-    private ActionBarController.InterfaceC1072b mOnActionClickListener = new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.fragment.main.list.LocalMediaEntryFragment.1
+    private ActionBarController.ActionCallback mOnActionClickListener = new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.fragment.main.list.LocalMediaEntryFragment.1
         @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
         /* renamed from: a */
-        public void mo5433a(ActionBarController.C1070a c1070a) {
+        public void showActionPopup(ActionBarController.ViewHolder c1070a) {
             if (c1070a == LocalMediaEntryFragment.this.mSelectAction) {
-                if (c1070a.m7150f() == null) {
+                if (c1070a.getDataValue() == null) {
                     LocalMediaEntryFragment.this.selectAll();
                 } else {
                     LocalMediaEntryFragment.this.selectNone();
@@ -95,7 +95,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
             LocalMediaEntryFragment.this.mCurrentItem = i;
             LocalMediaEntryFragment.this.setCurrentPosition(i);
             if (LocalMediaEntryFragment.this.isViewAccessAble()) {
-                if (PopupsUtils.m6716b()) {
+                if (PopupsUtils.checkCondition()) {
                     LocalMediaEntryFragment.this.stopEdit();
                 } else {
                     LocalMediaEntryFragment.this.resetActionBar(LocalMediaEntryFragment.this.mViewPager.getCurrentItem());
@@ -169,11 +169,11 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
         this.mViewPager = (ViewPager) inflate.findViewById(R.id.pager_content);
         this.mViewPager.setCurrentItem(this.mCurrentItem);
         ActionBarController actionBarController = getActionBarController();
-        actionBarController.m7189b(R.string.local_music);
-        this.mSelectAction = actionBarController.m7199a((Drawable) null);
+        actionBarController.updateContent18(R.string.local_music);
+        this.mSelectAction = actionBarController.getViewHolder4((Drawable) null);
         setSelectAllAction();
-        this.mSelectAction.m7172a();
-        this.mSelectAction.m7167a(this.mOnActionClickListener);
+        this.mSelectAction.performAction11();
+        this.mSelectAction.setActionCallback(this.mOnActionClickListener);
         this.mPagerAdapter = new SlidingTabFragmentPagerAdapter(getActivity(), getChildFragmentManager(), buildFragmentBinders());
         this.mViewPager.setAdapter(this.mPagerAdapter);
         this.mSlidingTabHost.setViewPager(this.mViewPager);
@@ -206,9 +206,9 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
         if (currentFragment instanceof MediaListFragment) {
             if (!((MediaListFragment) currentFragment).isEmpty()) {
                 doAddCommonMenuItem(arrayList, isEditing);
-                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_title).m7009a((Object) 7));
-                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_artist).m7009a((Object) 8));
-                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_add_time).m7009a((Object) 10));
+                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_title).getT3((Object) 7));
+                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_artist).getT3((Object) 8));
+                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_add_time).getT3((Object) 10));
                 if (!isEditing) {
                     arrayList.add(new ActionItem(15, 0, (int) R.string.menu_batch_operate));
                     arrayList.add(new ActionItem(29, 0, (int) R.string.menu_match_lyric_pic));
@@ -223,13 +223,13 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
                 doAddCommonMenuItem(arrayList, isEditing);
                 GroupType groupType = groupListFragment.getGroupType();
                 if (groupType == GroupType.DEFAULT_ARTIST) {
-                    arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_artist).m7009a((Object) 8));
+                    arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_artist).getT3((Object) 8));
                 } else if (groupType == GroupType.DEFAULT_ALBUM) {
-                    arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_album).m7009a((Object) 9));
+                    arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_album).getT3((Object) 9));
                 } else if (groupType == GroupType.DEFAULT_FOLDER) {
-                    arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_file_name).m7009a((Object) 11));
+                    arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_file_name).getT3((Object) 11));
                 }
-                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_amount).m7009a((Object) 12));
+                arrayList.add(new ActionItem(6, 0, (int) R.string.menu_sort_by_amount).getT3((Object) 12));
                 return arrayList;
             }
             return arrayList;
@@ -262,7 +262,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
                 search();
                 return;
             case 6:
-                order(((Number) actionItem.m7004f()).intValue());
+                order(((Number) actionItem.getDataValue()).intValue());
                 //LocalStatistic.m5123aj();
                 return;
             case 15:
@@ -302,16 +302,16 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
         //OnlineMediaStatistic.m5054a();
     }
 
-    protected List<SlidingTabFragmentPagerAdapter.C0998a> buildFragmentBinders() {
+    protected List<SlidingTabFragmentPagerAdapter.ItemHolder> buildFragmentBinders() {
         FragmentActivity activity = getActivity();
         ArrayList arrayList = new ArrayList();
         MediaListFragment mediaListFragment = (MediaListFragment) Fragment.instantiate(activity, MediaListFragment.class.getName(), buildMediaListFragmentBundle(MediaStorage.GROUP_ID_ALL_LOCAL));
         mediaListFragment.setNeedCountStastic();
         mediaListFragment.setPage(SPage.PAGE_LOCAL_SONG);
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.local_music_all, 0, mediaListFragment));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.local_music_artist, 0, Fragment.instantiate(activity, GroupListFragment.class.getName(), buildGroupListFragmentBundle(GroupType.DEFAULT_ARTIST))));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.local_music_album, 0, Fragment.instantiate(activity, GroupListFragment.class.getName(), buildGroupListFragmentBundle(GroupType.DEFAULT_ALBUM))));
-        arrayList.add(new SlidingTabFragmentPagerAdapter.C0998a(3L, (int) R.string.folder, 0, Fragment.instantiate(activity, GroupListFragment.class.getName(), buildGroupListFragmentBundle(GroupType.DEFAULT_FOLDER))));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.local_music_all, 0, mediaListFragment));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.local_music_artist, 0, Fragment.instantiate(activity, GroupListFragment.class.getName(), buildGroupListFragmentBundle(GroupType.DEFAULT_ARTIST))));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(2L, (int) R.string.local_music_album, 0, Fragment.instantiate(activity, GroupListFragment.class.getName(), buildGroupListFragmentBundle(GroupType.DEFAULT_ALBUM))));
+        arrayList.add(new SlidingTabFragmentPagerAdapter.ItemHolder(3L, (int) R.string.folder, 0, Fragment.instantiate(activity, GroupListFragment.class.getName(), buildGroupListFragmentBundle(GroupType.DEFAULT_FOLDER))));
         return arrayList;
     }
 
@@ -369,10 +369,10 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     }
 
     protected void startEdit() {
-        getActionBarController().m7193a((CharSequence) getString(R.string.select_media_with_count, 0));
-        this.mSelectAction.m7163b();
+        getActionBarController().updateContent20((CharSequence) getString(R.string.select_media_with_count, 0));
+        this.mSelectAction.performAction10();
         hideFixedAction();
-        PopupsUtils.m6742a(getActivity(), getView(), this);
+        PopupsUtils.bindViews(getActivity(), getView(), this);
         if (currentFragment() instanceof MediaListFragment) {
             ((MediaListFragment) currentFragment()).setEditRequestListener(this);
         }
@@ -384,10 +384,10 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
 
     protected void stopEdit() {
         if (isViewAccessAble()) {
-            getActionBarController().m7193a((CharSequence) getString(R.string.local_music));
-            this.mSelectAction.m7172a();
+            getActionBarController().updateContent20((CharSequence) getString(R.string.local_music));
+            this.mSelectAction.performAction11();
             showFixedAction();
-            PopupsUtils.m6706c();
+            PopupsUtils.dismissPopup();
             int i = 0;
             while (true) {
                 int i2 = i;
@@ -446,12 +446,12 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     }
 
     private void setUnSelectAllAction() {
-        this.mSelectAction.m7166a((Object) this.mSelectAction);
+        this.mSelectAction.setDataValue((Object) this.mSelectAction);
         ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_checked, ThemeElement.TOP_BAR_TEXT);
     }
 
     private void setSelectAllAction() {
-        this.mSelectAction.m7166a((Object) null);
+        this.mSelectAction.setDataValue((Object) null);
         ThemeUtils.bindActionBarItemText(this.mSelectAction, (int) R.string.icon_unchecked, ThemeElement.TOP_BAR_TEXT);
     }
 
@@ -479,7 +479,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
 
     @Override // com.sds.android.ttpod.framework.base.BaseFragment
     public void onBackPressed() {
-        if (PopupsUtils.m6716b()) {
+        if (PopupsUtils.checkCondition()) {
             stopEdit();
         } else {
             super.onBackPressed();
@@ -489,7 +489,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment
     public void onSlidingClosed() {
-        if (PopupsUtils.m6716b()) {
+        if (PopupsUtils.checkCondition()) {
             new Handler().post(new Runnable() { // from class: com.sds.android.ttpod.fragment.main.list.LocalMediaEntryFragment.3
                 @Override // java.lang.Runnable
                 public void run() {
@@ -509,7 +509,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
             } else {
                 setUnSelectAllAction();
             }
-            getActionBarController().m7193a((CharSequence) getResources().getString(R.string.select_media_with_count, Integer.valueOf(((IEditAble) currentFragment).selectedCount())));
+            getActionBarController().updateContent20((CharSequence) getResources().getString(R.string.select_media_with_count, Integer.valueOf(((IEditAble) currentFragment).selectedCount())));
         }
     }
 
@@ -607,7 +607,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     public void onDestroyView() {
         super.onDestroyView();
         if (this.mPagerAdapter != null) {
-            this.mPagerAdapter.m7428a();
+            this.mPagerAdapter.performAction();
         }
         if (this.mRegisteredBroadcast) {
             com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(getActivity(), this.mBroadcastReceiver);
@@ -625,7 +625,7 @@ public class LocalMediaEntryFragment extends SlidingClosableFragment implements 
     public void doMatchLyricPic() {
         if (!this.mMatching) {
             if (EnvironmentUtils.DeviceConfig.getNetworkType() == -1) {
-                PopupsUtils.m6721a("没有网络，臣妾难为无米之炊( ⊙o⊙ )哇。");
+                PopupsUtils.showPopup2("没有网络，臣妾难为无米之炊( ⊙o⊙ )哇。");
                 return;
             }
             if (!this.mRegisteredBroadcast) {

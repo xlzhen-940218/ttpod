@@ -33,12 +33,12 @@ public class FindFriendsFragment extends SlidingClosableFragment {
     public static final String SOCIAL_RANK = "social_rank";
     public static final String SOCIAL_RECOMMEND = "social_recommend";
     private int mCurrentItem;
-    private ActionBarController.C1070a mRadarAction;
+    private ActionBarController.ViewHolder mRadarAction;
     private View mRootView;
-    private ActionBarController.C1070a mSearchAction;
-    private ActionBarController.C1070a mShakeAction;
+    private ActionBarController.ViewHolder mSearchAction;
+    private ActionBarController.ViewHolder mShakeAction;
     private SlidingTabHost mSlidingTabHost;
-    private C0791a mTabsAdapter;
+    private ListItemAdapter8 mTabsAdapter;
     private ViewPager mViewPager;
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -46,20 +46,20 @@ public class FindFriendsFragment extends SlidingClosableFragment {
     public View onCreateContentView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.mRootView = layoutInflater.inflate(R.layout.musiccircle_find_friend_layout, viewGroup, false);
         initView();
-        MusicCircleStatistic.m7968g();
+        MusicCircleStatistic.performAction15();
         return this.mRootView;
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
     protected void addCustomActions() {
         ActionBarController actionBarController = getActionBarController();
-        this.mRadarAction = actionBarController.m7178d(R.drawable.img_musiccircle_small_radar);
-        this.mShakeAction = actionBarController.m7178d(R.drawable.img_musiccircle_shake);
-        this.mSearchAction = actionBarController.m7178d(R.drawable.img_search);
-        ActionBarController.InterfaceC1072b interfaceC1072b = new ActionBarController.InterfaceC1072b() { // from class: com.sds.android.ttpod.activities.musiccircle.FindFriendsFragment.1
+        this.mRadarAction = actionBarController.getViewHolder2(R.drawable.img_musiccircle_small_radar);
+        this.mShakeAction = actionBarController.getViewHolder2(R.drawable.img_musiccircle_shake);
+        this.mSearchAction = actionBarController.getViewHolder2(R.drawable.img_search);
+        ActionBarController.ActionCallback interfaceC1072b = new ActionBarController.ActionCallback() { // from class: com.sds.android.ttpod.activities.musiccircle.FindFriendsFragment.1
             @Override // com.sds.android.ttpod.component.ActionBarController.InterfaceC1072b
             /* renamed from: a */
-            public void mo5433a(ActionBarController.C1070a c1070a) {
+            public void showActionPopup(ActionBarController.ViewHolder c1070a) {
                 if (Preferences.getUserInfo() != null) {
                     if (c1070a == FindFriendsFragment.this.mRadarAction) {
                         FindFriendsFragment.this.launchFragment(new ScanRadarToFindFriendsFragment());
@@ -77,9 +77,9 @@ public class FindFriendsFragment extends SlidingClosableFragment {
                 EntryUtils.launchLogin(true);
             }
         };
-        this.mRadarAction.m7167a(interfaceC1072b);
-        this.mShakeAction.m7167a(interfaceC1072b);
-        this.mSearchAction.m7167a(interfaceC1072b);
+        this.mRadarAction.setActionCallback(interfaceC1072b);
+        this.mShakeAction.setActionCallback(interfaceC1072b);
+        this.mSearchAction.setActionCallback(interfaceC1072b);
     }
 
     @Override // com.sds.android.ttpod.fragment.base.ActionBarFragment
@@ -97,8 +97,8 @@ public class FindFriendsFragment extends SlidingClosableFragment {
     }
 
     private void initView() {
-        getActionBarController().m7189b(R.string.find_friend_title);
-        this.mTabsAdapter = new C0791a(getActivity(), getChildFragmentManager(), new SlidingTabFragmentPagerAdapter.C0998a[]{new SlidingTabFragmentPagerAdapter.C0998a(0L, (int) R.string.findfriend_recommend, 0, new StarListOfRecommendFragment()), new SlidingTabFragmentPagerAdapter.C0998a(1L, (int) R.string.findfriend_rank, 0, new StarRankFragment()), new SlidingTabFragmentPagerAdapter.C0998a(2L, (int) R.string.findfriend_category, 0, new StarCategoryFragment())});
+        getActionBarController().updateContent18(R.string.find_friend_title);
+        this.mTabsAdapter = new ListItemAdapter8(getActivity(), getChildFragmentManager(), new SlidingTabFragmentPagerAdapter.ItemHolder[]{new SlidingTabFragmentPagerAdapter.ItemHolder(0L, (int) R.string.findfriend_recommend, 0, new StarListOfRecommendFragment()), new SlidingTabFragmentPagerAdapter.ItemHolder(1L, (int) R.string.findfriend_rank, 0, new StarRankFragment()), new SlidingTabFragmentPagerAdapter.ItemHolder(2L, (int) R.string.findfriend_category, 0, new StarCategoryFragment())});
         this.mViewPager = (ViewPager) this.mRootView.findViewById(R.id.viewpager);
         this.mViewPager.setCurrentItem(this.mCurrentItem);
         this.mViewPager.setAdapter(this.mTabsAdapter);
@@ -125,13 +125,13 @@ public class FindFriendsFragment extends SlidingClosableFragment {
                 FindFriendsFragment.this.setSlidingCloseMode(i2);
                 switch (i) {
                     case 0:
-                        MusicCircleStatistic.m7958q();
+                        MusicCircleStatistic.performAction5();
                         return;
                     case 1:
-                        MusicCircleStatistic.m7955t();
+                        MusicCircleStatistic.performAction2();
                         return;
                     case 2:
-                        MusicCircleStatistic.m7954u();
+                        MusicCircleStatistic.performAction();
                         return;
                     default:
                         return;
@@ -161,8 +161,8 @@ public class FindFriendsFragment extends SlidingClosableFragment {
 
     /* renamed from: com.sds.android.ttpod.activities.musiccircle.FindFriendsFragment$a */
     /* loaded from: classes.dex */
-    public class C0791a extends SlidingTabFragmentPagerAdapter {
-        public C0791a(Context context, FragmentManager fragmentManager, SlidingTabFragmentPagerAdapter.C0998a[] c0998aArr) {
+    public class ListItemAdapter8 extends SlidingTabFragmentPagerAdapter {
+        public ListItemAdapter8(Context context, FragmentManager fragmentManager, SlidingTabFragmentPagerAdapter.ItemHolder[] c0998aArr) {
             super(context, fragmentManager, Arrays.asList(c0998aArr));
         }
     }
@@ -170,14 +170,14 @@ public class FindFriendsFragment extends SlidingClosableFragment {
     @Override // com.sds.android.ttpod.fragment.base.SlidingClosableFragment, com.sds.android.ttpod.fragment.base.ActionBarFragment, com.sds.android.ttpod.framework.base.BaseFragment, android.support.v4.app.Fragment
     public void onDestroyView() {
         super.onDestroyView();
-        this.mRadarAction.m7167a((ActionBarController.InterfaceC1072b) null);
-        this.mShakeAction.m7167a((ActionBarController.InterfaceC1072b) null);
-        this.mSearchAction.m7167a((ActionBarController.InterfaceC1072b) null);
+        this.mRadarAction.setActionCallback((ActionBarController.ActionCallback) null);
+        this.mShakeAction.setActionCallback((ActionBarController.ActionCallback) null);
+        this.mSearchAction.setActionCallback((ActionBarController.ActionCallback) null);
         this.mSlidingTabHost.setOnPageChangeListener(null);
         this.mViewPager.setOnPageChangeListener(null);
         this.mSlidingTabHost = null;
         this.mViewPager = null;
-        this.mTabsAdapter.m7428a();
+        this.mTabsAdapter.performAction();
         this.mTabsAdapter = null;
     }
 }

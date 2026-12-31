@@ -15,7 +15,7 @@ import com.sds.android.ttpod.framework.p106a.ImageCacheUtils;
 public abstract class OnlineThemeFragment extends BaseThemeFragment {
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
     protected void initThemeAdapter() {
-        this.mThemeAdapter = new C1762a();
+        this.mThemeAdapter = new ItemHolder13();
     }
 
     @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment
@@ -46,36 +46,36 @@ public abstract class OnlineThemeFragment extends BaseThemeFragment {
 
     /* renamed from: com.sds.android.ttpod.fragment.skinmanager.base.OnlineThemeFragment$a */
     /* loaded from: classes.dex */
-    protected class C1762a extends BaseThemeFragment.C1761a {
-        protected C1762a() {
+    protected class ItemHolder13 extends BaseThemeFragment.ListItemAdapter34 {
+        protected ItemHolder13() {
             super();
         }
 
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.C1761a
         /* renamed from: a */
-        protected void mo5325a(SkinItem skinItem, ImageView imageView) {
+        protected void handleSkinItem6(SkinItem skinItem, ImageView imageView) {
             String pictureUrl = skinItem.getOnlineSkinItem().getPictureUrl();
             Bitmap bitmap = null;
             if (!OnlineThemeFragment.this.checkUpdateForSkin(skinItem)) {
-                bitmap = ImageCacheUtils.getCachedBitmap(skinItem.getPath(), this.f5552b, this.f5553c);
+                bitmap = ImageCacheUtils.getCachedBitmap(skinItem.getPath(), this.stateValue48, this.stateValue49);
             }
             if (bitmap != null) {
                 imageView.setImageBitmap(bitmap);
             } else {
-                ImageCacheUtils.displayImage(imageView, pictureUrl, this.f5552b, this.f5553c, (int) R.drawable.img_skin_default_thumbnail);
+                ImageCacheUtils.displayImage(imageView, pictureUrl, this.stateValue48, this.stateValue49, (int) R.drawable.img_skin_default_thumbnail);
             }
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.sds.android.ttpod.fragment.skinmanager.base.BaseThemeFragment.C1761a
         /* renamed from: a */
-        public void mo5324a(SkinItem skinItem, ThemeViewHolder themeViewHolder) {
-            m5323d(skinItem);
-            super.mo5324a(skinItem, themeViewHolder);
+        public void executeGetTaskDownloadedLength2(SkinItem skinItem, ThemeViewHolder themeViewHolder) {
+            handleSkinItem(skinItem);
+            super.executeGetTaskDownloadedLength2(skinItem, themeViewHolder);
         }
 
         /* renamed from: d */
-        private void m5323d(SkinItem skinItem) {
+        private void handleSkinItem(SkinItem skinItem) {
             switch (skinItem.getType()) {
                 case 0:
                     if (!FileUtils.isFile(skinItem.getPath())) {

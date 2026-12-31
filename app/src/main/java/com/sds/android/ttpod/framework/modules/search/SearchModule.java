@@ -41,7 +41,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Map;
 
-@ObserverCommandID(m4563a = {CommandID.PLAY_MEDIA_CHANGED})
+@ObserverCommandID(getCommandIDArray = {CommandID.PLAY_MEDIA_CHANGED})
 /* renamed from: com.sds.android.ttpod.framework.modules.search.a */
 /* loaded from: classes.dex */
 public class SearchModule extends BaseModule {

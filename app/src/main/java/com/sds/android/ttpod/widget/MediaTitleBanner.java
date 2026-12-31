@@ -16,39 +16,39 @@ import com.sds.android.ttpod.widget.MediaController;
 public class MediaTitleBanner {
 
     /* renamed from: a */
-    private PopupWindow f8299a;
+    private PopupWindow popupWindow;
 
     /* renamed from: b */
-    private Context f8300b;
+    private Context context;
 
     /* renamed from: c */
-    private int f8301c;
+    private int stateValue;
 
     /* renamed from: d */
-    private View f8302d;
+    private View view;
 
     /* renamed from: e */
-    private View f8303e;
+    private View view2;
 
     /* renamed from: f */
-    private ImageButton f8304f;
+    private ImageButton titleBack;
 
     /* renamed from: g */
-    private TextView f8305g;
+    private TextView titleContent;
 
     /* renamed from: h */
-    private MediaController.InterfaceC2201c f8306h;
+    private MediaController.ActionCallback15 actionCallback15;
 
     /* renamed from: i */
-    private MediaController.InterfaceC2202d f8307i;
+    private MediaController.ActionCallback16 actionCallback16;
 
     /* renamed from: j */
-    private Handler f8308j = new Handler() { // from class: com.sds.android.ttpod.widget.e.1
+    private Handler handler = new Handler() { // from class: com.sds.android.ttpod.widget.e.1
         @Override // android.os.Handler
         public void handleMessage(Message message) {
             switch (message.what) {
                 case 1:
-                    MediaTitleBanner.this.m1299a();
+                    MediaTitleBanner.this.performAction3();
                     return;
                 default:
                     return;
@@ -57,73 +57,73 @@ public class MediaTitleBanner {
     };
 
     public MediaTitleBanner(Context context) {
-        this.f8300b = context;
-        this.f8303e = View.inflate(this.f8300b, R.layout.media_title_banner, null);
-        this.f8304f = (ImageButton) this.f8303e.findViewById(R.id.title_back);
-        this.f8305g = (TextView) this.f8303e.findViewById(R.id.title_content);
-        m1293c();
+        this.context = context;
+        this.view2 = View.inflate(this.context, R.layout.media_title_banner, null);
+        this.titleBack = (ImageButton) this.view2.findViewById(R.id.title_back);
+        this.titleContent = (TextView) this.view2.findViewById(R.id.title_content);
+        performAction();
     }
 
     /* renamed from: a */
-    public void m1297a(View.OnClickListener onClickListener) {
-        this.f8304f.setOnClickListener(onClickListener);
+    public void setupClickListeners(View.OnClickListener onClickListener) {
+        this.titleBack.setOnClickListener(onClickListener);
     }
 
     /* renamed from: c */
-    private void m1293c() {
-        this.f8299a = new PopupWindow(this.f8300b);
-        this.f8299a.setFocusable(false);
-        this.f8299a.setBackgroundDrawable(null);
-        this.f8299a.setOutsideTouchable(true);
-        this.f8301c = 16973824;
+    private void performAction() {
+        this.popupWindow = new PopupWindow(this.context);
+        this.popupWindow.setFocusable(false);
+        this.popupWindow.setBackgroundDrawable(null);
+        this.popupWindow.setOutsideTouchable(true);
+        this.stateValue = 16973824;
     }
 
     /* renamed from: a */
-    public void m1296a(View view) {
-        this.f8302d = view;
-        this.f8299a.setContentView(this.f8303e);
-        this.f8299a.setWidth(-1);
-        this.f8299a.setHeight(-2);
+    public void handleView(View view) {
+        this.view = view;
+        this.popupWindow.setContentView(this.view2);
+        this.popupWindow.setWidth(-1);
+        this.popupWindow.setHeight(-2);
     }
 
     /* renamed from: a */
-    public void m1295a(CharSequence charSequence) {
-        this.f8305g.setText(charSequence);
+    public void updateContent(CharSequence charSequence) {
+        this.titleContent.setText(charSequence);
     }
 
     /* renamed from: a */
-    public void m1299a() {
-        if (this.f8299a.isShowing()) {
+    public void performAction3() {
+        if (this.popupWindow.isShowing()) {
             try {
-                this.f8299a.dismiss();
+                this.popupWindow.dismiss();
             } catch (IllegalArgumentException e) {
                 e.printStackTrace();
             }
-            if (this.f8306h != null) {
-                this.f8306h.m1685a();
+            if (this.actionCallback15 != null) {
+                this.actionCallback15.performAction45();
             }
         }
     }
 
     /* renamed from: b */
-    public void m1294b() {
-        m1298a(3000L);
+    public void performAction2() {
+        updateContent2(3000L);
     }
 
     /* renamed from: a */
-    public void m1298a(long j) {
-        if (!this.f8299a.isShowing()) {
+    public void updateContent2(long j) {
+        if (!this.popupWindow.isShowing()) {
             int[] iArr = new int[2];
-            this.f8302d.getLocationOnScreen(iArr);
-            Rect rect = new Rect(iArr[0], iArr[1], iArr[0] + this.f8302d.getWidth(), iArr[1] + this.f8302d.getHeight());
-            this.f8299a.setAnimationStyle(this.f8301c);
-            this.f8299a.showAtLocation(this.f8302d, 0, rect.left, rect.top);
-            if (this.f8307i != null) {
-                this.f8307i.m1684a();
+            this.view.getLocationOnScreen(iArr);
+            Rect rect = new Rect(iArr[0], iArr[1], iArr[0] + this.view.getWidth(), iArr[1] + this.view.getHeight());
+            this.popupWindow.setAnimationStyle(this.stateValue);
+            this.popupWindow.showAtLocation(this.view, 0, rect.left, rect.top);
+            if (this.actionCallback16 != null) {
+                this.actionCallback16.performAction44();
             }
             if (j != 0) {
-                this.f8308j.removeMessages(1);
-                this.f8308j.sendMessageDelayed(this.f8308j.obtainMessage(1), j);
+                this.handler.removeMessages(1);
+                this.handler.sendMessageDelayed(this.handler.obtainMessage(1), j);
             }
         }
     }

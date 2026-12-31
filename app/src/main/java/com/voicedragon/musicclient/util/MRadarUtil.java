@@ -350,7 +350,7 @@ public class MRadarUtil {
 
     public static boolean isCH(Context context) {
         String conutry = context.getResources().getConfiguration().locale.getLanguage();
-        return conutry.equals(MRadar.Login.f1072CN);
+        return conutry.equals(MRadar.Login.ZH);
     }
 
     public static String getCountry(Context context) {
@@ -379,7 +379,7 @@ public class MRadarUtil {
         buffer.append("&md5_2=").append(md52);
         buffer.append("&md5_3=").append(md53);
         buffer.append("&md5_4=").append(md54);
-        Logger.m2e("mult url", buffer.toString());
+        Logger.updateContent3("mult url", buffer.toString());
         return buffer.toString();
     }
 

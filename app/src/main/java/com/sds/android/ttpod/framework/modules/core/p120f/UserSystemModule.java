@@ -33,10 +33,10 @@ import java.util.Map;
 public final class UserSystemModule extends BaseModule {
 
     /* renamed from: a */
-    private Request f6031a;
+    private Request request;
 
     /* renamed from: b */
-    private Request f6032b;
+    private Request request2;
 
     @Override // com.sds.android.ttpod.framework.base.BaseModule
     /* renamed from: id */
@@ -262,7 +262,7 @@ public final class UserSystemModule extends BaseModule {
     public void modifyCover(final String str, final Integer num, final Integer num2) {
         final TTPodUser getUserInfo = Preferences.getUserInfo();
         if (getUserInfo != null) {
-            this.f6031a = UserSystemAPI.uploadCover(getUserInfo.getAccessToken(), new File(str), new RequestCallback<PostFileResult>() { // from class: com.sds.android.ttpod.framework.modules.core.f.a.2
+            this.request = UserSystemAPI.uploadCover(getUserInfo.getAccessToken(), new File(str), new RequestCallback<PostFileResult>() { // from class: com.sds.android.ttpod.framework.modules.core.f.a.2
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(PostFileResult postFileResult) {
@@ -286,7 +286,7 @@ public final class UserSystemModule extends BaseModule {
     public void modifyAvatar(final String str, final Integer num, final Integer num2) {
         final TTPodUser getUserInfo = Preferences.getUserInfo();
         if (getUserInfo != null) {
-            this.f6032b = UserSystemAPI.uploadAvatar(getUserInfo.getAccessToken(), new File(str), new RequestCallback<PostFileResult>() { // from class: com.sds.android.ttpod.framework.modules.core.f.a.3
+            this.request2 = UserSystemAPI.uploadAvatar(getUserInfo.getAccessToken(), new File(str), new RequestCallback<PostFileResult>() { // from class: com.sds.android.ttpod.framework.modules.core.f.a.3
                 @Override // com.sds.android.sdk.lib.request.RequestCallback
                 /* renamed from: a */
                 public void onRequestSuccess(PostFileResult postFileResult) {
@@ -300,7 +300,7 @@ public final class UserSystemModule extends BaseModule {
                 /* renamed from: b */
                 public void onRequestFailure(PostFileResult postFileResult) {
                     CommandCenter.getInstance().postInvokeResult(new Command(CommandID.MODIFY_AVATAR_FINISHED, new CommonResult(ErrCode.ErrGeneral, "", postFileResult)), ModuleID.USER_SYSTEM);
-                    if (UserSystemModule.this.f6032b != null) {
+                    if (UserSystemModule.this.request2 != null) {
                         //ErrorStatistic.m5234e(UserSystemModule.this.f6032b.getFinalUri());
                         //ErrorStatistic.m5239a("user", UserSystemModule.this.f6032b.getFinalUri());
                     }

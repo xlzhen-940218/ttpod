@@ -23,10 +23,10 @@ public class JSONLogin {
                 switch (status) {
                     case 0:
                         try {
-                            Logger.m2e("login fail", json.getString("msg"));
+                            Logger.updateContent3("login fail", json.getString("msg"));
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Logger.m2e("login fail", "json msg fail");
+                            Logger.updateContent3("login fail", "json msg fail");
                         }
                         return false;
                     case 1:
@@ -35,7 +35,7 @@ public class JSONLogin {
                             MRadarUtil.LoginUtil.saveLoginInfo(context, MRadar.LoginInfo.LOGININFOTOKEN, json.getString("token"));
                             return true;
                         } catch (JSONException e1) {
-                            Logger.m2e("login fail", "json uid or token fail ");
+                            Logger.updateContent3("login fail", "json uid or token fail ");
                             e1.printStackTrace();
                             return false;
                         }
@@ -48,7 +48,7 @@ public class JSONLogin {
             }
         } catch (JSONException e3) {
             e3.printStackTrace();
-            Logger.m2e("login fail", "json  fail");
+            Logger.updateContent3("login fail", "json  fail");
             return false;
         }
     }

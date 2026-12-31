@@ -34,36 +34,36 @@ public final class AccessHelper {
     public static class PreferenceContentObserver extends BroadcastReceiver {
 
         /* renamed from: a */
-        private List<Pair<PreferencesID, Preferences.OnPreferenceChangeListener>> f6988a = new ArrayList();
+        private List<Pair<PreferencesID, Preferences.OnPreferenceChangeListener>> onPreferenceChangeListenerList = new ArrayList();
 
         PreferenceContentObserver() {
         }
 
         /* renamed from: a */
-        void m3083a(PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
-            this.f6988a.add(new Pair<>(preferencesID, interfaceC2031a));
+        void handlePreferencesID(PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
+            this.onPreferenceChangeListenerList.add(new Pair<>(preferencesID, interfaceC2031a));
         }
 
         /* renamed from: b */
-        void m3081b(PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
-            for (Pair<PreferencesID, Preferences.OnPreferenceChangeListener> pair : this.f6988a) {
+        void savePreferenceValue(PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
+            for (Pair<PreferencesID, Preferences.OnPreferenceChangeListener> pair : this.onPreferenceChangeListenerList) {
                 if (pair.first == preferencesID && pair.second == interfaceC2031a) {
-                    this.f6988a.remove(pair);
+                    this.onPreferenceChangeListenerList.remove(pair);
                     return;
                 }
             }
         }
 
         /* renamed from: a */
-        boolean m3084a() {
-            return this.f6988a.isEmpty();
+        boolean checkCondition() {
+            return this.onPreferenceChangeListenerList.isEmpty();
         }
 
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             try {
                 PreferencesID valueOf = PreferencesID.valueOf(intent.getStringExtra("preferences_id"));
-                for (Pair<PreferencesID, Preferences.OnPreferenceChangeListener> pair : this.f6988a) {
+                for (Pair<PreferencesID, Preferences.OnPreferenceChangeListener> pair : this.onPreferenceChangeListenerList) {
                     if (pair.first == valueOf) {
                         ((Preferences.OnPreferenceChangeListener) pair.second).onPreferenceChanged(valueOf);
                     }
@@ -74,7 +74,7 @@ public final class AccessHelper {
         }
 
         /* renamed from: b */
-        static IntentFilter m3082b() {
+        static IntentFilter createIntentFilter() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(Action.PREFERENCES_CHANGED);
             return intentFilter;
@@ -94,12 +94,12 @@ public final class AccessHelper {
 
     /* renamed from: a */
     private static String getStringName() {
-        return EnvironmentContentProvider.EnumC2029a.STRING.name();
+        return EnvironmentContentProvider.StateType.STRING.name();
     }
 
     /* renamed from: b */
     private static String getSetName() {
-        return EnvironmentContentProvider.EnumC2029a.SET.name();
+        return EnvironmentContentProvider.StateType.SET.name();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -283,7 +283,7 @@ public final class AccessHelper {
     /* renamed from: b */
     public static void putStringSet(String str, String str2, Set<String> set) {
         ContentValues contentValues = new ContentValues();
-        contentValues.put(str2, m3090a(set));
+        contentValues.put(str2, buildText(set));
         try {
             context.getContentResolver().update(parse(str, str2), contentValues, getSetName(), null);
         } catch (Exception e) {
@@ -292,7 +292,7 @@ public final class AccessHelper {
     }
 
     /* renamed from: a */
-    static String m3090a(Set<String> set) {
+    static String buildText(Set<String> set) {
         StringBuilder sb = new StringBuilder();
         for (String str : set) {
             sb.append(str).append("=_=");
@@ -322,9 +322,9 @@ public final class AccessHelper {
         synchronized (AccessHelper.class) {
             if (contentObserver == null) {
                 contentObserver = new PreferenceContentObserver();
-                com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, contentObserver, PreferenceContentObserver.m3082b());
+                com.sds.android.ttpod.framework.base.ReceiverUtils.registerReceiver(context, contentObserver, PreferenceContentObserver.createIntentFilter());
             }
-            contentObserver.m3083a(preferencesID, interfaceC2031a);
+            contentObserver.handlePreferencesID(preferencesID, interfaceC2031a);
         }
     }
 
@@ -333,8 +333,8 @@ public final class AccessHelper {
     public static synchronized void unregisterPreferenceListener(Context context, PreferencesID preferencesID, Preferences.OnPreferenceChangeListener interfaceC2031a) {
         synchronized (AccessHelper.class) {
             if (contentObserver != null) {
-                contentObserver.m3081b(preferencesID, interfaceC2031a);
-                if (contentObserver.m3084a()) {
+                contentObserver.savePreferenceValue(preferencesID, interfaceC2031a);
+                if (contentObserver.checkCondition()) {
                     com.sds.android.ttpod.framework.base.ReceiverUtils.unregisterReceiver(context, contentObserver);
                     contentObserver = null;
                 }

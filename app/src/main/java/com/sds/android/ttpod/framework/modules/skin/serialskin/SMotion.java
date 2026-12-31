@@ -8,10 +8,10 @@ import com.sds.android.ttpod.framework.modules.skin.p130c.EventCompiler;
 public final class SMotion extends SBase {
 
     /* renamed from: c */
-    String[] f6466c;
+    String[] stringArray2;
 
     /* renamed from: d */
-    int[] f6467d;
+    int[] intArray;
 
     @Override // com.sds.android.ttpod.framework.modules.skin.p129b.SBase
     /* renamed from: a */
@@ -23,18 +23,18 @@ public final class SMotion extends SBase {
         super(kXmlParser);
         String attributeValue = kXmlParser.getAttributeValue(null, "Component");
         if (attributeValue != null) {
-            this.f6466c = attributeValue.split("\\|");
-            this.f6467d = EventCompiler.compileEvent(kXmlParser.getAttributeValue(null, "Motion"));
+            this.stringArray2 = attributeValue.split("\\|");
+            this.intArray = EventCompiler.compileEvent(kXmlParser.getAttributeValue(null, "Motion"));
         }
     }
 
     /* renamed from: b */
     public String[] getTargetIds() {
-        return this.f6466c;
+        return this.stringArray2;
     }
 
     /* renamed from: c */
     public int[] getActions() {
-        return this.f6467d;
+        return this.intArray;
     }
 }

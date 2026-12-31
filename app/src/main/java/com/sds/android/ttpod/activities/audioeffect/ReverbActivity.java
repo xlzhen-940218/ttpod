@@ -14,7 +14,7 @@ public class ReverbActivity extends SlidingClosableActivity {
         setTitle(R.string.effect_reverb_label);
         setContentView(R.layout.activity_reverb);
         initReverbFragment();
-        ActionBarUtils.m8130a(getActionBarController());
+        ActionBarUtils.handleActionBarController2(getActionBarController());
     }
 
     private void initReverbFragment() {

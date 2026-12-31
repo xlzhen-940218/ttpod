@@ -13,39 +13,39 @@ import com.sds.android.ttpod.framework.modules.theme.ThemeManager;
 public class SingerAlbumIntroduceView {
 
     /* renamed from: a */
-    private View f5330a;
+    private View view;
 
     /* renamed from: b */
-    private AlbumItem f5331b;
+    private AlbumItem albumItem;
 
     /* renamed from: c */
-    private Context f5332c;
+    private Context context;
 
     public SingerAlbumIntroduceView(Context context, AlbumItem albumItem) {
-        this.f5332c = context;
-        this.f5331b = albumItem;
-        this.f5330a = View.inflate(context, R.layout.singer_album_introduce, null);
-        m5473c();
+        this.context = context;
+        this.albumItem = albumItem;
+        this.view = View.inflate(context, R.layout.singer_album_introduce, null);
+        bindViews();
     }
 
     /* renamed from: c */
-    private void m5473c() {
-        ((TextView) this.f5330a.findViewById(R.id.album_lang)).setText(this.f5332c.getString(R.string.album_lang, this.f5331b.getLang()));
-        ((TextView) this.f5330a.findViewById(R.id.album_publish_time)).setText(this.f5332c.getString(R.string.album_publish_time, this.f5331b.getPublishTime()));
-        ((TextView) this.f5330a.findViewById(R.id.album_introduce)).setText(this.f5331b.getDesc());
-        m5474b();
+    private void bindViews() {
+        ((TextView) this.view.findViewById(R.id.album_lang)).setText(this.context.getString(R.string.album_lang, this.albumItem.getLang()));
+        ((TextView) this.view.findViewById(R.id.album_publish_time)).setText(this.context.getString(R.string.album_publish_time, this.albumItem.getPublishTime()));
+        ((TextView) this.view.findViewById(R.id.album_introduce)).setText(this.albumItem.getDesc());
+        bindViews2();
     }
 
     /* renamed from: a */
-    public View m5475a() {
-        return this.f5330a;
+    public View getViewValue() {
+        return this.view;
     }
 
     /* renamed from: b */
-    public void m5474b() {
-        ThemeManager.applyTheme(this.f5330a, "BackgroundMaskColor");
-        ThemeManager.applyTheme(this.f5330a.findViewById(R.id.album_lang), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.applyTheme(this.f5330a.findViewById(R.id.album_publish_time), ThemeElement.CARD_SUB_TEXT);
-        ThemeManager.applyTheme(this.f5330a.findViewById(R.id.album_introduce), ThemeElement.CARD_TEXT);
+    public void bindViews2() {
+        ThemeManager.applyTheme(this.view, "BackgroundMaskColor");
+        ThemeManager.applyTheme(this.view.findViewById(R.id.album_lang), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.view.findViewById(R.id.album_publish_time), ThemeElement.CARD_SUB_TEXT);
+        ThemeManager.applyTheme(this.view.findViewById(R.id.album_introduce), ThemeElement.CARD_TEXT);
     }
 }

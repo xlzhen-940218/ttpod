@@ -30,7 +30,7 @@ import java.util.Set;
 
 /* loaded from: classes.dex */
 public class MediaScanExcludeActivity extends SlidingClosableActivity {
-    private C0764a mAdapter;
+    private ListItemAdapter6 mAdapter;
     private List<String> mAllFolderList = new ArrayList();
     private Set<String> mExcludeFolderSet = new HashSet();
 
@@ -45,13 +45,13 @@ public class MediaScanExcludeActivity extends SlidingClosableActivity {
                 this.mAllFolderList.add(str);
             }
         }
-        this.mAdapter = new C0764a();
+        this.mAdapter = new ListItemAdapter6();
         ListView listView = (ListView) findViewById(R.id.listview_mediascan_exclude);
         listView.setAdapter((ListAdapter) this.mAdapter);
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanExcludeActivity.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-                ((C0766b) view.getTag()).f2729c.toggle();
+                ((ItemViewHolder5) view.getTag()).checkBox.toggle();
             }
         });
         CommandCenter.getInstance().execute(new Command(CommandID.QUERY_GROUP_ITEM_LIST, GroupType.DEFAULT_FOLDER));
@@ -85,8 +85,8 @@ public class MediaScanExcludeActivity extends SlidingClosableActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.mediascan.setting.MediaScanExcludeActivity$a */
     /* loaded from: classes.dex */
-    private final class C0764a extends BaseAdapter {
-        private C0764a() {
+    private final class ListItemAdapter6 extends BaseAdapter {
+        private ListItemAdapter6() {
         }
 
         @Override // android.widget.Adapter
@@ -106,21 +106,21 @@ public class MediaScanExcludeActivity extends SlidingClosableActivity {
 
         @Override // android.widget.Adapter
         public View getView(final int i, View view, ViewGroup viewGroup) {
-            C0766b c0766b;
+            ItemViewHolder5 c0766b;
             if (view == null) {
                 view = LayoutInflater.from(MediaScanExcludeActivity.this).inflate(R.layout.mediascan_exclude_item, viewGroup, false);
-                C0766b c0766b2 = new C0766b((TextView) view.findViewById(R.id.textview_mediascan_exclude_item_title), (TextView) view.findViewById(R.id.textview_mediascan_exclude_item_sub_title), (CheckBox) view.findViewById(R.id.checkbox_mediascan_exclude_item));
+                ItemViewHolder5 c0766b2 = new ItemViewHolder5((TextView) view.findViewById(R.id.textview_mediascan_exclude_item_title), (TextView) view.findViewById(R.id.textview_mediascan_exclude_item_sub_title), (CheckBox) view.findViewById(R.id.checkbox_mediascan_exclude_item));
                 view.setTag(c0766b2);
                 c0766b = c0766b2;
             } else {
-                c0766b = (C0766b) view.getTag();
+                c0766b = (ItemViewHolder5) view.getTag();
             }
             String str = (String) MediaScanExcludeActivity.this.mAllFolderList.get(i);
-            c0766b.f2727a.setText(FileUtils.getFilename(str));
-            c0766b.f2728b.setText(FileUtils.getParentPath(str));
-            c0766b.f2729c.setOnCheckedChangeListener(null);
-            c0766b.f2729c.setChecked(MediaScanExcludeActivity.this.mExcludeFolderSet.contains(str));
-            c0766b.f2729c.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanExcludeActivity.a.1
+            c0766b.textView6.setText(FileUtils.getFilename(str));
+            c0766b.textView7.setText(FileUtils.getParentPath(str));
+            c0766b.checkBox.setOnCheckedChangeListener(null);
+            c0766b.checkBox.setChecked(MediaScanExcludeActivity.this.mExcludeFolderSet.contains(str));
+            c0766b.checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.sds.android.ttpod.activities.mediascan.setting.MediaScanExcludeActivity.a.1
                 @Override // android.widget.CompoundButton.OnCheckedChangeListener
                 public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                     if (z) {
@@ -136,21 +136,21 @@ public class MediaScanExcludeActivity extends SlidingClosableActivity {
 
     /* renamed from: com.sds.android.ttpod.activities.mediascan.setting.MediaScanExcludeActivity$b */
     /* loaded from: classes.dex */
-    private static final class C0766b {
+    private static final class ItemViewHolder5 {
 
         /* renamed from: a */
-        private TextView f2727a;
+        private TextView textView6;
 
         /* renamed from: b */
-        private TextView f2728b;
+        private TextView textView7;
 
         /* renamed from: c */
-        private CheckBox f2729c;
+        private CheckBox checkBox;
 
-        private C0766b(TextView textView, TextView textView2, CheckBox checkBox) {
-            this.f2727a = textView;
-            this.f2728b = textView2;
-            this.f2729c = checkBox;
+        private ItemViewHolder5(TextView textView, TextView textView2, CheckBox checkBox) {
+            this.textView6 = textView;
+            this.textView7 = textView2;
+            this.checkBox = checkBox;
         }
     }
 }

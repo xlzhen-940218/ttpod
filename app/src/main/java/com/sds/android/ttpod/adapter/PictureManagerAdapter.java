@@ -49,19 +49,19 @@ public class PictureManagerAdapter extends BaseAdapter {
     private ArrayList<PictureDataItem> pictureDataItemArrayList;
 
     /* renamed from: d */
-    private String f3126d;
+    private String text;
 
     /* renamed from: e */
     private MediaItem mediaItem;
 
     /* renamed from: f */
-    private boolean f3128f;
+    private boolean isEnabled;
 
     /* renamed from: g */
     private NetworkLoadView networkLoadView;
 
     /* renamed from: h */
-    private boolean f3130h;
+    private boolean isEnabled2;
 
     /* renamed from: i */
     private ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
@@ -70,26 +70,26 @@ public class PictureManagerAdapter extends BaseAdapter {
     private View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            PictureManagerAdapter.this.f3130h = true;
+            PictureManagerAdapter.this.isEnabled2 = true;
             final PictureDataItem pictureDataItem = (PictureDataItem) view.getTag();
             final PictureManagerViewHolder.PictureManagerSubLayoutViewHolder c0953a = (PictureManagerViewHolder.PictureManagerSubLayoutViewHolder) view.getTag(R.id.view_tag_view_holder);
             LogUtils.debug("PictureManagerAdapter", "onClick item=%s", pictureDataItem.getLocalLyricPath());
-            if (pictureDataItem.f3145g) {
-                pictureDataItem.f3145g = FileUtils.exists(pictureDataItem.getLocalLyricPath()) ? false : true;
-                c0953a.m7665a(pictureDataItem);
-                String str = TTPodConfig.getArtistPath() + File.separator + PictureManagerAdapter.this.f3126d + File.separator;
+            if (pictureDataItem.isEnabled4) {
+                pictureDataItem.isEnabled4 = FileUtils.exists(pictureDataItem.getLocalLyricPath()) ? false : true;
+                c0953a.handlePictureDataItem(pictureDataItem);
+                String str = TTPodConfig.getArtistPath() + File.separator + PictureManagerAdapter.this.text + File.separator;
                 ArrayList<Integer> loadDownloadedPictureIds = PictureSearchTask.loadDownloadedPictureIds(str);
                 if (loadDownloadedPictureIds == null) {
                     loadDownloadedPictureIds = new ArrayList<>();
                 }
                 loadDownloadedPictureIds.add(Integer.valueOf(pictureDataItem.getId()));
                 PictureSearchTask.saveDownloadedPictureIds(str, loadDownloadedPictureIds);
-            } else if (!pictureDataItem.f3144f) {
+            } else if (!pictureDataItem.isEnabled3) {
                 OfflineModeUtils.showOfflineConfirmDialog(PictureManagerAdapter.this.context, new DialogInterface.OnClickListener() { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3.1
                     @Override // android.content.DialogInterface.OnClickListener
                     public void onClick(DialogInterface dialogInterface, int i) {
                         if (i == -1) {
-                            m7675a(pictureDataItem, c0953a);
+                            handlePictureDataItem3(pictureDataItem, c0953a);
                         }
                     }
                 });
@@ -98,9 +98,9 @@ public class PictureManagerAdapter extends BaseAdapter {
 
         /* JADX INFO: Access modifiers changed from: private */
         /* renamed from: a */
-        public void m7675a(PictureDataItem pictureDataItem, PictureManagerViewHolder.PictureManagerSubLayoutViewHolder c0953a) {
-            pictureDataItem.f3144f = true;
-            c0953a.m7665a(pictureDataItem);
+        public void handlePictureDataItem3(PictureDataItem pictureDataItem, PictureManagerViewHolder.PictureManagerSubLayoutViewHolder c0953a) {
+            pictureDataItem.isEnabled3 = true;
+            c0953a.handlePictureDataItem(pictureDataItem);
             TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<PictureDataItem, PictureDataItem>(pictureDataItem) { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.3.2
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
@@ -136,9 +136,9 @@ public class PictureManagerAdapter extends BaseAdapter {
                     PictureManagerAdapter.this.reentrantReadWriteLock.readLock().lock();
                     if (PictureManagerAdapter.this.context != null && PictureManagerAdapter.this.mediaItem != null) {
                         PictureManagerAdapter.this.reentrantReadWriteLock.readLock().unlock();
-                        pictureDataItem2.f3144f = false;
-                        pictureDataItem2.f3145g = FileUtils.isFile(pictureDataItem2.getLocalLyricPath());
-                        PictureManagerAdapter.this.m7692a("download", PictureManagerAdapter.this.f3126d, pictureDataItem2.f3145g ? 1 : 2, pictureDataItem2.getId());
+                        pictureDataItem2.isEnabled3 = false;
+                        pictureDataItem2.isEnabled4 = FileUtils.isFile(pictureDataItem2.getLocalLyricPath());
+                        PictureManagerAdapter.this.updateContent("download", PictureManagerAdapter.this.text, pictureDataItem2.isEnabled4 ? 1 : 2, pictureDataItem2.getId());
                         PictureManagerAdapter.this.notifyDataSetChanged();
                     }
                 }
@@ -150,7 +150,7 @@ public class PictureManagerAdapter extends BaseAdapter {
                     PictureManagerAdapter.this.reentrantReadWriteLock.readLock().lock();
                     if (PictureManagerAdapter.this.context != null && PictureManagerAdapter.this.mediaItem != null) {
                         PictureManagerAdapter.this.reentrantReadWriteLock.readLock().unlock();
-                        pictureDataItem2.f3144f = false;
+                        pictureDataItem2.isEnabled3 = false;
                         PictureManagerAdapter.this.notifyDataSetChanged();
                     }
                 }
@@ -159,12 +159,12 @@ public class PictureManagerAdapter extends BaseAdapter {
     };
 
     /* renamed from: a */
-    public boolean m7701a() {
-        return this.f3130h;
+    public boolean isEnabled2() {
+        return this.isEnabled2;
     }
 
     /* renamed from: b */
-    public MediaItem m7691b() {
+    public MediaItem getMediaItem() {
         return this.mediaItem;
     }
 
@@ -206,42 +206,42 @@ public class PictureManagerAdapter extends BaseAdapter {
         PictureDataItem pictureDataItem = this.pictureDataItemArrayList.get(i2);
         int i3 = i2 + 1;
         int i4 = i3 + 1;
-        c0952a.m7666a(pictureDataItem, i3 < size ? this.pictureDataItemArrayList.get(i3) : null, i4 < size ? this.pictureDataItemArrayList.get(i4) : null);
+        c0952a.handlePictureDataItem2(pictureDataItem, i3 < size ? this.pictureDataItemArrayList.get(i3) : null, i4 < size ? this.pictureDataItemArrayList.get(i4) : null);
         return view;
     }
 
     /* renamed from: a */
-    public void m7694a(final MediaItem mediaItem, String str) {
+    public void handleMediaItem(final MediaItem mediaItem, String str) {
         this.reentrantReadWriteLock.writeLock().lock();
         this.mediaItem = mediaItem;
         this.reentrantReadWriteLock.writeLock().unlock();
         if (StringUtils.isEmpty(str)) {
             String artist = mediaItem.getArtist();
             if (TTTextUtils.isValidateMediaString(artist)) {
-                this.f3126d = FileUtils.removeWrongCharacter(artist);
+                this.text = FileUtils.removeWrongCharacter(artist);
             } else {
                 return;
             }
         } else {
-            this.f3126d = str;
+            this.text = str;
         }
         // 旧的 result.xml 缓存接口已失效，改为直接在线搜索网易云封面
-        m7693a(this.f3126d);
+        refreshListData(this.text);
     }
 
     /* renamed from: c */
-    public boolean m7687c() {
-        return this.f3128f;
+    public boolean isEnabledState() {
+        return this.isEnabled;
     }
 
     /* renamed from: a */
-    public void m7693a(final String str) {
-        if (!this.f3128f && !StringUtils.isEmpty(str)) {
-            this.f3130h = true;
-            this.f3128f = true;
+    public void refreshListData(final String str) {
+        if (!this.isEnabled && !StringUtils.isEmpty(str)) {
+            this.isEnabled2 = true;
+            this.isEnabled = true;
             this.pictureDataItemArrayList = null;
             notifyDataSetChanged();
-            this.networkLoadView.setLoadState(NetworkLoadView.EnumC2205a.LOADING);
+            this.networkLoadView.setLoadState(NetworkLoadView.StateType.LOADING);
             TaskScheduler.execute(new TaskScheduler.SchedulerAsyncTask<Void, Integer>(null) { // from class: com.sds.android.ttpod.adapter.PictureManagerAdapter.2
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // com.sds.android.sdk.lib.p065e.TaskScheduler.AbstractAsyncTaskC0595a
@@ -272,9 +272,9 @@ public class PictureManagerAdapter extends BaseAdapter {
                         PictureManagerAdapter.this.pictureDataItemArrayList = items;
                         String m8397o = FileUtils.removeWrongCharacter(str);
                         if (TTTextUtils.isValidateMediaString(m8397o)) {
-                            PictureManagerAdapter.this.f3126d = m8397o;
+                            PictureManagerAdapter.this.text = m8397o;
                         }
-                        PictureSearchTask.updateArtistPictureLink(PictureManagerAdapter.this.mediaItem.getID(), PictureManagerAdapter.this.f3126d);
+                        PictureSearchTask.updateArtistPictureLink(PictureManagerAdapter.this.mediaItem.getID(), PictureManagerAdapter.this.text);
                         return items.size();
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -289,22 +289,22 @@ public class PictureManagerAdapter extends BaseAdapter {
                 /* renamed from: a */
                 public void postExecute(Integer num) {
                     if (PictureManagerAdapter.this.context != null && PictureManagerAdapter.this.mediaItem != null) {
-                        PictureManagerAdapter.this.f3128f = false;
+                        PictureManagerAdapter.this.isEnabled = false;
                         long longValue = PictureManagerAdapter.this.mediaItem.getSongID() == null ? 0L : PictureManagerAdapter.this.mediaItem.getSongID().longValue();
                         if (num.intValue() > 0) {
-                            PictureManagerAdapter.this.m7692a("search", str, 1, longValue);
-                            PictureManagerAdapter.this.networkLoadView.setLoadState(NetworkLoadView.EnumC2205a.IDLE);
+                            PictureManagerAdapter.this.updateContent("search", str, 1, longValue);
+                            PictureManagerAdapter.this.networkLoadView.setLoadState(NetworkLoadView.StateType.IDLE);
                             PictureManagerAdapter.this.notifyDataSetChanged();
                             return;
                         }
-                        PictureManagerAdapter.this.m7692a("search", str, 2, longValue);
+                        PictureManagerAdapter.this.updateContent("search", str, 2, longValue);
                         if (num.intValue() == 0) {
-                            PopupsUtils.m6721a("没有搜索到结果，修改歌手名后重试");
-                            PictureManagerAdapter.this.networkLoadView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                            PopupsUtils.showPopup2("没有搜索到结果，修改歌手名后重试");
+                            PictureManagerAdapter.this.networkLoadView.setLoadState(NetworkLoadView.StateType.FAILED);
                             return;
                         }
-                        PopupsUtils.m6721a("搜索歌手图片失败，请重试");
-                        PictureManagerAdapter.this.networkLoadView.setLoadState(NetworkLoadView.EnumC2205a.FAILED);
+                        PopupsUtils.showPopup2("搜索歌手图片失败，请重试");
+                        PictureManagerAdapter.this.networkLoadView.setLoadState(NetworkLoadView.StateType.FAILED);
                     }
                 }
             });
@@ -313,7 +313,7 @@ public class PictureManagerAdapter extends BaseAdapter {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a */
-    public void m7692a(String str, String str2, int i, long j) {
+    public void updateContent(String str, String str2, int i, long j) {
         this.reentrantReadWriteLock.readLock().lock();
         //StatisticUtils.m4907a("lyric_pic", str, "picture", i, j, str2, this.f3127e.getTitle());
         this.reentrantReadWriteLock.readLock().unlock();
@@ -323,28 +323,28 @@ public class PictureManagerAdapter extends BaseAdapter {
     public static class PictureDataItem extends ResultData.Item {
 
         /* renamed from: e */
-        private String f3143e;
+        private String text2;
 
         /* renamed from: f */
-        private boolean f3144f;
+        private boolean isEnabled3;
 
         /* renamed from: g */
-        private boolean f3145g;
+        private boolean isEnabled4;
 
         PictureDataItem(ResultData.Item item) {
             super(item.getType(), item.getUrl(), item.getLocalLyricPath(), item.getId());
             if (this.url != null) {
                 if (this.url.contains("music.126.net")) {
                     // 网易云图片使用 query 参数生成缩略图，旧的 /144/192 路径拼接会 404
-                    this.f3143e = this.url + (this.url.contains("?") ? "&" : "?") + "param=200y200";
+                    this.text2 = this.url + (this.url.contains("?") ? "&" : "?") + "param=200y200";
                 } else {
                     int lastIndexOf = this.url.lastIndexOf(47);
                     if (lastIndexOf > 0) {
-                        this.f3143e = this.url.substring(0, lastIndexOf) + "/144/192" + this.url.substring(lastIndexOf);
+                        this.text2 = this.url.substring(0, lastIndexOf) + "/144/192" + this.url.substring(lastIndexOf);
                     }
                 }
             }
-            this.f3145g = FileUtils.isFile(item.getLocalLyricPath());
+            this.isEnabled4 = FileUtils.isFile(item.getLocalLyricPath());
         }
     }
 
@@ -372,10 +372,10 @@ public class PictureManagerAdapter extends BaseAdapter {
         }
 
         /* renamed from: a */
-        protected void m7666a(PictureDataItem pictureDataItem, PictureDataItem pictureDataItem2, PictureDataItem pictureDataItem3) {
-            this.leftLayout.m7665a(pictureDataItem);
-            this.centerLayout.m7665a(pictureDataItem2);
-            this.rightLayout.m7665a(pictureDataItem3);
+        protected void handlePictureDataItem2(PictureDataItem pictureDataItem, PictureDataItem pictureDataItem2, PictureDataItem pictureDataItem3) {
+            this.leftLayout.handlePictureDataItem(pictureDataItem);
+            this.centerLayout.handlePictureDataItem(pictureDataItem2);
+            this.rightLayout.handlePictureDataItem(pictureDataItem3);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -401,14 +401,14 @@ public class PictureManagerAdapter extends BaseAdapter {
             }
 
             /* renamed from: a */
-            protected void m7665a(PictureDataItem pictureDataItem) {
+            protected void handlePictureDataItem(PictureDataItem pictureDataItem) {
                 this.convertView.setVisibility(pictureDataItem != null ? View.VISIBLE : View.INVISIBLE);
                 if (pictureDataItem != null) {
                     try {
                         this.imageViewBottom.setTag(pictureDataItem);
-                        ImageCacheUtils.displayImage(this.imageView, pictureDataItem.f3143e, this.imageView.getWidth(), this.imageView.getHeight(), (int) R.drawable.picture_manager_default);
-                        if (!pictureDataItem.f3145g) {
-                            if (pictureDataItem.f3144f) {
+                        ImageCacheUtils.displayImage(this.imageView, pictureDataItem.text2, this.imageView.getWidth(), this.imageView.getHeight(), (int) R.drawable.picture_manager_default);
+                        if (!pictureDataItem.isEnabled4) {
+                            if (pictureDataItem.isEnabled3) {
                                 this.imageViewBottom.startAnimation(PictureManagerAdapter.this.animation);
                                 this.imageViewBottom.setImageResource(R.drawable.img_button_artist_pic_downing_normal);
                             } else {
