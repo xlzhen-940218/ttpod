@@ -21,8 +21,14 @@ public class ExceptionSendActivity extends BaseActivity {
     public void onCreate(Bundle bundle) {
         requestWindowFeature(1);
         super.onCreate(bundle);
-        String obj = getIntent().getCharSequenceExtra("android.intent.extra.SUBJECT").toString();
-        String obj2 = getIntent().getCharSequenceExtra("android.intent.extra.TEXT").toString();
+        CharSequence subjectCs = getIntent() != null ? getIntent().getCharSequenceExtra("android.intent.extra.SUBJECT") : null;
+        CharSequence textCs = getIntent() != null ? getIntent().getCharSequenceExtra("android.intent.extra.TEXT") : null;
+        if (subjectCs == null && textCs == null) {
+            finish();
+            return;
+        }
+        String obj = subjectCs != null ? subjectCs.toString() : "";
+        String obj2 = textCs != null ? textCs.toString() : "";
         String m8478c = StringUtils.isEmpty(EnvironmentUtils.DeviceConfig.getDeviceId()) ? EnvironmentUtils.DeviceConfig.getMacAddress() : EnvironmentUtils.DeviceConfig.getDeviceId();
         StringBuilder sb = new StringBuilder();
         sb.append("clientId:").append(Preferences.getPushClientId()).append("\r\n").append("imei:")
