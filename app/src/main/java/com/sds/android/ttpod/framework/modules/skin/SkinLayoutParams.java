@@ -98,17 +98,17 @@ public class SkinLayoutParams extends ViewGroup.MarginLayoutParams {
         String positionAnchor = kXmlParser.getAttributeValue(null, "PositionAnchor");
         if (positionAnchor != null) {
             String trim = positionAnchor.trim();
-            if (trim.equals("Center") || trim.contains("Center|") || trim.contains("Center ")) {
+            if (trim.equals("Center")) {
                 this.stateValue = 1;
             } else {
                 if (trim.contains("Right")) {
                     this.stateValue |= 8;
-                } else if (trim.contains("CenterHorizontal")) {
+                } else if (trim.contains("CenterHorizontal") || (trim.contains("Center") && !trim.contains("Left"))) {
                     this.stateValue |= 2;
                 }
                 if (trim.contains("Bottom")) {
                     this.stateValue |= 16;
-                } else if (trim.contains("CenterVertical")) {
+                } else if (trim.contains("CenterVertical") || (trim.contains("Center") && !trim.contains("Top"))) {
                     this.stateValue |= 4;
                 }
             }

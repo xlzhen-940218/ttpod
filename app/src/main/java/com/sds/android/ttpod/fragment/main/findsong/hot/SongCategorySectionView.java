@@ -93,6 +93,10 @@ public class SongCategorySectionView extends SimpleSongView {
 
     /* renamed from: a */
     protected String buildText6(FindSongGridSectionListAdapter.ItemHolder<OnlineMusicCategoryResult.CategoryData> c0963a) {
-        return getContext().getString(R.string.count_of_channel, Integer.valueOf(c0963a.getStateValue()));
+        int count = c0963a.getStateValue();
+        if (count <= 0 || count > 100000) {
+            return "";
+        }
+        return getContext().getString(R.string.count_of_channel, Integer.valueOf(count));
     }
 }

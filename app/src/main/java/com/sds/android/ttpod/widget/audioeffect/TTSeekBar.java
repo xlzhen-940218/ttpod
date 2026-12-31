@@ -74,21 +74,17 @@ public class TTSeekBar extends ImageView {
         int indexCount = obtainStyledAttributes.getIndexCount();
         for (int i2 = 0; i2 < indexCount; i2++) {
             int index = obtainStyledAttributes.getIndex(i2);
-            switch (index) {
-                case 0:
-                    this.knobIcon = obtainStyledAttributes.getDrawable(R.styleable.TTSeekBar_knobIcon);
-                    break;
-                case 1:
-                    this.offset = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TTSeekBar_offset, 0);
-                    break;
-                case 2:
-                    this.slideProgress = obtainStyledAttributes.getInt(R.styleable.TTSeekBar_slideProgress, 0);
-                    break;
-                case 3:
-                    this.slideMaxProgress = obtainStyledAttributes.getInt(R.styleable.TTSeekBar_slideMaxProgress, 100);
-                    break;
+            if (index == R.styleable.TTSeekBar_knobIcon) {
+                this.knobIcon = obtainStyledAttributes.getDrawable(index);
+            } else if (index == R.styleable.TTSeekBar_offset) {
+                this.offset = obtainStyledAttributes.getDimensionPixelSize(index, 0);
+            } else if (index == R.styleable.TTSeekBar_slideProgress) {
+                this.slideProgress = obtainStyledAttributes.getInt(index, 0);
+            } else if (index == R.styleable.TTSeekBar_slideMaxProgress) {
+                this.slideMaxProgress = obtainStyledAttributes.getInt(index, 100);
             }
         }
+        obtainStyledAttributes.recycle();
         if (this.knobIcon != null) {
             this.knobIcon.setCallback(this);
             Rect getRect = getRect(this.knobIcon);

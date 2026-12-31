@@ -1210,6 +1210,8 @@ public class LyricView extends View implements OnMeasureTextListener {
         updateTypeface();
         this.normalTextPaint.setFakeBoldText(false);
         this.highlightTextPaint.setFakeBoldText(false);
+        this.normalTextPaint.setShadowLayer(4.0f, 0.0f, 1.5f, 0xCC000000);
+        this.highlightTextPaint.setShadowLayer(4.0f, 0.0f, 1.5f, 0xCC000000);
         this.stateValue6 = this.stateValue7 >> 1;
         this.width = getWidth() - 20;
         int height = getHeight();

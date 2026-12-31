@@ -45,13 +45,13 @@
 
                 <TextView
                     style="@style/TextView_UserInfo_Table_Line_Label"
-                    android:layout_weight="1"
+                    android:layout_weight="1.3"
                     android:text="@string/userinfo_nick_name" />
 
                 <TextView
                     android:id="@+id/textview_userinfo_nickname"
                     style="@style/TextView_UserInfo_Table_Line_Content"
-                    android:layout_weight="3" />
+                    android:layout_weight="2.7" />
             </LinearLayout>
 
             <View style="@style/View_Divider_UserInfo" />
@@ -62,14 +62,14 @@
 
                 <TextView
                     style="@style/TextView_UserInfo_Table_Line_Label"
-                    android:layout_weight="1"
+                    android:layout_weight="1.3"
                     android:text="@string/userinfo_sex" />
 
                 <RadioGroup
                     android:id="@+id/radiogroup_userinfo_sex"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="3"
+                    android:layout_weight="2.7"
                     android:orientation="horizontal">
 
                     <RadioButton
@@ -107,7 +107,7 @@
                     style="@style/TextView_UserInfo_Table_Line_Label"
                     android:layout_weight="1"
                     android:text="@string/userinfo_birthday"
-                    android:textColor="@android:color/black" />
+                    android:textColor="@color/setting_text_primary" />
 
                 <TextView
                     android:id="@+id/textview_userinfo_birthday"
@@ -135,14 +135,14 @@
                     style="@style/TextView_UserInfo_Table_Line_Label"
                     android:layout_width="wrap_content"
                     android:text="@string/userinfo_grade"
-                    android:textColor="@android:color/black" />
+                    android:textColor="@color/setting_text_primary" />
 
                 <TextView
                     android:id="@+id/textview_userinfo_vip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
-                    android:textColor="@android:color/black" />
+                    android:textColor="@color/setting_text_primary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -156,7 +156,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="有效期至: 2013-07-07"
-                        android:textColor="@android:color/black"
+                        android:textColor="@color/setting_text_primary"
                         android:textSize="13sp" />
 
                     <TextView
@@ -164,7 +164,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:text="下载限制: 无限"
-                        android:textColor="@android:color/black"
+                        android:textColor="@color/setting_text_primary"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>

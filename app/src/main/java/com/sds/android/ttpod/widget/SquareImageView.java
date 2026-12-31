@@ -43,10 +43,10 @@ public class SquareImageView extends ImageView {
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
                 int index = obtainStyledAttributes.getIndex(indexCount);
-                if (index == 1) {
-                    this.ratio_height = obtainStyledAttributes.getInteger(R.styleable.RatioView_ratio_height, this.ratio_height);
-                } else if (index == 0) {
-                    this.ratio_width = obtainStyledAttributes.getInteger(R.styleable.RatioView_ratio_width, this.ratio_width);
+                if (index == R.styleable.RatioView_ratio_height) {
+                    this.ratio_height = obtainStyledAttributes.getInteger(index, this.ratio_height);
+                } else if (index == R.styleable.RatioView_ratio_width) {
+                    this.ratio_width = obtainStyledAttributes.getInteger(index, this.ratio_width);
                 }
             }
             obtainStyledAttributes.recycle();

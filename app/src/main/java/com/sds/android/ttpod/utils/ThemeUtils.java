@@ -125,7 +125,11 @@ public class ThemeUtils {
             return false;
         }
         slidingTabHost.setTextColor(ThemeManager.getColorStateList(ThemeElement.SUB_BAR_TEXT));
-        slidingTabHost.setIndicatorColor(ThemeManager.getColor(ThemeElement.SUB_BAR_INDICATOR));
+        int indicatorColor = ThemeManager.getColor(ThemeElement.SUB_BAR_INDICATOR);
+        if (((indicatorColor >>> 24) & 0xFF) < 0x33) {
+            indicatorColor = 0xFFFFFFFF;
+        }
+        slidingTabHost.setIndicatorColor(indicatorColor);
         return ThemeManager.applySizedTheme(slidingTabHost, -1, BaseApplication.getApplication().getResources().getDimensionPixelSize(R.dimen.tab_label_height), ThemeElement.SUB_BAR_BACKGROUND);
     }
 

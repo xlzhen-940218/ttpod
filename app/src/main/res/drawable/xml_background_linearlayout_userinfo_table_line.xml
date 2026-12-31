@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape>
-            <solid android:color="#f2f2f2"/>
+            <solid android:color="@color/divider_line"/>
         </shape>
     </item>
     <item>

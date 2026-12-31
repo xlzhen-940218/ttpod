@@ -90,13 +90,25 @@ public class PickImageHelper {
         }
     }
 
+    private Uri mCameraOutputUri;
+
     /* renamed from: b */
     public boolean checkCondition(CharSequence charSequence, int i, int i2, int i3) {
         try {
-            handleIntent(new Intent("android.media.action.IMAGE_CAPTURE").putExtra("output", Uri.fromFile(new File(CONST_TEXT))), charSequence, i, i2, i3);
+            android.content.ContentValues values = new android.content.ContentValues();
+            values.put(MediaStore.Images.Media.DISPLAY_NAME, "ttpod_cam_" + System.currentTimeMillis() + ".jpg");
+            values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+            this.mCameraOutputUri = this.activity.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
+            if (this.mCameraOutputUri != null) {
+                intent.putExtra("output", this.mCameraOutputUri);
+                intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            }
+            handleIntent(intent, charSequence, i, i2, i3);
             this.stateValue3 = 2;
             return true;
-        } catch (Exception e) {
+        } catch (Throwable e) {
+            LogUtils.error("PickImageHelper", "camera launch failed", e);
             return false;
         }
     }
@@ -141,17 +153,27 @@ public class PickImageHelper {
         Uri uri2;
         this.text = str;
         if (this.stateValue3 == 2) {
-            File file = new File(CONST_TEXT);
-            uri2 = file.exists() ? Uri.fromFile(file) : null;
+            if (this.mCameraOutputUri != null) {
+                uri2 = copyContentUriToCache(this.activity, this.mCameraOutputUri);
+            } else {
+                File file = new File(CONST_TEXT);
+                uri2 = file.exists() ? Uri.fromFile(file) : uri;
+            }
         } else {
-            uri2 = uri;
+            uri2 = copyContentUriToCache(this.activity, uri);
         }
         if (uri2 == null) {
             PopupsUtils.updateContent((int) R.string.userinfo_can_not_open_image);
             return;
         }
         try {
-            this.activity.startActivityForResult(new Intent(this.activity, CropImageActivity.class).putExtra("input", uri2).putExtra("output", str).putExtra("width", i).putExtra("height", i2), 3);
+            Intent cropIntent = new Intent(this.activity, CropImageActivity.class)
+                    .putExtra("input", uri2)
+                    .putExtra("output", str)
+                    .putExtra("width", i)
+                    .putExtra("height", i2)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            this.activity.startActivityForResult(cropIntent, 3);
         } catch (Exception e) {
             LogUtils.error("PickImageHelper", "无法启动剪切程序。", e);
         }
@@ -165,16 +187,48 @@ public class PickImageHelper {
             File file = new File(CONST_TEXT);
             uri2 = file.exists() ? Uri.fromFile(file) : null;
         } else {
-            uri2 = uri;
+            uri2 = copyContentUriToCache(fragment.getActivity(), uri);
         }
         if (uri2 == null) {
             PopupsUtils.updateContent((int) R.string.userinfo_can_not_open_image);
             return;
         }
         try {
-            fragment.startActivityForResult(new Intent(fragment.getActivity(), CropImageActivity.class).putExtra("input", uri2).putExtra("output", str).putExtra("width", i).putExtra("height", i2), 3);
+            Intent cropIntent = new Intent(fragment.getActivity(), CropImageActivity.class)
+                    .putExtra("input", uri2)
+                    .putExtra("output", str)
+                    .putExtra("width", i)
+                    .putExtra("height", i2)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            fragment.startActivityForResult(cropIntent, 3);
         } catch (Exception e) {
             LogUtils.error("PickImageHelper", "无法启动剪切程序。", e);
+        }
+    }
+
+    private static Uri copyContentUriToCache(Activity activity, Uri uri) {
+        if (uri == null || activity == null) {
+            return null;
+        }
+        if (!"content".equals(uri.getScheme())) {
+            return uri;
+        }
+        File outFile = new File(activity.getCacheDir(), "pick_temp_" + System.currentTimeMillis() + ".jpg");
+        try (java.io.InputStream is = activity.getContentResolver().openInputStream(uri);
+             java.io.FileOutputStream fos = new java.io.FileOutputStream(outFile)) {
+            if (is == null) {
+                return uri;
+            }
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = is.read(buf)) > 0) {
+                fos.write(buf, 0, n);
+            }
+            fos.flush();
+            return Uri.fromFile(outFile);
+        } catch (Exception e) {
+            LogUtils.error("PickImageHelper", "copyContentUriToCache failed", e);
+            return uri;
         }
     }
 

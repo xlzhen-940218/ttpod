@@ -39,4 +39,24 @@ public class StyleDataListResult<D> extends ExtraDataListResultMock<D> {
     public ForwardAction getForwardAction() {
         return this.mForwardAction;
     }
+
+    public void setId(long id) {
+        this.mId = id;
+    }
+
+    public void setOrder(int order) {
+        this.mOrder = order;
+    }
+
+    public void setStyle(int style) {
+        this.mStyle = style;
+    }
+
+    public void setName(String name) {
+        this.mName = name;
+    }
+
+    public void setForwardAction(ForwardAction forwardAction) {
+        this.mForwardAction = forwardAction;
+    }
 }

@@ -22,12 +22,12 @@ public class OnlineMediaSearchAPI {
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> searchSongs(String str, int i, int i2) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://so.ard.iyyin.com/v2", "songs/search").putParams("q", str).putParams("page", Integer.valueOf(i)).putParams("size", Integer.valueOf(i2)).putParams((Map<String, Object>) EnvironmentUtils.UUIDConfig.getUuidMaps());
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/v2", "songs/search").putParams("q", str).putParams("page", Integer.valueOf(i)).putParams("size", Integer.valueOf(i2)).putParams((Map<String, Object>) EnvironmentUtils.UUIDConfig.getUuidMaps());
     }
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> searchSongsWithClientId(String str, int i, int i2, String str2) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://so.ard.iyyin.com/s/song_with_out").putParams("q", str).putParams("page", Integer.valueOf(i)).putParams("size", Integer.valueOf(i2)).putParams("client_id", str2).putParams((Map<String, Object>) EnvironmentUtils.UUIDConfig.getUuidMaps());
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/s/song_with_out").putParams("q", str).putParams("page", Integer.valueOf(i)).putParams("size", Integer.valueOf(i2)).putParams("client_id", str2).putParams((Map<String, Object>) EnvironmentUtils.UUIDConfig.getUuidMaps());
     }
 
     /* renamed from: b */

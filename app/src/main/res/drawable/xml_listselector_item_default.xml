@@ -2,12 +2,12 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <solid android:color="#f0f8fa"/>
+            <solid android:color="@color/listitem_touch_down"/>
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape>
-            <solid android:color="#f0f8fa"/>
+            <solid android:color="@color/listitem_touch_down"/>
         </shape>
     </item>
     <item>

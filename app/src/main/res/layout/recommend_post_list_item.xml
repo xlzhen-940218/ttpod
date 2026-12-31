@@ -4,16 +4,16 @@
     android:id="@+id/layout_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#eff5f7"
+    android:background="@color/activity_background_default"
     android:paddingLeft="@dimen/discovery_list_item_padding"
     android:paddingTop="@dimen/discovery_list_item_padding"
-    android:paddingRight="@dimen/discovery_list_item_padding">&gt;\10
+    android:paddingRight="@dimen/discovery_list_item_padding">
 
     <RelativeLayout
         android:id="@+id/layout_discovery_list_item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ffffffff"
+        android:background="@color/setting_card_background"
         android:paddingBottom="@dimen/discovery_list_item_padding">
 
         <RelativeLayout

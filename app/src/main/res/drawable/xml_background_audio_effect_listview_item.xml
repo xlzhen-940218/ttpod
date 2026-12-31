@@ -2,17 +2,17 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape>
-            <solid android:color="#f0f8fa"/>
+            <solid android:color="@color/listitem_touch_down"/>
         </shape>
     </item>
     <item android:state_enabled="false">
         <shape>
-            <solid android:color="#f0f8fa"/>
+            <solid android:color="@color/listitem_touch_down"/>
         </shape>
     </item>
     <item>
         <shape>
-            <solid android:color="@android:color/white"/>
+            <solid android:color="@color/setting_card_background"/>
         </shape>
     </item>
 </selector>

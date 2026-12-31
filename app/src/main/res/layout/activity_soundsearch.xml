@@ -38,7 +38,7 @@
         android:drawableLeft="@drawable/img_textview_soundsearch_title"
         android:gravity="center"
         android:text="@string/start_soundsearch"
-        android:textColor="#1b3b43"
+        android:textColor="@color/setting_text_primary"
         android:textSize="16sp" />
 
     <TextView

@@ -382,12 +382,12 @@
     </style>
     <style name="LinearLayout_UserInfo_Table" parent="">
         <item name="android:orientation">vertical</item>
-        <item name="android:background">@drawable/img_background_linearlayout_userinfo_table</item>
+        <item name="android:background">@drawable/xml_userinfo_table_background</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginLeft">25dp</item>
-        <item name="android:layout_marginRight">25dp</item>
-        <item name="android:layout_marginBottom">25dp</item>
+        <item name="android:layout_marginLeft">16dp</item>
+        <item name="android:layout_marginRight">16dp</item>
+        <item name="android:layout_marginBottom">20dp</item>
     </style>
     <style name="LinearLayout_UserInfo_Table_Line" parent="">
         <item name="android:gravity">center_vertical</item>
@@ -726,7 +726,7 @@
     <style name="SlidingTabHost" parent="">
         <item name="android:textSize">16dp</item>
         <item name="android:textColor">@color/xml_local_media_tab_text</item>
-        <item name="android:background">#eff4f7</item>
+        <item name="android:background">@color/background_actionbar</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
     </style>
@@ -988,18 +988,20 @@
     </style>
     <style name="TextView_UserInfo_Table_Line_Content" parent="">
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">#808080</item>
+        <item name="android:textColor">@color/setting_text_secondary</item>
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
     </style>
     <style name="TextView_UserInfo_Table_Line_Label" parent="">
-        <item name="android:textSize">18sp</item>
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/setting_text_primary</item>
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginRight">5dp</item>
+        <item name="android:layout_marginRight">8dp</item>
         <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
     </style>
     <style name="Theme" parent="@android:style/Theme">
     </style>
@@ -1060,12 +1062,12 @@
         <item name="android:singleLine">true</item>
     </style>
     <style name="UserInfo_Label" parent="">
-        <item name="android:textSize">18sp</item>
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/setting_text_primary</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginRight">5dp</item>
+        <item name="android:layout_marginRight">8dp</item>
         <item name="android:singleLine">true</item>
     </style>
     <style name="UserInfo_Line" parent="">
@@ -1080,17 +1082,17 @@
     </style>
     <style name="UserInfo_Table" parent="">
         <item name="android:orientation">vertical</item>
-        <item name="android:background">@drawable/img_musiccircle_table_background</item>
+        <item name="android:background">@drawable/xml_userinfo_table_background</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginLeft">25dp</item>
-        <item name="android:layout_marginRight">25dp</item>
-        <item name="android:layout_marginBottom">25dp</item>
+        <item name="android:layout_marginLeft">16dp</item>
+        <item name="android:layout_marginRight">16dp</item>
+        <item name="android:layout_marginBottom">20dp</item>
     </style>
     <style name="UserInfo_Table_Dividing_Line" parent="">
-        <item name="android:background">@drawable/img_musiccircle_table_divider_line</item>
+        <item name="android:background">@color/divider_line</item>
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">2dp</item>
+        <item name="android:layout_height">1dp</item>
     </style>
     <style name="View_Divider" parent="">
         <item name="android:background">@color/view_border_line</item>
@@ -1098,9 +1100,9 @@
         <item name="android:layout_height">1px</item>
     </style>
     <style name="View_Divider_UserInfo" parent="">
-        <item name="android:background">@drawable/img_background_view_userinfo_divider</item>
+        <item name="android:background">@color/divider_line</item>
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">2dp</item>
+        <item name="android:layout_height">1dp</item>
     </style>
     <style name="View_Horizontal_Divider_Effect_Lefvel" parent="">
         <item name="android:background">#2f383a</item>

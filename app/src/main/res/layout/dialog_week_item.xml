@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="周一"
-        android:textColor="#000"
+        android:textColor="@color/dialog_content_text_color"
         android:textSize="16sp" />
 
     <View

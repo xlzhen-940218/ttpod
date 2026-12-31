@@ -12,7 +12,7 @@ import com.sds.android.ttpod.fragment.main.findsong.RankCategoryFragment;
 public class RankAPI {
     /* renamed from: a */
     public static Request<MusicRanksResult> getMusicRanksRequest() {
-        return new GetMethodRequest(MusicRanksResult.class, "http://127.0.0.1:18098/ttpod?a=getnewttpod")
+        return new GetMethodRequest(MusicRanksResult.class, UrlList.getHost() + "/ttpod?a=getnewttpod")
                 .putParams("id", Integer.valueOf((int) RankCategoryFragment.ID_RANK_CATEGORY))
                 .putParams("page", "1")
                 .putParams("size", 50);
@@ -20,7 +20,7 @@ public class RankAPI {
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> getRankSongs(int i, int i2) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://v1.ard.tj.itlily.com/ttpod?a=getnewttpod")
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/rank/songs")
                 .putParams("id", Integer.valueOf(i))
                 .putParams("page", Integer.valueOf(i2))
                 .putParams("size", 50);

@@ -13,8 +13,27 @@
     <color name="unicom_flow_line">#2C2C2C</color>
     <color name="dialog_footer_button_background">#2A2A2A</color>
     <color name="setting_card_background">#1E1E1E</color>
+    <color name="backgroundcolor_white">#1E1E1E</color>
+    <color name="menu_backgroundcolor">#F21E1E1E</color>
+    <color name="btn_up">#262626</color>
+    <color name="btn_down">#333333</color>
+    <color name="dialog_view_pressed">#383838</color>
+    <color name="listitem_touch_down">#2A2A2A</color>
+    <color name="mediascan_status_bar_bg">#1B2A36</color>
 
     <!-- 文字 -->
+    <color name="default_action_bar_color">#E6E6E6</color>
+    <color name="common_title_color">#E8E8E8</color>
+    <color name="menutextcolor">#E6E6E6</color>
+    <color name="prompt_textcolor">#E6E6E6</color>
+    <color name="text_tabitem_disabled">#9E9E9E</color>
+    <color name="text_tabitem_selected">#64B5F6</color>
+    <color name="tab_text_feedback_normal">#CCCCCC</color>
+    <color name="text_feedback_item_title">#E6E6E6</color>
+    <color name="musiccircle_tab_list_item_color">#CCCCCC</color>
+    <color name="musiccircle_tab_text_color">#BDBDBD</color>
+    <color name="player_bar_song_name">#E6E6E6</color>
+    <color name="player_bar_singer_name">#9E9E9E</color>
     <color name="listview_item_title">#E6E6E6</color>
     <color name="listview_item_subtitle">#9E9E9E</color>
     <color name="dialog_title">#EDEDED</color>
@@ -31,8 +50,34 @@
 
     <!-- 分隔线 -->
     <color name="divider_line">#2C2C2C</color>
+    <color name="dialog_divider_line">#3A3A3A</color>
     <color name="listview_divider_line">#2C2C2C</color>
     <color name="listview_divider_color">#2C2C2C</color>
     <color name="setting_listview_divider_color">#2C2C2C</color>
     <color name="setting_listview_header_or_footer_divider_color">#2C2C2C</color>
+    <color name="border_feedback_compose_input">#383838</color>
+    <color name="border_feedback_compose_input_selected">#4A4A4A</color>
+    <color name="listDivider_feedback_list">#2C2C2C</color>
+    <color name="music_circle_header_divider_color">#2C2C2C</color>
+    <color name="post_stroke">#2C2C2C</color>
+    <color name="view_border_line">#3A3A3A</color>
+    <color name="qihoo_line_down">#2C2C2C</color>
+    <color name="qihoo_line_left">#2C2C2C</color>
+
+    <!-- 弹窗与扩展语义色 -->
+    <color name="dialog_footer_button_background_highlight">#263238</color>
+    <color name="dialog_footer_button_background_highlight_pressed">#37474F</color>
+    <color name="dialog_content_title_description_color">#9E9E9E</color>
+    <color name="dialog_text_hint">#7A7A7A</color>
+    <color name="apshare_text_color_blue">#E6E6E6</color>
+    <color name="apshare_text_color_sub_blue">#9E9E9E</color>
+    <color name="post_text_artist">#BDBDBD</color>
+    <color name="post_text_content">#CCCCCC</color>
+    <color name="post_text_tweet">#E6E6E6</color>
+    <color name="qihoo_text_title">#E6E6E6</color>
+    <color name="qihoo_white">#1E1E1E</color>
+    <color name="qihoo_transparent">#1A1A1A</color>
+    <color name="listen">#CCCCCC</color>
+    <color name="music_number_text_color">#7FC4E8</color>
+    <color name="singer_text_color">#7FC4E8</color>
 </resources>

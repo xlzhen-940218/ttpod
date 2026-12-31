@@ -301,14 +301,14 @@ public class AZSideBar extends View implements AbsListView.OnScrollListener, The
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
                 int index = obtainStyledAttributes.getIndex(indexCount);
-                if (index == 0) {
-                    this.normalBkgColor = obtainStyledAttributes.getColor(R.styleable.AZSideBar_normalBkgColor, this.normalBkgColor);
-                } else if (index == 1) {
-                    this.pressedBkgColor = obtainStyledAttributes.getColor(R.styleable.AZSideBar_pressedBkgColor, this.pressedBkgColor);
-                } else if (index == 2) {
-                    this.normalTextColor = obtainStyledAttributes.getColor(R.styleable.AZSideBar_normalTextColor, this.normalTextColor);
-                } else if (index == 3) {
-                    this.pressedTextColor = obtainStyledAttributes.getColor(R.styleable.AZSideBar_pressedTextColor, this.pressedTextColor);
+                if (index == R.styleable.AZSideBar_normalBkgColor) {
+                    this.normalBkgColor = obtainStyledAttributes.getColor(index, this.normalBkgColor);
+                } else if (index == R.styleable.AZSideBar_pressedBkgColor) {
+                    this.pressedBkgColor = obtainStyledAttributes.getColor(index, this.pressedBkgColor);
+                } else if (index == R.styleable.AZSideBar_normalTextColor) {
+                    this.normalTextColor = obtainStyledAttributes.getColor(index, this.normalTextColor);
+                } else if (index == R.styleable.AZSideBar_pressedTextColor) {
+                    this.pressedTextColor = obtainStyledAttributes.getColor(index, this.pressedTextColor);
                 }
             }
             obtainStyledAttributes.recycle();

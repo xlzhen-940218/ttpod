@@ -21,6 +21,7 @@ import com.sds.android.sdk.lib.util.StringUtils;
 import com.sds.android.ttpod.framework.base.BaseApplication;
 import com.sds.android.ttpod.framework.modules.skin.SkinCache;
 import com.sds.android.ttpod.framework.modules.skin.p130c.ClipBitmapDrawable;
+import com.sds.android.ttpod.framework.p106a.WindowCompatUtils;
 import com.sds.android.ttpod.framework.storage.environment.Preferences;
 import java.lang.reflect.Field;
 
@@ -249,18 +250,79 @@ public class ThemeManager {
         themeData = ThemeFramework.ThemeData.loadThemeData(new SkinCache(getSkinPath));
     }
 
+    private static boolean shouldAdaptSettingPanelToNightMode() {
+        if (!WindowCompatUtils.isNightMode(BaseApplication.getApplication())) {
+            return false;
+        }
+        Object hBg = getThemeObjectByPanel(ThemeElement.PANEL_SETTING, ThemeElement.SETTING_IMG_HORIZONTAL_BACKGROUND, true, false);
+        if (hBg instanceof Drawable && !(hBg instanceof ColorDrawable)) {
+            return false;
+        }
+        Object bg = getThemeObjectByPanel(ThemeElement.PANEL_SETTING, "Background", true, true);
+        return (bg instanceof ColorDrawable) && isLightColor(getColorFromDrawable((ColorDrawable) bg));
+    }
+
     /* renamed from: a */
     private static boolean setTextColor(View view, String str, String str2) {
         if (view instanceof TextView) {
             ColorStateList colorStateList = (ColorStateList) getThemeObjectByPanel(str, str2, false, true);
             if (colorStateList != null) {
-                ((TextView) view).setTextColor(colorStateList);
+                TextView textView = (TextView) view;
+                if (ThemeElement.PANEL_SETTING.equals(str)
+                        && shouldAdaptSettingPanelToNightMode()
+                        && !isLightColor(colorStateList.getDefaultColor())) {
+                    colorStateList = ColorStateList.valueOf(0xFFE6E6E6);
+                }
+                textView.setTextColor(colorStateList);
+                if (isLightColor(colorStateList.getDefaultColor()) && !ThemeElement.PANEL_SETTING.equals(str)) {
+                    textView.setShadowLayer(3.0f, 0.0f, 1.0f, 0x99000000);
+                } else {
+                    textView.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+                }
+                return true;
+            }
+            if (ThemeElement.PANEL_SETTING.equals(str)) {
+                TextView textView = (TextView) view;
+                textView.setTextColor(shouldAdaptSettingPanelToNightMode() ? 0xFFE6E6E6 : 0xFF333333);
+                textView.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
                 return true;
             }
             LogUtils.error("Theme", "colorStateList is null " + str + " " + str2);
             return false;
         }
         throw new IllegalArgumentException("the view is not TextView, it can't supported to set text color");
+    }
+
+    private static boolean isLightColor(int color) {
+        int r = (color >> 16) & 0xFF;
+        int g = (color >> 8) & 0xFF;
+        int b = color & 0xFF;
+        return (0.299 * r + 0.587 * g + 0.114 * b) >= 180.0;
+    }
+
+    private static boolean isLowContrastForLightText(Drawable drawable) {
+        if (drawable instanceof ColorDrawable) {
+            int color = getColorFromDrawable((ColorDrawable) drawable);
+            int alpha = (color >>> 24) & 0xFF;
+            return alpha < 0x45 || (isLightColor(color) && alpha < 0xCC);
+        }
+        if (drawable instanceof StateListDrawable) {
+            Drawable current = drawable.getCurrent();
+            if (current instanceof ColorDrawable) {
+                int color = getColorFromDrawable((ColorDrawable) current);
+                int alpha = (color >>> 24) & 0xFF;
+                return alpha < 0x45 || (isLightColor(color) && alpha < 0xCC);
+            }
+        }
+        return false;
+    }
+
+    private static boolean isBarOrCardBackground(String panelId, String elementId) {
+        if ("Background".equals(elementId)) {
+            return "TopBar".equals(panelId) || "SubBar".equals(panelId) || "PlayBar".equals(panelId)
+                    || "Home".equals(panelId) || "Card".equals(panelId);
+        }
+        return "TopBar".equals(elementId) || "SubBar".equals(elementId) || "BottomBar".equals(elementId);
     }
 
     /* renamed from: b */
@@ -327,6 +389,19 @@ public class ThemeManager {
     private static boolean applyViewBackground(View view, String str, String str2) {
         Drawable drawable = (Drawable) getThemeObjectByPanel(str, str2, true, true);
         if (drawable != null) {
+            if (ThemeElement.PANEL_SETTING.equals(str)
+                    && "Background".equals(str2)
+                    && WindowCompatUtils.isNightMode(BaseApplication.getApplication())
+                    && drawable instanceof ColorDrawable
+                    && isLightColor(getColorFromDrawable((ColorDrawable) drawable))) {
+                drawable = new ColorDrawable(0xF21E1E1E);
+            } else if (isBarOrCardBackground(str, str2) && isLowContrastForLightText(drawable)) {
+                int textColor = getColor(ThemeElement.TOP_BAR_TEXT);
+                if (textColor == 0 || isLightColor(textColor)) {
+                    int scrimColor = ("Home".equals(str) || "Card".equals(str)) ? 0x3D000000 : 0x4D000000;
+                    drawable = new ColorDrawable(scrimColor);
+                }
+            }
             setBackgroundDrawable(view, drawable);
             return true;
         }

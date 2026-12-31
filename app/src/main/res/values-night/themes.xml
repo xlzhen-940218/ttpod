@@ -1,0 +1,50 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Dark mode application theme. -->
+    <style name="Theme.TTPod" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/purple_200</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_200</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="android:windowBackground">@color/activity_background_default</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="defaultBackgroundColor">#121212</item>
+        <item name="titleTextColor">#E6E6E6</item>
+        <item name="subTitleTextColor">#9E9E9E</item>
+        <item name="actionBarTextColor">#E6E6E6</item>
+        <item name="contentTextColor">#E0E0E0</item>
+        <item name="titleTextBackground">#1E1E1E</item>
+        <item name="subTitleTextBackground">#1A1A1A</item>
+        <item name="actionBarBackground">#1E1E1E</item>
+        <item name="contentTextBackground">#1A1A1A</item>
+        <item name="contentAreaBackground">#121212</item>
+        <item name="screenBackground">#121212</item>
+        <item name="slideBoardBackground">#CC1E1E1E</item>
+        <item name="listDividerColor">#2C2C2C</item>
+        <item name="musicPostItemTitle">#7FC4E8</item>
+        <item name="musicPostItemSubTitle">#9E9E9E</item>
+        <item name="musicPostItemText">#E6E6E6</item>
+        <item name="musicPostItemReplyText">#9E9E9E</item>
+        <item name="musicPostItemTitleBackground">#1E1E1E</item>
+        <item name="musicPostItemTextBackground">#1A1A1A</item>
+        <item name="musicPostItemReplyTextBackground">#1E1E1E</item>
+        <item name="musicPostItemSubTitleBackground">#1E1E1E</item>
+        <item name="musicPostItemBackground">#1E1E1E</item>
+        <item name="musicPostPageBackground">#121212</item>
+        <item name="findSongItemText">#E6E6E6</item>
+        <item name="secondSlidingTabHostBackground">#1E1E1E</item>
+        <item name="mediaItemTitleTextColor">#E6E6E6</item>
+        <item name="mediaItemSubtitleTextColor">#9E9E9E</item>
+        <item name="mediaItemPlayStateViewColor">#43bdf0</item>
+        <item name="mediaListHeaderViewBackgorund">#1A1A1A</item>
+        <item name="mediaListHeaderViewTextColor">#9E9E9E</item>
+        <item name="AZBarBackgroundColor">#262626</item>
+        <item name="AZBarLetterColor">#9E9E9E</item>
+        <item name="AZBarSelectedLetterColor">#FFFFFF</item>
+        <item name="AZBarPressedColor">#3C7883</item>
+    </style>
+</resources>

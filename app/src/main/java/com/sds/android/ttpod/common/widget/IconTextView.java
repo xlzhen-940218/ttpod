@@ -123,20 +123,23 @@ public class IconTextView extends View {
             textColor = null;
             for (int indexCount = typedArray != null ? typedArray.getIndexCount() - 1 : -1; indexCount >= 0; indexCount--) {
                 int index = typedArray.getIndex(indexCount);
-                if (index == 2) {
-                    text = typedArray.getText(R.styleable.IconTextView_text);
-                } else if (index == 0) {
-                    textColor = typedArray.getColorStateList(R.styleable.IconTextView_textColor);
-                } else if (index == 1) {
-                    textSize = typedArray.getDimensionPixelSize(R.styleable.IconTextView_textSize, textSize);
+                if (index == R.styleable.IconTextView_text) {
+                    text = typedArray.getText(index);
+                } else if (index == R.styleable.IconTextView_textColor) {
+                    textColor = typedArray.getColorStateList(index);
+                } else if (index == R.styleable.IconTextView_textSize) {
+                    textSize = typedArray.getDimensionPixelSize(index, textSize);
                     this.hasCustomTextSize = true;
-                } else if (index == 4) {
-                    if (typedArray.getText(R.styleable.IconTextView_bkgText) != null)
-                        this.bkgText = typedArray.getText(R.styleable.IconTextView_bkgText).toString();
-                } else if (index == 3) {
-                    if (typedArray.getColorStateList(R.styleable.IconTextView_bkgTextColor) != null)
-                        this.bkgTextColor = typedArray.getColorStateList(R.styleable.IconTextView_bkgTextColor).getDefaultColor();
+                } else if (index == R.styleable.IconTextView_bkgText) {
+                    if (typedArray.getText(index) != null)
+                        this.bkgText = typedArray.getText(index).toString();
+                } else if (index == R.styleable.IconTextView_bkgTextColor) {
+                    if (typedArray.getColorStateList(index) != null)
+                        this.bkgTextColor = typedArray.getColorStateList(index).getDefaultColor();
                 }
+            }
+            if (typedArray != null) {
+                typedArray.recycle();
             }
         } else {
             textSize = defaultSize;
@@ -149,7 +152,7 @@ public class IconTextView extends View {
         this.textPaint.setTextAlign(Paint.Align.CENTER);
         this.textPaint.setTypeface(DisplayUtils.getIconFontTTF());
         if (textColor == null) {
-            textColor = ColorStateList.valueOf(-65281);
+            textColor = context.getResources().getColorStateList(R.color.setting_item_icon_color);
         }
         setTextColor(textColor);
         setTextSize(textSize);

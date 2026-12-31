@@ -6,5 +6,5 @@
     </LinearLayout>
     <FrameLayout android:id="@+id/web_view" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@+id/hint_banner"/>
     <include layout="@layout/fragment_error_page"/>
-    <ProgressBar android:id="@+id/web_view_load_progress" android:background="#ffefefef" android:focusable="false" android:layout_width="match_parent" android:layout_height="2dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/xml_web_view_load_progress_drawable" android:layout_alignParentTop="true" style="@android:style/Widget.ProgressBar.Horizontal"/>
+    <ProgressBar android:id="@+id/web_view_load_progress" android:background="@color/activity_background_default" android:focusable="false" android:layout_width="match_parent" android:layout_height="2dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/xml_web_view_load_progress_drawable" android:layout_alignParentTop="true" style="@android:style/Widget.ProgressBar.Horizontal"/>
 </RelativeLayout>

@@ -20,7 +20,8 @@
             android:layout_width="96dp"
             android:layout_height="127dp"
             android:scaleType="centerInside"
-            app:text="@string/icon_no_song" />
+            app:text="@string/icon_no_song"
+            app:textColor="@color/setting_item_icon_color" />
 
         <TextView
             android:id="@+id/textview_load_failed"
@@ -30,7 +31,7 @@
             android:gravity="center"
             android:singleLine="false"
             android:text="@string/no_song_local_music"
-            android:textColor="#1f2d34"
+            android:textColor="@color/setting_text_secondary"
             android:textSize="16sp" />
     </LinearLayout>
 

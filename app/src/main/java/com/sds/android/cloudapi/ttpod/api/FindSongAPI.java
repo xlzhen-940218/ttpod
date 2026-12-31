@@ -48,7 +48,7 @@ public class FindSongAPI {
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> searchSingerSongs(String str, int i, int i2) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://so.ard.iyyin.com/v2/songs/singersearch").putParams("q", str).putParams("page", Integer.valueOf(i)).putParams("size", Integer.valueOf(i2));
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost() + "/v2/songs/singersearch").putParams("q", str).putParams("page", Integer.valueOf(i)).putParams("size", Integer.valueOf(i2));
     }
 
     /* renamed from: a */

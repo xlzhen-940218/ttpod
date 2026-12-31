@@ -74,12 +74,12 @@ public class RoundRectImageView extends ImageView {
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
                 int index = obtainStyledAttributes.getIndex(indexCount);
-                if (index == 0) {
-                    this.cornerLength = obtainStyledAttributes.getDimensionPixelSize(R.styleable.RoundRectImageView_cornerLength, this.cornerLength);
-                } else if (index == 1) {
-                    this.frameWidth = obtainStyledAttributes.getDimensionPixelSize(R.styleable.RoundRectImageView_frameWidth, this.frameWidth);
-                } else if (index == 2) {
-                    this.frameColor = obtainStyledAttributes.getColor(R.styleable.RoundRectImageView_frameColor, this.frameColor);
+                if (index == R.styleable.RoundRectImageView_cornerLength) {
+                    this.cornerLength = obtainStyledAttributes.getDimensionPixelSize(index, this.cornerLength);
+                } else if (index == R.styleable.RoundRectImageView_frameWidth) {
+                    this.frameWidth = obtainStyledAttributes.getDimensionPixelSize(index, this.frameWidth);
+                } else if (index == R.styleable.RoundRectImageView_frameColor) {
+                    this.frameColor = obtainStyledAttributes.getColor(index, this.frameColor);
                 }
             }
             obtainStyledAttributes.recycle();

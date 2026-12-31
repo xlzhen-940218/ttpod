@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="148dp"
     android:layout_height="50dp"
-    android:background="#88ffffff"
+    android:background="#33000000"
     android:paddingLeft="0dp"
     android:paddingRight="0dp"
     app:design_width="148dp"

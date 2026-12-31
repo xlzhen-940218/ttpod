@@ -9,7 +9,7 @@
         android:id="@+id/layout_detail_content"
         android:layout_width="match_parent"
         android:layout_height="128dp"
-        android:background="#eff5f7"
+        android:background="@color/activity_background_default"
         android:orientation="horizontal"
         android:padding="10dp">
 

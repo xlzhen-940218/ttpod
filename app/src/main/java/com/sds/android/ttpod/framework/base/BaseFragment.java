@@ -116,6 +116,14 @@ public abstract class BaseFragment extends Fragment implements ILoadFinished, Th
         this.mViewAccessAble = true;
     }
 
+    @Override
+    public void onActivityCreated(Bundle bundle) {
+        super.onActivityCreated(bundle);
+        if (getView() != null) {
+            onPostViewCreated(getView(), bundle);
+        }
+    }
+
     public void onPostViewCreated(View view, Bundle bundle) {
         onThemeLoaded();
     }

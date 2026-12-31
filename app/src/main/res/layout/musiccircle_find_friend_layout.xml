@@ -11,7 +11,7 @@
         android:id="@+id/slidingtabshost"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:background="#f0f6f8"
+        android:background="@color/activity_background_default"
         android:textColor="@color/xml_text_tabitem"
         android:textSize="18sp"
         app:indicatorColor="#63b4c2"

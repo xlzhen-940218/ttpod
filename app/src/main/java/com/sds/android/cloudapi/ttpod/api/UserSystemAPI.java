@@ -20,59 +20,63 @@ import java.io.File;
 /* renamed from: com.sds.android.cloudapi.ttpod.a.ab */
 /* loaded from: classes.dex */
 public class UserSystemAPI {
+    private static String userApiUrl() {
+        return UrlList.getHost() + "/ttus/user";
+    }
+
     /* renamed from: a */
     public static Request<UserResult> login(String str, String str2) {
-        return new PostMethodRequest(UserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "login").putParams(User.KEY_USER_EMAIL, str).putParams("password", str2);
+        return new PostMethodRequest(UserResult.class, userApiUrl(), "login").putParams(User.KEY_USER_EMAIL, str).putParams("password", str2);
     }
 
     /* renamed from: a */
     public static Request<UserResult> loginByQQ(String str, String str2, String str3) {
-        return new PostMethodRequestV2(UserResult.class, "http://ttus.ttpod.com/third/login/qq").putParams("access_token", str).putParams("expires_in", str3).putParams("openid", str2);
+        return new PostMethodRequestV2(UserResult.class, UrlList.getHost() + "/third/login/qq").putParams("access_token", str).putParams("expires_in", str3).putParams("openid", str2);
     }
 
     /* renamed from: b */
     public static Request<UserResult> loginBySina(String str, String str2, String str3) {
-        return new PostMethodRequestV2(UserResult.class, "http://ttus.ttpod.com/third/login/sina").putParams("access_token", str).putParams("expires_in", str3).putParams("openid", str2);
+        return new PostMethodRequestV2(UserResult.class, UrlList.getHost() + "/third/login/sina").putParams("access_token", str).putParams("expires_in", str3).putParams("openid", str2);
     }
 
     /* renamed from: c */
     public static Request<UserResult> register(String str, String str2, String str3) {
-        return new PostMethodRequest(UserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "register").putParams(User.KEY_USER_EMAIL, str).putParams("password", str2).putParams(User.KEY_NICK_NAME, str3);
+        return new PostMethodRequest(UserResult.class, userApiUrl(), "register").putParams(User.KEY_USER_EMAIL, str).putParams("password", str2).putParams(User.KEY_NICK_NAME, str3);
     }
 
     /* renamed from: b */
     public static Request<UserListResult> searchUsers(String str, String str2) {
-        return new PostMethodRequest(UserListResult.class, "http://v2.ttus.ttpod.com/ttus/user", "search").putJsonField("access_token", str).putParams(User.KEY_NICK_NAME, str2);
+        return new PostMethodRequest(UserListResult.class, userApiUrl(), "search").putJsonField("access_token", str).putParams(User.KEY_NICK_NAME, str2);
     }
 
     /* renamed from: a */
     public static Request<TTPodUserResult> showUser(String str) {
-        return new PostMethodRequest(TTPodUserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "show").putJsonField("access_token", str);
+        return new PostMethodRequest(TTPodUserResult.class, userApiUrl(), "show").putJsonField("access_token", str);
     }
 
     /* renamed from: a */
     public static Request<TTPodUserResult> getUserInfo(String str, long j) {
-        return new PostMethodRequest(TTPodUserResult.class, "http://v2.ttus.ttpod.com/ttus/user", "info").putJsonField("access_token", str).putParams(User.KEY_USER_ID, Long.valueOf(j));
+        return new PostMethodRequest(TTPodUserResult.class, userApiUrl(), "info").putJsonField("access_token", str).putParams(User.KEY_USER_ID, Long.valueOf(j));
     }
 
     /* renamed from: b */
     public static Request<BaseResult> checkEmail(String str) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "checkname").putParams(User.KEY_USER_EMAIL, str);
+        return new PostMethodRequest(BaseResult.class, userApiUrl(), "checkname").putParams(User.KEY_USER_EMAIL, str);
     }
 
     /* renamed from: c */
     public static Request<BaseResult> findPassword(String str) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "find_pwd").putParams(User.KEY_USER_EMAIL, str);
+        return new PostMethodRequest(BaseResult.class, userApiUrl(), "find_pwd").putParams(User.KEY_USER_EMAIL, str);
     }
 
     /* renamed from: d */
     public static Request<BaseResult> createAlterRequest(String str) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "alter").putJsonField("access_token", str);
+        return new PostMethodRequest(BaseResult.class, userApiUrl(), "alter").putJsonField("access_token", str);
     }
 
     /* renamed from: d */
     public static Request<BaseResult> loginBind(String str, String str2, String str3) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "loginbind").putJsonField("access_token", str).putParams(User.KEY_USER_EMAIL, str2).putParams("password", str3);
+        return new PostMethodRequest(BaseResult.class, userApiUrl(), "loginbind").putJsonField("access_token", str).putParams(User.KEY_USER_EMAIL, str2).putParams("password", str3);
     }
 
     /* renamed from: a */
@@ -104,7 +108,7 @@ public class UserSystemAPI {
 
     /* renamed from: f */
     public static Request<BaseResult> alterPassword(String str, String str2, String str3) {
-        return new PostMethodRequest(BaseResult.class, "http://v2.ttus.ttpod.com/ttus/user", "alter_pwd").putJsonField("access_token", str).putParams("old_password", str2).putParams("password", str3);
+        return new PostMethodRequest(BaseResult.class, userApiUrl(), "alter_pwd").putJsonField("access_token", str).putParams("old_password", str2).putParams("password", str3);
     }
 
     /* renamed from: c */
@@ -138,12 +142,12 @@ public class UserSystemAPI {
 
     /* renamed from: a */
     private static Request<PostFileResult> createUploadCoverRequest(String str, File file) {
-        return new PostMethodRequest(PostFileResult.class, "http://v2.ttus.ttpod.com/ttus/user", "cover").putFilePart("image", file).putJsonField("access_token", str).addPathSegment("alter_image/cover");
+        return new PostMethodRequest(PostFileResult.class, userApiUrl(), "cover").putFilePart("image", file).putJsonField("access_token", str).addPathSegment("alter_image/cover");
     }
 
     /* renamed from: b */
     private static Request<PostFileResult> createUploadAvatarRequest(String str, File file) {
-        return new PostMethodRequest(PostFileResult.class, "http://v2.ttus.ttpod.com/ttus/user", "avatar").putFilePart("image", file).putJsonField("access_token", str).addPathSegment("alter_image/avatar");
+        return new PostMethodRequest(PostFileResult.class, userApiUrl(), "avatar").putFilePart("image", file).putJsonField("access_token", str).addPathSegment("alter_image/avatar");
     }
 
     /* renamed from: a */

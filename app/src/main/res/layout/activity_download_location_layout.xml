@@ -8,7 +8,7 @@
         android:id="@+id/radioGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#f8f8f8">
+        android:background="@color/activity_background_default">
 
         <RelativeLayout
             android:id="@+id/standard_sdcard"
@@ -36,7 +36,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="存储到标准SD卡"
-                    android:textColor="#333"
+                    android:textColor="@color/setting_text_primary"
                     android:textSize="16sp" />
 
                 <TextView
@@ -98,7 +98,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="存储到扩展SD卡"
-                    android:textColor="#333"
+                    android:textColor="@color/setting_text_primary"
                     android:textSize="16sp" />
 
                 <TextView

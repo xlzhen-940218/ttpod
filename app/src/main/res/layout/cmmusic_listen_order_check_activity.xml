@@ -38,7 +38,7 @@
             android:layout_marginLeft="16dp"
             android:layout_marginTop="10dp"
             android:text="@string/songname"
-            android:textColor="#1f2d34" />
+            android:textColor="@color/setting_text_primary" />
 
         <TextView
             android:id="@+id/text_singername_orderpage"
@@ -47,7 +47,7 @@
             android:layout_marginLeft="16dp"
             android:layout_marginTop="10dp"
             android:text="@string/songername"
-            android:textColor="#1f2d34" />
+            android:textColor="@color/setting_text_primary" />
 
         <TextView
             android:id="@+id/text_price_orderpage"
@@ -56,7 +56,7 @@
             android:layout_marginLeft="16dp"
             android:layout_marginTop="10dp"
             android:text="@string/orderprice"
-            android:textColor="#1f2d34" />
+            android:textColor="@color/setting_text_primary" />
 
         <TextView
             android:id="@+id/text_invaliddate_orderpage"
@@ -66,7 +66,7 @@
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
             android:text="@string/shiyingtimeout"
-            android:textColor="#1f2d34" />
+            android:textColor="@color/setting_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -76,7 +76,7 @@
             android:layout_marginBottom="10dp"
             android:paddingRight="16dp"
             android:text="@string/buyprompt"
-            android:textColor="#1f2d34" />
+            android:textColor="@color/setting_text_primary" />
     </LinearLayout>
 
     <LinearLayout

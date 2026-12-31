@@ -63,14 +63,14 @@ public class RatioFrameLayout extends FrameLayout {
         if (obtainStyledAttributes != null) {
             for (int indexCount = obtainStyledAttributes.getIndexCount() - 1; indexCount >= 0; indexCount--) {
                 int index = obtainStyledAttributes.getIndex(indexCount);
-                if (index == 1) {
-                    this.ratioHeight = obtainStyledAttributes.getInteger(R.styleable.RatioView_ratio_height, this.ratioHeight);
-                } else if (index == 0) {
-                    this.ratioWidth = obtainStyledAttributes.getInteger(R.styleable.RatioView_ratio_width, this.ratioWidth);
-                } else if (index == 2) {
-                    this.designWidth = obtainStyledAttributes.getDimension(R.styleable.RatioView_design_width, this.designWidth);
-                } else if (index == 3) {
-                    this.scaleChild = obtainStyledAttributes.getBoolean(R.styleable.RatioView_scale_child, this.scaleChild);
+                if (index == R.styleable.RatioView_ratio_height) {
+                    this.ratioHeight = obtainStyledAttributes.getInteger(index, this.ratioHeight);
+                } else if (index == R.styleable.RatioView_ratio_width) {
+                    this.ratioWidth = obtainStyledAttributes.getInteger(index, this.ratioWidth);
+                } else if (index == R.styleable.RatioView_design_width) {
+                    this.designWidth = obtainStyledAttributes.getDimension(index, this.designWidth);
+                } else if (index == R.styleable.RatioView_scale_child) {
+                    this.scaleChild = obtainStyledAttributes.getBoolean(index, this.scaleChild);
                 }
             }
             obtainStyledAttributes.recycle();

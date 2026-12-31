@@ -13,22 +13,25 @@
 
     <RelativeLayout
         android:id="@+id/mediascan_animation_status_layout"
-        android:layout_width="wrap_content"
-        android:layout_height="120dp"
+        android:layout_width="match_parent"
+        android:layout_height="128dp"
         android:layout_alignParentLeft="true"
         android:layout_alignParentBottom="true"
-        android:background="#2fa6de">
+        android:background="@color/mediascan_status_bar_bg"
+        android:paddingLeft="12dp"
+        android:paddingRight="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
 
         <com.sds.android.ttpod.framework.modules.skin.view.AnimationImageView
             android:id="@+id/imageview_mediascan_anim"
-            android:layout_width="wrap_content"
+            android:layout_width="64dp"
             android:layout_height="match_parent"
             android:layout_alignParentLeft="true"
             android:layout_centerVertical="true"
-            android:layout_margin="10dp"
+            android:layout_marginRight="12dp"
             android:scaleType="centerInside"
             android:src="@drawable/img_imageview_mediascan_anim_finished" />
-        /&gt;\10
 
         <LinearLayout
             android:id="@+id/layout_mediascan_status"
@@ -36,34 +39,35 @@
             android:layout_height="wrap_content"
             android:layout_alignTop="@+id/imageview_mediascan_anim"
             android:layout_toRightOf="@+id/imageview_mediascan_anim"
-            android:gravity="bottom|left"
+            android:gravity="center_horizontal|bottom"
             android:orientation="horizontal"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp">
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="10dp"
+                android:layout_marginRight="8dp"
                 android:text="@string/mediascan_result_prefix"
                 android:textColor="#fff"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <TextView
                 android:id="@+id/textview_mediascan_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="10dp"
+                android:layout_marginRight="8dp"
                 android:text=""
                 android:textColor="#fff"
-                android:textSize="24sp" />
+                android:textSize="22sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/mediascan_result_sufix"
                 android:textColor="#fff"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
         </LinearLayout>
 
         <ProgressBar
@@ -72,10 +76,10 @@
             android:layout_width="match_parent"
             android:layout_height="6dp"
             android:layout_below="@+id/layout_mediascan_status"
-            android:layout_centerInParent="true"
+            android:layout_marginTop="10dp"
             android:layout_toRightOf="@+id/imageview_mediascan_anim"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
             android:progress="0"
             android:progressDrawable="@drawable/xml_background_progressbar_mediascan" />
 
@@ -87,32 +91,35 @@
             android:layout_toRightOf="@+id/imageview_mediascan_anim"
             android:ellipsize="start"
             android:gravity="top|left"
-            android:padding="10dp"
+            android:padding="8dp"
             android:singleLine="true"
             android:text="/sdcard/xxx.mp3"
-            android:textColor="#fff"
-            android:textSize="14sp" />
+            android:textColor="#ccffffff"
+            android:textSize="13sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/progressbar_mediascan_progress"
+            android:layout_below="@+id/layout_mediascan_status"
+            android:layout_alignParentBottom="true"
             android:layout_toRightOf="@+id/imageview_mediascan_anim"
-            android:gravity="center_horizontal"
+            android:gravity="center"
             android:orientation="horizontal"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp">
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp">
 
             <Button
                 android:id="@+id/button_mediascan_scan_finished"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_height="44dp"
                 android:background="@drawable/xml_background_button_mediascan_finished"
-                android:minWidth="150dp"
+                android:minWidth="160dp"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
                 android:text="@string/mediascan_scan_finished"
+                android:textAllCaps="false"
                 android:textColor="#fff"
-                android:textSize="22sp" />
+                android:textSize="18sp" />
         </LinearLayout>
     </RelativeLayout>
 </RelativeLayout>

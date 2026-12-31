@@ -1,5 +1,6 @@
 package com.sds.android.ttpod.fragment;
 
+import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -14,6 +15,7 @@ import android.widget.LinearLayout;
 import com.sds.android.cloudapi.ttpod.data.VIPPolicy;
 import com.sds.android.ttpod.R;
 import com.sds.android.ttpod.common.p083b.DisplayUtils;
+import com.sds.android.ttpod.framework.p106a.WindowCompatUtils;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,18 +50,23 @@ public class SlidingPagerFragment extends Fragment {
         @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
         public void onPageSelected(int i) {
             int i2 = i % SlidingPagerFragment.this.mSize;
-            int i3 = 0;
-            while (true) {
-                int i4 = i3;
-                if (i4 < SlidingPagerFragment.this.mSize) {
-                    if (i4 == i2) {
-                        ((ImageView) SlidingPagerFragment.this.mDotList.get(i4)).setImageResource(R.drawable.img_imageview_navigate_dot_focused);
+            boolean isNight = WindowCompatUtils.isNightMode(SlidingPagerFragment.this.getContext());
+            for (int i4 = 0; i4 < SlidingPagerFragment.this.mSize; i4++) {
+                ImageView dot = SlidingPagerFragment.this.mDotList.get(i4);
+                if (i4 == i2) {
+                    dot.setImageResource(R.drawable.img_imageview_navigate_dot_focused);
+                    if (isNight) {
+                        dot.setColorFilter(0xFFE6E6E6, PorterDuff.Mode.SRC_IN);
                     } else {
-                        ((ImageView) SlidingPagerFragment.this.mDotList.get(i4)).setImageResource(R.drawable.img_imageview_navigate_dot_normal);
+                        dot.clearColorFilter();
                     }
-                    i3 = i4 + 1;
                 } else {
-                    return;
+                    dot.setImageResource(R.drawable.img_imageview_navigate_dot_normal);
+                    if (isNight) {
+                        dot.setColorFilter(0x66FFFFFF, PorterDuff.Mode.SRC_IN);
+                    } else {
+                        dot.clearColorFilter();
+                    }
                 }
             }
         }
@@ -111,14 +118,21 @@ public class SlidingPagerFragment extends Fragment {
 
     private void initDotList() {
         int m7223e = (int) (14.0f * DisplayUtils.getDensity());
+        boolean isNight = WindowCompatUtils.isNightMode(getContext());
         for (int i = 0; i < this.mImageIds.length; i++) {
             ImageView imageView = new ImageView(getActivity());
             imageView.setLayoutParams(new ViewGroup.LayoutParams(m7223e, -2));
             imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             if (i == 0) {
                 imageView.setImageResource(R.drawable.img_imageview_navigate_dot_focused);
+                if (isNight) {
+                    imageView.setColorFilter(0xFFE6E6E6, PorterDuff.Mode.SRC_IN);
+                }
             } else {
                 imageView.setImageResource(R.drawable.img_imageview_navigate_dot_normal);
+                if (isNight) {
+                    imageView.setColorFilter(0x66FFFFFF, PorterDuff.Mode.SRC_IN);
+                }
             }
             this.mDotList.add(imageView);
             this.mDotListLayout.addView(imageView);

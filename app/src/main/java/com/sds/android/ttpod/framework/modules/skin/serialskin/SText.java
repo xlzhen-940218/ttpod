@@ -68,7 +68,7 @@ public abstract class SText<T extends View> extends SComponent<T> {
         String align = kXmlParser.getAttributeValue(null, "Align");
         this.align = 0;
         if (align != null) {
-            if (align.equals("Center") || align.contains("Center|")) {
+            if (align.equals("Center")) {
                 this.align = 17;
             } else {
                 if (align.contains("Left")) {
@@ -123,8 +123,15 @@ public abstract class SText<T extends View> extends SComponent<T> {
             textView.setTextColor(new ColorStateList(new int[][]{ViewWrapper.PRESSED_ENABLED_STATE_SET, ViewWrapper.ENABLED_STATE_SET, ViewWrapper.SELECTED_STATE_SET, ViewWrapper.FOCUSED_STATE_SET, ViewWrapper.EMPTY_STATE_SET}, new int[]{this.fontColorPressed, this.fontColor, this.fontColorSelected, this.fontColorFocused, this.fontColorDisable}));
         }
         textView.setTextSize(this.font.size);
-        if ((this.fontShadowColor & 0xff000000) != 0) {
+        if ((this.fontShadowColor & 0xff000000) != 0 && this.fontShaowRadius > 0.0f) {
             textView.setShadowLayer(this.fontShaowRadius, this.fontShaowDx, this.fontShaowDy, this.fontShadowColor);
+        } else {
+            int r = (this.fontColor >> 16) & 0xFF;
+            int g = (this.fontColor >> 8) & 0xFF;
+            int b = this.fontColor & 0xFF;
+            if ((0.299 * r + 0.587 * g + 0.114 * b) >= 180.0) {
+                textView.setShadowLayer(2.5f, 0.0f, 1.0f, 0x88000000);
+            }
         }
         textView.setGravity(this.align);
         textView.setText(this.name);

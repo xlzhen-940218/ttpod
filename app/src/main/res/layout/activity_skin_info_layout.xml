@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#eff0f4"
+    android:background="@color/activity_background_default"
     android:gravity="center"
     android:padding="10dp">
 
@@ -73,7 +73,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:textColor="#242424"
+            android:textColor="@color/setting_text_primary"
             android:textSize="30sp" />
 
         <ImageView
@@ -105,7 +105,7 @@
                     android:layout_marginBottom="10dp"
                     android:gravity="left"
                     android:text="@string/author"
-                    android:textColor="#373737"
+                    android:textColor="@color/setting_text_secondary"
                     android:textSize="18sp" />
 
                 <TextView
@@ -115,7 +115,7 @@
                     android:layout_marginBottom="10dp"
                     android:gravity="left"
                     android:text="@string/version"
-                    android:textColor="#373737"
+                    android:textColor="@color/setting_text_secondary"
                     android:textSize="18sp" />
 
                 <TextView
@@ -127,7 +127,7 @@
                     android:gravity="left"
                     android:singleLine="true"
                     android:text="@string/email"
-                    android:textColor="#373737"
+                    android:textColor="@color/setting_text_secondary"
                     android:textSize="18sp" />
 
                 <TextView
@@ -138,7 +138,7 @@
                     android:gravity="left"
                     android:singleLine="true"
                     android:text="@string/website"
-                    android:textColor="#373737"
+                    android:textColor="@color/setting_text_secondary"
                     android:textSize="18sp" />
             </LinearLayout>
         </ScrollView>

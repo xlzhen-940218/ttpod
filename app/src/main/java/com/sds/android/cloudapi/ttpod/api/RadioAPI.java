@@ -17,7 +17,7 @@ public final class RadioAPI {
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> getChannelSongs(int i, int i2) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://fm.api.ttpod.com").addPathSegment("channelsong").putParams("tagid", Integer.valueOf(i)).putParams("page", Integer.valueOf(i2)).putParams("size", "50");
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost()).addPathSegment("channelsong").putParams("tagid", Integer.valueOf(i)).putParams("page", Integer.valueOf(i2)).putParams("size", "50");
     }
 
     /* renamed from: b */
@@ -27,6 +27,6 @@ public final class RadioAPI {
 
     /* renamed from: a */
     public static Request<OnlineMediaItemsResult> getRadioSongs(String str, int i) {
-        return new GetMethodRequest(OnlineMediaItemsResult.class, "http://fm.api.ttpod.com").addPathSegment("radiosong").putParams("userid", str).putParams("tagid", Integer.valueOf(i)).putParams("num", "20");
+        return new GetMethodRequest(OnlineMediaItemsResult.class, UrlList.getHost()).addPathSegment("radiosong").putParams("userid", str).putParams("tagid", Integer.valueOf(i)).putParams("num", "20");
     }
 }

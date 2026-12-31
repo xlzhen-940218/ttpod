@@ -48,16 +48,11 @@ public class FindSongConfig {
                 int i4 = 0;
                 int i5 = 0;
                 while (i4 < arrayList.size()) {
-                    int i6 = i4;
-                    while (true) {
-                        if (i6 < i4 + i2 && i6 < arrayList.size()) {
-                            RecommendData recommendData = arrayList.get(i6);
-                            if (recommendData == null || recommendData.getName() == null || arrayList.get(i6).getName().length() <= getMaxTitleChars(i2)) {
-                                i6++;
-                            } else {
-                                i5++;
-                                break;
-                            }
+                    for (int i6 = i4; i6 < i4 + i2 && i6 < arrayList.size(); i6++) {
+                        RecommendData recommendData = arrayList.get(i6);
+                        if (recommendData != null && recommendData.getName() != null && recommendData.getName().length() > getMaxTitleChars(i2)) {
+                            i5++;
+                            break;
                         }
                     }
                     i4 += i2;

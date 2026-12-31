@@ -9,8 +9,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:text="为每首歌曲找到合适的音效\10天天动听诚邀大家一起参与!"
-        android:textColor="#353535"
+        android:text="为每首歌曲找到合适的音效\n天天动听诚邀大家一起参与!"
+        android:textColor="@color/dialog_content_text_color"
         android:textSize="16sp" />
 
     <TextView
@@ -19,7 +19,7 @@
         android:layout_marginTop="22dp"
         android:layout_marginBottom="2dp"
         android:text="参与方式:"
-        android:textColor="#353535"
+        android:textColor="@color/dialog_content_text_color"
         android:textSize="16sp" />
 
     <TextView
@@ -27,7 +27,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="2dp"
         android:text="1.登录天天动听官方论坛:"
-        android:textColor="#353535"
+        android:textColor="@color/dialog_content_text_color"
         android:textSize="16sp" />
 
     <TextView
@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="2.加入官方QQ群: "
-            android:textColor="#353535"
+            android:textColor="@color/dialog_content_text_color"
             android:textSize="16sp" />
 
         <TextView

@@ -21,6 +21,6 @@
         android:layout_marginTop="4dp"
         android:singleLine="true"
         android:text="@string/loading"
-        android:textColor="#474342"
+        android:textColor="@color/setting_text_secondary"
         android:textSize="15sp" />
 </LinearLayout>

@@ -205,11 +205,24 @@ public class CropImageView extends View {
     }
 
     private Bitmap getContentPic() throws Exception {
-        Cursor query = getContext().getContentResolver().query(this.uri, null, null, null, null);
-        query.moveToFirst();
-        @SuppressLint("Range") String string = query.getString(query.getColumnIndex("_data"));
-        query.close();
-        return getBitmap(string);
+        File tmpFile = new File(getContext().getCacheDir(), "crop_src_" + System.currentTimeMillis() + ".jpg");
+        try (java.io.InputStream is = getContext().getContentResolver().openInputStream(this.uri);
+             java.io.FileOutputStream fos = new java.io.FileOutputStream(tmpFile)) {
+            if (is == null) {
+                return null;
+            }
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = is.read(buf)) > 0) {
+                fos.write(buf, 0, n);
+            }
+            fos.flush();
+        }
+        try {
+            return getBitmap(tmpFile.getAbsolutePath());
+        } finally {
+            tmpFile.delete();
+        }
     }
 
     /* renamed from: a */
@@ -249,7 +262,11 @@ public class CropImageView extends View {
             }
 
             canvas.save();
-            canvas.clipRect(this.rectF4, Region.Op.DIFFERENCE);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                canvas.clipOutRect(this.rectF4);
+            } else {
+                canvas.clipRect(this.rectF4, Region.Op.DIFFERENCE);
+            }
             canvas.drawRect(this.imageSizeRectF, this.paint);
             canvas.restore();
             canvas.drawRect(this.rectF4, this.paint2);

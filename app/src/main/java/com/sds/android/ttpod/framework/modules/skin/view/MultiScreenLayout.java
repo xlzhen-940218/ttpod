@@ -2,6 +2,7 @@ package com.sds.android.ttpod.framework.modules.skin.view;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -546,6 +547,14 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
 
         /* renamed from: c */
         private void configureMovableDrawable(Drawable drawable) {
+            if (drawable instanceof BitmapDrawable) {
+                Bitmap bmp = ((BitmapDrawable) drawable).getBitmap();
+                if (isBrightBitmap(bmp)) {
+                    drawable.setColorFilter(0x52000000, PorterDuff.Mode.SRC_ATOP);
+                } else {
+                    drawable.clearColorFilter();
+                }
+            }
             if (drawable instanceof MovableBitmapDrawable) {
                 this.movableBitmapDrawable = (MovableBitmapDrawable) drawable;
                 scrollBackground(-MultiScreenLayout.this.currentOffsetX, true);
@@ -562,6 +571,32 @@ public class MultiScreenLayout extends SkinAbsoluteLayout {
             } else {
                 this.transitionDrawable.setNextDrawable(drawable);
             }
+        }
+
+        private boolean isBrightBitmap(Bitmap bmp) {
+            if (bmp == null || bmp.isRecycled()) {
+                return false;
+            }
+            int w = bmp.getWidth();
+            int h = bmp.getHeight();
+            if (w <= 0 || h <= 0) {
+                return false;
+            }
+            long lumSum = 0;
+            int count = 0;
+            int stepX = Math.max(1, w / 6);
+            int stepY = Math.max(1, h / 6);
+            for (int y = stepY / 2; y < h; y += stepY) {
+                for (int x = stepX / 2; x < w; x += stepX) {
+                    int px = bmp.getPixel(x, y);
+                    int r = (px >> 16) & 0xFF;
+                    int g = (px >> 8) & 0xFF;
+                    int b = px & 0xFF;
+                    lumSum += (long) (0.299 * r + 0.587 * g + 0.114 * b);
+                    count++;
+                }
+            }
+            return count > 0 && (lumSum / count) >= 165;
         }
 
         /* renamed from: d */

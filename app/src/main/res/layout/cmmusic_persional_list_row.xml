@@ -35,7 +35,7 @@
                 android:paddingLeft="4dp"
                 android:paddingTop="8dp"
                 android:paddingBottom="1dp"
-                android:textColor="#334046"
+                android:textColor="@color/setting_text_primary"
                 android:textSize="16sp" />
 
             <LinearLayout
